@@ -297,8 +297,10 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
             alt = {k: v[2] for k, v in e['alt'].items()}
             # The alt inherits whatever it doesn't state itself from the main setup.
             merged = {k: alt.get(k, main.get(k)) for k in set(main) | set(alt)}
-            merged['auto'] = alt.get('auto')
-            shown.append(('alt', merged, e['alt'], bool(alt.get('auto'))))
+            # On a machine-drawn row the alt is detector output whether or not it carries
+            # its own flag -- `_ts_entry` used to write the flag on the entry only.
+            merged['auto'] = bool(alt.get('auto')) or entry_auto
+            shown.append(('alt', merged, e['alt'], merged['auto']))
 
         best = None
         for _, s, pos, auto in shown:

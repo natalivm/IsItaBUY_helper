@@ -300,10 +300,13 @@ prose gets eaten. A setup the fresh scan no longer finds is also left alone rath
 deleted — 28 were, on this run.
 
 Every run of `--redo-stored` first writes `archive/handSetups-<date>.json`: the verbatim
-source of every stored setup on every hand-posted stock, `auto` flag included, plus each
+source of every setup on every hand-posted stock, `auto` flag included, plus each
 stock's `keyLevel` and `history`. It stores source text rather than parsed values, so a
 setup goes back exactly as it was written. `python3 pattern_detect.py --archive` writes
-one without changing anything.
+one without changing anything. **The main setup is included since Nov 28** — its `main`
+field was always `null`, so the setup `refresh_stale` most often replaces was the one the
+archive never held. **And the Action commits `archive/` since Nov 28**: it used to `git add`
+only `stocks/ data/ public/bars/`, so nothing the job archived after Nov 8 reached the repo.
 
 **`MIN_SIDE_TOUCHES = 2`: both boundaries have to be touched.** A channel is one line
 through two swing points plus a *parallel through a single opposite pivot*, and nothing in
@@ -469,6 +472,13 @@ on each confirmed setup, the near edge of the nearest HVN band beyond its entry 
 sheltered behind agreed price. The profile reads only candles **before** the break, so the
 level is what the chart said when the trade started. 230 of 351 confirmed setups have one;
 the other 121 have no agreed price beyond their entry in the window.
+
+**The daily run writes it since Nov 28**, after the redraw and before the dedupe and
+reslot that rank on it. It was manual, and Friday's redraw drops it like any field the
+detector does not write, so it existed only on setups older than the last hand run — 372
+confirmed setups had none. Filling them moved the 💀 list from 3 to 32 and the reward:risk
+list from 2 to 70, almost all machine drawings: those are the honest counts, not a fault
+in the new run.
 
 **Nothing ranks on it**, the same posture `breakInvalidation` was added under. It is
 recorded because it is the only stop on a row that does not walk. Median risk from entry,
@@ -865,6 +875,64 @@ rewritten. The fold now requires a bar dated on the signal day and returns `None
 otherwise, which is what its docstring always promised. Confirm is the one level this
 ledger reproduces at 0.0% median error against the completed calls, so it earns a guard.
 All 454 reproduce today.
+
+### The flag leak: why machine drawings kept turning into "posted by hand"
+
+The Nov 8 restoration put back 395 lost flags and the loss carried on: **158 rows went from
+machine-drawn to "posted by hand" between Oct 20 and Nov 26, every one by the bot** (one by
+a Claude session's own pass, none by a person). By Nov 28 only 4 of 191 rows were flagged
+while 149 held nothing but detector drawings. The cost was larger than missing red dots:
+
+- Friday's `--redo-auto` redraws only flagged rows and `--redo-stored` only flagged stored
+  setups, so **most of the ledger's machine drawings were never refreshed** once unflagged.
+- The landing page skips unchecked setups, and the week-of-Nov-30 preview featured **six
+  unflagged detector drawings** (ZS, AGCO, ADBE, DE, XOM, ZETA) as if someone had read them.
+- Every report's `(posted)` label was wrong for them: INCY, NUE and PINS on 💀, AEHR, RIOT
+  and NRG on 🪦.
+
+**The cause was two passes disagreeing about where the flag lives.** `_ts_entry` wrote
+`auto: true` on the entry and left every alt and stored setup bare — by convention a bare
+setup on an auto row is detector output. `slot_score` then read the setup's own flag, so
+on an auto row the main took the −15 "unchecked" penalty and its bare siblings did not;
+`reslot` promoted one, `rebuild_entry` read the promoted setup's (missing) flag, and wrote
+the stock back as hand-posted. Replayed on the Nov 19 ledger, one Friday's `dedupe` dropped
+67 flags this way and `reslot` 50; `retire_failed` and `refresh_stale` lost a kept alt's
+own flag by passing `alt_auto=False`. Running any one pass alone on a converged ledger
+loses nothing, which is why it hid: it needs a redraw to have just rewritten auto rows.
+
+**Fixed where it happens, in three places:**
+
+- `_ts_entry` flags every setup it writes, so a setup keeps its flag wherever it moves.
+- `rebuild_entry` works the flags out itself: on an auto row the flag goes wherever its
+  setups go; an alt keeps its own flag; and **the entry flag never covers a hand-written
+  setup** — if a machine drawing would take the main slot over a live hand-written one,
+  the hand-written one takes it instead, because flipping the row to auto puts every
+  hand-written setup left on it up for deletion by the next `--redo-auto`. With only
+  shelved hand-written setups left, the row stays hand-posted and the drawing loses its
+  flag: a missing red dot is recoverable, a deleted setup is not.
+- `weekly_feature` treats an auto row's alt as auto whatever its own flag says.
+
+Replayed again with every data file sandboxed, every pass loses **0** flags. The data was
+restored on the same rule the Nov 8 pass used — a note reading "Auto-detected <its own
+pattern> on the <its own timeframe> chart", which only `pattern_detect` writes: 145 rows got
+the stock flag back (every setup on them detector-drawn) and 6 stored setups their own.
+**Rows carrying `checkedOn` were left alone** (INTC, COIN): somebody read those. Three
+hand-posted rows still show a detector drawing in the main slot without a flag (TSLA, GOOGL,
+STRL) — a main cannot carry a flag of its own without flagging the stock, and those stocks
+hold hand-written setups.
+
+**`refresh_stale` also never reached a fully stale row.** It promotes a survivor into a
+stale main, so a row where every live setup was `update` was skipped however many fresh
+readings the detector had — VAL, VEEV, IBM, CRWD, MLM, FTNT and NFLX sat on `update` from
+late October with 4–10 each, and the log counted them as dropped. Such a row is now
+rebuilt as a machine-drawn entry (keyLevel kept, `checkedOn` cleared per RULEBOOK.md). A
+row whose only survivors are shelved is still skipped, since the rebuild would delete them,
+and a dormant setup is never promoted into a main slot.
+
+`run()` now leaves a row alone when its candles are behind the ledger: a redraw takes the
+price from the daily file, so SNDK's (stopped Nov 19) would have rolled its price back
+eight days. And `reslot` reports only rows whose text actually changes, since the guard
+above can hand a row back exactly as it was.
 
 ### Monthly is refreshed, never discovered
 
@@ -1380,7 +1448,7 @@ listed them.
 
 ### Working on the scripts: three traps
 
-- **`auto` is a stock-level flag.** Only the `auto: true` directly on the entry decides posted-vs-auto; the stored setups inside `more: [...]` carry their own. A text search for `auto: true` matches both, so a stock that looks auto-detected may be one you posted by hand — ask the parser (`{k: v[2] for k, v in e['fields'].items()}`), not grep.
+- **`auto` is a stock-level flag.** Only the `auto: true` directly on the entry decides posted-vs-auto; the stored setups inside `more: [...]` carry their own (and since Nov 28 every setup on a machine-drawn row carries one too — see "The flag leak"). A text search for `auto: true` matches both, so a stock that looks auto-detected may be one you posted by hand — ask the parser (`{k: v[2] for k, v in e['fields'].items()}`), not grep.
 - **The parser keeps array fields as spans, not values.** For `lines` (and `history`) `_setups()` gives you the position in the source text, and `s.get('lines')` is always `None`. To read trendlines use `pattern_lines.stored_lines(text, pos)`; to write them, splice the span. Anything guarded by `if s.get('lines')` never runs — which is currently true of the channel branch of `_finished()`, so channels fail by the generic close-past-invalidation-plus-follow-through rule rather than on one close back inside the broken line.
 - **`--redo-auto` rewrites the whole entry.** `_ts_entry()` builds an auto entry from scratch, so anything the detector doesn't write is gone unless it is carried over: `rsi` / `trend` (the price run's), `keyLevel` and `history` (hand-written, and `history` is the record of completed calls the reproduce harness trains on). That is what `KEEP_HEAD` / `KEEP_TAIL` and `_carry()` in `pattern_detect.py` are for — add any new entry-level field to one of them, or the next re-scan deletes it.
 

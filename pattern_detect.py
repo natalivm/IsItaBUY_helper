@@ -669,10 +669,15 @@ def _ts_entry(ticker, name, price, price_date, setups, keep=((), ())):
     at = next((i for i, x in enumerate(body) if x.strip().startswith(('signal', 'confirm', 'invalidation', 'target', 'breakUp', 'lines', 'note'))), len(body))
     body[at:at] = [f"    price: {pw._fmt_price(price)},", f"    priceDate: {json.dumps(price_date)},"] + list(keep[0])
     lines += body
+    # Every setup here is detector output, so every one carries the flag -- not only the
+    # entry. With the flag on the entry alone, any later pass that moved a setup into the
+    # main slot read the setup's own (missing) flag and wrote the stock back as posted by
+    # hand: 158 rows between Oct 20 and Nov 26. The panel's per-setup red dot reads the
+    # setup's own flag too, so it now shows on these.
     if second:
-        lines += _alt_ts(second)
+        lines += _alt_ts(second, auto=True)
     if rest:
-        lines += _more_ts(rest)
+        lines += _more_ts(rest, auto=True)
     lines += list(keep[1])                         # history / keyLevel survive a re-detection
     lines.append("  },")
     return "\n".join(lines) + "\n"
@@ -882,6 +887,12 @@ def run(apply=False, refresh=False, bulk=False, extra=None, verbose=True, redo_a
         todo.setdefault(t, (n, None, ([], [])))
     if verbose:
         print(f"Scanning {len(todo)} stocks without a setup...\n")
+    # A redrawn entry takes its price from the daily candles, so a stale daily file would
+    # roll the row back to the day the fetch last worked (SNDK's stopped on Nov 19, eight
+    # days behind the ledger) and draw on a chart that no longer exists. Leave those rows
+    # as they are; `stale_bars` already lists them.
+    dated = {({k: v[2] for k, v in e['fields'].items()}).get('ticker'):
+             e['fields'].get('priceDate', (0, 0, None))[2] for e in pw.parse_watchlist(text)}
     cuts, block, summary = [], '', []
     for ticker, (name, span, keep) in sorted(todo.items()):
         try:
@@ -889,6 +900,11 @@ def run(apply=False, refresh=False, bulk=False, extra=None, verbose=True, redo_a
         except Exception as e:
             if verbose:
                 print(f"  {ticker}: candles failed ({e})")
+            continue
+        if span is not None and not all(bars_current(bars[tf], tf, dated.get(ticker))
+                                        for tf in TIMEFRAMES):
+            if verbose:
+                print(f"  {ticker}: candles behind the ledger, left as is")
             continue
         if name == ticker:
             name = fetch_name(ticker)
@@ -1107,11 +1123,11 @@ def refresh_stale(apply=False, trigger=None, verbose=True, now_et=None):
         except Exception:
             continue
         keep_main = keep_alt = None
-        keep_stored = []
+        keep_stored, stale = [], []
         for lb, s, pos in setups:
             if s.get('stage') == 'update':
-                dropped.append((tk, lb, s.get('pattern') or m.get('pattern'),
-                                s.get('timeframe') or m.get('timeframe'), s.get('direction')))
+                stale.append((tk, lb, s.get('pattern') or m.get('pattern'),
+                              s.get('timeframe') or m.get('timeframe'), s.get('direction')))
                 continue
             if lb == 'main':
                 keep_main = e['fields']
@@ -1128,15 +1144,37 @@ def refresh_stale(apply=False, trigger=None, verbose=True, now_et=None):
             if any(f['timeframe'] == s['timeframe'] for f in fresh):
                 continue                                  # one per timeframe
             fresh.append(s)
+        live = [p for p in keep_stored if not p.get('dormant', (0, 0, None))[2]]
+        a, b = e['span']
+        if keep_main is None and keep_alt is None and not live:
+            # Every live reading on the row is stale. The promotion below needs a survivor
+            # to put in the main slot, so these rows used to be skipped however many fresh
+            # readings the detector had: VAL, VEEV, IBM, CRWD, MLM, FTNT and NFLX sat on
+            # `update` from late October with 4-10 current readings each. What is left is
+            # entirely the detector's, so the row is rebuilt as a machine-drawn entry --
+            # the same thing `--redo-auto` writes -- keeping the stock's key level, and
+            # dropping its green dot, which vouched for setups that are no longer there.
+            if not found or keep_stored:                  # nothing to draw / shelved setups it would delete
+                continue
+            head, tail = _carry(text, e)
+            head = [ln for ln in head if not ln.strip().startswith('checkedOn')]
+            body = _ts_entry(tk, m.get('name', tk), m.get('price'), m.get('priceDate'),
+                             found, (head, tail)).strip().rstrip(',')
+            dropped += stale
+            added += [(tk, s['pattern'], s['timeframe'], s['direction'], s['stage']) for s in found]
+            if m.get('checkedOn'):
+                unchecked.append(tk)
+            cuts.append((a, b + 1, body))
+            continue
         if not fresh and keep_main is None:
-            continue                                      # nothing left and nothing to put there
+            continue                                      # nothing to put there yet
         if keep_main is None:                             # the main was stale: promote a survivor
-            keep_main = keep_alt or (keep_stored.pop(0) if keep_stored else None)
+            keep_main = keep_alt or (live[0] if live else None)
             if keep_main is e['alt']:
                 keep_alt = None
-            if keep_main is None:
-                continue
-        a, b = e['span']
+            else:
+                keep_stored.remove(keep_main)
+        dropped += stale                                  # only once a cut is actually made
         body = pw.rebuild_entry(text, e, keep_main, keep_alt, keep_stored, False, False, ())
         extra = _more_ts(fresh, auto=True) if fresh else []
         if extra:
@@ -1248,7 +1286,14 @@ def archive_hand_setups(text, path=None, verbose=True):
         m = {k: v[2] for k, v in e['fields'].items()}
         if m.get('auto'):
             continue                                   # the whole entry is machine-drawn
-        rec = {'name': m.get('name'), 'main': None, 'setups': []}
+        # The main setup's own fields, verbatim. This was always None, so the setup most
+        # likely to be replaced -- `refresh_stale` replaces a stale main, and on Nov 28 it
+        # replaced FTNT's, CRWD's, IBM's and VEEV's -- was the one the archive never held.
+        skip = set(pw.HEADER_KEYS) | {'alt', 'more', 'keyLevel', 'history', 'agree'}
+        rec = {'name': m.get('name'), 'setups': [],
+               'main': '\n'.join(f"{k}: {text[v[0]:v[1]]}," for k, v in
+                                 sorted(e['fields'].items(), key=lambda kv: kv[1][0])
+                                 if k not in skip) or None}
         for k in ('keyLevel', 'history'):
             if k in e['fields']:
                 v0, v1, _ = e['fields'][k]
