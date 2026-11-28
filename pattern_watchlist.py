@@ -880,6 +880,48 @@ def _live_breaks(s, text, pos, sym, tf, now_et, date):
     return {**s, 'breakUp': live_up, 'breakDown': live_dn}
 
 
+def _live_signal(s, main, text, pos, sym, tf, now_et, date):
+    """`s` with its signal level read off the broken line at the latest completed candle.
+
+    The pending test uses `signal` both ways: a `forming` setup signals on a close past it, a
+    `signal` setup is cancelled by a close back past it. The stored number is the line at the
+    candle it was written for, and PATTERN_RULES.md says the cancel is a close back *inside*,
+    which is the line where it stands now. On a falling upper line the stale level cancels a
+    break early -- TSLA's weekly channel signalled at $389.80 on a line dropping ~$2.40 a
+    week, so a $388.50 close next week would have cancelled it while still above the line --
+    and on a rising lower line it cancels late. The detector made the same mistake, which is
+    what kept QQQ's channel cycling between `forming` and `update`.
+
+    Falls back to the stored level exactly as `_live_breaks` does: no lines, no candles,
+    anchors off the chart, a pattern without a broken line, or a live value more than
+    `BREAK_DRIFT` from the stored one.
+    """
+    sig, d = s.get('signal'), s.get('direction')
+    if sig is None or d not in ('up', 'down') or s.get('stage') not in ('forming', 'signal'):
+        return s
+    pattern = s.get('pattern') or main.get('pattern') or ''
+    if 'Channel' not in pattern and 'Wedge' not in pattern:
+        return s
+    lines = stored_lines(text, pos)
+    bars = _load_chart_bars(sym, tf)
+    if not lines or len(lines) < 2 or not bars or not bars.get('t'):
+        return s
+    t = list(bars['t'])
+    if tf == 'daily' and date > t[-1]:
+        t.append(date)
+    i = _completed_count(t, tf, now_et) - 1
+    if i < 0:
+        return s
+    at = {dt: n for n, dt in enumerate(t)}
+    (d0, v0), (d1, v1) = lines[0 if d == 'up' else 1]       # [upper, lower]: the broken one
+    if d0 not in at or d1 not in at or at[d1] == at[d0]:
+        return s
+    live = v1 + (v1 - v0) / (at[d1] - at[d0]) * (i - at[d1])
+    if abs(live - sig) > BREAK_DRIFT * abs(sig):
+        return s
+    return {**s, 'signal': live}
+
+
 def _live_invalidation(s, main, text, pos, sym, tf, now_et, date):
     """The setup's invalidation read off its own line at the latest completed candle.
 
@@ -1348,7 +1390,9 @@ def update_watchlist(quotes, apply=False, path=None, news_path=None,
                     if past:
                         review.append(f"{sym} ({label}): still past invalidation ${_fmt_price(inv)} at ${new_price} — a follow-through close marks it failed")
 
-            reason, next_stage = _pending_break(_live_breaks(s, text, pos, sym, tf, now_et, date), price)
+            live = _live_signal(_live_breaks(s, text, pos, sym, tf, now_et, date),
+                                main, text, pos, sym, tf, now_et, date)
+            reason, next_stage = _pending_break(live, price)
             if reason and not is_close:
                 review.append(f"{sym} ({label}): trading at ${new_price} past a limit — market still open; only the close counts, re-check after 16:00 ET")
                 continue

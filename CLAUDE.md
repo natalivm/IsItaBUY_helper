@@ -1530,6 +1530,17 @@ A wedge invalidates on the far side at every stage, so this never fires for one.
 
 ### Retest and atRisk: both read the line, not the stored level
 
+**`_live_signal` is the third, and the detector had the same fault (Nov 28).** A signal is
+cancelled by a close back *inside* (PATTERN_RULES.md), i.e. past the broken line where it
+stands now. Both the detector's `_stage` and the nightly check compared the close with the
+line's value on the *signal* bar instead. QQQ's weekly channel rises ~$2.70 a week: it
+signalled down at $649.94, the next week closed $650.99 — above the old number, under the
+line's $652.64 — and the detector cancelled it, wrote the channel as `forming` with a break
+price had already crossed, the nightly check flagged it `update`, and every redraw repeated
+it. Both now read the line at the bar being judged. It moved 126 detector readings on 90
+stocks (the machine rows pick it up at the Friday redraw) and, on Friday's close, cancelled
+six machine signals the stale level had kept alive (AVGO, FCX, MP weekly; HPE, ALOY, ONDS).
+
 **`_live_invalidation` is `_live_breaks` one field over, and it bites harder.** The at-risk
 test compares price against the setup's invalidation, which is a trendline read at the last
 completed candle and refreshed by `pattern_lines.relevel` — called at `update_prices.py:937`,

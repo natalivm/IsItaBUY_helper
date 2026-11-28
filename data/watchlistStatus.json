@@ -241,14 +241,14 @@
  },
  "ALOY|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Descending Channel (daily)",
+  "stage": "update",
   "ticker": "ALOY"
  },
  "ALOY|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
-  "stage": "signal",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "ALOY"
  },
  "ALOY|weekly Falling Wedge": {
@@ -584,7 +584,7 @@
  "AVGO|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
-  "stage": "signal",
+  "stage": "update",
   "ticker": "AVGO"
  },
  "AVGO|weekly Descending Channel #2": {
@@ -1832,7 +1832,7 @@
  "FCX|weekly Descending Channel #2": {
   "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
-  "stage": "signal",
+  "stage": "update",
   "ticker": "FCX"
  },
  "FCX|weekly Rising Wedge": {
@@ -2342,7 +2342,7 @@
  "HPE|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "signal",
+  "stage": "update",
   "ticker": "HPE"
  },
  "HPE|daily Descending Channel #2": {
@@ -3122,7 +3122,7 @@
  "MP|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
-  "stage": "signal",
+  "stage": "update",
   "ticker": "MP"
  },
  "MP|weekly Descending Channel #2": {
@@ -3535,14 +3535,14 @@
  },
  "ONDS|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Descending Channel (daily)",
+  "stage": "update",
   "ticker": "ONDS"
  },
  "ONDS|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
-  "stage": "signal",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "ONDS"
  },
  "ONDS|weekly Falling Wedge": {
@@ -3911,6 +3911,12 @@
   "stage": "retest",
   "ticker": "QQQ"
  },
+ "QQQ|daily Rising Wedge": {
+  "label": "daily Rising Wedge",
+  "setup": "Rising Wedge (daily)",
+  "stage": "confirmed",
+  "ticker": "QQQ"
+ },
  "QQQ|main": {
   "label": "main",
   "setup": "Rising Wedge (weekly)",
@@ -3926,7 +3932,7 @@
  "QQQ|weekly Ascending Channel #2": {
   "label": "weekly Ascending Channel #2",
   "setup": "Ascending Channel (weekly)",
-  "stage": "update",
+  "stage": "forming",
   "ticker": "QQQ"
  },
  "QQQ|weekly alt": {

@@ -208,7 +208,13 @@ def _stage(bars, n, pattern, up, lo, start, A):
             # through by a few cents stays at signal rather than starting a call.
             if pw._confirmed(c[i], sig['confirm'], d == 'down'):
                 sig['conf'] = i
-            elif (d == 'up' and c[i] < sig['level']) or (d == 'down' and c[i] > sig['level']):
+            # "Back inside" is against the line at THIS bar, not its value on the signal bar
+            # (sig['level']): a sloped line moves on. QQQ's weekly channel rises ~$2.70 a
+            # week, signalled down at $649.94 and closed $650.99 a week later -- above the
+            # old number, still under the line's $652.64 -- so the signal was cancelled, the
+            # channel came out "forming" with a break price had already crossed, the nightly
+            # check flagged it, and every redraw repeated it. Changes 126 readings on 90 stocks.
+            elif (d == 'up' and c[i] < up.at(i)) or (d == 'down' and c[i] > lo.at(i)):
                 sig = None                       # close back inside: signal cancelled
             continue
         hgt = _height(sig['i'])
