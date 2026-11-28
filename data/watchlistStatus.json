@@ -1127,15 +1127,15 @@
   "stage": "forming",
   "ticker": "COIN"
  },
- "COIN|daily alt": {
-  "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+ "COIN|daily Rising Wedge": {
+  "label": "daily Rising Wedge",
+  "setup": "Rising Wedge (daily)",
   "stage": "confirmed",
   "ticker": "COIN"
  },
  "COIN|main": {
   "label": "main",
-  "setup": "Rising Wedge (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "COIN"
  },
@@ -1149,6 +1149,12 @@
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "atRisk",
+  "ticker": "COIN"
+ },
+ "COIN|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Hammer (weekly)",
+  "stage": "forming",
   "ticker": "COIN"
  },
  "COST|daily Descending Channel": {
@@ -4655,9 +4661,15 @@
   "stage": "forming",
   "ticker": "SPGI"
  },
+ "SPOT|daily alt": {
+  "label": "daily alt",
+  "setup": "Falling Wedge (daily)",
+  "stage": "confirmed",
+  "ticker": "SPOT"
+ },
  "SPOT|main": {
   "label": "main",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Double Bottom (weekly)",
   "stage": "confirmed",
   "ticker": "SPOT"
  },
@@ -4667,8 +4679,8 @@
   "stage": "forming",
   "ticker": "SPOT"
  },
- "SPOT|weekly alt": {
-  "label": "weekly alt",
+ "SPOT|weekly Falling Wedge": {
+  "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "SPOT"
