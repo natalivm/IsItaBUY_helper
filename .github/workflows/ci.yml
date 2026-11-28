@@ -1,0 +1,33 @@
+name: Check the site
+
+# Type-check, hook rules, unit tests and a production build on every push and pull
+# request. Separate from the deploy so a failure here reports without blocking the daily
+# price deploys; nothing in these tests reads the price data.
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+      - 'data/**'
+      - 'public/bars/**'
+      - 'archive/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
