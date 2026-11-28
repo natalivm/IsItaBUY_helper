@@ -4,6 +4,7 @@ import { STOCK_CATALOG } from 'virtual:stock-catalog';
 import Landing from './components/Landing';
 import ThemeToggle from './components/ThemeToggle';
 import InstallPrompt from './components/InstallPrompt';
+import RefreshPrompt from './components/RefreshPrompt';
 import { PanelTab, UPDATES_VERSION, UPDATES_SEEN_KEY, LATEST_TAB } from './components/releaseNotes';
 
 import { ScrollText, Newspaper, ArrowLeft } from 'lucide-react';
@@ -13,7 +14,6 @@ import { ScrollText, Newspaper, ArrowLeft } from 'lucide-react';
 // page renders, and all of which used to ship in its first chunk.
 const PatternWatchlist = lazy(() => import('./components/PatternWatchlist'));
 const StockPage = lazy(() => import('./components/StockPage'));
-const LegacyHomePage = lazy(() => import('./components/LegacyHomePage'));
 // The notes drawer and its toast: mounted on first use, not on first paint. Between them
 // they carry `cn` (and tailwind-merge) and the panel's own markup.
 const ReleaseNotesPanel = lazy(() => import('./components/ReleaseNotesPanel'));
@@ -23,10 +23,6 @@ const WhatsNewToast = lazy(() => import('./components/WhatsNewToast').then(m => 
 // name, ~3 KB) rather than the definitions themselves — see `stockCatalog()` in
 // vite.config.ts.
 const STOCK_TICKERS = new Set(STOCK_CATALOG.map(s => s.ticker));
-
-// Set to true to bring back the grouped stock list (components/LegacyHome.tsx)
-// in place of the Pattern Break Watchlist on the #watchlist route.
-const USE_LEGACY_HOME = false;
 
 // Hash routes: '' → landing, '#watchlist' (optionally '#watchlist/NVDA', which
 // opens the list filtered to that symbol) → the stock list, '#TICKER' → a stock
@@ -129,28 +125,20 @@ const App: React.FC = () => {
           />
         ) : (
           <Suspense fallback={<RouteFallback />}>
-            {USE_LEGACY_HOME ? (
-              <LegacyHomePage
-                updatesSeen={updatesSeen}
-                openPanel={openPanel}
-                navigateTo={navigateTo}
-              />
-            ) : (
-              <PatternWatchlist
-                catalog={STOCK_CATALOG}
-                onOpenStock={navigateTo}
-                initialQuery={route.query}
-                headerControls={
-                  <>
-                    <button className="ctl" onClick={() => navigateTo('home')}>
-                      <ArrowLeft />
-                      Home
-                    </button>
-                    {panelControls}
-                  </>
-                }
-              />
-            )}
+            <PatternWatchlist
+              catalog={STOCK_CATALOG}
+              onOpenStock={navigateTo}
+              initialQuery={route.query}
+              headerControls={
+                <>
+                  <button className="ctl" onClick={() => navigateTo('home')}>
+                    <ArrowLeft />
+                    Home
+                  </button>
+                  {panelControls}
+                </>
+              }
+            />
           </Suspense>
         )}
         <Suspense fallback={null}>
@@ -171,19 +159,23 @@ const App: React.FC = () => {
           )}
         </Suspense>
         <InstallPrompt />
+        <RefreshPrompt />
       </>
     );
   }
 
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <StockPage
-        ticker={activeTicker}
-        onBack={() => navigateTo(listRoute.current)}
-        onNavigate={navigateTo}
-        onUnknown={() => navigateTo('home')}
-      />
-    </Suspense>
+    <>
+      <Suspense fallback={<RouteFallback />}>
+        <StockPage
+          ticker={activeTicker}
+          onBack={() => navigateTo(listRoute.current)}
+          onNavigate={navigateTo}
+          onUnknown={() => navigateTo('home')}
+        />
+      </Suspense>
+      <RefreshPrompt />
+    </>
   );
 };
 

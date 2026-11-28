@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Target, Rocket, Activity } from 'lucide-react';
-import { StockMetrics, usd } from '../services/stockMetrics';
+import { StockMetrics } from '../services/stockMetrics';
+import { usd } from '../format';
 
 interface Props {
   metrics: StockMetrics;

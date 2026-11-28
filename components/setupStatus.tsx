@@ -1,5 +1,5 @@
-// The pieces of the ledger that the landing page also renders: a setup's status, the pill
-// that shows it, and the three formatters beside it.
+// The pieces of the ledger that the landing page also renders: a setup's status and the
+// pill that shows it. The formatters that used to sit here are in format.ts.
 //
 // They lived in PatternWatchlist.tsx, and importing them from Landing made the ledger a
 // static dependency of the landing page — so `data/patternWatchlist.ts` and the whole
@@ -8,13 +8,9 @@
 // up on the split). Five helpers in their own module is what the split costs.
 import React from 'react';
 import type { PatternStage } from '../data/patternWatchlist';
+import './tokens.css';
 import './PatternWatchlist.css';
 
-export const fmt = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
-export const pct0 = (from: number, to: number) => (to - from) / from * 100;
-export const pct = (from: number, to: number) => { const p = pct0(from, to); return (p > 0 ? '+' : '') + p.toFixed(1) + '%'; };
-export const day = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 export type IconName = 'down' | 'up' | 'check' | 'x' | 'target' | 'clock' | 'dash' | 'refresh' | 'alert';
 

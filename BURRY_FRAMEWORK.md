@@ -5,7 +5,7 @@ Reference doc for resuming work on the Michael Burry "Cassandra Unchained" SBC d
 ## Quick state (as of last update)
 
 - **Coverage**: **20 stocks** have a `burry` block — ONLY those manually TIKR-verified or Burry-published. Hand-estimated values were removed because they proved systematically biased (multiple stocks like APP/MELI/DUOL/ORCL were originally estimated 50-75% Tragic but TIKR data showed 20-50% OK/Critical).
-- **UI**: BurryBadge on home rows, BurryIndicator panel + Burry-Adjusted Read callout on detail pages, TradingView mini chart in sidebar (all unchanged; just render for fewer stocks)
+- **UI**: BurryIndicator panel + Burry-Adjusted Read callout on detail pages (the home-row badge went with the legacy home page on Nov 28)
 - **PR**: [#197](https://github.com/natalivm/IsItaBUY_helper/pull/197) on `claude/stock-valuation-checker-LuPEm` branch
 - **Status**: Conservative-coverage stance. Better to show no signal than a wrong signal. Anyone wanting Burry data on a new stock should pull TIKR cash flow data and run the verification recipe below.
 
@@ -49,7 +49,7 @@ After 12 TIKR-refreshed stocks, the pattern was clear: hand-estimates were syste
 The Burry indicator surfaces a parallel view of stock valuation that treats stock-based compensation as a real economic cost rather than a "non-cash" add-back. It is **display-only** — it never modifies the model verdict or rating.
 
 Three layers on each stock detail page:
-1. **BurryBadge** (home row): compact `B X%` pill colored by tier
+1. ~~BurryBadge (home row)~~ — removed Nov 28 with the legacy home page
 2. **BurryIndicator panel** (detail page): coefficient + tier + buyback comparison + multiple haircut + Burry-Adjusted Target vs Model PW Target
 3. **Burry-Adjusted Read callout** (Investment Verdict, ≥30% only): one-sentence summary of how the haircut affects PW target and 5y CAGR
 
@@ -142,7 +142,7 @@ burry: {
 If stock has Burry-published value, use that and label `overstatementSource: 'burry-published'`.
 If not, apply formula when MTM ≥4× OR keep current estimate.
 
-## Tier thresholds (must stay consistent across BurryBadge + BurryIndicator)
+## Tier thresholds (must stay consistent across `services/burryTier.ts` + BurryIndicator)
 
 | Tier | Overstatement % | Coefficient (1 − pct/100) | Color |
 |---|---|---|---|
@@ -162,8 +162,6 @@ If not, apply formula when MTM ≥4× OR keep current estimate.
 ## Components added
 
 - `components/BurryIndicator.tsx` — full detail-page panel
-- `components/BurryBadge.tsx` — home-row compact pill
-- `components/TradingViewMiniChart.tsx` — sidebar embed (related but separate)
 - `types.ts` — added `BurryData` interface with optional `overstatementPct` + `overstatementSource`
 - `stocks/defineStock.ts` — wired `burry` field through
 - `components/InvestmentVerdict.tsx` — added Burry-Adjusted Read callout for ≥30%
@@ -184,7 +182,6 @@ Suggested priorities, in order:
 - `CLAUDE.md` — schema reference, tier thresholds, refresh procedure
 - `BURRY_FRAMEWORK.md` (this file) — calibration history + project context
 - `components/BurryIndicator.tsx` — main UI component
-- `components/BurryBadge.tsx` — home-row badge
 - `stocks/CRWD.ts`, `LRCX.ts`, `AMD.ts`, `NVDA.ts`, `NFLX.ts`, `INTU.ts`, `META.ts`, `AMZN.ts`, `ORCL.ts` — TIKR-precise reference cases
 
 ## Conversation thread reference

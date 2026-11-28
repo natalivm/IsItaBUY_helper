@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { TrendingUp, ShieldCheck, Zap, ArrowLeft } from 'lucide-react';
 import { TickerDefinition, ProjectionData } from '../types';
 import { cn, rsRatingStyle } from '../utils';
-import { usd } from '../services/stockMetrics';
+import { usd } from '../format';
 
 interface Props {
   tickerDef: TickerDefinition;

@@ -48,5 +48,3 @@ export function computeStockMetrics(
   return { baseTarget, bullTarget, momentumUpside, timeToTarget, probAcceleration };
 }
 
-export const usd = (n: number) => "$" + n.toFixed(2);
-export const pctFmt = (n: number) => (n * 100).toFixed(1) + "%";

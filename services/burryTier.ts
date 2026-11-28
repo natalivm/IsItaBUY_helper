@@ -1,10 +1,10 @@
 import { BurryData } from '../types';
 
 /**
- * Shared Burry SBC-overstatement tier logic used by BurryBadge, BurryIndicator,
+ * Shared Burry SBC-overstatement tier logic used by BurryIndicator
  * and InvestmentVerdict's Burry-Adjusted Read callout.
  *
- * Thresholds in % overstatement (must stay aligned across all 3 consumers):
+ * Thresholds in % overstatement (must stay aligned across both consumers):
  *   < 15  → Pristine (emerald)
  *   < 30  → Ok      (lime)
  *   < 70  → Critical (amber)

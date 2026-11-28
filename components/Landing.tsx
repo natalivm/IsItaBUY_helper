@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { WEEKLY_FEATURE, HotSetup, EarningsEvent } from '../data/weeklyFeature';
-import { PATTERN_STOCKS, PatternStock } from '../data/patternWatchlist';
-import { fmt, pct, day, status, Pill } from './setupStatus';
+import { LANDING_ROWS, LEDGER_STATS, LandingRow } from 'virtual:landing-ledger';
+import { status, Pill } from './setupStatus';
+import { usd, pct, day, cap, weekDays } from '../format';
+import { RSI_BULL, RSI_BEAR } from '../momentum';
 import './Landing.css';
 
 // Landing page — the first thing a visitor sees. Two lists, both rebuilt once a
@@ -12,9 +14,10 @@ import './Landing.css';
 //   · the covered stocks reporting earnings during the week, each card opening
 //     that stock's setup in the watchlist.
 // The two lists come from data/weeklyFeature.ts — no scoring here. The setup
-// shown beside an earnings card is read live from data/patternWatchlist.ts
-// instead: stages move with the daily price run, and this list is only
-// rewritten weekly.
+// shown beside an earnings card, and every card's stage and price, are read live from
+// the ledger instead (through `virtual:landing-ledger`, a build-time slice of
+// data/patternWatchlist.ts): stages move with the daily price run, and this list is
+// only rewritten weekly.
 
 const SLOT: Record<EarningsEvent['time'], string> = {
   bmo: 'Before the open',
@@ -28,8 +31,6 @@ const SHORT_SLOT: Record<EarningsEvent['time'], string> = {
   amc: 'AMC',
   tbd: 'TBD',
 };
-
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
 
 // "Mon, Oct 27" — the weekday matters more than the year on a one-week list.
 const weekday = (s: string) =>
@@ -158,15 +159,12 @@ const TargetMeter: React.FC<{ h: HotSetup }> = ({ h }) => {
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }} />
       </div>
       <div className="ends">
-        <span className="dn">{fmt(inval)}<em>invalidation</em></span>
-        <span className="tg">{fmt(h.target)}<em>target</em></span>
+        <span className="dn">{usd(inval)}<em>invalidation</em></span>
+        <span className="tg">{usd(h.target)}<em>target</em></span>
       </div>
     </div>
   );
 };
-
-const RSI_BULL = 60;
-const RSI_BEAR = 40;
 
 /** RSI 0-100 with the 40/60 regime bands marked. Lit when it backs the setup. */
 const RsiBar: React.FC<{ rsi: number; dn: boolean }> = ({ rsi, dn }) => {
@@ -191,19 +189,19 @@ const RsiBar: React.FC<{ rsi: number; dn: boolean }> = ({ rsi, dn }) => {
 // ranked last week is fine, asserting last week's stage is not. So the card reads stage,
 // price and RSI live from the ledger, exactly as the earnings cards beside it already do,
 // and only which six setups appear stays weekly.
-function liveView(h: HotSetup, stock?: PatternStock): HotSetup {
-  if (!stock) return h;
-  const same = (s?: { pattern?: string; timeframe?: string; direction?: string }) =>
+function liveView(h: HotSetup, row?: LandingRow): HotSetup {
+  if (!row) return h;
+  const same = (s: LandingRow['main'] | null) =>
     !!s && s.pattern === h.pattern && s.timeframe === h.timeframe && s.direction === h.direction;
   // A featured setup is always one the row shows, since hot_setups only considers main+alt.
-  const live = same(stock) ? stock : same(stock.alt) ? stock.alt : undefined;
+  const live = same(row.main) ? row.main : same(row.alt) ? row.alt : undefined;
   if (!live) return h;
   return {
     ...h,
     stage: live.stage,
-    price: stock.price ?? h.price,
-    priceDate: stock.priceDate ?? h.priceDate,
-    rsi: stock.rsi ?? h.rsi,
+    price: row.price ?? h.price,
+    priceDate: row.priceDate ?? h.priceDate,
+    rsi: row.rsi ?? h.rsi,
     target: live.target ?? h.target,
     invalidation: live.invalidation ?? h.invalidation,
   };
@@ -231,9 +229,9 @@ const HotCard: React.FC<{ h: HotSetup; rank: number; onOpenWatchlist: (ticker: s
       <Sparkline ticker={h.ticker} dn={dn} />
 
       <div className="hot-move">
-        <span className="now num">{fmt(h.price)}</span>
+        <span className="now num">{usd(h.price)}</span>
         <Arrow />
-        <span className="tgt num">{fmt(h.target)}</span>
+        <span className="tgt num">{usd(h.target)}</span>
         <span className={`delta ${dn ? 'dn' : 'up'}`}>{pct(h.price, h.target)}</span>
       </div>
 
@@ -254,7 +252,7 @@ const HotCard: React.FC<{ h: HotSetup; rank: number; onOpenWatchlist: (ticker: s
 
 const EarningsRow: React.FC<{
   e: EarningsEvent;
-  setup?: PatternStock;
+  setup?: LandingRow['main'];
   onOpenWatchlist: (ticker: string) => void;
 }> = ({ e, setup, onOpenWatchlist }) => {
   const st = status(setup ?? null);
@@ -319,32 +317,22 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
   const { weekOf, weekEnd, hot, earnings } = WEEKLY_FEATURE;
   const still = useReducedMotion();
 
-  const setups = useMemo(() => new Map(PATTERN_STOCKS.map(s => [s.ticker, s])), []);
+  const setups = useMemo(() => new Map(LANDING_ROWS.map(r => [r.ticker, r])), []);
 
-  const stats = useMemo(() => {
-    let tracked = 0, confirmed = 0;
-    PATTERN_STOCKS.forEach(s => {
-      tracked += 1 + (s.alt ? 1 : 0);
-      if (s.stage === 'confirmed') confirmed += 1;
-      if (s.alt?.stage === 'confirmed') confirmed += 1;
-    });
-    return { covered, tracked, confirmed, reporting: earnings.length };
-  }, [covered, earnings]);
+  const stats = useMemo(
+    () => ({ covered, ...LEDGER_STATS, reporting: earnings.length }),
+    [covered, earnings],
+  );
 
   // The cards now carry the ledger's prices, so this is the price run's date, not the
   // date the shortlist was chosen. Every entry shares it, so the first one covers them all.
   const pricedOn = hot.map(h => setups.get(h.ticker)?.priceDate).find(Boolean)
     ?? hot.find(h => h.priceDate)?.priceDate;
 
-  const byDay = useMemo(() => {
-    const monday = new Date(weekOf + 'T12:00:00');
-    return [0, 1, 2, 3, 4].map(i => {
-      const d = new Date(monday);
-      d.setDate(d.getDate() + i);
-      const iso = d.toISOString().slice(0, 10);
-      return { iso, evs: earnings.filter(e => e.date === iso) };
-    });
-  }, [earnings, weekOf]);
+  const byDay = useMemo(
+    () => weekDays(weekOf).map(iso => ({ iso, evs: earnings.filter(e => e.date === iso) })),
+    [earnings, weekOf],
+  );
 
   return (
     <div className="pbw lnd">
@@ -434,7 +422,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
                       : (
                         <ul>
                           {evs.map(e => (
-                            <EarningsRow key={e.ticker} e={e} setup={setups.get(e.ticker)}
+                            <EarningsRow key={e.ticker} e={e} setup={setups.get(e.ticker)?.main}
                               onOpenWatchlist={onOpenWatchlist} />
                           ))}
                         </ul>

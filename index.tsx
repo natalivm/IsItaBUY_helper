@@ -1,26 +1,21 @@
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
+import './pwa';
+// Self-hosted fonts (were Google Fonts: a render-blocking request to a third party, five
+// families and fourteen weights). Only the weights the CSS uses; the variable fonts cover
+// their range in one file. JetBrains Mono is gone -- the stock pages' two mono spots use
+// IBM Plex Mono, which the ledger already loads.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import './index.css';
 import App from './App';
-
-// Auto-update the PWA so daily price changes appear without a manual cacheId
-// bump. With registerType:'autoUpdate' the service worker reloads the page once
-// a new build is detected — but the default registration only checks at
-// startup, so an installed/kept-open app would never pick up a new deploy.
-// Poll for new builds hourly and whenever the user refocuses the tab.
-registerSW({
-  immediate: true,
-  onRegisteredSW(_swUrl, registration) {
-    if (!registration) return;
-    const checkForUpdate = () => registration.update();
-    setInterval(checkForUpdate, 60 * 60 * 1000);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') checkForUpdate();
-    });
-  },
-});
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

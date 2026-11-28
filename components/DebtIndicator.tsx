@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { usdMillions } from '../format';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, XCircle, HelpCircle, ChevronDown } from 'lucide-react';
 import { TickerDefinition } from '../types';
@@ -15,11 +16,6 @@ const TIER_ICON: Record<DebtTierKey, React.ComponentType<{ className?: string }>
   RED: AlertTriangle,
 };
 
-const fmt$M = (v: number) => {
-  const abs = Math.abs(v);
-  if (abs >= 1000) return `${v < 0 ? '-' : ''}$${(abs / 1000).toFixed(2)}B`;
-  return `${v < 0 ? '-' : ''}$${abs.toFixed(0)}M`;
-};
 
 const STEP_LABELS: Record<number, string> = {
   1: 'Stopped at Step 1 — Net Cash',
@@ -90,7 +86,7 @@ const DebtIndicator: React.FC<Props> = ({ tickerDef }) => {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Net Debt</span>
                   <span className={cn('text-3xl font-black leading-none', d.netDebt <= 0 ? 'text-emerald-400' : 'text-white')}>
-                    {fmt$M(d.netDebt)}
+                    {usdMillions(d.netDebt)}
                   </span>
                   <span className="text-xs text-slate-500 mt-1">{d.netDebt <= 0 ? 'net cash position' : 'debt exceeds cash'}</span>
                 </div>
@@ -105,7 +101,7 @@ const DebtIndicator: React.FC<Props> = ({ tickerDef }) => {
                   )}>
                     {leverageRatio === null ? 'N/A' : `${leverageRatio.toFixed(2)}×`}
                   </span>
-                  <span className="text-xs text-slate-500 mt-1">{fmt$M(d.ebitda)} EBITDA · threshold 2.0×</span>
+                  <span className="text-xs text-slate-500 mt-1">{usdMillions(d.ebitda)} EBITDA · threshold 2.0×</span>
                 </div>
 
                 <div className="flex flex-col col-span-2">

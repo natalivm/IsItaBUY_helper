@@ -121,7 +121,7 @@ you post has no dot, and a price refresh never adds one — `update_prices.py` t
 
 **The green dot is the counterpart: somebody looked.** `checkedOn: 'YYYY-MM-DD'` on the
 entry records a hand check of that stock's setups against the charts, and
-`components/PatternWatchlist.tsx` shows the dot on `!auto && checkedOn` — nothing else.
+`components/watchlist/LedgerRow.tsx` shows the dot on `!auto && checkedOn` — nothing else.
 **It is not tied to earnings.** It was once, through a `checkedAhead()` helper that only
 showed the dot while `data/earningsCalendar.json` had a future date for the ticker, and
 that was removed: it hid the dot on every stock with no date on file, which is most of
@@ -1418,7 +1418,7 @@ stage still says `forming`, which makes no claim. Nothing broke, so there is no 
 verdict to present as live — only a level to watch, and `--redo-auto` refreshes the
 machine-drawn ones every Friday anyway.
 
-The UI counts them rather than listing them (`shelved` in `components/PatternWatchlist.tsx`,
+The UI counts them rather than listing them (`shelved` in `components/watchlist/Detail.tsx`,
 a muted line under the setup list carrying each `dormantNote` on hover), so a shelved
 reading never vanishes without trace.
 
@@ -1451,7 +1451,7 @@ Nothing is marked automatically. The auto-detected ones are candidates for Frida
 redraw, which replaces their levels where the fresh scan still finds the same pattern. A
 stranded hand-posted setup is stale by RULEBOOK.md's definition, so it is replaceable too
 rather than waiting on a human — that wait is what stranded them. The UI already shows the condition as the **Break undone %** chip
-(`undoneBy()` in `components/PatternWatchlist.tsx`) — what was missing was anything that
+(`undoneBy()` in `components/watchlist/panels.tsx`) — what was missing was anything that
 listed them.
 
 ### Working on the scripts: three traps
@@ -1620,38 +1620,70 @@ shows it. The fault was only ever the label.
 
 `#` is the landing page, and it used to download the whole app — all 95 stock definitions,
 the valuation model, the ledger and the notes drawer, none of which it renders. The routes
-past it are `React.lazy` now, and the first chunk is 462 KB / 140 KB gzipped against 944 KB
-/ 293 KB before.
+past it are `React.lazy`, and the first chunk is **360 KB / 117 KB gzipped** (Nov 28) against
+944 KB / 293 KB at the start and 485 KB / 144 KB before the landing slice below.
 
 | chunk | carries | fetched when |
 |---|---|---|
-| `index` | React, motion, `data/patternWatchlist.ts`, Landing | always |
-| `WhatsNewToast` | the toast | there is an unseen update |
+| `index` | React, motion, Landing, `virtual:landing-ledger` | always |
+| `WhatsNewToast` | the one-line notice | there is an unseen update |
 | `ReleaseNotesPanel` + `utils` | the drawer, `cn`, tailwind-merge | the drawer is first opened |
-| `PatternWatchlist` | the ledger | `#watchlist` |
+| `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
 | `StockPage` | **all 95 stock definitions**, `constants.ts`, the projection service, the detail page | `#TICKER` |
-| `lightweight-charts` | the charting library | a row is first expanded |
+| `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 
-Three rules keep it that way, and breaking any one of them silently puts the stock
-definitions back in the first chunk:
+Four build-time modules in `vite.config.ts` keep it that way:
+
+- **`virtual:stock-catalog`** — one `{ticker, name}` row per file in `stocks/` (~3 KB against
+  555 KB): the landing page's "covered" count, the ledger's company names, the check that
+  `#TICKER` is a real route. Fails the build if a file's `ticker` does not match its filename.
+- **`virtual:landing-ledger`** — per featured stock, its price, RSI and the two setups its
+  row shows, plus the "setups tracked" / "breaks confirmed" stats over every row. Read from
+  the source file, so a row's second setup is there: `split-stored-setups` strips `alt` from
+  the bundled ledger, and the landing page reading that module never matched a featured
+  second-slot setup and counted rows as setups (191 / 166 where the ledger held 365 / 292).
+  Limited to the tickers `data/weeklyFeature.ts` names, which is all the page renders.
+- **`virtual:valuation-groups`** — each covered stock's PRIME / TURBO / WATCH / AVOID group,
+  computed by the real `buildUniverse()` in a throwaway SSR server (the stock files use
+  `import.meta.glob`). The ledger used to download the 340 KB universe after first paint to
+  section its rows.
+- **`split-stored-setups`** — every stock's `alt` and `more` go to `public/setups/TICKER.json`.
+
+Rules that keep the stock definitions out of the first chunk:
 
 - **Nothing reachable from `App.tsx` or `Landing.tsx` may import `constants.ts`, `stocks/`
-  or `services/universe.ts`** — directly or through a helper. `utils.ts` counts: it imports
-  `StockGroup` from constants.
-- **What the list routes need from the stock files is `virtual:stock-catalog`**, one
-  `{ticker, name}` row per file in `stocks/`, served by `stockCatalog()` in `vite.config.ts`
-  (~3 KB against 555 KB). It is the landing page's "covered" count, the ledger's company
-  names, and the check that `#TICKER` is a real route. Nothing else needs it; the detail
-  page has the definitions themselves. The plugin fails the build if a file's `ticker` does
-  not match its filename, which `loadProse()` already depended on silently.
+  or `services/universe.ts`** — directly or through a helper. `utils.ts` counts. Shared
+  pieces that must stay light live in dependency-free modules: `groups.ts` (group names,
+  re-exported by `constants.ts`), `format.ts` (every money, percent and date format),
+  `momentum.ts` (the RSI bands, mirrored in `pattern_watchlist.py` — change them together).
 - **A lazy route must not also be imported statically.** Landing pulling five helpers out of
-  `PatternWatchlist.tsx` was enough for rollup to give up on the split and bundle the whole
-  ledger; those live in `components/setupStatus.tsx` now. Rollup says so when it happens —
-  *"dynamically imported ... but also statically imported"* — and that warning is the signal
-  the split has silently reverted.
+  `PatternWatchlist.tsx` was enough for rollup to give up on the split; those live in
+  `components/setupStatus.tsx`. Rollup says *"dynamically imported ... but also statically
+  imported"* when it happens, and that warning is the signal the split has reverted.
 
-Check it with `npx vite build` and look at `index-*.js`, or load the page and watch which
-`.js` the network panel fetches.
+Check it with `npx vite build` and look at `index-*.js`.
+
+### Site layout, tests and lint (Nov 28)
+
+- **The ledger** is `components/PatternWatchlist.tsx` (the page: filters, search, sort,
+  groups) and `components/watchlist/` — `LedgerRow`, `Detail` (the expanded row's setup list),
+  `panels` (one setup's heading, rail, chart and rules), `PricesRules` (the dialog),
+  `marketClock`, `icons`. A row toggles on a click anywhere, but its accessible control is
+  the chevron button carrying `aria-expanded`: the row used to be a `div role="button"` with
+  real buttons inside it. On a phone a row is a card — ticker and status, then Target and
+  Invalidation captioned, then the pattern line — instead of a page that scrolled sideways.
+- **Colour tokens** are in `components/tokens.css` under `.pbw` (list routes) and
+  `.pbw-vars` (a chart embedded elsewhere — the stock page uses `SetupChart` for its price
+  chart; the TradingView widget is gone). `SetupChart` takes `price`, the ledger close, for
+  its "Now" line: candle files can lag the ledger.
+- **Updates** wait for the reader: `registerType: 'prompt'` and `pwa.ts` show "New prices
+  are available — Refresh" instead of reloading the page under someone reading it.
+- **Fonts** are self-hosted (`@fontsource*`, imported in `index.tsx`): Inter and Archivo as
+  variable fonts, IBM Plex Sans / Mono at the weights the CSS uses. No Google Fonts request.
+- **`npm test`** runs Vitest on `tests/` (formatters, RSI bands, the rating thresholds and
+  `classifyStock`, setup status). **`npm run lint`** is `tsc --noEmit` and ESLint with the
+  React hooks rules only. `.github/workflows/ci.yml` runs both and a build on every push;
+  it does not gate the deploy.
 
 **`npm run lint` only became real with `@types/react`.** It was missing, so `tsc --noEmit`
 treated every JSX element as `any` and checked no component props at all — a bogus prop on
@@ -1971,7 +2003,7 @@ The "Blended Value" / "5Y Prob-Weighted CAGR" use each stock's own `prob: [bear,
 
 ## Burry SBC Indicator
 
-Each stock can carry an optional `burry` block in its `defineStock` call. When present, the home-page row gets a colored `B X%` badge, the detail page renders a full `BurryIndicator` panel + `Burry-Adjusted Read` callout in the verdict, The model verdict itself is **never** affected — Burry data is parallel/display-only.
+Each stock can carry an optional `burry` block in its `defineStock` call. When present, the detail page renders a full `BurryIndicator` panel + `Burry-Adjusted Read` callout in the verdict, The model verdict itself is **never** affected — Burry data is parallel/display-only.
 
 ### Schema
 
@@ -1988,7 +2020,7 @@ burry: {
 }
 ```
 
-### Tier thresholds (must match across BurryBadge + BurryIndicator)
+### Tier thresholds (must match across `services/burryTier.ts` + BurryIndicator)
 
 | Tier | Overstatement % | Coefficient (1 − pct/100) | Color |
 |---|---|---|---|
