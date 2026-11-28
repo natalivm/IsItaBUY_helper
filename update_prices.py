@@ -41,6 +41,7 @@ from datetime import datetime, timedelta
 import pattern_detect
 import pattern_lines
 import pattern_watchlist
+import price_profile
 
 STOCKS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stocks")
 HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "price_history.json")
@@ -1085,6 +1086,16 @@ def main():
             shelved, woken = pattern_watchlist.shelve_dormant(apply=True)
             if shelved or woken:
                 print(f"Shelved {len(shelved)} setup(s), woke {len(woken)}.")
+            # Record the profile stop on every confirmed setup that has none. It was a manual
+            # step, and the Friday redraw drops it like any field the detector does not
+            # write, so it existed only on setups older than the last hand run: on Nov 28,
+            # 372 confirmed setups had none. slot_score, stop_fault and the 💀 report all
+            # read it, so a stock was judged on its stop or not depending on when its setup
+            # was drawn. Write-once and 0.3s; placed before the dedupe and reslot that rank
+            # on it, and after the redraw so a Friday's new setups get theirs the same night.
+            stops, _ = price_profile.write_stops(apply=True, verbose=False)
+            if stops:
+                print(f"Recorded {len(stops)} profile stop(s).")
             swapped, dupes = pattern_watchlist.dedupe_setups(apply=True)
             # Then hand the two visible slots to the best setups on each stock. After the
             # dedupe, so it is choosing between distinct readings rather than copies.

@@ -1,0 +1,561 @@
+{
+ "generated": "2026-11-28",
+ "note": "Verbatim source of every stored setup on a hand-posted stock, taken before a re-scan. `auto: false` entries are the hand-written ones.",
+ "stocks": {
+  "AMKR": {
+   "keyLevel": "{\n      price: 40.19,\n      text: \"$40.19 confirms the falling wedge: target $46.30 against a $35.10 stop, 1.7x, and that close lands on or after Monday's print. Stretched, watched, not yet turned.\",\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-12\",\nsignal: 60.45,\nconfirm: 42.66,\ninvalidation: 83.09,\nprofileStop: 56.44,\ntarget: 16.48,\nlines: [\n      { from: [\"2025-04-28\", 18.37], to: [\"2026-11-02\", 123.23] },\n      { from: [\"2025-04-28\", -25.75], to: [\"2026-11-02\", 79.11] },\n    ],\nsignalRule: \"a completed weekly close below $60.45; a close back inside cancels it.\",\nconfirmRule: \"a later completed weekly close below $42.66, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close back inside the broken boundary, above $75.96.\",\nnote: \"The wide rising channel off the 2025 lows, broken down and confirmed on the week of Oct 12 with a weekly close below $42.66. The channel is wide, so the measured move is an aggressive $16.48 and the $75.96 invalidation sits 93% overhead \u2014 a level nothing will trade against. The direction is the evidence here; neither number is a stop. Levels taken from the source tool Oct 25. The drawing now starts at the week of Jun 15 rather than Apr 2025 \u2014 the same two lines over a shorter span, holding the June high touches and the Jul 13 low touch. Extended back to 2025 the lower boundary reached -$25.75, a price nothing could have traded against; no level moved. UNRESOLVED, Nov 7: the source tool's list also shows a weekly Ascending Channel as \\\"up, measured move reached\\\", which reads as a contradiction of this downward call and probably is not one. AMKR ran $14.03 (Apr 2025) to $96.68 (Jun 2026), so an ascending channel breaking UP and reaching its objective during that run is a COMPLETED call, while this one is the live break the other way \\u2014 confirmed on the week of Oct 12, which closed $41.82 against the $42.66 level. If that reading is right, the completed one is a training label we do not hold: data/completedCalls.json has no AMKR row at all. Its panel would settle both questions; until then nothing here is changed.\",",
+   "name": "Amkor Technology, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "more[0]",
+     "text": "{\n        pattern: \"Falling Wedge\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        prevStage: \"confirmed\",\n        updateDate: \"2026-11-05\",\n        updateNote: \"Closed back past invalidation $35.1 (Nov 5).\",\n        stageDate: \"2026-10-28\",\n        signal: 36.37,\n        confirm: 40.07,\n        invalidation: 15.5,\n        breakInvalidation: 31.99,\n        target: 43.77,\n        lines: [\n          { from: [\"2026-10-01\", 59.08], to: [\"2026-11-04\", 28.8] },\n          { from: [\"2026-10-01\", 51.68], to: [\"2026-11-04\", 29.97] },\n        ],\n        signalRule: \"a completed daily close above $38.89; a close back inside cancels it.\",\n        confirmRule: \"a later completed daily close above $40.19, beyond the signal candle's high.\",\n        failRule: \"A completed daily close below $25.53, back inside the wedge. The level moves with the wedge line for 7 more candles, then stays put.\",\n        note: \"Source tool, Nov 7 2026. Formed Oct 27 on a daily close above $36.37, confirmed Oct 28 above $40.07 beyond the high of the candle that formed it. Measured move three-quarters done. No retest yet: price ran past halfway first, and a pullback to the wedge line ($26.27 now) closing between $25.53 and $42.21 is still the second entry, 7 candles left.\",\n      }"
+    },
+    {
+     "auto": false,
+     "label": "more[1]",
+     "text": "{\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        stageDate: \"2026-09-21\",\n        signal: 47.74,\n        confirm: 50.42,\n        invalidation: 16.87,\n        breakInvalidation: 47.11,\n        target: 59.78,\n        lines: [\n          { from: [\"2026-08-17\", 62.23], to: [\"2026-11-04\", 26.95] },\n          { from: [\"2026-08-17\", 50.19], to: [\"2026-11-04\", 14.91] },\n        ],\n        note: \"The daily descending channel, confirmed up on Sep 21 with a daily close above $50.42. Price fell back to $39.30, below the break, but the boundary it broke now sits at $31.99 and has not been closed back inside. Target $59.78. Levels taken from the source tool Oct 25.\",\n      }"
+    }
+   ]
+  },
+  "AMZN": {
+   "keyLevel": "{\n      price: 235.96,\n      text: \"$235.96 is the Nov 25 low both hammers stand on: a close below it ends the bounce. A weekly close above $262.48 confirms the weekly hammer toward $289.\",\n    }",
+   "main": "pattern: \"Hammer\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-11-27\",\nconfirm: 246.56,\ninvalidation: 235.96,\ntarget: 257.16,\nconfirmRule: \"a completed daily close above $246.56, the hammer's high. Nov 27 closed $254.12.\",\nfailRule: \"a completed daily close below $235.96, the hammer's low, then a follow-through close below that candle's low.\",\nnote: \"Nov 25's daily hammer after the slide from $274: opened $243.13, dipped to $235.96 and closed $244.43, a lower wick 5.5x the body. Confirm, stop and the $257.16 target (high plus range) reproduce the source tool to the cent off our candles. A candle projects a candle-sized move, and 1.2% of it is left.\",",
+   "name": "Amazon.com Inc",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Hammer\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"forming\",\n      stageDate: \"2026-11-23\",\n      confirm: 262.48,\n      invalidation: 235.96,\n      target: 289,\n      confirmRule: \"a completed weekly close above $262.48, the hammer week's high.\",\n      failRule: \"a completed weekly close below $235.96, the hammer week's low, then a follow-through close below that candle's low.\",\n      note: \"The week of Nov 23 as a hammer: opened $260.26, fell to $235.96 on Nov 25 and closed $254.12, a lower wick 3x the body. Same low as the daily hammer, so both fail at $235.96; this one needs a weekly close above $262.48 and projects $289.00. Reproduced off our weekly candles to the cent.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        stageDate: \"2026-10-06\",\n        signal: 251.0,\n        confirm: 253.56,\n        invalidation: 222.92,\n        breakInvalidation: 249.56,\n        target: 323.85,\n        lines: [\n          { from: [\"2026-04-28\", 329.48], to: [\"2026-11-27\", 222.92] },\n          { from: [\"2026-04-28\", 256.63], to: [\"2026-11-27\", 150.07] },\n        ],\n        note: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close above $253.56 on Oct 6.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Rising Wedge\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-10-26\",\n        signal: 249.3,\n        confirm: 246.45,\n        invalidation: 302.5,\n        breakInvalidation: 298.68,\n        profileStop: 263.49,\n        target: 182.74,\n        lines: [\n          { from: [\"2025-07-28\", 236.53], to: [\"2026-11-23\", 302.5] },\n          { from: [\"2025-07-28\", 151.84], to: [\"2026-11-23\", 256.91] },\n        ],\n        note: \"Auto-detected rising wedge on the weekly chart. The break was confirmed with a weekly close below $246.45 on Oct 26.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        agree: {\"n\": 2, \"lo\": 194.88, \"hi\": 201.49, \"with\": [\"Daily ascending channel\"]},\n        stageDate: \"2026-09-21\",\n        signal: 260.26,\n        confirm: 251.93,\n        invalidation: 286.92,\n        breakInvalidation: 266.92,\n        target: 194.88,\n        lines: [\n          { from: [\"2025-12-01\", 238.97], to: [\"2026-11-23\", 352.3] },\n          { from: [\"2025-12-01\", 173.59], to: [\"2026-11-23\", 286.92] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. The break was confirmed with a weekly close below $251.93 on Sep 21.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[3]",
+     "text": "{\n        auto: true,\n        pattern: \"Rising Wedge\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-20\",\n        signal: 258.22,\n        confirm: 256.75,\n        invalidation: 299.95,\n        breakInvalidation: 299.09,\n        target: 205.36,\n        lines: [\n          { from: [\"2026-05-14\", 270.78], to: [\"2026-11-27\", 299.95] },\n          { from: [\"2026-05-14\", 205.72], to: [\"2026-11-27\", 260.22] },\n        ],\n        note: \"Auto-detected rising wedge on the daily chart. The break was confirmed with a daily close below $256.75 on Nov 20.\",\n      }"
+    }
+   ]
+  },
+  "ANET": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 202.84,\nconfirm: 176.77,\ninvalidation: 217.97,\nbreakInvalidation: 217.97,\ntarget: 145.07,\nlines: [\n      { from: [\"2026-07-27\", 214.61], to: [\"2026-11-02\", 218.53] },\n      { from: [\"2026-07-27\", 156.84], to: [\"2026-11-02\", 215.38] },\n    ],\nfailRule: \"a completed weekly close above $217.97, then a follow-through close above that candle's high.\",\nnote: \"The weekly rising wedge that carried price up from the spring has broken down. A weekly close below $202.84 gave the signal and the week of Oct 19 confirmed below $176.77, beyond that signal week's low. Daily RSI at 34 is behind the move. The measured move points to $145.07.\",",
+   "name": "Arista Networks",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Rising Wedge\",\n      timeframe: \"monthly\",\n      direction: \"down\",\n      stage: \"forming\",\n      flag: \"Monthly close pending\",\n      signal: 151.05,\n      invalidation: 194.66,\n      target: 60.4,\n      lines: [\n        { from: [\"2025-04-01\", 150.08], to: [\"2026-11-01\", 197.14] },\n        { from: [\"2025-04-01\", 59.43], to: [\"2026-11-01\", 156.14] },\n      ],\n      failRule: \"a completed monthly close above $194.66, then a follow-through close above that candle's high.\",\n      note: \"The same multi-year advance read as a wedge on the monthly chart. No break yet: a monthly close below $151.05 would start a downside signal, and the measured move off the wedge's mouth points all the way to $60.40.\",\n    }"
+    },
+    {
+     "auto": false,
+     "label": "more[0]",
+     "text": "{\n        pattern: \"Ascending Channel\",\n        timeframe: \"monthly\",\n        direction: \"both\",\n        stage: \"forming\",\n        dormant: true,\n        dormantSince: \"2026-11-24\",\n        dormantNote: \"Shelved 2026-11-24: nothing has broken and the nearest trigger is 17% away, so there is no break to watch for yet. It comes back when price is within 10% of it.\",\n        flag: \"Monthly close pending\",\n        breakUp: 208.1,\n        breakDown: 123.31,\n        goalUp: 292.89,\n        goalDown: 38.52,\n        lines: [\n          { from: [\"2025-01-01\", 133.57], to: [\"2026-11-01\", 211.65] },\n          { from: [\"2025-01-01\", 48.78], to: [\"2026-11-01\", 126.86] },\n        ],\n        note: \"The long rising channel on the monthly chart, still intact \u2014 the October fall has pulled price back inside it rather than through it. No break yet: a monthly close above $204.55 or below $119.76 would start a signal, carrying to $289.34 up or $34.97 down.\",\n      }"
+    }
+   ]
+  },
+  "APH": {
+   "keyLevel": "{\n      price: 70.7,\n      text: \"Hold $70.70 and the weekly channel is intact with $97.35 in play. Lose it on a weekly close and the broken wedge's $50.95 and the channel agree for the first time.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 80.91,\nconfirm: 78.37,\ninvalidation: 90.03,\nbreakInvalidation: 90.03,\ntarget: 50.95,\nlines: [\n      { from: [\"2026-05-18\", 88.97], to: [\"2026-11-02\", 90.12] },\n      { from: [\"2026-05-18\", 59.01], to: [\"2026-11-02\", 84.04] },\n    ],\nsignalRule: \"a completed weekly close below $80.91; a close back inside cancels it.\",\nconfirmRule: \"a later completed weekly close below $78.37, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close above $90.03, then a follow-through close above that candle's high.\",\nnote: \"A rising wedge with the flat roof section 3 allows: the upper line has barely moved since June, sitting at $90.03, while the floor climbed from $59.01 in May. It broke the way that shape usually does \u2014 the week of Oct 12 closed at $79.35 below the line at $80.91, and Oct 19 confirmed at $74.09, under that week's $78.37 low. Daily RSI is 32. The measured move takes the wedge's width where it started, $29.96, off the signal: $50.95. That is a long way down, which is why the alt below matters \u2014 this wedge sits inside a much larger channel whose floor has not gone.\",",
+   "name": "Amphenol Corp",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"daily\",\n      direction: \"both\",\n      stage: \"forming\",\n      breakUp: 82.79,\n      breakDown: 68.9,\n      goalUp: 96.68,\n      goalDown: 55.02,\n      lines: [\n        { from: [\"2026-08-20\", 90.3], to: [\"2026-11-27\", 82.79] },\n        { from: [\"2026-08-20\", 76.41], to: [\"2026-11-27\", 68.9] },\n      ],\n      note: \"Auto-detected descending channel on the daily chart. No break yet: a daily close above $82.79 or below $68.90 would start a signal.\",\n    }"
+    }
+   ]
+  },
+  "ASTS": {
+   "keyLevel": "{\n      price: 36.08,\n      text: \"$36.08 is the only price under $42 buyers have defended \u2014 one weekly low from Sep 2025, never a closing zone. The $30.39 target sits below it, so the break has to clear that shelf first.\"\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-12\",\nsignal: 50.08,\nconfirm: 47.57,\ninvalidation: 61.21,\nbreakInvalidation: 59.02,\nprofileStop: 64.47,\ntarget: 19.22,\nlines: [\n      { from: [\"2026-06-29\", 91.82], to: [\"2026-10-19\", 98.82] },\n      { from: [\"2026-06-29\", 52.45], to: [\"2026-10-19\", 59.46] },\n    ],\nsignalRule: \"a completed weekly close below $50.08; a close back inside cancels it.\",\nconfirmRule: \"a later completed weekly close below $47.57, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close back inside the broken boundary, above $59.46.\",\nnote: \"The weekly version of the same collapse: the rising channel from the June low lost its floor, confirming below $47.57 in the week of Oct 12. It points the same way as the daily channel, which is the agreement worth having here. The $19.22 measured move is the channel's full width projected down and should be read as a direction rather than a price \u2014 the channel is wide enough that the number is not worth much on its own.\",",
+   "name": "AST SpaceMobile",
+   "setups": []
+  },
+  "CCJ": {
+   "keyLevel": "{\n      price: 75.43,\n      text: \"$73.12 is the channel's target and $75.43 where the forming wedge dies \u2014 $2.31 apart, so the two live readings cannot both pay. That gap is the only tight stop here.\"\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-09-28\",\nsignal: 89.18,\nconfirm: 87.79,\ninvalidation: 94.92,\nbreakInvalidation: 89.92,\nprofileStop: 89.1,\ntarget: 18.99,\nlines: [\n      { from: [\"2025-04-07\", 105.28], to: [\"2026-11-02\", 163.77] },\n      { from: [\"2025-04-07\", 35.0], to: [\"2026-11-02\", 93.49] },\n    ],\nsignalRule: \"a completed weekly close below $89.18.\",\nconfirmRule: \"a later completed weekly close below $87.79, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close back inside the broken boundary, above $92.02.\",\nnote: \"The same break on the weekly chart, and it verifies the same way: the week of Sep 21 closed $88.07 under the $89.18 line with a $87.79 low, and Sep 28 closed $85.18 beneath it. Read the $18.99 target as what a channel this long projects, not as a forecast \u2014 it is 76% below here. The number to use is $92.02: a weekly close back above it ends this and the daily break with it.\",",
+   "name": "Cameco Corporation",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"daily\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-11-02\",\n      signal: 78.76,\n      confirm: 73.89,\n      invalidation: 77.6, breakInvalidation: 78.7, profileStop: 89.93,\n      target: 42.14,\n      lines: [\n        { from: [\"2026-04-17\", 123.69], to: [\"2026-11-27\", 114.22] },\n        { from: [\"2026-04-17\", 87.07], to: [\"2026-11-27\", 77.6] },\n      ],\n      note: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close below $73.89 on Nov 2.\",\n    }"
+    }
+   ]
+  },
+  "COHR": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"forming\",\nsignal: 302.79,\ninvalidation: 128.72,\ntarget: 515.89,\nlines: [\n      { from: [\"2026-04-27\", 504.09], to: [\"2026-11-02\", 286.7] },\n      { from: [\"2026-04-27\", 291.0], to: [\"2026-11-02\", 144.95] },\n    ],\nfailRule: \"a completed weekly close below $155.77, then a follow-through close below that candle's low.\",\nnote: \"A tall falling wedge on the weekly chart, running down from the spring high. Price sits near the lower line at $209.29 with no break yet: a weekly close above $302.79 would start an upside signal, and the wedge's mouth projects all the way to $515.89.\",",
+   "name": "Coherent Corp.",
+   "setups": []
+  },
+  "COIN": {
+   "keyLevel": "{\n      price: 139.11,\n      text: \"$139.11 is the low the base is built on: four higher lows since, the range contracting 39% to 29%. Not a trend until September's $208 goes, and Oct 29 decides it.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"daily\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-11-06\",\nsignal: 157.05,\nconfirm: 136.89,\ninvalidation: 206.79,\nprofileStop: 151.78,\ntarget: 90.95,\nlines: [\n      { from: [\"2026-04-22\", 211.97], to: [\"2026-11-20\", 206.79] },\n      { from: [\"2026-04-22\", 130.04], to: [\"2026-11-20\", 160.09] },\n    ],\nnote: \"Auto-detected rising wedge on the daily chart. The break was confirmed with a daily close below $136.89 on Nov 6.\",",
+   "name": "Coinbase Global, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Descending Channel\",\n      timeframe: \"daily\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-11-16\",\n      signal: 129.05,\n      confirm: 125.38,\n      invalidation: 128.45, breakInvalidation: 128.93, profileStop: 152.61,\n      target: 63.28,\n      lines: [\n        { from: [\"2026-04-22\", 211.97], to: [\"2026-11-20\", 194.22] },\n        { from: [\"2026-04-22\", 146.2], to: [\"2026-11-20\", 128.45] },\n      ],\n      note: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close below $125.38 on Nov 16.\",\n    }"
+    },
+    {
+     "auto": false,
+     "label": "more[0]",
+     "text": "{\n        pattern: \"Descending Channel\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-09\",\n        signal: 143.08,\n        confirm: 131.55,\n        invalidation: 142.55, breakInvalidation: 142.82, profileStop: 208.13,\n        target: 79.43,\n        lines: [\n          { from: [\"2026-02-23\", 216.35], to: [\"2026-11-16\", 206.19] },\n          { from: [\"2026-02-23\", 152.7], to: [\"2026-11-16\", 142.55] },\n        ],\n        note: \"Auto-detected descending channel on the weekly chart. The break was confirmed with a weekly close below $131.55 on Nov 9.\",\n      }"
+    },
+    {
+     "auto": false,
+     "label": "more[1]",
+     "text": "{\n        pattern: \"Falling Wedge\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"atRisk\",\n        prevStage: \"confirmed\",\n        updateDate: \"2026-11-27\",\n        updateNote: \"Closed back past invalidation $121.68 (Nov 27).\",\n        stageDate: \"2026-09-14\",\n        signal: 147.36,\n        confirm: 191.36,\n        invalidation: 122.48,\n        target: 216.28,\n        lines: [\n          { from: [\"2025-12-08\", 284.74], to: [\"2026-11-16\", 97.75] },\n          { from: [\"2025-12-08\", 161.45], to: [\"2026-11-16\", 122.48] },\n        ],\n        note: \"Auto-detected falling wedge on the weekly chart. The break was confirmed with a weekly close above $191.36 on Sep 14.\",\n      }"
+    },
+    {
+     "auto": false,
+     "label": "more[2]",
+     "text": "{\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 145.68,\n        breakDown: 91.43,\n        goalUp: 199.92,\n        goalDown: 37.19,\n        lines: [\n          { from: [\"2026-08-28\", 230.3], to: [\"2026-11-20\", 151.05] },\n          { from: [\"2026-08-28\", 176.06], to: [\"2026-11-20\", 96.8] },\n        ],\n        note: \"Auto-detected descending channel on the daily chart. No break yet: a daily close above $151.05 or below $96.80 would start a signal.\",\n      }"
+    }
+   ]
+  },
+  "D": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-10-30\",\nsignal: 63.92,\nconfirm: 65.66,\ninvalidation: 59.21,\nbreakInvalidation: 59.06,\ntarget: 75.49,\nlines: [\n      { from: [\"2026-05-04\", 79.47], to: [\"2026-10-19\", 63.92] },\n      { from: [\"2026-05-04\", 61.04], to: [\"2026-10-19\", 59.21] },\n    ],\nsignalRule: \"a completed weekly close above $63.92; a close back inside cancels it.\",\nconfirmRule: \"a later completed weekly close above $65.66, beyond the signal candle's high.\",\nfailRule: \"a completed weekly close below $59.21, then a follow-through close below that candle's low.\",\nnote: \"Redrawn on current candles rather than kept at the source tool's June levels. Theirs confirmed above $68.97 on Jun 22 and then came undone \u2014 price fell to $59.44 by Oct 1 \u2014 so its trigger sits 5.8% above spot and has already failed once. This one signalled in the week of Oct 19, which closed $65.20 above the falling boundary at $63.92, and confirms on a weekly close above that week's $65.66 high: 0.7% away, and the weekly confirmation of the same move the daily channel already broke. Target $75.49.\",",
+   "name": "Dominion Energy, Inc.",
+   "setups": []
+  },
+  "DASH": {
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-09-28\",\nsignal: 193.49,\nconfirm: 192.35,\ninvalidation: 227.98,\nbreakInvalidation: 200.69,\ntarget: 138.30,\nlines: [\n      { from: [\"2026-06-08\", 201.3], to: [\"2026-11-02\", 272.95] },\n      { from: [\"2026-06-08\", 146.11], to: [\"2026-11-02\", 217.75] },\n    ],\nsignalRule: \"a completed weekly close below $193.49, the channel's lower boundary. The week of Sep 14 closed $192.94.\",\nconfirmRule: \"a later completed weekly close below $192.35, beyond the low of the week that signalled. The week of Sep 28 closed $189.15.\",\nfailRule: \"a completed weekly close above $202.40, back inside the channel, just over the line where it was retested.\",\nnote: \"The bearish reading this row was missing, imported from the source tool and reproduced to the cent off our own weekly candles: the signal week (Sep 14) closed $192.94 below $193.49, its low is $192.35 \\u2014 which is the confirm, exactly as PATTERN_RULES has it \\u2014 the retest week (Sep 21) printed the $200.59 high and the $193.36 close the tool quotes, and the week of Sep 28 confirmed at $189.15. The measured move carries to $138.30, 28.1% below the confirm. It is also the setup closest to dying on this stock: $202.40 is 1.9% over spot.\",",
+   "name": "DoorDash, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Falling Wedge\",\n      timeframe: \"daily\",\n      direction: \"up\",\n      stage: \"confirmed\",\n      stageDate: \"2026-10-09\",\n      signal: 192.46,\n      confirm: 194.03,\n      invalidation: 147.15,\n      breakInvalidation: 170.35,\n      target: 248.22,\n      lines: [\n        { from: [\"2026-08-11\", 262.02], to: [\"2026-11-04\", 155.0] },\n        { from: [\"2026-08-11\", 206.25], to: [\"2026-11-04\", 159.59] },\n      ],\n      failRule: \"a completed daily close below $161.80, then a follow-through close below that candle's low.\",\n      note: \"A daily falling wedge that broke up on Oct 9 and confirmed above $194.03. Price has drifted back to $179.38 since, well under the confirmation level but a long way above the $161.80 invalidation on the wedge's lower line.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        stageDate: \"2026-08-24\",\n        signal: 220.25,\n        confirm: 225.95,\n        invalidation: 136.14, breakInvalidation: 141.28, profileStop: 153.37,\n        target: 322.18,\n        lines: [\n          { from: [\"2025-04-21\", 294.23], to: [\"2026-11-23\", 205.23] },\n          { from: [\"2025-04-21\", 168.95], to: [\"2026-11-23\", 136.14] },\n        ],\n        note: \"Auto-detected falling wedge on the weekly chart. The break was confirmed with a weekly close above $225.95 on Aug 24.\",\n      }"
+    }
+   ]
+  },
+  "DUK": {
+   "keyLevel": "{ price: 125.48, text: \"$125.48 is the bald candle's confirm and the first bullish trigger. $121.80 is the monthly channel's boundary \u2014 a monthly close above it retires the short.\" }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"monthly\",\ndirection: \"down\",\nstage: \"atRisk\",\nstageDate: \"2026-10-23\",\nflag: \"Monthly close pending\",\nsignal: 120.22,\nconfirm: 119.04,\ninvalidation: 121.8,\ntarget: 101.99,\nlines: [\n      { from: [\"2025-01-01\", 123.42], to: [\"2026-11-01\", 140.82] },\n      { from: [\"2025-01-01\", 105.2], to: [\"2026-11-01\", 122.6] },\n    ],\nfailRule: \"A completed monthly close back inside the broken boundary, above $121.80.\",\nnote: \"The long monthly rising channel. It broke down \u2014 a monthly close below $120.22 signalled and a later close below $119.04 confirmed, beyond that candle's low \u2014 and price has since come back up inside the broken boundary at $121.80. The monthly candle is still open, so the failure is not confirmed: a completed monthly close above $121.80 ends the short, and until then the $101.99 measured move is still nominally live.\",",
+   "name": "Duke Energy Corporation",
+   "setups": []
+  },
+  "DUOL": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"atRisk\",\nprevStage: \"confirmed\",\nupdateDate: \"2026-11-27\",\nupdateNote: \"Closed back past invalidation $147.84 (Nov 27).\",\nstageDate: \"2026-10-26\",\nconfirm: 135.42,\nsignal: 142.92,\ninvalidation: 147.84,\nbreakInvalidation: 158.95,\ntarget: 113.29,\nfailRule: \"a completed weekly close above $147.84, back inside the wedge, just over the line where it was retested.\",\nconfirmRule: \"a later completed weekly close below $135.42, beyond the low of the week that signalled.\",\nsignalRule: \"a completed weekly close below $142.92, the wedge's lower line.\",\nlines: [\n      { from: [\"2026-05-25\", 133.31], to: [\"2026-11-02\", 160.12] },\n      { from: [\"2026-05-25\", 103.68], to: [\"2026-11-02\", 148.81] },\n    ],\nnote: \"The weekly rising wedge, re-imported from the source tool and reproduced to the cent off our own weekly candles: formed on the week of Oct 12 closing $141.76 below $142.92, confirm $135.42 is that same week's LOW, the retest week (Oct 19) printed the $146.00 high and $143.04 close the tool quotes, and the week of Oct 26 confirmed at $131.59. Earnings then gapped the stock from $128.00 to a $175.56 high on Nov 4, leaving price 9.1% above the $147.84 invalidation with the week of Nov 2 still open. The $113.29 target stands only if that week closes back under the line.\",",
+   "name": "Duolingo",
+   "setups": [
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Rising Wedge\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-09-28\",\n        signal: 146.82,\n        confirm: 142.17,\n        invalidation: 194.75, breakInvalidation: 167.88, profileStop: 147.93,\n        target: 116.42,\n        lines: [\n          { from: [\"2026-07-10\", 133.5], to: [\"2026-11-27\", 194.75] },\n          { from: [\"2026-07-10\", 93.13], to: [\"2026-11-27\", 190.57] },\n        ],\n        note: \"Auto-detected rising wedge on the daily chart. The break was confirmed with a daily close below $142.17 on Sep 28.\",\n      }"
+    }
+   ]
+  },
+  "ENVA": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-02-23\",\nsignal: 161.62,\nconfirm: 145.08,\ninvalidation: 304.81,\nbreakInvalidation: 198.27,\nprofileStop: 162.49,\ntarget: 119.67,\nlines: [\n      { from: [\"2025-09-01\", 124.29], to: [\"2026-11-02\", 304.81] },\n      { from: [\"2025-09-01\", 82.34], to: [\"2026-11-02\", 292.61] },\n    ],\nsignalRule: \"a completed weekly close below $161.62.\",\nconfirmRule: \"a later completed weekly close below $145.08, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close above $298.89, then a follow-through close above that candle's high.\",\nnote: \"The year-long advance ran inside a rising wedge and broke the lower line in February, confirming below $145.08. Price then rallied all the way to the high $200s before rolling over again, so the break is long in the tooth \u2014 the $119.67 measured move stands, but invalidation sits far above at $298.89.\",",
+   "name": "Enova International",
+   "setups": [
+    {
+     "auto": false,
+     "label": "more[0]",
+     "text": "{\n        pattern: \"Bullish Bald Candle\",\n        timeframe: \"monthly\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        dormant: true,\n        dormantSince: \"2026-10-30\",\n        dormantNote: \"Shelved 2026-10-30: confirmed 2026-07-01, 121 days ago, and price has gone 28% back past the $242.93 break while the stock trends down. Still valid \u2014 it wakes on a close back past the break.\",\n        stageDate: \"2026-07-01\",\n        flag: \"Monthly close pending\",\n        confirm: 242.93,\n        invalidation: 158.38,\n        profileStop: 159.01,\n        target: 327.48,\n        confirmRule: \"a completed monthly close above $242.93.\",\n        failRule: \"a completed monthly close below $158.38.\",\n        note: \"A monthly candle that opened at its low and closed at its high, no wick either end. It needs a monthly close above $242.93 to stay confirmed; price is well below that now and only just above the $158.38 invalidation.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"forming\",\n        signal: 173.9,\n        invalidation: 159.2,\n        target: 195.52,\n        lines: [\n          { from: [\"2026-09-15\", 189.47], to: [\"2026-11-27\", 173.9] },\n          { from: [\"2026-09-15\", 167.85], to: [\"2026-11-27\", 159.2] },\n        ],\n        note: \"Auto-detected falling wedge on the daily chart. No break yet.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-09\",\n        signal: 178.93,\n        confirm: 171.03,\n        invalidation: 187.85,\n        breakInvalidation: 180.12,\n        profileStop: 262.58,\n        target: 58.53,\n        lines: [\n          { from: [\"2026-07-01\", 246.38], to: [\"2026-11-27\", 308.24] },\n          { from: [\"2026-07-01\", 125.99], to: [\"2026-11-27\", 187.85] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $171.03 on Nov 9.\",\n      }"
+    }
+   ]
+  },
+  "GEV": {
+   "keyLevel": "{\n      price: 871.16,\n      text: \"One candle confirmed three setups, which is why the downside targets cluster at $647-683. A weekly close back above $969.11 is what breaks the agreement.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 965.41,\nconfirm: 871.16,\ninvalidation: 1215.02,\nbreakInvalidation: 1215.02,\nprofileStop: 893.56,\ntarget: 568.09,\nlines: [\n      { from: [\"2026-03-09\", 1174.32], to: [\"2026-11-02\", 1217.56] },\n      { from: [\"2026-03-09\", 777.0], to: [\"2026-11-02\", 983.64] },\n    ],\nsignalRule: \"a completed weekly close below $965.41; a close back inside cancels it.\",\nconfirmRule: \"a later completed weekly close below $871.16, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close above $1,215.02, then a follow-through close above that candle's high.\",\nnote: \"The same break read as a wedge: a floor climbing from the March low at $777.00 under a roof that barely moved between April and July, broken on the same Oct 12 candle at $965.41 and confirmed the same way below $871.16. Its width where it started is $397.32, which puts the measured move at $568.09 \u2014 the lowest of the three readings on this stock, and the one to weigh least, because the invalidation that comes with it sits at $1,215.02, 49% overhead and no use as a stop.\",",
+   "name": "GE Vernova Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Head & Shoulders\",\n      timeframe: \"weekly\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-10-19\",\n      signal: 963.16,\n      confirm: 871.16,\n      invalidation: 969.11,\n      profileStop: 893.56,\n      target: 647.04,\n      lines: [\n        { from: [\"2025-08-18\", 607.07], to: [\"2026-11-02\", 981.99] },\n      ],\n      signalRule: \"a completed weekly close below $963.16; a close back inside cancels it.\",\n      confirmRule: \"a later completed weekly close below $871.16, beyond the signal candle's low.\",\n      failRule: \"a completed weekly close above $969.11, then a follow-through close above that candle's high.\",\n      note: \"Shoulders either side of the $1,195.94 head in the week of Jul 6, with the neckline running through the two troughs between them \u2014 the Jun 8 and Jul 27 lows at $856.01 and $897.68. The week of Oct 12 closed at $921.20 below that line at $963.16, and Oct 19 confirmed at $815.00, under that week's $871.16 low. Head to neckline is $316.12, so the measured move is $647.04. Note the construction: the neckline is drawn through the troughs' lows here, not their closes as PATTERN_RULES section 5 specifies \u2014 through the closes it would sit at $1,068.28, a level price never reached, and nothing would ever have signalled.\",\n    }"
+    }
+   ]
+  },
+  "GOOGL": {
+   "keyLevel": "{\n      price: 263.16,\n      text: \"The daily channel is confirmed down to $263.16, 18% below spot. RSI 31.8 is stretched, which is not the same as turned.\",\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 346.62,\nconfirm: 339.08,\ninvalidation: 359.93,\nbreakInvalidation: 349.29,\ntarget: 242.0,\nlines: [\n      { from: [\"2024-09-30\", 169.16], to: [\"2026-11-02\", 459.23] },\n      { from: [\"2024-09-30\", 64.54], to: [\"2026-11-02\", 354.61] },\n    ],\nnote: \"Auto-detected ascending channel on the weekly chart. The break was confirmed with a weekly close below $339.08 on Oct 19.\",",
+   "name": "Alphabet Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Rising Wedge\",\n      timeframe: \"monthly\",\n      flag: \"Monthly close pending\",\n      direction: \"down\",\n      stage: \"signal\",\n      stageDate: \"2026-10-30\",\n      confirm: 276.92,\n      signal: 349.77,\n      invalidation: 457.9,\n      target: 193.93,\n      lines: [\n        { from: [\"2024-07-01\", 191.75], to: [\"2026-10-01\", 457.9] },\n        { from: [\"2024-07-01\", 35.91], to: [\"2026-10-01\", 349.77] },\n      ],\n      failRule: \"a completed monthly close above $457.90, then a follow-through close above that candle's high.\",\n      note: \"A multi-year rising wedge from the 2024 lows. Price is sitting right on its lower line. A monthly close below $349.77 would give a downside signal with a $193.93 projection.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        stageDate: \"2026-10-06\",\n        signal: 333.24,\n        confirm: 345.77,\n        invalidation: 225.69,\n        breakInvalidation: 327.73,\n        target: 540.06,\n        lines: [\n          { from: [\"2026-05-20\", 589.71], to: [\"2026-11-27\", 225.69] },\n          { from: [\"2026-05-20\", 382.9], to: [\"2026-11-27\", 18.87] },\n        ],\n        note: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close above $345.77 on Oct 6.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 341.95,\n        breakDown: 267.04,\n        goalUp: 416.86,\n        goalDown: 192.14,\n        lines: [\n          { from: [\"2026-05-18\", 408.61], to: [\"2026-11-23\", 341.95] },\n          { from: [\"2026-05-18\", 333.7], to: [\"2026-11-23\", 267.04] },\n        ],\n        note: \"Auto-detected descending channel on the weekly chart. No break yet: a weekly close above $341.95 or below $267.04 would start a signal.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"signal\",\n        stageDate: \"2026-11-16\",\n        signal: 280.99,\n        confirm: 264.22,\n        invalidation: 345.34,\n        target: 214.3,\n        lines: [\n          { from: [\"2026-05-18\", 408.61], to: [\"2026-11-23\", 345.34] },\n          { from: [\"2026-05-18\", 341.92], to: [\"2026-11-23\", 278.65] },\n        ],\n        note: \"Auto-detected descending channel on the weekly chart. A weekly close beyond the line on Nov 16 gave a signal; it needs a close beyond $264.22 to confirm.\",\n      }"
+    }
+   ]
+  },
+  "INTC": {
+   "keyLevel": "{\n      price: 85.71,\n      text: \"Down 39% and still 57.2x. The daily channel is confirmed down to $72.58; $85.71 is the Matrix buy stop, with price just above it. The 4h reads reverting with a turn-up dot, the daily trending \u2014 the bottom is a 4h claim.\",\n    }",
+   "main": "pattern: \"Descending Channel\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-09-08\",\nsignal: 91.97,\nconfirm: 95.94,\ninvalidation: 35.42,\nbreakInvalidation: 91,\nprofileStop: 87.68,\ntarget: 128.47,\nlines: [\n      { from: [\"2026-06-25\", 140.72], to: [\"2026-11-06\", 49.07] },\n      { from: [\"2026-06-25\", 104.22], to: [\"2026-11-06\", 12.57] },\n    ],\nnote: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close above $95.94 on Sep 8.\",",
+   "name": "Intel Corp",
+   "setups": [
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"forming\",\n        signal: 60.31,\n        invalidation: 33.57,\n        target: 113.92,\n        lines: [\n          { from: [\"2026-09-10\", 152.95], to: [\"2026-11-27\", 60.31] },\n          { from: [\"2026-09-10\", 99.34], to: [\"2026-11-27\", 33.57] },\n        ],\n        note: \"Auto-detected falling wedge on the daily chart. No break yet.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"both\",\n        stage: \"forming\",\n        dormant: true,\n        dormantSince: \"2026-11-24\",\n        dormantNote: \"Shelved 2026-11-24: nothing has broken and the nearest trigger is 28% away, so there is no break to watch for yet. It comes back when price is within 10% of it.\",\n        breakUp: 81.5,\n        breakDown: 43.21,\n        goalUp: 119.79,\n        goalDown: 4.92,\n        lines: [\n          { from: [\"2026-09-10\", 137.63], to: [\"2026-11-06\", 93.37] },\n          { from: [\"2026-09-10\", 99.34], to: [\"2026-11-06\", 55.08] },\n        ],\n        note: \"Auto-detected descending channel on the daily chart. No break yet: a daily close above $93.37 or below $55.08 would start a signal.\",\n      }"
+    }
+   ]
+  },
+  "INTU": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-08-10\",\nsignal: 324.03,\nconfirm: 336.3,\ninvalidation: 240.65,\nbreakInvalidation: 213.25,\nprofileStop: 309.22,\ntarget: 521.79,\nlines: [\n      { from: [\"2026-01-26\", 569.38], to: [\"2026-11-02\", 205.91] },\n      { from: [\"2026-01-26\", 371.63], to: [\"2026-11-02\", 145.37] },\n    ],\nfailRule: \"a completed weekly close below $240.65, back inside the wedge just under the line where it was retested.\",\nnote: \"Imported from the source tool and reproduced on our own candles to the cent: the week of Aug 3 closed $325.25 above the $324.03 formed level and its high is $336.30 exactly, the week of Aug 10 closed $345.66 above that to confirm, and the week of Sep 21 retested the line at a $271.43 low and held, closing $275.79. This is the drawing that held the main slot and was replaced for carrying a $156.68 invalidation no price could reach; their stop is $240.65, 4.8% under the $252.84 low, which is a level a stock can actually trade to. Kept stored rather than restored to the slot: the channel there is the same upward call with a stop that works, and these two targets land 1.2% apart, which is corroboration rather than a second claim. The lines are the fitter's, from four real pivots (Jan 26 / May 18 above, Feb 23 / Jun 22 below) at 3.61% level error, and they put the lower boundary at $145.37 at the latest candle on a $341.50 stock \u2014 the extrapolated-to-nothing geometry that produced the $156.68 stop, which is why the imported $240.65 does not sit on them. Kept anyway, per the rulebook: a long-horizon drawing is a horizon label and not a defect report, and the alternative is a setup with no chart and no relevel. Expect it under \ud83d\udcd0.\",",
+   "name": "Intuit Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Rising Wedge\",\n      timeframe: \"daily\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-11-18\",\n      signal: 345.24,\n      confirm: 319.84,\n      invalidation: 348.46,\n      target: 259.37,\n      lines: [\n        { from: [\"2026-08-24\", 372.98], to: [\"2026-11-27\", 348.46] },\n        { from: [\"2026-08-24\", 207.04], to: [\"2026-11-27\", 361.36] },\n      ],\n      note: \"Auto-detected rising wedge on the daily chart. The break was confirmed with a daily close below $319.84 on Nov 18.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 439.99,\n        breakDown: 267.74,\n        goalUp: 612.25,\n        goalDown: 95.48,\n        lines: [\n          { from: [\"2026-04-20\", 419.0], to: [\"2026-11-23\", 439.99] },\n          { from: [\"2026-04-20\", 246.75], to: [\"2026-11-23\", 267.74] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. No break yet: a weekly close above $439.99 or below $267.74 would start a signal.\",\n      }"
+    }
+   ]
+  },
+  "IOVA": {
+   "keyLevel": "{\n      price: 12.62,\n      text: \"$13.59-13.64 is the line: the daily channel's floor and the rising wedge's confirm, 0.4% apart and 3.5% under spot. Below it they point to $8.58 and $11.68; above $18.61 the channel resumes toward $23.63. Nothing has closed under it yet.\"\n    }",
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"monthly\",\nflag: \"Monthly close pending\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-08-03\",\nsignal: 4.11,\nconfirm: 4.76,\ninvalidation: 0.23,\ntarget: 21.26,\nlines: [\n      { from: [\"2023-10-01\", 20.36], to: [\"2026-11-01\", 1.57] },\n      { from: [\"2023-10-01\", 3.21], to: [\"2026-11-01\", 0.15] },\n    ],\nfailRule: \"a completed monthly close below $0.23, then a follow-through close below that candle's low.\",\nnote: \"A multi-year falling wedge from the early-2024 high near $18 bottomed around $2 in 2025. Price broke out on the monthly chart, confirmed with a monthly close above $4.76, then surged to about $14 \u2014 196% from the confirm and 57% of the way to the $21.26 target. The $0.23 invalidation is the base of the wedge and cannot fire; it is kept deliberately. This is not a drawing waiting to be wrong but a call that is working, the source tool draws it identically, and on a bullish break out of a multi-year base the unreachable floor is the base itself. It will keep appearing on the dead-stop list, which is what that list is for.\",",
+   "name": "Iovance Biotherapeutics, Inc.",
+   "setups": []
+  },
+  "KLAC": {
+   "keyLevel": "{\n      price: 134.29,\n      text: \"$134.29 is the whole question: above it the September break is a wedge working off an overshoot with $214.27 on it, below it the break is finished.\"\n    }",
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-09-22\",\nsignal: 178.2,\nconfirm: 185.94,\ninvalidation: 123.06,\nbreakInvalidation: 155.82,\ntarget: 214.27,\nlines: [\n      { from: [\"2026-08-06\", 221.84], to: [\"2026-11-04\", 133.16] },\n      { from: [\"2026-08-06\", 185.77], to: [\"2026-11-04\", 126.8] },\n    ],\nsignalRule: \"a completed daily close above $178.20.\",\nconfirmRule: \"a later completed daily close above $185.94, beyond the signal candle's high.\",\nfailRule: \"a completed daily close below $134.29, then a follow-through close below that candle's low.\",\nnote: \"The wedge broke upward in September \u2014 Sep 21 closed $183.97 through the line and set the $185.94 high that defined the confirm, and Sep 22 closed $188.32 past it. Price ran to $197 by month end and has given all of it back since, down to $145.61 after the Oct 22 gap. That is the retest, and it is a deep one: the break is still technically alive but it has nothing left between here and $134.29, where it fails. Daily RSI 23 is as oversold as this stock gets.\",",
+   "name": "KLA Corporation",
+   "setups": []
+  },
+  "LHX": {
+   "main": "pattern: \"Descending Channel\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-10-12\",\nsignal: 232.22,\nconfirm: 237.15,\ninvalidation: 184.46,\nbreakInvalidation: 229.41,\ntarget: 311.2,\nlines: [\n      { from: [\"2026-03-13\", 434.46], to: [\"2026-11-04\", 205.53] },\n      { from: [\"2026-03-13\", 355.48], to: [\"2026-11-04\", 126.55] },\n    ],\nsignalRule: \"a completed daily close above $232.22; a close back inside cancels it.\",\nconfirmRule: \"a later completed daily close above $237.15, beyond the signal candle's high.\",\nfailRule: \"a completed daily close back inside the broken boundary, below $216.77.\",\nnote: \"The other side of the same stock: the daily channel down from March broke upward on Oct 8 and confirmed at $248.51 on Oct 12, and price has climbed steadily since. This is the setup daily RSI backs, and it argues directly with the weekly channel above \u2014 the $311.20 target and the weekly $211.27 cannot both be right.\",",
+   "name": "L3Harris Technologies, Inc.",
+   "setups": []
+  },
+  "LITE": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-09-14\",\nsignal: 859.26,\nconfirm: 928.48,\ninvalidation: 426.86,\nbreakInvalidation: 544.74,\nprofileStop: 377.18,\ntarget: 1202.20,\nlines: [\n      { from: [\"2026-04-27\", 1123.42], to: [\"2026-11-02\", 613.98] },\n      { from: [\"2026-04-27\", 780.48], to: [\"2026-11-02\", 462.22] },\n    ],\nfailRule: \"a completed weekly close below $485.80, then a follow-through close below that candle's low.\",\nnote: \"The long-horizon bull reading, and it is not a stale one: confirmed above $928.48 in the week of Sep 14, it ran to $1,143.00 on Oct 5 \u2014 within 5% of the $1,202.20 target \u2014 before reversing to $756.17. The source tool still carries it as up confirmed. Nothing retires it automatically: $485.80 is 36% below spot, so the failure rule cannot fire. The near-term read is the Oct 19 downside break above; this is what the chart says if the bottom goes in.\",",
+   "name": "Lumentum Holdings Inc.",
+   "setups": []
+  },
+  "LLY": {
+   "keyLevel": "{\n      price: 1275.88,\n      text: \"$1,275.88 confirms the bullish wedge and $1,341.80 kills the bearish one, 5% apart. Between them the chart is honestly undecided.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"atRisk\",\nprevStage: \"confirmed\",\nupdateDate: \"2026-11-27\",\nupdateNote: \"Closed back past invalidation $1372.59 (Nov 27).\",\nsignal: 1183.05,\nconfirm: 1137.5,\ninvalidation: 1341.8,\ntarget: 697.87,\nlines: [\n      { from: [\"2026-02-02\", 1114.0], to: [\"2026-11-02\", 1354.12] },\n      { from: [\"2026-02-02\", 628.82], to: [\"2026-11-02\", 1349.32] },\n    ],\nsignalRule: \"a completed weekly close below $1,183.05.\",\nconfirmRule: \"a later completed weekly close below $1,137.50, beyond the signal candle's low.\",\nfailRule: \"a completed weekly close above $1,341.80, then a follow-through close above that candle's high.\",\nnote: \"The other side, and still formally alive: this wedge broke down and confirmed below $1,137.50, and price has since climbed back to $1,273.46 \u2014 above the signal that started it, under the $1,341.80 that ends it. That is a retest, and a deep one. Read the $697.87 target as what the pattern projects rather than as a forecast; the level that matters is $1,341.80, because a weekly close through it with follow-through takes this off the board and leaves the falling wedge alone.\",",
+   "name": "Eli Lilly & Co.",
+   "setups": []
+  },
+  "LMND": {
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\nflag: \"Weekly close pending\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-09-21\",\nsignal: 60.18,\nconfirm: 46.16,\ninvalidation: 69.37,\nbreakInvalidation: 64.51,\nprofileStop: 61.61,\ntarget: 2.15,\nlines: [\n      { from: [\"2023-01-30\", 19.94], to: [\"2026-11-02\", 125.87] },\n      { from: [\"2023-01-30\", -38.18], to: [\"2026-11-02\", 67.75] },\n    ],\nnote: \"A long rising channel from early 2025 topped near $100 at the start of 2026. Price broke the lower line over the summer and confirmed with a weekly close below $46.16. The $2.15 target (\u221295%) comes from the full channel height and is an extreme projection.\",",
+   "name": "Lemonade, Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"weekly\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-09-21\",\n      signal: 48.06,\n      confirm: 46.99,\n      invalidation: 46.51,\n      breakInvalidation: 47.87,\n      profileStop: 61.61,\n      target: 16.84,\n      lines: [\n        { from: [\"2026-04-06\", 83.76], to: [\"2026-11-02\", 77.92] },\n        { from: [\"2026-04-06\", 52.54], to: [\"2026-11-02\", 46.7] },\n      ],\n      note: \"Auto-detected descending channel on the weekly chart. The break was confirmed with a weekly close below $46.99 on Sep 21.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-10-14\",\n        signal: 46.1,\n        confirm: 44.89,\n        invalidation: 52.89, breakInvalidation: 46.51, profileStop: 54.51,\n        target: 29.24,\n        lines: [\n          { from: [\"2026-08-07\", 53.7], to: [\"2026-11-27\", 69.75] },\n          { from: [\"2026-08-07\", 36.84], to: [\"2026-11-27\", 52.89] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $44.89 on Oct 14.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"forming\",\n        signal: 44.15,\n        invalidation: 33.27,\n        target: 69.86,\n        lines: [\n          { from: [\"2026-07-06\", 81.23], to: [\"2026-11-23\", 44.15] },\n          { from: [\"2026-07-06\", 55.51], to: [\"2026-11-23\", 33.27] },\n        ],\n        note: \"Auto-detected falling wedge on the weekly chart. No break yet.\",\n      }"
+    }
+   ]
+  },
+  "LMT": {
+   "main": "pattern: \"Descending Channel\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 542.32,\nconfirm: 553.14,\ninvalidation: 518.93,\nbreakInvalidation: 537.64,\nprofileStop: 498.11,\ntarget: 697.97,\nsignalRule: \"a completed weekly close above $542.32.\",\nconfirmRule: \"a later completed weekly close above $553.14, beyond the signal candle's high.\",\nfailRule: \"a completed weekly close back inside the broken boundary, below $537.64.\",\nlines: [\n      { from: [\"2026-03-02\", 692], to: [\"2026-10-19\", 537.64] },\n      { from: [\"2026-04-20\", 503.6], to: [\"2026-10-19\", 381.99] },\n    ],\nnote: \"The channel that carried LMT down from the March high broke upward in the week of Oct 12 and confirmed the week after, with price jumping to $604.18 on the back of earnings. The $537.64 upper line it broke is now the floor the break has to hold.\",",
+   "name": "Lockheed Martin Corp.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Rising Wedge\",\n      timeframe: \"weekly\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-09-21\",\n      signal: 538.99,\n      confirm: 524.03,\n      invalidation: 699.2, breakInvalidation: 692.57, profileStop: 594.35,\n      target: 315.55,\n      lines: [\n        { from: [\"2024-10-21\", 618.95], to: [\"2026-11-23\", 699.2] },\n        { from: [\"2024-10-21\", 323.45], to: [\"2026-11-23\", 565.65] },\n      ],\n      note: \"Auto-detected rising wedge on the weekly chart. The break was confirmed with a weekly close below $524.03 on Sep 21.\",\n    }"
+    }
+   ]
+  },
+  "META": {
+   "keyLevel": "{\n      price: 645.57,\n      text: \"$645.57 is the weekly channel's confirm and spot sits just under it \u2014 where the short-term reads put the line too. Below keeps the bearish case; $677.25, 5.4% up, negates it, and a post-earnings rally into that is the one to doubt.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"daily\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-08\",\nsignal: 730.64,\nconfirm: 721.30,\ninvalidation: 1009.74,\nbreakInvalidation: 830.91,\nprofileStop: 745.45,\ntarget: 519.93,\nlines: [\n      { from: [\"2026-08-05\", 601.0], to: [\"2026-11-04\", 927.99] },\n      { from: [\"2026-08-05\", 390.28], to: [\"2026-11-04\", 948.83] },\n    ],\nfailRule: \"a completed daily close above $887.11, then a follow-through close above that candle's high.\",\nnote: \"A steep run from the September low near $550 narrowed into a rising wedge that topped out near $780. Price broke the lower line and confirmed with a daily close below $721.30, and is now trading just under that level.\",",
+   "name": "Meta Platforms, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Descending Channel\",\n      timeframe: \"daily\",\n      direction: \"up\",\n      stage: \"signal\",\n      stageDate: \"2026-11-27\",\n      signal: 610.26,\n      confirm: 636.62,\n      invalidation: 524.4,\n      target: 696.12,\n      lines: [\n        { from: [\"2026-10-21\", 713.22], to: [\"2026-11-27\", 610.26] },\n        { from: [\"2026-10-21\", 627.36], to: [\"2026-11-27\", 524.4] },\n      ],\n      signalRule: \"a completed daily close above $610.26, the channel's upper line; two closes in a row back inside cancel it. Nov 27 closed $628.96.\",\n      confirmRule: \"a later completed daily close above $636.62, the high of the candle that signalled.\",\n      failRule: \"a completed daily close below $524.40, the channel's lower line, then a follow-through close below that candle's low.\",\n      note: \"The falling channel from the Oct 21 high, broken upward on Nov 27: a $628.96 close through the $610.26 upper line, on a candle whose $636.62 high is the confirm. From the source tool; signal candle and confirm reproduce off our daily candles. A pullback that closes back above the line is the earlier entry.\",\n    }"
+    },
+    {
+     "auto": false,
+     "label": "more[0]",
+     "text": "{\n        pattern: \"Descending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 677.25,\n        breakDown: 442.85,\n        goalUp: 911.64,\n        goalDown: 208.46,\n        note: \"From the source tool on Oct 26, and the reading this row was missing: the weekly chart as a descending channel price is still inside. A weekly close above $677.25 breaks it up toward $911.64, below $442.85 down toward $208.46. The $677.25 is the number that matters now \u2014 5.4% above spot, it is where a bounce stops being a bounce. Width $234.40, so both goals are the channel projected off its own boundary rather than levels anyone has traded.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"retest\",\n        prevStage: \"confirmed\",\n        updateDate: \"2026-11-27\",\n        updateNote: \"Price back on the boundary it broke: $628.96 against $629.58 at the last completed daily candle. Only a completed daily close past it ends the break.\",\n        stageDate: \"2026-11-19\",\n        signal: 620.57,\n        confirm: 613.51,\n        invalidation: 629.58,\n        breakInvalidation: 623.14,\n        profileStop: 751.96,\n        target: 443.68,\n        lines: [\n          { from: [\"2026-05-07\", 624.98], to: [\"2026-11-27\", 806.47] },\n          { from: [\"2026-05-07\", 448.09], to: [\"2026-11-27\", 629.58] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $613.51 on Nov 19.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Rising Wedge\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"forming\",\n        signal: 559.59,\n        invalidation: 779.08,\n        target: 221.45,\n        lines: [\n          { from: [\"2024-08-05\", 788.94], to: [\"2026-11-23\", 779.08] },\n          { from: [\"2024-08-05\", 450.8], to: [\"2026-11-23\", 559.59] },\n        ],\n        note: \"Auto-detected rising wedge on the weekly chart. No break yet.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[3]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"forming\",\n        signal: 648.59,\n        invalidation: 521.48,\n        target: 834.04,\n        lines: [\n          { from: [\"2025-07-28\", 784.75], to: [\"2026-11-23\", 648.59] },\n          { from: [\"2025-07-28\", 599.29], to: [\"2026-11-23\", 521.48] },\n        ],\n        note: \"Auto-detected falling wedge on the weekly chart. No break yet.\",\n      }"
+    }
+   ]
+  },
+  "MSFT": {
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-02-02\",\nsignal: 465.24,\nconfirm: 421.02,\ninvalidation: 588.56,\nbreakInvalidation: 468.11,\nprofileStop: 489.34,\ntarget: 300.46,\nlines: [\n      { from: [\"2025-04-07\", 509.56], to: [\"2026-10-19\", 738.99] },\n      { from: [\"2025-04-07\", 344.79], to: [\"2026-10-19\", 574.22] },\n    ],\nnote: \"The long weekly channel that carried price up through 2025 broke down at the start of February: signal on a weekly close below $465.24, confirmed below $421.02 the week of Feb 2. Price has recovered to $524.51 since, well back above the confirmation, but the break has not failed \u2014 that needs a weekly close above $574.21. The measured move points to $300.46.\",",
+   "name": "Microsoft Corp",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"confirmed\",\n      agree: {\"n\": 2, \"lo\": 652.28, \"hi\": 684.56, \"with\": [\"Monthly descending channel\"]},\n      stageDate: \"2026-08-03\",\n      signal: 381.92,\n      confirm: 466.84,\n      invalidation: 319.04, breakInvalidation: 378.22, profileStop: 379.8,\n      target: 652.28,\n      lines: [\n        { from: [\"2024-12-30\", 685.22], to: [\"2026-11-23\", 319.04] },\n        { from: [\"2024-12-30\", 414.85], to: [\"2026-11-23\", 48.67] },\n      ],\n      note: \"Auto-detected descending channel on the weekly chart. The break was confirmed with a weekly close above $466.84 on Aug 3.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-20\",\n        signal: 498.35,\n        confirm: 498.16,\n        invalidation: 502.94, breakInvalidation: 499.27, profileStop: 532.38,\n        target: 427.44,\n        lines: [\n          { from: [\"2026-08-04\", 499.44], to: [\"2026-11-27\", 573.85] },\n          { from: [\"2026-08-04\", 428.53], to: [\"2026-11-27\", 502.94] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $498.16 on Nov 20.\",\n      }"
+    },
+    {
+     "auto": false,
+     "label": "more[1]",
+     "text": "{\n        pattern: \"Rising Wedge\",\n        timeframe: \"monthly\",\n        direction: \"down\",\n        stage: \"forming\",\n        dormant: true,\n        dormantSince: \"2026-10-25\",\n        dormantNote: \"Shelved 2026-10-25: nothing has broken and the nearest trigger is 19% away, so there is no break to watch for yet. It comes back when price is within 10% of it.\",\n        flag: \"Monthly close pending\",\n        signal: 426.32,\n        invalidation: 601.48,\n        target: 235.73,\n        lines: [\n          { from: [\"2021-11-01\", 349.67], to: [\"2026-11-01\", 610.16] },\n          { from: [\"2021-11-01\", 159.07], to: [\"2026-11-01\", 430.85] },\n        ],\n        failRule: \"a completed monthly close above $568.49, then a follow-through close above that candle's high.\",\n        note: \"The multi-year advance read as a wedge on the monthly chart, still unbroken. No break yet: a monthly close below $426.32 would start a downside signal, and the measured move off the wedge's mouth reaches all the way to $235.73.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"monthly\",\n        direction: \"up\",\n        stage: \"signal\",\n        stageDate: \"2026-10-01\",\n        signal: 510.95,\n        confirm: 551.15,\n        invalidation: 334.37,\n        target: 684.56,\n        lines: [\n          { from: [\"2024-11-01\", 579.18], to: [\"2026-11-01\", 507.98] },\n          { from: [\"2024-11-01\", 405.57], to: [\"2026-11-01\", 334.37] },\n        ],\n        note: \"Auto-detected descending channel on the monthly chart. A monthly close beyond the line on Oct 1 gave a signal; it needs a close beyond $551.15 to confirm.\",\n      }"
+    }
+   ]
+  },
+  "MU": {
+   "keyLevel": "{\n      price: 663.02,\n      text: \"Hold $663.02 on a weekly close and the upward break stays alive toward $1,436.78; lose it with follow-through and the weekly setup is done.\"\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"up\",\nstage: \"atRisk\",\nprevStage: \"confirmed\",\nupdateDate: \"2026-11-20\",\nupdateNote: \"Closed back past invalidation $663.02 (Nov 20).\",\nstageDate: \"2026-09-21\",\nsignal: 981.41,\nconfirm: 1017.77,\ninvalidation: 663.02,\nprofileStop: 765.43,\ntarget: 1436.78,\nfailRule: \"a completed weekly close below $663.02, then a follow-through close below that candle's low.\",",
+   "name": "Micron Technology, Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"daily\",\n      direction: \"both\",\n      stage: \"forming\",\n      breakUp: 1019.89,\n      breakDown: 619.72,\n      goalUp: 1420.06,\n      goalDown: 219.55,\n      lines: [\n        { from: [\"2026-06-05\", 1264.18], to: [\"2026-11-27\", 1019.89] },\n        { from: [\"2026-06-05\", 864.01], to: [\"2026-11-27\", 619.72] },\n      ],\n      note: \"Auto-detected descending channel on the daily chart. No break yet: a daily close above $1,019.89 or below $619.72 would start a signal.\",\n    }"
+    }
+   ]
+  },
+  "NET": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-11-06\",\nconfirm: 271.64,\nsignal: 304.38,\ninvalidation: 393.29,\nbreakInvalidation: 385.14,\ntarget: 200.09,\nlines: [\n      { from: [\"2026-01-26\", 218.22], to: [\"2026-10-19\", 372.93] },\n      { from: [\"2026-01-26\", 113.93], to: [\"2026-10-19\", 304.38] },\n    ],\nfailRule: \"a completed weekly close above $372.93, then a follow-through close above that candle's high.\",\nnote: \"Price climbed all year inside a rising wedge. The September push into the high $300s stalled and reversed hard, leaving the stock back in the low $300s near the wedge's lower line. A weekly close below $304.38 would start the signal; the measured move points to $200.09.\",",
+   "name": "Cloudflare, Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Bearish Engulfing\",\n      timeframe: \"weekly\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2026-10-26\",\n      confirm: 291.15,\n      invalidation: 370.35,\n      target: 211.95,\n      note: \"Auto-detected bearish engulfing on the weekly chart. The break was confirmed with a weekly close below $291.15 on Oct 26.\",\n    }"
+    }
+   ]
+  },
+  "NOW": {
+   "keyLevel": "{\n      price: 174.75,\n      text: \"$174.75 is where the bear case ends: a monthly close above it kills the February break outright, and it sits just above the weekly channel's $172.72.\"\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-11-06\",\nsignal: 114.12,\nconfirm: 103.51,\ninvalidation: 120.57,\nbreakInvalidation: 117.34,\ntarget: 55.16,\nlines: [\n      { from: [\"2026-06-01\", 139.2], to: [\"2026-11-02\", 174.7] },\n      { from: [\"2026-06-01\", 80.23], to: [\"2026-11-02\", 115.73] },\n    ],\nsignalRule: \"a completed weekly close below $114.12, the channel's lower line; a close back inside cancels it. The week of Oct 26 closed $105.12.\",\nconfirmRule: \"a later completed weekly close below $103.51, beyond the low of the week that signalled.\",\nfailRule: \"a completed weekly close above $174.70, then a follow-through close above that candle's high.\",\nnote: \"The directional reading the either-direction weekly channel on this row could never give. The week of Oct 26 fell from a $158.55 open to a $103.51 low and closed $105.12, through the $114.12 lower line; confirm is that week's own low, $103.51, 4.9% under spot. Reproduced off our weekly candles, target to three cents of the tool's \\u2212 49.3%. The retest window is a pullback to the line at $115.73 that closes below it, 8 candles left.\",",
+   "name": "ServiceNow, Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Ascending Channel\",\n      timeframe: \"monthly\",\n      direction: \"down\",\n      stage: \"confirmed\",\n      stageDate: \"2025-12-01\",\n      signal: 162.92,\n      confirm: 159.0,\n      invalidation: 193.9,\n      breakInvalidation: 165.5,\n      profileStop: 169.75,\n      target: 60.4,\n      lines: [\n        { from: [\"2021-11-01\", 141.52], to: [\"2026-11-01\", 296.41] },\n        { from: [\"2021-11-01\", 39.0], to: [\"2026-11-01\", 193.9] },\n      ],\n      note: \"Auto-detected ascending channel on the monthly chart. The break was confirmed with a monthly close below $159.00 on Dec 1.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"confirmed\",\n        stageDate: \"2026-08-03\",\n        signal: 108.01,\n        confirm: 118.36,\n        invalidation: 75.23,\n        breakInvalidation: 106.08,\n        target: 165.62,\n        lines: [\n          { from: [\"2025-07-21\", 210.2], to: [\"2026-11-23\", 75.23] },\n          { from: [\"2025-07-21\", 152.58], to: [\"2026-11-23\", 17.61] },\n        ],\n        note: \"Auto-detected descending channel on the weekly chart. The break was confirmed with a weekly close above $118.36 on Aug 3.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-10\",\n        signal: 104.12,\n        confirm: 101.8,\n        invalidation: 107.14,\n        breakInvalidation: 104.73,\n        profileStop: 121.6,\n        target: 46.94,\n        lines: [\n          { from: [\"2026-06-01\", 139.2], to: [\"2026-11-27\", 164.32] },\n          { from: [\"2026-06-01\", 82.01], to: [\"2026-11-27\", 107.14] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $101.80 on Nov 10.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Evening Star\",\n        timeframe: \"monthly\",\n        direction: \"down\",\n        stage: \"forming\",\n        confirm: 103.51,\n        invalidation: 159.5,\n        target: 47.52,\n        note: \"Auto-detected evening star on the monthly chart. A monthly close below $103.51 would confirm it.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[3]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"forming\",\n        signal: 137.13,\n        invalidation: 55.45,\n        target: 250.3,\n        lines: [\n          { from: [\"2024-08-05\", 262.39], to: [\"2026-11-23\", 137.13] },\n          { from: [\"2024-08-05\", 149.22], to: [\"2026-11-23\", 55.45] },\n        ],\n        note: \"Auto-detected falling wedge on the weekly chart. No break yet.\",\n      }"
+    }
+   ]
+  },
+  "ORCL": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\nflag: \"Weekly close pending\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-06-29\",\nsignal: 184.33,\nconfirm: 148.00,\ninvalidation: 301.18,\nprofileStop: 216.39,\ntarget: 56.82,\nlines: [\n      { from: [\"2026-01-12\", 207.8], to: [\"2026-11-02\", 296.94] },\n      { from: [\"2026-01-12\", 80.29], to: [\"2026-11-02\", 270.27] },\n    ],\nfailRule: \"a completed weekly close above $292.70, then a follow-through close above that candle's high.\",\nnote: \"Price rallied from the April low near $130 to a peak around $250 in May inside a rising wedge, then reversed hard. It confirmed the break with a weekly close below $148 in late June and has drifted sideways to lower since.\",",
+   "name": "Oracle Corp",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Descending Channel\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"confirmed\",\n      stageDate: \"2026-08-31\",\n      signal: 144.8,\n      confirm: 153.99,\n      invalidation: 106.32, breakInvalidation: 140.95,\n      target: 251.05,\n      lines: [\n        { from: [\"2025-09-22\", 329.5], to: [\"2026-11-02\", 106.32] },\n        { from: [\"2025-09-22\", 223.25], to: [\"2026-11-02\", 0.06] },\n      ],\n      note: \"Auto-detected descending channel on the weekly chart. The break was confirmed with a weekly close above $153.99 on Aug 31.\",\n    }"
+    }
+   ]
+  },
+  "PANW": {
+   "keyLevel": "{\n      price: 378.09,\n      text: \"$378.09 is 0.6% below spot and decides it: a weekly close under signals the rising wedge toward $258.98. Above is thin trade to $397-400, where the Oct 14 gap and the volume shelf agree \u2014 the objective of the bounce, and where it is likely to stall.\"\n    }",
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-11-06\",\nconfirm: 359.76,\nsignal: 378.09,\ninvalidation: 510.84,\nbreakInvalidation: 495.89,\ntarget: 258.98,\nlines: [\n      { from: [\"2026-01-26\", 189.39], to: [\"2026-10-19\", 473.46] },\n      { from: [\"2026-01-26\", 70.28], to: [\"2026-10-19\", 378.09] },\n    ],\nfailRule: \"a completed weekly close above $473.46, then a follow-through close above that candle's high.\",\nnote: \"The same advance read as a wedge, its two lines converging. Price at $380.55 sits a hair above the $378.09 lower line; a weekly close below it would start a downside signal, and the measured move off the wedge's mouth reaches $258.98.\",",
+   "name": "Palo Alto Networks, Inc.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-02\",\n        signal: 368.24,\n        confirm: 359.76,\n        invalidation: 390.6, breakInvalidation: 369.42,\n        target: 282.96,\n        lines: [\n          { from: [\"2026-05-20\", 320.53], to: [\"2026-11-27\", 475.87] },\n          { from: [\"2026-05-20\", 235.26], to: [\"2026-11-27\", 390.6] },\n        ],\n        note: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $359.76 on Nov 2.\",\n      }"
+    }
+   ]
+  },
+  "QQQ": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\nflag: \"Weekly close pending\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-19\",\nsignal: 724.07,\nconfirm: 707.23,\ninvalidation: 764.44,\nbreakInvalidation: 764.44,\ntarget: 538.12,\nlines: [\n      { from: [\"2026-03-30\", 741.54], to: [\"2026-11-02\", 766.02] },\n      { from: [\"2026-03-30\", 555.6], to: [\"2026-11-02\", 742.12] },\n    ],\nsignalRule: \"a completed weekly close below $724.07; a close back inside cancels it.\",\nfailRule: \"a completed weekly close above $764.44, then a follow-through close above that candle's high.\",\nnote: \"After a strong run from the spring low, price stalled into a rising wedge with two failed pushes near $760. The week of Oct 12 closed below the lower line for the signal, and the week of Oct 19 closed at $704.40 \u2014 under the $707.23 confirmation and beyond the signal week's low. The measured move points to $538.12.\",",
+   "name": "Invesco QQQ Trust",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Ascending Channel\",\n      timeframe: \"weekly\",\n      direction: \"down\",\n      stage: \"signal\",\n      stageDate: \"2026-11-16\",\n      signal: 652.46,\n      confirm: 606.23,\n      invalidation: 805.01,\n      target: 502.62,\n      lines: [\n        { from: [\"2024-08-19\", 485.54], to: [\"2026-11-23\", 805.01] },\n        { from: [\"2024-08-19\", 335.7], to: [\"2026-11-23\", 655.17] },\n      ],\n      note: \"Auto-detected ascending channel on the weekly chart. A weekly close beyond the line on Nov 16 gave a signal; it needs a close beyond $606.23 to confirm.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"update\",\n        prevStage: \"forming\",\n        updateDate: \"2026-11-27\",\n        updateNote: \"Closed $650.99 below break-down $652.64 (Nov 27).\",\n        breakUp: 805.01,\n        breakDown: 652.64,\n        goalUp: 957.38,\n        goalDown: 500.27,\n        lines: [\n          { from: [\"2024-08-19\", 485.54], to: [\"2026-11-23\", 805.01] },\n          { from: [\"2024-08-19\", 333.17], to: [\"2026-11-23\", 652.64] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. No break yet: a weekly close above $805.01 or below $652.64 would start a signal.\",\n      }"
+    },
+    {
+     "auto": false,
+     "label": "more[1]",
+     "text": "{\n        pattern: \"Hammer\",\n        timeframe: \"weekly\",\n        direction: \"up\",\n        stage: \"forming\",\n        stageDate: \"2026-11-23\",\n        confirm: 657.53,\n        invalidation: 607.74,\n        target: 707.32,\n        confirmRule: \"a completed weekly close above $657.53, the hammer week's high.\",\n        failRule: \"a completed weekly close below $607.74, the hammer week's low, then a follow-through close below that candle's low.\",\n        note: \"The week of Nov 23 as a hammer after the slide from $728: opened $655.98, fell to $607.74 and closed $650.99, a lower wick 8.7x the body. Its low held $1.51 above the $606.23 the bearish channel needs to confirm, so one weekly close settles both readings. From the source tool; reproduced off our weekly candles to the cent.\",\n      }"
+    }
+   ]
+  },
+  "SLB": {
+   "keyLevel": "{ price: 49.77, text: \"The wedge's confirm and the line the break has to hold. Below $45.26 the wedge is undone and the breakout was a failure.\" }",
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-10-20\",\nsignal: 48.11,\nconfirm: 49.77,\ninvalidation: 43.05,\nbreakInvalidation: 45.76,\ntarget: 59.09,\nlines: [\n      { from: [\"2026-08-26\", 62.96], to: [\"2026-11-04\", 42.75] },\n      { from: [\"2026-08-26\", 51.98], to: [\"2026-11-04\", 45.25] },\n    ],\nfailRule: \"A completed daily close below $45.26, then a follow-through close below that candle's low.\",\nnote: \"A falling wedge off the early-September high. A daily close above $48.11 gave the signal and Oct 20 confirmed above $49.77, beyond that signal candle's high. Price has run to $53.06 since, with the $59.09 measured move still ahead. Levels are the source tool's, verbatim \u2014 this stock has no candles here yet, so they have not been reproduced from our own bars.\",",
+   "name": "SLB Limited",
+   "setups": []
+  },
+  "SPOT": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-10-30\",\nsignal: 528.16,\nconfirm: 588.88,\ninvalidation: 460.39,\nbreakInvalidation: 463.56,\nprofileStop: 522.3,\ntarget: 643.39,\nlines: [\n      { from: [\"2026-08-12\", 598.52], to: [\"2026-11-04\", 515.49] },\n      { from: [\"2026-08-12\", 483.28], to: [\"2026-11-04\", 462.5] },\n    ],\nsignalRule: \"a completed daily close above $528.16; a close back inside cancels it.\",\nfailRule: \"a completed daily close below $465.32, then a follow-through close below that candle's low.\",\nnote: \"Price drifted down in a tightening wedge from the early-September high near $576 to the early-October low near $470, with each bounce stopping lower. Oct 22 closed above the upper line for the signal; it needs a later close above that candle's $588.88 high to confirm.\",",
+   "name": "Spotify Technology S.A.",
+   "setups": [
+    {
+     "auto": true,
+     "label": "alt",
+     "text": "{\n      auto: true,\n      pattern: \"Falling Wedge\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"confirmed\",\n      stageDate: \"2026-08-17\",\n      signal: 479.69,\n      confirm: 528.09,\n      invalidation: 334.72,\n      breakInvalidation: 358.15,\n      profileStop: 455.49,\n      target: 728.8,\n      lines: [\n        { from: [\"2025-03-10\", 865.34], to: [\"2026-11-23\", 388.63] },\n        { from: [\"2025-03-10\", 483.65], to: [\"2026-11-23\", 334.72] },\n      ],\n      note: \"Auto-detected falling wedge on the weekly chart. The break was confirmed with a weekly close above $528.09 on Aug 17.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 647.62,\n        breakDown: 533.28,\n        goalUp: 761.97,\n        goalDown: 418.94,\n        lines: [\n          { from: [\"2026-05-04\", 525.58], to: [\"2026-11-23\", 647.62] },\n          { from: [\"2026-05-04\", 411.24], to: [\"2026-11-23\", 533.28] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. No break yet: a weekly close above $647.62 or below $533.28 would start a signal.\",\n      }"
+    }
+   ]
+  },
+  "SPY": {
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nprevStage: \"confirmed\",\nupdateDate: \"2026-10-28\",\nupdateNote: \"Price back on the boundary it broke: $769.66 against $774.67 at the last completed weekly candle, $779.68 where the line stands today. Only a completed weekly close past it ends the break.\",\nstageDate: \"2026-10-19\",\nsignal: 769.65,\nconfirm: 760.64,\ninvalidation: 794.72,\nbreakInvalidation: 774.67,\nprofileStop: 762.13,\ntarget: 679.48,\nlines: [\n      { from: [\"2026-03-30\", 719.45], to: [\"2026-11-02\", 874.86] },\n      { from: [\"2026-03-30\", 629.28], to: [\"2026-11-02\", 784.69] },\n    ],\nnote: \"The weekly rising channel that carried price up from the spring low has broken down. The week of Oct 12 closed below the lower line for the signal, and the week of Oct 19 closed at $759.97, under the $760.64 confirmation and beyond the signal week's low. The measured move points to $679.48.\",",
+   "name": "SPDR S&P 500 ETF Trust",
+   "setups": []
+  },
+  "STRL": {
+   "keyLevel": "{\n      price: 239.36,\n      text: \"$239.36 confirms the weekly descending channel \\u2014 the low of the week that formed it. Back above $285.17 and the formation cancels instead.\",\n    }",
+   "main": "pattern: \"Ascending Channel\",\ntimeframe: \"daily\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-10-14\",\nsignal: 510.78,\nconfirm: 496.54,\ninvalidation: 584.01,\nbreakInvalidation: 515.22,\nprofileStop: 700.23,\ntarget: 159.34,\nlines: [\n      { from: [\"2026-07-09\", 715.77], to: [\"2026-10-28\", 888.85] },\n      { from: [\"2026-07-09\", 364.33], to: [\"2026-10-28\", 537.41] },\n    ],\nnote: \"Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $496.54 on Oct 14.\",",
+   "name": "Sterling Infrastructure, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Falling Wedge\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"confirmed\",\n      agree: {\"n\": 2, \"lo\": 718.83, \"hi\": 731.25, \"with\": [\"Daily falling wedge\"]},\n      stageDate: \"2026-09-14\",\n      signal: 482.15,\n      confirm: 516.95,\n      invalidation: 126.68,\n      breakInvalidation: 275.74, profileStop: 509.57,\n      target: 731.25,\n      lines: [\n        { from: [\"2026-06-08\", 1019.32], to: [\"2026-11-02\", 151.6] },\n        { from: [\"2026-06-08\", 770.22], to: [\"2026-11-02\", 28.5] },\n      ],\n      signalRule: \"a completed weekly close above $482.15.\",\n      confirmRule: \"a later completed weekly close above $516.95, beyond the high of the candle that formed it.\",\n      failRule: \"a completed weekly close below $126.68, back inside the wedge. The wedge line stopped moving the week of Nov 2 2026.\",\n      note: \"Source tool, Nov 7 2026. Same call we held, three of four levels wrong: formed the week of Sep 7 above $482.15 (closed $511.04), confirmed the week of Sep 14 above $516.95 (closed $518.68), both verified against our own candles. No retest inside 8 candles. Measured move $731.25 in quarters: $544.42 reached, then $606.70, $668.98, $731.25 \\u2014 so a quarter done and then price went the other way. OUR OWN RULES DISCOUNT THIS HARD and they are right to: price $252.82 against a $516.95 confirm is the break 51% undone, past DORMANT_UNDONE, so SLOT_UNDONE strips it of the credit its confirmed stage claims. The source tool ranks it first on this stock; we do not, and the difference is that their ranking cannot see a break being given back. Levels imported, slot not.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"forming\",\n        dormant: true,\n        dormantSince: \"2026-11-28\",\n        dormantNote: \"Shelved 2026-11-28: nothing has broken and the nearest trigger is 42% away, so there is no break to watch for yet. It comes back when price is within 10% of it.\",\n        signal: 387.38,\n        invalidation: 177.35,\n        target: 718.83,\n        lines: [\n          { from: [\"2026-05-22\", 1046.22], to: [\"2026-11-27\", 387.38] },\n          { from: [\"2026-05-22\", 714.78], to: [\"2026-11-27\", 177.35] },\n        ],\n        note: \"Auto-detected falling wedge on the daily chart. No break yet.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Descending Channel\",\n        timeframe: \"daily\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-11-05\",\n        signal: 328.89,\n        confirm: 279.78,\n        invalidation: 295.97, breakInvalidation: 326.83, profileStop: 365.06,\n        target: 166.84,\n        lines: [\n          { from: [\"2026-08-03\", 626.69], to: [\"2026-11-27\", 458.02] },\n          { from: [\"2026-08-03\", 464.65], to: [\"2026-11-27\", 295.97] },\n        ],\n        note: \"Auto-detected descending channel on the daily chart. The break was confirmed with a daily close below $279.78 on Nov 5.\",\n      }"
+    }
+   ]
+  },
+  "TSLA": {
+   "main": "pattern: \"Rising Wedge\",\ntimeframe: \"weekly\",\ndirection: \"down\",\nstage: \"confirmed\",\nstageDate: \"2026-07-20\",\nsignal: 403.99,\nconfirm: 377.22,\ninvalidation: 486.40,\nbreakInvalidation: 461.14,\ntarget: 292.28,\nlines: [\n      { from: [\"2026-02-23\", 420.34], to: [\"2026-11-02\", 490.29] },\n      { from: [\"2026-02-23\", 308.63], to: [\"2026-11-02\", 480.27] },\n    ],\nfailRule: \"a completed weekly close above $486.40, then a follow-through close above that candle's high.\",\nnote: \"Price broke down out of a rising wedge on the weekly chart and confirmed with a weekly close below $377.22. The July flush stopped short of the target, and price has since recovered to just under the confirmation level. Weekly close pending.\",",
+   "name": "Tesla, Inc.",
+   "setups": [
+    {
+     "auto": false,
+     "label": "alt",
+     "text": "{\n      pattern: \"Descending Channel\",\n      timeframe: \"weekly\",\n      direction: \"up\",\n      stage: \"signal\",\n      stageDate: \"2026-11-23\",\n      signal: 389.8,\n      confirm: 401.18,\n      invalidation: 258.76,\n      target: 520.83,\n      lines: [\n        { from: [\"2025-12-22\", 498.83], to: [\"2026-11-23\", 389.8] },\n        { from: [\"2025-12-22\", 367.8], to: [\"2026-11-23\", 258.76] },\n      ],\n      signalRule: \"a completed weekly close above $389.80, the channel's upper line; two closes in a row back inside cancel it. The week of Nov 23 closed $400.00.\",\n      confirmRule: \"a later completed weekly close above $401.18, the high of the week that signalled.\",\n      failRule: \"a completed weekly close below $258.76, the channel's lower line, then a follow-through close below that candle's low.\",\n      note: \"The year-long falling channel from the December 2025 high near $499, broken upward in the week of Nov 23: a $400.00 close through the $389.80 upper line, on a week whose $401.18 high is the confirm. From the source tool; signal week and confirm reproduce off our weekly candles. The detector's own drawing of this channel ($368.58 signal, $494.11 target) is replaced by it.\",\n    }"
+    },
+    {
+     "auto": true,
+     "label": "more[0]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"down\",\n        stage: \"confirmed\",\n        stageDate: \"2026-07-20\",\n        signal: 389.67,\n        confirm: 377.22,\n        invalidation: 423.94,\n        breakInvalidation: 391.58,\n        target: 230.53,\n        lines: [\n          { from: [\"2025-07-07\", 447.9], to: [\"2026-11-16\", 583.07] },\n          { from: [\"2025-07-07\", 288.77], to: [\"2026-11-16\", 423.94] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. The break was confirmed with a weekly close below $377.22 on Jul 20.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[1]",
+     "text": "{\n        auto: true,\n        pattern: \"Ascending Channel\",\n        timeframe: \"weekly\",\n        direction: \"both\",\n        stage: \"forming\",\n        breakUp: 407.58,\n        breakDown: 347.26,\n        goalUp: 467.9,\n        goalDown: 286.95,\n        lines: [\n          { from: [\"2026-07-27\", 357.7], to: [\"2026-11-23\", 407.58] },\n          { from: [\"2026-07-27\", 297.38], to: [\"2026-11-23\", 347.26] },\n        ],\n        note: \"Auto-detected ascending channel on the weekly chart. No break yet: a weekly close above $407.58 or below $347.26 would start a signal.\",\n      }"
+    },
+    {
+     "auto": true,
+     "label": "more[2]",
+     "text": "{\n        auto: true,\n        pattern: \"Falling Wedge\",\n        timeframe: \"daily\",\n        direction: \"up\",\n        stage: \"signal\",\n        stageDate: \"2026-11-27\",\n        signal: 390.99,\n        confirm: 401.18,\n        invalidation: 343.53,\n        target: 449.27,\n        lines: [\n          { from: [\"2026-10-16\", 418.41], to: [\"2026-11-27\", 390.99] },\n          { from: [\"2026-10-16\", 349.33], to: [\"2026-11-27\", 343.53] },\n        ],\n        note: \"Auto-detected falling wedge on the daily chart. A daily close beyond the line on Nov 27 gave a signal; it needs a close beyond $401.18 to confirm.\",\n      }"
+    }
+   ]
+  },
+  "VZ": {
+   "main": "pattern: \"Falling Wedge\",\ntimeframe: \"daily\",\ndirection: \"up\",\nstage: \"confirmed\",\nstageDate: \"2026-11-04\",\nsignal: 44.2,\nconfirm: 45.29,\ninvalidation: 34.56,\nbreakInvalidation: 37.41,\nprofileStop: 43.93,\ntarget: 53.39,\nlines: [\n      { from: [\"2026-08-17\", 57.21], to: [\"2026-11-04\", 41.7] },\n      { from: [\"2026-08-17\", 48.0], to: [\"2026-11-04\", 37.4] },\n    ],\nsignalRule: \"a completed daily close above $44.20; a close back inside cancels it.\",\nconfirmRule: \"a later completed daily close above $45.29, beyond the signal candle's high.\",\nfailRule: \"a completed daily close below $38.92, then a follow-through close below that candle's low.\",\nnote: \"The slide from the September high near $52 narrowed into a falling wedge, with the lower line catching the Oct 9 low around $40. Price closed above the upper line on Oct 22 for the signal and is holding just under the confirmation level; it needs a daily close above $45.29 to confirm.\",",
+   "name": "Verizon Communications",
+   "setups": []
+  }
+ }
+}

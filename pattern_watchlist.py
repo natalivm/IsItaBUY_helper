@@ -661,9 +661,57 @@ def history_entry(sv, main, finish_date, kind, indent='      '):
     return '\n'.join(rows)
 
 
+def _own_auto(pos):
+    """The `auto: true` written on this setup itself (on the entry's fields, the stock's flag)."""
+    return bool(pos is not None and pos.get('auto', (0, 0, None))[2])
+
+
 def rebuild_entry(text, e, main_pos, alt_pos=None, stored=(), main_auto=False, alt_auto=False, history=()):
-    """Entry text with the given main setup, optional second setup and stored setups."""
+    """Entry text with the given main setup, optional second setup and stored setups.
+
+    The `auto` flags are worked out here as well as by the caller, because the callers
+    were losing them: 158 rows went from machine-drawn to "posted by hand" between Oct 20
+    and Nov 26, every one of them by the bot. Three rules, each closing one way it leaked:
+
+    - On a machine-drawn row (`auto: true` on the entry) every setup is detector output --
+      `_ts_entry` used to flag only the entry -- so the flag goes wherever its setups go.
+      Before this, `reslot` and `dedupe` promoting one of them to main read the flag off
+      the setup, found none, and wrote the stock back as hand-posted.
+    - A second setup keeps its own flag. `refresh_stale` and `retire_failed` passed
+      `alt_auto=False` and dropped it from an alt they never meant to touch.
+    - The entry flag never covers a hand-written setup. On an auto entry an unflagged
+      setup reads as detector output and Friday's `--redo-auto` rewrites the whole entry
+      from scratch, so flipping a hand-posted row to auto because a machine drawing won
+      the main slot puts every hand-written setup left on it up for deletion. If one is
+      still live, it takes the main slot instead and the machine drawing keeps its own
+      flag one slot down.
+    """
     f = e['fields']
+    entry_auto = _own_auto(f)
+    stored = list(stored)
+    forced = set()                                 # stored setups whose flag came from a slot
+    if entry_auto:
+        main_auto, alt_auto = True, alt_pos is not None
+    else:
+        main_auto = main_auto or (main_pos is not f and _own_auto(main_pos))
+        if main_auto:
+            others = [p for p in ([alt_pos] if alt_pos is not None else []) + stored
+                      if p is not main_pos and not _own_auto(p)]
+            hand = next((p for p in others if not p.get('dormant', (0, 0, None))[2]), None)
+            if hand is None and others:
+                # Only shelved hand-written setups are left. One cannot hold the main slot,
+                # and the entry flag would expose it to the rewrite, so the row stays
+                # hand-posted and the machine drawing loses its flag: a missing red dot is
+                # recoverable, a deleted hand-written setup is not.
+                main_auto = False
+            elif hand is not None:
+                demoted, main_pos, main_auto = main_pos, hand, False
+                if hand is alt_pos:
+                    alt_pos, alt_auto = demoted, True
+                else:
+                    stored = [demoted if p is hand else p for p in stored]
+                    forced.add(id(demoted))
+        alt_auto = alt_auto or _own_auto(alt_pos)
     main_pattern = f['pattern'][2] if 'pattern' in f else None
     rows = ["{"]
     for k in ('ticker', 'name'):
@@ -700,7 +748,7 @@ def rebuild_entry(text, e, main_pos, alt_pos=None, stored=(), main_auto=False, a
         rows.append("    more: [")
         for pos in stored:
             rows.append("      {")
-            if pos.get('auto', (0, 0, None))[2]:
+            if entry_auto or _own_auto(pos) or id(pos) in forced:
                 rows.append("        auto: true,")
             rows += _setup_text(text, pos, '        ', inherit=main_pattern)
             rows.append("      },")
@@ -830,6 +878,48 @@ def _live_breaks(s, text, pos, sym, tf, now_et, date):
     if abs(live_up - up) > BREAK_DRIFT * abs(up) or abs(live_dn - dn) > BREAK_DRIFT * abs(dn):
         return s
     return {**s, 'breakUp': live_up, 'breakDown': live_dn}
+
+
+def _live_signal(s, main, text, pos, sym, tf, now_et, date):
+    """`s` with its signal level read off the broken line at the latest completed candle.
+
+    The pending test uses `signal` both ways: a `forming` setup signals on a close past it, a
+    `signal` setup is cancelled by a close back past it. The stored number is the line at the
+    candle it was written for, and PATTERN_RULES.md says the cancel is a close back *inside*,
+    which is the line where it stands now. On a falling upper line the stale level cancels a
+    break early -- TSLA's weekly channel signalled at $389.80 on a line dropping ~$2.40 a
+    week, so a $388.50 close next week would have cancelled it while still above the line --
+    and on a rising lower line it cancels late. The detector made the same mistake, which is
+    what kept QQQ's channel cycling between `forming` and `update`.
+
+    Falls back to the stored level exactly as `_live_breaks` does: no lines, no candles,
+    anchors off the chart, a pattern without a broken line, or a live value more than
+    `BREAK_DRIFT` from the stored one.
+    """
+    sig, d = s.get('signal'), s.get('direction')
+    if sig is None or d not in ('up', 'down') or s.get('stage') not in ('forming', 'signal'):
+        return s
+    pattern = s.get('pattern') or main.get('pattern') or ''
+    if 'Channel' not in pattern and 'Wedge' not in pattern:
+        return s
+    lines = stored_lines(text, pos)
+    bars = _load_chart_bars(sym, tf)
+    if not lines or len(lines) < 2 or not bars or not bars.get('t'):
+        return s
+    t = list(bars['t'])
+    if tf == 'daily' and date > t[-1]:
+        t.append(date)
+    i = _completed_count(t, tf, now_et) - 1
+    if i < 0:
+        return s
+    at = {dt: n for n, dt in enumerate(t)}
+    (d0, v0), (d1, v1) = lines[0 if d == 'up' else 1]       # [upper, lower]: the broken one
+    if d0 not in at or d1 not in at or at[d1] == at[d0]:
+        return s
+    live = v1 + (v1 - v0) / (at[d1] - at[d0]) * (i - at[d1])
+    if abs(live - sig) > BREAK_DRIFT * abs(sig):
+        return s
+    return {**s, 'signal': live}
 
 
 def _live_invalidation(s, main, text, pos, sym, tf, now_et, date):
@@ -1300,7 +1390,9 @@ def update_watchlist(quotes, apply=False, path=None, news_path=None,
                     if past:
                         review.append(f"{sym} ({label}): still past invalidation ${_fmt_price(inv)} at ${new_price} — a follow-through close marks it failed")
 
-            reason, next_stage = _pending_break(_live_breaks(s, text, pos, sym, tf, now_et, date), price)
+            live = _live_signal(_live_breaks(s, text, pos, sym, tf, now_et, date),
+                                main, text, pos, sym, tf, now_et, date)
+            reason, next_stage = _pending_break(live, price)
             if reason and not is_close:
                 review.append(f"{sym} ({label}): trading at ${new_price} past a limit — market still open; only the close counts, re-check after 16:00 ET")
                 continue
@@ -2045,9 +2137,15 @@ def retire_failed(apply=False, path=None, verbose=True):
             else:
                 stored.append(pos)
         if main_pos is None:                       # the main itself failed: promote a survivor
-            main_pos = alt_pos or (stored.pop(0) if stored else None)
+            # A live one first: shelving is for setups OFF the row, and a shelved reading in
+            # the main slot is the row showing what it was told to hide. A dormant one only
+            # when nothing else is left, because the placeholder below would delete it.
+            live = [p for p in stored if not p.get('dormant', (0, 0, None))[2]]
+            main_pos = alt_pos or (live[0] if live else (stored[0] if stored else None))
             if main_pos is alt_pos:
                 alt_pos = None
+            elif main_pos is not None:
+                stored.remove(main_pos)
         if main_pos is None:
             # Nothing left on the row. prune_finished's own answer is a placeholder the
             # detector fills on its next pass, so use that rather than leaving it empty.
@@ -2347,7 +2445,13 @@ def reslot_setups(apply=False, path=None):
         live = [pos for pos in every if not vals(pos).get('dormant')]
         if len(live) < 2:
             continue
-        ranked = sorted(live, key=lambda pos: -slot_score(vals(pos), m))
+        # A setup someone read outranks every one nobody has, whatever the scores say --
+        # slot_score's −15 for `auto` says "never over a setup someone read" and cannot
+        # promise it: AMZN's hand-posted weekly hammer, forming at 20, lost the second slot
+        # to a machine-drawn confirmed channel at 41. On the main's fields `auto` is the
+        # stock's flag, which is the right answer for the main too.
+        unread = lambda pos: bool(vals(pos).get('auto'))
+        ranked = sorted(live, key=lambda pos: (unread(pos), -slot_score(vals(pos), m)))
         best = ranked[0]
         cands = [pos for pos in ranked[1:] if not _same_call(vals(pos), vals(best))]
         second = cands[0] if cands else (ranked[1] if len(ranked) > 1 else None)
@@ -2367,19 +2471,25 @@ def reslot_setups(apply=False, path=None):
         if second is not None and bd in ('up', 'down'):
             base = slot_score(vals(second), m)
             opp = [pos for pos in cands if vals(pos).get('direction') in ('up', 'down')
-                   and vals(pos).get('direction') != bd]
+                   and vals(pos).get('direction') != bd
+                   and unread(pos) <= unread(second)]   # never trades a read setup for an unread one
             if opp and slot_score(vals(opp[0]), m) >= base - SLOT_OPPOSITE:
                 second = opp[0]
         if best is e['fields'] and second is e['alt']:
             continue
         rest = [pos for pos in every if pos is not best and pos is not second]
         bv, sv2 = vals(best), vals(second) if second else {}
+        a, b = e['span']
+        body = rebuild_entry(text, e, best, second, rest, bool(bv.get('auto')), bool(sv2.get('auto')))
+        # rebuild_entry keeps a hand-written setup in the main slot over a machine drawing
+        # (see its docstring), which can hand back the row exactly as it was. That is not
+        # a move, and reporting it would print the same rows on every run.
+        if body == text[a:b + 1]:
+            continue
         moved.append(f"{tk}: {bv.get('timeframe')} {bv.get('pattern')} ({bv.get('stage')}, "
                      f"{slot_score(bv, m):.0f}) + {sv2.get('timeframe')} {sv2.get('pattern')} "
                      f"({sv2.get('stage')}, {slot_score(sv2, m):.0f})")
-        a, b = e['span']
-        cuts.append((a, b + 1, rebuild_entry(text, e, best, second, rest,
-                                             bool(bv.get('auto')), bool(sv2.get('auto')))))
+        cuts.append((a, b + 1, body))
     new_text = text
     for a, b, repl in sorted(cuts, reverse=True):
         new_text = new_text[:a] + repl + new_text[b:]
