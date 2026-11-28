@@ -15,6 +15,7 @@ import InvestmentVerdict from './InvestmentVerdict';
 import BurryIndicator from './BurryIndicator';
 import DebtIndicator from './DebtIndicator';
 import SetupChart from './SetupChart';
+import SetupsCard from './SetupsCard';
 import { cn, rsRatingColor } from '../utils';
 import { useSwipeNavigation } from '../hooks/useSwipeNavigation';
 
@@ -25,7 +26,9 @@ interface Props {
   investmentConclusion: { pwAvg: number; cagr: number };
   activeStockData: { label: string; color?: string } | undefined;
   onBack: () => void;
+  backLabel: string;
   onNext?: () => void;
+  onOpenWatchlist: (ticker: string) => void;
 }
 
 /** One labelled figure in the analysis card's top row. */
@@ -99,7 +102,9 @@ const StockDetailView: React.FC<Props> = ({
   investmentConclusion,
   activeStockData,
   onBack,
-  onNext
+  backLabel,
+  onNext,
+  onOpenWatchlist,
 }) => {
   const tc = tickerDef.themeColor;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -155,6 +160,7 @@ const StockDetailView: React.FC<Props> = ({
           currentProjection={currentProjection}
           activeStockData={activeStockData}
           onBack={onBack}
+          backLabel={backLabel}
         />
 
         <StockMetricCards metrics={metrics} themeColor={tc} />
@@ -175,12 +181,9 @@ const StockDetailView: React.FC<Props> = ({
               />
 
               <div className="flex flex-col gap-8 relative">
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-6 items-center">
-                  <Metric label="Entry CAGR">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
+                  <Metric label="Base-case return / yr">
                     <span className="text-3xl font-black text-white">{pctFmt(currentProjection.cagrs[4] / 100)}</span>
-                  </Metric>
-                  <Metric label="Target">
-                    <span className="text-3xl font-black" style={{ color: tc }}>{usd(currentProjection.pricePerShare)}</span>
                   </Metric>
                   {isEpsPe && tickerDef.baseEps ? (
                     <Metric label="Fwd P/E">
@@ -197,7 +200,7 @@ const StockDetailView: React.FC<Props> = ({
                       <span className="text-xs text-slate-400 font-bold mb-1.5">/99</span>
                     </div>
                   </Metric>
-                  <Metric label="AI Context">
+                  <Metric label="AI impact">
                     <div className={cn('text-xs font-black px-2 py-1 rounded border inline-block text-center whitespace-nowrap', AI_IMPACT_BADGE[tickerDef.aiImpact])}>
                       {tickerDef.aiImpact.replace('_', ' ')}
                     </div>
@@ -207,8 +210,8 @@ const StockDetailView: React.FC<Props> = ({
                 <div className="h-px bg-slate-800/50 w-full" />
 
                 <div className="space-y-3">
-                  {/* Quant Narrative */}
-                  <Disclosure title="Quant Narrative" icon={<Info className="w-3 h-3" />} titleClass="text-amber-500"
+                  {/* Model narrative */}
+                  <Disclosure title="Model narrative" icon={<Info className="w-3 h-3" />} titleClass="text-amber-500"
                     open={quantOpen} onToggle={() => setQuantOpen(o => !o)} bodyClass="px-4 pb-4 pt-1">
                     <p className="text-lg text-white font-bold leading-snug">{applyNarrativeTokens(currentProjection.config.desc, baseScenarioTokens)}</p>
                   </Disclosure>
@@ -252,15 +255,20 @@ const StockDetailView: React.FC<Props> = ({
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-amber-500 mb-8 mt-1">Model Verdict</h3>
               <div className="space-y-6">
                 <div className="flex flex-col gap-1 border-b border-slate-800 pb-4">
-                  <span className="text-xs text-slate-400 uppercase font-bold tracking-widest">5Y Prob-Weighted CAGR</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold tracking-widest">Expected return / yr</span>
                   <span className="text-3xl font-black leading-none text-white">{pctFmt(investmentConclusion.cagr / 100)}</span>
                 </div>
                 <div className="flex flex-col gap-1 border-b border-slate-800 pb-4">
-                  <span className="text-xs text-slate-400 uppercase font-bold tracking-widest">Blended Value</span>
+                  <span className="text-xs text-slate-400 uppercase font-bold tracking-widest">Fair value (blended)</span>
                   <span className="text-3xl font-black leading-none" style={{ color: tc }}>{usd(investmentConclusion.pwAvg)}</span>
                 </div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Bear, base and bull five-year prices, weighted by how likely each is.
+                </p>
               </div>
             </div>
+
+            <SetupsCard ticker={tickerDef.ticker} themeColor={tc} onOpenWatchlist={onOpenWatchlist} />
 
             {/* Our own candles, the same files the watchlist charts read: no third-party
                 script on the page, and the same prices everywhere. */}

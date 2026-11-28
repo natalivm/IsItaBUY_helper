@@ -1,5 +1,5 @@
-// Prices & Rules open in a dialog from the panel header, so the numbers are a click away
-// without pushing the chart down the page.
+// The rules open in a dialog from the panel header (the prices sit in the panel itself:
+// see PriceLadder in panels.tsx), so the prose does not push the chart down the page.
 //
 // A modal has three duties the first version only partly met: focus goes into it, stays
 // in it, and comes back to the button that opened it however it closes. Focus used to
@@ -11,7 +11,7 @@ import { createPortal } from 'react-dom';
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
 
-const PricesRules: React.FC<{ label?: string; children: React.ReactNode }> = ({ label = 'Prices & Rules', children }) => {
+const PricesRules: React.FC<{ label?: string; children: React.ReactNode }> = ({ label = 'Rules', children }) => {
   const [open, setOpen] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -58,7 +58,7 @@ const PricesRules: React.FC<{ label?: string; children: React.ReactNode }> = ({ 
     <>
       <button ref={trigger} type="button" className="pr-btn" aria-haspopup="dialog"
         onClick={e => { e.stopPropagation(); setOpen(true); }}>
-        Prices &amp; rules
+        Rules
       </button>
       {open && host && createPortal(
         <div className="pr-modal" onClick={close}>

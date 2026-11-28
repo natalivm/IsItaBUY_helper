@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { PATTERN_STOCKS, PatternStock } from '../data/patternWatchlist';
 import { status, Group } from './setupStatus';
+import { isNearEntry, isFresh, distanceToLine, NEAR_ENTRY_BAND, FRESH_DAYS, UNDONE_LIMIT } from '../setupFacets';
 import { pct0, day } from '../format';
 import { momentumOf } from '../momentum';
 import { GROUP_ORDER, GROUP_META, StockGroup } from '../groups';
-import { VALUATION_GROUPS } from 'virtual:valuation-groups';
+import { VALUATION } from 'virtual:valuation-groups';
 import { LedgerRow, Row } from './watchlist/LedgerRow';
 import { Bolt } from './watchlist/icons';
 import './tokens.css';
@@ -16,7 +17,40 @@ import './PatternWatchlist.css';
 // rules on the right (components/watchlist/). Stocks we cover that have no pattern data yet
 // are listed with empty fields.
 
-const GROUPS: [Group | 'all', string][] = [['all', 'All'], ['confirmed', 'Confirmed'], ['atrisk', 'At risk'], ['pending', 'Pending'], ['update', 'Needs update'], ['target', 'Target reached'], ['failed', 'Failed'], ['none', 'No data']];
+// What the list can be narrowed to. The first three are about acting -- where the entry
+// is, what just broke, what momentum backs -- and the rest are the stages that need a
+// look. "Confirmed" is not a chip: it held 171 of 191 rows and split nothing.
+type Show = 'all' | 'near' | 'fresh' | 'momentum' | Group;
+const FACETS: [Show, string, string][] = [
+  ['all', 'All', 'Every stock on the ledger'],
+  ['near', 'Near entry', `A confirmed break back at its line, within ${NEAR_ENTRY_BAND * 100}% — the entry with the tightest stop`],
+  ['fresh', 'Fresh', `Break confirmed in the last ${FRESH_DAYS} days`],
+  ['momentum', 'Momentum', 'Daily RSI backs the setup: 60 or above for a long, 40 or below for a short'],
+];
+const STAGE_CHIPS: [Group, string, string][] = [
+  ['forming', 'Forming', 'No break yet'],
+  ['signal', 'Signal', 'Broke out, waiting for the confirming close'],
+  ['undone', 'Undone', `Confirmed, then gave back more than ${UNDONE_LIMIT * 100}% — the break has come apart`],
+  ['atrisk', 'At risk', 'Closed back past invalidation; a follow-through close fails it'],
+  ['update', 'Needs update', 'Closed past a limit while pending; a new drawing is due'],
+  ['target', 'Target hit', 'Reached its target'],
+  ['failed', 'Failed', 'Invalidated'],
+  ['none', 'No data', 'No setup tracked yet'],
+];
+type Side = 'all' | 'up' | 'down';
+type Sort = 'default' | 'entry' | 'target' | 'momentum';
+const SORTS: [Sort, string][] = [
+  ['default', 'Ledger order'], ['entry', 'Closest to entry'], ['target', 'Room to target'], ['momentum', 'RSI, highest first'],
+];
+
+const showsAs = (r: Row, show: Show): boolean => {
+  const s = r.setup;
+  if (show === 'all') return true;
+  if (show === 'near') return isNearEntry(s, s?.price);
+  if (show === 'fresh') return isFresh(s, s?.priceDate);
+  if (show === 'momentum') return momentumOf(s?.rsi, s?.direction) === 'with';
+  return status(s, s?.price).group === show;
+};
 
 // ── Rows ──
 
@@ -54,6 +88,8 @@ interface PatternWatchlistProps {
    *  time by `stockCatalog()` in vite.config.ts. */
   catalog: { ticker: string; name: string }[];
   onOpenStock: (ticker: string) => void;
+  /** Opens the drawer on the glossary. */
+  onOpenGuide?: () => void;
   headerControls?: React.ReactNode;
   /** Pre-fill the search box — the landing page links here filtered to one symbol. */
   initialQuery?: string;
@@ -73,13 +109,18 @@ const VGROUP_LABEL: Record<VGroup, string> = {
 // paint -- every stock definition and the projection service, 340 KB -- to work out four
 // words per stock. A stock with no valuation page (SPY, QQQ and the watchlist-only symbols)
 // has no group and lands in "Not covered".
-const groupOf = VALUATION_GROUPS as Record<string, VGroup>;
+const groupOf = Object.fromEntries(Object.entries(VALUATION).map(([t, v]) => [t, v.group])) as Record<string, VGroup>;
 
-const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStock, headerControls, initialQuery = '' }) => {
-  const [filter, setFilter] = useState<string>(() => readPref('pbw-filter', 'all'));
-  const [sortBy, setSortBy] = useState<'default' | 'target' | 'momentum'>(() => {
+const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStock, onOpenGuide, headerControls, initialQuery = '' }) => {
+  const [show, setShow] = useState<Show>(() => readPref('pbw-show', 'all') as Show);
+  const [side, setSide] = useState<Side>(() => {
+    const p = readPref('pbw-side', 'all');
+    return p === 'up' || p === 'down' ? p : 'all';
+  });
+  const [checkedOnly, setCheckedOnly] = useState(() => readPref('pbw-checked', '0') === '1');
+  const [sortBy, setSortBy] = useState<Sort>(() => {
     const p = readPref('pbw-sort', 'default');
-    return p === 'target' || p === 'momentum' ? p : 'default';
+    return SORTS.some(([k]) => k === p) ? p as Sort : 'default';
   });
   const [query, setQuery] = useState(initialQuery);
   // `#watchlist/TICKER` names one stock; typing in the box is a search. They used to be
@@ -118,18 +159,20 @@ const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStoc
 
   const hasPage = useMemo(() => new Set(catalog.map(c => c.ticker)), [catalog]);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { all: allRows.length };
-    allRows.forEach(r => { const g = status(r.setup).group; c[g] = (c[g] || 0) + 1; });
-    return c;
-  }, [allRows]);
+  // Side and "checked only" narrow everything, the counts on the chips included, so a chip
+  // always says how many rows it would show.
+  const base = useMemo(() => allRows.filter(r =>
+    (side === 'all' || r.setup?.direction === side)
+    && (!checkedOnly || !!r.setup?.checkedOn)), [allRows, side, checkedOnly]);
 
-  const activeFilter = filter === 'all' || counts[filter] ? filter : 'all';
-  // How many setups RSI currently backs -- shown on the momentum chip when it is off.
-  const hotCount = useMemo(
-    () => allRows.filter(r => momentumOf(r.setup?.rsi, r.setup?.direction) === 'with').length,
-    [allRows],
-  );
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const [k] of [...FACETS, ...STAGE_CHIPS]) c[k] = base.filter(r => showsAs(r, k)).length;
+    return c;
+  }, [base]);
+  const checkedCount = useMemo(() => allRows.filter(r => r.setup?.checkedOn).length, [allRows]);
+
+  const activeShow: Show = show === 'all' || counts[show] ? show : 'all';
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -137,21 +180,21 @@ const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStoc
     // here falls back to the search, rather than showing an empty page.
     const sel = picked.trim().toLowerCase();
     const exact = sel && allRows.some(r => r.ticker.toLowerCase() === sel) ? sel : '';
-    const out = allRows.filter(r =>
-      (activeFilter === 'all' || status(r.setup).group === activeFilter)
-      && (exact ? r.ticker.toLowerCase() === exact : (!q || searchRank(r, q) > 0)));
+    // A route naming one stock shows it whatever the filters say.
+    const out = (exact ? allRows : base).filter(r =>
+      exact ? r.ticker.toLowerCase() === exact : showsAs(r, activeShow) && (!q || searchRank(r, q) > 0));
     // With a query and no sort chosen, the best match leads: searching CAT should put
     // Caterpillar first, not leave it under whatever the stored order happened to be.
     if (q && sortBy === 'default') out.sort((a, b) => searchRank(b, q) - searchRank(a, q));
     if (sortBy === 'target') out.sort((a, b) => toTarget(b.setup) - toTarget(a.setup));
-    if (sortBy === 'momentum') {
-      // Straight RSI, strongest first; stocks with no reading go last. Whether
-      // momentum backs a setup's direction still shows on the row's bolt badge,
-      // so the ranking stays a plain, readable number.
-      out.sort((a, b) => (b.setup?.rsi ?? -1) - (a.setup?.rsi ?? -1));
+    if (sortBy === 'momentum') out.sort((a, b) => (b.setup?.rsi ?? -1) - (a.setup?.rsi ?? -1));
+    if (sortBy === 'entry') {
+      // Nearest to its line first; a setup past its line or without one goes last.
+      const d = (r: Row) => { const x = distanceToLine(r.setup, r.setup?.price); return x == null || x < 0 ? Infinity : x; };
+      out.sort((a, b) => d(a) - d(b));
     }
     return out;
-  }, [allRows, activeFilter, query, picked, sortBy]);
+  }, [allRows, base, activeShow, query, picked, sortBy]);
 
   // The filtered, sorted rows split into the four valuation groups, in order, plus the
   // ledger entries that have no valuation page. Order and sort inside each group are
@@ -180,35 +223,50 @@ const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStoc
         </header>
 
         <div className="tools">
-          <div className="summary" role="group" aria-label="Filter by status">
-            {GROUPS.map(([k, l]) => {
-              const n = counts[k] || 0;
-              if (k !== 'all' && !n) return null;
-              return (
-                <button key={k} className="chip" aria-pressed={activeFilter === k}
-                  onClick={() => { setFilter(k); writePref('pbw-filter', k); }}>
-                  {l}<span className="n">{n}</span>
+          <div className="summary" role="group" aria-label="Show">
+            {FACETS.map(([k, l, help]) => (
+              <button key={k} className="chip" aria-pressed={activeShow === k} title={help}
+                onClick={() => { setShow(k); writePref('pbw-show', k); }}>
+                {k === 'momentum' && <Bolt />}{l}<span className="n">{k === 'all' ? base.length : counts[k]}</span>
+              </button>
+            ))}
+            {STAGE_CHIPS.map(([k, l, help]) => counts[k] ? (
+              <button key={k} className="chip stage" aria-pressed={activeShow === k} title={help}
+                onClick={() => { setShow(k); writePref('pbw-show', k); }}>
+                {l}<span className="n">{counts[k]}</span>
+              </button>
+            ) : null)}
+          </div>
+          <div className="tools-row">
+            <div className="seg" role="group" aria-label="Direction">
+              {(['all', 'up', 'down'] as Side[]).map(k => (
+                <button key={k} className="chip" aria-pressed={side === k}
+                  onClick={() => { setSide(k); writePref('pbw-side', k); }}>
+                  {k === 'all' ? 'Both sides' : k === 'up' ? 'Long' : 'Short'}
                 </button>
-              );
-            })}
-            <button className="chip pctchip" aria-pressed={sortBy === 'target'} title="Sort by highest % to target"
-              onClick={() => { const next = sortBy === 'target' ? 'default' : 'target'; setSortBy(next); writePref('pbw-sort', next); }}>
-              %<span className="n">{sortBy === 'target' ? '↓' : ''}</span>
+              ))}
+            </div>
+            <button className="chip" aria-pressed={checkedOnly}
+              title="Only stocks whose setups somebody checked against the charts"
+              onClick={() => { const next = !checkedOnly; setCheckedOnly(next); writePref('pbw-checked', next ? '1' : '0'); }}>
+              <i className="check-dot" aria-hidden="true" />Checked<span className="n">{checkedCount}</span>
             </button>
             <button className="chip" aria-pressed={grouped}
               title="Split the list into PRIME GROWTH / TURBO GROWTH / WATCH LIST / AVOID"
               onClick={() => { const next = !grouped; setGrouped(next); writePref('pbw-grouped', next ? '1' : '0'); }}>
-              Groups
+              Valuation groups
             </button>
-            <button className="chip momchip" aria-pressed={sortBy === 'momentum'}
-              title="Sort by daily RSI, highest first. The bolt marks setups RSI backs (≥60 for a long, ≤40 for a short)"
-              onClick={() => { const next = sortBy === 'momentum' ? 'default' : 'momentum'; setSortBy(next); writePref('pbw-sort', next); }}>
-              <Bolt /><span className="n">{sortBy === 'momentum' ? '↓' : hotCount || ''}</span>
-            </button>
+            {onOpenGuide && <button className="linkbtn" onClick={onOpenGuide}>What do these mean?</button>}
+            <label className="sortsel">
+              <span>Sort</span>
+              <select value={sortBy} onChange={e => { const v = e.target.value as Sort; setSortBy(v); writePref('pbw-sort', v); }}>
+                {SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+              </select>
+            </label>
+            <input type="search" value={query}
+              onChange={e => { setQuery(e.target.value); setPicked(''); }}
+              placeholder="Search ticker or company" aria-label="Search ticker or company" />
           </div>
-          <input type="search" value={query}
-            onChange={e => { setQuery(e.target.value); setPicked(''); }}
-            placeholder="Search ticker or company" aria-label="Search ticker or company" />
         </div>
 
         <div className="ledger">
@@ -217,7 +275,7 @@ const PatternWatchlist: React.FC<PatternWatchlistProps> = ({ catalog, onOpenStoc
           </div>
           <div className="rows">
             {rows.length === 0
-              ? <div className="empty">No stocks match this filter.</div>
+              ? <div className="empty">No stocks match these filters.</div>
               : sections
                 ? sections.map(([key, label, items]) => (
                   <React.Fragment key={key}>

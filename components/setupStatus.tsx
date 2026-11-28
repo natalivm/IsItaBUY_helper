@@ -8,6 +8,7 @@
 // up on the split). Five helpers in their own module is what the split costs.
 import React from 'react';
 import type { PatternStage } from '../data/patternWatchlist';
+import { isUndone, FacetSetup } from '../setupFacets';
 import './tokens.css';
 import './PatternWatchlist.css';
 
@@ -39,28 +40,37 @@ export const Icon: React.FC<{ name: IconName; color?: string }> = ({ name, color
   }
 };
 
-export type Group = 'confirmed' | 'atrisk' | 'pending' | 'update' | 'target' | 'failed' | 'none';
-// `mid` sits between `short` (ledger pill) and `label` (panel heading): it names
-// the direction without the sentence, for the setup cards in the expanded row.
+// One word per stage, everywhere: the row pill (`short`), the setup cards and landing pills
+// (`mid`, the word with its direction) and the panel heading (`label`, the word in a
+// sentence). It used to be "Waiting" on a row, "Forming" on the stage rail and "Pending" in
+// the filter for the same stage. Help > Guide carries the glossary.
+export type Group = 'confirmed' | 'atrisk' | 'forming' | 'signal' | 'undone' | 'update' | 'target' | 'failed' | 'none';
 export interface Status { label: string; mid: string; short: string; cls: string; icon: IconName; group: Group }
 
-export function status(s: { direction: string; stage: PatternStage } | null): Status {
+/** A setup's status. Pass `price` to let a confirmed break that has come apart read as
+ *  "Undone" rather than "Confirmed" (setupFacets.isUndone). */
+export function status(s: FacetSetup & { stage: PatternStage } | null, price?: number): Status {
   if (!s) return { label: 'No pattern data yet', mid: 'No data', short: 'No data', cls: 'st-fail', icon: 'dash', group: 'none' };
-  const dn = s.direction === 'down', word = dn ? 'Downward' : 'Upward', side = dn ? 'Down' : 'Up';
-  const tone = dn ? 'st-down' : 'st-up';
+  const dn = s.direction === 'down', side = dn ? 'Down' : 'Up';
+  const tone = dn ? 'st-down' : 'st-up', arrow: IconName = dn ? 'down' : 'up';
+  // Only a confirmed break or a retest can read as undone: an at-risk setup has closed past
+  // its line, which is worse, and keeps its own name.
+  if (price != null && (s.stage === 'confirmed' || s.stage === 'retest') && isUndone(s, price)) {
+    return { label: `${side} break undone`, mid: `${side} undone`, short: 'Undone', cls: 'st-fail', icon: 'alert', group: 'undone' };
+  }
   switch (s.stage) {
-    case 'forming':   return { label: 'Waiting for a break', mid: 'Forming', short: 'Waiting', cls: 'st-wait', icon: 'clock', group: 'pending' };
-    case 'signal':    return { label: `${word} break pending`, mid: `${side} pending`, short: 'Pending', cls: 'st-wait', icon: dn ? 'down' : 'up', group: 'pending' };
-    case 'confirmed': return { label: `${word} break confirmed`, mid: `${side} confirmed`, short: 'Confirmed', cls: tone, icon: 'check', group: 'confirmed' };
+    case 'forming':   return { label: s.direction === 'both' ? 'Forming — could break either way' : 'Forming — no break yet', mid: 'Forming', short: 'Forming', cls: 'st-wait', icon: 'clock', group: 'forming' };
+    case 'signal':    return { label: `${side} signal — awaiting confirmation`, mid: `${side} signal`, short: 'Signal', cls: 'st-wait', icon: arrow, group: 'signal' };
+    case 'confirmed': return { label: `${side} break confirmed`, mid: `${side} confirmed`, short: 'Confirmed', cls: tone, icon: 'check', group: 'confirmed' };
     // A confirmed break back on its boundary: still confirmed, grouped and coloured as such.
-    case 'retest':    return { label: 'Retest in progress', mid: `${side} retest`, short: 'Retest', cls: tone, icon: 'check', group: 'confirmed' };
+    case 'retest':    return { label: `${side} break — retest`, mid: `${side} retest`, short: 'Retest', cls: tone, icon: 'check', group: 'confirmed' };
     // The first leg of the failure test has fired: its own timeframe closed back past
     // invalidation and only the follow-through close is outstanding. Amber, not red --
     // the break has not failed, and the levels and the target are unchanged.
-    case 'atRisk':    return { label: 'At risk', mid: `${side} at risk`, short: 'At risk', cls: 'st-risk', icon: 'alert', group: 'atrisk' };
-    case 'target':    return { label: 'Target reached', mid: 'Target hit', short: 'Target hit', cls: tone, icon: 'target', group: 'target' };
-    case 'failed':    return { label: 'Pattern failed', mid: 'Failed', short: 'Failed', cls: 'st-fail', icon: 'x', group: 'failed' };
-    case 'update':    return { label: 'Needs updating', mid: 'Needs update', short: 'Update', cls: 'st-upd', icon: 'refresh', group: 'update' };
+    case 'atRisk':    return { label: `${side} break at risk`, mid: `${side} at risk`, short: 'At risk', cls: 'st-risk', icon: 'alert', group: 'atrisk' };
+    case 'target':    return { label: 'Target hit', mid: 'Target hit', short: 'Target hit', cls: tone, icon: 'target', group: 'target' };
+    case 'failed':    return { label: 'Failed', mid: 'Failed', short: 'Failed', cls: 'st-fail', icon: 'x', group: 'failed' };
+    case 'update':    return { label: 'Needs update', mid: 'Needs update', short: 'Needs update', cls: 'st-upd', icon: 'refresh', group: 'update' };
   }
 }
 

@@ -11,9 +11,12 @@ import type { PatternStock } from '../../data/patternWatchlist';
 import { status, Icon } from '../setupStatus';
 import { usd, pct, cap, day } from '../../format';
 import { momentumOf, stretchedBy } from '../../momentum';
+import { isNearEntry } from '../../setupFacets';
 import { Flag, Undone, undoneBy } from './panels';
 import { flagFor } from './marketClock';
 import { Detail } from './Detail';
+import { VALUATION } from 'virtual:valuation-groups';
+import { RatingChip } from './RatingChip';
 import { Bolt, Chev, Cross } from './icons';
 
 export interface Row { ticker: string; name: string; setup: PatternStock | null }
@@ -63,7 +66,8 @@ const Levels: React.FC<{ s: PatternStock | null }> = ({ s }) => {
 export const LedgerRow: React.FC<{
   row: Row; hasPage: boolean; open: boolean; onToggle: () => void; onOpenPage: (ticker: string) => void;
 }> = ({ row, hasPage, open, onToggle, onOpenPage }) => {
-  const s = row.setup, st = status(s), id = 'd-' + row.ticker;
+  const s = row.setup, st = status(s, s?.price), id = 'd-' + row.ticker;
+  const rating = VALUATION[row.ticker]?.rating;
   const item = useRef<HTMLDivElement>(null);
 
   // Opening lifts the row to the top of the screen so its panel is whole;
@@ -88,13 +92,12 @@ export const LedgerRow: React.FC<{
               <b>{row.ticker}</b>
             </button>
           ) : <b>{row.ticker}</b>}
-          {/* A red dot is a property of the SETUP shown here (machine-drawn, unchecked); a
-              green dot is a property of the STOCK (somebody checked it). Independent, so
-              both can show at once. */}
-          {s?.auto && (
-            <i className="auto-dot stock" role="img" aria-label="Unchecked setup"
-              title={`The setup shown for ${row.ticker} was drawn by the detector — its lines and levels have not been checked by hand`} />
-          )}
+          {/* The valuation verdict beside the ticker, so "is it cheap?" sits next to "is the
+              chart right?" on every row. It opens the same page the ticker does. */}
+          {rating && <RatingChip rating={rating} />}
+          {/* A green check for a stock somebody read against the charts. The row no longer
+              carries a red dot for a machine drawing: 153 of 191 rows had one, so it marked
+              nothing. The setup list in the expanded row still marks each drawing. */}
           {s?.checkedOn && (
             <i className="check-dot stock" role="img" aria-label="Checked by hand"
               title={`${row.ticker} was checked by hand on ${day(s.checkedOn)}`} />
@@ -103,15 +106,14 @@ export const LedgerRow: React.FC<{
         </span>
         <span className="stcell">
           <span className={`pill ${st.cls}`} title={st.label}>
-            <Icon name={!s ? 'dash' : s.stage === 'update' ? 'refresh' : s.direction === 'both' ? 'clock' : s.direction === 'down' ? 'down' : 'up'} />{st.short}
+            <Icon name={!s ? 'dash' : st.group === 'undone' || st.group === 'atrisk' || st.group === 'update' ? st.icon : s.direction === 'both' ? 'clock' : s.direction === 'down' ? 'down' : 'up'} />{st.short}
           </span>
         </span>
         <span className="meta">
           {s && <span className="txt">{s.pattern} · {cap(s.timeframe || 'daily')}</span>}
-          {s?.auto && <i className="auto-dot" title="This setup was auto-detected — its lines and levels have not been checked by hand" />}
           <Flag text={s ? flagFor(s.timeframe, s.flag) : undefined} />
           <Flag text={s?.tag} keyFlag />
-          <Undone pct={undoneBy(s, s?.price)} tf={s?.timeframe} />
+          <Undone pct={undoneBy(s, s?.price)} tf={s?.timeframe} near={isNearEntry(s, s?.price)} />
           {s?.agree && s.agree.n > 1 && <span className="flag agree" title="Stored setups pointing to a similar target">{s.agree.n} agree</span>}
           {s && <MomentumFlag s={s} />}
         </span>
@@ -124,7 +126,7 @@ export const LedgerRow: React.FC<{
       </div>
       <div id={id} hidden={!open}>
         {open && (s
-          ? <Detail s={s} st={st} />
+          ? <Detail s={s} st={st} onOpenPage={hasPage ? onOpenPage : undefined} />
           : <div className="empty-detail">No trading setup tracked for {row.ticker} yet.</div>)}
       </div>
     </div>

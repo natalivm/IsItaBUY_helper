@@ -10,6 +10,8 @@ interface Props {
   currentProjection: ProjectionData;
   activeStockData: { label: string; color?: string } | undefined;
   onBack: () => void;
+  /** Where Back goes, in words: "Back to watchlist" / "Back to home". */
+  backLabel: string;
   children?: React.ReactNode;
 }
 
@@ -18,6 +20,7 @@ const StockPageHeader: React.FC<Props> = ({
   currentProjection,
   activeStockData,
   onBack,
+  backLabel,
   children,
 }) => {
   const tc = tickerDef.themeColor;
@@ -27,7 +30,7 @@ const StockPageHeader: React.FC<Props> = ({
   // compounded at WACC. Labelled as a 5Y target (DCF methodology noted) so it's
   // never mistaken for a present-day fair value.
   const isEpsPe = tickerDef.modelType === 'EPS_PE';
-  const valueLabel = '5Y BASE TARGET';
+  const valueLabel = 'BASE TARGET (5 YR)';
   const valueSub = isEpsPe ? '5Y fwd · base case' : '5Y fwd @ WACC · base case';
 
   return (
@@ -39,7 +42,7 @@ const StockPageHeader: React.FC<Props> = ({
         style={{ color: tc }}
       >
         <ArrowLeft className="w-4 h-4" />
-        Return to Universe
+        {backLabel}
       </motion.button>
 
       <header className="mb-12 border-b-2 pb-8" style={{ borderColor: tc }}>

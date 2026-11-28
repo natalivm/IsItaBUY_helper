@@ -241,6 +241,13 @@ const HotCard: React.FC<{ h: HotSetup; rank: number; onOpenWatchlist: (ticker: s
         <span className="pat">{h.pattern} · {cap(h.timeframe)}</span>
       </div>
 
+      {/* Why it ranks, in two lines: the score itself means nothing to a reader. */}
+      {h.why && h.why.length > 0 && (
+        <ul className="why">
+          {h.why.map(w => <li key={w}>{w}</li>)}
+        </ul>
+      )}
+
       <button className="go" onClick={() => onOpenWatchlist(h.ticker)}>
         See {h.ticker} in the watchlist<Arrow />
       </button>
@@ -253,8 +260,9 @@ const HotCard: React.FC<{ h: HotSetup; rank: number; onOpenWatchlist: (ticker: s
 const EarningsRow: React.FC<{
   e: EarningsEvent;
   setup?: LandingRow['main'];
+  checked?: boolean;
   onOpenWatchlist: (ticker: string) => void;
-}> = ({ e, setup, onOpenWatchlist }) => {
+}> = ({ e, setup, checked, onOpenWatchlist }) => {
   const st = status(setup ?? null);
   return (
     <li>
@@ -270,21 +278,22 @@ const EarningsRow: React.FC<{
         <Pill st={st} text={st.mid} />
         <span className="epat">
           {setup ? `${setup.pattern} · ${cap(setup.timeframe)}` : 'No setup posted yet'}
-          {setup?.auto && <i className="auto-dot" title="Auto-detected: check by hand" />}
+          {checked && <i className="check-dot" title="Checked by hand" />}
         </span>
       </button>
     </li>
   );
 };
 
+// The reader's own date, YYYY-MM-DD.
+function todayIso(): string {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+}
+
 // Days left until a report, as a label — the week reads differently on Thursday.
 function countdown(iso: string): string | null {
-  const today = new Date();
-  const d = Math.round(
-    (Date.parse(iso + 'T12:00:00') - Date.parse(
-      `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}T12:00:00`
-    )) / 86_400_000,
-  );
+  const d = Math.round((Date.parse(iso + 'T12:00:00') - Date.parse(todayIso() + 'T12:00:00')) / 86_400_000);
   if (d < 0) return 'Reported';
   if (d === 0) return 'Today';
   if (d === 1) return 'Tomorrow';
@@ -303,19 +312,33 @@ interface LandingProps {
   headerControls?: React.ReactNode;
 }
 
-const Stat: React.FC<{ n: number; label: string; tone?: string }> = ({ n, label, tone }) => {
+/** One figure. With `onClick` it is a button that opens the ledger on that filter. */
+const Stat: React.FC<{ n: number; label: string; tone?: string; onClick?: () => void; hint?: string }> = ({ n, label, tone, onClick, hint }) => {
   const shown = useCountUp(n);
-  return (
-    <div className={`stat${tone ? ' ' + tone : ''}`}>
+  const body = (
+    <>
       <b className="num">{shown}</b>
       <span>{label}</span>
-    </div>
+    </>
   );
+  return onClick
+    ? <button className={`stat link${tone ? ' ' + tone : ''}`} onClick={onClick} title={hint}>{body}</button>
+    : <div className={`stat${tone ? ' ' + tone : ''}`}>{body}</div>;
+};
+
+/** Open the ledger with a filter already chosen. The ledger reads its filter preference on
+ *  mount, so setting it first is enough; storage being unavailable only loses the preset. */
+const openFiltered = (show: string, open: () => void) => {
+  try { localStorage.setItem('pbw-show', show); } catch { /* the plain ledger still opens */ }
+  open();
 };
 
 const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerControls }) => {
   const { weekOf, weekEnd, hot, earnings } = WEEKLY_FEATURE;
   const still = useReducedMotion();
+  // The lists are posted at Friday's close, so from then until Monday they describe the
+  // coming week, and "this week" would name the one that just ended.
+  const when = todayIso() < weekOf ? 'next week' : 'this week';
 
   const setups = useMemo(() => new Map(LANDING_ROWS.map(r => [r.ticker, r])), []);
 
@@ -356,10 +379,15 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
         </header>
 
         <motion.div className="stats" {...rise(4)}>
+          {/* Things to act on, not totals: "292 breaks confirmed" told a visitor nothing to do. */}
+          <Stat n={stats.nearEntry} label="at their entry now" tone="hot"
+            hint="Confirmed breaks back at their line: the entry with the tightest stop. Opens the watchlist on them."
+            onClick={() => openFiltered('near', () => onOpenWatchlist())} />
+          <Stat n={stats.fresh} label="fresh breaks, 10 days"
+            hint="Breaks confirmed in the last ten days. Opens the watchlist on them."
+            onClick={() => openFiltered('fresh', () => onOpenWatchlist())} />
+          <Stat n={stats.reporting} label={`reporting ${when}`} />
           <Stat n={stats.covered} label="stocks covered" />
-          <Stat n={stats.tracked} label="setups tracked" />
-          <Stat n={stats.confirmed} label="breaks confirmed" tone="hot" />
-          <Stat n={stats.reporting} label="reporting this week" />
         </motion.div>
 
         <section>
@@ -372,7 +400,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
             {pricedOn && <div className="asof">Prices as of {day(pricedOn)} · 90-day history shown</div>}
           </div>
           {hot.length === 0 ? (
-            <div className="empty">No setup cleared the bar this week. The full watchlist is still there.</div>
+            <div className="empty">No setup cleared the bar {when}. The full watchlist is still there.</div>
           ) : (
             // Two shortlists rather than one: ranking both directions together let a
             // one-sided week take every slot, which reads as a market call instead of a
@@ -396,7 +424,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
 
         <section>
           <div className="sec-head">
-            <h2>Reporting this week</h2>
+            <h2>Reporting {when}</h2>
             <p>
               Earnings between {span(weekOf, weekEnd)}, by the day they report, each
               with the setup it carries into the print. A card opens that setup.{' '}
@@ -405,7 +433,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
             </p>
           </div>
           {earnings.length === 0 ? (
-            <div className="empty">No reports scheduled this week.</div>
+            <div className="empty">No reports scheduled {when}.</div>
           ) : (
             <div className="earn">
               {byDay.map(({ iso, evs }, i) => {
@@ -422,7 +450,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, headerContr
                       : (
                         <ul>
                           {evs.map(e => (
-                            <EarningsRow key={e.ticker} e={e} setup={setups.get(e.ticker)?.main}
+                            <EarningsRow key={e.ticker} e={e} setup={setups.get(e.ticker)?.main} checked={setups.get(e.ticker)?.checked}
                               onOpenWatchlist={onOpenWatchlist} />
                           ))}
                         </ul>

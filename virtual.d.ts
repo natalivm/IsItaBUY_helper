@@ -4,22 +4,32 @@ declare module 'virtual:stock-catalog' {
   export const STOCK_CATALOG: { ticker: string; name: string }[];
 }
 
-// `landing-ledger` in vite.config.ts: the slice of the ledger the landing page reads.
+// `landing-ledger` / `ledger-summary` in vite.config.ts: a row's shown setups, slimmed.
 declare module 'virtual:landing-ledger' {
-  import type { PatternDirection, PatternStage, PatternTimeframe } from './data/patternWatchlist';
-  export interface LandingSetup {
-    pattern: string; timeframe: PatternTimeframe; direction: PatternDirection; stage: PatternStage;
-    target: number | null; invalidation: number | null; auto: boolean;
-  }
-  export interface LandingRow {
-    ticker: string; price: number; priceDate: string; rsi: number | null;
-    main: LandingSetup; alt: LandingSetup | null;
-  }
+  import type { LedgerSummaryRow } from 'virtual:ledger-summary';
+  export type LandingRow = LedgerSummaryRow;
   export const LANDING_ROWS: LandingRow[];
-  export const LEDGER_STATS: { tracked: number; confirmed: number };
+  export const LEDGER_STATS: { nearEntry: number; fresh: number };
 }
 
-// `valuation-groups` in vite.config.ts: each covered stock's group, computed at build time.
+declare module 'virtual:ledger-summary' {
+  import type { PatternDirection, PatternStage, PatternTimeframe } from './data/patternWatchlist';
+  export interface LedgerSummarySetup {
+    pattern: string; timeframe: PatternTimeframe; direction: PatternDirection; stage: PatternStage;
+    stageDate: string | null; confirm: number | null; target: number | null; invalidation: number | null;
+    auto: boolean;
+  }
+  export interface LedgerSummaryRow {
+    ticker: string; price: number; priceDate: string; rsi: number | null; checked: boolean;
+    main: LedgerSummarySetup; alt: LedgerSummarySetup | null;
+  }
+  export const LEDGER_SUMMARY: Record<string, LedgerSummaryRow>;
+}
+
+// `valuation-groups` in vite.config.ts: each covered stock's group and rating, at build time.
 declare module 'virtual:valuation-groups' {
-  export const VALUATION_GROUPS: Record<string, 'PRIME_GROWTH' | 'TURBO_GROWTH' | 'WATCH_LIST' | 'AVOID'>;
+  export const VALUATION: Record<string, {
+    group: 'PRIME_GROWTH' | 'TURBO_GROWTH' | 'WATCH_LIST' | 'AVOID';
+    rating: 'STRONG BUY' | 'BUY' | 'HOLD' | 'OVERVALUED';
+  }>;
 }

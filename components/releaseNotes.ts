@@ -5,7 +5,7 @@
 // chunk for a drawer nobody has opened yet.
 import { NEWS_ITEMS } from '../data/newsFeed';
 
-export type PanelTab = 'notes' | 'news';
+export type PanelTab = 'notes' | 'news' | 'guide';
 
 // Bump this whenever a new release note is added. News items (data/newsFeed.ts)
 // bump the combined UPDATES_VERSION on their own via their id. The in-app

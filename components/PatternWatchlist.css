@@ -392,3 +392,50 @@
 .pbw .vgroup.vg-watch_list  {color:#94a3b8;box-shadow:inset 3px 0 0 rgba(148,163,184,.45)}
 .pbw .vgroup.vg-avoid       {color:#f87171;box-shadow:inset 3px 0 0 rgba(248,113,113,.55)}
 .pbw .vgroup.vg-uncovered   {color:#64748b;box-shadow:inset 3px 0 0 rgba(100,116,139,.35)}
+
+/* ── Ledger controls (Nov 28): what to show, which side, checked only, sort ── */
+.pbw .tools{flex-direction:column;align-items:stretch}
+.pbw .tools-row{display:flex;flex-wrap:wrap;gap:9.5px;align-items:center}
+.pbw .tools-row input[type=search]{margin-left:auto}
+.pbw .chip .bolt{width:13px;height:13px;flex:none}
+.pbw .chip.stage{border-style:dashed}
+.pbw .chip .check-dot{width:8px;height:8px;box-shadow:none}
+.pbw .seg{display:inline-flex;gap:0}
+.pbw .seg .chip{border-radius:0}
+.pbw .seg .chip:first-child{border-radius:1199px 0 0 1199px}
+.pbw .seg .chip:last-child{border-radius:0 1199px 1199px 0}
+.pbw .seg .chip+.chip{margin-left:-1px}
+.pbw .sortsel{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--f-body);color:var(--muted)}
+.pbw .sortsel select{font:500 15px/1 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px}
+.pbw .sortsel select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){
+.pbw .tools-row input[type=search]{margin-left:0;width:100%}
+}
+
+/* Valuation verdict chip: on every row and in the expanded panel. */
+.pbw .rate{flex:none;align-self:center;font:700 11px/1 var(--f-body);letter-spacing:.06em;padding:4px 6px;border-radius:6px;white-space:nowrap}
+.pbw .rate.r-sb{color:var(--up);background:var(--up-soft)}
+.pbw .rate.r-b{color:color-mix(in srgb,var(--up) 75%,var(--fg));background:color-mix(in srgb,var(--up-soft) 60%,transparent)}
+.pbw .rate.r-h{color:var(--muted);background:var(--surface-2)}
+.pbw .rate.r-o{color:var(--down);background:var(--down-soft)}
+.pbw .valbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 12px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);font-size:14px;color:var(--muted)}
+.pbw .valbar button{appearance:none;margin-left:auto;border:0;background:none;color:var(--accent);font:600 14px/1 var(--f-body);cursor:pointer;padding:4px 0}
+.pbw .valbar button:hover{text-decoration:underline}
+.pbw .valbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Setup list: one legend line for the machine-drawn dot; cards name pattern, not ticker. */
+.pbw .sl-legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint);margin-top:-6px}
+.pbw .sl-legend .auto-dot{width:7px;height:7px;box-shadow:none}
+.pbw .sl-r1 .sl-name{font-family:var(--f-body);font-weight:600;font-size:15px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pbw .sl-r1 .auto-dot{width:7px;height:7px;box-shadow:none}
+.pbw .auto-note{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--faint)}
+.pbw .auto-note .auto-dot{width:7px;height:7px;box-shadow:none}
+
+/* The price ladder, inline in the panel. */
+.pbw .ladder-inline .ladder{background:var(--surface)}
+.pbw .linkbtn{appearance:none;border:0;background:none;color:var(--accent);font:500 15px/1 var(--f-body);cursor:pointer;padding:6px 2px}
+.pbw .linkbtn:hover{text-decoration:underline}
+.pbw .linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pbw .flag.near{color:var(--up);background:var(--up-soft);font-weight:700}
