@@ -3905,6 +3905,12 @@
   "stage": "signal",
   "ticker": "QCOM"
  },
+ "QQQ|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "retest",
+  "ticker": "QQQ"
+ },
  "QQQ|main": {
   "label": "main",
   "setup": "Rising Wedge (weekly)",
@@ -3914,13 +3920,19 @@
  "QQQ|weekly Ascending Channel": {
   "label": "weekly Ascending Channel",
   "setup": "Ascending Channel (weekly)",
+  "stage": "signal",
+  "ticker": "QQQ"
+ },
+ "QQQ|weekly Ascending Channel #2": {
+  "label": "weekly Ascending Channel #2",
+  "setup": "Ascending Channel (weekly)",
   "stage": "update",
   "ticker": "QQQ"
  },
  "QQQ|weekly alt": {
   "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "signal",
+  "setup": "Hammer (weekly)",
+  "stage": "forming",
   "ticker": "QQQ"
  },
  "Q|daily Ascending Channel": {
