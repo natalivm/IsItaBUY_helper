@@ -2627,10 +2627,16 @@
   "stage": "forming",
   "ticker": "KKR"
  },
- "KLAC|main": {
-  "label": "main",
+ "KLAC|daily alt": {
+  "label": "daily alt",
   "setup": "Falling Wedge (daily)",
   "stage": "confirmed",
+  "ticker": "KLAC"
+ },
+ "KLAC|main": {
+  "label": "main",
+  "setup": "Descending Channel (daily)",
+  "stage": "signal",
   "ticker": "KLAC"
  },
  "KMB|daily Descending Channel": {
