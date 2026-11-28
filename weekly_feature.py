@@ -11,8 +11,11 @@ Build the landing page's two weekly lists (data/weeklyFeature.ts):
      data/earningsCalendar.json) with each stock file's hand-curated
      `nextEarningsOn` as a fallback.
 
-Both lists are rebuilt once a week, before Monday's open
-(.github/workflows/weekly-feature.yml). No external dependencies.
+Both lists are rebuilt once a week, at Friday's close: the price job runs this
+after its Friday re-evaluation (.github/workflows/update-prices.yml), so the
+coming week is posted the evening the data for it is final. A Monday-morning
+run (.github/workflows/weekly-feature.yml) is only a fallback for a week the
+Friday run did not build. No external dependencies.
 
 Usage:
     python3 weekly_feature.py                 # dry run — print what would be written
@@ -20,9 +23,10 @@ Usage:
     python3 weekly_feature.py --offline       # skip Yahoo, use the cached calendar
     python3 weekly_feature.py --week 2026-10-26   # pin the week (testing)
     python3 weekly_feature.py --top 5         # feature more than 3 setups
+    python3 weekly_feature.py --apply --unless-built   # skip if the week is already posted
 
 The earnings cache is only ever added to: a fetch that comes back empty (no
-network, Yahoo down) leaves the previous dates in place, so a failed Monday run
+network, Yahoo down) leaves the previous dates in place, so a failed run
 degrades to last week's calendar instead of an empty list.
 """
 
@@ -77,15 +81,33 @@ LIVE_STAGES = ("confirmed", "signal", "forming", "retest")
 
 # ── The week being featured ──
 
-def week_bounds(today=None):
+def week_bounds(now=None):
     """(monday, friday) ISO dates of the week this run is for.
 
-    The job runs before Monday's open, so Mon-Fri means "the week we are in"
-    and a weekend run (or a manual one) means "the week about to start".
+    The week turns over at Friday's close (16:00 ET). Both lists are built from closing
+    data, and Friday's close is the last the coming week's lists will get, so there is
+    nothing to wait for: a run after it, or at the weekend, posts the week about to start.
+    Before it, the week we are in. `now` is a New York datetime; a plain date (--week)
+    names its own week.
     """
-    d = today or pw._now_et().date()
-    monday = d - timedelta(days=d.weekday()) if d.weekday() < 5 else d + timedelta(days=7 - d.weekday())
+    now = now or pw._now_et()
+    if isinstance(now, datetime):
+        d, closed = now.date(), (now.hour, now.minute) >= (16, 0)
+    else:
+        d, closed = now, False
+    ahead = d.weekday() >= 5 or (d.weekday() == 4 and closed)
+    monday = d + timedelta(days=7 - d.weekday()) if ahead else d - timedelta(days=d.weekday())
     return monday.isoformat(), (monday + timedelta(days=4)).isoformat()
+
+
+def posted_week():
+    """weekOf of the lists already in data/weeklyFeature.ts, or None."""
+    try:
+        with open(FEATURE_FILE) as fh:
+            m = re.search(r'weekOf: "(\d{4}-\d{2}-\d{2})"', fh.read())
+    except OSError:
+        return None
+    return m and m.group(1)
 
 
 # ── Hottest setups ──
@@ -524,8 +546,8 @@ def _ts(value, indent=0):
     raise TypeError(f"cannot render {type(value)}")
 
 
-HEADER = '''// Landing-page lists, rebuilt once a week before Monday's open by
-// weekly_feature.py (.github/workflows/weekly-feature.yml). Hand edits are
+HEADER = '''// Landing-page lists, rebuilt once a week at Friday's close by
+// weekly_feature.py (.github/workflows/update-prices.yml). Hand edits are
 // overwritten by the next run — change the scoring in weekly_feature.py instead.
 
 import type { PatternDirection, PatternStage, PatternTimeframe } from './patternWatchlist';
@@ -547,6 +569,8 @@ export interface HotSetup {
   /** Daily Wilder RSI-14 at the time of the run. */
   rsi?: number;
   score: number;
+  /** Two of the reasons it ranks, in words (the stage itself is left out). */
+  why?: string[];
 }
 
 /** A covered stock reporting earnings during the featured week. */
@@ -587,6 +611,8 @@ def main():
     ap.add_argument('--top', type=int, default=TOP_N, help=f'how many setups to feature per direction (default {TOP_N})')
     ap.add_argument('--include-auto', action='store_true',
                     help='also consider auto-detected setups (red dot: not checked by hand)')
+    ap.add_argument('--unless-built', action='store_true',
+                    help="do nothing if the week's lists are already posted (the Monday fallback)")
     args = ap.parse_args()
 
     if args.week:
@@ -594,6 +620,11 @@ def main():
     else:
         monday, friday = week_bounds()
     print(f"Week of {monday} → {friday}\n")
+    # The Monday job is a fallback. Friday's run already posted this week, and rebuilding it
+    # would change a shortlist readers have had all weekend (freshness counts from today).
+    if args.unless_built and posted_week() == monday:
+        print(f"Already posted for the week of {monday}; nothing to do.")
+        return 0
 
     with open(pw.WATCHLIST_FILE) as fh:
         text = fh.read()
@@ -622,7 +653,10 @@ def main():
         'weekOf': monday,
         'weekEnd': friday,
         'generatedOn': pw._now_et().date().isoformat(),
-        'hot': [{k: v for k, v in h.items() if k != 'why'} for h in hot],
+        # Two reasons per card, after the first (the stage, which the card's pill already
+        # shows): why this setup ranks, in words. All of them were dropped once because
+        # nothing rendered them; the landing card shows these two.
+        'hot': [{**{k: v for k, v in h.items() if k != 'why'}, 'why': h['why'][1:3]} for h in hot],
         'earnings': rows,
     }
     out = render(feature)

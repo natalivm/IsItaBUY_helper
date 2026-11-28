@@ -23,7 +23,7 @@ const StockMetricCards: React.FC<Props> = ({ metrics, themeColor: tc }) => {
         <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-2xl" style={{ background: tc }} />
         <div className="flex items-center gap-2 mb-3">
           <Target className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">5Y Base Target</span>
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest" title="The base-case scenario's price five years out">Base-case target (5 yr)</span>
         </div>
         <div className="text-xl md:text-3xl font-black text-white">{usd(baseTarget)}</div>
         <div className="text-sm text-slate-400 mt-3 flex items-center gap-1.5">
@@ -40,7 +40,7 @@ const StockMetricCards: React.FC<Props> = ({ metrics, themeColor: tc }) => {
         <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-2xl" style={{ background: tc }} />
         <div className="flex items-center gap-2 mb-3">
           <Rocket className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Momentum Upside</span>
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest" title="From today's price to the base-case five-year target">Upside to base target</span>
         </div>
         <div className="text-xl md:text-3xl font-black" style={{ color: momentumUpside >= 0 ? '#22c55e' : '#ef4444' }}>
           {momentumUpside >= 0 ? '+' : ''}{momentumUpside.toFixed(1)}%
@@ -59,9 +59,9 @@ const StockMetricCards: React.FC<Props> = ({ metrics, themeColor: tc }) => {
         <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-2xl" style={{ background: tc }} />
         <div className="flex items-center gap-2 mb-3">
           <Activity className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Prob of Acceleration</span>
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest" title="A 0-100 score from upside, relative strength and AI impact. Not a probability.">Momentum score</span>
         </div>
-        <div className="text-xl md:text-3xl font-black" style={{ color: tc }}>{probAcceleration}%</div>
+        <div className="text-xl md:text-3xl font-black" style={{ color: tc }}>{probAcceleration}<span className="text-base text-slate-400 font-bold">/100</span></div>
         <div className="mt-3 w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-700"
@@ -69,7 +69,7 @@ const StockMetricCards: React.FC<Props> = ({ metrics, themeColor: tc }) => {
           />
         </div>
         <div className="text-[10px] text-slate-500 mt-2 leading-tight">
-          Composite momentum signal (upside · RS · AI) — separate from the scenario probabilities that weight the blend.
+          Upside, relative strength and AI impact in one score. Not a probability, and not the scenario weights.
         </div>
       </motion.div>
     </div>

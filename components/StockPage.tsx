@@ -18,13 +18,16 @@ import StockDetailView from './StockDetailView';
 interface StockPageProps {
   ticker: string;
   onBack: () => void;
+  /** Where Back goes, in words. */
+  backLabel: string;
+  onOpenWatchlist: (ticker: string) => void;
   onNavigate: (ticker: string) => void;
   /** `#TICKER` is routed optimistically — App has the catalog, not the definitions, so a
    *  hash that survives routing can still turn out not to be a stock once they load. */
   onUnknown: () => void;
 }
 
-const StockPage: React.FC<StockPageProps> = ({ ticker, onBack, onNavigate, onUnknown }) => {
+const StockPage: React.FC<StockPageProps> = ({ ticker, onBack, backLabel, onOpenWatchlist, onNavigate, onUnknown }) => {
   const tickers = TICKERS;
   const tickerDef = tickers[ticker] ?? null;
 
@@ -78,6 +81,8 @@ const StockPage: React.FC<StockPageProps> = ({ ticker, onBack, onNavigate, onUnk
         investmentConclusion={investmentConclusion}
         activeStockData={activeStockData}
         onBack={onBack}
+        backLabel={backLabel}
+        onOpenWatchlist={onOpenWatchlist}
         onNext={() => {
           const idx = flatTickerOrder.indexOf(ticker);
           onNavigate(flatTickerOrder[idx + 1] ?? flatTickerOrder[0]);

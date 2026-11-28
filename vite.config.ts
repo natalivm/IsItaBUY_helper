@@ -14,6 +14,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 // untouched. Every emitted file is JSON.parse'd here: a conversion slip fails the build
 // instead of silently shipping an entry whose extra setups never load.
 import fs from 'fs';
+import { isNearEntry, isFresh } from './setupFacets';
 
 const WATCHLIST = 'data/patternWatchlist.ts';
 const SETUPS_DIR = 'public/setups';
@@ -115,6 +116,21 @@ function readLedger(): any[] {
 // matched its live data, and the "setups tracked" stat counted rows, not setups. This is read
 // from the source file, so the second slot is there.
 const LANDING_ID = 'virtual:landing-ledger';
+const SUMMARY_ID = 'virtual:ledger-summary';
+
+/** A setup as the landing page and the stock page need it. */
+const pickSetup = (s: any, main: any) => ({
+  pattern: s.pattern ?? main.pattern, timeframe: s.timeframe ?? main.timeframe ?? 'daily',
+  direction: s.direction, stage: s.stage, stageDate: s.stageDate ?? null,
+  confirm: s.confirm ?? null, target: s.target ?? null, invalidation: s.invalidation ?? null,
+  // On a machine-drawn row every setup is the detector's, flagged or not.
+  auto: !!(s.auto || main.auto),
+});
+const summaryRow = (e: any) => ({
+  ticker: e.ticker, price: e.price, priceDate: e.priceDate, rsi: e.rsi ?? null,
+  checked: !!e.checkedOn && !e.auto,
+  main: pickSetup(e, e), alt: e.alt ? pickSetup(e.alt, e) : null,
+});
 const FEATURE = 'data/weeklyFeature.ts';
 
 function landingLedger() {
@@ -125,36 +141,46 @@ function landingLedger() {
     },
     load(id: string) {
       if (id !== '\0' + LANDING_ID) return null;
-      const pick = (s: any, main: any) => ({
-        pattern: s.pattern ?? main.pattern, timeframe: s.timeframe ?? main.timeframe ?? 'daily',
-        direction: s.direction, stage: s.stage,
-        target: s.target ?? null, invalidation: s.invalidation ?? null,
-        // On a machine-drawn row every setup is the detector's, flagged or not.
-        auto: !!(s.auto || main.auto),
-      });
       // Only the stocks this week's lists name: the page renders nothing else, and all 191
-      // rows would put ~58 KB back into the first chunk. The stats still count every row.
+      // rows would put ~58 KB back into the first chunk. The counts still cover every row.
       const featured = new Set(
         [...fs.readFileSync(FEATURE, 'utf8').matchAll(/ticker:\s*["']([A-Z.]+)["']/g)].map(m => m[1]));
-      let tracked = 0, confirmed = 0;
-      const rows = readLedger().filter(e => {
-        const shown = [e, e.alt].filter(Boolean);
-        tracked += shown.length;
-        confirmed += shown.filter((s: any) => s.stage === 'confirmed').length;
-        return featured.has(e.ticker);
-      }).map(e => {
-        return {
-          ticker: e.ticker, price: e.price, priceDate: e.priceDate, rsi: e.rsi ?? null,
-          main: pick(e, e), alt: e.alt ? pick(e.alt, e) : null,
-        };
-      });
+      const all = readLedger();
+      // Counted on the setup each row shows, with the ledger's own filter definitions
+      // (setupFacets.ts), so the landing number is the number the filter opens.
+      const stats = {
+        nearEntry: all.filter(e => isNearEntry(e, e.price)).length,
+        fresh: all.filter(e => isFresh(e, e.priceDate)).length,
+      };
+      const rows = all.filter(e => featured.has(e.ticker)).map(summaryRow);
       return `export const LANDING_ROWS = ${JSON.stringify(rows)};\n`
-        + `export const LEDGER_STATS = ${JSON.stringify({ tracked, confirmed })};\n`;
+        + `export const LEDGER_STATS = ${JSON.stringify(stats)};\n`;
     },
     handleHotUpdate(ctx: { file: string; server: any }) {
       const f = ctx.file.replace(/\\/g, '/');
       if (!f.endsWith(WATCHLIST) && !f.endsWith(FEATURE)) return;
       const mod = ctx.server.moduleGraph.getModuleById('\0' + LANDING_ID);
+      if (mod) ctx.server.moduleGraph.invalidateModule(mod);
+    },
+  };
+}
+
+// Every row's shown setups, for the stock page's "Setups" card: which setup the stock carries,
+// how far along it is, and a link into the ledger. Loaded only by the stock-page chunk.
+function ledgerSummary() {
+  return {
+    name: 'ledger-summary',
+    resolveId(id: string) {
+      return id === SUMMARY_ID ? '\0' + SUMMARY_ID : null;
+    },
+    load(id: string) {
+      if (id !== '\0' + SUMMARY_ID) return null;
+      const rows = Object.fromEntries(readLedger().map(e => [e.ticker, summaryRow(e)]));
+      return `export const LEDGER_SUMMARY = ${JSON.stringify(rows)};\n`;
+    },
+    handleHotUpdate(ctx: { file: string; server: any }) {
+      if (!ctx.file.replace(/\\/g, '/').endsWith(WATCHLIST)) return;
+      const mod = ctx.server.moduleGraph.getModuleById('\0' + SUMMARY_ID);
       if (mod) ctx.server.moduleGraph.invalidateModule(mod);
     },
   };
@@ -188,9 +214,11 @@ function valuationGroups() {
       });
       try {
         const mod = await server.ssrLoadModule('/services/universe.ts');
-        const map: Record<string, string> = {};
-        for (const r of mod.buildUniverse().universeData) map[r.ticker] = r.group;
-        return `export const VALUATION_GROUPS = ${JSON.stringify(map)};\n`;
+        // The rating travels with the group: the ledger shows it on every row, so "is it
+        // cheap?" and "is the chart right?" are answered in one place.
+        const map: Record<string, { group: string; rating: string }> = {};
+        for (const r of mod.buildUniverse().universeData) map[r.ticker] = { group: r.group, rating: r.label };
+        return `export const VALUATION = ${JSON.stringify(map)};\n`;
       } finally {
         await server.close();
       }
@@ -268,6 +296,7 @@ export default defineConfig({
   plugins: [
     stockCatalog(),
     landingLedger(),
+    ledgerSummary(),
     valuationGroups(),
     splitStoredSetups(),
     react(),

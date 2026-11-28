@@ -7,7 +7,7 @@ import InstallPrompt from './components/InstallPrompt';
 import RefreshPrompt from './components/RefreshPrompt';
 import { PanelTab, UPDATES_VERSION, UPDATES_SEEN_KEY, LATEST_TAB } from './components/releaseNotes';
 
-import { ScrollText, Newspaper, ArrowLeft } from 'lucide-react';
+import { Bell, ArrowLeft } from 'lucide-react';
 
 // Routes beyond the landing page load on navigation. Between them they carry the stock
 // definitions, the valuation model and the watchlist ledger — none of which the landing
@@ -101,15 +101,12 @@ const App: React.FC = () => {
   if (activeTicker === 'home' || activeTicker === WATCHLIST) {
     const panelControls = (
       <>
-        <button className="ctl" onClick={() => openPanel('notes')}>
-          <ScrollText />
-          Notes
-          {!updatesSeen && LATEST_TAB === 'notes' && <span className="badge" />}
-        </button>
-        <button className="ctl" onClick={() => openPanel('news')}>
-          <Newspaper />
-          News
-          {!updatesSeen && LATEST_TAB === 'news' && <span className="badge" />}
+        {/* One button for the drawer: release notes, the news feed and the guide are its
+            tabs. Two buttons for two feeds most visitors could not tell apart. */}
+        <button className="ctl" onClick={() => openPanel(updatesSeen ? 'guide' : LATEST_TAB)}>
+          <Bell />
+          Updates &amp; guide
+          {!updatesSeen && <span className="badge" />}
         </button>
         <ThemeToggle />
       </>
@@ -127,6 +124,7 @@ const App: React.FC = () => {
           <Suspense fallback={<RouteFallback />}>
             <PatternWatchlist
               catalog={STOCK_CATALOG}
+              onOpenGuide={() => openPanel('guide')}
               onOpenStock={navigateTo}
               initialQuery={route.query}
               headerControls={
@@ -170,6 +168,8 @@ const App: React.FC = () => {
         <StockPage
           ticker={activeTicker}
           onBack={() => navigateTo(listRoute.current)}
+          backLabel={listRoute.current === WATCHLIST ? 'Back to watchlist' : 'Back to home'}
+          onOpenWatchlist={t => navigateTo(WATCHLIST, t)}
           onNavigate={navigateTo}
           onUnknown={() => navigateTo('home')}
         />

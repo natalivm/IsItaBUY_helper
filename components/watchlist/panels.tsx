@@ -6,6 +6,9 @@ import SetupChart, { ChartLevel, ChartMarker } from '../SetupChart';
 import { Icon, Status } from '../setupStatus';
 import { usd, pct, cap, day } from '../../format';
 import { flagFor } from './marketClock';
+import { undoneBy, isNearEntry } from '../../setupFacets';
+
+export { undoneBy };
 import PricesRules from './PricesRules';
 
 const STAGES: PatternStage[] = ['forming', 'signal', 'confirmed', 'target'];
@@ -43,7 +46,7 @@ export const Agreement: React.FC<{ agree?: PatternAgree }> = ({ agree }) => {
 };
 
 export const AutoNote: React.FC<{ on?: boolean }> = ({ on }) => on
-  ? <div className="auto-note"><i className="auto-dot" />This setup was drawn by the detector. Its lines and levels have not been checked by hand.</div>
+  ? <div className="auto-note"><i className="auto-dot" />Machine-drawn · not checked by hand</div>
   : null;
 
 export const UpdateBanner: React.FC<{ note?: string }> = ({ note }) => (
@@ -72,31 +75,28 @@ const Ladder: React.FC<{ rungs: Rung[]; price: number; priceDate: string }> = ({
   </div>
 );
 
+// The levels in the panel itself, not behind the Rules button: entry, now, target and the
+// line that kills the setup are what a row is read for. Each shows its distance from now.
+const PriceLadder: React.FC<{ rungs: Rung[]; price: number; priceDate: string }> = ({ rungs, price, priceDate }) => (
+  <div className="ladder-inline" aria-label="Prices that matter">
+    <Ladder rungs={rungs} price={price} priceDate={priceDate} />
+  </div>
+);
+
 // `title` because these truncate: the Pattern column cannot hold every row's chips, so a
 // crowded row shows a stem and the hover carries the whole text.
 export const Flag: React.FC<{ text?: string; keyFlag?: boolean }> = ({ text, keyFlag }) =>
   text ? <span className={`flag${keyFlag ? ' key' : ''}`} title={text}>{text}</span> : null;
 
-/** How far price has retraced back past the level that confirmed the break, as a %, or null.
- *
- *  A confirmed break only *fails* on a close past invalidation plus a follow-through close,
- *  and on a wide pattern that level can sit 50-90% away -- so a break can give back
- *  everything it gained and still read "Break confirmed". A third of the confirmed setups
- *  on the ledger are in that state. This says so on the row; it changes no stage and no
- *  level, and the setup is still the one the rules say it is. */
-export function undoneBy(
-  a: { direction: string; stage: PatternStage; confirm?: number } | null | undefined,
-  price?: number,
-): number | null {
-  if (!a || price == null || a.confirm == null) return null;
-  if (a.stage !== 'confirmed' && a.stage !== 'retest' && a.stage !== 'atRisk') return null;
-  if (a.direction !== 'up' && a.direction !== 'down') return null;
-  const past = a.direction === 'up' ? a.confirm - price : price - a.confirm;
-  return past > 0 ? (past / a.confirm) * 100 : null;
-}
-
-export const Undone: React.FC<{ pct: number | null; tf?: string }> = ({ pct, tf }) =>
-  pct == null ? null : (
+/** How much of the break has been given back -- or, when price is back at the line, that it
+ *  is the entry. A pullback to the line always gives back some of the break, so labelling
+ *  those "Break undone 2%" contradicted the "Near entry" filter that listed them. */
+export const Undone: React.FC<{ pct: number | null; tf?: string; near?: boolean }> = ({ pct, tf, near }) =>
+  near ? (
+    <span className="flag near" title="Price is back at the line the break came through: the entry with the tightest stop">
+      Near entry
+    </span>
+  ) : pct == null ? null : (
     <span
       className="flag undone"
       title={`Price has given back the whole break — it sits ${pct.toFixed(1)}% back past the ${tf || 'daily'} close that confirmed it. The setup has not formally failed, but it is not working.`}
@@ -113,8 +113,8 @@ export type AnySetup = PatternAltSetup & { signalRule?: string; confirmRule?: st
 
 const PanelHead: React.FC<{
   s: PatternStock; st: Status; pattern: string; tf: string; date?: string; extra?: string; flag?: string;
-  undone?: number | null; right?: React.ReactNode;
-}> = ({ s, st, pattern, tf, date, extra, flag, undone, right }) => (
+  undone?: number | null; near?: boolean; right?: React.ReactNode;
+}> = ({ s, st, pattern, tf, date, extra, flag, undone, near, right }) => (
   <div className="ptop">
   <div className="phead">
     <div className="ph-top"><b className="ph-tk">{s.ticker}</b><span className="ph-name">{s.name}</span></div>
@@ -123,7 +123,7 @@ const PanelHead: React.FC<{
       {pattern} · {cap(tf)} chart{date ? ` · ${day(date)}` : ''}{extra ? ` · ${extra}` : ''}
     </div>
     <Flag text={flag} />
-    <Undone pct={undone ?? null} tf={tf} />
+    <Undone pct={undone ?? null} tf={tf} near={near} />
   </div>
   {right}
   </div>
@@ -155,12 +155,7 @@ export const BothBody: React.FC<{ s: PatternStock; a: AnySetup; st: Status }> = 
   return (
     <div className="detail" style={{ '--tone': 'var(--wait)' } as React.CSSProperties}>
       <PanelHead s={s} st={st} pattern={pattern} tf={tf} extra="Either direction" flag={flagFor(tf, a.flag)}
-        right={<PricesRules label={`${cap(tf)} prices & rules`}>
-      <div>
-        <h3>Prices that matter</h3>
-        <Ladder rungs={rungs} price={s.price} priceDate={s.priceDate} />
-        <p className="note">Latest close {usd(s.price)} on {day(s.priceDate)}. Goals are projections, not promises.</p>
-      </div>
+        right={<PricesRules label={`${cap(tf)} rules`}>
       <div>
         <h3>Rules</h3>
         <ul className="rules" style={{ color: 'var(--fg)' }}>
@@ -179,6 +174,7 @@ export const BothBody: React.FC<{ s: PatternStock; a: AnySetup; st: Status }> = 
           <div key={l} className={`step ${i === 0 ? 'now' : ''}`}><i></i><span>{l}</span></div>
         ))}
       </div>
+      <PriceLadder rungs={rungs} price={s.price} priceDate={s.priceDate} />
       <SetupChart ticker={s.ticker} price={s.price} timeframe={tf} lines={a.lines} levels={[
         { price: a.goalUp!, label: 'Goal up', tone: 'target' },
         { price: a.breakUp!, label: 'Breaks up', tone: 'up' },
@@ -209,8 +205,8 @@ export const DirBody: React.FC<{ s: PatternStock; a: AnySetup; st: Status }> = (
 
   const rungs = ([
     { k: 'Invalidation', cls: 'k-inv', v: invalidation, p: true },
-    hasSig ? { k: 'Signal ' + (dn ? 'below' : 'above'), cls: a.stage === 'forming' ? (dn ? 'k-inv' : 'k-tgt') : 'k-lvl', v: a.signal!, p: a.stage === 'forming' } : null,
-    a.confirm != null ? { k: (pending ? 'Confirm ' : 'Confirmed ') + (dn ? 'below' : 'above'), cls: pending ? (dn ? 'k-inv' : 'k-tgt') : 'k-lvl', v: a.confirm, p: pending } : null,
+    hasSig ? { k: 'Signal ' + (dn ? 'below' : 'above'), cls: a.stage === 'forming' ? (dn ? 'k-inv' : 'k-tgt') : 'k-lvl', v: a.signal!, p: true } : null,
+    a.confirm != null ? { k: (pending ? 'Confirm ' : 'Confirmed ') + (dn ? 'below' : 'above'), cls: pending ? (dn ? 'k-inv' : 'k-tgt') : 'k-lvl', v: a.confirm, p: true } : null,
     { k: 'Now', cls: '', v: s.price, now: true },
     { k: a.stage === 'target' ? 'Reached' : 'Target', cls: 'k-tgt', pcls: target < s.price ? 'k-inv' : 'k-tgt', v: target, p: a.stage !== 'target' },
   ].filter(Boolean) as Rung[]).sort((x, y) => y.v - x.v);
@@ -221,13 +217,8 @@ export const DirBody: React.FC<{ s: PatternStock; a: AnySetup; st: Status }> = (
   return (
     <div className="detail" style={{ '--tone': tone } as React.CSSProperties}>
       <PanelHead s={s} st={st} pattern={pattern} tf={tf} date={a.stageDate} flag={flagFor(tf, a.flag)}
-        undone={undoneBy(a, s.price)}
-        right={<PricesRules label={`${T} prices & rules`}>
-      <div>
-        <h3>Prices that matter</h3>
-        <Ladder rungs={rungs} price={s.price} priceDate={s.priceDate} />
-        <p className="note">Latest close {usd(s.price)} on {day(s.priceDate)}. Target is a projection, not a promise.</p>
-      </div>
+        undone={undoneBy(a, s.price)} near={isNearEntry(a, s.price)}
+        right={<PricesRules label={`${T} rules`}>
       <div>
         <h3>Rules</h3>
         <ul className="rules" style={{ color: 'var(--fg)' }}>
@@ -264,6 +255,7 @@ export const DirBody: React.FC<{ s: PatternStock; a: AnySetup; st: Status }> = (
           );
         })}
       </div>
+      <PriceLadder rungs={rungs} price={s.price} priceDate={s.priceDate} />
       <SetupChart ticker={s.ticker} price={s.price} timeframe={tf} lines={a.lines} {...chartSpec(a)} />
     </div>
   );

@@ -107,26 +107,29 @@ anything written by hand. The Friday run also writes `archive/handSetups-<date>.
 A red dot belongs to the **setup**, not to the stock: every auto-detected setup carries
 one wherever it is drawn, and only removing its `auto: true` clears it. The green dot
 belongs to the stock, so the two are independent and a checked stock showing a machine
-drawing displays both.
+drawing displays both: the check on the row, the red dot in its setup list.
 
-There are **two dots on a ledger row, deliberately the same signal twice**. One sits
-beside the **ticker**, so the Stock column can be scanned top to bottom for the stocks
-still owed a look; the other sits beside the **pattern name**, where it says which
-reading is machine-drawn. Both fire on the shown setup's own `auto` — 67 of 149 rows at
-the time of writing. The expanded panel carries its own dot on each setup it lists, which
-is where the stored ones surface. A stock can hold a hand-posted setup and an
-auto-detected one at the same time without either inheriting the other's status, a setup
-you post has no dot, and a price refresh never adds one — `update_prices.py` touches
-`price`, `priceDate`, `rsi` and `trend` and never writes `auto`.
+**The red dot is in the setup list, not on the ledger row (Nov 28).** It used to sit on
+the row twice, beside the ticker and beside the pattern name. On 67 of 149 rows it was a
+mark on half the page that told a visitor nothing they could act on, so the row now
+carries only the green check, and the expanded row's setup list puts the red dot on each
+setup the detector drew, under a one-line legend ("drawn by the detector, not checked by
+hand"). The setup's own panel says "Machine-drawn · not checked by hand", and the stock
+page's Chart setup card tags it "Machine-drawn". A stock can hold a hand-posted setup and
+an auto-detected one at the same time without either inheriting the other's status, a
+setup you post has no dot, and a price refresh never adds one — `update_prices.py`
+touches `price`, `priceDate`, `rsi` and `trend` and never writes `auto`.
 
 **The green dot is the counterpart: somebody looked.** `checkedOn: 'YYYY-MM-DD'` on the
 entry records a hand check of that stock's setups against the charts, and
-`components/watchlist/LedgerRow.tsx` shows the dot on `!auto && checkedOn` — nothing else.
+`components/watchlist/LedgerRow.tsx` shows the check on `checkedOn` — nothing else. The
+ledger's **Checked** chip filters to those rows, and the landing page's earnings cards and
+the stock page's Chart setup card carry the same mark (`checked` in `virtual:ledger-summary`,
+`checkedOn` on a row that is not `auto`).
 **It is not tied to earnings.** It was once, through a `checkedAhead()` helper that only
 showed the dot while `data/earningsCalendar.json` had a future date for the ticker, and
 that was removed: it hid the dot on every stock with no date on file, which is most of
-them. A check is a check. An `auto` setup on the shown row still wins the slot, since a
-row cannot be both owed a look and already looked at. `checkedOn` is in `KEEP_HEAD`, so a
+them. A check is a check. `checkedOn` is in `KEEP_HEAD`, so a
 rescan carries it; nothing writes it automatically.
 
 **Two things end a check, both in RULEBOOK.md: any of the stock's setups being refreshed
@@ -141,7 +144,7 @@ replacement, since the green dot would otherwise vouch for a drawing made after 
 stopped looking. That is the one expiry a script can cause, so it is the one to wire first. Not wired up: nothing re-flags a row automatically today, so this is a rule
 for hand edits until something enforces it.
 
-The row dots cannot see the stored setups: the build moves `alt` and `more` into
+The ledger row cannot see the stored setups: the build moves `alt` and `more` into
 `public/setups/TICKER.json` (the `split-stored-setups` plugin in `vite.config.ts`) and
 an expanded row fetches them. Counting those would need the plugin to leave a tally
 behind as it strips them, which was tried and backed out — 124 of 149 stocks carry an
@@ -1620,7 +1623,7 @@ shows it. The fault was only ever the label.
 
 `#` is the landing page, and it used to download the whole app — all 95 stock definitions,
 the valuation model, the ledger and the notes drawer, none of which it renders. The routes
-past it are `React.lazy`, and the first chunk is **360 KB / 117 KB gzipped** (Nov 28) against
+past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (Nov 28) against
 944 KB / 293 KB at the start and 485 KB / 144 KB before the landing slice below.
 
 | chunk | carries | fetched when |
@@ -1629,24 +1632,32 @@ past it are `React.lazy`, and the first chunk is **360 KB / 117 KB gzipped** (No
 | `WhatsNewToast` | the one-line notice | there is an unseen update |
 | `ReleaseNotesPanel` + `utils` | the drawer, `cn`, tailwind-merge | the drawer is first opened |
 | `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
-| `StockPage` | **all 95 stock definitions**, `constants.ts`, the projection service, the detail page | `#TICKER` |
+| `StockPage` | **all 95 stock definitions**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
 | `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 
-Four build-time modules in `vite.config.ts` keep it that way:
+Five build-time modules in `vite.config.ts` keep it that way:
 
 - **`virtual:stock-catalog`** — one `{ticker, name}` row per file in `stocks/` (~3 KB against
   555 KB): the landing page's "covered" count, the ledger's company names, the check that
   `#TICKER` is a real route. Fails the build if a file's `ticker` does not match its filename.
 - **`virtual:landing-ledger`** — per featured stock, its price, RSI and the two setups its
-  row shows, plus the "setups tracked" / "breaks confirmed" stats over every row. Read from
+  row shows, plus the "at their entry now" / "fresh breaks" stats over every row
+  (`LEDGER_STATS`, counted with the same `setupFacets.ts` the ledger's filters use, so a
+  stat and the filter it opens always agree). Read from
   the source file, so a row's second setup is there: `split-stored-setups` strips `alt` from
   the bundled ledger, and the landing page reading that module never matched a featured
   second-slot setup and counted rows as setups (191 / 166 where the ledger held 365 / 292).
   Limited to the tickers `data/weeklyFeature.ts` names, which is all the page renders.
-- **`virtual:valuation-groups`** — each covered stock's PRIME / TURBO / WATCH / AVOID group,
-  computed by the real `buildUniverse()` in a throwaway SSR server (the stock files use
-  `import.meta.glob`). The ledger used to download the 340 KB universe after first paint to
-  section its rows.
+- **`virtual:ledger-summary`** — the same row shape for every stock (~40 KB), read by the
+  stock page's **Chart setup** card (`components/SetupsCard.tsx`): the main and second
+  setup, how far along, Target and Invalidation with %, and a link into the row. It sits in
+  the `StockPage` chunk, never the first one.
+- **`virtual:valuation-groups`** — `VALUATION[ticker] = {group, rating}`: each covered
+  stock's PRIME / TURBO / WATCH / AVOID group and its STRONG BUY / BUY / HOLD / OVERVALUED
+  rating, computed by the real `buildUniverse()` in a throwaway SSR server (the stock files
+  use `import.meta.glob`). The ledger used to download the 340 KB universe after first paint
+  to section its rows; it now also puts the rating chip on each row and a valuation bar in
+  the expanded one.
 - **`split-stored-setups`** — every stock's `alt` and `more` go to `public/setups/TICKER.json`.
 
 Rules that keep the stock definitions out of the first chunk:
@@ -1680,8 +1691,33 @@ Check it with `npx vite build` and look at `index-*.js`.
   are available — Refresh" instead of reloading the page under someone reading it.
 - **Fonts** are self-hosted (`@fontsource*`, imported in `index.tsx`): Inter and Archivo as
   variable fonts, IBM Plex Sans / Mono at the weights the CSS uses. No Google Fonts request.
+- **One word per stage.** `status()` in `components/setupStatus.tsx` is the only place a
+  stage gets its name — Forming, Signal, Confirmed, Retest, Undone, At risk, Needs update,
+  Target hit, Failed — and the ledger chips, the row, the setup list, the landing cards, the
+  stock page and the Guide all read it. **Undone** is derived, not stored: a confirmed or
+  retest setup more than 10% past its confirm and not near entry. `atRisk` is never
+  relabelled, being worse.
+- **`setupFacets.ts`** (dependency-free; the UI and `vite.config.ts` both import it) defines
+  the filters: **Near entry** = a confirmed or retest break back within 3% of its
+  invalidation line, on the right side of it (RULEBOOK.md's "where you enter is the trade");
+  **Undone** as above; **Fresh** = confirmed in the last 10 days. Ledger filters: All / Near
+  entry / Fresh / Momentum, then a chip per stage that has rows, a Both sides / Long / Short
+  switch, Checked, Valuation groups; Sort is a select (Ledger order, Closest to entry, Room
+  to target, RSI). Choices persist in `localStorage` (`pbw-show`, `pbw-side`, `pbw-sort`,
+  `pbw-checked`, `pbw-grouped`); a `#watchlist/TICKER` route bypasses them.
+- **The expanded row** puts the price ladder (every level with its % from price) above the
+  chart, buckets its setup list (Confirmed / Undone or at risk / Forming or signal / Needs
+  update / Finished), and ends with the stock's rating and an "Open valuation" link. The
+  rules dialog is just Rules now.
+- **The stock page** opens with the Chart setup card and says what each number is ("Base-case
+  return / yr", "Fair value (blended)", "Momentum score … not a probability" for
+  `probAcceleration`); its Back button names where it returns to.
+- **Updates & guide** is one header button opening the drawer: Release notes, News and a
+  **Guide** tab (`components/Guide.tsx`), the glossary for every stage, level, filter and
+  mark. Its numbers come from `setupFacets.ts` and `momentum.ts`, so the text cannot drift
+  from what a filter does; the ledger links to it as "What do these mean?".
 - **`npm test`** runs Vitest on `tests/` (formatters, RSI bands, the rating thresholds and
-  `classifyStock`, setup status). **`npm run lint`** is `tsc --noEmit` and ESLint with the
+  `classifyStock`, setup status, the facets). **`npm run lint`** is `tsc --noEmit` and ESLint with the
   React hooks rules only. `.github/workflows/ci.yml` runs both and a build on every push;
   it does not gate the deploy.
 
@@ -1732,11 +1768,12 @@ The landing page renders two lists, both read straight from `data/weeklyFeature.
   below for why two terms were removed.
   The card itself is deliberately short — ticker, stage and RSI together under
   the name, then sparkline, price → target, the meter and the pattern. Stage and
-  momentum share a row because they answer the same question: whether to act. The `why` reasons that used to be bulleted on it
-  are still computed and still printed by the dry run, but are no longer written
-  to `weeklyFeature.ts`: nothing rendered them, and that file is in the
-  always-loaded first chunk.
-- **Reporting this week** — every symbol the site tracks whose next earnings
+  momentum share a row because they answer the same question: whether to act. Under
+  the meter, **two reasons in words** — `why[1:3]` from `score_setup`, the first being
+  the stage the pill already shows. They were dropped once because nothing rendered
+  them; a card with a number and no reason is a tip, not a reading.
+- **Reporting this week** (**next week** from Friday's close until Monday, when the lists
+  are already the coming week's) — every symbol the site tracks whose next earnings
   date falls in the featured Mon–Fri, from Yahoo Finance, cached in
   `data/earningsCalendar.json`. "Tracked" means anything in
   `data/patternWatchlist.ts`, valuation page or not: a watchlist-only symbol
@@ -1762,10 +1799,15 @@ candle files the expanded-row charts read, fetched lazily, so a missing file
 degrades to a shimmer placeholder rather than an error. The meter under the
 price shows where the close sits between invalidation (0%) and target (100%).
 
-The ledger's ⚡ chip sorts by **daily RSI, highest first** (no reading sorts
-last). Every row shows its RSI; the bolt and the accent colour mark only the
-setups momentum backs (≥60 for a long, ≤40 for a short), so the badge still
-says "actionable" while the order stays a plain number.
+Above the lists, four numbers: **at their entry now** and **fresh breaks, 10 days** are
+buttons that open the ledger on that filter (they set `pbw-show`), then the reporting
+count and stocks covered. They replaced "setups tracked" / "breaks confirmed", totals that
+gave a visitor nothing to do.
+
+The ledger's ⚡ **Momentum** chip filters to the setups daily RSI backs (≥60 for a long,
+≤40 for a short); "RSI, highest first" in Sort orders by the plain number (no reading
+sorts last). Every row shows its RSI, and the bolt and the accent colour mark the backed
+ones.
 
 ### Ranking on the break, not on the target
 
@@ -1822,14 +1864,20 @@ the chip warns and the ranking does not demote it.
 
 ### Rebuilding the lists
 
-`.github/workflows/weekly-feature.yml` runs **Mondays at 9:23 AM UTC**, before
-the 9:30 AM ET open, and commits `data/weeklyFeature.ts` +
-`data/earningsCalendar.json`. It can also be triggered by hand from the
-**Actions** tab. Deploys chain off it the same way they chain off the price job.
+**The week turns over at Friday's close (Nov 28).** The lists are built from closing
+data and Friday's is the last the coming week gets, so there is nothing to wait for:
+`update-prices.yml` runs `weekly_feature.py --apply` right after the price run on a
+Friday (New York date), once the Friday redraw is done, and the week is posted that
+evening in the same commit as the prices. `week_bounds()` names the coming week from
+16:00 ET Friday through the weekend, and this week before that. The step is
+`continue-on-error`, so it can never hold back the prices.
 
-It needs no prices of its own: Friday's close is already in
-`data/patternWatchlist.ts` from the weekday price run, so the featured numbers
-are the latest close (the card section says which date).
+`.github/workflows/weekly-feature.yml` (Mondays 9:23 AM UTC, before the 9:30 AM ET open)
+is now only a **fallback**: on a schedule it passes `--unless-built`, which does nothing
+when `data/weeklyFeature.ts` already carries this week. Rebuilding a posted week would
+change a shortlist readers have had all weekend, since freshness counts from the run
+date. Triggered by hand from the **Actions** tab, it always rebuilds. Deploys chain off
+both jobs.
 
 ```bash
 python3 weekly_feature.py                   # dry run — print both lists
@@ -1838,6 +1886,7 @@ python3 weekly_feature.py --offline         # skip Yahoo, use the cached calenda
 python3 weekly_feature.py --week 2026-11-02 # pin the week (testing)
 python3 weekly_feature.py --top 5           # feature more than 3 setups
 python3 weekly_feature.py --include-auto    # let auto-detected setups compete
+python3 weekly_feature.py --apply --unless-built  # skip a week already posted
 ```
 
 Yahoo is blocked from Claude Code's sandbox (same 403 proxy as the price API), so
@@ -1999,7 +2048,7 @@ The **scenario** prose still renders — Quant Narrative (`desc[]`) and the scen
 
 ## Probability-Weighted Blend
 
-The "Blended Value" / "5Y Prob-Weighted CAGR" use each stock's own `prob: [bear, base, bull]` weights (normalized), falling back to 25/50/25 when `prob` is absent. This is **display-only** — ratings and home-page groups are driven by *base-case* upside, so changing `prob` never moves a stock's rating or group. The `probAcceleration` card ("Prob of Acceleration") is a **separate** composite momentum signal (upside · RS · AI), not a scenario weight.
+The "Blended Value" / "5Y Prob-Weighted CAGR" use each stock's own `prob: [bear, base, bull]` weights (normalized), falling back to 25/50/25 when `prob` is absent. This is **display-only** — ratings and home-page groups are driven by *base-case* upside, so changing `prob` never moves a stock's rating or group. The `probAcceleration` card (shown as "Momentum score", out of 100, since Nov 28: it was labelled "Prob of Acceleration" and read as a probability) is a **separate** composite momentum signal (upside · RS · AI), not a scenario weight.
 
 ## Burry SBC Indicator
 

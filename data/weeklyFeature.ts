@@ -1,5 +1,5 @@
-// Landing-page lists, rebuilt once a week before Monday's open by
-// weekly_feature.py (.github/workflows/weekly-feature.yml). Hand edits are
+// Landing-page lists, rebuilt once a week at Friday's close by
+// weekly_feature.py (.github/workflows/update-prices.yml). Hand edits are
 // overwritten by the next run — change the scoring in weekly_feature.py instead.
 
 import type { PatternDirection, PatternStage, PatternTimeframe } from './patternWatchlist';
@@ -21,6 +21,8 @@ export interface HotSetup {
   /** Daily Wilder RSI-14 at the time of the run. */
   rsi?: number;
   score: number;
+  /** Two of the reasons it ranks, in words (the stage itself is left out). */
+  why?: string[];
 }
 
 /** A covered stock reporting earnings during the featured week. */
@@ -47,99 +49,174 @@ export interface WeeklyFeature {
 }
 
 export const WEEKLY_FEATURE: WeeklyFeature = {
-  weekOf: "2026-11-23",
-  weekEnd: "2026-11-27",
-  generatedOn: "2026-11-23",
+  weekOf: "2026-11-30",
+  weekEnd: "2026-12-04",
+  generatedOn: "2026-11-28",
   hot: [
     {
-      ticker: "RIOT",
-      name: "Riot Platforms, Inc.",
-      pattern: "Descending Channel",
-      timeframe: "daily",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-11-09",
-      price: 16.23,
-      priceDate: "2026-11-20",
-      target: 22.08,
-      invalidation: 12.64,
-      rsi: 48.3,
-      score: 85.7
-    },
-    {
-      ticker: "WWD",
-      name: "Woodward, Inc.",
+      ticker: "VZ",
+      name: "Verizon Communications",
       pattern: "Falling Wedge",
       timeframe: "daily",
       direction: "up",
       stage: "confirmed",
-      stageDate: "2026-11-03",
-      price: 326.56,
-      priceDate: "2026-11-20",
-      target: 408.34,
-      invalidation: 297.67,
-      rsi: 51.5,
-      score: 84.7
+      stageDate: "2026-11-04",
+      price: 47.54,
+      priceDate: "2026-11-27",
+      target: 53.39,
+      invalidation: 34.56,
+      rsi: 62.7,
+      score: 81.3,
+      why: [
+        "Turning up \u2014 pivot confirmed 21 bars ago",
+        "Daily RSI 63 backs the upside"
+      ]
     },
     {
-      ticker: "FCX",
-      name: "Freeport-McMoRan Inc.",
-      pattern: "Descending Channel",
+      ticker: "DASH",
+      name: "DoorDash, Inc.",
+      pattern: "Falling Wedge",
       timeframe: "daily",
       direction: "up",
       stage: "confirmed",
-      stageDate: "2026-10-02",
-      price: 45.99,
-      priceDate: "2026-11-20",
-      target: 102.75,
-      invalidation: 36.74,
-      score: 84
+      stageDate: "2026-10-09",
+      price: 167.9,
+      priceDate: "2026-11-27",
+      target: 248.22,
+      invalidation: 147.15,
+      rsi: 45.1,
+      score: 79,
+      why: [
+        "Turning up \u2014 pivot confirmed 4 bars ago",
+        "47.8% from here to the target"
+      ]
     },
     {
-      ticker: "TEAM",
-      name: "Atlassian Corporation",
-      pattern: "Ascending Channel",
+      ticker: "KLAC",
+      name: "KLA Corporation",
+      pattern: "Falling Wedge",
       timeframe: "daily",
-      direction: "down",
+      direction: "up",
       stage: "confirmed",
-      stageDate: "2026-11-17",
-      price: 134.65,
-      priceDate: "2026-11-20",
-      target: 53.19,
-      invalidation: 154.75,
-      rsi: 24,
-      score: 106.2
+      stageDate: "2026-09-22",
+      price: 140.86,
+      priceDate: "2026-11-27",
+      target: 214.27,
+      invalidation: 123.06,
+      rsi: 44.9,
+      score: 79,
+      why: [
+        "Turning up \u2014 pivot confirmed 4 bars ago",
+        "52.1% from here to the target"
+      ]
     },
     {
       ticker: "MSFT",
       name: "Microsoft Corp",
-      pattern: "Rising Wedge",
-      timeframe: "daily",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-11-17",
-      price: 484.52,
-      priceDate: "2026-11-20",
-      target: 357.55,
-      invalidation: 568.38,
-      rsi: 34.8,
-      score: 94.5
-    },
-    {
-      ticker: "CVX",
-      name: "Chevron Corporation",
       pattern: "Ascending Channel",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-09-21",
-      price: 208.37,
-      priceDate: "2026-11-20",
-      target: 100.5,
-      invalidation: 251.44,
+      stageDate: "2026-02-02",
+      price: 492.85,
+      priceDate: "2026-11-27",
+      target: 300.46,
+      invalidation: 588.56,
       rsi: 40.1,
-      score: 93.4
+      score: 84,
+      why: [
+        "Turning down \u2014 pivot confirmed 13 bars ago",
+        "39.0% from here to the target"
+      ]
+    },
+    {
+      ticker: "COIN",
+      name: "Coinbase Global, Inc.",
+      pattern: "Descending Channel",
+      timeframe: "daily",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-11-16",
+      price: 107.04,
+      priceDate: "2026-11-27",
+      target: 63.28,
+      invalidation: 128.45,
+      rsi: 31.8,
+      score: 78,
+      why: [
+        "Daily RSI 32 backs the downside",
+        "The stock's own trend is down"
+      ]
+    },
+    {
+      ticker: "QQQ",
+      name: "Invesco QQQ Trust",
+      pattern: "Rising Wedge",
+      timeframe: "weekly",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-10-19",
+      price: 650.99,
+      priceDate: "2026-11-27",
+      target: 538.12,
+      invalidation: 764.44,
+      rsi: 44,
+      score: 64.6,
+      why: [
+        "The stock's own trend is down",
+        "17.3% from here to the target"
+      ]
     }
   ],
-  earnings: []
+  earnings: [
+    {
+      ticker: "RBRK",
+      name: "Rubrik",
+      date: "2026-11-30",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "CRDO",
+      name: "Credo Technology Group Holding",
+      date: "2026-12-01",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "CRWD",
+      name: "CrowdStrike Holdings",
+      date: "2026-12-01",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "MRVL",
+      name: "Marvell Technology",
+      date: "2026-12-01",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "CRM",
+      name: "Salesforce, Inc.",
+      date: "2026-12-02",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "SNOW",
+      name: "Snowflake",
+      date: "2026-12-02",
+      estimated: false,
+      time: "amc"
+    },
+    {
+      ticker: "VEEV",
+      name: "Veeva Systems Inc.",
+      date: "2026-12-03",
+      estimated: false,
+      time: "amc"
+    }
+  ]
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ScrollText, Newspaper } from 'lucide-react';
+import { X, ScrollText, Newspaper, BookOpen } from 'lucide-react';
+import Guide from './Guide';
 import { cn } from '../utils';
 import { NEWS_ITEMS } from '../data/newsFeed';
 import { RELEASE_NOTES, PanelTab } from './releaseNotes';
@@ -50,6 +51,7 @@ const ReleaseNotesPanel: React.FC<Props> = ({ open, tab, onTabChange, onClose })
               <div className="flex items-center">
                 <TabButton active={tab === 'notes'} onClick={() => onTabChange('notes')} icon={<ScrollText className="w-3.5 h-3.5" />} label="Release Notes" />
                 <TabButton active={tab === 'news'} onClick={() => onTabChange('news')} icon={<Newspaper className="w-3.5 h-3.5" />} label="News" />
+                <TabButton active={tab === 'guide'} onClick={() => onTabChange('guide')} icon={<BookOpen className="w-3.5 h-3.5" />} label="Guide" />
               </div>
               <button onClick={onClose} className="p-1 text-slate-500 hover:text-slate-300 transition-colors" aria-label="Close">
                 <X className="w-4 h-4" />
@@ -57,7 +59,9 @@ const ReleaseNotesPanel: React.FC<Props> = ({ open, tab, onTabChange, onClose })
             </div>
 
             <div className="max-h-[60vh] overflow-y-auto p-4 scrollbar-hide">
-              {tab === 'notes' ? (
+              {tab === 'guide' ? (
+                <Guide />
+              ) : tab === 'notes' ? (
                 <ul className="space-y-3">
                   {RELEASE_NOTES.map((note, i) => (
                     <li key={i} className="flex gap-3">

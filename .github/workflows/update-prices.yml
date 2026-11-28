@@ -33,6 +33,20 @@ jobs:
       - name: Fetch and apply latest prices
         run: python update_prices.py --apply
 
+      # The landing page's weekly lists turn over at Friday's close instead of waiting for
+      # Monday: they are built from closing data, and the run above has just written the
+      # last close the coming week gets (and the Friday redraw). weekly_feature.py posts the
+      # coming week after 16:00 ET on a Friday. continue-on-error so a failure here never
+      # holds back the prices; the Monday job in weekly-feature.yml then fills the week.
+      - name: Post next week's landing page (Fridays)
+        continue-on-error: true
+        run: |
+          if [ "$(TZ=America/New_York date +%u)" = 5 ]; then
+            python3 weekly_feature.py --apply
+          else
+            echo "Not Friday in New York; the weekly lists stay as they are"
+          fi
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

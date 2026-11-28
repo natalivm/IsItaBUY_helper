@@ -6,6 +6,9 @@ import { status, Icon, Status, Group } from '../setupStatus';
 import { usd, pct, cap } from '../../format';
 import { AnySetup, BothBody, DirBody, HistPanel } from './panels';
 import { Chev } from './icons';
+import { RatingChip } from './RatingChip';
+import { VALUATION } from 'virtual:valuation-groups';
+import { GROUP_META } from '../../groups';
 
 // ── Left pane: every setup tracked on this stock ──
 
@@ -17,17 +20,21 @@ type Entry =
 // public/setups/TICKER.json carries all of them, so this can be raised on its own.
 const MAX_PER_TF = 3;
 
-type Bucket = 'confirmed' | 'pending' | 'update' | 'finished';
+type Bucket = 'confirmed' | 'attention' | 'pending' | 'update' | 'finished';
 const BUCKETS: [Bucket, string][] = [
-  ['confirmed', 'Confirmed'], ['pending', 'Watching for a break'],
-  ['update', 'Needs updating'], ['finished', 'Finished'],
+  ['confirmed', 'Confirmed'], ['attention', 'Undone or at risk'], ['pending', 'Forming or signal'],
+  ['update', 'Needs update'], ['finished', 'Finished'],
 ];
 const bucketOf = (g: Group): Bucket =>
-  g === 'confirmed' ? 'confirmed' : g === 'update' ? 'update' : g === 'pending' || g === 'none' ? 'pending' : 'finished';
+  g === 'confirmed' ? 'confirmed' : g === 'undone' || g === 'atrisk' ? 'attention'
+    : g === 'update' ? 'update' : g === 'forming' || g === 'signal' || g === 'none' ? 'pending' : 'finished';
 
 const SetupList: React.FC<{ ticker: string; entries: Entry[]; sel: string; onSel: (k: string) => void }> = ({ ticker, entries, sel, onSel }) => (
   <div className="slist">
     <div className="sl-head">Setups on {ticker} · {entries.length}</div>
+    {entries.some(e => e.auto) && (
+      <div className="sl-legend"><i className="auto-dot" aria-hidden="true" />drawn by the detector, not checked by hand</div>
+    )}
     {BUCKETS.map(([b, title]) => {
       const items = entries.filter(e => bucketOf(e.st.group) === b);
       if (!items.length) return null;
@@ -37,15 +44,16 @@ const SetupList: React.FC<{ ticker: string; entries: Entry[]; sel: string; onSel
           {items.map(e => (
             <button key={e.key} type="button" className={`sl-card${sel === e.key ? ' on' : ''}`}
               aria-pressed={sel === e.key} onClick={() => onSel(e.key)}>
+              {/* The ticker is on the row above and the panel beside: each card says only
+                  what tells it apart -- timeframe, pattern, stage. */}
               <span className="sl-r1">
-                <b>{ticker}</b>
                 <span className="sl-tf">{cap(e.tf)}</span>
+                <b className="sl-name">{e.pattern}</b>
+                {e.auto && <i className="auto-dot" role="img" aria-label="Machine-drawn" />}
                 <Chev />
               </span>
               <span className="sl-r2">
                 <span className={e.st.cls}><Icon name={e.st.icon} />{e.st.mid}</span>
-                <span className="sl-pat">· {e.pattern}</span>
-                {e.auto && <i className="auto-dot" title="This setup was auto-detected — its lines and levels have not been checked by hand" />}
               </span>
             </button>
           ))}
@@ -62,7 +70,7 @@ const SetupList: React.FC<{ ticker: string; entries: Entry[]; sel: string; onSel
 type Extra = { alt?: PatternAltSetup; more?: PatternAltSetup[] };
 const extraCache = new Map<string, Extra>();
 
-export const Detail: React.FC<{ s: PatternStock; st: Status }> = ({ s, st }) => {
+export const Detail: React.FC<{ s: PatternStock; st: Status; onOpenPage?: (ticker: string) => void }> = ({ s, st, onOpenPage }) => {
   // In dev the data is served unsplit, so fall back to whatever is already on `s`.
   const inline: Extra = { alt: s.alt, more: s.more };
   const [extra, setExtra] = useState<Extra>(() => extraCache.get(s.ticker) ?? inline);
@@ -82,15 +90,15 @@ export const Detail: React.FC<{ s: PatternStock; st: Status }> = ({ s, st }) => 
 
   const entries = useMemo<Entry[]>(() => {
     const live: Entry[] = [{
-      kind: 'setup', key: 'main', a: s as AnySetup, st: status(s),
+      kind: 'setup', key: 'main', a: s as AnySetup, st: status(s, s.price),
       pattern: s.pattern, tf: s.timeframe || 'daily', auto: s.auto,
     }];
     if (extra.alt) live.push({
-      kind: 'setup', key: 'alt', a: extra.alt, st: status(extra.alt),
+      kind: 'setup', key: 'alt', a: extra.alt, st: status(extra.alt, s.price),
       pattern: extra.alt.pattern ?? s.pattern, tf: extra.alt.timeframe, auto: extra.alt.auto,
     });
     (extra.more ?? []).forEach((m, i) => live.push({
-      kind: 'setup', key: 'm' + i, a: m, st: status(m),
+      kind: 'setup', key: 'm' + i, a: m, st: status(m, s.price),
       pattern: m.pattern ?? s.pattern, tf: m.timeframe, auto: m.auto,
     }));
 
@@ -170,6 +178,15 @@ export const Detail: React.FC<{ s: PatternStock; st: Status }> = ({ s, st }) => 
         )}
       </div>
       <div className="dpanel">
+        {/* The valuation verdict in the panel, so a setup and the case for owning the stock
+            are read together; the full model is one click away. */}
+        {VALUATION[s.ticker] && onOpenPage && (
+          <div className="valbar">
+            <RatingChip rating={VALUATION[s.ticker].rating} />
+            <span>{GROUP_META[VALUATION[s.ticker].group].label} · five-year valuation model</span>
+            <button type="button" onClick={() => onOpenPage(s.ticker)}>Open valuation →</button>
+          </div>
+        )}
         {panel}
         {s.keyLevel && (
           <div className="callout">
