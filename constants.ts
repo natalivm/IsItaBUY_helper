@@ -86,42 +86,10 @@ export const TAG_DEFS: TagDef[] = [
   { tag: 'DISRUPTION_RISK', label: 'AI RISK', color: 'text-orange-400', activeBorder: 'border-orange-500', activeBg: 'bg-orange-500/10', dot: 'bg-orange-500' },
 ];
 
-// ── Stock Groups ──
+// ── Stock Groups ── (dependency-free, so the ledger can import them without the stock files)
 
-export type StockGroup = 'PRIME_GROWTH' | 'TURBO_GROWTH' | 'WATCH_LIST' | 'AVOID';
-
-export const GROUP_ORDER: StockGroup[] = ['PRIME_GROWTH', 'TURBO_GROWTH', 'WATCH_LIST', 'AVOID'];
-
-export const GROUP_META: Record<StockGroup, { label: string; accent: string; border: string; bg: string; desc: string }> = {
-  PRIME_GROWTH: {
-    label: 'PRIME GROWTH',
-    accent: 'text-emerald-600',
-    border: 'border-emerald-600/40',
-    bg: 'bg-emerald-600/5',
-    desc: 'Large Cap \u00b7 Strong Valuation \u00b7 High or Rising Momentum',
-  },
-  TURBO_GROWTH: {
-    label: 'TURBO GROWTH',
-    accent: 'text-fuchsia-400',
-    border: 'border-fuchsia-500/40',
-    bg: 'bg-fuchsia-500/5',
-    desc: 'Growth Cap \u00b7 Compelling Value \u00b7 High or Rising RS',
-  },
-  WATCH_LIST: {
-    label: 'WATCH LIST',
-    accent: 'text-slate-400',
-    border: 'border-slate-600/40',
-    bg: 'bg-slate-500/5',
-    desc: 'Monitoring \u00b7 Criteria Not Met',
-  },
-  AVOID: {
-    label: 'AVOID',
-    accent: 'text-red-400',
-    border: 'border-red-500/40',
-    bg: 'bg-red-500/5',
-    desc: 'Overvalued \u00b7 Negative Base-Case Upside',
-  },
-};
+export { GROUP_ORDER, GROUP_META } from './groups';
+export type { StockGroup } from './groups';
 
 // ── Scenario Weights ──
 

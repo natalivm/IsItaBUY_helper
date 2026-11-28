@@ -1,30 +1,7 @@
 /* Pattern Break Watchlist (home page). Everything is scoped under .pbw so it
    doesn't leak into the stock detail pages. Dark is the app default; the
    ThemeToggle sets data-theme="light" on <html>. */
-.pbw{
-  --bg:#12151c; --surface:#1a1e27; --surface-2:#222734; --line:#2c3240;
-  --fg:#eceef3; --muted:#a2a8b8; --faint:#6f7688;
-  --accent:#8b9bff; --accent-soft:#232a4a;
-  --down:#ec6b6f; --down-soft:#3a2125; --up:#4ec98f; --up-soft:#173327;
-  --wait:#e2b23f; --wait-soft:#372d17; --fail:#9aa0ae; --fail-soft:#272b35;
-  --inset:#151922; --shade:rgba(0,0,0,.45);
-  --trend:#a8915f;
-  --target:#c084fc;        /* bright purple: a setup's target / goal, on the chart */
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  min-height:100vh;min-height:100dvh;
-}
-:root[data-theme="light"] .pbw{
-  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eceef3; --line:#dcdfe7;
-  --fg:#161a23; --muted:#5d6475; --faint:#8a90a0;
-  --accent:#3b4fd8; --accent-soft:#e6e9fb;
-  --down:#c8383f; --down-soft:#fbe9ea; --up:#1f8a5b; --up-soft:#e3f4ec;
-  --wait:#a8780f; --wait-soft:#f8efd9; --fail:#6b7180; --fail-soft:#eceef2;
-  --inset:#eef0f4; --shade:rgba(22,26,35,.10);
-  --trend:#9a7b3c;
-  --target:#7c3aed;        /* deeper for contrast on white */
-}
+.pbw{min-height:100vh;min-height:100dvh}
 .pbw *{box-sizing:border-box}
 .pbw{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:18px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:38.5px 67px}
@@ -40,7 +17,9 @@
 .pbw .chip .n{font-family:var(--f-mono);color:var(--muted);font-size:14.5px}
 .pbw .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .pbw .chip[aria-pressed="true"] .n{color:inherit;opacity:.7}
-.pbw .chip:focus-visible,.pbw .row-btn:focus-visible,.pbw input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pbw .chip:focus-visible,.pbw input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* The row toggles from a real button (its chevron); the ring goes on the whole row. */
+.pbw .row-btn:has(.toggle:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
 .pbw .dot{width:9.5px;height:9.5px;border-radius:50%;background:currentColor}
 .pbw .tools{display:flex;flex-wrap:wrap;gap:14.5px;align-items:center;justify-content:space-between}
 .pbw .pctchip{font-family:var(--f-mono);font-weight:600;min-width:45.5px;justify-content:center}
@@ -75,7 +54,6 @@
 .pbw .lvl small{font-family:var(--f-mono);font-size:14.5px}
 .pbw .lbl-m{display:none}
 .pbw .chev{width:24px;height:24px;color:var(--faint);transition:transform .2s}
-.pbw .row-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .pbw .detail{padding:5px 24px 29px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:33.5px}
 .pbw .detail h3{font:700 14.5px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:0 0 14.5px}
 .pbw .stepper{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding-top:5px}
@@ -119,13 +97,13 @@
 @media (max-width:600px){
 .pbw .altgrid{grid-template-columns:1fr}
 }
-.pbw .row-btn[aria-expanded="true"]{background:var(--surface)}
-.pbw .row-btn[aria-expanded="true"] + div{background:var(--inset);box-shadow:inset 0 8px 10px -8px var(--shade),inset 0 -8px 10px -8px var(--shade)}
-.pbw .row-btn[aria-expanded="true"] + div .detail{padding-top:17px}
-.pbw .row-btn[aria-expanded="true"] + div .ladder{background:var(--surface)}
-.pbw .row-btn[aria-expanded="true"] + div .rung.now{background:var(--surface-2)}
-.pbw .row-btn[aria-expanded="true"] + div .step i{background:var(--inset)}
-.pbw .row-btn[aria-expanded="true"] + div .step.done i{background:var(--tone)}
+.pbw .item.open>.row-btn{background:var(--surface)}
+.pbw .item.open>.row-btn + div{background:var(--inset);box-shadow:inset 0 8px 10px -8px var(--shade),inset 0 -8px 10px -8px var(--shade)}
+.pbw .item.open>.row-btn + div .detail{padding-top:17px}
+.pbw .item.open>.row-btn + div .ladder{background:var(--surface)}
+.pbw .item.open>.row-btn + div .rung.now{background:var(--surface-2)}
+.pbw .item.open>.row-btn + div .step i{background:var(--inset)}
+.pbw .item.open>.row-btn + div .step.done i{background:var(--tone)}
 .pbw .detail{font-size:15.5px;line-height:1.45}
 .pbw .detail h3{font-size:13px;margin-bottom:10px}
 .pbw .detail .dhead,.pbw .detail .note,.pbw .detail .thesis,.pbw .detail .callout p{font-size:15px}
@@ -155,20 +133,27 @@
 .pbw .head .pc,.pbw .row-btn .meta{display:none}
 .pbw .head,.pbw .row-btn{grid-template-columns:minmax(0,1.6fr) 141.5px minmax(0,1.3fr) minmax(0,1.3fr) 19px}
 }
-/* Phone: the list is wider than the screen and the whole page scrolls sideways.
-   Ticker first, status next, then pattern / target / invalidation at full size.
-   No frame; column titles scroll with their columns; expanded panels stay screen-width. The page
-   (.pbw) is the sideways scroller, not the document, so mobile browsers don't
-   zoom out to fit the wide list. */
+/* Phone: each row is a small card. It used to keep the desktop columns and make the page
+   scroll sideways, which put Target and Invalidation -- the two numbers a row exists to
+   show -- out of view with nothing to say they were there. Now: ticker and status, then
+   Target and Invalidation captioned, then the pattern line. */
 @media (max-width:600px){
-.pbw{overflow-x:auto;overscroll-behavior-x:none}
-.pbw .ledger{width:max-content;min-width:100%;border:0;border-radius:0;background:var(--bg);overflow:visible}
-.pbw .head{background:transparent}
-.pbw .head,.pbw .row-btn{grid-template-columns:96px 140px 330px 150px 150px 20px;gap:12px;padding-inline:0 12px}
-.pbw .head .pc,.pbw .row-btn .meta{display:flex}
-.pbw .tk span{display:none}
+.pbw .ledger{border:0;border-radius:0;background:var(--bg)}
+.pbw .head{display:none}
+.pbw .row-btn{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;
+  grid-template-areas:"tk st tg" "l1 l2 tg" "meta meta meta";gap:6px 12px;padding:12px 2px}
+.pbw .row-btn>.tk{grid-area:tk}
+.pbw .row-btn>.stcell{grid-area:st;justify-self:end}
+.pbw .row-btn>.lvl{flex-wrap:wrap;column-gap:6px;row-gap:1px;min-width:0}
+.pbw .row-btn>.lvl.l1{grid-area:l1;justify-content:flex-start}
+.pbw .row-btn>.lvl.l2{grid-area:l2;justify-content:flex-end;text-align:right}
+.pbw .row-btn>.meta{grid-area:meta;display:flex;font-size:14px}
+.pbw .row-btn>.toggle{grid-area:tg;align-self:start}
+/* The caption takes its own line, so a long price never runs into the next cell. */
+.pbw .row-btn>.lvl::before{content:attr(data-k);flex-basis:100%;font:600 11px/1.3 var(--f-body);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--faint)}
+.pbw .row-btn>.lvl b{font-size:16.5px}
 .pbw .item:last-child{border-bottom:1px solid var(--line)}
-.pbw .item>div[id],.pbw .empty{width:calc(100vw - 2 * max(16px,env(safe-area-inset-left,0px)))}
 .pbw .detail{grid-template-columns:1fr;padding-inline:4px}
 .pbw .empty-detail{padding-inline:4px}
 .pbw .step{font-size:14.5px}
@@ -210,9 +195,7 @@
 .pbw .upd-banner{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;color:var(--fg);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .pbw .upd-banner svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--accent)}
 /* Expanded-row candle chart (components/SetupChart.tsx) */
-.pbw .chart-box{grid-column:1/-1;position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.pbw .chart{position:absolute;inset:0}
-.pbw .chart-msg{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--faint);font-size:14px}
+.pbw .chart-box{grid-column:1/-1}
 @media (max-width:600px){.pbw .chart-box{height:270px}}
 /* Compact spacing (type sizes unchanged) */
 .pbw{padding-block:20px 40px}
@@ -220,7 +203,7 @@
 .pbw .head{padding-block:8px}
 .pbw .row-btn{padding-block:8px}
 .pbw .detail{gap:14px 28px;padding:2px 20px 16px}
-.pbw .row-btn[aria-expanded="true"] + div .detail{padding-top:10px}
+.pbw .item.open>.row-btn + div .detail{padding-top:10px}
 .pbw .dhead{padding-top:0}
 .pbw .stepper{padding-top:0}
 .pbw .step{gap:4px;font-size:14px}
@@ -350,16 +333,12 @@
 .pbw .ledger{overflow:clip}
 .pbw .item.open>.row-btn{position:sticky;top:0;z-index:4;background:var(--surface);
   border-bottom:1px solid var(--line);box-shadow:0 10px 12px -12px var(--shade)}
-.pbw .closex{appearance:none;display:inline-flex;align-items:center;justify-content:center;
+.pbw .toggle{appearance:none;display:inline-flex;color:var(--faint);align-items:center;justify-content:center;
   width:26px;height:26px;margin:-3px -3px -3px 0;padding:0;border:0;border-radius:8px;
   background:none;color:var(--faint);cursor:pointer}
-.pbw .closex svg{width:20px;height:20px}
-.pbw .closex:hover{color:var(--fg);background:var(--surface-2)}
-.pbw .closex:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:600px){
-/* .pbw is the sideways scroller here, so a pinned header has nothing to pin to. */
-.pbw .item.open>.row-btn{position:static;box-shadow:none}
-}
+.pbw .toggle svg{width:20px;height:20px}
+.pbw .toggle:hover{color:var(--fg);background:var(--surface-2)}
+.pbw .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ── Prices & Rules: a button in the panel header, opening a dialog ──
    Keeps the numbers one click away without pushing the chart down the page. */

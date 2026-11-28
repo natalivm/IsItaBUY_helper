@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Info, LayoutDashboard, ChevronDown, TrendingUp, AlertTriangle } from 'lucide-react';
 import { TickerDefinition, ProjectionData, ScenarioType, StockProse } from '../types';
 import { loadProse } from '../stocks/prose';
-import { computeStockMetrics, usd, pctFmt } from '../services/stockMetrics';
+import { computeStockMetrics } from '../services/stockMetrics';
+import { usd, pctFmt } from '../format';
 import { applyNarrativeTokens, scenarioNarrativeTokens } from '../services/narrative';
 import { AI_IMPACT_BADGE } from '../constants';
 import ScenarioMetricsCard from './ScenarioMetricsCard';
@@ -13,7 +14,7 @@ import StockMetricCards from './StockMetricCards';
 import InvestmentVerdict from './InvestmentVerdict';
 import BurryIndicator from './BurryIndicator';
 import DebtIndicator from './DebtIndicator';
-import TradingViewMiniChart from './TradingViewMiniChart';
+import SetupChart from './SetupChart';
 import { cn, rsRatingColor } from '../utils';
 import { useSwipeNavigation } from '../hooks/useSwipeNavigation';
 
@@ -26,6 +27,70 @@ interface Props {
   onBack: () => void;
   onNext?: () => void;
 }
+
+/** One labelled figure in the analysis card's top row. */
+const Metric: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+  <div className="flex flex-col">
+    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{label}</span>
+    {children}
+  </div>
+);
+
+/** A collapsible section with a 44px-tall header button. */
+const Disclosure: React.FC<{
+  title: string; icon: React.ReactNode; titleClass: string; open: boolean; onToggle: () => void;
+  bodyClass: string; children: React.ReactNode;
+}> = ({ title, icon, titleClass, open, onToggle, bodyClass, children }) => (
+  <div className="rounded-xl border border-slate-800/60 overflow-hidden">
+    <button
+      onClick={onToggle}
+      aria-expanded={open}
+      className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-slate-800/40 transition-colors min-h-[44px]"
+    >
+      <h3 className={cn('text-xs font-bold uppercase tracking-[0.18em] flex items-center gap-2', titleClass)}>
+        {icon}
+        {title}
+      </h3>
+      <ChevronDown className={cn('w-4 h-4 text-slate-400 transition-transform duration-200', open && 'rotate-180')} />
+    </button>
+    <AnimatePresence initial={false}>
+      {open && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeInOut' }}
+          className="overflow-hidden"
+        >
+          <div className={bodyClass}>{children}</div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </div>
+);
+
+const PROSE_TONE = {
+  emerald: { head: 'text-emerald-500', dot: 'bg-emerald-500' },
+  amber: { head: 'text-amber-500', dot: 'bg-amber-500' },
+} as const;
+
+/** "Why Buy" / "Risks": a titled bullet list. */
+const ProseList: React.FC<{ title: string; icon: React.ReactNode; tone: keyof typeof PROSE_TONE; items: string[] }> = ({ title, icon, tone, items }) => (
+  <div>
+    <div className={cn('text-xs font-bold uppercase tracking-[0.14em] mb-3 flex items-center gap-2', PROSE_TONE[tone].head)}>
+      {icon}
+      {title}
+    </div>
+    <ul className="space-y-2.5">
+      {items.map((r, i) => (
+        <li key={i} className="flex gap-2.5 text-sm text-slate-200 leading-relaxed">
+          <span className={cn('mt-[7px] w-1.5 h-1.5 rounded-full shrink-0', PROSE_TONE[tone].dot)} />
+          <span>{r}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const StockDetailView: React.FC<Props> = ({
   tickerDef,
@@ -111,139 +176,53 @@ const StockDetailView: React.FC<Props> = ({
 
               <div className="flex flex-col gap-8 relative">
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6 items-center">
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Entry CAGR</span>
-                    <span className="text-3xl font-black text-white">{pctFmt(currentProjection.cagrs[4]/100)}</span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Target</span>
+                  <Metric label="Entry CAGR">
+                    <span className="text-3xl font-black text-white">{pctFmt(currentProjection.cagrs[4] / 100)}</span>
+                  </Metric>
+                  <Metric label="Target">
                     <span className="text-3xl font-black" style={{ color: tc }}>{usd(currentProjection.pricePerShare)}</span>
-                  </div>
+                  </Metric>
                   {isEpsPe && tickerDef.baseEps ? (
-                    <div className="flex flex-col">
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Fwd P/E</span>
+                    <Metric label="Fwd P/E">
                       <span className="text-3xl font-black text-white">{(tickerDef.currentPrice / tickerDef.baseEps).toFixed(1)}x</span>
-                    </div>
+                    </Metric>
                   ) : (
-                    <div className="flex flex-col">
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">WACC</span>
+                    <Metric label="WACC">
                       <span className="text-3xl font-black text-white">{pctFmt(currentProjection.w)}</span>
-                    </div>
+                    </Metric>
                   )}
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">RS Rating</span>
+                  <Metric label="RS Rating">
                     <div className="flex items-end gap-1">
-                      <span className={cn(
-                        "text-3xl font-black",
-                        rsRatingColor(tickerDef.rsRating)
-                      )}>{tickerDef.rsRating}</span>
+                      <span className={cn('text-3xl font-black', rsRatingColor(tickerDef.rsRating))}>{tickerDef.rsRating}</span>
                       <span className="text-xs text-slate-400 font-bold mb-1.5">/99</span>
                     </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">AI Context</span>
-                    <div className={cn(
-                      "text-xs font-black px-2 py-1 rounded border inline-block text-center whitespace-nowrap",
-                      AI_IMPACT_BADGE[tickerDef.aiImpact]
-                    )}>
+                  </Metric>
+                  <Metric label="AI Context">
+                    <div className={cn('text-xs font-black px-2 py-1 rounded border inline-block text-center whitespace-nowrap', AI_IMPACT_BADGE[tickerDef.aiImpact])}>
                       {tickerDef.aiImpact.replace('_', ' ')}
                     </div>
-                  </div>
+                  </Metric>
                 </div>
 
                 <div className="h-px bg-slate-800/50 w-full" />
 
                 <div className="space-y-3">
                   {/* Quant Narrative */}
-                  <div className="rounded-xl border border-slate-800/60 overflow-hidden">
-                    <button
-                      onClick={() => setQuantOpen(o => !o)}
-                      className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-slate-800/40 transition-colors min-h-[44px]"
-                    >
-                      <h3 className="text-xs font-bold text-amber-500 uppercase tracking-[0.18em] flex items-center gap-2">
-                        <Info className="w-3 h-3" />
-                        Quant Narrative
-                      </h3>
-                      <ChevronDown className={cn("w-4 h-4 text-slate-400 transition-transform duration-200", quantOpen && "rotate-180")} />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {quantOpen && (
-                        <motion.div
-                          key="quant"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: 'easeInOut' }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-4 pb-4 pt-1">
-                            <p className="text-lg text-white font-bold leading-snug">{applyNarrativeTokens(currentProjection.config.desc, baseScenarioTokens)}</p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  <Disclosure title="Quant Narrative" icon={<Info className="w-3 h-3" />} titleClass="text-amber-500"
+                    open={quantOpen} onToggle={() => setQuantOpen(o => !o)} bodyClass="px-4 pb-4 pt-1">
+                    <p className="text-lg text-white font-bold leading-snug">{applyNarrativeTokens(currentProjection.config.desc, baseScenarioTokens)}</p>
+                  </Disclosure>
 
-                  {/* Alpha Strategic View \u2014 Why Buy / Risks */}
-                  <div className="rounded-xl border border-slate-800/60 overflow-hidden">
-                    <button
-                      onClick={() => setAlphaOpen(o => !o)}
-                      className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-slate-800/40 transition-colors min-h-[44px]"
-                    >
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.18em] flex items-center gap-2">
-                        <LayoutDashboard className="w-3 h-3" />
-                        Why Buy / Risks
-                      </h3>
-                      <ChevronDown className={cn("w-4 h-4 text-slate-400 transition-transform duration-200", alphaOpen && "rotate-180")} />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {alphaOpen && (
-                        <motion.div
-                          key="alpha"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: 'easeInOut' }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-4 pb-5 pt-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {prose.reasonsToBuy && prose.reasonsToBuy.length > 0 && (
-                              <div>
-                                <div className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-500 mb-3 flex items-center gap-2">
-                                  <TrendingUp className="w-3.5 h-3.5" />
-                                  Why Buy
-                                </div>
-                                <ul className="space-y-2.5">
-                                  {prose.reasonsToBuy.map((r, i) => (
-                                    <li key={i} className="flex gap-2.5 text-sm text-slate-200 leading-relaxed">
-                                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 bg-emerald-500" />
-                                      <span>{r}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                            {prose.risksToBuy && prose.risksToBuy.length > 0 && (
-                              <div>
-                                <div className="text-xs font-bold uppercase tracking-[0.14em] text-amber-500 mb-3 flex items-center gap-2">
-                                  <AlertTriangle className="w-3.5 h-3.5" />
-                                  Risks
-                                </div>
-                                <ul className="space-y-2.5">
-                                  {prose.risksToBuy.map((r, i) => (
-                                    <li key={i} className="flex gap-2.5 text-sm text-slate-200 leading-relaxed">
-                                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 bg-amber-500" />
-                                      <span>{r}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  {/* Why Buy / Risks */}
+                  <Disclosure title="Why Buy / Risks" icon={<LayoutDashboard className="w-3 h-3" />} titleClass="text-slate-400"
+                    open={alphaOpen} onToggle={() => setAlphaOpen(o => !o)} bodyClass="px-4 pb-5 pt-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {prose.reasonsToBuy && prose.reasonsToBuy.length > 0 && (
+                      <ProseList title="Why Buy" icon={<TrendingUp className="w-3.5 h-3.5" />} tone="emerald" items={prose.reasonsToBuy} />
+                    )}
+                    {prose.risksToBuy && prose.risksToBuy.length > 0 && (
+                      <ProseList title="Risks" icon={<AlertTriangle className="w-3.5 h-3.5" />} tone="amber" items={prose.risksToBuy} />
+                    )}
+                  </Disclosure>
                 </div>
               </div>
             </motion.div>
@@ -283,11 +262,14 @@ const StockDetailView: React.FC<Props> = ({
               </div>
             </div>
 
-            {/* Live price chart (TradingView mini overview) */}
+            {/* Our own candles, the same files the watchlist charts read: no third-party
+                script on the page, and the same prices everywhere. */}
             <div className="bg-surface-card border border-slate-800 rounded-2xl p-5 overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-2xl" style={{ background: tc }} />
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-amber-500 mb-3 mt-1">Price Chart</h3>
-              <TradingViewMiniChart ticker={tickerDef.ticker} themeColor={tc} height={220} />
+              <div className="pbw-vars stock-chart">
+                <SetupChart ticker={tickerDef.ticker} timeframe="daily" levels={[]} price={tickerDef.currentPrice} />
+              </div>
             </div>
           </div>
         </div>

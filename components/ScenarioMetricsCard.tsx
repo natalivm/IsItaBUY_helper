@@ -2,7 +2,7 @@
 import React from 'react';
 import { ProjectionData, ValuationModelType } from '../types';
 import { getInstitutionalRating, NEAR_HORIZON } from '../services/projectionService';
-import { usd, pctFmt } from '../services/stockMetrics';
+import { usd, pctFmt } from '../format';
 import { applyNarrativeTokens, scenarioNarrativeTokens } from '../services/narrative';
 
 interface Props {

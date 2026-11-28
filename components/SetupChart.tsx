@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { IChartApi, Time } from 'lightweight-charts';
+import './tokens.css';
+import './SetupChart.css';
 
 // Candle chart for an expanded watchlist row: the setup's price levels as
 // labelled lines, optional trendlines, and a marker on the stage date.
@@ -36,10 +38,14 @@ const SetupChart: React.FC<{
   levels: ChartLevel[];
   marker?: ChartMarker;
   lines?: TrendLine[];
-}> = ({ ticker, timeframe, levels, marker, lines }) => {
+  /** The ledger's latest close. The "Now" line uses it rather than the last candle: the
+   *  candle files can lag the ledger (SNDK's stopped eight days behind), and a chart
+   *  whose "Now" disagrees with the price ladder beside it is two answers to one question. */
+  price?: number;
+}> = ({ ticker, timeframe, levels, marker, lines, price }) => {
   const box = useRef<HTMLDivElement>(null);
   // Redraw only when the drawn data actually changes, not on every parent render.
-  const spec = JSON.stringify([levels, marker, lines]);
+  const spec = JSON.stringify([levels, marker, lines, price]);
   const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading');
 
   useEffect(() => {
@@ -58,7 +64,13 @@ const SetupChart: React.FC<{
         if (!cancelled) setState('missing');
         return;
       }
-      const lc = await import('lightweight-charts');
+      let lc: typeof import('lightweight-charts');
+      try {
+        lc = await import('lightweight-charts');
+      } catch {
+        if (!cancelled) setState('missing');
+        return;
+      }
       if (cancelled || !box.current || !bars.t.length) return;
       const el = box.current;
 
@@ -101,7 +113,7 @@ const SetupChart: React.FC<{
 
       // Where price is now: green, so it reads apart from the setup's own levels.
       const nowLine = candles.createPriceLine({
-        price: bars.c[bars.c.length - 1], color: pal.up, lineWidth: 1,
+        price: price ?? bars.c[bars.c.length - 1], color: pal.up, lineWidth: 1,
         lineStyle: lc.LineStyle.Dotted, axisLabelVisible: true, title: 'Now',
       });
       const priceLines = levels.map(l => candles.createPriceLine({

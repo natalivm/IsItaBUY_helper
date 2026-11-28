@@ -1,0 +1,8 @@
+/* The candle chart, wherever it is mounted. Needs the tokens in tokens.css on an
+   ancestor (.pbw on the list routes, .pbw-vars elsewhere). */
+.chart-box{position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.chart{position:absolute;inset:0}
+.chart-msg{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--faint);font-size:14px}
+
+/* Stock page sidebar chart (StockDetailView): our candles in a short box. */
+.stock-chart .chart-box{height:240px}

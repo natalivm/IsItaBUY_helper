@@ -1,0 +1,26 @@
+/* Colour and font tokens for the ledger, the landing page and the setup chart.
+   `.pbw` is the page root on those routes; `.pbw-vars` carries the same tokens for a
+   chart embedded anywhere else (the stock page), without the page styles. */
+.pbw,.pbw-vars{
+  --bg:#12151c; --surface:#1a1e27; --surface-2:#222734; --line:#2c3240;
+  --fg:#eceef3; --muted:#a2a8b8; --faint:#6f7688;
+  --accent:#8b9bff; --accent-soft:#232a4a;
+  --down:#ec6b6f; --down-soft:#3a2125; --up:#4ec98f; --up-soft:#173327;
+  --wait:#e2b23f; --wait-soft:#372d17; --fail:#9aa0ae; --fail-soft:#272b35;
+  --inset:#151922; --shade:rgba(0,0,0,.45);
+  --trend:#a8915f;
+  --target:#c084fc;        /* bright purple: a setup's target / goal, on the chart */
+  --f-display:"Archivo Variable","Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  }
+:root[data-theme="light"] :is(.pbw,.pbw-vars){
+  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eceef3; --line:#dcdfe7;
+  --fg:#161a23; --muted:#5d6475; --faint:#8a90a0;
+  --accent:#3b4fd8; --accent-soft:#e6e9fb;
+  --down:#c8383f; --down-soft:#fbe9ea; --up:#1f8a5b; --up-soft:#e3f4ec;
+  --wait:#a8780f; --wait-soft:#f8efd9; --fail:#6b7180; --fail-soft:#eceef2;
+  --inset:#eef0f4; --shade:rgba(22,26,35,.10);
+  --trend:#9a7b3c;
+  --target:#7c3aed;        /* deeper for contrast on white */
+}

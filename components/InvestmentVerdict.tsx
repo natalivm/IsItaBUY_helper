@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TickerDefinition, ProjectionData, ScenarioType, AnalystRating } from '../types';
-import { StockMetrics, usd, pctFmt } from '../services/stockMetrics';
+import { StockMetrics } from '../services/stockMetrics';
+import { usd, pctFmt } from '../format';
 import { getInstitutionalRating } from '../services/projectionService';
 import { RATING_DEFS, RatingKey } from '../constants';
 import { cn } from '../utils';

@@ -1,5 +1,5 @@
 import { ProjectionData, ScenarioType } from '../types';
-import { usd, pctFmt } from './stockMetrics';
+import { usd, pctFmt } from '../format';
 
 /**
  * Live-value templating for analyst narratives.

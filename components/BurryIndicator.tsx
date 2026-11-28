@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { usdMillions } from '../format';
 import { motion, AnimatePresence } from 'motion/react';
 import { AlertTriangle, ShieldCheck, ShieldAlert, Skull, ChevronDown } from 'lucide-react';
 import { TickerDefinition } from '../types';
@@ -20,11 +21,6 @@ const TIER_ICON: Record<BurryTierKey, React.ComponentType<{ className?: string }
   TRAGIC: Skull,
 };
 
-const fmt$M = (v: number) => {
-  const abs = Math.abs(v);
-  if (abs >= 1000) return `${v < 0 ? '-' : ''}$${(abs / 1000).toFixed(2)}B`;
-  return `${v < 0 ? '-' : ''}$${abs.toFixed(0)}M`;
-};
 
 const BurryIndicator: React.FC<Props> = ({ tickerDef, pwTarget, pwCagr }) => {
   const b = tickerDef.burry;
@@ -135,7 +131,7 @@ const BurryIndicator: React.FC<Props> = ({ tickerDef, pwTarget, pwCagr }) => {
             {`${overstatementPct.toFixed(0)}%`}
           </span>
           <span className="text-xs text-slate-500 mt-1">
-            {fmt$M(b.sbc)} SBC · {fmt$M(b.gaapNi)} NI
+            {usdMillions(b.sbc)} SBC · {usdMillions(b.gaapNi)} NI
           </span>
         </div>
 
