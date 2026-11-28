@@ -2401,7 +2401,13 @@ def reslot_setups(apply=False, path=None):
         live = [pos for pos in every if not vals(pos).get('dormant')]
         if len(live) < 2:
             continue
-        ranked = sorted(live, key=lambda pos: -slot_score(vals(pos), m))
+        # A setup someone read outranks every one nobody has, whatever the scores say --
+        # slot_score's −15 for `auto` says "never over a setup someone read" and cannot
+        # promise it: AMZN's hand-posted weekly hammer, forming at 20, lost the second slot
+        # to a machine-drawn confirmed channel at 41. On the main's fields `auto` is the
+        # stock's flag, which is the right answer for the main too.
+        unread = lambda pos: bool(vals(pos).get('auto'))
+        ranked = sorted(live, key=lambda pos: (unread(pos), -slot_score(vals(pos), m)))
         best = ranked[0]
         cands = [pos for pos in ranked[1:] if not _same_call(vals(pos), vals(best))]
         second = cands[0] if cands else (ranked[1] if len(ranked) > 1 else None)
@@ -2421,7 +2427,8 @@ def reslot_setups(apply=False, path=None):
         if second is not None and bd in ('up', 'down'):
             base = slot_score(vals(second), m)
             opp = [pos for pos in cands if vals(pos).get('direction') in ('up', 'down')
-                   and vals(pos).get('direction') != bd]
+                   and vals(pos).get('direction') != bd
+                   and unread(pos) <= unread(second)]   # never trades a read setup for an unread one
             if opp and slot_score(vals(opp[0]), m) >= base - SLOT_OPPOSITE:
                 second = opp[0]
         if best is e['fields'] and second is e['alt']:

@@ -1181,6 +1181,14 @@ setups is best would be its own kind of bug. Two terms are added that the featur
 does not need: a **tight stop** is worth something by itself, and an **unchecked** setup
 (`auto`) never holds a slot over one someone has read.
 
+**That second one is a sort key, not a score term, since Nov 28.** It was a −15, which
+cannot promise "never": AMZN's hand-posted weekly hammer, forming at 20, lost the second
+slot to a machine-drawn confirmed channel at 41. `reslot` now ranks read setups ahead of
+unread ones and scores only within each group, and the opposite-direction preference
+(below) may not trade a read setup for an unread one. It moved two rows, AMZN and META,
+both to setups posted from the source tool. `rebuild_entry` holds the same line for the
+main slot from its side (see "The flag leak").
+
 **Trend and momentum disagreeing with a setup is worse than the sum of the two.** One of
 them against is a setup fighting something; both against, on a stock moving hard the other
 way, is a reading that does not belong on the row while a setup going with the move exists
