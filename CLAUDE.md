@@ -1633,9 +1633,10 @@ past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (No
 | `ReleaseNotesPanel` + `utils` | the drawer, `cn`, tailwind-merge | the drawer is first opened |
 | `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
 | `StockPage` | **all 95 stock definitions**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
+| `StockList` | the valuation list (`components/StockList.tsx`), `virtual:valuation-list` — 19 KB, no stock definitions | `#stocks` |
 | `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 
-Five build-time modules in `vite.config.ts` keep it that way:
+Six build-time modules in `vite.config.ts` keep it that way:
 
 - **`virtual:stock-catalog`** — one `{ticker, name}` row per file in `stocks/` (~3 KB against
   555 KB): the landing page's "covered" count, the ledger's company names, the check that
@@ -1658,6 +1659,10 @@ Five build-time modules in `vite.config.ts` keep it that way:
   use `import.meta.glob`). The ledger used to download the 340 KB universe after first paint
   to section its rows; it now also puts the rating chip on each row and a valuation bar in
   the expanded one.
+- **`virtual:valuation-list`** — `VALUATION_LIST`, one row per covered stock (ticker, name,
+  sector, price, base target, upside, RS, rating, group), in group order and A–Z inside
+  each. Built by the same model run as `virtual:valuation-groups` (one throwaway server,
+  cached per build), so the list page and the ledger can never disagree about a group.
 - **`split-stored-setups`** — every stock's `alt` and `more` go to `public/setups/TICKER.json`.
 
 Rules that keep the stock definitions out of the first chunk:
@@ -1701,10 +1706,14 @@ Check it with `npx vite build` and look at `index-*.js`.
   the filters: **Near entry** = a confirmed or retest break back within 3% of its
   invalidation line, on the right side of it (RULEBOOK.md's "where you enter is the trade");
   **Undone** as above; **Fresh** = confirmed in the last 10 days. Ledger filters: All / Near
-  entry / Fresh / Momentum, then a chip per stage that has rows, a Both sides / Long / Short
-  switch, Checked, Valuation groups; Sort is a select (Ledger order, Closest to entry, Room
-  to target, RSI). Choices persist in `localStorage` (`pbw-show`, `pbw-side`, `pbw-sort`,
-  `pbw-checked`, `pbw-grouped`); a `#watchlist/TICKER` route bypasses them.
+  entry / Fresh / Momentum, then Checked; Sort is a select (Ledger order, Closest to entry,
+  Room to target, RSI). **The ledger is always grouped** PRIME GROWTH / TURBO GROWTH / WATCH
+  LIST / AVOID / NOT COVERED, and Sort orders rows inside each group. The per-stage chips
+  (Forming, Signal, Undone, At risk ...), the Both sides / Long / Short switch and the
+  groups toggle were removed on request (Nov 28): the row already shows its stage and
+  direction, and a stored `pbw-show` naming a stage now reads as All. Choices persist in
+  `localStorage` (`pbw-show`, `pbw-sort`, `pbw-checked`); a `#watchlist/TICKER` route
+  bypasses them.
 - **The expanded row** puts the price ladder (every level with its % from price) above the
   chart, buckets its setup list (Confirmed / Undone or at risk / Forming or signal / Needs
   update / Finished), and ends with the stock's rating and an "Open valuation" link. The
@@ -1712,6 +1721,13 @@ Check it with `npx vite build` and look at `index-*.js`.
 - **The stock page** opens with the Chart setup card and says what each number is ("Base-case
   return / yr", "Fair value (blended)", "Momentum score … not a probability" for
   `probAcceleration`); its Back button names where it returns to.
+- **`#stocks` is the valuation list** (`components/StockList.tsx`): every covered stock
+  grouped PRIME GROWTH / TURBO GROWTH / WATCH LIST / AVOID with price → base target, upside,
+  rating, RS and sector, sortable A–Z / upside / RS, searchable by ticker, name or sector. It
+  is the old home page's list (`LegacyHome`, switched off Oct 27, deleted Nov 28) restored on
+  request and rebuilt on the ledger's tokens — a card per stock on a phone. Reached from the
+  landing page's **Valuations** button and "stocks covered" figure and from the ledger's
+  header; a stock page opened from it says "Back to valuations".
 - **Updates & guide** is one header button opening the drawer: Release notes, News and a
   **Guide** tab (`components/Guide.tsx`), the glossary for every stage, level, filter and
   mark. Its numbers come from `setupFacets.ts` and `momentum.ts`, so the text cannot drift
@@ -1801,7 +1817,7 @@ price shows where the close sits between invalidation (0%) and target (100%).
 
 Above the lists, four numbers: **at their entry now** and **fresh breaks, 10 days** are
 buttons that open the ledger on that filter (they set `pbw-show`), then the reporting
-count and stocks covered. They replaced "setups tracked" / "breaks confirmed", totals that
+count, and **stocks covered**, which opens the valuation list (`#stocks`). They replaced "setups tracked" / "breaks confirmed", totals that
 gave a visitor nothing to do.
 
 The ledger's ⚡ **Momentum** chip filters to the setups daily RSI backs (≥60 for a long,
