@@ -1,0 +1,229 @@
+//@version=6
+// Prime Indicator (clone) — rebuilt from screenshots of the original (META and COHR 15m, and its settings) and its
+// public page; the original is invite-only, so its source has not been seen. Copied: the settings, the table (rows, words, colors), the BUY / SELL / EXIT markers, and the Entry / SL /
+// TP1-3 levels with their spacing. NOT known, and this script's own design: what fires BUY / SELL / EXIT, how a
+// timeframe is judged Bullish / Neutral / Bearish, and what each Trading Mode and Signal Strictness changes. Those
+// places are marked "GUESS".
+indicator("Prime Indicator (clone)", "Prime", overlay = true, max_lines_count = 20, max_labels_count = 20)
+
+// ───────────── Inputs: the original's two groups, same names and options ─────────────
+const string GRP_S = "01. PRIME SETUP"
+const string GRP_D = "02. DISPLAY"
+
+modeS   = input.string("Scalp", "Trading Mode", options = ["Balanced", "Auto Adaptive", "Scalp", "Swing"], tooltip = "Sets the fast / slow EMA pair: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing.", group = GRP_S, display = display.none)
+strictS = input.string("Early Entry", "Signal Strictness", options = ["Elite Accuracy", "Balanced", "Early Entry"], tooltip = "Early Entry: a close back through the fast EMA with the trend. Balanced adds RSI on the trade's side of 50, a close beyond the previous bar and a solid candle body. Elite Accuracy also needs above-average volume and the 1H trend to agree.", group = GRP_S, display = display.none)
+marketS = input.string("Futures", "Market Mode", options = ["Futures", "Spot"], tooltip = "Spot can't go short, so it gives BUY and EXIT only. Futures trades both ways.", group = GRP_S, display = display.none)
+
+showTbl = input.bool(true, "Show Dashboard", group = GRP_D, display = display.none)
+// positions and sizes as the original's v1.1.0 release notes list them
+tblPosS = input.string("Top Right", "Dashboard Position", options = ["Top Left", "Top Right", "Bottom Left", "Bottom Right"], group = GRP_D, display = display.none)
+tblSzS  = input.string("Normal", "Dashboard Size", options = ["Compact", "Normal", "Large"], group = GRP_D, display = display.none)
+showLvl = input.bool(true, "Show Trade Levels", group = GRP_D, display = display.none)
+showSig = input.bool(true, "Show Signals", group = GRP_D, display = display.none)
+
+// ───────────── Fixed settings (the original exposes none of these) ─────────────
+// Levels: SL, TP1, TP2, TP3 sit 7 : 5 : 7 : 9 units from entry on both screenshots (META 629.97 / 626.12 / 632.72 /
+// 633.82 / 634.92, COHR 223.52 / 217.84 / 227.57 / 229.20 / 230.82), so TP2 is exactly 1R. These multipliers keep
+// that ratio; their size (the stop at 1.75 ATR) is a GUESS.
+const int   ATR_LEN  = 14
+const float SL_MULT  = 1.75
+const float TP1_MULT = 1.25
+const float TP2_MULT = 1.75
+const float TP3_MULT = 2.25
+const int   LVL_BARS = 12    // the levels reach about 12 bars past the last bar on all three charts
+const int   RSI_LEN  = 14
+
+// ───────────── Colors, read off the screenshots ─────────────
+const color C_HEAD  = #152237   // title and row-name cells
+const color C_FRAME = #f3ffff   // cell borders
+const color C_BULL  = #00e97f
+const color C_BEAR  = #f23645   // GUESS: no Bearish cell has been seen
+const color C_NEUT  = #75909e   // Neutral, and the Mode cell
+const color C_MKT   = #ffc008   // Market cell
+const color C_BUY   = #01b465
+const color C_SELL  = #dd3742
+const color C_EXIT  = #0178ff
+const color C_TP    = #4caf50
+const color C_ENTRY = #ff9800
+const color C_SL    = #f23645
+
+// ───────────── Trend: Bullish / Neutral / Bearish ─────────────
+// GUESS: price and the fast EMA on the same side of the slow EMA. Bullish = close > slow and fast > slow; Bearish the
+// mirror; anything mixed is Neutral. "Current Trend" and the 5m-Daily rows all use it on their own timeframe (on the
+// META and COHR 15m charts, "Current Trend" and the 15m row agreed).
+int tfMin = math.round(timeframe.in_seconds() / 60)
+string effMode = modeS == "Auto Adaptive" ? (tfMin <= 15 ? "Scalp" : tfMin <= 240 ? "Balanced" : "Swing") : modeS
+int fastLen = effMode == "Scalp" ? 9 : effMode == "Balanced" ? 20 : 50
+int slowLen = effMode == "Scalp" ? 21 : effMode == "Balanced" ? 50 : 200
+
+trendOf() =>
+    float f = ta.ema(close, fastLen)
+    float s = ta.ema(close, slowLen)
+    close > s and f > s ? 1 : close < s and f < s ? -1 : 0
+
+float emaF  = ta.ema(close, fastLen)
+float emaS  = ta.ema(close, slowLen)
+float atr   = ta.atr(ATR_LEN)
+float rsi   = ta.rsi(close, RSI_LEN)
+int   trend = trendOf()
+
+int tr5  = request.security(syminfo.tickerid, "5", trendOf())
+int tr15 = request.security(syminfo.tickerid, "15", trendOf())
+int tr60 = request.security(syminfo.tickerid, "60", trendOf())
+int tr4h = request.security(syminfo.tickerid, "240", trendOf())
+int trD  = request.security(syminfo.tickerid, "D", trendOf())
+
+// ───────────── Signals (GUESS throughout) ─────────────
+// The original's page says only that it weighs "market regime, multi-timeframe trend alignment, volatility conditions,
+// market structure, momentum pressure, volume participation, candle quality, and trade-location context". The filters
+// below are one reading of that list, not its rules.
+// Early Entry: a close back through the fast EMA in the trend's direction; this also re-enters after a pullback
+// (COHR: EXIT, then BUY two bars later). Balanced and Elite Accuracy add filters on top.
+float body      = math.abs(close - open)
+bool  solidBody = high - low > 0 and body >= 0.5 * (high - low)
+// the average is taken on every bar: v6 evaluates "or" lazily, which would skip it on some bars
+float volAvg    = ta.sma(volume, 20)
+bool  volUp     = na(volume) or volume > volAvg
+bool longSetup  = ta.crossover(close, emaF) and trend == 1
+bool shortSetup = ta.crossunder(close, emaF) and trend == -1
+if strictS != "Early Entry"
+    // momentum, structure and candle quality
+    longSetup  := longSetup and rsi > 50 and close > high[1] and close > open and solidBody
+    shortSetup := shortSetup and rsi < 50 and close < low[1] and close < open and solidBody
+if strictS == "Elite Accuracy"
+    // volume participation and multi-timeframe alignment
+    longSetup  := longSetup and volUp and tr60 == 1
+    shortSetup := shortSetup and volUp and tr60 == -1
+if marketS == "Spot"
+    shortSetup := false
+
+var int   pos    = 0      // 1 long, -1 short, 0 flat
+var float entry  = na
+var float slLvl  = na
+var float tp1    = na
+var float tp2    = na
+var float tp3    = na
+var int   entryT = na     // bar time of the signal, so the level lines need no history buffer
+
+// Exits: the stop, a close back past the slow EMA, and, in Scalp, a new day (the original showed EXIT on the first
+// bar of a new day: META, Nov 27). Judged before new signals, so a stop and a fresh signal on one bar read EXIT then
+// the new trade.
+bool newDay    = timeframe.change("D")
+bool dayExit   = effMode == "Scalp" and newDay
+bool exitLong  = false
+bool exitShort = false
+if pos == 1 and (low <= slLvl or close < emaS or dayExit)
+    exitLong := true
+    pos := 0
+if pos == -1 and (high >= slLvl or close > emaS or dayExit)
+    exitShort := true
+    pos := 0
+
+bool buySig  = barstate.isconfirmed and longSetup and pos != 1
+bool sellSig = barstate.isconfirmed and shortSetup and pos != -1
+if buySig or sellSig
+    pos    := buySig ? 1 : -1
+    entry  := close
+    slLvl  := close - pos * SL_MULT * atr
+    tp1    := close + pos * TP1_MULT * atr
+    tp2    := close + pos * TP2_MULT * atr
+    tp3    := close + pos * TP3_MULT * atr
+    entryT := time
+
+// a flip straight from long to short reads SELL alone, with no EXIT in between
+plotshape(showSig and exitLong and not sellSig, "EXIT long", shape.labeldown, location.abovebar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSig and exitShort and not buySig, "EXIT short", shape.labelup, location.belowbar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSig and buySig, "BUY", shape.labelup, location.belowbar, C_BUY, text = "BUY", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSig and sellSig, "SELL", shape.labeldown, location.abovebar, C_SELL, text = "SELL", textcolor = color.white, size = size.small, display = display.pane)
+
+alertcondition(buySig, "BUY", "{{ticker}} {{interval}}: BUY at {{close}}")
+alertcondition(sellSig, "SELL", "{{ticker}} {{interval}}: SELL at {{close}}")
+alertcondition(exitLong or exitShort, "EXIT", "{{ticker}} {{interval}}: EXIT at {{close}}")
+
+// ───────────── Entry / SL / TP levels ─────────────
+// Lines start at the signal bar and reach LVL_BARS past the last bar, labels at their right end.
+// GUESS: they are cleared when the trade exits.
+type Level
+    line  ln
+    label lb
+
+method put(Level this, float y, string txt, color col, string lineStyle, int x2) =>
+    if na(this.ln)
+        this.ln := line.new(entryT, y, x2, y, xloc = xloc.bar_time, color = color.new(col, 40), style = lineStyle, width = 1)
+        this.lb := label.new(x2, y, txt, xloc = xloc.bar_time, style = label.style_label_left, color = col, textcolor = color.white, size = size.normal)
+    this.ln.set_xy1(entryT, y)
+    this.ln.set_xy2(x2, y)
+    this.lb.set_xy(x2, y)
+    this.lb.set_text(txt)
+
+method clear(Level this) =>
+    line  l = this.ln
+    label b = this.lb
+    this.ln := na
+    this.lb := na
+    l.delete()
+    b.delete()
+
+var Level lvEntry = Level.new()
+var Level lvSl    = Level.new()
+var Level lvTp1   = Level.new()
+var Level lvTp2   = Level.new()
+var Level lvTp3   = Level.new()
+
+if barstate.islast
+    if showLvl and pos != 0 and not na(entryT)
+        // bar_time coordinates: the start can be any distance back, and the end is projected forward in time
+        int x2 = time + LVL_BARS * timeframe.in_seconds() * 1000
+        string f = format.mintick
+        lvEntry.put(entry, "Entry: " + str.tostring(entry, f), C_ENTRY, line.style_dotted, x2)
+        lvSl.put(slLvl, "SL: " + str.tostring(slLvl, f), C_SL, line.style_solid, x2)
+        lvTp1.put(tp1, "TP1: " + str.tostring(tp1, f), C_TP, line.style_solid, x2)
+        lvTp2.put(tp2, "TP2: " + str.tostring(tp2, f), C_TP, line.style_solid, x2)
+        lvTp3.put(tp3, "TP3: " + str.tostring(tp3, f), C_TP, line.style_solid, x2)
+    else
+        lvEntry.clear()
+        lvSl.clear()
+        lvTp1.clear()
+        lvTp2.clear()
+        lvTp3.clear()
+
+// ───────────── Dashboard ─────────────
+tblPos = switch tblPosS
+    "Top Left"     => position.top_left
+    "Bottom Right" => position.bottom_right
+    "Bottom Left"  => position.bottom_left
+    => position.top_right
+txtSize = switch tblSzS
+    "Compact" => size.small
+    "Large"   => size.large
+    => size.normal
+
+trendWord(int t) =>
+    t == 1 ? "Bullish" : t == -1 ? "Bearish" : "Neutral"
+trendBg(int t) =>
+    t == 1 ? C_BULL : t == -1 ? C_BEAR : C_NEUT
+// dark text on the bright green and amber cells, as in the original; white on gray and red
+trendTx(int t) =>
+    t == 1 ? color.black : color.white
+
+var table tbl = table.new(tblPos, 2, 9, bgcolor = C_HEAD, frame_color = C_FRAME, frame_width = 1, border_color = C_FRAME, border_width = 1)
+
+row(int r, string name, string val, color bg, color tx) =>
+    table.cell(tbl, 0, r, name, text_color = color.white, bgcolor = C_HEAD, text_size = txtSize)
+    table.cell(tbl, 1, r, val, text_color = tx, bgcolor = bg, text_size = txtSize)
+
+if barstate.isfirst and showTbl
+    table.cell(tbl, 0, 0, "Prime Indicator (clone)", text_color = color.white, bgcolor = C_HEAD, text_size = txtSize)
+    table.merge_cells(tbl, 0, 0, 1, 0)
+
+if barstate.islast and showTbl
+    // Auto Adaptive shows which mode it picked
+    string modeTxt = modeS == "Auto Adaptive" ? "Auto (" + effMode + ")" : modeS
+    row(1, "Mode", modeTxt + " · " + strictS, C_NEUT, color.white)
+    row(2, "Market", marketS, C_MKT, color.black)
+    row(3, "Current Trend", trendWord(trend), trendBg(trend), trendTx(trend))
+    row(4, "5m", trendWord(tr5), trendBg(tr5), trendTx(tr5))
+    row(5, "15m", trendWord(tr15), trendBg(tr15), trendTx(tr15))
+    row(6, "1H", trendWord(tr60), trendBg(tr60), trendTx(tr60))
+    row(7, "4H", trendWord(tr4h), trendBg(tr4h), trendTx(tr4h))
+    row(8, "Daily", trendWord(trD), trendBg(trD), trendTx(trD))

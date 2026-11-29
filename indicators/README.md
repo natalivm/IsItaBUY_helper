@@ -9,6 +9,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `matrix_trend_btr.pine` | Matrix BTR / the "MATRIX BTM" dashboard, the cloud, the yellow MA and the BUY / SELL triangles |
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
+| `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
 
 ## What a Python port could reproduce
 
@@ -75,3 +76,9 @@ to. It is intraday-only, so nothing in this repo can reproduce it from the daily
 Where a comment says a choice is a guess, it has not been seen in the original. It has not
 been through the Pine compiler from this repo: paste it into the Pine Editor to check a
 change.
+
+`prime_indicator_clone.pine` copies the look of an invite-only script, Prime Indicator v1.2.0: its settings, table,
+markers and the spacing of its trade levels, all read off screenshots. Its source is not visible, so the rules that
+fire BUY / SELL / EXIT and judge each timeframe's trend are this file's own design, marked GUESS in the code, and
+its signals are not expected to land on the original's bars until they are tuned against side-by-side charts. It
+has not been through the Pine compiler either.
