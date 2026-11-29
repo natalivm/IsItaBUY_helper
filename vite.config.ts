@@ -192,41 +192,73 @@ function ledgerSummary() {
 // projection service after first paint to work them out — the 340 KB `universe` chunk. The
 // groups move only when prices do, and every price commit triggers a deploy.
 const GROUPS_ID = 'virtual:valuation-groups';
+const LIST_ID = 'virtual:valuation-list';
 
 function valuationGroups() {
+  // Both modules come from one run of the real model, so the list page and the ledger can
+  // never disagree about a stock's group or rating. Cached per build: one throwaway server.
+  let universe: Promise<{ groups: string; list: string }> | null = null;
+  const compute = async () => {
+    // A throwaway SSR server, because the stock files are collected with import.meta.glob,
+    // which only Vite understands. configFile:false so this config does not load itself.
+    const { createServer } = await import('vite');
+    const server = await createServer({
+      configFile: false, logLevel: 'error', appType: 'custom',
+      server: { middlewareMode: true, hmr: false, watch: null },
+      // No dependency scan: it crawls index.html, meets the app's virtual imports (which
+      // this plugin-less server cannot resolve) and logged an error mid-build.
+      optimizeDeps: { noDiscovery: true, entries: [] },
+      resolve: { alias: { '@': path.resolve(__dirname, '.') } },
+    });
+    try {
+      const mod = await server.ssrLoadModule('/services/universe.ts');
+      const { TICKERS } = await server.ssrLoadModule('/constants.ts');
+      const rows = mod.buildUniverse().universeData;
+      // The rating travels with the group: the ledger shows it on every row, so "is it
+      // cheap?" and "is the chart right?" are answered in one place.
+      const map: Record<string, { group: string; rating: string }> = {};
+      for (const r of rows) map[r.ticker] = { group: r.group, rating: r.label };
+      // The valuation list page (#stocks): one row per covered stock, already in group
+      // order and A-Z inside each group, so the page needs nothing but this (~12 KB)
+      // rather than the 555 KB of stock definitions behind it.
+      const order: string[] = ['PRIME_GROWTH', 'TURBO_GROWTH', 'WATCH_LIST', 'AVOID'];
+      const list = rows
+        .map((r: any) => {
+          const t = TICKERS[r.ticker];
+          return {
+            ticker: r.ticker, name: t.name, sector: String(t.sector || '').split(/\s[·/]\s/)[0],
+            price: t.currentPrice, target: Math.round(r.baseTarget * 100) / 100,
+            upside: Math.round(r.baseUpside * 10000) / 10000, rs: t.rsRating, rating: r.label,
+            group: r.group, report: t.lastReportTag || null,
+          };
+        })
+        .sort((a: any, b: any) => order.indexOf(a.group) - order.indexOf(b.group) || a.ticker.localeCompare(b.ticker));
+      return {
+        groups: `export const VALUATION = ${JSON.stringify(map)};\n`,
+        list: `export const VALUATION_LIST = ${JSON.stringify(list)};\n`,
+      };
+    } finally {
+      await server.close();
+    }
+  };
   return {
     name: 'valuation-groups',
     resolveId(id: string) {
-      return id === GROUPS_ID ? '\0' + GROUPS_ID : null;
+      return id === GROUPS_ID || id === LIST_ID ? '\0' + id : null;
     },
     async load(id: string) {
-      if (id !== '\0' + GROUPS_ID) return null;
-      // A throwaway SSR server, because the stock files are collected with import.meta.glob,
-      // which only Vite understands. configFile:false so this config does not load itself.
-      const { createServer } = await import('vite');
-      const server = await createServer({
-        configFile: false, logLevel: 'error', appType: 'custom',
-        server: { middlewareMode: true, hmr: false, watch: null },
-        // No dependency scan: it crawls index.html, meets the app's virtual imports (which
-        // this plugin-less server cannot resolve) and logged an error mid-build.
-        optimizeDeps: { noDiscovery: true, entries: [] },
-        resolve: { alias: { '@': path.resolve(__dirname, '.') } },
-      });
-      try {
-        const mod = await server.ssrLoadModule('/services/universe.ts');
-        // The rating travels with the group: the ledger shows it on every row, so "is it
-        // cheap?" and "is the chart right?" are answered in one place.
-        const map: Record<string, { group: string; rating: string }> = {};
-        for (const r of mod.buildUniverse().universeData) map[r.ticker] = { group: r.group, rating: r.label };
-        return `export const VALUATION = ${JSON.stringify(map)};\n`;
-      } finally {
-        await server.close();
-      }
+      if (id !== '\0' + GROUPS_ID && id !== '\0' + LIST_ID) return null;
+      universe ||= compute();
+      const out = await universe;
+      return id === '\0' + GROUPS_ID ? out.groups : out.list;
     },
     handleHotUpdate(ctx: { file: string; server: any }) {
       if (!/[\\/](stocks|services)[\\/]|constants\.ts$|utils\.ts$/.test(ctx.file)) return;
-      const mod = ctx.server.moduleGraph.getModuleById('\0' + GROUPS_ID);
-      if (mod) ctx.server.moduleGraph.invalidateModule(mod);
+      universe = null;
+      for (const id of [GROUPS_ID, LIST_ID]) {
+        const mod = ctx.server.moduleGraph.getModuleById('\0' + id);
+        if (mod) ctx.server.moduleGraph.invalidateModule(mod);
+      }
     },
   };
 }

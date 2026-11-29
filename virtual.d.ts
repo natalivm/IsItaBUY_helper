@@ -33,3 +33,21 @@ declare module 'virtual:valuation-groups' {
     rating: 'STRONG BUY' | 'BUY' | 'HOLD' | 'OVERVALUED';
   }>;
 }
+
+declare module 'virtual:valuation-list' {
+  /** One row per covered stock for the #stocks page, in group order, A-Z inside each. */
+  export interface ValuationRow {
+    ticker: string;
+    name: string;
+    sector: string;
+    price: number;
+    target: number;
+    /** Base-case five-year upside as a fraction (0.25 = +25%). */
+    upside: number;
+    rs: number;
+    rating: 'STRONG BUY' | 'BUY' | 'HOLD' | 'OVERVALUED';
+    group: 'PRIME_GROWTH' | 'TURBO_GROWTH' | 'WATCH_LIST' | 'AVOID';
+    report: string | null;
+  }
+  export const VALUATION_LIST: ValuationRow[];
+}

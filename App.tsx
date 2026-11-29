@@ -7,13 +7,16 @@ import InstallPrompt from './components/InstallPrompt';
 import RefreshPrompt from './components/RefreshPrompt';
 import { PanelTab, UPDATES_VERSION, UPDATES_SEEN_KEY, LATEST_TAB } from './components/releaseNotes';
 
-import { Bell, ArrowLeft } from 'lucide-react';
+import { Bell, ArrowLeft, LayoutList, Activity } from 'lucide-react';
 
 // Routes beyond the landing page load on navigation. Between them they carry the stock
 // definitions, the valuation model and the watchlist ledger — none of which the landing
 // page renders, and all of which used to ship in its first chunk.
 const PatternWatchlist = lazy(() => import('./components/PatternWatchlist'));
 const StockPage = lazy(() => import('./components/StockPage'));
+// The grouped valuation list. Its rows are built at build time (virtual:valuation-list), so
+// the chunk carries no stock definitions either.
+const StockList = lazy(() => import('./components/StockList'));
 // The notes drawer and its toast: mounted on first use, not on first paint. Between them
 // they carry `cn` (and tailwind-merge) and the panel's own markup.
 const ReleaseNotesPanel = lazy(() => import('./components/ReleaseNotesPanel'));
@@ -25,10 +28,12 @@ const WhatsNewToast = lazy(() => import('./components/WhatsNewToast').then(m => 
 const STOCK_TICKERS = new Set(STOCK_CATALOG.map(s => s.ticker));
 
 // Hash routes: '' → landing, '#watchlist' (optionally '#watchlist/NVDA', which
-// opens the list filtered to that symbol) → the stock list, '#TICKER' → a stock
-// page. `view` doubles as the ticker on a stock page, which is what the
-// projection memos key off.
+// opens the list filtered to that symbol) → the setup ledger, '#stocks' → the valuation
+// list grouped PRIME / TURBO / WATCH / AVOID, '#TICKER' → a stock page. `view` doubles as
+// the ticker on a stock page, which is what the projection memos key off.
 const WATCHLIST = 'watchlist';
+const STOCKS = 'stocks';
+const BACK_LABEL: Record<string, string> = { home: 'Back to home', [WATCHLIST]: 'Back to watchlist', [STOCKS]: 'Back to valuations' };
 interface Route { view: string; query: string }
 
 // Shown while a route's chunk is in flight. Deliberately bare: the chunks are served from
@@ -41,6 +46,7 @@ const App: React.FC = () => {
   const getRouteFromHash = useCallback((): Route => {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash === WATCHLIST) return { view: WATCHLIST, query: '' };
+    if (hash === STOCKS) return { view: STOCKS, query: '' };
     if (hash.startsWith(WATCHLIST + '/')) return { view: WATCHLIST, query: hash.slice(WATCHLIST.length + 1) };
     return { view: hash && STOCK_TICKERS.has(hash) ? hash : 'home', query: '' };
   }, []);
@@ -49,7 +55,7 @@ const App: React.FC = () => {
   const activeTicker = route.view;
   // Where "Back" on a stock page returns to: whichever list the visitor came from.
   const listRoute = useRef<string>('home');
-  if (activeTicker === 'home' || activeTicker === WATCHLIST) listRoute.current = activeTicker;
+  if (activeTicker === 'home' || activeTicker === WATCHLIST || activeTicker === STOCKS) listRoute.current = activeTicker;
 
   // Release Notes / News panel + in-app "What's New" notification (no OS push).
   const [panelOpen, setPanelOpen] = useState(false);
@@ -98,7 +104,7 @@ const App: React.FC = () => {
     }
   }, [activeTicker]);
 
-  if (activeTicker === 'home' || activeTicker === WATCHLIST) {
+  if (activeTicker === 'home' || activeTicker === WATCHLIST || activeTicker === STOCKS) {
     const panelControls = (
       <>
         {/* One button for the drawer: release notes, the news feed and the guide are its
@@ -112,14 +118,38 @@ const App: React.FC = () => {
       </>
     );
 
+    const home = (
+      <button className="ctl" onClick={() => navigateTo('home')}>
+        <ArrowLeft />
+        Home
+      </button>
+    );
+
     return (
       <>
         {activeTicker === 'home' ? (
           <Landing
             covered={STOCK_CATALOG.length}
             onOpenWatchlist={ticker => navigateTo(WATCHLIST, ticker)}
+            onOpenStocks={() => navigateTo(STOCKS)}
             headerControls={panelControls}
           />
+        ) : activeTicker === STOCKS ? (
+          <Suspense fallback={<RouteFallback />}>
+            <StockList
+              onOpenStock={navigateTo}
+              headerControls={
+                <>
+                  {home}
+                  <button className="ctl" onClick={() => navigateTo(WATCHLIST)}>
+                    <Activity />
+                    Watchlist
+                  </button>
+                  {panelControls}
+                </>
+              }
+            />
+          </Suspense>
         ) : (
           <Suspense fallback={<RouteFallback />}>
             <PatternWatchlist
@@ -129,9 +159,10 @@ const App: React.FC = () => {
               initialQuery={route.query}
               headerControls={
                 <>
-                  <button className="ctl" onClick={() => navigateTo('home')}>
-                    <ArrowLeft />
-                    Home
+                  {home}
+                  <button className="ctl" onClick={() => navigateTo(STOCKS)}>
+                    <LayoutList />
+                    Valuations
                   </button>
                   {panelControls}
                 </>
@@ -168,7 +199,7 @@ const App: React.FC = () => {
         <StockPage
           ticker={activeTicker}
           onBack={() => navigateTo(listRoute.current)}
-          backLabel={listRoute.current === WATCHLIST ? 'Back to watchlist' : 'Back to home'}
+          backLabel={BACK_LABEL[listRoute.current] ?? 'Back to home'}
           onOpenWatchlist={t => navigateTo(WATCHLIST, t)}
           onNavigate={navigateTo}
           onUnknown={() => navigateTo('home')}
