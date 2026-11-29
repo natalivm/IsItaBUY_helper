@@ -39,9 +39,10 @@ const float TP3_MULT = 2.25
 const int   LVL_BARS = 12    // the levels reach about 12 bars past the last bar on all three charts
 const int   RSI_LEN  = 14
 const int   VOL_LEN  = 20
-// Dashboard trend, see dashTrendOf(). PROVISIONAL: fitted to the original's Daily cell on four charts only.
+// Dashboard trend, see dashTrendOf(). PROVISIONAL: fitted to the original's Daily cell on six stocks only.
 const int   DASH_FAST = 50
 const int   DASH_SLOW = 200
+const int   DASH_SLOPE_BARS = 5   // bars over which an EMA counts as rising or falling
 
 // Colors, read off the screenshots
 const color C_HEAD  = #152237   // title and row-name cells
@@ -114,21 +115,25 @@ trendOf(simple int fastLength, simple int slowLength) =>
     close > slow and fast > slow ? 1 : close < slow and fast < slow ? -1 : 0
 
 // @function Trend as the dashboard shows it: 1 Bullish, -1 Bearish, 0 Neutral.
-//     PROVISIONAL. Bearish = price below both EMAs. Bullish = price above both AND the fast EMA above the slow one.
-//     Anything else is Neutral. This lopsided rule with EMA 50 / 200 is the one found that fits the original's Daily
-//     cell on all the charts seen, tested on daily candles at the Nov 27 close: META and COHR (Scalp) Bearish, QQQ
-//     Bearish in Scalp and in Swing alike, TSLA (Swing) Neutral. It does not change with the Trading Mode: on QQQ 5m
-//     the 15m / 1H / 4H / Daily cells were the same in Scalp and Swing. Rules that failed: the same-side rule of trendOf() with 20 / 50 (TSLA
-//     comes out Bullish), with 50 / 200 (QQQ comes out Neutral: its EMA 50 is still above its EMA 200), and with any
-//     one pair for all four. Only the Daily row could be tested; the candle file is one year long, so the EMA 200 in
-//     that test was itself approximate.
+//     PROVISIONAL. Bearish = price below the fast EMA while that EMA is falling. Bullish = price above the fast EMA,
+//     the fast EMA above the slow one, and the slow one rising. Anything else is Neutral, which makes a flat stretch
+//     and the first leg of a recovery read Neutral.
+//     With EMA 50 / 200 it fits the original's Daily cell on all six stocks seen, tested on daily candles at the
+//     Nov 27 close: META, COHR, QQQ, NVDA and AMZN Bearish, TSLA Neutral (QQQ in Scalp and Swing alike, so the rule
+//     does not follow the Trading Mode). It holds for a slope measured over 1, 3, 5 or 10 bars. Rules that failed:
+//     - price and fast EMA on the same side of the slow EMA, any pair: TSLA Bullish, or QQQ / AMZN Neutral
+//     - price below both EMAs = Bearish: AMZN is above its EMA 200, so Neutral
+//     - price side of one EMA plus that EMA's slope: TSLA Bullish
+//     Only the Daily row could be tested, and the candle files hold one year, so the EMA 200 was approximate.
 // @param fastLength Length of the fast EMA.
 // @param slowLength Length of the slow EMA.
 // @returns 1, -1 or 0.
 dashTrendOf(simple int fastLength, simple int slowLength) =>
     float fast = ta.ema(close, fastLength)
     float slow = ta.ema(close, slowLength)
-    close > fast and close > slow and fast > slow ? 1 : close < fast and close < slow ? -1 : 0
+    bool  fastFalling = fast < fast[DASH_SLOPE_BARS]
+    bool  slowRising  = slow > slow[DASH_SLOPE_BARS]
+    close > fast and fast > slow and slowRising ? 1 : close < fast and fastFalling ? -1 : 0
 
 // @function The trend a dashboard row shows. In Spot it is the row's own trend. In Futures a row that points against
 //     the chart's Current Trend shows Neutral.
