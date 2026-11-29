@@ -4703,16 +4703,22 @@
   "stage": "forming",
   "ticker": "STRL"
  },
+ "STRL|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "STRL"
+ },
  "STRL|main": {
   "label": "main",
   "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "STRL"
  },
- "STRL|weekly alt": {
-  "label": "weekly alt",
+ "STRL|weekly Falling Wedge": {
+  "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
-  "stage": "confirmed",
+  "stage": "forming",
   "ticker": "STRL"
  },
  "STX|daily Ascending Channel": {
