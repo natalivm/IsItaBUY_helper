@@ -49,7 +49,7 @@ arbColor  = input.color(#ffd600, "ARB", group = GRP_L, inline = "l4", display = 
 arbW      = input.int(2, "", minval = 1, maxval = 4, group = GRP_L, inline = "l4", display = display.none)
 
 prevMode  = input.string("Recently touched", "Show", options = ["Recently touched", "Always", "Off"], group = GRP_P, display = display.none)
-prevMins  = input.int(120, "Recently = traded through it within the last N minutes", minval = 1, group = GRP_P, display = display.none)
+prevMins  = input.int(240, "Recently = traded through it within the last N minutes", minval = 1, group = GRP_P, display = display.none)
 prevHiCol = input.color(#ff5252, "PrevD High", group = GRP_P, inline = "pd", display = display.none)
 prevLoCol = input.color(#00e676, "PrevD Low", group = GRP_P, inline = "pd", display = display.none)
 showPm    = input.bool(true, "Pre-market high / low", group = GRP_P, display = display.none)
@@ -247,8 +247,9 @@ alertcondition(barstate.isconfirmed and rowDir == -1 and rowDir[1] != -1, "Range
 // ───────────── ORB / ARB lines ─────────────
 // Lines and labels only, no box: in the original (PLTR 15m, META 5m and 15m after the close) the chart background
 // is the same inside a range as outside it. A line starts on the first bar of its window (9:30 / 13:30) and runs
-// to the last bar; the label's tip sits 5 bars right of it.
-const int RANGE_LBL_X = 5
+// to the last bar. Every label's tip (ranges, PrevD / PreM, the 200 EMA face) sits 5 bars right of the last bar,
+// measured on PLTR, META and MSFT.
+const int LBL_X = 5
 
 type RangeDraw
     line  hi
@@ -283,10 +284,10 @@ method refresh(RangeDraw this, float hiV, float loV, string hiTxt, string loTxt)
         this.lo.set_y1(loV)
         this.lo.set_y2(loV)
         this.lo.set_x2(bar_index)
-        this.hiL.set_xy(bar_index + RANGE_LBL_X, hiV)
+        this.hiL.set_xy(bar_index + LBL_X, hiV)
         this.hiL.set_text(hiTxt)
         this.hiL.set_color(hiTxt == "" ? color(na) : this.lblCol)
-        this.loL.set_xy(bar_index + RANGE_LBL_X, loV)
+        this.loL.set_xy(bar_index + LBL_X, loV)
         this.loL.set_text(loTxt)
         this.loL.set_color(loTxt == "" ? color(na) : this.lblCol)
 
@@ -359,6 +360,9 @@ if timeframe.isintraday
 // ───────────── Previous day & pre-market high / low ─────────────
 // Drawn once price has traded through the level recently, not by distance (AMZN 0.52% away shown, MSFT 0.43% hidden).
 // Last touch: TSLA 15:55, GOOGL 15:55, AMZN 14:35 → shown; META 13:00, MSFT 11:45, NFLX 10:00 → hidden.
+// The window is 240 minutes, not 120: MSFT (5m and 15m, last bar 16:45) still showed "PrevD High" 225 minutes
+// after its last touch, the 13:00 candle's wick; MU's pre-market low, 260 minutes old, was hidden. That leaves
+// 226–259, and it only fits "META 13:00 → hidden" if that screenshot was taken after 17:00.
 // MU pre-market: high made 08:15 → "PreM High" shown at 08:24; low made 04:00 → hidden.
 // AMD pre-market: high made 06:55 → shown at 08:32. Touch times come from the 5m candles inside each chart bar,
 // so a 4h chart doesn't stamp them with the 4h bar's open.
@@ -427,10 +431,11 @@ method hide(KeyLevel this) =>
 method show(KeyLevel this, float y, int x1, string name, color col) =>
     if na(this.ln)
         this.ln := line.new(x1, y, time, y, xloc = xloc.bar_time, color = col, width = 2)
-        this.lb := label.new(bar_index + 2, y, name, style = label.style_label_left, color = #2a2a35, textcolor = color.white, size = size.small)
+        // see-through dark gray, drawn over the range labels (MSFT: "ARB Low" readable under "PrevD High")
+        this.lb := label.new(bar_index + LBL_X, y, name, style = label.style_label_left, color = color.new(#363a3a, 35), textcolor = color.white, size = size.small)
     this.ln.set_xy1(x1, y)
     this.ln.set_xy2(time, y)
-    this.lb.set_xy(bar_index + 2, y)
+    this.lb.set_xy(bar_index + LBL_X, y)
 
 method showIf(KeyLevel this, bool cond, float y, int x1, string name, color col) =>
     if cond and not na(y)
@@ -457,7 +462,8 @@ if barstate.islast and timeframe.isintraday
 // ───────────── 200 EMA marker ─────────────
 // Gray line at the chart's 200 EMA + 😡 below / 😇 above (tooltip "200 EMA") when price is within ~1% of it.
 // 😡 shown: NFLX 5m 0.80%, MSFT 5m 0.87%, MSFT 15m 0.84%, NVDA 4h 0.79% under; hidden from AMZN's 1.22% up.
-// 😇 shown: NVDA 5m Mon 12:25, 0.33% above.
+// 😇 shown: NVDA 5m Mon 12:25, 0.33% above; MSFT 5m after the close, about 0.5% above. Its label is a see-through
+// lighter gray.
 float ema200 = ta.ema(close, 200)
 var line  faceLine = na
 var label faceLbl  = na
@@ -475,10 +481,10 @@ if barstate.islast and timeframe.isintraday
     else
         if na(faceLine)
             faceLine := line.new(bar_index - 1, ema200, bar_index, ema200, extend = extend.left, color = color.new(color.gray, 20), width = 2)
-            faceLbl  := label.new(bar_index + 8, ema200, faceTxt, style = label.style_label_left, color = #4a4a5e, textcolor = color.white, size = size.normal, tooltip = faceTip)
+            faceLbl  := label.new(bar_index + LBL_X, ema200, faceTxt, style = label.style_label_left, color = color.new(#787a83, 60), textcolor = color.white, size = size.normal, tooltip = faceTip)
         faceLine.set_xy1(bar_index - 1, ema200)
         faceLine.set_xy2(bar_index, ema200)
-        faceLbl.set_xy(bar_index + 8, ema200)
+        faceLbl.set_xy(bar_index + LBL_X, ema200)
         faceLbl.set_text(faceTxt)
         faceLbl.set_tooltip(faceTip)
 
