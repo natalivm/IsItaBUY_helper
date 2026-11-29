@@ -4,7 +4,10 @@
 // TP1-3 levels with their spacing. NOT known, and this script's own design: what fires BUY / SELL / EXIT, how a
 // timeframe is judged Bullish / Neutral / Bearish, and what each Trading Mode and Signal Strictness changes. Those
 // places are marked "GUESS".
-indicator("Prime Indicator (clone)", "Prime", overlay = true, max_lines_count = 20, max_labels_count = 20)
+// Pinned to the chart's own price scale. Made only of markers and drawings, with no line of its own, the script was
+// given a separate scale of its own, so dragging the price axis moved the candles and left the BUY / EXIT markers and
+// the levels where they were (META 15m, Nov 30).
+indicator("Prime Indicator (clone)", "Prime", overlay = true, scale = scale.right, max_lines_count = 20, max_labels_count = 20)
 
 // ───────────── Inputs: the original's two groups, same names and options ─────────────
 const string GRP_S = "01. PRIME SETUP"
@@ -139,6 +142,10 @@ if buySig or sellSig
     tp2    := close + pos * TP2_MULT * atr
     tp3    := close + pos * TP3_MULT * atr
     entryT := time
+
+// An invisible copy of the close: gives the script a price series on the chart's scale, so that scale is the one its
+// markers and levels follow. Not drawn, not in the status line.
+plot(close, "Price anchor", color = color(na), display = display.pane, editable = false)
 
 // a flip straight from long to short reads SELL alone, with no EXIT in between
 plotshape(showSig and exitLong and not sellSig, "EXIT long", shape.labeldown, location.abovebar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
