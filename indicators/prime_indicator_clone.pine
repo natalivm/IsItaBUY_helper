@@ -12,7 +12,7 @@ const string GRP_D = "02. DISPLAY"
 
 modeS   = input.string("Scalp", "Trading Mode", options = ["Balanced", "Auto Adaptive", "Scalp", "Swing"], tooltip = "Sets the fast / slow EMA pair: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing.", group = GRP_S, display = display.none)
 strictS = input.string("Early Entry", "Signal Strictness", options = ["Elite Accuracy", "Balanced", "Early Entry"], tooltip = "Early Entry: a close back through the fast EMA with the trend. Balanced adds RSI on the trade's side of 50, a close beyond the previous bar and a solid candle body. Elite Accuracy also needs above-average volume and the 1H trend to agree.", group = GRP_S, display = display.none)
-marketS = input.string("Futures", "Market Mode", options = ["Futures", "Spot"], tooltip = "Spot can't go short, so it gives BUY and EXIT only. Futures trades both ways.", group = GRP_S, display = display.none)
+marketS = input.string("Futures", "Market Mode", options = ["Futures", "Spot"], tooltip = "Futures trades both ways. Spot can't go short: a sell setup shows as an orange BEAR warning instead of SELL, and closes a long.", group = GRP_S, display = display.none)
 
 showTbl = input.bool(true, "Show Dashboard", group = GRP_D, display = display.none)
 // positions and sizes as the original's v1.1.0 release notes list them
@@ -37,11 +37,13 @@ const int   RSI_LEN  = 14
 const color C_HEAD  = #152237   // title and row-name cells
 const color C_FRAME = #f3ffff   // cell borders
 const color C_BULL  = #00e97f
-const color C_BEAR  = #f23645   // GUESS: no Bearish cell has been seen
+const color C_BEAR  = #ff404a   // COHR Daily, Spot mode
 const color C_NEUT  = #75909e   // Neutral, and the Mode cell
-const color C_MKT   = #ffc008   // Market cell
+const color C_FUT   = #ffc008   // Market cell, Futures
+const color C_SPOT  = #00e981   // Market cell, Spot (COHR)
 const color C_BUY   = #01b465
 const color C_SELL  = #dd3742
+const color C_WARN  = #ff9100   // BEAR, Spot mode's stand-in for SELL
 const color C_EXIT  = #0178ff
 const color C_TP    = #4caf50
 const color C_ENTRY = #ff9800
@@ -94,7 +96,12 @@ if strictS == "Elite Accuracy"
     // volume participation and multi-timeframe alignment
     longSetup  := longSetup and volUp and tr60 == 1
     shortSetup := shortSetup and volUp and tr60 == -1
-if marketS == "Spot"
+// Spot can't short. A sell setup still shows, as BEAR, on every bar it fires: COHR 15m in Spot mode carried a run of
+// BEARs through one downtrend, several a few bars apart, so they are not limited to one per trade. On META 15m in Spot
+// mode a BUY came a few bars after a BEAR both times, so a BEAR does not block the next long.
+bool spot     = marketS == "Spot"
+bool bearWarn = spot and shortSetup and barstate.isconfirmed
+if spot
     shortSetup := false
 
 var int   pos    = 0      // 1 long, -1 short, 0 flat
@@ -121,6 +128,9 @@ if pos == -1 and (high >= slLvl or close > emaS or dayExit)
 
 bool buySig  = barstate.isconfirmed and longSetup and pos != 1
 bool sellSig = barstate.isconfirmed and shortSetup and pos != -1
+// GUESS: in Spot a BEAR closes a long, as a SELL does in Futures, with no separate EXIT marker
+if bearWarn and pos == 1
+    pos := 0
 if buySig or sellSig
     pos    := buySig ? 1 : -1
     entry  := close
@@ -135,9 +145,11 @@ plotshape(showSig and exitLong and not sellSig, "EXIT long", shape.labeldown, lo
 plotshape(showSig and exitShort and not buySig, "EXIT short", shape.labelup, location.belowbar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
 plotshape(showSig and buySig, "BUY", shape.labelup, location.belowbar, C_BUY, text = "BUY", textcolor = color.white, size = size.small, display = display.pane)
 plotshape(showSig and sellSig, "SELL", shape.labeldown, location.abovebar, C_SELL, text = "SELL", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSig and bearWarn, "BEAR", shape.labeldown, location.abovebar, C_WARN, text = "BEAR", textcolor = color.white, size = size.small, display = display.pane)
 
 alertcondition(buySig, "BUY", "{{ticker}} {{interval}}: BUY at {{close}}")
 alertcondition(sellSig, "SELL", "{{ticker}} {{interval}}: SELL at {{close}}")
+alertcondition(bearWarn, "BEAR (Spot)", "{{ticker}} {{interval}}: BEAR at {{close}}")
 alertcondition(exitLong or exitShort, "EXIT", "{{ticker}} {{interval}}: EXIT at {{close}}")
 
 // ───────────── Entry / SL / TP levels ─────────────
@@ -202,15 +214,12 @@ trendWord(int t) =>
     t == 1 ? "Bullish" : t == -1 ? "Bearish" : "Neutral"
 trendBg(int t) =>
     t == 1 ? C_BULL : t == -1 ? C_BEAR : C_NEUT
-// dark text on the bright green and amber cells, as in the original; white on gray and red
-trendTx(int t) =>
-    t == 1 ? color.black : color.white
 
 var table tbl = table.new(tblPos, 2, 9, bgcolor = C_HEAD, frame_color = C_FRAME, frame_width = 1, border_color = C_FRAME, border_width = 1)
 
-row(int r, string name, string val, color bg, color tx) =>
+row(int r, string name, string val, color bg) =>
     table.cell(tbl, 0, r, name, text_color = color.white, bgcolor = C_HEAD, text_size = txtSize)
-    table.cell(tbl, 1, r, val, text_color = tx, bgcolor = bg, text_size = txtSize)
+    table.cell(tbl, 1, r, val, text_color = color.black, bgcolor = bg, text_size = txtSize)
 
 if barstate.isfirst and showTbl
     table.cell(tbl, 0, 0, "Prime Indicator (clone)", text_color = color.white, bgcolor = C_HEAD, text_size = txtSize)
@@ -219,11 +228,12 @@ if barstate.isfirst and showTbl
 if barstate.islast and showTbl
     // Auto Adaptive shows which mode it picked
     string modeTxt = modeS == "Auto Adaptive" ? "Auto (" + effMode + ")" : modeS
-    row(1, "Mode", modeTxt + " · " + strictS, C_NEUT, color.white)
-    row(2, "Market", marketS, C_MKT, color.black)
-    row(3, "Current Trend", trendWord(trend), trendBg(trend), trendTx(trend))
-    row(4, "5m", trendWord(tr5), trendBg(tr5), trendTx(tr5))
-    row(5, "15m", trendWord(tr15), trendBg(tr15), trendTx(tr15))
-    row(6, "1H", trendWord(tr60), trendBg(tr60), trendTx(tr60))
-    row(7, "4H", trendWord(tr4h), trendBg(tr4h), trendTx(tr4h))
-    row(8, "Daily", trendWord(trD), trendBg(trD), trendTx(trD))
+    // every value cell has black text in the original, whatever its color
+    row(1, "Mode", modeTxt + " · " + strictS, C_NEUT)
+    row(2, "Market", marketS, spot ? C_SPOT : C_FUT)
+    row(3, "Current Trend", trendWord(trend), trendBg(trend))
+    row(4, "5m", trendWord(tr5), trendBg(tr5))
+    row(5, "15m", trendWord(tr15), trendBg(tr15))
+    row(6, "1H", trendWord(tr60), trendBg(tr60))
+    row(7, "4H", trendWord(tr4h), trendBg(tr4h))
+    row(8, "Daily", trendWord(trD), trendBg(trD))
