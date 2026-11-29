@@ -35,11 +35,6 @@ const float TP3_MULT = 2.25
 const int   LVL_BARS = 12    // the levels reach about 12 bars past the last bar on all three charts
 const int   RSI_LEN  = 14
 const int   VOL_LEN  = 20
-// Dashboard trend: EMA 20 / 50 on every row. Tested on daily candles for the two stocks the original was seen on
-// (Nov 27 close): 20 / 50 reads Bearish for both META and COHR, as the original's Daily cell does in Spot mode;
-// 9 / 21 reads Neutral for both and 50 / 200 reads Neutral for META. Only the Daily row could be tested this way.
-const int   TREND_FAST = 20
-const int   TREND_SLOW = 50
 
 // Colors, read off the screenshots
 const color C_HEAD  = #152237   // title and row-name cells
@@ -58,7 +53,7 @@ const color C_ENTRY = #ff9800
 const color C_SL    = #f23645
 
 // ───────────── Inputs: the original's two groups, same names and options ─────────────
-string modeInput   = input.string(MODE_SCALP, "Trading Mode", options = [MODE_BALANCED, MODE_AUTO, MODE_SCALP, MODE_SWING], tooltip = "Sets the fast / slow EMA pair: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing.", group = GRP_SETUP, display = display.none)
+string modeInput   = input.string(MODE_SCALP, "Trading Mode", options = [MODE_BALANCED, MODE_AUTO, MODE_SCALP, MODE_SWING], tooltip = "Sets the EMA pairs. Signals: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Dashboard trend: Scalp 20 / 50, Balanced 50 / 100, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing.", group = GRP_SETUP, display = display.none)
 string strictInput = input.string(STRICT_EARLY, "Signal Strictness", options = [STRICT_ELITE, STRICT_BALANCED, STRICT_EARLY], tooltip = "Early Entry: a close back through the fast EMA with the trend. Balanced adds RSI on the trade's side of 50, a close beyond the previous bar and a solid candle body. Elite Accuracy also needs above-average volume and the 1H trend to agree.", group = GRP_SETUP, display = display.none)
 string marketInput = input.string(MARKET_FUTURES, "Market Mode", options = [MARKET_FUTURES, MARKET_SPOT], tooltip = "Futures trades both ways. Spot can't go short: a sell setup shows as an orange BEAR warning instead of SELL, and closes a long.", group = GRP_SETUP, display = display.none)
 
@@ -140,6 +135,13 @@ int    chartMinutes = math.round(timeframe.in_seconds() / 60)
 string activeMode   = modeInput == MODE_AUTO ? (chartMinutes <= 15 ? MODE_SCALP : chartMinutes <= 240 ? MODE_BALANCED : MODE_SWING) : modeInput
 int    fastLen      = activeMode == MODE_SCALP ? 9 : activeMode == MODE_BALANCED ? 20 : 50
 int    slowLen      = activeMode == MODE_SCALP ? 21 : activeMode == MODE_BALANCED ? 50 : 200
+// The dashboard's EMA pair also follows the mode, and is slower than the signal pair. Tested against the original's
+// Daily cell on daily candles (Nov 27 close), the only row that could be tested:
+//   Scalp, META and COHR: Bearish. 20 / 50 gives Bearish for both; 9 / 21 Neutral for both; 50 / 200 Neutral for META.
+//   Swing, TSLA: Neutral. 50 / 200 gives Neutral; 20 / 50 and 9 / 21 both give Bullish.
+// Balanced has not been seen: 50 / 100 is a GUESS between the two.
+int    trendFastLen = activeMode == MODE_SCALP ? 20 : 50
+int    trendSlowLen = activeMode == MODE_SCALP ? 50 : activeMode == MODE_BALANCED ? 100 : 200
 bool   isSpot       = marketInput == MARKET_SPOT
 
 float emaFast = ta.ema(close, fastLen)
@@ -147,9 +149,9 @@ float emaSlow = ta.ema(close, slowLen)
 float atr     = ta.atr(ATR_LEN)
 float rsi     = ta.rsi(close, RSI_LEN)
 float volAvg  = ta.sma(volume, VOL_LEN)
-// two trends: the mode's own EMA pair times the signals, the fixed 20 / 50 pair is what the dashboard shows
+// two trends: the mode's signal pair times the signals, its slower dashboard pair is what the table shows
 int   signalTrend = trendOf(fastLen, slowLen)
-int   chartTrend  = trendOf(TREND_FAST, TREND_SLOW)
+int   chartTrend  = trendOf(trendFastLen, trendSlowLen)
 // Every ta.* call above and below runs on every bar, outside any `and` / `or` / `?:`: v6 evaluates those lazily, and a
 // call that is skipped on some bars loses its history.
 bool  crossUp   = ta.crossover(close, emaFast)
@@ -158,14 +160,14 @@ bool  newDay    = timeframe.change("D")
 
 // Dashboard rows show each timeframe as it stands now, live bar included, like any status readout. ("Current Trend"
 // and the 15m row agreed on the original's 15m charts.) A timeframe below the chart's returns its latest bar.
-int trend5m  = request.security(syminfo.tickerid, "5", trendOf(TREND_FAST, TREND_SLOW))
-int trend15m = request.security(syminfo.tickerid, "15", trendOf(TREND_FAST, TREND_SLOW))
-int trend1h  = request.security(syminfo.tickerid, "60", trendOf(TREND_FAST, TREND_SLOW))
-int trend4h  = request.security(syminfo.tickerid, "240", trendOf(TREND_FAST, TREND_SLOW))
-int trendDay = request.security(syminfo.tickerid, "D", trendOf(TREND_FAST, TREND_SLOW))
+int trend5m  = request.security(syminfo.tickerid, "5", trendOf(trendFastLen, trendSlowLen))
+int trend15m = request.security(syminfo.tickerid, "15", trendOf(trendFastLen, trendSlowLen))
+int trend1h  = request.security(syminfo.tickerid, "60", trendOf(trendFastLen, trendSlowLen))
+int trend4h  = request.security(syminfo.tickerid, "240", trendOf(trendFastLen, trendSlowLen))
+int trendDay = request.security(syminfo.tickerid, "D", trendOf(trendFastLen, trendSlowLen))
 // The 1H trend a SIGNAL may lean on is the last CLOSED 1H bar's, read with the [1] + lookahead pattern, so a signal
 // is the same live as it is after a reload. On a chart of 1H or more the chart's own trend stands in.
-int trend1hClosed = request.security(syminfo.tickerid, "60", trendOf(TREND_FAST, TREND_SLOW)[1], lookahead = barmerge.lookahead_on)
+int trend1hClosed = request.security(syminfo.tickerid, "60", trendOf(trendFastLen, trendSlowLen)[1], lookahead = barmerge.lookahead_on)
 int trend1hSignal = timeframe.in_seconds() < 3600 ? trend1hClosed : chartTrend
 
 // Setups (GUESS throughout). The original's page says only that it weighs "market regime, multi-timeframe trend
