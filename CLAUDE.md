@@ -1457,6 +1457,37 @@ rather than waiting on a human — that wait is what stranded them. The UI alrea
 (`undoneBy()` in `components/watchlist/panels.tsx`) — what was missing was anything that
 listed them.
 
+### Overtaken setups: a newer break the other way
+
+The detector draws every pattern it finds, so a stock that broke down and then broke back
+up carries both readings. NVO is the case: a daily ascending channel confirmed **down** on
+Nov 19 (confirm $39.32) held the main slot beside a daily descending channel confirmed
+**up** on Nov 25 (confirm $40.57), with price at $41.07 -- back above the first break and
+0.2% from its invalidation. The row led with a reading the chart had already overturned.
+
+`contradicted_setups()` / `drop_contradicted()` in `pattern_watchlist.py` remove that
+shape. A broken setup (confirmed, retest, at risk) is **overtaken** when, on the same
+stock and the **same timeframe**:
+
+- a **newer** broken setup points the other way (later `stageDate`);
+- that newer one is a **drawn pattern, not a candle** -- one hammer does not overturn a
+  channel -- and it is still working (price on its side of its own confirm);
+- price is **back past the older one's confirm**, so the older break is undone.
+
+How close the older invalidation sits is a symptom, not the test. Cross-timeframe
+disagreement is left alone: a weekly and a daily reading pointing opposite ways differ by
+horizon (the AMKR lesson). Unlike `--deadstops` this reaches the **main slot** -- the
+overtaking break takes the place -- because that is where the case sat. A setup posted by
+hand, or anything on a row carrying `checkedOn`, is listed and never cut.
+
+The first run dropped **65 machine drawings on 47 stocks**, 9 of them mains (GD, GE, GM,
+LIFE, NVO, SMWB, SPCX, TEAM, VAL), and listed two posted ones: MSFT's weekly ascending
+channel (down from Feb 2, overtaken by the Aug 3 break up) and COIN's weekly falling wedge.
+Every featured landing-page setup was untouched. **The nightly run calls it** after the
+shelving and before the stops, dedupe and reslot: Friday's redraw puts overtaken readings
+back, so a one-off clean-up would not last. By hand: `python3 pattern_watchlist.py
+--contradicted` (dry run) / `--contradicted --apply`.
+
 ### Working on the scripts: three traps
 
 - **`auto` is a stock-level flag.** Only the `auto: true` directly on the entry decides posted-vs-auto; the stored setups inside `more: [...]` carry their own (and since Nov 28 every setup on a machine-drawn row carries one too — see "The flag leak"). A text search for `auto: true` matches both, so a stock that looks auto-detected may be one you posted by hand — ask the parser (`{k: v[2] for k, v in e['fields'].items()}`), not grep.

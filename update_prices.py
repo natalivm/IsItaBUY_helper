@@ -1086,6 +1086,17 @@ def main():
             shelved, woken = pattern_watchlist.shelve_dormant(apply=True)
             if shelved or woken:
                 print(f"Shelved {len(shelved)} setup(s), woke {len(woken)}.")
+            # A newer break the other way on the same chart, with price back past the older
+            # break's confirm, overtakes it (NVO, Nov 29: a daily channel confirmed down beside
+            # one confirmed back up). The detector draws both, and Friday's redraw puts the
+            # old one back, so this has to run every night, after the redraw and before the
+            # stops, dedupe and reslot rank what is left. Machine drawings only; a setup
+            # posted by hand or on a checked row is listed, never cut.
+            gone, look = pattern_watchlist.drop_contradicted(apply=True)
+            if gone:
+                print(f"Dropped {len(gone)} overtaken setup(s):\n  " + "\n  ".join(gone))
+            if look:
+                print("Overtaken but posted by hand or checked (left alone):\n  " + "\n  ".join(look))
             # Record the profile stop on every confirmed setup that has none. It was a manual
             # step, and the Friday redraw drops it like any field the detector does not
             # write, so it existed only on setups older than the last hand run: on Nov 28,

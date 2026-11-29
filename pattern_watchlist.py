@@ -3106,6 +3106,134 @@ def drop_dead_stops(apply=False, path=None):
     return dropped, review
 
 
+# ── Contradicted setups ──
+#
+# The detector draws every pattern it finds, so a stock that broke down and then broke
+# back up carries both readings: NVO held a daily ascending channel confirmed down on
+# Nov 19 (confirm $39.32) beside a daily descending channel confirmed UP on Nov 25
+# (confirm $40.57), with price at $41.07 -- back above the first break and 0.2% from its
+# invalidation. The row led with the bearish one. A newer break the other way, on the same
+# chart, with price back past the older break's confirm, is the chart saying the older
+# reading is over; keeping it on the row is the row contradicting itself.
+#
+# Three conditions keep this from firing on readings that merely disagree:
+# - same timeframe: a weekly and a daily setup pointing opposite ways differ by horizon
+#   (the AMKR lesson), they do not contradict;
+# - the newer break is a drawn pattern, not a candle -- one hammer does not overturn a
+#   channel -- and it is still working (price on its side of its own confirm);
+# - the older break is undone: price is back past its confirm.
+# Neither break has to be anywhere near its invalidation; that is a symptom, not the test.
+CONTRA_STAGES = ('confirmed', 'retest', 'atRisk')
+
+
+def _past_confirm(sv, price):
+    """True when price is back past this setup's confirm, against its direction."""
+    c = sv.get('confirm')
+    if c is None or price is None:
+        return False
+    return price > c if sv.get('direction') == 'down' else price < c
+
+
+def contradicted_setups(text):
+    """Rows (ticker, label, setup, by_label, by_setup, auto, checked) for every live broken
+    setup a newer opposite break on the same timeframe has overtaken."""
+    from pattern_detect import is_candle
+    out = []
+    for e in parse_watchlist(text):
+        main = {k: v[2] for k, v in e['fields'].items()}
+        tk, price = main.get('ticker'), main.get('price')
+        live = []
+        for label, sv, pos in _setups(e):
+            if sv.get('dormant') or sv.get('stage') not in CONTRA_STAGES or sv.get('direction') not in ('up', 'down'):
+                continue
+            live.append((label, sv, pos))
+        for label, sv, pos in live:
+            tf = sv.get('timeframe') or main.get('timeframe')
+            if not _past_confirm(sv, price):
+                continue
+            newer = [(lb, nv) for lb, nv, _ in live
+                     if (nv.get('timeframe') or main.get('timeframe')) == tf
+                     and nv.get('direction') != sv.get('direction')
+                     and (nv.get('stageDate') or '') > (sv.get('stageDate') or '')
+                     and not is_candle(nv.get('pattern') or main.get('pattern'))
+                     and not _past_confirm(nv, price)]
+            if not newer:
+                continue
+            by_label, by = max(newer, key=lambda x: x[1].get('stageDate') or '')
+            auto = bool(main.get('auto')) or bool(sv.get('auto'))
+            out.append((tk, label, sv, by_label, by, auto, bool(main.get('checkedOn'))))
+    return out
+
+
+def drop_contradicted(apply=False, path=None):
+    """Remove machine-drawn setups a newer opposite break has overtaken; list the rest.
+
+    Unlike drop_dead_stops this reaches the main slot, because that is where the case that
+    prompted it sat: the overtaken reading is replaced by the break that overtook it, which
+    is the row's current read. A setup posted by hand, or anything on a row someone checked
+    (`checkedOn`), is listed and left -- closing a call someone made is theirs to do.
+    """
+    with open(path or WATCHLIST_FILE) as fh:
+        text = fh.read()
+    hits = {}
+    review, dropped = [], []
+    for tk, label, sv, by_label, by, auto, checked in contradicted_setups(text):
+        what = (f"{tk} ({label}, {sv.get('timeframe')} {sv.get('pattern')} {sv.get('direction')}, "
+                f"{sv.get('stage')} {sv.get('stageDate')}) overtaken by {by.get('pattern')} "
+                f"{by.get('direction')} confirmed {by.get('stageDate')}")
+        if not auto or checked:
+            review.append(what)
+        else:
+            hits.setdefault(tk, {})[label] = by_label
+            dropped.append(what)
+    cuts = []
+    for e in parse_watchlist(text):
+        main = {k: v[2] for k, v in e['fields'].items()}
+        drop = hits.get(main['ticker'])
+        if not drop:
+            continue
+        keep_main, keep_alt, stored, by_pos = e['fields'], e['alt'], [], {}
+        for label, sv, pos in _setups(e):
+            by_pos[label] = pos
+            if label in drop:
+                if label == 'main':
+                    keep_main = None
+                elif label.endswith(' alt'):
+                    keep_alt = None
+            elif '_span' in pos:
+                stored.append(pos)
+        if keep_main is None:
+            # The break that overtook the main takes its place; failing that, the second
+            # setup, then the first live stored one.
+            promote = by_pos.get(drop['main'])
+            if promote is None or promote is keep_main or drop.get(drop['main']) is not None:
+                promote = keep_alt or next((p for p in stored if not p.get('dormant', (0, 0, None))[2]), None)
+            if promote is None:
+                review.append(f"{main['ticker']}: main overtaken, but nothing left to hold the row")
+                dropped = [d for d in dropped if not d.startswith(main['ticker'] + ' ')]
+                continue
+            if promote is keep_alt:
+                keep_alt = None
+            elif promote in stored:
+                stored.remove(promote)
+            keep_main = promote
+        if keep_alt is None and e['alt'] is not None:
+            keep_alt = next((p for p in stored if not p.get('dormant', (0, 0, None))[2]), None)
+            if keep_alt is not None:
+                stored.remove(keep_alt)
+        alt_auto = bool(keep_alt is not None and keep_alt.get('auto', (0, 0, None))[2])
+        a, b = e['span']
+        cuts.append((a, b + 1, rebuild_entry(text, e, keep_main, keep_alt, stored,
+                                             bool(main.get('auto')), alt_auto)))
+    new_text = text
+    for a, b, repl in sorted(cuts, reverse=True):
+        new_text = new_text[:a] + repl + new_text[b:]
+    if apply and new_text != text:
+        with open(path or WATCHLIST_FILE, 'w') as fh:
+            fh.write(new_text)
+    return dropped, review
+
+
 STRANDED_STOP = 0.40        # ...and an invalidation at least this far from price
 
 
@@ -3944,6 +4072,7 @@ if __name__ == "__main__":
     ap.add_argument("--bars", action="store_true", help="only (re)download the chart candles into public/bars/ (network)")
     ap.add_argument("--prune", action="store_true", help="remove finished setups (target reached / failed) and post them to News")
     ap.add_argument("--no-news", action="store_true", help="make no News posts this run (NEWS_PAUSED does the same, persistently)")
+    ap.add_argument("--contradicted", action="store_true", help="remove auto-detected setups a newer opposite break on the same timeframe has overtaken")
     ap.add_argument("--thin", action="store_true", help=f"remove auto-detected setups whose target is within {MIN_ROOM * 100:.0f}%% of their confirmation level")
     ap.add_argument("--deadstops", action="store_true", help=f"remove auto-detected setups whose stop is not a price, or whose reward:risk is under {MIN_RR:.1f}x")
     ap.add_argument("--reslot", action="store_true", help="give the two visible slots to the best setups on each stock")
@@ -4042,6 +4171,17 @@ if __name__ == "__main__":
                 print(f"  {line}")
         if gone and not args.apply:
             print("\nRun with --deadstops --apply to remove them.")
+        raise SystemExit(0)
+    if args.contradicted:
+        gone, look = drop_contradicted(apply=args.apply)
+        print(f"{'Dropped' if args.apply else 'Would drop'} {len(gone)} machine-drawn setup(s) a newer opposite break has overtaken."
+              + ("\n  " + "\n  ".join(gone) if gone else ""))
+        if look:
+            print("\nPosted by hand or on a checked row, left alone:")
+            for line in look:
+                print(f"  {line}")
+        if gone and not args.apply:
+            print("\nRun with --contradicted --apply to remove them.")
         raise SystemExit(0)
     if args.thin:
         gone, look = drop_thin(apply=args.apply)
