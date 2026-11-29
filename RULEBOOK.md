@@ -18,6 +18,13 @@ the flag is never rewritten, whatever it looks like — some unflagged ones are 
 machine-drawn and they stay anyway. Guessing against the flag is how hand-written prose
 gets eaten.
 
+**A newer break the other way overtakes the older one.** NVO held a daily channel
+confirmed down on Nov 19 in its main slot beside one confirmed back up on Nov 25, price
+above both confirms. On the same timeframe, with price back past the older confirm and the
+newer break (a drawn pattern, not a candle) still working, the older reading is over, and
+a machine-drawn one is removed every night (`drop_contradicted`). Different timeframes
+pointing opposite ways are horizons, not a contradiction; a posted one is listed for you.
+
 **A setup the fresh scan no longer finds is left alone.** Not finding it again is not the
 same as it being wrong.
 
