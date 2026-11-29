@@ -333,6 +333,8 @@ if timeframe.isintraday
         // the afternoon range takes over from ORB 1, the range row 1 tracks. ORB 2 and ORB 3 stay to the end of
         // the day: after the close PLTR 15m showed "ORB2 15m High 171.10" / "Low 164.87" beside the ARB lines,
         // and "ORB3 30m High 171.10" / "Low 164.87" with ORB 3 on; META 15m "ORB3 30m High 630.10" / "Low 620.80".
+        // PLTR 5m after the close shows the same four labels and no line at the first 5-minute candle's low
+        // (about 166.8), which is ORB 1 gone, as its tooltip says.
         orb1Draw.wipe()
         if showArb
             arbDraw.begin(arbDrawHi, arbDrawLo, arbColor, arbW)
