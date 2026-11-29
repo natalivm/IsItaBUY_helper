@@ -159,6 +159,7 @@ int    chartMinutes = math.round(timeframe.in_seconds() / 60)
 string activeMode   = modeInput == MODE_AUTO ? (chartMinutes <= 15 ? MODE_SCALP : chartMinutes <= 240 ? MODE_BALANCED : MODE_SWING) : modeInput
 int    fastLen      = activeMode == MODE_SCALP ? 9 : activeMode == MODE_BALANCED ? 20 : 50
 int    slowLen      = activeMode == MODE_SCALP ? 21 : activeMode == MODE_BALANCED ? 50 : 200
+bool   isSpot       = marketInput == MARKET_SPOT
 
 float emaFast = ta.ema(close, fastLen)
 float emaSlow = ta.ema(close, slowLen)
