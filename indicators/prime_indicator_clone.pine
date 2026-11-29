@@ -35,6 +35,9 @@ const float TP3_MULT = 2.25
 const int   LVL_BARS = 12    // the levels reach about 12 bars past the last bar on all three charts
 const int   RSI_LEN  = 14
 const int   VOL_LEN  = 20
+// Dashboard trend, see dashTrendOf(). PROVISIONAL: fitted to the original's Daily cell on four charts only.
+const int   DASH_FAST = 50
+const int   DASH_SLOW = 200
 
 // Colors, read off the screenshots
 const color C_HEAD  = #152237   // title and row-name cells
@@ -53,7 +56,7 @@ const color C_ENTRY = #ff9800
 const color C_SL    = #f23645
 
 // ───────────── Inputs: the original's two groups, same names and options ─────────────
-string modeInput   = input.string(MODE_SCALP, "Trading Mode", options = [MODE_BALANCED, MODE_AUTO, MODE_SCALP, MODE_SWING], tooltip = "Sets the EMA pairs. Signals: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Dashboard trend: Scalp 20 / 50, Balanced 50 / 100, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing.", group = GRP_SETUP, display = display.none)
+string modeInput   = input.string(MODE_SCALP, "Trading Mode", options = [MODE_BALANCED, MODE_AUTO, MODE_SCALP, MODE_SWING], tooltip = "Sets the EMA pair behind the signals and Current Trend: Scalp 9 / 21, Balanced 20 / 50, Swing 50 / 200. Auto Adaptive picks by chart timeframe: up to 15m Scalp, up to 4h Balanced, above that Swing. The other timeframes' trend cells use EMA 50 / 200 in every mode.", group = GRP_SETUP, display = display.none)
 string strictInput = input.string(STRICT_EARLY, "Signal Strictness", options = [STRICT_ELITE, STRICT_BALANCED, STRICT_EARLY], tooltip = "Early Entry: a close back through the fast EMA with the trend. Balanced adds RSI on the trade's side of 50, a close beyond the previous bar and a solid candle body. Elite Accuracy also needs above-average volume and the 1H trend to agree.", group = GRP_SETUP, display = display.none)
 string marketInput = input.string(MARKET_FUTURES, "Market Mode", options = [MARKET_FUTURES, MARKET_SPOT], tooltip = "Futures trades both ways. Spot can't go short: a sell setup shows as an orange BEAR warning instead of SELL, and closes a long.", group = GRP_SETUP, display = display.none)
 
@@ -95,8 +98,8 @@ method clear(Level this) =>
     oldLine.delete()
     oldLabel.delete()
 
-// @function Trend of the bars it runs on: 1 Bullish, -1 Bearish, 0 Neutral.
-//     GUESS at the rule's shape: price and the fast EMA on the same side of the slow EMA. Bullish = close > slow and fast > slow; Bearish
+// @function Trend that times the signals: 1 Bullish, -1 Bearish, 0 Neutral.
+//     GUESS: price and the fast EMA on the same side of the slow EMA. Bullish = close > slow and fast > slow; Bearish
 //     the mirror; anything mixed is Neutral.
 // @param fastLength Length of the fast EMA.
 // @param slowLength Length of the slow EMA.
@@ -105,6 +108,23 @@ trendOf(simple int fastLength, simple int slowLength) =>
     float fast = ta.ema(close, fastLength)
     float slow = ta.ema(close, slowLength)
     close > slow and fast > slow ? 1 : close < slow and fast < slow ? -1 : 0
+
+// @function Trend as the dashboard shows it: 1 Bullish, -1 Bearish, 0 Neutral.
+//     PROVISIONAL. Bearish = price below both EMAs. Bullish = price above both AND the fast EMA above the slow one.
+//     Anything else is Neutral. This lopsided rule with EMA 50 / 200 is the one found that fits the original's Daily
+//     cell on all the charts seen, tested on daily candles at the Nov 27 close: META and COHR (Scalp) Bearish, QQQ
+//     Bearish in Scalp and in Swing alike, TSLA (Swing) Neutral. It does not change with the Trading Mode: on QQQ 5m
+//     the 15m / 1H / 4H / Daily cells were the same in Scalp and Swing. Rules that failed: the same-side rule of trendOf() with 20 / 50 (TSLA
+//     comes out Bullish), with 50 / 200 (QQQ comes out Neutral: its EMA 50 is still above its EMA 200), and with any
+//     one pair for all four. Only the Daily row could be tested; the candle file is one year long, so the EMA 200 in
+//     that test was itself approximate.
+// @param fastLength Length of the fast EMA.
+// @param slowLength Length of the slow EMA.
+// @returns 1, -1 or 0.
+dashTrendOf(simple int fastLength, simple int slowLength) =>
+    float fast = ta.ema(close, fastLength)
+    float slow = ta.ema(close, slowLength)
+    close > fast and close > slow and fast > slow ? 1 : close < fast and close < slow ? -1 : 0
 
 // @function The trend a dashboard row shows. In Spot it is the row's own trend. In Futures a row that points against
 //     the chart's Current Trend shows Neutral.
@@ -135,23 +155,16 @@ int    chartMinutes = math.round(timeframe.in_seconds() / 60)
 string activeMode   = modeInput == MODE_AUTO ? (chartMinutes <= 15 ? MODE_SCALP : chartMinutes <= 240 ? MODE_BALANCED : MODE_SWING) : modeInput
 int    fastLen      = activeMode == MODE_SCALP ? 9 : activeMode == MODE_BALANCED ? 20 : 50
 int    slowLen      = activeMode == MODE_SCALP ? 21 : activeMode == MODE_BALANCED ? 50 : 200
-// The dashboard's EMA pair also follows the mode, and is slower than the signal pair. Tested against the original's
-// Daily cell on daily candles (Nov 27 close), the only row that could be tested:
-//   Scalp, META and COHR: Bearish. 20 / 50 gives Bearish for both; 9 / 21 Neutral for both; 50 / 200 Neutral for META.
-//   Swing, TSLA: Neutral. 50 / 200 gives Neutral; 20 / 50 and 9 / 21 both give Bullish.
-// Balanced has not been seen: 50 / 100 is a GUESS between the two.
-int    trendFastLen = activeMode == MODE_SCALP ? 20 : 50
-int    trendSlowLen = activeMode == MODE_SCALP ? 50 : activeMode == MODE_BALANCED ? 100 : 200
-bool   isSpot       = marketInput == MARKET_SPOT
 
 float emaFast = ta.ema(close, fastLen)
 float emaSlow = ta.ema(close, slowLen)
 float atr     = ta.atr(ATR_LEN)
 float rsi     = ta.rsi(close, RSI_LEN)
 float volAvg  = ta.sma(volume, VOL_LEN)
-// two trends: the mode's signal pair times the signals, its slower dashboard pair is what the table shows
+// "Current Trend" is the mode's own trend on the chart, the one that times the signals. On QQQ 5m at one and the
+// same moment the original read Current Trend: Neutral in Scalp and Bullish in Swing, so it follows the Trading Mode.
 int   signalTrend = trendOf(fastLen, slowLen)
-int   chartTrend  = trendOf(trendFastLen, trendSlowLen)
+int   chartTrend  = signalTrend
 // Every ta.* call above and below runs on every bar, outside any `and` / `or` / `?:`: v6 evaluates those lazily, and a
 // call that is skipped on some bars loses its history.
 bool  crossUp   = ta.crossover(close, emaFast)
@@ -160,15 +173,24 @@ bool  newDay    = timeframe.change("D")
 
 // Dashboard rows show each timeframe as it stands now, live bar included, like any status readout. ("Current Trend"
 // and the 15m row agreed on the original's 15m charts.) A timeframe below the chart's returns its latest bar.
-int trend5m  = request.security(syminfo.tickerid, "5", trendOf(trendFastLen, trendSlowLen))
-int trend15m = request.security(syminfo.tickerid, "15", trendOf(trendFastLen, trendSlowLen))
-int trend1h  = request.security(syminfo.tickerid, "60", trendOf(trendFastLen, trendSlowLen))
-int trend4h  = request.security(syminfo.tickerid, "240", trendOf(trendFastLen, trendSlowLen))
-int trendDay = request.security(syminfo.tickerid, "D", trendOf(trendFastLen, trendSlowLen))
+int trend5m  = request.security(syminfo.tickerid, "5", dashTrendOf(DASH_FAST, DASH_SLOW))
+int trend15m = request.security(syminfo.tickerid, "15", dashTrendOf(DASH_FAST, DASH_SLOW))
+int trend1h  = request.security(syminfo.tickerid, "60", dashTrendOf(DASH_FAST, DASH_SLOW))
+int trend4h  = request.security(syminfo.tickerid, "240", dashTrendOf(DASH_FAST, DASH_SLOW))
+int trendDay = request.security(syminfo.tickerid, "D", dashTrendOf(DASH_FAST, DASH_SLOW))
 // The 1H trend a SIGNAL may lean on is the last CLOSED 1H bar's, read with the [1] + lookahead pattern, so a signal
 // is the same live as it is after a reload. On a chart of 1H or more the chart's own trend stands in.
-int trend1hClosed = request.security(syminfo.tickerid, "60", trendOf(trendFastLen, trendSlowLen)[1], lookahead = barmerge.lookahead_on)
+int trend1hClosed = request.security(syminfo.tickerid, "60", dashTrendOf(DASH_FAST, DASH_SLOW)[1], lookahead = barmerge.lookahead_on)
 int trend1hSignal = timeframe.in_seconds() < 3600 ? trend1hClosed : chartTrend
+
+// The row for the chart's own timeframe repeats Current Trend: it did on all five of the original's charts, and on
+// QQQ 5m the 5m row changed with the mode exactly as Current Trend did.
+int chartSeconds = timeframe.in_seconds()
+int row5m  = chartSeconds == 300 ? chartTrend : trend5m
+int row15m = chartSeconds == 900 ? chartTrend : trend15m
+int row1h  = chartSeconds == 3600 ? chartTrend : trend1h
+int row4h  = chartSeconds == 14400 ? chartTrend : trend4h
+int rowDay = chartSeconds == 86400 ? chartTrend : trendDay
 
 // Setups (GUESS throughout). The original's page says only that it weighs "market regime, multi-timeframe trend
 // alignment, volatility conditions, market structure, momentum pressure, volume participation, candle quality, and
@@ -308,11 +330,11 @@ if barstate.isfirst and showDashInput
     valueCell(2, marketInput, isSpot ? C_SPOT : C_FUT)
 
 if barstate.islast and showDashInput
-    int show5m  = shownTrend(trend5m, chartTrend, isSpot)
-    int show15m = shownTrend(trend15m, chartTrend, isSpot)
-    int show1h  = shownTrend(trend1h, chartTrend, isSpot)
-    int show4h  = shownTrend(trend4h, chartTrend, isSpot)
-    int showDay = shownTrend(trendDay, chartTrend, isSpot)
+    int show5m  = shownTrend(row5m, chartTrend, isSpot)
+    int show15m = shownTrend(row15m, chartTrend, isSpot)
+    int show1h  = shownTrend(row1h, chartTrend, isSpot)
+    int show4h  = shownTrend(row4h, chartTrend, isSpot)
+    int showDay = shownTrend(rowDay, chartTrend, isSpot)
     valueCell(3, trendWord(chartTrend), trendColor(chartTrend))
     valueCell(4, trendWord(show5m), trendColor(show5m))
     valueCell(5, trendWord(show15m), trendColor(show15m))
