@@ -80,5 +80,7 @@ change.
 `prime_indicator_clone.pine` copies the look of an invite-only script, Prime Indicator v1.2.0: its settings, table,
 markers and the spacing of its trade levels, all read off screenshots. Its source is not visible, so the rules that
 fire BUY / SELL / EXIT and judge each timeframe's trend are this file's own design, marked GUESS in the code, and
-its signals are not expected to land on the original's bars until they are tuned against side-by-side charts. It
-has not been through the Pine compiler either.
+its signals are not expected to land on the original's bars until they are tuned against side-by-side charts.
+It follows TradingView's own guidance: signals, exits and alerts are decided on closed bars only, the 1H trend a
+signal leans on is the last closed 1H bar's, and the file is laid out in the style guide's order. This version has
+not been through the Pine compiler: paste it into the Pine Editor to check it.
