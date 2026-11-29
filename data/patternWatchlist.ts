@@ -5425,8 +5425,8 @@ export const PATTERN_STOCKS: PatternStock[] = [
     ],
     signalRule: "a completed weekly close below $114.12, the channel's lower line; a close back inside cancels it. The week of Oct 26 closed $105.12.",
     confirmRule: "a later completed weekly close below $103.51, beyond the low of the week that signalled.",
-    failRule: "a completed weekly close above $174.70, then a follow-through close above that candle's high.",
-    note: "The directional reading the either-direction weekly channel on this row could never give. The week of Oct 26 fell from a $158.55 open to a $103.51 low and closed $105.12, through the $114.12 lower line; confirm is that week's own low, $103.51, 4.9% under spot. Reproduced off our weekly candles, target to three cents of the tool's \u2212 49.3%. The retest window is a pullback to the line at $115.73 that closes below it, 8 candles left.",
+    failRule: "a completed weekly close back inside the broken boundary, above the channel's lower line ($120.57 as of the week of Nov 23), then a follow-through close above that candle's high.",
+    note: "The directional reading the either-direction weekly channel on this row could never give. The week of Oct 26 fell from a $158.55 open to a $103.51 low and closed $105.12, through the $114.12 lower line; confirm was that week's own low, $103.51, and the week of Nov 2 closed below it at $101.97, confirming the break. Reproduced off our weekly candles, target to three cents of the tool's \u2212 49.3%.",
     keyLevel: {
       price: 174.75,
       text: "$174.75 is where the bear case ends: a monthly close above it kills the February break outright, and it sits just above the weekly channel's $172.72."
