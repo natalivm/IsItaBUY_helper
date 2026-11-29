@@ -3035,8 +3035,8 @@ export const PATTERN_STOCKS: PatternStock[] = [
     ],
     note: "Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $496.54 on Oct 14.",
     keyLevel: {
-      price: 239.36,
-      text: "$239.36 confirms the weekly descending channel \u2014 the low of the week that formed it. Back above $285.17 and the formation cancels instead.",
+      price: 263.66,
+      text: "$263.66 decides the bounce: above it the Nov 27 daily break up stands, aiming at $418.77. A daily close back under $250.40 undoes it and leaves the downtrend's $159.34 target in play.",
     },
     alt: {
       auto: true,
