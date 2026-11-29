@@ -72,6 +72,6 @@ those caveats attached to any number either one produces.
 `a_plus_scalp_dashboard.pine` is a clone rebuilt from screenshots of the original's
 behaviour, not from its source; the comments beside each rule name the chart it was matched
 to. It is intraday-only, so nothing in this repo can reproduce it from the daily candles.
-Where a comment says a choice is a guess (ORB 2's color, which opening ranges come off when
-the ARB takes over), it has not been seen in the original. It has not been through the Pine
-compiler from this repo: paste it into the Pine Editor to check a change.
+Where a comment says a choice is a guess, it has not been seen in the original. It has not
+been through the Pine compiler from this repo: paste it into the Pine Editor to check a
+change.

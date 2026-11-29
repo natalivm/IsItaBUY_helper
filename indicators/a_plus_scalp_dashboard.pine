@@ -38,7 +38,7 @@ arbSess    = input.session("1330-1500", "Afternoon range window", group = GRP_A,
 rangeTz    = input.string("America/New_York", "Timezone", group = GRP_A, display = display.none)
 showArb    = input.bool(true, "Draw ARB lines", group = GRP_A, display = display.none)
 
-// ORB 1 and ARB gold as before; ORB 3 teal from the original (PLTR and META: "ORB3 30m High"); ORB 2's color is a guess
+// ORB 1 and ARB gold as before; ORB 2 orange and ORB 3 teal read off the original's lines (PLTR 15m, META)
 orbColor  = input.color(#ffd600, "ORB 1", group = GRP_L, inline = "l1", display = display.none)
 orb1W     = input.int(2, "", minval = 1, maxval = 4, group = GRP_L, inline = "l1", display = display.none)
 orb2Color = input.color(#ff9800, "ORB 2", group = GRP_L, inline = "l2", display = display.none)
@@ -264,7 +264,8 @@ method wipe(RangeDraw this) =>
     this.loL.delete()
     this.hi := na
 
-// the original's labels are a shade darker than their lines (gold line 249/216/73 → label 218/186/65)
+// the original's labels are a shade darker than their lines (gold 249/216/73 → 218/186/65, orange 241/157/56 →
+// 211/135/52 in the screenshots); its teal label is a slightly greyer teal than this gives
 method begin(RangeDraw this, float hiV, float loV, color col, int width) =>
     this.wipe()
     this.lblCol := color.rgb(color.r(col) * 0.88, color.g(col) * 0.88, color.b(col) * 0.88)
@@ -329,15 +330,14 @@ if timeframe.isintraday
     if orb3New and orb3Show
         orb3Draw.begin(orb3DrawHi, orb3DrawLo, orb3Color, orb3W)
     if arbNew
-        // the afternoon range takes over from ORB 1, the range row 1 tracks. ORB 3 stays to the end of the day:
-        // after the close PLTR 15m still showed "ORB3 30m High 171.10", META 15m "ORB3 30m High 630.10" and
-        // "ORB3 30m Low 620.80", beside the ARB lines. ORB 2 staying too is a guess: on both charts the first
-        // 15 minutes set the 30-minute range, so its lines would sit under ORB 3's either way.
+        // the afternoon range takes over from ORB 1, the range row 1 tracks. ORB 2 and ORB 3 stay to the end of
+        // the day: after the close PLTR 15m showed "ORB2 15m High 171.10" / "Low 164.87" beside the ARB lines,
+        // and "ORB3 30m High 171.10" / "Low 164.87" with ORB 3 on; META 15m "ORB3 30m High 630.10" / "Low 620.80".
         orb1Draw.wipe()
         if showArb
             arbDraw.begin(arbDrawHi, arbDrawLo, arbColor, arbW)
     // the opening candle often sets the high or low of all three ranges. Only the longest range's label shows at
-    // a shared price (PLTR: the 15m and 30m high were both 171.10, labelled "ORB3 30m High" alone)
+    // a shared price (PLTR: the 15m and 30m ranges were both 171.10 / 164.87, labelled "ORB3 30m" alone)
     bool on2     = not na(orb2Draw.hi)
     bool on3     = not na(orb3Draw.hi)
     bool hide1Hi = (on2 and orbDrawHi == orb2DrawHi) or (on3 and orbDrawHi == orb3DrawHi)
