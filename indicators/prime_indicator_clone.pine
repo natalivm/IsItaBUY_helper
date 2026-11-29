@@ -8,6 +8,10 @@
 // Laid out in the order of TradingView's style guide: constants, inputs, types and functions, calculations, visuals,
 // alerts. No `scale` argument: by default an overlay script uses the chart's own price scale, and naming a scale puts
 // it on a separate one. A copy already on a chart keeps the scale it was given; "Pin to scale" in its menu moves it.
+// Every marker, line, label and the table carries `force_overlay = true`, so they are drawn on the price chart even
+// when the copy on the chart sits in a pane of its own. That happens when the script is first saved from the
+// editor's blank template (which has no `overlay`) and this code is pasted in afterwards: TradingView reads `overlay`
+// once, when the script is first added.
 indicator("Prime Indicator (clone)", "Prime", overlay = true, max_lines_count = 20, max_labels_count = 20)
 
 // ───────────── Constants ─────────────
@@ -82,8 +86,8 @@ type Level
 // @param x2 Time where the line ends and the label sits.
 method put(Level this, float y, string txt, color col, string lineStyle, int x1, int x2) =>
     if na(this.ln)
-        this.ln := line.new(x1, y, x2, y, xloc = xloc.bar_time, color = color.new(col, 40), style = lineStyle, width = 1)
-        this.lb := label.new(x2, y, txt, xloc = xloc.bar_time, style = label.style_label_left, color = col, textcolor = color.white, size = size.normal)
+        this.ln := line.new(x1, y, x2, y, xloc = xloc.bar_time, color = color.new(col, 40), style = lineStyle, width = 1, force_overlay = true)
+        this.lb := label.new(x2, y, txt, xloc = xloc.bar_time, style = label.style_label_left, color = col, textcolor = color.white, size = size.normal, force_overlay = true)
     this.ln.set_xy1(x1, y)
     this.ln.set_xy2(x2, y)
     this.lb.set_xy(x2, y)
@@ -261,11 +265,11 @@ if barstate.isconfirmed
 
 // ───────────── Visuals ─────────────
 // Markers. A flip straight from long to short reads SELL alone, with no EXIT in between.
-plotshape(showSigInput and exitLong and not sellSig, "EXIT long", shape.labeldown, location.abovebar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
-plotshape(showSigInput and exitShort and not buySig, "EXIT short", shape.labelup, location.belowbar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane)
-plotshape(showSigInput and buySig, "BUY", shape.labelup, location.belowbar, C_BUY, text = "BUY", textcolor = color.white, size = size.small, display = display.pane)
-plotshape(showSigInput and sellSig, "SELL", shape.labeldown, location.abovebar, C_SELL, text = "SELL", textcolor = color.white, size = size.small, display = display.pane)
-plotshape(showSigInput and bearWarn, "BEAR", shape.labeldown, location.abovebar, C_WARN, text = "BEAR", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSigInput and exitLong and not sellSig, "EXIT long", shape.labeldown, location.abovebar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane, force_overlay = true)
+plotshape(showSigInput and exitShort and not buySig, "EXIT short", shape.labelup, location.belowbar, C_EXIT, text = "EXIT", textcolor = color.white, size = size.small, display = display.pane, force_overlay = true)
+plotshape(showSigInput and buySig, "BUY", shape.labelup, location.belowbar, C_BUY, text = "BUY", textcolor = color.white, size = size.small, display = display.pane, force_overlay = true)
+plotshape(showSigInput and sellSig, "SELL", shape.labeldown, location.abovebar, C_SELL, text = "SELL", textcolor = color.white, size = size.small, display = display.pane, force_overlay = true)
+plotshape(showSigInput and bearWarn, "BEAR", shape.labeldown, location.abovebar, C_WARN, text = "BEAR", textcolor = color.white, size = size.small, display = display.pane, force_overlay = true)
 
 // Entry / SL / TP levels: lines from the signal bar to LVL_BARS past the last bar, labels at their right end.
 // Drawn once and then only moved, on the last bar. GUESS: they are cleared when the trade exits.
@@ -303,7 +307,7 @@ tableTextSize = switch dashSizeInput
     "Large"   => size.large
     => size.normal
 
-var table dashTable = table.new(tablePosition, 2, 9, bgcolor = C_HEAD, frame_color = C_FRAME, frame_width = 1, border_color = C_FRAME, border_width = 1)
+var table dashTable = table.new(tablePosition, 2, 9, bgcolor = C_HEAD, frame_color = C_FRAME, frame_width = 1, border_color = C_FRAME, border_width = 1, force_overlay = true)
 
 // @function Writes a row's name cell.
 nameCell(int rowIndex, string name) =>
