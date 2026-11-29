@@ -35,6 +35,11 @@ const float TP3_MULT = 2.25
 const int   LVL_BARS = 12    // the levels reach about 12 bars past the last bar on all three charts
 const int   RSI_LEN  = 14
 const int   VOL_LEN  = 20
+// Dashboard trend: EMA 20 / 50 on every row. Tested on daily candles for the two stocks the original was seen on
+// (Nov 27 close): 20 / 50 reads Bearish for both META and COHR, as the original's Daily cell does in Spot mode;
+// 9 / 21 reads Neutral for both and 50 / 200 reads Neutral for META. Only the Daily row could be tested this way.
+const int   TREND_FAST = 20
+const int   TREND_SLOW = 50
 
 // Colors, read off the screenshots
 const color C_HEAD  = #152237   // title and row-name cells
@@ -96,7 +101,7 @@ method clear(Level this) =>
     oldLabel.delete()
 
 // @function Trend of the bars it runs on: 1 Bullish, -1 Bearish, 0 Neutral.
-//     GUESS: price and the fast EMA on the same side of the slow EMA. Bullish = close > slow and fast > slow; Bearish
+//     GUESS at the rule's shape: price and the fast EMA on the same side of the slow EMA. Bullish = close > slow and fast > slow; Bearish
 //     the mirror; anything mixed is Neutral.
 // @param fastLength Length of the fast EMA.
 // @param slowLength Length of the slow EMA.
@@ -105,6 +110,17 @@ trendOf(simple int fastLength, simple int slowLength) =>
     float fast = ta.ema(close, fastLength)
     float slow = ta.ema(close, slowLength)
     close > slow and fast > slow ? 1 : close < slow and fast < slow ? -1 : 0
+
+// @function The trend a dashboard row shows. In Spot it is the row's own trend. In Futures a row that points against
+//     the chart's Current Trend shows Neutral.
+//     GUESS, from four tables: with Current Trend Bullish, META's 1H / 4H / Daily and COHR's Daily read Bearish in
+//     Spot and Neutral in Futures at the same moment, while every Bullish and Neutral cell was the same in both. No
+//     Futures table with a Bearish Current Trend has been seen, so "Futures never shows Bearish" fits as well.
+// @param rowTrend The row's own trend.
+// @param chartTrendValue The chart's Current Trend.
+// @param spotMode True in Spot mode.
+shownTrend(int rowTrend, int chartTrendValue, bool spotMode) =>
+    not spotMode and rowTrend != 0 and rowTrend == -chartTrendValue ? 0 : rowTrend
 
 // @function "Bullish" / "Bearish" / "Neutral" for a trend value.
 trendWord(int trendValue) =>
@@ -131,7 +147,9 @@ float emaSlow = ta.ema(close, slowLen)
 float atr     = ta.atr(ATR_LEN)
 float rsi     = ta.rsi(close, RSI_LEN)
 float volAvg  = ta.sma(volume, VOL_LEN)
-int   trend   = trendOf(fastLen, slowLen)
+// two trends: the mode's own EMA pair times the signals, the fixed 20 / 50 pair is what the dashboard shows
+int   signalTrend = trendOf(fastLen, slowLen)
+int   chartTrend  = trendOf(TREND_FAST, TREND_SLOW)
 // Every ta.* call above and below runs on every bar, outside any `and` / `or` / `?:`: v6 evaluates those lazily, and a
 // call that is skipped on some bars loses its history.
 bool  crossUp   = ta.crossover(close, emaFast)
@@ -140,15 +158,15 @@ bool  newDay    = timeframe.change("D")
 
 // Dashboard rows show each timeframe as it stands now, live bar included, like any status readout. ("Current Trend"
 // and the 15m row agreed on the original's 15m charts.) A timeframe below the chart's returns its latest bar.
-int trend5m  = request.security(syminfo.tickerid, "5", trendOf(fastLen, slowLen))
-int trend15m = request.security(syminfo.tickerid, "15", trendOf(fastLen, slowLen))
-int trend1h  = request.security(syminfo.tickerid, "60", trendOf(fastLen, slowLen))
-int trend4h  = request.security(syminfo.tickerid, "240", trendOf(fastLen, slowLen))
-int trendDay = request.security(syminfo.tickerid, "D", trendOf(fastLen, slowLen))
+int trend5m  = request.security(syminfo.tickerid, "5", trendOf(TREND_FAST, TREND_SLOW))
+int trend15m = request.security(syminfo.tickerid, "15", trendOf(TREND_FAST, TREND_SLOW))
+int trend1h  = request.security(syminfo.tickerid, "60", trendOf(TREND_FAST, TREND_SLOW))
+int trend4h  = request.security(syminfo.tickerid, "240", trendOf(TREND_FAST, TREND_SLOW))
+int trendDay = request.security(syminfo.tickerid, "D", trendOf(TREND_FAST, TREND_SLOW))
 // The 1H trend a SIGNAL may lean on is the last CLOSED 1H bar's, read with the [1] + lookahead pattern, so a signal
 // is the same live as it is after a reload. On a chart of 1H or more the chart's own trend stands in.
-int trend1hClosed = request.security(syminfo.tickerid, "60", trendOf(fastLen, slowLen)[1], lookahead = barmerge.lookahead_on)
-int trend1hSignal = timeframe.in_seconds() < 3600 ? trend1hClosed : trend
+int trend1hClosed = request.security(syminfo.tickerid, "60", trendOf(TREND_FAST, TREND_SLOW)[1], lookahead = barmerge.lookahead_on)
+int trend1hSignal = timeframe.in_seconds() < 3600 ? trend1hClosed : chartTrend
 
 // Setups (GUESS throughout). The original's page says only that it weighs "market regime, multi-timeframe trend
 // alignment, volatility conditions, market structure, momentum pressure, volume participation, candle quality, and
@@ -161,8 +179,8 @@ bool  volumeUp  = na(volume) or volume > volAvg
 // no signal before the slow EMA and the ATR have enough bars behind them
 bool  warmedUp  = bar_index >= slowLen and not na(atr)
 
-bool longSetup  = warmedUp and crossUp and trend == 1
-bool shortSetup = warmedUp and crossDown and trend == -1
+bool longSetup  = warmedUp and crossUp and signalTrend == 1
+bool shortSetup = warmedUp and crossDown and signalTrend == -1
 if strictInput != STRICT_EARLY
     // momentum, structure and candle quality
     longSetup  := longSetup and rsi > 50 and close > high[1] and close > open and solidBody
@@ -288,12 +306,17 @@ if barstate.isfirst and showDashInput
     valueCell(2, marketInput, isSpot ? C_SPOT : C_FUT)
 
 if barstate.islast and showDashInput
-    valueCell(3, trendWord(trend), trendColor(trend))
-    valueCell(4, trendWord(trend5m), trendColor(trend5m))
-    valueCell(5, trendWord(trend15m), trendColor(trend15m))
-    valueCell(6, trendWord(trend1h), trendColor(trend1h))
-    valueCell(7, trendWord(trend4h), trendColor(trend4h))
-    valueCell(8, trendWord(trendDay), trendColor(trendDay))
+    int show5m  = shownTrend(trend5m, chartTrend, isSpot)
+    int show15m = shownTrend(trend15m, chartTrend, isSpot)
+    int show1h  = shownTrend(trend1h, chartTrend, isSpot)
+    int show4h  = shownTrend(trend4h, chartTrend, isSpot)
+    int showDay = shownTrend(trendDay, chartTrend, isSpot)
+    valueCell(3, trendWord(chartTrend), trendColor(chartTrend))
+    valueCell(4, trendWord(show5m), trendColor(show5m))
+    valueCell(5, trendWord(show15m), trendColor(show15m))
+    valueCell(6, trendWord(show1h), trendColor(show1h))
+    valueCell(7, trendWord(show4h), trendColor(show4h))
+    valueCell(8, trendWord(showDay), trendColor(showDay))
 
 // ───────────── Alerts ─────────────
 // Every signal is already a closed-bar event, so none of these can fire and then vanish.
