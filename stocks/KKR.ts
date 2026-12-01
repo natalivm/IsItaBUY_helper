@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const KKR = defineStock({
-  updatedOn: '11/28',
+  updatedOn: '12/01',
   ticker: 'KKR',
   name: 'KKR & Co. Inc.',
   sector: 'Alternative Asset Mgmt',
   themeColor: '#7c3aed',
-  currentPrice: 95.78,
+  currentPrice: 96.43,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
   fairPriceRange: '$103 - $156',  // stockanalysis.com analyst target range (Nov 2026)

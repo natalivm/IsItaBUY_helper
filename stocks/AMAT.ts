@@ -5,10 +5,10 @@ export const AMAT = defineStock({
   name: 'Applied Materials, Inc.',
   sector: 'Semiconductor Equipment · Deposition & Etch',
   themeColor: '#1a5f7a',
-  updatedOn: '11/28',
+  updatedOn: '12/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-11-17',
-  currentPrice: 322.04,
+  currentPrice: 331.63,
   fairPriceRange: '$358 - $900',  // stockanalysis.com analyst target range (Nov 16 2026)
   shares0: 798,           // Q4 FY26 diluted 798M (FY26 799M)
   rev25: 28370,           // FY25 revenue $28.37B; FY26A (Oct) $34.45B (+21.4%), FY27E consensus $47.95B (+39%) (stockanalysis, Nov 16 2026)

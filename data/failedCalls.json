@@ -468,6 +468,18 @@
     "lastPrice": 179.04
   },
   {
+    "ticker": "DE",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 637.69,
+    "invalidation": 654.74,
+    "target": 547.22,
+    "lastPrice": 658.96
+  },
+  {
     "ticker": "DLO",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -574,6 +586,18 @@
     "invalidation": 359.91,
     "target": 298.66,
     "lastPrice": 372.59
+  },
+  {
+    "ticker": "GXO",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 53.8,
+    "invalidation": 56.05,
+    "target": 28.94,
+    "lastPrice": 57.16
   },
   {
     "ticker": "HIMS",
@@ -742,6 +766,18 @@
     "invalidation": 597.99,
     "target": 996.1,
     "lastPrice": 560.84
+  },
+  {
+    "ticker": "META",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 613.51,
+    "invalidation": 629.58,
+    "target": 443.68,
+    "lastPrice": 633.47
   },
   {
     "ticker": "MLM",
@@ -960,6 +996,18 @@
     "lastPrice": 41.17
   },
   {
+    "ticker": "PANW",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 359.76,
+    "invalidation": 390.6,
+    "target": 282.96,
+    "lastPrice": 403.96
+  },
+  {
     "ticker": "PLTR",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -1018,6 +1066,18 @@
     "invalidation": 1.17,
     "target": 0.48,
     "lastPrice": 1.16
+  },
+  {
+    "ticker": "QQQ",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 644.34,
+    "invalidation": 653.51,
+    "target": 536.28,
+    "lastPrice": 658.15
   },
   {
     "ticker": "RBRK",
@@ -1366,5 +1426,17 @@
     "invalidation": 34.69,
     "target": 39.72,
     "lastPrice": 33.54
+  },
+  {
+    "ticker": "ZS",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-30",
+    "confirm": 203.02,
+    "invalidation": 246.66,
+    "target": 167.84,
+    "lastPrice": 260.46
   }
 ]
