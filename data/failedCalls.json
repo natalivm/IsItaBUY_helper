@@ -588,6 +588,18 @@
     "lastPrice": 372.59
   },
   {
+    "ticker": "GM",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-27",
+    "confirm": 83.07,
+    "invalidation": 85.2,
+    "target": 70.74,
+    "lastPrice": 84.41
+  },
+  {
     "ticker": "GXO",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -1366,6 +1378,18 @@
     "invalidation": 311.71,
     "target": 357.08,
     "lastPrice": 309.74
+  },
+  {
+    "ticker": "WWD",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-01",
+    "confirm": 326.47,
+    "invalidation": 359.47,
+    "target": 156.29,
+    "lastPrice": 365.67
   },
   {
     "ticker": "XOM",
