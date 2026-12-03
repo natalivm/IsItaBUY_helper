@@ -312,6 +312,18 @@
     "lastPrice": 587.81
   },
   {
+    "ticker": "CACI",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-03",
+    "confirm": 621.23,
+    "invalidation": 640.99,
+    "target": 557.07,
+    "lastPrice": 705.43
+  },
+  {
     "ticker": "CCJ",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -322,6 +334,18 @@
     "invalidation": 67.67,
     "target": 117.92,
     "lastPrice": 58.0
+  },
+  {
+    "ticker": "CELH",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-03",
+    "confirm": 30.67,
+    "invalidation": 32.55,
+    "target": 27.17,
+    "lastPrice": 33.58
   },
   {
     "ticker": "CLS",
@@ -370,6 +394,18 @@
     "invalidation": 137.71,
     "target": 59.24,
     "lastPrice": 139.81
+  },
+  {
+    "ticker": "CSCO",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-03",
+    "confirm": 103.14,
+    "invalidation": 103.15,
+    "target": 89.23,
+    "lastPrice": 109.06
   },
   {
     "ticker": "CVS",
@@ -646,6 +682,18 @@
     "invalidation": 46.44,
     "target": 63.68,
     "lastPrice": 45.89
+  },
+  {
+    "ticker": "IBM",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-03",
+    "confirm": 241.34,
+    "invalidation": 250.62,
+    "target": 205.41,
+    "lastPrice": 274.86
   },
   {
     "ticker": "KKR",
