@@ -51,46 +51,8 @@ export interface WeeklyFeature {
 export const WEEKLY_FEATURE: WeeklyFeature = {
   weekOf: "2026-11-30",
   weekEnd: "2026-12-04",
-  generatedOn: "2026-11-28",
+  generatedOn: "2026-12-04",
   hot: [
-    {
-      ticker: "VZ",
-      name: "Verizon Communications",
-      pattern: "Falling Wedge",
-      timeframe: "daily",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-11-04",
-      price: 47.54,
-      priceDate: "2026-11-27",
-      target: 53.39,
-      invalidation: 34.56,
-      rsi: 62.7,
-      score: 81.3,
-      why: [
-        "Turning up \u2014 pivot confirmed 21 bars ago",
-        "Daily RSI 63 backs the upside"
-      ]
-    },
-    {
-      ticker: "DASH",
-      name: "DoorDash, Inc.",
-      pattern: "Falling Wedge",
-      timeframe: "daily",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-10-09",
-      price: 167.9,
-      priceDate: "2026-11-27",
-      target: 248.22,
-      invalidation: 147.15,
-      rsi: 45.1,
-      score: 79,
-      why: [
-        "Turning up \u2014 pivot confirmed 4 bars ago",
-        "47.8% from here to the target"
-      ]
-    },
     {
       ticker: "KLAC",
       name: "KLA Corporation",
@@ -99,15 +61,53 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-09-22",
-      price: 140.86,
-      priceDate: "2026-11-27",
+      price: 154.29,
+      priceDate: "2026-12-03",
       target: 214.27,
       invalidation: 123.06,
-      rsi: 44.9,
+      rsi: 52.3,
+      score: 84,
+      why: [
+        "Turning up \u2014 pivot confirmed 8 bars ago",
+        "38.9% from here to the target"
+      ]
+    },
+    {
+      ticker: "INTC",
+      name: "Intel Corp",
+      pattern: "Descending Channel",
+      timeframe: "daily",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-09-08",
+      price: 63.06,
+      priceDate: "2026-12-03",
+      target: 128.47,
+      invalidation: 31.52,
+      rsi: 47.7,
       score: 79,
       why: [
-        "Turning up \u2014 pivot confirmed 4 bars ago",
-        "52.1% from here to the target"
+        "Turning up \u2014 pivot confirmed 19 bars ago",
+        "103.7% from here to the target"
+      ]
+    },
+    {
+      ticker: "LITE",
+      name: "Lumentum Holdings Inc.",
+      pattern: "Falling Wedge",
+      timeframe: "weekly",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-09-14",
+      price: 612.64,
+      priceDate: "2026-12-03",
+      target: 1202.2,
+      invalidation: 426.86,
+      rsi: 49.2,
+      score: 79,
+      why: [
+        "Turning up \u2014 pivot confirmed 8 bars ago",
+        "96.2% from here to the target"
       ]
     },
     {
@@ -118,53 +118,53 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "down",
       stage: "confirmed",
       stageDate: "2026-02-02",
-      price: 492.85,
-      priceDate: "2026-11-27",
+      price: 467.11,
+      priceDate: "2026-12-03",
       target: 300.46,
       invalidation: 588.56,
-      rsi: 40.1,
-      score: 84,
+      rsi: 31.6,
+      score: 102,
       why: [
-        "Turning down \u2014 pivot confirmed 13 bars ago",
-        "39.0% from here to the target"
+        "Turning down \u2014 pivot confirmed 17 bars ago",
+        "Daily RSI 32 backs the downside"
       ]
     },
     {
-      ticker: "COIN",
-      name: "Coinbase Global, Inc.",
-      pattern: "Descending Channel",
-      timeframe: "daily",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-11-16",
-      price: 107.04,
-      priceDate: "2026-11-27",
-      target: 63.28,
-      invalidation: 128.45,
-      rsi: 31.8,
-      score: 78,
-      why: [
-        "Daily RSI 32 backs the downside",
-        "The stock's own trend is down"
-      ]
-    },
-    {
-      ticker: "QQQ",
-      name: "Invesco QQQ Trust",
+      ticker: "ENVA",
+      name: "Enova International",
       pattern: "Rising Wedge",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-10-19",
-      price: 650.99,
-      priceDate: "2026-11-27",
-      target: 538.12,
-      invalidation: 764.44,
-      rsi: 44,
-      score: 64.6,
+      stageDate: "2026-02-23",
+      price: 160.85,
+      priceDate: "2026-12-03",
+      target: 119.67,
+      invalidation: 304.81,
+      rsi: 39,
+      score: 61.6,
       why: [
-        "The stock's own trend is down",
-        "17.3% from here to the target"
+        "Daily RSI 39 backs the downside",
+        "The stock's own trend is down"
+      ]
+    },
+    {
+      ticker: "NOW",
+      name: "ServiceNow, Inc.",
+      pattern: "Ascending Channel",
+      timeframe: "weekly",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-11-06",
+      price: 87.75,
+      priceDate: "2026-12-03",
+      target: 55.16,
+      invalidation: 120.57,
+      rsi: 27.5,
+      score: 55.3,
+      why: [
+        "Daily RSI 28 backs the downside",
+        "The stock's own trend is down"
       ]
     }
   ],
