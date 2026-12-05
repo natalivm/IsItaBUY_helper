@@ -996,6 +996,17 @@
     "source": "detector"
   },
   {
+    "ticker": "SPOT",
+    "pattern": "Falling Wedge",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "target",
+    "stageDate": "2026-12-04",
+    "confirm": 588.88,
+    "invalidation": 455.46,
+    "target": 643.39
+  },
+  {
     "ticker": "SPY",
     "pattern": "Ascending Channel",
     "timeframe": "daily",

@@ -384,6 +384,18 @@
     "lastPrice": 151.5
   },
   {
+    "ticker": "COIN",
+    "pattern": "Falling Wedge",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-11-27",
+    "confirm": 191.36,
+    "invalidation": 122.48,
+    "target": 216.28,
+    "lastPrice": 91.32
+  },
+  {
     "ticker": "CRDO",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -538,6 +550,18 @@
     "invalidation": 161.51,
     "target": 119.33,
     "lastPrice": 165.31
+  },
+  {
+    "ticker": "DUOL",
+    "pattern": "Rising Wedge",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-11-27",
+    "confirm": 135.42,
+    "invalidation": 147.84,
+    "target": 113.29,
+    "lastPrice": 161.3
   },
   {
     "ticker": "EME",
