@@ -68,6 +68,7 @@ tlTol   = input.float(0.10, "Allow a breach of × ATR", minval = 0, step = 0.05,
 tlMaxD  = input.float(6.0, "Ignore a line further than × ATR from price", minval = 1, step = 0.5, group = GRP_TL, tooltip = "The validity rule alone is not enough, and this is why: a RISING line drawn above a market that has since pulled back can never be closed through, so it passes untouched and gets drawn miles overhead. On MU's daily that line sat at 1235 against a close of 727 — eight ATR up, unbreakable, and worthless. A line price cannot reach within the swing is not resistance.\n\n6 ATR on a daily chart is roughly a month of range. Lower it if you want only lines in play now; raise it and the pathology above comes back.")
 tlTouch = input.float(0.30, "A pivot touches within × ATR", minval = 0.05, step = 0.05, group = GRP_TL, tooltip = "How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.")
 showCh  = input.bool(true, "Close the channel (parallel, dotted)", group = GRP_TL, tooltip = "Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.")
+chLineW = input.int(3, "Parallel line width", minval = 1, maxval = 5, group = GRP_TL, tooltip = "Thickness of the dotted channel parallel. It was 1 and faint, which on a busy chart read as a stray grid line. 3 makes the dots big enough to follow; the solid trendline it pairs with is 2.")
 markBrk = input.bool(true, "Mark closes through a trendline", group = GRP_TL, tooltip = "A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.")
 resCol  = input.color(#ef5350, "Resistance", group = GRP_TL, inline = "tc")
 supCol  = input.color(#26a69a, "Support", group = GRP_TL, inline = "tc")
@@ -472,9 +473,14 @@ if showHint and rgPx.size() > 0 and not na(atrv)
             rgArm.set(i, 0.0)
             string arrow = dn ? "▼ " : "▲ "
             string txt   = arrow + str.tostring(tp, format.mintick) + "  →  " + trigTargets(tp, dn)
+            // On the chart the same text is stacked, a piece per line, so it is a price wide
+            // rather than a sentence wide. On a fast chart price crosses a weekly trigger again
+            // and again, and the one-line form ran each marker into the next until none could be
+            // read. The dashboard keeps the one-line form.
+            string stack = arrow + str.tostring(tp, format.mintick) + "\n→ " + str.replace_all(trigTargets(tp, dn), " / ", "\n→ ")
             lastSig  := txt
             lastSigB := bar_index
-            label.new(bar_index, dn ? low : high, txt,
+            label.new(bar_index, dn ? low : high, stack,
                  style     = dn ? label.style_label_up : label.style_label_down,
                  color     = NO_BG,
                  textcolor = dn ? resCol : supCol,
@@ -682,7 +688,7 @@ if barstate.islast
                     if d > far
                         far := d
             if far > 0
-                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 45), 1, line.style_dotted)
+                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 25), chLineW, line.style_dotted)
                 lvDrawn += 1
                 chWidth := far
 
@@ -702,7 +708,7 @@ if barstate.islast
                     if d > far
                         far := d
             if far > 0
-                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 45), 1, line.style_dotted)
+                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 25), chLineW, line.style_dotted)
                 lvDrawn += 1
                 if na(chWidth)
                     chWidth := far
