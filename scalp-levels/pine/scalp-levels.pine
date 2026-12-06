@@ -68,7 +68,7 @@ autoCal    = input.bool(false, "Calibration: read u and the multipliers off the 
 const string R_TRIG = "Setup triggers"
 const string R_ALL  = "Every drawn level"
 
-rejScope = input.string(R_TRIG, "Warn on", options = [R_TRIG, R_ALL], group = GRP_REJ, tooltip = "Which levels can raise a \u26a0. With the A+ setups loaded there are sixteen drawn prices but only four triggers, and a target is somewhere price is heading rather than a level you trade off \u2014 warning on all sixteen is most of the clutter. Manual TICKER: a, b | c, d lists have no triggers, so they always warn on every level.")
+rejScope = input.string(R_TRIG, "Warn on", options = [R_TRIG, R_ALL], group = GRP_REJ, tooltip = "Which levels can raise a ⚠. With the A+ setups loaded there are sixteen drawn prices but only four triggers, and a target is somewhere price is heading rather than a level you trade off — warning on all sixteen is most of the clutter. Manual TICKER: a, b | c, d lists have no triggers, so they always warn on every level.")
 rejMode  = input.string("Latest level", "Show", options = ["All today", "Latest level", "Off"], group = GRP_REJ, tooltip = "\"Latest level\" keeps only the markers of the level tested most recently, which is what the original does (GOOGL 344.69, MSFT 528.77, META 713.19 on 16 Oct). It was worth defaulting to \"All today\" while the rebuild was being checked against their charts; for actually reading a chart it just accumulates.")
 rejTol   = input.float(0.0, "Wick counts within % of the level", minval = 0, step = 0.05, group = GRP_REJ, tooltip = "0 = the wick has to reach the level, like the original. Raise it (e.g. 0.10) to also warn on wicks that stall just short of a level.")
 rejBars  = input.int(3, "Bars to confirm (▼ / ▲)", minval = 1, group = GRP_REJ, tooltip = "After a ⚠, a close past the warning bar's close on the rejection side (red bar back down after a Buy Rejection, green bar back up after a Sell Rejection) within this many bars confirms it. A close through the level the other way cancels it.")
@@ -107,7 +107,13 @@ const color NO_BG = color.new(color.black, 100)
 parseSide(string s) =>
     array<float> out = array.new<float>()
     for tok in str.split(s, ",")
-        float v = str.tonumber(tok)
+        // Match the number out of the token rather than handing the whole token to
+        // str.tonumber. Text pasted with Windows line endings leaves a carriage return on
+        // the last token of every line, and whether str.tonumber tolerates one is not
+        // documented -- where it does not, that line silently loses its last level. Pine
+        // cannot write a carriage return, so it cannot be stripped either; matching the
+        // digits sidesteps the question, and takes any other trailing junk with it.
+        float v = str.tonumber(str.match(tok, "[0-9.]+"))
         if not na(v)
             out.push(v)
     out
@@ -146,7 +152,11 @@ var string       biasPost = ""
 if barstate.isfirst
     string me     = str.upper(syminfo.ticker)
     string stream = ""
-    for ln0 in str.split(str.replace_all(levelsText, "\r", ""), "\n")
+    // Split on \n alone. This used to wrap levelsText in a replace_all of "\r", which did
+    // nothing at all: \r is not one of Pine's escapes, so that argument was never a carriage
+    // return and no CR was ever removed. Pine cannot express one, so a CR is dealt with where
+    // it would actually bite, in parseSide below.
+    for ln0 in str.split(levelsText, "\n")
         // A leading ~ marks a line as computed rather than published, so it can be drawn gray with
         // its uncertainty band like the script's own ladders. Without it there is no way to tell a
         // computed number someone pasted from a real one, and it would draw as if it were exact.

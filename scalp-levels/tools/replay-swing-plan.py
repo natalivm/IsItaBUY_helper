@@ -98,29 +98,39 @@ print("plan text as Pine sees it:\n  " + plan.replace("\n", "\n  ") + "\n")
 ups, dns, sr, rules, bias = parse(plan, "TSLA")
 
 # --- the retired ^TSLA swing plan ---
-# Retired from THIS script on 6 Dec and archived. Two things must hold: it is gone from the paste
-# box, and not one of its 20 prices was lost in the process. scalp-levels.pine still carries the
-# live line and was deliberately not touched, so it is the reference the archive is checked against.
-ARCH = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'tsla_swing_plan_retired_dec06.txt'
+# Retired from Swing Levels on 6 Dec, and from scalp-levels.pine later the same day when the
+# owner asked for a full reset there. It is now live in neither script, so the two archive
+# copies are the only record and they are checked against each other rather than against a
+# live line. Both must hold all 20 prices, in order, to the cent.
+DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
+ARCH = DOCS / 'tsla_swing_plan_retired_dec06.txt'
+FULL = DOCS / 'levels_dec06_pre_full_reset_archive.txt'
 sl = open(PINE / 'scalp-levels.pine', encoding='utf-8').read()
-o = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', sl)
-want_up = [float(x) for x in o.group(1).replace(" ", "").strip(",").split(",") if x]
-want_dn = [float(x) for x in o.group(2).replace(" ", "").strip(",").split(",") if x]
 
-print("^TSLA swing plan (retired from this script)")
+def swing_line(text):
+    m = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', text)
+    if not m:
+        return None
+    side = lambda s: [float(x) for x in s.replace(" ", "").strip(",").split(",") if x]
+    return side(m.group(1)), side(m.group(2))
+
+print("^TSLA swing plan (retired from both scripts)")
 check("gone from the Swing Levels paste box", ups == [] and dns == [])
-check("still live and unchanged in scalp-levels.pine (%d prices)" % (len(want_up)+len(want_dn)),
-      len(want_up) == 11 and len(want_dn) == 9)
-arch = open(ARCH, encoding='utf-8').read()
-a = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', arch)
-check("the archive exists and holds a ^TSLA line", a is not None)
-if a:
-    arch_up = [float(x) for x in a.group(1).replace(" ", "").strip(",").split(",") if x]
-    arch_dn = [float(x) for x in a.group(2).replace(" ", "").strip(",").split(",") if x]
-    check("archive preserves all %d prices, in order, to the cent" % (len(want_up)+len(want_dn)),
-          arch_up == want_up and arch_dn == want_dn)
-    print("    archived: %s | %s" % (", ".join("%g" % v for v in arch_up),
-                                     ", ".join("%g" % v for v in arch_dn)))
+# The tooltip documents the ^ syntax with "^TSLA: 415, 428, ..." as its example, so the test is
+# that no ^TSLA line survives in levelsText, not that the string is absent from the file.
+lit = re.search(r'levelsText = input\.text_area\("((?:[^"\\]|\\.)*)"', sl)
+live = [l for l in lit.group(1).encode().decode('unicode_escape').split("\n")
+        if l.lstrip().startswith("^")]
+check("gone from the Scalp Levels paste box too", live == [])
+
+a, f = swing_line(open(ARCH, encoding='utf-8').read()), swing_line(open(FULL, encoding='utf-8').read())
+check("the dedicated archive holds a ^TSLA line", a is not None)
+check("the full-reset archive holds it as well", f is not None)
+if a and f:
+    check("both archives agree, all 20 prices, in order, to the cent",
+          a == f and len(a[0]) == 11 and len(a[1]) == 9)
+    print("    archived: %s | %s" % (", ".join("%g" % v for v in a[0]),
+                                     ", ".join("%g" % v for v in a[1])))
 
 # --- the pasted support-and-resistance list ---
 print("\nTSLA: support-and-resistance block")

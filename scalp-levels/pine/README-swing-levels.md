@@ -322,13 +322,17 @@ a `table.cell` past the row count, and `for i = 0 to n - 1` without a size guard
 *backwards* when `n` is 0). The loop check walks out through the enclosing scopes, since the guard
 is usually at the top of the function rather than on the line above.
 
-It reports two findings in `scalp-levels.pine`, which was deliberately not touched. Neither is a
-compile error — Pine leaves an unknown escape's "meaning unchanged" rather than rejecting it, so
-these compile and then silently mean something other than what they look like:
+It found two in `scalp-levels.pine`, both since fixed. Neither was a compile error — Pine leaves
+an unknown escape's "meaning unchanged" rather than rejecting it, so they compiled and then meant
+something other than what they looked like, which is harder to notice than a failure:
 
-- line 71, `\u26a0` in a tooltip: renders as text, not as a warning sign.
-- line 149, `str.replace_all(levelsText, "\r", "")`: `\r` is not a Pine escape, so this strips no
-  carriage returns. It only matters for a paste carrying Windows line endings.
+- a tooltip carried `\u26a0` and `\u2014`, which reached the screen as those eight characters
+  rather than as ⚠ and —. Now written as the characters themselves, as the rest of the file does.
+- `str.replace_all(levelsText, "\r", "")` stripped no carriage returns, `\r` being no more an
+  escape than `\u`. Pine cannot express a carriage return at all, so the wrapper was dropped and
+  `parseSide` now matches the number out of each token instead of converting the whole token.
+  Whether a trailing CR would really have cost a level depends on how `str.tonumber` treats
+  trailing whitespace, which is undocumented; matching the digits settles it either way.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
 symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against

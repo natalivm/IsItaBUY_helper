@@ -61,7 +61,11 @@ def setup_emoji(t):
 SKIPWORDS = {"VWAP","ORB","ARB","EMA","RSI","ATH","HOD","LOD","ET","AM","PM"}
 
 def tonum(t):
-    try: return float(t)
+    # Mirrors parseSide in the Pine: the number is matched out of the token rather than the
+    # whole token being converted, so a carriage return left by a CRLF paste cannot drop a
+    # level. Pine has no way to write a CR, so it is ignored rather than stripped.
+    m = re.search(r'[0-9.]+', t)
+    try: return float(m.group(0)) if m else None
     except Exception: return None
 
 class Setup:

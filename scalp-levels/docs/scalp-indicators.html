@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1238 lines</span><span>78.7 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1248 lines</span><span>79.6 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -154,7 +154,7 @@ autoCal    = input.bool(false, &quot;Calibration: read u and the multipliers off
 const string R_TRIG = &quot;Setup triggers&quot;
 const string R_ALL  = &quot;Every drawn level&quot;
 
-rejScope = input.string(R_TRIG, &quot;Warn on&quot;, options = [R_TRIG, R_ALL], group = GRP_REJ, tooltip = &quot;Which levels can raise a \u26a0. With the A+ setups loaded there are sixteen drawn prices but only four triggers, and a target is somewhere price is heading rather than a level you trade off \u2014 warning on all sixteen is most of the clutter. Manual TICKER: a, b | c, d lists have no triggers, so they always warn on every level.&quot;)
+rejScope = input.string(R_TRIG, &quot;Warn on&quot;, options = [R_TRIG, R_ALL], group = GRP_REJ, tooltip = &quot;Which levels can raise a ⚠. With the A+ setups loaded there are sixteen drawn prices but only four triggers, and a target is somewhere price is heading rather than a level you trade off — warning on all sixteen is most of the clutter. Manual TICKER: a, b | c, d lists have no triggers, so they always warn on every level.&quot;)
 rejMode  = input.string(&quot;Latest level&quot;, &quot;Show&quot;, options = [&quot;All today&quot;, &quot;Latest level&quot;, &quot;Off&quot;], group = GRP_REJ, tooltip = &quot;\&quot;Latest level\&quot; keeps only the markers of the level tested most recently, which is what the original does (GOOGL 344.69, MSFT 528.77, META 713.19 on 16 Oct). It was worth defaulting to \&quot;All today\&quot; while the rebuild was being checked against their charts; for actually reading a chart it just accumulates.&quot;)
 rejTol   = input.float(0.0, &quot;Wick counts within % of the level&quot;, minval = 0, step = 0.05, group = GRP_REJ, tooltip = &quot;0 = the wick has to reach the level, like the original. Raise it (e.g. 0.10) to also warn on wicks that stall just short of a level.&quot;)
 rejBars  = input.int(3, &quot;Bars to confirm (▼ / ▲)&quot;, minval = 1, group = GRP_REJ, tooltip = &quot;After a ⚠, a close past the warning bar&#x27;s close on the rejection side (red bar back down after a Buy Rejection, green bar back up after a Sell Rejection) within this many bars confirms it. A close through the level the other way cancels it.&quot;)
@@ -193,7 +193,13 @@ const color NO_BG = color.new(color.black, 100)
 parseSide(string s) =&gt;
     array&lt;float&gt; out = array.new&lt;float&gt;()
     for tok in str.split(s, &quot;,&quot;)
-        float v = str.tonumber(tok)
+<span class="c">        // Match the number out of the token rather than handing the whole token to</span>
+<span class="c">        // str.tonumber. Text pasted with Windows line endings leaves a carriage return on</span>
+<span class="c">        // the last token of every line, and whether str.tonumber tolerates one is not</span>
+<span class="c">        // documented -- where it does not, that line silently loses its last level. Pine</span>
+<span class="c">        // cannot write a carriage return, so it cannot be stripped either; matching the</span>
+<span class="c">        // digits sidesteps the question, and takes any other trailing junk with it.</span>
+        float v = str.tonumber(str.match(tok, &quot;[0-9.]+&quot;))
         if not na(v)
             out.push(v)
     out
@@ -232,7 +238,11 @@ var string       biasPost = &quot;&quot;
 if barstate.isfirst
     string me     = str.upper(syminfo.ticker)
     string stream = &quot;&quot;
-    for ln0 in str.split(str.replace_all(levelsText, &quot;\r&quot;, &quot;&quot;), &quot;\n&quot;)
+<span class="c">    // Split on \n alone. This used to wrap levelsText in a replace_all of &quot;\r&quot;, which did</span>
+<span class="c">    // nothing at all: \r is not one of Pine&#x27;s escapes, so that argument was never a carriage</span>
+<span class="c">    // return and no CR was ever removed. Pine cannot express one, so a CR is dealt with where</span>
+<span class="c">    // it would actually bite, in parseSide below.</span>
+    for ln0 in str.split(levelsText, &quot;\n&quot;)
 <span class="c">        // A leading ~ marks a line as computed rather than published, so it can be drawn gray with</span>
 <span class="c">        // its uncertainty band like the script&#x27;s own ladders. Without it there is no way to tell a</span>
 <span class="c">        // computed number someone pasted from a real one, and it would draw as if it were exact.</span>

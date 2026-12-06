@@ -45,11 +45,29 @@ for path in paths:
     errs, notes = [], []
 
     # --- escapes -------------------------------------------------------------------------
-    for m in re.finditer(r'\\(.)', src):
-        if m.group(1) not in 'nt\\"\'':
-            ln = src[:m.start()].count('\n') + 1
+    # Only inside string literals: a backslash in a // comment is prose and means nothing to
+    # Pine. Scanning the raw source flagged the comments that explain this very bug.
+    q, lit_lines = False, []
+    for i, raw in enumerate(lines, 1):
+        j, L = 0, len(raw)
+        while j < L:
+            c = raw[j]
+            if q:
+                if c == '\\':
+                    lit_lines.append((i, raw[j:j+2])); j += 2; continue
+                if c == '"':
+                    q = False
+                j += 1; continue
+            if c == '"':
+                q = True; j += 1; continue
+            if c == '/' and j + 1 < L and raw[j+1] == '/':
+                break
+            j += 1
+        q = q and False if not q else q
+    for ln, esc in lit_lines:
+        if esc[1:2] not in ('n', 't', '\\', '"', "'"):
             errs.append('%d: \\%s is not a Pine escape -- it compiles, then renders as text '
-                        '(supported: \\\\ \\" \\\' \\n \\t)' % (ln, m.group(1)))
+                        '(supported: \\\\ \\" \\\' \\n \\t)' % (ln, esc[1:2]))
 
     # --- balance, indentation ------------------------------------------------------------
     depth, q, cont_ok, cont_n = 0, False, 0, 0
