@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build docs/swing-levels.html: the Swing Levels source with a Copy button, for publishing.
 
-Run from scalp-levels/ after any edit to pine/swing-levels.pine or its README, then republish the
+Run from swing-levels/ after any edit to pine/swing-levels.pine or README.md, then republish the
 page. The sources are embedded byte-exact and the round trip is checked, the same way
 build_page.py does it for the Scalp Indicators page.
 
@@ -16,7 +16,7 @@ FILES = [
      'Pivots tagged HH / HL / LH / LL, horizontal levels clustered from the chart\'s own pivots, '
      'trendlines with their channels, and pasted support-and-resistance lists with their if-then '
      'triggers and the dashboard. Price labels sit in one column, number first.'),
-    ('f1', 'pine/README-swing-levels.md', 'README',
+    ('f1', 'README.md', 'README',
      'How each part works, what was checked, and the known limits. Not needed in TradingView.'),
 ]
 
@@ -33,7 +33,7 @@ def embed(src, is_code):
 
 def card(fid, path, title, desc):
     src = (ROOT / path).read_text(encoding='utf-8')
-    name = path.rsplit('/', 1)[1]
+    name = path.rsplit('/', 1)[-1]
     lines = len(src.splitlines())
     kb = len(src.encode()) / 1024
     return f'''  <article class="card">
@@ -196,5 +196,5 @@ for fid, path, *_ in FILES:
     back = html.unescape(re.sub(r'</?span[^>]*>', '', m.group(1)))
     same = back == (ROOT / path).read_text(encoding='utf-8')
     ok &= same
-    print('  %-26s %s' % (path.rsplit('/', 1)[1], 'matches disk' if same else 'DIFFERS'))
+    print('  %-26s %s' % (path.rsplit('/', 1)[-1], 'matches disk' if same else 'DIFFERS'))
 print('  %s, %d bytes, all embeds exact: %s' % (OUT.relative_to(ROOT), len(page.encode()), ok))

@@ -10,6 +10,22 @@ bars for TSLA, MU, SPY and QQQ, then drawing the result. Two of the findings cam
 not from reasoning, and both are recorded here because they are the kind of thing that looks fine
 in source and is obviously wrong on a chart.
 
+## This folder
+
+| | |
+|---|---|
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the pasted plan in `planText`, trade hints and the dashboard |
+| `tools/replay-swing-plan.py` | parser replay for `planText`. **Run after every edit to it** |
+| `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
+| `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
+| `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
+
+Split out of `scalp-levels/` on 6 Dec 2026. Like that folder, nothing here is part of the IsItaBUY
+site build: `tsconfig.json` and `eslint.config.js` exclude both. Two things stay shared with Scalp
+Levels and live there: the static checks in `../scalp-levels/tools/` (see *Verifying a change*),
+and the working rules in `../scalp-levels/RULES.md`, above all that a level the user provides is
+never altered.
+
 ## Pivots — the one setting that matters
 
 `Pivot strength` is how many bars either side must be lower for a high to count. Ten on a 4h chart
@@ -262,11 +278,11 @@ stale — the distinction matters, and the project rule is that a plan stays unt
 
 The order is: **archive first, then remove, then say exactly what went.** All 20 prices are in
 `docs/tsla_swing_plan_retired_dec06.txt`, restorable by pasting one line back. The replay asserts
-the archive matches the still-live line in `scalp-levels.pine` to the cent, so the retirement
-cannot quietly lose a price.
+the archive holds all 20 to the cent, so the retirement cannot quietly lose a price.
 
-Scope was deliberately narrow: removed from **this script only**. It remains live and unchanged in
-`scalp-levels.pine`, which was not touched.
+Scope was deliberately narrow: removed from **this script only**. Scalp Levels kept its copy until
+its own full reset later the same day, and that reset's archive holds the same 20 prices. Where
+`scalp-levels/` sits beside this folder, the replay checks the two copies agree.
 
 | | before | after |
 |---|---|---|
@@ -339,37 +355,34 @@ also why `max_bars_back` is set to 500.
 
 ## Verifying a change
 
-Run `tools/replay-swing-plan.py` after touching `planText`: it unescapes the Pine string literal,
-re-implements the token loop, and checks the parsed prices against the same plan line as it stands
-in `scalp-levels.pine`, in order and to the cent.
+Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
+literal, re-implements the token loop, and checks every ticker's prices, star counts, notes and
+if-then calls against what was entered, in order and to the cent. It also checks the retired
+`^TSLA` plan's archive.
 
-`tools/check-pine.py` runs the static checks on all three Pine files — the mistakes this project
-has actually made, each one a wasted round trip to the TradingView editor: unknown escapes,
-continuation lines indented on the 4-grid, unbalanced brackets, a non-const `table.new` position,
-a `table.cell` past the row count, and `for i = 0 to n - 1` without a size guard (it counts
-*backwards* when `n` is 0). The loop check walks out through the enclosing scopes, since the guard
-is usually at the top of the function rather than on the line above.
+The static checks are shared with Scalp Levels and live in its folder. Give them this script's
+path:
 
-It found two in `scalp-levels.pine`, both since fixed. Neither was a compile error — Pine leaves
-an unknown escape's "meaning unchanged" rather than rejecting it, so they compiled and then meant
-something other than what they looked like, which is harder to notice than a failure:
+    python3 ../scalp-levels/tools/check-pine.py pine/swing-levels.pine
+    python3 ../scalp-levels/tools/preflight-pine.py pine/swing-levels.pine
 
-- a tooltip carried `\u26a0` and `\u2014`, which reached the screen as those eight characters
-  rather than as ⚠ and —. Now written as the characters themselves, as the rest of the file does.
-- `str.replace_all(levelsText, "\r", "")` stripped no carriage returns, `\r` being no more an
-  escape than `\u`. Pine cannot express a carriage return at all, so the wrapper was dropped and
-  `parseSide` now matches the number out of each token instead of converting the whole token.
-  Whether a trailing CR would really have cost a level depends on how `str.tonumber` treats
-  trailing whitespace, which is undocumented; matching the digits settles it either way.
+`check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
+to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
+brackets, a non-const `table.new` position, a `table.cell` past the row count, and
+`for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
+walks out through the enclosing scopes, since the guard is usually at the top of the function
+rather than on the line above. `preflight-pine.py` finds undefined names and names used before
+they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
 symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against
-the candles. Both defects above were found by looking at that picture, not at the source.
+the candles. The two defects the introduction mentions were found by looking at that picture, not
+at the source.
 
 ## The published page
 
 The script is published with a Copy button at https://claude.ai/artifact/VweXSasEvj3dMUutqQqJtZ,
 because a `.pine` file sent in chat opens blank in the Claude app and has no copy control. The page
 is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this README and
-`swing-levels.pine`, byte-exact, with the round trip checked. **Rebuild and republish it after every
+`pine/swing-levels.pine`, byte-exact, with the round trip checked. **Rebuild and republish it after every
 edit to either file**, or the page goes on handing out the old script.
