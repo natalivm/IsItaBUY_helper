@@ -1,0 +1,62 @@
+A+ Scalp Setups - Fri Nov 27
+
+SPY
+❌ Rejection 734.89 🔻 729.27, 726.46, 722.59
+🔻 Breakdown 726.36 🔻 722.59, 720.18, 715.96 ⚠️ counter-trend
+🔼 Breakout 729.27 🔼 739.90, 742.31, 749.53
+🔄 Bounce 726.77 🔼 731.49, 734.30, 744.71
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+NVDA
+❌ Rejection 159.04 🔻 154.40, 152.08, 148.41
+🔻 Breakdown 150.77 🔻 148.80, 146.81, 141.37
+🔼 Breakout 154.40 🔼 156.95, 158.94, 163.47
+🔄 Bounce 151.21 🔼 155.77, 158.09, 163.47
+Bias (before 10:00) Neutral — watch for rejection first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+QQQ
+❌ Rejection 657.28 🔻 649.64, 645.82, 641.51
+🔻 Breakdown 645.61 🔻 638.14, 634.87, 631.15 ⚠️ counter-trend
+🔼 Breakout 649.64 🔼 653.20, 656.47, 664.43
+🔄 Bounce 646.13 🔼 652.35, 656.17, 664.43
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+@everyone
+AAPL, AMD, AMZN, GOOG, GOOGL, META, MSFT, MU, NFLX, PLTR
+
+(All ten computed 29 Nov on the 27 Nov close, at the owner's request, because the published and computed ladders alike had drifted 3-15u below price over the Wed-Fri run.
+ No pre-market print exists on a Sunday, so these are close-anchored: expect ~1.5u scatter rather than the ~0.4u a pre-market anchor gives, and no +0.42u offset is applied since that
+ was measured against pre-market. META, MSFT, PLTR, NFLX and AAPL were published levels read off the GOAT indicator on 25 Nov; those exact numbers are archived and restorable.
+ The weekday 09:20 ET refresh will rebuild every one of these on real pre-market data.)
+~META: 633.61, 638.17, 642.16, 649.39 | 624.31, 618.28, 614.28, 601.58
+~MSFT: 495.87, 498.82, 501.41, 506.10 | 489.83, 485.92, 483.33, 475.10
+~PLTR: 173.94, 175.68, 177.20, 179.95 | 170.40, 168.10, 166.58, 161.74
+~NFLX: 61.30, 61.65, 61.97, 62.53 | 60.56, 60.09, 59.78, 58.78
+~GOOGL: 277.10, 279.19, 281.02, 284.34 | 272.82, 270.06, 268.22, 262.39
+~AVGO: 315.89, 319.36, 322.41, 327.93 | 308.79, 304.19, 301.14, 291.45
+~MU: 659.32, 671.42, 682.04, 701.26 | 634.58, 618.55, 607.93, 574.17
+~AMD: 432.80, 440.89, 447.99, 460.83 | 416.28, 405.56, 398.47, 375.91
+~AMZN: 256.03, 257.91, 259.55, 262.53 | 252.21, 249.72, 248.08, 242.85
+
+(AAPL Technical Outlook, Mon Nov 30. Ladder takes the edge of each target zone price reaches
+ first, in the order the plan lists them. Resistance 360.83 is the bear trigger, the stated
+ breakout 361 the bull one. The outlook is a multi-day one: measured from its own entry, most
+ of its targets sit over 1.5 daily ATR away - 398 is +10.2% from the 361 long, 317 is -12.1%
+ from the 360.83 short - so they are on the ^line and show on 4h and daily only. The +line
+ keeps what is reachable in a session. ATR 8.23, so 1.5 ATR is 12.3 points.)
+AAPL: 361, 368, 376, 386 | 360.83, 355, 351, 344
++AAPL: 370 | 354
+^AAPL: 383, 391, 398, 405, 410 | 347, 340, 335, 334, 328, 325, 317, 315
+
+(TSLA Monday Intraday Trade Plan, Mon Nov 30 - replaces TSLA's Fri Nov 27 A+ setups, which are
+ archived. Ladder takes the edge of each target zone price reaches first, in the order the plan
+ lists them. The +line carries the intraday targets within a session's reach - 1.5 daily ATR
+ from the entry, so 29.5 points on an ATR of 19.68. The plan's 435 and 441 are +7.4% and +8.9%
+ from the 405 long and sit on the ^line instead, with the daily/weekly swing plan. ^shows on
+ 4h and daily only; the scalp ladder shows on 5m and 15m only.)
+TSLA: 405, 410, 413, 417 | 395, 393, 384, 381
++TSLA: 406, 414, 419, 420, 424, 425, 428, 432 | 391, 383, 378
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337

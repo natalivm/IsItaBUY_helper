@@ -1,0 +1,75 @@
+A+ Scalp Setups - Wed Dec 2
+
+SPY
+❌ Rejection 746.58 🔻 741.20, 738.39, 735.21
+🔻 Breakdown 736.18 🔻 733.54, 731.13, 728.62 ⚠️ counter-trend
+🔼 Breakout 741.20 🔼 749.53, 751.94, 757.66
+🔄 Bounce 739.16 🔼 749.53, 752.35, 757.66
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Neutral — watch for two-way trade environment
+
+TSLA
+❌ Rejection 423.29 🔻 417.70, 413.90, 409.49
+🔻 Breakdown 417.05 🔻 413.90, 410.64, 388.88
+🔼 Breakout 422.55 🔼 425.35, 428.62, 436.35
+🔄 Bounce 419.86 🔼 425.35, 429.11, 432.86
+Bias (before 10:00) Lean Bullish — watch for breakout first
+(after 10:00) Lean Bullish — watch for dips to be likely bought
+
+NVDA
+❌ Rejection 157.85 🔻 155.89, 153.57, 149.81
+🔻 Breakdown 151.96 🔻 149.81, 147.82, 141.17
+🔼 Breakout 155.89 🔼 157.85, 159.84, 166.13 ⚠️ counter-trend
+🔄 Bounce 152.40 🔼 156.99, 159.31, 165.74
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 671.00 🔻 666.91, 662.88, 659.58
+🔻 Breakdown 661.52 🔻 657.66, 654.20, 650.50
+🔼 Breakout 669.08 🔼 676.49, 679.95, 693.44
+🔄 Bounce 662.07 🔼 668.43, 672.46, 684.97
+Bias (before 10:00) Lean Bullish — watch for rejection first
+(after 10:00) Neutral — watch for two-way trade environment
+
+(Seven computed Wed 2 Dec, rebuilt at midday after AMD exposed a systematic error: the model
+ was adding +0.42u to the pre-market anchor, but all five of that morning's real ladders sat
+ BELOW it, median -0.24u. The fitted offset was 0.66u wrong on every ladder. It is now 0, and
+ u/ATR moved from 0.1569 to 0.165, re-measured over 14 real ladders instead of 10.
+ Centre = the 09:15 ET pre-market price itself, no offset. u = 0.165 x ATR14 as of the
+ Tue 1 Dec close. These replace the 09:20 ET refresh of this morning, which still carried
+ the +0.42u error. AMD moved to a published line the same day - its computed up-trigger
+ had been 5.31 points high. META, MSFT, PLTR, NFLX and AAPL were published levels read
+ off the GOAT indicator on 25 Nov; those exact numbers are archived and restorable.)
+~META: 654.87, 659.53, 663.62, 671.03 | 645.33, 639.15, 635.06, 622.05
+~MSFT: 481.57, 484.58, 487.22, 491.99 | 475.43, 471.44, 468.81, 460.42
+~PLTR: 182.36, 184.20, 185.80, 188.71 | 178.62, 176.19, 174.58, 169.47
+~NFLX: 61.56, 61.93, 62.25, 62.82 | 60.82, 60.34, 60.02, 59.00
+~GOOGL: 300.89, 303.15, 305.12, 308.70 | 296.29, 293.30, 291.33, 285.04
+~AVGO: 342.68, 346.34, 349.55, 355.36 | 335.20, 330.35, 327.14, 316.94
+~AMZN: 267.43, 269.37, 271.07, 274.16 | 263.45, 260.88, 259.18, 253.76
+
+(AMD read off the GOAT indicator, Wed 2 Dec - the computed ladder it replaces was 5.31 points
+ high on its up-trigger. Bear T3 was below the visible range.)
+AMD: 456.72, 467.60, 476.18, 489.24 | 442.02, 434.68, 426.10
+
+(AAPL Technical Outlook, Mon Nov 30. Ladder takes the edge of each target zone price reaches
+ first, in the order the plan lists them. Resistance 360.83 is the bear trigger, the stated
+ break above 361 the bull one. The outlook is a multi-day one: measured from its own entry, most
+ of its targets sit far enough out to be a multi-day move - 398 is +10.2% from the 361 long,
+ 317 is -12.1% from the 360.83 short - so they are on the ^line, 4h and daily only. The +line
+ keeps what is within one daily ATR of price and so reachable in a session. ATR is 8.23.
+ Note that this split is a snapshot: the levels are fixed but price moves, so a level can
+ cross the boundary later. 347 did, which is why it is on the +line rather than the ^line.)
+AAPL: 361, 368, 376, 386 | 360.83, 355, 351, 344
++AAPL: 370 | 354, 347
+^AAPL: 383, 391, 398, 405, 410 | 340, 335, 334, 328, 325, 317, 315
+
+(TSLA swing plan, daily and weekly descending channel, posted Mon Nov 30. Swing entry above
+ 415-416, hurdle 419-420, targets to 453; short on a close below 380 and under 375, down to
+ 337. ^shows on 4h and daily only.
+ The Monday Intraday Trade Plan that used to sit on the +line was retired on 1 Dec with the
+ arrival of that day's A+ message - an intraday plan is a one-day document. Its eight rungs
+ 405, 410, 413, 417 and 395, 393, 384, 381 are archived. The swing plan is multi-day and
+ stays.)
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337

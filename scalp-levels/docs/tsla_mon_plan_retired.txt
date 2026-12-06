@@ -1,0 +1,14 @@
+(TSLA Monday Intraday Trade Plan, Mon Nov 30 - replaces TSLA's Fri Nov 27 A+ setups, which are
+ archived. Ladder takes the edge of each target zone price reaches first, in the order the plan
+ lists them. The Mon Nov 30 A+ message also covers this ticker and disagrees with the plan - A+
+ goes long above 418.99, the plan above 405, which sits under A+'s own 411.80 down-trigger.
+ Pasted setups beat a simple ticker line, so A+ draws solid and the plan's whole ladder is folded
+ into the +line below to draw dashed beside it. Both views are on the chart; no price was changed.
+ TRIMMED 1 Dec: the 5m chart was carrying 29 lines, 21 of them from this plan, including four
+ that sat on top of lines already drawn solid - its 419 was 0.01 from the A+ up-trigger at 418.99. The +line is now the plan's own eight rungs and nothing else. Dropped from the chart
+ entirely: 406, 414, 424, 425 and 391, 383, 378, the plan's overflow targets. Archived.
+ The swing plan's entry 415-416 and hurdle 419-420 went back to the ^line rather than be lost
+ with them: they are swing-plan levels, not this plan's, so they are not part of this trim.
+ ^shows on 4h and daily only; the scalp ladder shows on 5m and 15m only.)
++TSLA: 405, 410, 413, 417 | 395, 393, 384, 381
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337
