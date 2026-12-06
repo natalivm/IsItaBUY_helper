@@ -94,17 +94,50 @@ land back on its neighbour.
 Both numbers are proxies. Pine cannot read the pane's height in pixels or its vertical zoom, which
 is what collision actually depends on.
 
-## The pasted swing plan
+## Pasted levels
 
-A `^TICKER: up | down` line in the same format Scalp Levels uses, gated to 4h and up for the same
-reason — a hundred-point swing structure is noise on a 5m chart. The `^` is optional here since
+Two formats, both gated to 4h and up — a hundred-point swing structure is noise on a 5m chart.
+
+**A published support-and-resistance list**, pasted as it comes. Open a block with the ticker and
+a colon on its own line, then one price per line with the author's stars and note:
+
+    TSLA:
+    453.40 *  session containment
+    428.14 ****  multi-week contain
+    350.13 ***  wkly containment  DP
+
+Anything that does not parse — the "Support and Resistance" heading, blank lines, your own notes —
+is skipped, so the panel can go in whole without tidying it first. Keep colons out of note lines:
+a colon is what opens a block.
+
+**Strength is the star count, and it is drawn.** Width runs 1 to 3 and transparency fades with it,
+so a `****` multi-week containment reads as the heavier line it is and a `*` minor does not
+pretend to be one. Side follows price — above is resistance, below is support — because that is
+what makes a level one or the other. `Draw list levels of at least this many stars` thins a
+twenty-odd price list down to the ones the author marked as significant without removing anything.
+
+**A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here since
 everything in this script is a swing level.
 
-Pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged with the
-computed levels, or dropped for sitting a long way from the rest. They are data, not candidates,
-and they do not go through any of the ranking or distance filters above. The default is the TSLA
-plan already carried in `scalp-levels.pine`, copied verbatim; the parser round-trip is checked by
-`tools/replay-swing-plan.py`.
+Either way, pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged
+with the computed levels, or dropped for sitting a long way from the rest. They are data, not
+candidates, and they go through none of the ranking or distance filters above.
+
+**Computed levels stand down wherever something is pasted for that ticker** — the same rule as
+`useAuto` in Scalp Levels, so a number the script worked out is never mixed in among published
+ones. Trendlines are exempt, since no published list contains one.
+
+The defaults are the TSLA swing plan carried in `scalp-levels.pine`, copied verbatim, and the
+Wicked Stocks weekly support-and-resistance list for TSLA dated Fri 4 Dec 2026. The round trip of
+both is checked by `tools/replay-swing-plan.py`, down to the star counts and the note text.
+
+### Two sources on one ticker
+
+TSLA currently carries both, which is **39 horizontal lines**, with eight pairs sitting within a
+point of each other — 354 against 354.02, 428 against 428.14, 360 against 359.86. That is over the
+~20 the project notes call the readable limit, and it is the same pattern recorded for TSLA on
+1 Dec. Both are kept because a swing plan stays until it is replaced; the dashboard's `levels
+drawn` row flags the count, and thinning it is the reader's call, not the script's.
 
 ## Breaks
 

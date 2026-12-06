@@ -48,7 +48,11 @@ pivLen  = input.int(10, "Pivot strength (bars either side)", minval = 2, maxval 
 showPiv = input.bool(true, "Tag pivots HH / HL / LH / LL", group = GRP_SW, tooltip = "Higher-high, higher-low, lower-high, lower-low — read against the previous pivot of the same kind. The dashboard's trend row is nothing more than these two readings agreeing.")
 pivCol  = input.color(#9e9e9e, "Pivot tags", group = GRP_SW)
 
+const string M_MANUAL   = "Pasted only"
+const string M_FALLBACK = "Pasted, compute the rest"
+
 showLv  = input.bool(true, "Draw horizontal levels", group = GRP_LV)
+levelMode = input.string(M_FALLBACK, "Horizontal levels source", options = [M_MANUAL, M_FALLBACK], group = GRP_LV, tooltip = "Same rule as Scalp Levels: computed levels only ever fill in a ticker that has NOTHING pasted for it. Paste a support-and-resistance list for this symbol and the clustering stops drawing, so a number the script worked out is never mixed in among published ones.\n\nThere is deliberately no \"computed only\" option. Trendlines are unaffected either way -- no pasted list contains them.")
 lvTol   = input.float(0.5, "Cluster pivots within × ATR", minval = 0.05, step = 0.05, group = GRP_LV, tooltip = "Two pivots this close together are treated as the same level. In ATR rather than percent so one setting works on MU and on AAPL — a half-ATR band is the same thing to a trader on both, where 0.5% is not.\n\nIt is applied as a PERCENTAGE, scaled off ATR at the right edge, not as a flat number of points. On a chart that has re-rated — MU ran from 80 to over 1000 across two years — a flat half-ATR band is 31 points, which is a quarter of the price back when the stock was 114, and every pivot from that era merges into one cluster that then outranks everything near today's price. Scaling the band to each cluster's own price fixes that.\n\nToo tight and every swing becomes its own level; too loose and the whole range collapses into two. 0.5 ATR is a starting point, not a measured constant — unlike u in Scalp Levels, nothing has been fitted here.")
 lvMinT  = input.int(2, "Minimum pivots in a cluster", minval = 1, maxval = 10, group = GRP_LV, tooltip = "1 draws a line at every swing high and low, which is a lot of lines. 2 is the first setting that means anything: price turned there more than once.")
 lvMaxD  = input.float(8.0, "Ignore levels further than × ATR from price", minval = 1, step = 0.5, group = GRP_LV, tooltip = "A level eight average days' range away is not somewhere this swing reaches, and because only the strongest few levels are drawn, one that far out costs a nearer one its place. Old congestion is exactly where pivots pile up, so without this the ranking fills with history.")
@@ -67,9 +71,10 @@ markBrk = input.bool(true, "Mark closes through a trendline", group = GRP_TL, to
 resCol  = input.color(#ef5350, "Resistance", group = GRP_TL, inline = "tc")
 supCol  = input.color(#26a69a, "Support", group = GRP_TL, inline = "tc")
 
-planText  = input.text_area("^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337", "Swing plan", group = GRP_PL, tooltip = "One ticker per line, in the same format Scalp Levels uses:\n\n^TICKER: up levels | down levels\n\nThe ^ is optional here — everything in this script is a swing level. Prices are drawn exactly as pasted: never rounded, reordered, clustered or merged with the computed levels, and never dropped because they sit a long way from the rest.")
+planText  = input.text_area("^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337\n\n(Wicked Stocks weekly support and resistance for TSLA, read off the chart dated Fri Dec 4 2026,\n entered exactly as published. That chart also draws a line at 498.83 and marks 428.79 at a bar\n high. Neither appears in the list, and 428.79 is not the same number as the list's 428.14, so\n neither is entered here.)\nTSLA:\n453.40 *  session containment\n445.27 *  minor\n440.22 *  minor\n435.52 *  minor\n432.42 *  (1% above 428.14)\n428.14 ****  multi-week contain\n417.83 ****  multi-week contain\n410.65 *  minor\n407.46 *  minor\n404.11 *  intra-day containment\n397.45 *  minor\n394.22 *  minor\n388.02 *  session containment\n377.58 *  minor\n372.50 *  minor\n368.27 *  intra-day containment\n359.86 *  minor\n354.02 *  minor\n350.13 ***  wkly containment  DP", "Swing plan", group = GRP_PL, tooltip = "One ticker per line, in the same format Scalp Levels uses:\n\n^TICKER: up levels | down levels\n\nThe ^ is optional here — everything in this script is a swing level. Prices are drawn exactly as pasted: never rounded, reordered, clustered or merged with the computed levels, and never dropped because they sit a long way from the rest.")
 planMinTf = input.int(240, "Show the plan from this timeframe up (minutes)", minval = 1, group = GRP_PL, tooltip = "240 = 4h, matching Scalp Levels, where the same plan is hidden below this so a hundred-point swing structure stays off a 5m chart. The computed levels and trendlines on this script are built from the chart's own pivots and are meaningful at any timeframe, so they are not gated.")
-planCol   = input.color(#b39ddb, "Plan", group = GRP_PL)
+planCol   = input.color(#b39ddb, "Plan (^TICKER lines)", group = GRP_PL)
+srMinStars = input.int(1, "Draw list levels of at least this many stars", minval = 1, maxval = 5, group = GRP_PL, tooltip = "A published support-and-resistance list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA weekly list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\nNothing is edited or removed by this: it only changes what is drawn.")
 
 showDash = input.bool(true, "Show the dashboard", group = GRP_DB)
 dashPos  = input.string("Top right", "Position", options = ["Top right", "Middle right", "Bottom left"], group = GRP_DB)
@@ -219,25 +224,76 @@ parseSide(string s) =>
 var array<float> planUp = array.new<float>()
 var array<float> planDn = array.new<float>()
 
+// A published support-and-resistance list, pasted as it comes: one price per line, the author's
+// star rating, then their note. Strength is the star count -- a **** multi-week containment and a
+// * minor are not the same level and must not be drawn as though they were.
+var array<float>  srPx  = array.new<float>()
+var array<int>    srSt  = array.new<int>()
+var array<string> srTag = array.new<string>()
+
+hasDigit(string s) =>
+    str.contains(s, "0") or str.contains(s, "1") or str.contains(s, "2") or str.contains(s, "3") or str.contains(s, "4") or str.contains(s, "5") or str.contains(s, "6") or str.contains(s, "7") or str.contains(s, "8") or str.contains(s, "9")
+
 if barstate.isfirst
     string me = str.upper(syminfo.ticker)
+    bool inBlock = false
     for ln in str.split(planText, "\n")
-        string s  = str.replace_all(str.replace_all(ln, "^", ""), " ", "")
-        int    cp = str.pos(s, ":")
+        bool   handled = false
+        string bare = str.replace_all(ln, "^", "")
+        int    cp   = str.pos(bare, ":")
         if not na(cp) and cp > 0
-            string tk = str.upper(str.substring(s, 0, cp))
-            if tk == me
-                string body = str.substring(s, cp + 1)
-                int    bp   = str.pos(body, "|")
-                array<float> ups = parseSide(na(bp) ? body : str.substring(body, 0, bp))
-                array<float> dns = parseSide(na(bp) ? "" : str.substring(body, bp + 1))
-                for v in ups
-                    planUp.push(v)
-                for v in dns
-                    planDn.push(v)
+            string tk   = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
+            string body = str.substring(bare, cp + 1)
+            handled := true
+            if hasDigit(body)
+                // the one-line form, TICKER: a, b | c, d
+                inBlock := false
+                if tk == me
+                    string bs = str.replace_all(body, " ", "")
+                    int    bp = str.pos(bs, "|")
+                    array<float> ups = parseSide(na(bp) ? bs : str.substring(bs, 0, bp))
+                    array<float> dns = parseSide(na(bp) ? "" : str.substring(bs, bp + 1))
+                    for v in ups
+                        planUp.push(v)
+                    for v in dns
+                        planDn.push(v)
+            else
+                // a bare "TICKER:" opens a support-and-resistance block
+                inBlock := tk == me
+        // Inside a block: "453.40 *  session containment". Anything that does not parse -- the
+        // "Support and Resistance" heading, blank lines -- is skipped, so the panel can be pasted
+        // whole without tidying it first.
+        if not handled and inBlock
+            int sp = str.pos(ln, "*")
+            if not na(sp) and sp > 0
+                float v = str.tonumber(str.replace_all(str.substring(ln, 0, sp), " ", ""))
+                if not na(v)
+                    // Written so str.substring is reached only when k is in range: past the end
+                    // it is an index error, and Pine is not documented to short-circuit `and`.
+                    int    L  = str.length(ln)
+                    int    k  = sp
+                    string stars = ""
+                    while k < L
+                        if str.substring(ln, k, k + 1) != "*"
+                            break
+                        stars += "*"
+                        k += 1
+                    int st = str.length(stars)
+                    while k < L
+                        if str.substring(ln, k, k + 1) != " "
+                            break
+                        k += 1
+                    string lab = k < L ? str.substring(ln, k) : ""
+                    srPx.push(v)
+                    srSt.push(st)
+                    srTag.push(stars + (lab == "" ? "" : " " + lab))
 
 float tfMin  = timeframe.in_seconds(timeframe.period) / 60.0
 bool  planOn = tfMin >= planMinTf
+// The house rule, carried over from Scalp Levels: computed levels only fill in a ticker that has
+// nothing pasted for it. Trendlines are exempt -- no published list contains one.
+bool  hasPasted = srPx.size() > 0 or planUp.size() > 0 or planDn.size() > 0
+bool  useAuto   = showLv and levelMode == M_FALLBACK and not hasPasted
 
 // ───────────── Drawing (redrawn on the last bar only) ─────────────
 var array<line>  dLines = array.new<line>()
@@ -390,7 +446,7 @@ if barstate.islast
                 ord.set(i, ord.get(best))
                 ord.set(best, t)
 
-    if showLv and nC > 0
+    if useAuto and nC > 0
         for i = 0 to nC - 1
             if lvDrawn >= lvMax
                 break
@@ -450,6 +506,21 @@ if barstate.islast
     // Pasted lines run back far enough to read against real bars. A 21-bar stub beside computed
     // levels that reach back to the pivot that built them looks like a drawing error.
     int planX = math.max(0, bar_index - 150)
+
+    // Published support and resistance, exactly as listed. Weight follows the author's stars:
+    // width 1 to 3 and fading transparency, so a **** multi-week containment reads as the heavier
+    // line it is. Side follows price, because that is what makes a level support or resistance.
+    if planOn and srPx.size() > 0
+        for i = 0 to srPx.size() - 1
+            if srSt.get(i) >= srMinStars
+                float v  = srPx.get(i)
+                color c  = v >= close ? resCol : supCol
+                int   w  = math.min(srSt.get(i), 3)
+                int   tr = math.max(0, 60 - srSt.get(i) * 15)
+                addLine(planX, v, xr, v, color.new(c, tr), w, line.style_solid)
+                addTag(v, str.tostring(v, format.mintick) + "  " + srTag.get(i), c)
+                lvDrawn += 1
+
     if planOn
         for v in planUp
             addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
