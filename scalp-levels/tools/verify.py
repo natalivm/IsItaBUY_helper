@@ -3,7 +3,8 @@
 # rather than on the chart.
 import io, re, sys
 
-SRC = '/home/user/scalp-levels.pine'
+import os
+SRC = os.environ.get('SCALP_PINE', '/home/user/scalp-levels.pine')
 s = io.open(SRC, encoding='utf-8').read()
 
 # ---- pull the levelsText literal out of the input.text_area( "..." , "Pasted levels" ...) call
