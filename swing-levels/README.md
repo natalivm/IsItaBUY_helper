@@ -128,7 +128,7 @@ It replaced two proxies that both got this wrong:
 
 **Only the tickers in the plan: TSLA, MSFT, META, MU and SPCX as shipped.** On any other chart the
 script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
-dashboard says so in two rows: the ⓘ list, and `this chart  XYZ not in the plan`. A chart joins the
+dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
 moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
 
 The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
@@ -287,7 +287,6 @@ Thirteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
-| ⓘ | the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 | structure | up / down / range, from the HH-HL-LH-LL reading |
 | bias | the `bias` line from the paste, verbatim |
 | next up | price, distance, and every target it leads to |
@@ -298,6 +297,7 @@ Thirteen rows, answering where we are and what happens next either way.
 | resistance / support | the trendline's value now and its distance in ATR |
 | channel | width, in price and in ATR |
 | drawn | the crowding check, flagged past 20 |
+| ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
 

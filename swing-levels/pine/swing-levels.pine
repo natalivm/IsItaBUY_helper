@@ -86,7 +86,7 @@ trigCol   = input.color(#ffb300, "Trigger", group = GRP_HT)
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.")
 
-showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX.\n\nThe dashboard's top row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
+showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX.\n\nThe dashboard's bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
 dashSize = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
 dashW    = input.int(24, "Trim values to this many characters", minval = 12, maxval = 90, group = GRP_DB, tooltip = "A table in Pine grows to fit its widest cell, and a bias line from a report runs to a couple of sentences, so one row can push the dashboard across half the chart.\n\nNothing is lost to the trim: every value that gets shortened carries the whole text in its tooltip, so hovering the cell shows it in full.")
 keyStars = input.int(3, "Key pivots: levels of at least this many stars", minval = 1, maxval = 5, group = GRP_DB, tooltip = "Which levels get listed on the dashboard's key-pivots row -- the handful worth carrying in your head, rather than everything drawn.")
@@ -778,8 +778,9 @@ dRow(table tb, int r, string k, string v, color c) =>
 if showDash and barstate.islast
     table.set_position(dash, dashPosition(dashPos))
 
-    // Top row: the tickers this covers. The full note rides in the tooltip; the list itself is
-    // the visible text, so it reads without hovering, which a phone cannot do.
+    // Bottom row: the tickers this covers. The full note rides in the tooltip; the list itself is
+    // the visible text, so it reads without hovering, which a phone cannot do. It sits under
+    // whatever the board shows, row 12 on a covered chart and row 1 under the not-covered line.
     string tkList = ""
     string tkTip  = ""
     for t in planTks
@@ -789,11 +790,12 @@ if showDash and barstate.islast
     if planTks.size() > 0
         string other = onlyPlan ? "Any other chart stays blank until a TICKER: block for it is added to the Swing plan box." : "Only draw on tickers in the plan is off, so other charts get the computed swing structure."
         covNote := "Swing Levels covers " + tkTip + ".\n\n" + other
-    dash.cell(0, 0, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
-    dash.cell(1, 0, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
+    int infoR = active ? 12 : 1
+    dash.cell(0, infoR, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
+    dash.cell(1, infoR, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
     if not active
-        dRow(dash, 1, "this chart", str.upper(syminfo.ticker) + " not in the plan", #ffb300)
+        dRow(dash, 0, "this chart", str.upper(syminfo.ticker) + " not in the plan", #ffb300)
     else
         // Nearest trigger either side of price.
         float upP = na
@@ -818,23 +820,23 @@ if showDash and barstate.islast
                     keyTxt += (keyTxt == "" ? "" : "  ·  ") + str.tostring(srPx.get(i), format.mintick)
 
         color tCol = str.startswith(trendS, "up") ? supCol : str.startswith(trendS, "down") ? resCol : color.gray
-        dRow(dash, 1, "structure", trendS, tCol)
-        dRow(dash, 2, "bias", biasTxt == "" ? "—" : biasTxt, biasTxt == "" ? color.gray : trigCol)
+        dRow(dash, 0, "structure", trendS, tCol)
+        dRow(dash, 1, "bias", biasTxt == "" ? "—" : biasTxt, biasTxt == "" ? color.gray : trigCol)
 
         string upTxt = upI < 0 ? "—" : str.tostring(upP, format.mintick) + " → " + trigTargets(upP, false)
         string dnTxt = dnI < 0 ? "—" : str.tostring(dnP, format.mintick) + " → " + trigTargets(dnP, true)
-        dRow(dash, 3, "next up", upTxt, upI < 0 ? color.gray : supCol)
-        dRow(dash, 4, "next down", dnTxt, dnI < 0 ? color.gray : resCol)
+        dRow(dash, 2, "next up", upTxt, upI < 0 ? color.gray : supCol)
+        dRow(dash, 3, "next down", dnTxt, dnI < 0 ? color.gray : resCol)
 
         string sigTxt = lastSig == "" ? "none yet" : lastSig + "  " + str.tostring(bar_index - lastSigB) + "b"
-        dRow(dash, 5, "last signal", sigTxt, lastSig == "" ? color.gray : trigCol)
-        dRow(dash, 6, "key pivots", keyTxt == "" ? "—" : keyTxt, keyTxt == "" ? color.gray : color.white)
+        dRow(dash, 4, "last signal", sigTxt, lastSig == "" ? color.gray : trigCol)
+        dRow(dash, 5, "key pivots", keyTxt == "" ? "—" : keyTxt, keyTxt == "" ? color.gray : color.white)
 
-        dRow(dash, 7, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
-        dRow(dash, 8, "swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
+        dRow(dash, 6, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
+        dRow(dash, 7, "swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
         string rTxt = na(rNow) ? "none" : str.tostring(rNow, format.mintick) + "  " + str.tostring((rNow - close) / atrv, "#.0") + " ATR"
         string sTxt = na(sNow) ? "none" : str.tostring(sNow, format.mintick) + "  " + str.tostring((close - sNow) / atrv, "#.0") + " ATR"
-        dRow(dash, 9, "resistance", rTxt, na(rNow) ? color.gray : resCol)
-        dRow(dash, 10, "support", sTxt, na(sNow) ? color.gray : supCol)
-        dRow(dash, 11, "channel", na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "  " + str.tostring(chWidth / atrv, "#.0") + " ATR", color.white)
-        dRow(dash, 12, "drawn", str.tostring(lvDrawn) + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
+        dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
+        dRow(dash, 10, "channel", na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "  " + str.tostring(chWidth / atrv, "#.0") + " ATR", color.white)
+        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
