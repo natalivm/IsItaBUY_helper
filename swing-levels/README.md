@@ -247,10 +247,11 @@ a separate document nobody opens mid-session.
 
 **On the chart**, triggers draw dashed and heavier than anything else, labelled with their
 consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
-carrying the same thing, with the full sentence on hover. That marker is stacked, one piece per
-line — `▼ 139.83`, then `→ 104.83`, then `→ 98.11` — so it is a price wide rather than a sentence
-wide: on a 15m chart price crosses a weekly trigger again and again, and the one-line form ran each
-marker into the next until none could be read. The dashboard's `last signal` keeps the one line. On history this marks where each call
+with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
+`plotshape` does; hover it for `▼ 139.83 → 104.83 / 98.11` and each call's own sentence under that.
+On a 15m chart price crosses a weekly trigger again and again, and any text on the bar — first one
+line, then a stack — ran each marker into the next until none could be read. The dashboard's
+`last signal` row still shows the latest one in words. On history this marks where each call
 would have fired — it is the report's own sentence placed where its condition came true, not a
 prediction and not an entry.
 

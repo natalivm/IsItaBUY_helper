@@ -473,19 +473,19 @@ if showHint and rgPx.size() > 0 and not na(atrv)
             rgArm.set(i, 0.0)
             string arrow = dn ? "▼ " : "▲ "
             string txt   = arrow + str.tostring(tp, format.mintick) + "  →  " + trigTargets(tp, dn)
-            // On the chart the same text is stacked, a piece per line, so it is a price wide
-            // rather than a sentence wide. On a fast chart price crosses a weekly trigger again
-            // and again, and the one-line form ran each marker into the next until none could be
-            // read. The dashboard keeps the one-line form.
-            string stack = arrow + str.tostring(tp, format.mintick) + "\n→ " + str.replace_all(trigTargets(tp, dn), " / ", "\n→ ")
             lastSig  := txt
             lastSigB := bar_index
-            label.new(bar_index, dn ? low : high, stack,
+            // Only the arrow goes on the chart, against the candle the way a plotshape sits; the
+            // trigger, its targets and each call's own sentence are on hover. On a fast chart price
+            // crosses a weekly trigger again and again, and any text on the bar ran each marker
+            // into the next until none could be read. The dashboard's last-signal row keeps the text.
+            label.new(bar_index, dn ? low : high, dn ? "▼" : "▲",
+                 yloc      = dn ? yloc.belowbar : yloc.abovebar,
                  style     = dn ? label.style_label_up : label.style_label_down,
                  color     = NO_BG,
                  textcolor = dn ? resCol : supCol,
                  size      = txtSize(labSize),
-                 tooltip   = trigNotes(tp, dn))
+                 tooltip   = txt + "\n\n" + trigNotes(tp, dn))
         else if not armed and math.abs(close - tp) > atrv * hintRearm
             rgArm.set(i, 1.0)
 
