@@ -213,7 +213,7 @@ The defaults carry twelve tickers:
 | GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 | TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
-| PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 11, all unrated — no star panel came with them | 7 |
+| PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 | AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
@@ -221,7 +221,7 @@ The defaults carry twelve tickers:
 The round trip of all twelve is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 33,231 characters** with all twelve tickers, about four fifths of the 40,960-character
+**The default paste is 33,218 characters** with all twelve tickers, about four fifths of the 40,960-character
 string limit in TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves
 room for two or three more before the notes have to get shorter or old blocks retire.
 
@@ -289,12 +289,14 @@ rising channel bottom. Two things are entered as said and flagged:
   *high* of the week of 5 Oct; the highest weekly close is 209.05. The price is the one printed and
   spoken, so it stays.
 - **127.94** is said once: 109.02 "within a couple of months of closing back below 127.94". It is on
-  neither chart, and 147.94 is said everywhere else, so it may be a slip. The level and the call are
-  entered at 127.94 as said; if it is the slip, the call belongs on 147.94 and the 127.94 line goes.
+  neither chart, 147.94 is said everywhere else, and the same sentence sets up both downside targets
+  ("not only the mid to upper 120s … but ultimately 109.02") from the close below 147.94. It was
+  entered as said at first, then **read as a slip on 6 Dec, on request**: the call moved to 147.94 and
+  the 127.94 line was deleted. The call's note still says it was said as 127.94.
 
 The close above 184.45 carries three calls (207.52 and 209.58 by the end of December, and the low 200s
-within two to three weeks), so its line reads `184.45 ▲ → 207.52 (by 31 Dec) / 209.58 (by 31 Dec) /
-low-200s (2–3 wk)`. The low 200s is a zone in words, kept as `low-200s`.
+within two to three weeks), so its line reads `184.45 ▲ → 207.52 / 209.58 (by 31 Dec) / low-200s
+(2–3 wk)`, and the close below 147.94 reads `128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)`. The low 200s is a zone in words, kept as `low-200s`.
 
 **INTC's 84.75 comes from the chart, not the transcript.** The transcript reads "847838 subside
 Fibonacci"; the weekly chart prints `84.75 = 3/8`, so the level is 84.75, the 3/8 upside Fibonacci.
@@ -388,8 +390,9 @@ the target:
 | `@2027-01-31` | by that date | `by 31 Jan` |
 
 The time shows beside the target wherever the target does: the trigger's label, the arrow's
-tooltip, the dashboard (`104.83 / 98.11 (3–5 wk)`; where calls at one trigger give different times
-each target carries its own, `428.40 / 398.01 (1–3 wk) / 350.55`). Once the trigger **fires**, a
+tooltip, the dashboard (`104.83 / 98.11 (3–5 wk)`). Where calls at one trigger give different times,
+each time is said once after the run of targets that share it: `428.40 / 398.01 (1–3 wk) / 350.55`,
+`128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)`. Once the trigger **fires**, a
 dotted box goes on the target price across the window, joined to the bar that fired by a dotted
 line. It turns **green, marked hit,** when price trades through the target, and **gray, marked
 missed,** if the window closes first. Windows are calendar time, counted from the **close** of the
@@ -429,7 +432,7 @@ How each call's words became a tag, so any can be corrected:
 | PLTR > 184.45 → 207.52 / 209.58 | by the end of December or sooner | `@2026-12-31` |
 | PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
 | PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
-| PLTR < 127.94 → 109.02 | within a couple of months | `@2m` |
+| PLTR < 147.94 → 109.02 | within a couple of months (said as 127.94, read as a slip) | `@2m` |
 | INTC > 60.90 → 84.75 / 104.37 | three to five weeks would need more volatility; call it two to three months or sooner | `@2-3m` |
 | AVGO < 357.50 → 251.88 | in reach over the coming month or two | `@1-2m` |
 | AVGO > 357.50 → 394.16 / 404.37 | likely within another week, two at the most | `@2w` |

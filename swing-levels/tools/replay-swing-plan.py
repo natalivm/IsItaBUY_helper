@@ -258,16 +258,16 @@ def first_trig(rules, i):
     return not any(rules[j][0] == rules[i][0] and rules[j][1] == rules[i][1]
                    for j in range(i))
 def trig_targets(rules, px, dn):
-    """trigTargets in the Pine: where every call at the trigger gives the same time it is said
-    once at the end; where they differ each target carries its own."""
+    """trigTargets in the Pine: every target at the trigger in plan order, with a time said once
+    after the last of a run of targets that share it."""
     tstr = lambda tg: tg if isinstance(tg, str) else "%g" % tg
     at = [i for i, (tp, d, _, _) in enumerate(rules) if tp == px and d == dn]
-    labs = [rules.wins[i][3] for i in at]
-    same = all(l == labs[0] for l in labs)
-    parts = [tstr(rules[i][2]) if same or not rules.wins[i][3]
-             else "%s (%s)" % (tstr(rules[i][2]), rules.wins[i][3]) for i in at]
-    s = " / ".join(parts)
-    return s + " (%s)" % labs[0] if same and labs and labs[0] else s
+    out = []
+    for k, i in enumerate(at):
+        lab = rules.wins[i][3]
+        nxt = rules.wins[at[min(k + 1, len(at) - 1)]][3]
+        out.append(tstr(rules[i][2]) + (" (%s)" % lab if lab and (k == len(at) - 1 or nxt != lab) else ""))
+    return " / ".join(out)
 
 print("\ntrigger dedupe")
 drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(mrules) if first_trig(mrules, i)]
@@ -470,14 +470,18 @@ trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44],
 # said once ("closing back below 127.94") and is on neither chart: entered as said, flagged. The candles
 # agree with every horizontal: 209.58 the high of the week of 5 Oct (the highest weekly CLOSE is 209.05),
 # 207.52 the high of 3 Nov 2025, 184.45 the low of 12 Oct, 167.13 the high of 16 Nov.
-prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 127.94, 126.23, 109.02, 66.12, 63.40],
+prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 126.23, 109.02, 66.12, 63.40],
     [(147.94, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (184.45, False, "low-200s"),
-     (147.94, True, 128.87), (147.94, True, 126.23), (127.94, True, 109.02)],
-    4, "Held inside 167.13 to 184.45",
-    absent=(184.39, 176.82, 177.92, 3.85, 209.05),
-    collapse=(184.45, False, "207.52 (by 31 Dec) / 209.58 (by 31 Dec) / low-200s (2–3 wk)"))
-check("PLTR: the close below 147.94 names both ends of the 120s area once",
-      trig_targets(prules, 147.94, True) == "128.87 / 126.23 (2–3 wk)")
+     (147.94, True, 128.87), (147.94, True, 126.23), (147.94, True, 109.02)],
+    3, "Held inside 167.13 to 184.45",
+    absent=(184.39, 176.82, 177.92, 3.85, 209.05, 127.94),
+    collapse=(184.45, False, "207.52 / 209.58 (by 31 Dec) / low-200s (2–3 wk)"))
+# 127.94 was said once and read as a slip for 147.94 on 6 Dec, on request: the same sentence sets up
+# both downside targets from the close below 147.94. The trigger note keeps the record.
+check("PLTR: the close below 147.94 names the 120s area and 109.02, each time said once",
+      trig_targets(prules, 147.94, True) == "128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)")
+check("PLTR: the 109.02 call's note records the slip it was moved for",
+      any(tg == 109.02 and "127.94" in n for _, _, tg, n in prules))
 check("PLTR: the low 200s is kept as the words", sum(1 for _, _, tg, _ in prules if tg == "low-200s") == 2)
 import json as _json
 _pb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'PLTR_weekly.json'))
@@ -553,7 +557,8 @@ WINDOWS = {
     "AMZN":  {(281.94, False): "3–5 wk"},
     "TSM":   {(384.22, True, 318.48): "1–2 wk", (384.22, True, 290.82): "3–5 wk", (385.46, False): "1–2 mo"},
     "PLTR":  {(147.94, False): "1–2 mo", (184.45, False, 207.52): "by 31 Dec", (184.45, False, 209.58): "by 31 Dec",
-              (184.45, False, "low-200s"): "2–3 wk", (147.94, True): "2–3 wk", (127.94, True): "≤2 mo"},
+              (184.45, False, "low-200s"): "2–3 wk", (147.94, True, 128.87): "2–3 wk",
+              (147.94, True, 126.23): "2–3 wk", (147.94, True, 109.02): "≤2 mo"},
     "INTC":  {(60.90, False): "2–3 mo"},
     "AVGO":  {(357.50, True): "1–2 mo", (357.50, False): "≤2 wk", (289.96, True): "2–3 wk"},
     "AMD":   {(382.61, False): "1–2 wk", (514.29, False): "3–5 wk", (382.61, True): "3–5 wk"},
