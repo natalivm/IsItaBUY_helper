@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1008 lines</span><span>93.2 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1081 lines</span><span>97.2 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -178,7 +178,9 @@ winFrom   = input.time(timestamp(&quot;30 Nov 2026 00:00 -0500&quot;), &quot;Sta
 hintRearm = input.float(0.75, &quot;Re-arm a trigger after price moves away by × ATR&quot;, minval = 0, step = 0.25, group = GRP_HT, tooltip = &quot;Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels&#x27; rejection warnings.&quot;)
 trigCol   = input.color(#ffb300, &quot;Trigger&quot;, group = GRP_HT)
 
-labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB, tooltip = &quot;Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.&quot;)
+labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB, tooltip = &quot;Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.&quot;)
+labWrap  = input.int(50, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.&quot;)
+labLines = input.int(3, &quot;Lines per label, at most&quot;, minval = 1, maxval = 6, group = GRP_DB, tooltip = &quot;A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.&quot;)
 
 showDash = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB, tooltip = &quot;Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD.\n\nThe dashboard&#x27;s bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.&quot;)
 dashSize = input.string(&quot;Normal&quot;, &quot;Text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB)
@@ -706,15 +708,69 @@ addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =&gt;
 <span class="c">// apart, and with the gap it used, almost every label on a busy chart was staggered.</span>
 var array&lt;float&gt;  qPx  = array.new&lt;float&gt;()
 var array&lt;color&gt;  qCol = array.new&lt;color&gt;()
-var array&lt;string&gt; qTxt = array.new&lt;string&gt;()
+var array&lt;string&gt; qLead = array.new&lt;string&gt;()   // the price and the gap after it
+var array&lt;string&gt; qTxt  = array.new&lt;string&gt;()   // the words after that
 
 <span class="c">// The price is written here rather than by each caller, so every label leads with its number and</span>
 <span class="c">// that number is always the price of its own line. That is what lets a label nudged off its line</span>
 <span class="c">// still be matched to it.</span>
 addTag(float y, string suffix, color c) =&gt;
+    string body = lstrip(suffix)
     qPx.push(y)
     qCol.push(c)
-    qTxt.push(str.tostring(y, format.mintick) + suffix)
+    qLead.push(str.tostring(y, format.mintick) + str.substring(suffix, 0, str.length(suffix) - str.length(body)))
+    qTxt.push(body)
+
+<span class="c">// Breaks words into lines of at most w characters, at the spaces. A word longer than w gets a line</span>
+<span class="c">// to itself rather than being cut. Splitting on one space keeps a double space as an empty word,</span>
+<span class="c">// so the two-space gaps the labels use survive inside a line; at the start of a line they go.</span>
+wrapWords(array&lt;string&gt; ws, int w) =&gt;
+    array&lt;string&gt; out = array.new&lt;string&gt;()
+    string cur = &quot;&quot;
+    if ws.size() &gt; 0
+        for i = 0 to ws.size() - 1
+            string t = ws.get(i)
+            if cur == &quot;&quot;
+                cur := t
+            else if t != &quot;&quot; and str.length(cur) + 1 + str.length(t) &gt; w
+                out.push(cur)
+                cur := t
+            else
+                cur += &quot; &quot; + t
+    if cur != &quot;&quot;
+        out.push(cur)
+    out
+
+<span class="c">// A label&#x27;s text wrapped to about w characters a line, and how many lines it takes. A long note</span>
+<span class="c">// on one line ran most of the way across the chart. The price leads the first line and the lines</span>
+<span class="c">// under it are indented to start beneath the words after it. Pine cannot measure text, so the</span>
+<span class="c">// indent counts a digit as two spaces and anything else as one, which is close to the chart</span>
+<span class="c">// font&#x27;s proportions. A note that would need more than maxL lines at w is given longer lines</span>
+<span class="c">// until it fits in maxL, so no word is ever dropped to keep a label short.</span>
+wrapTag(string lead, string body, int w, int maxL) =&gt;
+    string txt = lead + body
+    int    nl  = 1
+    if w &gt; 0 and str.length(txt) &gt; w and body != &quot;&quot;
+        array&lt;string&gt; ws = str.split(body, &quot; &quot;)
+        int           wd = math.max(w - str.length(lead), 12)
+        array&lt;string&gt; ls = wrapWords(ws, wd)
+        int guard = 0
+        while ls.size() &gt; maxL and guard &lt; 60
+            wd    += 4
+            ls    := wrapWords(ws, wd)
+            guard += 1
+        string ind = &quot;&quot;
+        int    LL  = str.length(lead)
+        if LL &gt; 0
+            for i = 0 to LL - 1
+                ind += str.contains(&quot;0123456789&quot;, str.substring(lead, i, i + 1)) ? &quot;  &quot; : &quot; &quot;
+        nl  := ls.size()
+        txt := lead
+        if nl &gt; 0
+            for i = 0 to nl - 1
+                txt += (i == 0 ? &quot;&quot; : &quot;\n&quot; + ind) + ls.get(i)
+        nl := math.max(nl, 1)
+    [txt, nl]
 
 emitTags(int x, float row) =&gt;
     int nq = qPx.size()
@@ -732,44 +788,61 @@ emitTags(int x, float row) =&gt;
                     int tmp = oq.get(i)
                     oq.set(i, oq.get(best))
                     oq.set(best, tmp)
-<span class="c">        // Labels that would overlap form a group, stacked one row apart and centred on the</span>
-<span class="c">        // average of their prices. A group that grows into its neighbour absorbs it, and that</span>
-<span class="c">        // repeats until no two groups touch, so a dense run of levels becomes one evenly spaced</span>
-<span class="c">        // stack instead of labels printed over each other. Order never changes: a stack reads</span>
-<span class="c">        // top to bottom in the same order as its lines, and each label sits within a row or so</span>
-<span class="c">        // of its own line.</span>
-        array&lt;int&gt;   gN = array.new&lt;int&gt;()     // labels in each group, in price order
-        array&lt;float&gt; gS = array.new&lt;float&gt;()   // sum of their prices
+<span class="c">        // Each label is wrapped first, because how many lines it takes is how much room it needs.</span>
+        array&lt;string&gt; wt = array.new&lt;string&gt;()
+        array&lt;int&gt;    wh = array.new&lt;int&gt;()
         for i = 0 to nq - 1
+            [wtx, wln] = wrapTag(qLead.get(i), qTxt.get(i), labWrap, labLines)
+            wt.push(wtx)
+            wh.push(wln)
+<span class="c">        // Labels that would overlap form a group, stacked with each one taking as many rows as it</span>
+<span class="c">        // has lines, and placed so the labels sit as close to their own prices as the stack</span>
+<span class="c">        // allows: the least-squares fit, which for one-line labels is centring the stack on the</span>
+<span class="c">        // average of their prices. A group that grows into its neighbour absorbs it, and that</span>
+<span class="c">        // repeats until no two groups touch, so a dense run of levels becomes one stack instead</span>
+<span class="c">        // of labels printed over each other. Order never changes: a stack reads top to bottom in</span>
+<span class="c">        // the same order as its lines, and each label sits as near its own line as the room allows.</span>
+        array&lt;int&gt;   gN = array.new&lt;int&gt;()     // labels in each group, in price order
+        array&lt;int&gt;   gH = array.new&lt;int&gt;()     // rows they take together
+        array&lt;float&gt; gS = array.new&lt;float&gt;()   // sum of each one&#x27;s price plus its middle&#x27;s depth below the top
+        for i = 0 to nq - 1
+            int h = wh.get(oq.get(i))
             gN.push(1)
-            gS.push(qPx.get(oq.get(i)))
+            gH.push(h)
+            gS.push(qPx.get(oq.get(i)) + h * row / 2)
         bool merged = true
         while merged
             merged := false
             int ng = gN.size()
             if ng &gt; 1
                 for g = 0 to ng - 2
-                    float botA = gS.get(g) / gN.get(g) - (gN.get(g) - 1) * row / 2
-                    float topB = gS.get(g + 1) / gN.get(g + 1) + (gN.get(g + 1) - 1) * row / 2
-                    if botA - topB &lt; row
+                    float botA = gS.get(g) / gN.get(g) - gH.get(g) * row
+                    float topB = gS.get(g + 1) / gN.get(g + 1)
+                    if botA &lt; topB
+<span class="c">                        // The lower group&#x27;s labels move down by the upper group&#x27;s height.</span>
+                        gS.set(g, gS.get(g) + gS.get(g + 1) + gN.get(g + 1) * gH.get(g) * row)
                         gN.set(g, gN.get(g) + gN.get(g + 1))
-                        gS.set(g, gS.get(g) + gS.get(g + 1))
+                        gH.set(g, gH.get(g) + gH.get(g + 1))
                         gN.remove(g + 1)
+                        gH.remove(g + 1)
                         gS.remove(g + 1)
                         merged := true
                         break
         int k = 0
         if gN.size() &gt; 0
             for g = 0 to gN.size() - 1
-                int   n   = gN.get(g)
-                float top = gS.get(g) / n + (n - 1) * row / 2
+                int   n = gN.get(g)
+                float y = gS.get(g) / n     // the stack&#x27;s top edge
                 if n &gt; 0
                     for r = 0 to n - 1
                         int id = oq.get(k)
-                        dLabs.push(label.new(x, top - r * row, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize)))
+                        int h  = wh.get(id)
+                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left))
+                        y -= h * row
                         k += 1
     qPx.clear()
     qCol.clear()
+    qLead.clear()
     qTxt.clear()
 
 if barstate.islast
@@ -1107,7 +1180,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>600 lines</span><span>39.6 KB</span></p>
+    <p class="meta"><span>README.md</span><span>627 lines</span><span>41.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -1221,6 +1294,33 @@ stack reads top to bottom in the same order as its lines, and each label stays w
 of its own line. On TSLA&#x27;s 1h chart that moves six of 27 labels, each by under a point. On the
 daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
 spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
+
+**Long labels wrap onto two or three lines.** A note on one line ran most of the way across the
+chart. Now a label longer than `Wrap labels at` (default **50** characters) breaks at the spaces
+between words, with the price leading the first line and the lines under it indented to start
+beneath the words:
+
+```
+104.83  The August low, the all-time low of the
+             short-lived stock. The objective, and the
+             top of the 98.11 to 104.83 area
+```
+
+A note that would need more than `Lines per label, at most` (default **3**) is given longer lines
+instead, so no word is ever dropped to keep a label short; the longest note in the plan (234
+characters) reads on three lines of about 80. Labels of 50 characters or fewer, which is every
+trigger label and the S, R and × tags, stay on one line. Set the width to 0 to put everything back
+on one line. Pine cannot measure text, so the indent counts a digit as two spaces and anything
+else as one, which is close to the chart font&#x27;s proportions without being exact.
+
+The stack gives each label as many rows as it has lines, so a three-line label pushes the next one
+three rows down rather than one, and places the stack so labels sit as close to their own prices
+as the room allows (the least-squares fit, which for one-line labels is exactly the old centring
+on their average). The replay checks that the wrapping loses no word on any of the 110 labels the
+plan draws, that no stack prints a label over the next, and that with every label on one line the
+positions match the old stacking exactly. Wrapping does cost some distance on crowded charts: at a
+row of 1.2% of price the furthest label from its line goes from 0.7 rows to 2.3 on MU and from
+0.6 to 1.6 on MSFT, and stays put on TSLA, whose notes are mostly short.
 
 **The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
 22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
@@ -1711,7 +1811,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 4bca4fb1, 06 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 0c37f20d, 06 Dec 2026.</footer>
 </div>
 <script>
 {
