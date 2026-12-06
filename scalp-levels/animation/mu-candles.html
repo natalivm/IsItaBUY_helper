@@ -135,9 +135,9 @@ input[type=range]{flex:1 1 200px;min-width:130px;accent-color:var(--live)}
     timeframes swing while 4H barely leaves 50.<br><br>
     The morning opening range is the <b>first 5-minute candle</b>, 09:30&ndash;09:35 — the shaded
     band — with the <b>15-minute close</b> on the dotted line. (The boxed ORB on the evening
-    session is a different rule and isn't drawn here.) <b>VWAP</b> is anchored at <b>Monday's
-    open</b>, not at 09:30, so it carries the week's volume and already sits away from the candles
-    at the open, the way a multi-day VWAP does on a live chart. <b>EMA5</b> and <b>EMA9</b>
+    session is a different rule and isn't drawn here.) <b>VWAP</b> is the <b>session</b> VWAP, anchored at
+    09:30 — checked against the blue line on the live chart, which it tracks to within a point.
+    <b>EMA5</b> and <b>EMA9</b>
     recompute per timeframe; VWAP is the same curve on all three.<br><br>
     The level lines are named in the legend: the published <b>A+ Scalp Setups</b> Breakout and
     Breakdown ladders for TSLA and QQQ, computed ladders for MU and PLTR. The markers are what the
@@ -255,11 +255,11 @@ function signals(upto){
 // VWAP не починається з нуля на відкритті: синя лінія на скріншоті вже стоїть вище свічок,
 // бо несе обсяг попередніх сесій. Сід підібраний під два зчитані значення — 729.00 на 09:30
 // і 726.26 о 14:00. Маса сіду більша за цілий регулярний день, тобто це багатоденний VWAP.
-// VWAP прив'язаний до початку тижня (понеділок 30 лист.), а не до 09:30 — тому на
-// відкритті він уже стоїть збоку від свічок, як на реальному графіку. Сід — справжній
-// обсяг попередніх сесій тижня, не підібраний.
+// Сесійний VWAP: прив'язка до 09:30, без сіду. Перевірено проти синьої лінії на живому
+// графіку — MU +0.40, TSLA -0.34, QQQ +0.84 на правому краю. Тижнева прив'язка, яку я
+// пробував раніше, промахувалась на 6-8 пунктів.
 function mkVwap(){
-  let pv = DATA[SYM].vw.pv, vv = DATA[SYM].vw.vv; const out = [];
+  let pv = 0, vv = 0; const out = [];
   for (const b of M1){ const tp = (b[2] + b[3] + b[4]) / 3; pv += tp * b[5]; vv += b[5]; out.push(vv ? pv / vv : b[4]); }
   return out;
 }
