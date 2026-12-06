@@ -83,7 +83,8 @@ eight line slots came back empty, each because the only valid candidates were to
 
 ## The channel
 
-Each trendline's parallel, offset to the furthest pivot on the other side, drawn dotted. A
+Each trendline's parallel, offset to the furthest pivot on the other side, drawn dotted at
+`Parallel line width` (default **3**; it was 1 and faint enough to pass for a grid line). A
 descending trendline alone tells you where to sell; the channel tells you where that trade is
 finished. This is the half that usually gets left off a chart, and it is what the TSLA swing plan
 on file means by "daily and weekly descending channel".
@@ -122,6 +123,25 @@ It replaced two proxies that both got this wrong:
   labels were scattered across four columns 8 bars apart.
 - **ATR**, which Scalp Levels uses. It shrinks relative to the pane on slow charts, and on 4h
   that sent its swing labels 21 bars right for prices that were never touching on screen.
+
+## Which charts it draws on
+
+**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL and AMZN as shipped.** On any other chart the
+script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
+dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
+moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
+
+The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
+dashboard and what gets drawn cannot disagree. The list is the visible text rather than only a
+hover, because a phone cannot hover. A heading that happens to carry a colon is not a ticker: a
+name has to be at most 12 characters of letters, digits and `._!`.
+
+`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch. Off, every
+chart gets the computed swing structure, which is how the script behaved before 6 Dec.
+
+The note under the ⓘ of `Show the dashboard` in the settings lists the same tickers, but an input's
+tooltip has to be a constant, so it cannot read the box. **Add a ticker to the plan and add it
+there too**; `tools/replay-swing-plan.py` compares the two and fails until they match.
 
 ## Pasted levels
 
@@ -167,32 +187,67 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry four tickers:
+The defaults carry seven tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
-| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
-| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
+| SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
+| GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 
-The round trip of all four is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all seven is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 8,249 characters** with all four tickers, a fifth of the 40,960-character
+**The default paste is 16,716 characters** with all seven tickers, about two fifths of the 40,960-character
 string limit in TradingView's Pine documentation.
 
-**META's 327 is not entered.** The commentary names "327" as long-term support where the market
-can be bought, but no such price is printed on the chart, and the levels it does print near there
-are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
-drawn on a guess.
+**Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
+long-term support where the market can be bought, with no decimals and no matching print on the
+chart, so it goes in as `327`, a whole number, exactly as said. It was first held back as a
+possible mis-hearing and added on 6 Dec on request.
 
-**Two numbers on MU's chart are not levels either.** The yellow box reading 487.89 is the charting
-tool's cursor readout on the channel line, and the commentary's "725 and change" for last week's
-channel top is recalled from memory. The replay asserts neither was entered. MU's first call also
-carries a condition the script cannot express: 786.26 is "in reach especially if we open Monday
-above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the close above 720.69
-that already happened last week, with the open condition kept in its note.
+**MU carries two spoken numbers that are not on its chart.** 727.08 is last week's close, and 725 is
+the channel top as the commentary recalls it from memory: "725 and change". It is entered as `725`,
+the number said, and its note says it is not exact, so the true line sits a little above it. The
+yellow box reading 487.89 is the one number left out: it is the charting tool's cursor readout on
+the channel line, never spoken and not a published level, and the replay asserts it stays out.
+
+MU's first call also carries a condition the script cannot express: 786.26 is "in reach especially
+if we open Monday above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the
+close above 720.69 that already happened last week, with the open condition kept in its note.
+
+**SPCX is SpaceX.** The weekly chart prints 225.64 (the all-time high), 185.00 (that week's close),
+165.15 (an arrow at the rising channel's lower line, which the sell signal came below the week of
+October 26) and 104.83 (the August low, the all-time low). The commentary then moves to a second
+chart that was not shared, and its numbers go in as spoken: 139.83 and 141.87, a zone that can
+contain weekly buying; 98.11, the bottom of the 98.11 to 104.83 target three to five weeks out; and
+180.97, the low 180s expected by the end of January after a close above 141.87. 141.87, 185.00,
+225.64 and 104.83 each match a print in `public/bars/SPCX_*.json` to the cent.
+
+**One number is given two ways.** The descending channel top is spoken first as 139.83 and later as
+149.83, in the same breath as a close above 141.87 being "of course above" it. Only 139.83 fits
+that, and the "upper 130s, low 140s" zone, so 149.83 is probably a slip. Both are entered as said,
+and 149.83's note names the other; delete that line if it is the slip. The H, L and delta box at
+the top left of the chart is the charting tool's readout for the last bar and is not entered.
+
+**GOOGL is Alphabet's class A share**, the ticker on both charts. A GOOG (class C) chart does not
+match it and stays blank; the two trade a little apart, so the levels would not carry across
+anyway. The commentary's "lower 180s" is the three-year trend line the second chart prints as
+181.70, so the call below 252.48 targets that number rather than the words. 363.23 is printed and
+not discussed. 295.14 carries a call each way, sell below it for 252.48 and a close above it for
+335.55, so it draws two trigger lines at one price. The call above 335.55 names a zone, the 450s,
+entered as the word. The transcript garbles two numbers, an early "1 to be 248" (most likely 252.48)
+and "3355" for 335.55, which is also said in full; neither adds a level.
+
+**AMZN's 274.48 is the all-time high weekly close**, which the commentary names only as "the high
+settlement price"; the chart prints it and `public/bars/AMZN_weekly.json` agrees (week of 3 Aug).
+307.04 is printed on the second chart and not discussed. The transcript's "1184" and "30841" are
+211.84 and 308.41, both printed. The readout boxes at the top left of every chart are the tool's
+data for the last bar, and GOOGL's yellow box is its channel readout; none of them is entered.
 
 ## Trade hints — the report's own if-then calls
 
@@ -209,7 +264,11 @@ a separate document nobody opens mid-session.
 
 **On the chart**, triggers draw dashed and heavier than anything else, labelled with their
 consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
-carrying the same thing, with the full sentence on hover. On history this marks where each call
+with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
+`plotshape` does; hover it for `▼ 139.83 → 104.83 / 98.11` and each call's own sentence under that.
+On a 15m chart price crosses a weekly trigger again and again, and any text on the bar — first one
+line, then a stack — ran each marker into the next until none could be read. The dashboard's
+`last signal` row still shows the latest one in words. On history this marks where each call
 would have fired — it is the report's own sentence placed where its condition came true, not a
 prediction and not an entry.
 
@@ -241,7 +300,7 @@ lines at one price is just a thicker line.
 
 ## The dashboard
 
-Twelve rows, answering where we are and what happens next either way.
+Thirteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
@@ -255,6 +314,7 @@ Twelve rows, answering where we are and what happens next either way.
 | resistance / support | the trendline's value now and its distance in ATR |
 | channel | width, in price and in ATR |
 | drawn | the crowding check, flagged past 20 |
+| ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
 

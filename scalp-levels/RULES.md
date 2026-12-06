@@ -64,6 +64,8 @@ row is the cheap check. Past about 20 on a fast chart, say so.
 
 ## Model accuracy, measured 2 Dec over 14 real ladders
 
+**Read the section after this one before trusting any of it.** These are measurements of how close a fitted ladder lands. They are not evidence that the construction models anything, because it does not: the GOAT indicator reads volume clusters off the 1h chart.
+
 After the anchor offset went to 0, the computed up-trigger lands a **median 0.36 u** from the real
 one across every published ladder on record (25 Nov: SPY TSLA NVDA QQQ META MSFT PLTR NFLX AAPL;
 2 Dec: SPY TSLA NVDA QQQ AMD). Thirteen of fourteen are inside 0.5 u. That is roughly half the
@@ -83,3 +85,222 @@ Two things that audit established, worth not rediscovering:
 
 The trigger gap was left at 2.33 deliberately. The 14-ladder median is 2.20 and the difference moves
 a trigger by 0.065 u, which is inside the noise - not worth chasing a number that varies 1.20 to 4.79.
+
+## What GOAT actually does, and what that costs the model above
+
+**The GOAT indicator derives its levels from volume clusters on the 1h chart.** The owner said so
+on 6 Dec. Everything above that treats those levels as rungs of an arithmetic ladder — an anchor,
+`u = 0.165 x ATR`, a trigger gap, T1/T2/T3 multiples — is therefore a **fit to the output, not a
+model of the mechanism**. The accuracy figures stand as measurements; what they are not is evidence
+that the construction is right.
+
+This resolves three things the section above records as unexplained, and the cause is the same each
+time:
+
+- *"the trigger gap varies 1.20 to 4.79 and nothing observable predicts where a given day lands."*
+  There is no trigger gap. It is the distance between two volume clusters, set by where people
+  traded, not by ATR.
+- *"MSFT 25 Nov is the one bad miss at -2.68 u. Nothing observable predicted it. `u` was within 2%."*
+  A cluster was not where the model put it. Nothing observable could have been.
+- *"u/ATR drifts with the volatility regime."* `u` is not a parameter of anything. Cluster spacing
+  scales loosely with range, which is the whole reason ATR ever correlated.
+
+**Reproducing it from price data was tried on 6 Dec and failed. Do not redo this without better
+data.** Yahoo 1h bars, volume-by-price profile, peaks scored against MU's eight real levels and
+TSLA's four: best p = 0.021 on MU across 24 window/bin/count combinations, which does not survive
+24 tries, and TSLA's best was 0.416. A swing-pivot hypothesis failed the same null. MU's 760.01
+sits 0.01 from the 19 Nov 1h high and that is chance — with 117 candidate pivots in range the null
+expects a match that close, and it nearly got reported as proof. The likely reason is the data: the
+owner's chart reads "Indicative data / Get primary feed", and real volume is what that lacks.
+
+### Re-measured 6 Dec, over the seven complete real ladders on record
+
+SPY, TSLA, NVDA, QQQ for Fri 4 Dec (A+ message); MU and AMD for Thu 3 Dec; MU read 6 Dec. Both
+sides of each, so `u` is read twice per ladder.
+
+| | median | range |
+|---|---|---|
+| u / ATR14 | **0.1586** | 0.1443 – 0.1917 |
+| trigger gap, in u | **2.74** | 1.80 – 3.73 |
+| breakout trigger vs prior close, in ATR | −0.115 | −0.655 to +0.418 |
+
+Three corrections follow, all to claims made earlier the same day:
+
+- **Do not retune `autoUnit`.** Two ladders read 0.170 on 6 Dec and that was nearly taken as reason
+  to move the generator off 0.1569. Across all seven the median is **0.1586** and the spread is
+  33%; 0.170 is near the top of it. The generator's number is already within 1% of the median —
+  leave it. `Calibration` reads one ladder; it is not grounds for concluding the constant moved.
+- **`T2 = T1 + exactly 1 u` has an exception.** It is recorded as the one relationship with none,
+  and it is what `u` gets derived from when fitting a real ladder. Six of seven agree to 0.1% or
+  better. **NVDA on 4 Dec splits 15.8%** — 1.81 u bull side, 2.12 bear. A `u` read off one side of
+  one ladder can be wrong by that much.
+- **The trigger's placement carries no visible signal.** The model puts the breakout trigger a
+  constant `(gap/2) x unit` = 0.183 ATR above the anchor. Measured against the prior close the real
+  one spans **1.073 ATR**, median −0.115 — below the prior close as often as above. Part of that is
+  the overnight gap, which a pre-market anchor does capture and this test does not, so it is not a
+  direct refutation of the 0.36 u figure. MU on 6 Dec is not explained away that way: at −0.655 ATR
+  the whole ladder sits far from price, four bear levels at 607–645 where MU traded 24–27 Nov and
+  four bull levels at 686–760 where it traded in early December. That is where the volume is, and
+  it is not a ladder around anything.
+
+**What changes operationally: nothing.** A computed ladder was already a fallback that only fills a
+ticker with nothing pasted, already draws gray, and already reads "computed" on the dashboard. What
+changes is how much to claim for it. It is a plausible spread of levels near price, not a
+prediction of where the real ones will be, and on a day when price has left recent volume behind it
+will not be close. Paste the real levels.
+
+### Backtest, 6 Dec: can volume clusters make the computed ladder more precise?
+
+Asked after AMD on 4 Dec, where GOAT's 441.11 sat 0.24 under the 441.35 session low and price
+reversed +5.01 in that 15m bar, while our 443.63 held for an hour (lows 443.30, 443.40, 443.60)
+and then broke clean through. The observation is real. **It does not generalise, and volume is
+not the reason.**
+
+- **Volume density does not explain it.** 441.11 sits at the 43rd–68th percentile of
+  volume-at-price depending on window. Our 443.63 scores *higher*, 48th–85th. The level that
+  worked was at thinner volume than the one that failed.
+- **441.11 is within 0.01 of the 1 Dec 09:45 low (441.12)**, the opening-range low of the gap-up
+  day that began the move. That was the promising lead and it was tested, not assumed.
+
+Scored over **88 symbol-days** (AMD, MU, TSLA, NVDA, SPY, QQQ; one month of 15m bars), every
+scheme given exactly 8 levels built only from data before the day, measuring the median distance
+from each intraday turning point to the nearest level in ATR14:
+
+| scheme | median | beats random | p |
+|---|---|---|---|
+| **ATR ladder (ours)** | **0.0738** | **55/88 (62%)** | **0.025** |
+| prior day H/L/C | 0.1394 | 35/88 (40%) | 0.069 |
+| opening ranges | 0.1605 | 24/88 (27%) | <0.0001 *worse* |
+| volume peaks | 0.1758 | 27/82 (33%) | 0.0026 *worse* |
+
+**Both candidate replacements are significantly worse than random.** Snapping our levels to volume
+clusters, or to opening ranges, would make the ladder less precise, not more. The honest answer to
+"what is on volume that helps" is: nothing findable from this data.
+
+**And the ladder earns a defence it did not have.** This is the first positive evidence it does
+anything — best of the five, p = 0.025 — and it came from a test built to replace it. That does
+not resurrect the arithmetic as a *mechanism*; GOAT still reads volume clusters and the ladder is
+still a fit. It means the fit is a better bet than the obvious alternatives.
+
+**Do not retune the gap on this.** Variants scored gap 1.80 at 0.0690 against the current 2.33 at
+0.0738 and gap 2.74 at 0.0803. Three variants were tried, the spread between them is the same size
+as the random baseline's run-to-run noise (0.0957 to 0.1065 across two runs), and a narrower ladder
+mechanically sits closer to price — the metric rewards that whether or not the market does.
+
+*Method note: the first run of this backtest reported three schemes at a perfect 0.0000 median.
+That was timestamps being passed into `atr14` as highs, so every distance was divided by ~86400.
+A scheme scoring exactly zero is a bug, not a finding.*
+
+### Second backtest, 6 Dec: do the levels mark where price RESTS?
+
+Prompted by GOOGL on 4 Dec, where price consolidated around GOAT's 288.26 — true: 8 of the 27 15m
+bars contained it, 29.6% of the session, and the 12:00 bar opened on it to the cent. Our 287.43
+caught the same 8 bars, but **16.0M shares traded at GOAT's level against 6.0M at ours**, because
+the high-volume opening bars straddled 288.26 and not 287.43. That is a different question from
+the turning-point test above, so it was tested as one.
+
+Metric: share of the day's volume that traded in bars touching a level, averaged over 8 levels,
+128 symbol-days (AMD, MU, TSLA, NVDA, SPY, QQQ, GOOGL, META), every set built before the day.
+
+| scheme | mean | beats random | p |
+|---|---|---|---|
+| random (in the ladder's span) | 0.092 | — | — |
+| ATR ladder | 0.081 | 50/128 (39%) | 0.017 *worse* |
+| prior day H/L/C | 0.077 | 51/128 (40%) | 0.027 *worse* |
+| volume peaks near price | 0.053 | 37/108 (34%) | 0.0014 *worse* |
+| volume peaks, top 8 anywhere | 0.047 | 30/122 (25%) | <0.0001 *worse* |
+
+**Volume clusters lose on this metric too**, which is the one that should have suited them: they
+are derived from volume, so marking where volume goes is their home ground. Restricting them to
+clusters near price — closer to what GOAT would do for a scalp ladder — improves them from 25% to
+34% and they still lose. Two metrics, two losses. **Do not put volume clusters in the indicator.**
+
+**But read the table carefully: random wins it, and that is the metric failing, not random being
+clever.** Random levels drawn across the ladder's span land near the middle on average, and the
+middle is where price spends the day. The metric mostly measures "are your levels near price".
+
+**The one real finding is why the ATR ladder loses it.** The ladder leaves `2.33 u` empty between
+its triggers by construction and price rests in exactly that gap, so a scheme that puts levels
+there scores better on resting while scoring worse on turns. That is independent corroboration of
+the dead zone — found first on MU as 23.06 points with nothing drawn in them, and now as a measured
+deficit against random on 128 symbol-days. It is the argument for the centre line, arrived at from
+a completely different direction.
+
+**What the two backtests leave standing:** the ladder marks *turns* better than anything else tried
+(p = 0.025) and marks *rest* worse than nothing at all. Those are consistent — it is a ladder of
+triggers, and a trigger is where price turns, not where it sits. GOAT's levels do the other job.
+Neither test says GOAT's levels are better; the turning-point test had them at median 0.49 u against
+our 0.62 u over six published ladders, with neither beating its own null.
+
+### Seven attempts to improve the generation, 6 Dec. None worked.
+
+Logged so the same ground is not covered again. Metric A is distance from an intraday turning
+point to the nearest level; metric B is volume-weighted time at price. Both out of sample.
+
+| attempt | result |
+|---|---|
+| volume clusters as levels, metric A | 27% vs random, p<0.0001 **worse** |
+| volume clusters, metric B (their home ground) | 25%, p<0.0001 **worse**; 34% near price, p=0.0014 |
+| opening ranges of recent days | 27%, p<0.0001 **worse** |
+| prior day H/L/C | 40%, p=0.069 worse |
+| trigger gap 1.80 / 2.74 vs 2.33 | inside the random baseline's run-to-run noise |
+| `autoUnit` 0.1586 / 0.170 vs 0.1569 | inside a 33% spread; 0.170 was two cherry-picked ladders |
+| anchor x ATR length, 9 combinations | train winner **failed the holdout** |
+
+**The parameter sweep is the one worth reading.** Three anchors (prior close, prior mid (H+L)/2,
+prior typical (H+L+C)/3) by three ATR lengths (7, 14, 21), chosen on AMD/MU/TSLA/NVDA and reported
+on SPY/QQQ/GOOGL/META. On train, typical price with ATR14 beat the current prior close with ATR14,
+0.0689 against 0.0748 — an 8% gain, third place for the incumbent out of nine. On the holdout it
+**reversed**: 0.0853 against 0.0758, 12.5% worse, better on 29 of 57 days, p = 1.000.
+
+Swept without a holdout that would have shipped as an 8% improvement. It is the clearest example
+in this file of why a table is not a finding, and it belongs beside the "n is 23" section in the
+main CLAUDE.md, which says the same thing about the detector's tuning.
+
+**So the generator is unchanged and that is the result, not a failure to find one.** Seven
+attempts, zero improvements, and the incumbent settings survived a sweep built to beat them. The
+only shipped change of the day is the centre line, which draws a level rather than generating one.
+
+### The arrows disagree, and what that exposed (6 Dec)
+
+AMZN for 7 Dec. GOAT draws **down** at 256.00 where we draw **up** at 256.28 - 0.28 apart,
+opposite glyphs. Not an arrow bug: that price is GOAT's breakdown trigger and our breakout
+trigger, because the ladders are centred 2.9 apart (GOAT 257.43, ours 254.52, which is Friday's
+close). GOAT's u is 1.755, confirmed on both sides at 1.76 and 1.75; ours is 1.51, **14% low**.
+
+**The consequence is not cosmetic.** Price at 254.42 sat *below* GOAT's bear trigger - breakdown
+already in play - and inside our dead zone with nothing triggered. Two opposite readings of the
+same chart, and nothing on our chart said which one we were giving.
+
+Our glyph comes from which array a level is in, so the bull trigger draws up whether price is
+above it or far below. **Added: a `ladder state` row** reading *breakout in play* / *breakdown in
+play* / *between triggers*, with how far across the gap price sits. Derived from the two triggers,
+touching no level. It is the third thing the dead zone has forced into the dashboard, after the
+centre line and the resting-metric deficit.
+
+### u/ATR, corrected tally - the median moved when two readings were added
+
+Earlier the same day this file recorded a median of **0.1586 over seven ladders** and a
+recommendation not to retune. Adding TSLA and AMZN read on 6 Dec makes it nine:
+
+| ticker | date | u/ATR |
+|---|---|---|
+| TSLA | 4 Dec | 0.1443 |
+| SPY | 4 Dec | 0.1476 |
+| QQQ | 4 Dec | 0.1511 |
+| MU | 3 Dec | 0.1586 |
+| TSLA | 6 Dec | 0.1703 |
+| MU | 6 Dec | 0.1712 |
+| NVDA | 4 Dec | 0.1729 |
+| AMZN | 6 Dec | 0.1782 |
+| AMD | 3 Dec | 0.1917 |
+
+**Median 0.1703, range 0.1443-0.1917.** The seven-ladder figure was not wrong, it was smaller - and
+the correction matters because the generator's 0.1569 now sits about 8% *below* the nine-reading
+median rather than on top of it.
+
+**Still do not retune, and the reason is not the median.** The readings cluster by date: 4 Dec's
+four are the lowest four (median 0.1494), 3 and 6 Dec's five the highest (0.1712). That is a few
+days of regime, not a constant measured wrong. The holdout sweep the same day showed parameter
+changes chosen on one sample reversing on another. Monday's real ladders are the proper batch.
+**If they also read high, that is three dates running and the number should move.**

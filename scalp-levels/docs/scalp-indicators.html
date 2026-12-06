@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1276 lines</span><span>83.0 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1315 lines</span><span>86.6 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -144,7 +144,7 @@ alertCross = input.bool(true, &quot;alert() when a bar closes across a level&quo
 
 autoBullCol = input.color(#b0bec5, &quot;Computed ▲&quot;, group = GRP_AU, inline = &quot;ac&quot;)
 autoBearCol = input.color(#78909c, &quot;Computed ▼&quot;, group = GRP_AU, inline = &quot;ac&quot;, tooltip = &quot;Computed levels are drawn in gray so they are never mistaken for the pasted ones. They appear only for a ticker with nothing pasted for it.&quot;)
-autoUnit   = input.float(0.165, &quot;× this = u&quot;, minval = 0.001, step = 0.005, group = GRP_AU, inline = &quot;u&quot;, tooltip = &quot;Every level is a multiple of one base unit u, and this sets its size.\n\nMeasured, not guessed: ten of the 23 Oct ladders were matched against real daily ATR(14) from the bar data in the isitabuy_helper repo, using the ATR as of the previous close since the levels are published pre-market. u / ATR came out at a median of 0.1496, range 0.138 to 0.158 — every ticker within 8% of the median.\n\nThat tightness is the finding: u really is a fixed multiple of ATR, the same multiple for SPY and for MU, so one setting works everywhere and no per-ticker tuning is needed.&quot;)
+autoUnit   = input.float(0.165, &quot;× this = u&quot;, minval = 0.001, step = 0.005, group = GRP_AU, inline = &quot;u&quot;, tooltip = &quot;Every level is a multiple of one base unit u, and this sets its size.\n\nMeasured, not guessed: ten of the 23 Oct ladders were matched against real daily ATR(14) from the bar data in the isitabuy_helper repo, using the ATR as of the previous close since the levels are published pre-market. u / ATR came out at a median of 0.1496, range 0.138 to 0.158 — every ticker within 8% of the median.\n\nThat tightness did NOT hold. Re-measured 6 Dec 2026 over seven complete ladders (SPY, TSLA, NVDA, QQQ for 4 Dec; MU, AMD for 3 Dec; MU read 6 Dec), u / ATR has a median of 0.1586 and a range of 0.1443 to 0.1917 - a 33% spread, not 8%.\n\nThe reason is that u is not a parameter of anything. The GOAT indicator reads its levels off volume clusters on the 1h chart, so the spacing between them is set by where people traded; it scales loosely with range, which is why ATR correlates at all. This input is a fallback that puts plausible levels near price, not a prediction of the real ones.\n\n0.165 is left alone deliberately: the seven-ladder median is 0.1586 and chasing a number that spans 33% is not worth it.&quot;)
 autoTrigGap = input.float(2.3, &quot;Trigger gap = u ×&quot;, minval = 0.1, step = 0.1, group = GRP_AU, tooltip = &quot;Distance between the Breakout and Breakdown triggers, split evenly around the anchor. Median 2.32 across 22 real ladders, but the range is 0.97 to 3.96 and nothing observable predicts where in that range a given day lands — on 3 Nov alone, META came in at 1.96 u while AMD was 3.35 and MU 3.55.\n\nThis is the weakest part of the computed ladder and the reason its triggers can be a long way out. The rung spacing is sound; the placement of the pair is a median, not a prediction.&quot;)
 autoT1     = input.float(1.2, &quot;T1 = trigger + u ×&quot;, step = 0.1, group = GRP_AU, tooltip = &quot;Median 1.22 on the bull ladders and 1.09 on the bear ladders across the nine 23 Oct ladders, range 0.85-1.97. T2 always sits exactly one more u past T1, and that part is not a guess: the T1→T2 gap matched to the cent on both sides of all nine.&quot;)
 autoT3     = input.float(4.2, &quot;T3: up + u ×&quot;, step = 0.1, group = GRP_AU, inline = &quot;t3&quot;)
@@ -377,13 +377,33 @@ bool useSetups = setups.size() &gt; 0
 bool hasManual = manBull.size() + manBear.size() &gt; 0 or useSetups
 
 <span class="c">// ───────────── Auto levels ─────────────</span>
+<span class="c">// WHAT THIS IS. The GOAT indicator derives its levels from volume clusters on the 1h chart (the</span>
+<span class="c">// owner, 6 Dec 2026). Everything below fits an arithmetic ladder to that output - an anchor, u as</span>
+<span class="c">// a multiple of ATR, a trigger gap, T1/T2/T3 multiples - so it models the numbers, not the</span>
+<span class="c">// mechanism. It fills a ticker with nothing pasted and draws gray for exactly that reason.</span>
+<span class="c">// Reproducing the clusters from Yahoo 1h volume was tried on 6 Dec and failed against a null,</span>
+<span class="c">// and USING volume clusters as levels was then backtested twice and lost both times. Against</span>
+<span class="c">// intraday turning points over 88 symbol-days they beat random on 27% (p&lt;0.0001 the wrong way);</span>
+<span class="c">// against volume-weighted time at price over 128 they beat random on 25%, and 34% when</span>
+<span class="c">// restricted to clusters near price. Do not add them here; see RULES.md before trying again.</span>
+<span class="c">// What those tests did support: this ladder is the best of the five schemes tried for marking</span>
+<span class="c">// turning points (55/88 against random, p=0.025), and it is at or below random for marking</span>
+<span class="c">// where price RESTS - because it leaves 2.33 u empty between the triggers and that empty middle</span>
+<span class="c">// is where price spends the session. That is the dead zone the centre line exists for.</span>
+<span class="c">// On a day when price has left recent volume behind, this</span>
+<span class="c">// ladder will not be close - MU&#x27;s real breakout trigger on 6 Dec sat 0.655 ATR BELOW the prior</span>
+<span class="c">// close, where this model puts it a constant 0.183 ATR above the anchor.</span>
 <span class="c">// Calibrated on eleven complete ladders from 23 Oct (SPY, TSLA, NVDA, QQQ, META, MU, PLTR, AMD,</span>
 <span class="c">// MSFT, NFLX, AAPL) — four from the A+ message, the rest read off the indicator. What held:</span>
 <span class="c">//   · one base unit u per ticker-day, shared by both ladders. The T1→T2 gap was identical up and</span>
 <span class="c">//     down to the cent on ten of eleven; only AAPL differed (1.08 up against 0.92 down). It holds</span>
 <span class="c">//     even where a ladder is displaced: SPY&#x27;s bear T1 sits 8.96 u below its trigger and the</span>
 <span class="c">//     spacing beyond it is still exactly 1 u.</span>
-<span class="c">//   · T2 is always exactly one more u past T1 — the one relationship with no exceptions</span>
+<span class="c">//   · T2 is one more u past T1. This was recorded as the one relationship with no exceptions and</span>
+<span class="c">//     that is now known to be wrong: NVDA on 4 Dec 2026 split 15.8%, 1.81 u up against 2.12 down,</span>
+<span class="c">//     and AAPL on 23 Oct split 1.08 against 0.92 as the note above already says. Six of the seven</span>
+<span class="c">//     ladders re-measured on 6 Dec agree to 0.1%, so it is a good rule and not a law - a u read</span>
+<span class="c">//     off one side of one ladder can be out by 15%.</span>
 <span class="c">//   · T1 sits a median 1.24 u past its trigger (bull) and 1.09 u (bear), range 0.75-8.96</span>
 <span class="c">//   · T3 is the weak one: median 4.21 u up, 5.79 u down, range 3.66-19.51. A structural level</span>
 <span class="c">//     rather than a multiple, which is why the two sides get separate inputs.</span>
@@ -1330,6 +1350,25 @@ if showDash and barstate.islast
         float ctrU = na(ladderU) ? uNow : ladderU
         float cOff = na(ctrU) or ctrU == 0 ? na : (close - ladderCtr) / ctrU
         dRow(dash, r, &quot;ladder centre&quot;, str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? &quot;&quot; : &quot;price &quot; + (cOff &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(cOff, &quot;#.##&quot;) + &quot; u off it&quot;)
+        r += 1
+
+<span class="c">    // Which state the ladder says price is in. The arrows cannot say this: a level gets its glyph</span>
+<span class="c">    // from which array it is in, so the bull trigger draws up whether price is above it or far</span>
+<span class="c">    // below. GOAT&#x27;s arrows encode the state instead, and the two disagree in public - on AMZN for</span>
+<span class="c">    // 7 Dec 2026 its bear trigger is 256.00 and ours the bull trigger at 256.28, 0.28 apart and</span>
+<span class="c">    // pointing opposite ways, because the ladders are centred 2.9 apart. Price at 254.42 was below</span>
+<span class="c">    // GOAT&#x27;s breakdown trigger and inside our dead zone: breakdown in play against nothing</span>
+<span class="c">    // triggered. Reading it off the chart means comparing price with two numbers by eye, so it</span>
+<span class="c">    // goes in the dashboard where the other derived facts are.</span>
+    if not na(ladderCtr) and bulls.size() &gt; 0 and bears.size() &gt; 0
+        float utrig = bulls.get(0)
+        float dtrig = bears.get(0)
+        bool  upOn  = close &gt; utrig
+        bool  dnOn  = close &lt; dtrig
+        string stTx = upOn ? &quot;breakout in play&quot; : dnOn ? &quot;breakdown in play&quot; : &quot;between triggers&quot;
+        color  stCo = upOn ? bullColor : dnOn ? bearColor : color.new(color.white, 35)
+        string stNo = upOn or dnOn or utrig &lt;= dtrig ? &quot;&quot; : str.tostring(100 * (close - dtrig) / (utrig - dtrig), &quot;#&quot;) + &quot;% across the gap&quot;
+        dRow(dash, r, &quot;ladder state&quot;, stTx, stCo, stNo)
         r += 1
 
     int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0

@@ -161,7 +161,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -248,15 +248,15 @@ print("\nMETA: level block")
 eups, edns, esr, erules, ebias = parse(plan, "META")
 for v, st, tag in esr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61]
-check("6 levels parsed", len(esr) == 6)
-check("all six prices present, in the order on the chart", [v for v, _, _ in esr] == META_WANT)
+META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327]
+check("7 levels parsed", len(esr) == 7)
+check("all seven prices present, highest first", [v for v, _, _ in esr] == META_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in esr))
 check("every level kept its label", all(tag for _, _, tag in esr))
-check("327 was not entered, not being printed on the chart",
-      all(abs(v - 327) > 1 for v, _, _ in esr) and all(tp != 327 for tp, _, _, _ in erules))
+check("327 entered as spoken, a whole number, unrated, with its note",
+      [(v, st) for v, st, tag in esr if v == 327 and "long-term support" in tag] == [(327, 0)])
 check("no ^META one-line form leaked in", eups == [] and edns == [])
 
 print("\nMETA: if-then rules")
@@ -280,22 +280,25 @@ check("509.77 draws once and names both targets",
 check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
 
 # --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
-# Unrated like MSFT and META. Two numbers on or around the chart must NOT appear: 487.89, the
-# charting tool's cursor readout in the yellow box, and "725 and change", recalled from memory.
+# Unrated like MSFT and META. 487.89, the charting tool's cursor readout in the yellow box, must NOT
+# appear: it is not in the commentary. 727.08 (last week's close) and 725 (the channel top, "725 and
+# change", recalled from memory) are spoken, so they are entered exactly as said.
 print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(plan, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MU_WANT = [1255.00, 996.38, 786.26, 720.69, 691.75, 538.38, 311.49]
-check("7 levels parsed", len(usr) == 7)
-check("all seven prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
+MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49]
+check("9 levels parsed", len(usr) == 9)
+check("all nine prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
 check("every level kept its label", all(tag for _, _, tag in usr))
-check("487.89 (cursor readout) and 725 (from memory) were not entered",
-      all(round(v) not in (488, 725) for v, _, _ in usr)
-      and all(round(x) not in (488, 725) for tp, _, tg, _ in urules for x in (tp, tg)))
+check("487.89 (cursor readout, not in the commentary) was not entered",
+      all(round(v) != 488 for v, _, _ in usr)
+      and all(round(x) != 488 for tp, _, tg, _ in urules for x in (tp, tg)))
+check("725 entered as said, its note saying it is from memory and not exact",
+      [st for v, st, tag in usr if v == 725 and "725 and change" in tag] == [0])
 check("no ^MU one-line form leaked in", uups == [] and udns == [])
 
 print("\nMU: if-then rules")
@@ -312,6 +315,129 @@ check("bias captured", ubias.startswith("Tested channel support"))
 print("    bias: " + ubias)
 udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
 check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
+
+# --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
+# The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.
+# It gives the descending channel top twice, as 139.83 and then 149.83: both are entered as said.
+# The H/L/delta box at the top left of the chart is the tool's readout for the last bar: not levels.
+# Checked against public/bars/: 141.87 is the week of 23 Nov high, 185.00 the week of 15 Jun close.
+print("\nSPCX: level block")
+xups, xdns, xsr, xrules, xbias = parse(plan, "SPCX")
+for v, st, tag in xsr:
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11]
+check("9 levels parsed", len(xsr) == 9)
+check("all nine prices present, highest first", [v for v, _, _ in xsr] == SPCX_WANT)
+check("every price has 2 decimals preserved",
+      all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in xsr))
+check("not one level was given a star rating", all(st == 0 for _, st, _ in xsr))
+check("every level kept its label", all(tag for _, _, tag in xsr))
+check("both spoken channel tops are in, 149.83 noted as the second telling",
+      [v for v, _, tag in xsr if v == 149.83 and "139.83" in tag] == [149.83])
+check("the chart's data readout (137.68, 130.69, 132.01, 6.73) was not entered",
+      all(x not in (137.68, 130.69, 132.01, 6.73) for v, _, _ in xsr for x in (v,))
+      and all(x not in (137.68, 130.69, 132.01, 6.73) for tp, _, tg, _ in xrules for x in (tp, tg)))
+check("no ^SPCX one-line form leaked in", xups == [] and xdns == [])
+
+print("\nSPCX: if-then rules")
+for tp, dn, tg, note in xrules:
+    print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+check("4 rules parsed", len(xrules) == 4)
+check("3 down and 1 up", sum(1 for _, d, _, _ in xrules if d) == 3)
+check("every rule's note survives", all(n for _, _, _, n in xrules))
+for a, b, c in ((165.15, True, 104.83), (139.83, True, 104.83),
+                (139.83, True, 98.11), (141.87, False, 180.97)):
+    check("%s %s leads to %s" % ("<" if b else ">", a, c),
+          (a, b, c) in [(x, y, z) for x, y, z, _ in xrules])
+check("bias captured", xbias.startswith("Sell signal since the week of October 26"))
+print("    bias: " + xbias)
+xdrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(xrules) if first_trig(xrules, i)]
+check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
+check("139.83 draws once and names both ends of the target area",
+      trig_targets(xrules, 139.83, True) == "104.83 / 98.11")
+
+def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collapse=None):
+    print("\n%s: level block" % tk)
+    ups, dns, sr, rules, bias = parse(plan, tk)
+    for v, st, tag in sr:
+        print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+    check("%d levels parsed" % len(want), len(sr) == len(want))
+    check("every price present, highest first", [v for v, _, _ in sr] == want)
+    check("every price has 2 decimals preserved",
+          all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in sr))
+    check("not one level was given a star rating", all(st == 0 for _, st, _ in sr))
+    check("every level kept its label", all(tag for _, _, tag in sr))
+    check("no ^%s one-line form leaked in" % tk, ups == [] and dns == [])
+    if absent:
+        check("not entered: %s" % ", ".join(str(a) for a in absent),
+              all(x not in absent for v, _, _ in sr for x in (v,))
+              and all(x not in absent for tp, _, tg, _ in rules for x in (tp, tg)))
+    print("\n%s: if-then rules" % tk)
+    for tp, dn, tg, note in rules:
+        print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+    check("%d rules parsed" % len(rules_want), len(rules) == len(rules_want))
+    check("every rule's note survives", all(n for _, _, _, n in rules))
+    for a, b, c in rules_want:
+        check("%s %s leads to %s" % ("<" if b else ">", a, c),
+              (a, b, c) in [(x, y, z) for x, y, z, _ in rules])
+    check("bias captured", bias.startswith(bias_start))
+    print("    bias: " + bias)
+    drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(rules) if first_trig(rules, i)]
+    check("%d rules draw as %d triggers" % (len(rules), drawn_n), len(drawn) == drawn_n)
+    if collapse:
+        px, dn, txt = collapse
+        check("%s draws once and names %s" % (px, txt), trig_targets(rules, px, dn) == txt)
+    return rules
+
+# --- GOOGL, added 6 Dec from two weekly charts and the commentary read over them ---
+# The charts print 363.23 and 181.70, the commentary's lower 180s. The yellow box on the first chart
+# (286.36, 287.61) is the tool's channel readout and the top-left box (294.42, 283.34, 285.39, 6.32)
+# its data for the last bar: neither is a level. 295.14 carries a call each way, and the call above
+# 335.55 names a zone in words.
+grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70],
+    [(295.14, True, 252.48), (295.14, False, 335.55), (252.48, True, 181.70), (335.55, False, "450s")],
+    4, "Sell signal since the week of October 19",
+    absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355))
+check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isinstance(tg, str)] == ["450s"])
+
+# --- AMZN, added 6 Dec from two weekly charts and the commentary read over them ---
+# 274.48 is the all-time high weekly close the commentary names without a number; public/bars/
+# agrees. 307.04 is printed on the second chart and not discussed. The transcript's 1184 and 30841
+# are 211.84 and 308.41, both printed on the charts.
+ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
+    [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41)],
+    2, "Tested the channel bottom a couple of weeks ago",
+    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
+
+# --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
+# planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
+# ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
+# constant string and cannot read the box, so it is checked here against the box instead: add a
+# ticker to the plan without adding it there and this fails.
+print("\ncoverage")
+def plan_tickers(text):
+    out = []
+    for ln in text.split("\n"):
+        bare = ln.replace("^", "")
+        cp = bare.find(":")
+        if cp > 0:
+            tk = bare[:cp].replace(" ", "").upper()
+            if 0 < len(tk) <= 12 and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._!" for c in tk) \
+                    and tk not in out:
+                out.append(tk)
+    return out
+tks = plan_tickers(plan)
+print("    plan covers: " + ", ".join(tks))
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN"])
+mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
+check("the settings note lists the same tickers, in the same order",
+      bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
+check("a heading with a colon is not taken for a ticker",
+      plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
+for gate, n in (("if showPiv and active", 2), ("if showTl and active and", 1),
+                ("useAuto   = showLv and active and", 1), ("if not active", 1)):
+    check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
