@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1296 lines</span><span>85.2 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1315 lines</span><span>86.6 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -1350,6 +1350,25 @@ if showDash and barstate.islast
         float ctrU = na(ladderU) ? uNow : ladderU
         float cOff = na(ctrU) or ctrU == 0 ? na : (close - ladderCtr) / ctrU
         dRow(dash, r, &quot;ladder centre&quot;, str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? &quot;&quot; : &quot;price &quot; + (cOff &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(cOff, &quot;#.##&quot;) + &quot; u off it&quot;)
+        r += 1
+
+<span class="c">    // Which state the ladder says price is in. The arrows cannot say this: a level gets its glyph</span>
+<span class="c">    // from which array it is in, so the bull trigger draws up whether price is above it or far</span>
+<span class="c">    // below. GOAT&#x27;s arrows encode the state instead, and the two disagree in public - on AMZN for</span>
+<span class="c">    // 7 Dec 2026 its bear trigger is 256.00 and ours the bull trigger at 256.28, 0.28 apart and</span>
+<span class="c">    // pointing opposite ways, because the ladders are centred 2.9 apart. Price at 254.42 was below</span>
+<span class="c">    // GOAT&#x27;s breakdown trigger and inside our dead zone: breakdown in play against nothing</span>
+<span class="c">    // triggered. Reading it off the chart means comparing price with two numbers by eye, so it</span>
+<span class="c">    // goes in the dashboard where the other derived facts are.</span>
+    if not na(ladderCtr) and bulls.size() &gt; 0 and bears.size() &gt; 0
+        float utrig = bulls.get(0)
+        float dtrig = bears.get(0)
+        bool  upOn  = close &gt; utrig
+        bool  dnOn  = close &lt; dtrig
+        string stTx = upOn ? &quot;breakout in play&quot; : dnOn ? &quot;breakdown in play&quot; : &quot;between triggers&quot;
+        color  stCo = upOn ? bullColor : dnOn ? bearColor : color.new(color.white, 35)
+        string stNo = upOn or dnOn or utrig &lt;= dtrig ? &quot;&quot; : str.tostring(100 * (close - dtrig) / (utrig - dtrig), &quot;#&quot;) + &quot;% across the gap&quot;
+        dRow(dash, r, &quot;ladder state&quot;, stTx, stCo, stNo)
         r += 1
 
     int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0

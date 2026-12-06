@@ -1266,6 +1266,25 @@ if showDash and barstate.islast
         dRow(dash, r, "ladder centre", str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? "" : "price " + (cOff >= 0 ? "+" : "") + str.tostring(cOff, "#.##") + " u off it")
         r += 1
 
+    // Which state the ladder says price is in. The arrows cannot say this: a level gets its glyph
+    // from which array it is in, so the bull trigger draws up whether price is above it or far
+    // below. GOAT's arrows encode the state instead, and the two disagree in public - on AMZN for
+    // 7 Dec 2026 its bear trigger is 256.00 and ours the bull trigger at 256.28, 0.28 apart and
+    // pointing opposite ways, because the ladders are centred 2.9 apart. Price at 254.42 was below
+    // GOAT's breakdown trigger and inside our dead zone: breakdown in play against nothing
+    // triggered. Reading it off the chart means comparing price with two numbers by eye, so it
+    // goes in the dashboard where the other derived facts are.
+    if not na(ladderCtr) and bulls.size() > 0 and bears.size() > 0
+        float utrig = bulls.get(0)
+        float dtrig = bears.get(0)
+        bool  upOn  = close > utrig
+        bool  dnOn  = close < dtrig
+        string stTx = upOn ? "breakout in play" : dnOn ? "breakdown in play" : "between triggers"
+        color  stCo = upOn ? bullColor : dnOn ? bearColor : color.new(color.white, 35)
+        string stNo = upOn or dnOn or utrig <= dtrig ? "" : str.tostring(100 * (close - dtrig) / (utrig - dtrig), "#") + "% across the gap"
+        dRow(dash, r, "ladder state", stTx, stCo, stNo)
+        r += 1
+
     int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0
     string dNote = extBull.size() + extBear.size() > 0 or swgBull.size() + swgBear.size() > 0 ? str.tostring(extBull.size() + extBear.size()) + " extra, " + str.tostring(swgBull.size() + swgBear.size()) + " swing" : ""
     if nCtr > 0

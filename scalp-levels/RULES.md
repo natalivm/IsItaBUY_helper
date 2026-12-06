@@ -260,3 +260,47 @@ main CLAUDE.md, which says the same thing about the detector's tuning.
 **So the generator is unchanged and that is the result, not a failure to find one.** Seven
 attempts, zero improvements, and the incumbent settings survived a sweep built to beat them. The
 only shipped change of the day is the centre line, which draws a level rather than generating one.
+
+### The arrows disagree, and what that exposed (6 Dec)
+
+AMZN for 7 Dec. GOAT draws **down** at 256.00 where we draw **up** at 256.28 - 0.28 apart,
+opposite glyphs. Not an arrow bug: that price is GOAT's breakdown trigger and our breakout
+trigger, because the ladders are centred 2.9 apart (GOAT 257.43, ours 254.52, which is Friday's
+close). GOAT's u is 1.755, confirmed on both sides at 1.76 and 1.75; ours is 1.51, **14% low**.
+
+**The consequence is not cosmetic.** Price at 254.42 sat *below* GOAT's bear trigger - breakdown
+already in play - and inside our dead zone with nothing triggered. Two opposite readings of the
+same chart, and nothing on our chart said which one we were giving.
+
+Our glyph comes from which array a level is in, so the bull trigger draws up whether price is
+above it or far below. **Added: a `ladder state` row** reading *breakout in play* / *breakdown in
+play* / *between triggers*, with how far across the gap price sits. Derived from the two triggers,
+touching no level. It is the third thing the dead zone has forced into the dashboard, after the
+centre line and the resting-metric deficit.
+
+### u/ATR, corrected tally - the median moved when two readings were added
+
+Earlier the same day this file recorded a median of **0.1586 over seven ladders** and a
+recommendation not to retune. Adding TSLA and AMZN read on 6 Dec makes it nine:
+
+| ticker | date | u/ATR |
+|---|---|---|
+| TSLA | 4 Dec | 0.1443 |
+| SPY | 4 Dec | 0.1476 |
+| QQQ | 4 Dec | 0.1511 |
+| MU | 3 Dec | 0.1586 |
+| TSLA | 6 Dec | 0.1703 |
+| MU | 6 Dec | 0.1712 |
+| NVDA | 4 Dec | 0.1729 |
+| AMZN | 6 Dec | 0.1782 |
+| AMD | 3 Dec | 0.1917 |
+
+**Median 0.1703, range 0.1443-0.1917.** The seven-ladder figure was not wrong, it was smaller - and
+the correction matters because the generator's 0.1569 now sits about 8% *below* the nine-reading
+median rather than on top of it.
+
+**Still do not retune, and the reason is not the median.** The readings cluster by date: 4 Dec's
+four are the lowest four (median 0.1494), 3 and 6 Dec's five the highest (0.1712). That is a few
+days of regime, not a constant measured wrong. The holdout sweep the same day showed parameter
+changes chosen on one sample reversing on another. Monday's real ladders are the proper batch.
+**If they also read high, that is three dates running and the number should move.**
