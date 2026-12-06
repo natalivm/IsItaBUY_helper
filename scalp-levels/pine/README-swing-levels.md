@@ -78,21 +78,34 @@ and came out wider than the chart panel.
 
 ## Label collisions
 
-Labels are queued and emitted together, sorted by price, and one that lands within a gap of the
-one above it steps right.
+**Every price label sits in one column, number first.** They all start on the same bar, 20 bars
+past the last candle, and every label leads with its line's price: `431.66  R` rather than
+`R 431.66`, `415  ▲` rather than `▲ 415`. The prices therefore line up down the right edge. The
+number is written by `addTag` itself rather than by each caller, so it is always the price of
+the label's own line.
 
-The gap is `max(drawn span ÷ 12, price × 0.002)`. Scalp Levels staggers on an ATR proxy, and that
-proxy inverts on slow charts — on 4h its swing labels marched 21 bars right for prices that were
-never touching on screen. The span of what is actually drawn scales with the chart the way ATR
-does not.
+**Labels that would overlap are stacked, never moved sideways.** Overlapping labels form a group,
+laid out one text row apart and centred on the average of their prices. A group that grows into
+its neighbour absorbs it, and that repeats until no two groups touch. Order never changes, so a
+stack reads top to bottom in the same order as its lines, and each label stays within a row or so
+of its own line. On TSLA's 1h chart that moves six of 27 labels, each by under a point. On the
+daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
+spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
 
-The step wraps after four columns. An uncapped step is the other half of that same 4h failure: on
-a dense ladder every label collides with the one above it and the offsets simply accumulate.
-Wrapping bounds the march at 24 bars, and a label four places away in price is far enough not to
-land back on its neighbour.
+**The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
+22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
+which is what a chart opens on. That is a proxy: Pine cannot read the pane's height in pixels or
+its zoom, which is what overlap actually depends on. Zoomed far out, stacked labels can still
+touch. Zoomed far in, a stack is spaced wider than it needs to be.
 
-Both numbers are proxies. Pine cannot read the pane's height in pixels or its vertical zoom, which
-is what collision actually depends on.
+It replaced two proxies that both got this wrong:
+
+- **The drawn span ÷ 12**, with a four-column sideways stagger. The span includes levels far
+  off-screen. TSLA's runs from 231.16 to 557.42, which put the gap at 27 points on a 1h chart
+  where one row of text is about 2 points tall. Nearly every label counted as a collision, and the
+  labels were scattered across four columns 8 bars apart.
+- **ATR**, which Scalp Levels uses. It shrinks relative to the pane on slow charts, and on 4h
+  that sent its swing labels 21 bars right for prices that were never touching on screen.
 
 ## Pasted levels
 
@@ -287,8 +300,9 @@ also why `max_bars_back` is set to 500.
 
 - **Nothing here is fitted.** Scalp Levels' `u` is a measured multiple of ATR with a published
   error distribution across 22 real ladders. The numbers in this script — 0.5 ATR clustering, 6
-  and 8 ATR distance caps, the ÷12 label gap — are reasonable starting points that were sanity
-  checked on four symbols. They are not calibrated and should not be quoted as if they were.
+  and 8 ATR distance caps, the 100-bar, 38-row label spacing — are reasonable starting points
+  that were sanity checked on four symbols. They are not calibrated and should not be quoted as
+  if they were.
 - **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
   which is evidence the checking was worth doing, not evidence that no defects remain.
 - **A pivot is confirmed late, always.** See the first section.

@@ -82,7 +82,7 @@ showTrig  = input.bool(true, "Draw the trigger levels", group = GRP_HT, tooltip 
 hintRearm = input.float(0.75, "Re-arm a trigger after price moves away by × ATR", minval = 0, step = 0.25, group = GRP_HT, tooltip = "Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels' rejection warnings.")
 trigCol   = input.color(#ffb300, "Trigger", group = GRP_HT)
 
-labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.")
+labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.")
 
 showDash = input.bool(true, "Show the dashboard", group = GRP_DB)
 dashSize = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
@@ -100,6 +100,18 @@ const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
 
 float atrv = ta.atr(14)
 int   xr   = bar_index + 20
+
+// How much price one row of label text covers, used to keep labels apart. Pine cannot read the
+// pane's height or zoom, so this assumes the pane shows about the last 100 bars, which is what a
+// chart opens on, and that a label takes up a fixed fraction of that height for its text size.
+// It scales with the timeframe the way the pane does. The two proxies tried before did not:
+// ATR shrinks relative to the pane on slow charts, and the span of the drawn levels includes
+// prices hundreds of points off-screen. TSLA's runs 231 to 557, which made every label within
+// 27 points a "collision" on a 1h chart where a row of text is about 2 points tall.
+float viewRng = ta.highest(high, 100) - ta.lowest(low, 100)
+
+labRows(string s) =>
+    s == "Tiny" ? 48 : s == "Small" ? 38 : s == "Large" ? 22 : 30
 
 // ───────────── Pivots ─────────────
 // ta.pivothigh keeps rolling state, so it is called once at the top level and never inside a
@@ -423,58 +435,75 @@ var float chWidth = na
 addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =>
     dLines.push(line.new(x1, y1, x2, y2, color = c, width = w, style = sty))
 
-// Labels are queued and emitted together once every set has been drawn, because two of them
-// collide only relative to the whole drawn span. Scalp Levels staggers on an ATR proxy, which
-// inverts on slow charts -- on 4h its swing labels marched 21 bars right for prices that were
-// never touching on screen. The span of what is actually drawn scales with the chart the way ATR
-// does not, so that is what the gap is measured against here.
+// Labels are queued and emitted together once every set has been drawn, so they can be laid out
+// as one column. Every label starts on the same bar and leads with its price, which puts the
+// numbers in a straight line down the right edge. Labels that would overlap are moved apart
+// vertically, never sideways. The old sideways stagger spread them over four columns 8 bars
+// apart, and with the gap it used, almost every label on a busy chart was staggered.
 var array<float>  qPx  = array.new<float>()
 var array<color>  qCol = array.new<color>()
 var array<string> qTxt = array.new<string>()
 
-addTag(float y, string txt, color c) =>
+// The price is written here rather than by each caller, so every label leads with its number and
+// that number is always the price of its own line. That is what lets a label nudged off its line
+// still be matched to it.
+addTag(float y, string suffix, color c) =>
     qPx.push(y)
     qCol.push(c)
-    qTxt.push(txt)
+    qTxt.push(str.tostring(y, format.mintick) + suffix)
 
-emitTags(int x) =>
+emitTags(int x, float row) =>
     int nq = qPx.size()
-    array<int> oq = array.new<int>()
     if nq > 0
+        array<int> oq = array.new<int>()
         for i = 0 to nq - 1
             oq.push(i)
-    if nq > 1
-        for i = 0 to nq - 2
-            int best = i
-            for j = i + 1 to nq - 1
-                if qPx.get(oq.get(j)) > qPx.get(oq.get(best))
-                    best := j
-            if best != i
-                int tmp = oq.get(i)
-                oq.set(i, oq.get(best))
-                oq.set(best, tmp)
-    float spanHi = na
-    float spanLo = na
-    if nq > 0
-        spanHi := qPx.get(oq.get(0))
-        spanLo := qPx.get(oq.get(nq - 1))
-    // About twelve labels fit down the drawn span before they touch, with a floor so two lines a
-    // few cents apart still separate. Both are proxies: Pine cannot read the pane's height in
-    // pixels or its vertical zoom, which is what collision actually depends on.
-    float gap = na(spanHi) or spanHi <= spanLo ? close * 0.002 : math.max((spanHi - spanLo) / 12.0, close * 0.002)
-    float prev = na
-    int   step = 0
-    if nq > 0
+        if nq > 1
+            for i = 0 to nq - 2
+                int best = i
+                for j = i + 1 to nq - 1
+                    if qPx.get(oq.get(j)) > qPx.get(oq.get(best))
+                        best := j
+                if best != i
+                    int tmp = oq.get(i)
+                    oq.set(i, oq.get(best))
+                    oq.set(best, tmp)
+        // Labels that would overlap form a group, stacked one row apart and centred on the
+        // average of their prices. A group that grows into its neighbour absorbs it, and that
+        // repeats until no two groups touch, so a dense run of levels becomes one evenly spaced
+        // stack instead of labels printed over each other. Order never changes: a stack reads
+        // top to bottom in the same order as its lines, and each label sits within a row or so
+        // of its own line.
+        array<int>   gN = array.new<int>()     // labels in each group, in price order
+        array<float> gS = array.new<float>()   // sum of their prices
         for i = 0 to nq - 1
-            int id = oq.get(i)
-            float px = qPx.get(id)
-            // Four columns, then back to the first. An uncapped step is what sent Scalp Levels'
-            // 4h labels 21 bars right: on a dense ladder every label collides with the one above
-            // it and the offsets simply accumulate. Wrapping bounds the march at 24 bars, and a
-            // label four places away in price is far enough not to land back on its neighbour.
-            step := not na(prev) and prev - px < gap ? (step + 1) % 4 : 0
-            prev := px
-            dLabs.push(label.new(x + step * 8, px, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize)))
+            gN.push(1)
+            gS.push(qPx.get(oq.get(i)))
+        bool merged = true
+        while merged
+            merged := false
+            int ng = gN.size()
+            if ng > 1
+                for g = 0 to ng - 2
+                    float botA = gS.get(g) / gN.get(g) - (gN.get(g) - 1) * row / 2
+                    float topB = gS.get(g + 1) / gN.get(g + 1) + (gN.get(g + 1) - 1) * row / 2
+                    if botA - topB < row
+                        gN.set(g, gN.get(g) + gN.get(g + 1))
+                        gS.set(g, gS.get(g) + gS.get(g + 1))
+                        gN.remove(g + 1)
+                        gS.remove(g + 1)
+                        merged := true
+                        break
+        int k = 0
+        if gN.size() > 0
+            for g = 0 to gN.size() - 1
+                int   n   = gN.get(g)
+                float top = gS.get(g) / n + (n - 1) * row / 2
+                if n > 0
+                    for r = 0 to n - 1
+                        int id = oq.get(k)
+                        dLabs.push(label.new(x, top - r * row, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize)))
+                        k += 1
     qPx.clear()
     qCol.clear()
     qTxt.clear()
@@ -573,7 +602,7 @@ if barstate.islast
             if cN.get(id) >= lvMinT and math.abs(cPx.get(id) - close) <= atrv * lvMaxD
                 float p = cPx.get(id)
                 addLine(cBx.get(id), p, xr, p, lvCol, lvWidth, line.style_solid)
-                addTag(p, str.tostring(p, format.mintick) + "  ×" + str.tostring(cN.get(id)), lvCol)
+                addTag(p, "  ×" + str.tostring(cN.get(id)), lvCol)
                 lvDrawn += 1
 
     // ── Trendlines and their channels ──
@@ -583,7 +612,7 @@ if barstate.islast
         float sl = resOut.get(2)
         float yr = y1 + sl * (xr - x1)
         addLine(int(x1), y1, xr, yr, resCol, 2, line.style_solid)
-        addTag(yr, "R " + str.tostring(yr, format.mintick), resCol)
+        addTag(yr, "  R", resCol)
         lvDrawn += 1
         // Only pivots at or after the line's own first anchor set the channel width. Measured
         // over all history instead, TSLA's channel was offset by a selloff that happened long
@@ -606,7 +635,7 @@ if barstate.islast
         float sl = supOut.get(2)
         float yr = y1 + sl * (xr - x1)
         addLine(int(x1), y1, xr, yr, supCol, 2, line.style_solid)
-        addTag(yr, "S " + str.tostring(yr, format.mintick), supCol)
+        addTag(yr, "  S", supCol)
         lvDrawn += 1
         if showCh and phPx.size() > 0
             float far = 0.0
@@ -637,7 +666,7 @@ if barstate.islast
                 int   w  = math.min(srSt.get(i), 3)
                 int   tr = math.max(0, 60 - srSt.get(i) * 15)
                 addLine(planX, v, xr, v, color.new(c, tr), w, line.style_solid)
-                addTag(v, str.tostring(v, format.mintick) + "  " + srTag.get(i), c)
+                addTag(v, "  " + srTag.get(i), c)
                 lvDrawn += 1
 
     // Triggers last, dashed and heavier, each carrying what the report expects if it gives way.
@@ -647,20 +676,21 @@ if barstate.islast
                 float tp = rgPx.get(i)
                 bool  dn = rgDown.get(i)
                 addLine(planX, tp, xr, tp, color.new(trigCol, 15), 2, line.style_dashed)
-                addTag(tp, str.tostring(tp, format.mintick) + "  " + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn), trigCol)
+                addTag(tp, "  " + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn), trigCol)
                 lvDrawn += 1
 
     if planOn
         for v in planUp
             addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
-            addTag(v, "▲ " + str.tostring(v, format.mintick), planCol)
+            addTag(v, "  ▲", planCol)
             lvDrawn += 1
         for v in planDn
             addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
-            addTag(v, "▼ " + str.tostring(v, format.mintick), planCol)
+            addTag(v, "  ▼", planCol)
             lvDrawn += 1
 
-    emitTags(xr)
+    float rowH = na(viewRng) or viewRng <= 0 ? close * 0.004 : viewRng / labRows(labSize)
+    emitTags(xr, math.max(rowH, syminfo.mintick))
 
 // ───────────── Dashboard ─────────────
 // Built at a fixed position and moved afterwards, the way Scalp Levels does it -- table.new
