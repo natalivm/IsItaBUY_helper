@@ -1,0 +1,21 @@
+(MU Technical Analysis and Trade Plan, Tue 1 Dec. Ladder takes the edge of each target zone
+ price reaches first, in the order the plan lists them. Entry #1 long 710-712 is the intraday
+ leg and owns the solid ladder and the +line. Entry #2 Momentum Long needs a break above 772,
+ which is +9% from the 710 entry and runs to +16%, so that whole leg sits on the ^line and
+ shows on 4h and daily only. Short side: the plan prefers below 669 with a sharper entry at
+ 665, so 665 is the trigger and 669 sits on the +line above it. MU's ATR is 66.74, near 10%
+ of price, so the intraday leg really is reachable in a session despite its span.)
+MU: 710, 720, 734, 760 | 665, 654, 639, 629
++MU: 712, 722, 726, 740, 769 | 669, 646, 622, 607, 604, 594, 585
+^MU: 772, 778, 782, 796, 800, 811, 820, 826 |
+
+(APP Technical Analysis and Trade Plan, Tue 1 Dec. Ladder takes the edge of each target zone
+ price reaches first, in the order the plan lists them: long 419, then 432-437, 442-453, 463.
+ 425 is the hurdle the plan wants cleanly broken and sits on the +line between entry and first
+ target. Short side 387, targets 379-377, 368, 355-348. Supports 418 and 396 sit above the short
+ entry so they are on the +line, as the looser conditions they are. ATR 23.64 on a 408.90 close,
+ so 1.5 ATR is 35.5 points: 476, 500 and 348 fall outside that and sit on the ^line, 4h and daily
+ only.)
+APP: 419, 432, 442, 463 | 387, 379, 368, 355
++APP: 425, 437, 453 | 418, 396, 377
+^APP: 476, 500 | 348

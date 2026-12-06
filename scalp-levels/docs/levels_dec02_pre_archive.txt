@@ -1,0 +1,90 @@
+A+ Scalp Setups - Tues Dec 1
+
+SPY
+❌ Rejection 743.27 🔻 738.62, 735.89, 732.71
+🔻 Breakdown 733.45 🔻 730.53, 727.97, 724.61
+🔼 Breakout 738.62 🔼 741.19, 743.75, 749.53
+🔄 Bounce 734.41 🔼 738.21, 741.20, 749.53
+Bias (before 10:00) Neutral — watch for rejection first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+TSLA
+❌ Rejection 426.30 🔻 418.44, 415.15, 411.85
+🔻 Breakdown 411.18 🔻 408.39, 405.02, 397.12 ⚠️ counter-trend
+🔼 Breakout 418.44 🔼 424.36, 427.73, 433.43
+🔄 Bounce 414.70 🔼 420.34, 424.27, 428.94
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Bullish — watch for trend continuation likely
+
+NVDA
+❌ Rejection 164.93 🔻 161.19, 158.88, 155.47
+🔻 Breakdown 157.17 🔻 153.07, 151.09, 147.08 ⚠️ counter-trend
+🔼 Breakout 161.19 🔼 171.50, 173.48, 177.22
+🔄 Bounce 152.38 🔼 157.17, 159.48, 166.13
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Neutral — watch for two-way trade environment
+
+QQQ
+❌ Rejection 670.62 🔻 662.47, 658.40, 653.45
+🔻 Breakdown 658.77 🔻 655.16, 651.67, 647.05
+🔼 Breakout 662.47 🔼 666.19, 669.68, 683.45
+🔄 Bounce 659.33 🔼 664.43, 668.51, 673.02
+Bias (before 10:00) Neutral — watch for whipsaw first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+(All eight computed Tue 1 Dec, anchored on the 09:15 ET pre-market price. Centre = that
+ price + 0.42u. u = 0.1569 x ATR14 as of the Mon 30 Nov close. This is the 09:20 ET refresh
+ and replaces the close-anchored ladders computed earlier that morning. META, MSFT, PLTR,
+ NFLX and AAPL were published levels read off the GOAT indicator on 25 Nov; those exact
+ numbers are archived and restorable.)
+~META: 638.54, 643.03, 646.97, 654.10 | 629.37, 623.42, 619.48, 606.96
+~MSFT: 488.71, 491.58, 494.09, 498.65 | 482.85, 479.05, 476.53, 468.53
+~PLTR: 172.65, 174.33, 175.81, 178.49 | 169.20, 166.96, 165.48, 160.77
+~NFLX: 61.80, 62.15, 62.47, 63.04 | 61.07, 60.59, 60.28, 59.28
+~GOOGL: 297.32, 299.53, 301.47, 304.97 | 292.80, 289.88, 287.94, 281.78
+~AVGO: 334.78, 338.23, 341.25, 346.72 | 327.74, 323.17, 320.15, 310.54
+~AMD: 448.24, 455.91, 462.64, 474.82 | 432.56, 422.40, 415.67, 394.27
+~AMZN: 256.25, 258.07, 259.68, 262.58 | 252.52, 250.10, 248.50, 243.40
+
+(MU Technical Analysis and Trade Plan, Tue 1 Dec. Ladder takes the edge of each target zone
+ price reaches first, in the order the plan lists them. Entry #1 long 710-712 is the intraday
+ leg and owns the solid ladder and the +line. Entry #2 Momentum Long needs a break above 772,
+ which is +9% from the 710 entry and runs to +16%, so that whole leg sits on the ^line and
+ shows on 4h and daily only. Short side: the plan prefers below 669 with a sharper entry at
+ 665, so 665 is the trigger and 669 sits on the +line above it. MU's ATR is 66.74, near 10%
+ of price, so the intraday leg really is reachable in a session despite its span.)
+MU: 710, 720, 734, 760 | 665, 654, 639, 629
++MU: 712, 722, 726, 740, 769 | 669, 646, 622, 607, 604, 594, 585
+^MU: 772, 778, 782, 796, 800, 811, 820, 826 |
+
+(APP Technical Analysis and Trade Plan, Tue 1 Dec. Ladder takes the edge of each target zone
+ price reaches first, in the order the plan lists them: long 419, then 432-437, 442-453, 463.
+ 425 is the hurdle the plan wants cleanly broken and sits on the +line between entry and first
+ target. Short side 387, targets 379-377, 368, 355-348. Supports 418 and 396 sit above the short
+ entry so they are on the +line, as the looser conditions they are. ATR 23.64 on a 408.90 close,
+ so 1.5 ATR is 35.5 points: 476, 500 and 348 fall outside that and sit on the ^line, 4h and daily
+ only.)
+APP: 419, 432, 442, 463 | 387, 379, 368, 355
++APP: 425, 437, 453 | 418, 396, 377
+^APP: 476, 500 | 348
+
+(AAPL Technical Outlook, Mon Nov 30. Ladder takes the edge of each target zone price reaches
+ first, in the order the plan lists them. Resistance 360.83 is the bear trigger, the stated
+ break above 361 the bull one. The outlook is a multi-day one: measured from its own entry, most
+ of its targets sit far enough out to be a multi-day move - 398 is +10.2% from the 361 long,
+ 317 is -12.1% from the 360.83 short - so they are on the ^line, 4h and daily only. The +line
+ keeps what is within one daily ATR of price and so reachable in a session. ATR is 8.23.
+ Note that this split is a snapshot: the levels are fixed but price moves, so a level can
+ cross the boundary later. 347 did, which is why it is on the +line rather than the ^line.)
+AAPL: 361, 368, 376, 386 | 360.83, 355, 351, 344
++AAPL: 370 | 354, 347
+^AAPL: 383, 391, 398, 405, 410 | 340, 335, 334, 328, 325, 317, 315
+
+(TSLA swing plan, daily and weekly descending channel, posted Mon Nov 30. Swing entry above
+ 415-416, hurdle 419-420, targets to 453; short on a close below 380 and under 375, down to
+ 337. ^shows on 4h and daily only.
+ The Monday Intraday Trade Plan that used to sit on the +line was retired on 1 Dec with the
+ arrival of that day's A+ message - an intraday plan is a one-day document. Its eight rungs
+ 405, 410, 413, 417 and 395, 393, 384, 381 are archived. The swing plan is multi-day and
+ stays.)
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337

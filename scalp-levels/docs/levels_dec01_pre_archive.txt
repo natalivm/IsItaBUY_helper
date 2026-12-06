@@ -1,0 +1,68 @@
+A+ Scalp Setups - Mon Nov 30
+
+SPY
+❌ Rejection 739.01 🔻 733.39, 730.90, 726.77
+🔻 Breakdown 728.87 🔻 725.91, 723.50, 719.61 ⚠️ counter-trend
+🔼 Breakout 733.39 🔼 739.90, 742.31, 749.53
+🔄 Bounce 729.32 🔼 733.00, 735.81, 744.71
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+TSLA
+❌ Rejection 425.37 🔻 418.99, 415.94, 412.88
+🔻 Breakdown 411.80 🔻 407.81, 404.73, 394.04 ⚠️ counter-trend
+🔼 Breakout 418.99 🔼 425.15, 428.75, 434.40
+🔄 Bounce 407.81 🔼 411.80, 415.40, 423.26
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Bullish — watch for trend continuation likely
+
+NVDA
+❌ Rejection 152.29 🔻 148.11, 145.79, 141.37
+🔻 Breakdown 145.81 🔻 141.37, 139.38, 133.92
+🔼 Breakout 148.11 🔼 150.00, 151.99, 156.95 ⚠️ counter-trend
+🔄 Bounce 147.08 🔼 150.71, 152.51, 154.31
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 665.77 🔻 658.13, 654.73, 650.89
+🔻 Breakdown 649.98 🔻 646.34, 643.07, 636.72 ⚠️ counter-trend
+🔼 Breakout 658.13 🔼 664.43, 667.70, 674.02
+🔄 Bounce 650.60 🔼 657.61, 661.02, 664.43
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+(All nine computed Mon 30 Nov by the weekday 09:20 ET refresh, anchored on the 09:15 ET pre-market price: centre = pre-market + 0.42u, u = 0.1569 x ATR14 as of the 27 Nov close.
+ These replace the close-anchored ladders of 29 Nov. META, MSFT, PLTR, NFLX and AAPL were published levels read off the GOAT indicator on 25 Nov; those exact numbers are archived and restorable.)
+~META: 636.95, 641.51, 645.50, 652.73 | 627.64, 621.61, 617.61, 604.90
+~MSFT: 496.21, 499.16, 501.75, 506.43 | 490.18, 486.28, 483.69, 475.47
+~PLTR: 175.74, 177.48, 179.00, 181.75 | 172.20, 169.90, 168.38, 163.54
+~NFLX: 60.80, 61.15, 61.47, 62.04 | 60.07, 59.59, 59.28, 58.28
+~GOOGL: 282.41, 284.50, 286.34, 289.65 | 278.14, 275.38, 273.55, 267.72
+~AVGO: 323.02, 326.49, 329.53, 335.04 | 315.93, 311.34, 308.30, 298.62
+~MU: 687.39, 699.46, 710.06, 729.23 | 662.71, 646.72, 636.13, 602.45
+~AMD: 442.75, 450.83, 457.92, 470.75 | 426.24, 415.54, 408.45, 385.92
+~AMZN: 259.60, 261.47, 263.12, 266.09 | 255.78, 253.30, 251.66, 246.44
+
+(AAPL Technical Outlook, Mon Nov 30. Ladder takes the edge of each target zone price reaches
+ first, in the order the plan lists them. Resistance 360.83 is the bear trigger, the stated
+ break above 361 the bull one. The outlook is a multi-day one: measured from its own entry, most
+ of its targets sit over 1.5 daily ATR away - 398 is +10.2% from the 361 long, 317 is -12.1%
+ from the 360.83 short - so they are on the ^line and show on 4h and daily only. The +line
+ keeps what is reachable in a session. ATR 8.23, so 1.5 ATR is 12.3 points.)
+AAPL: 361, 368, 376, 386 | 360.83, 355, 351, 344
++AAPL: 370 | 354
+^AAPL: 383, 391, 398, 405, 410 | 347, 340, 335, 334, 328, 325, 317, 315
+
+(TSLA Monday Intraday Trade Plan, Mon Nov 30 - replaces TSLA's Fri Nov 27 A+ setups, which are
+ archived. Ladder takes the edge of each target zone price reaches first, in the order the plan
+ lists them. The Mon Nov 30 A+ message also covers this ticker and disagrees with the plan - A+
+ goes long above 418.99, the plan above 405, which sits under A+'s own 411.80 down-trigger.
+ Pasted setups beat a simple ticker line, so A+ draws solid and the plan's whole ladder is folded
+ into the +line below to draw dashed beside it. Both views are on the chart; no price was changed.
+ The +line is the plan's levels within a session's reach - 1.5 daily ATR from the entry, so 29.5
+ points on an ATR of 19.68. Its 435 and 441 are +7.4% and +8.9% from the 405 long and sit on the
+ ^line instead, with the daily/weekly swing plan. ^shows on 4h and daily only; the scalp ladder
+ shows on 5m and 15m only.)
++TSLA: 405, 406, 410, 413, 414, 417, 419, 420, 424, 425, 428, 432 | 395, 393, 391, 384, 383, 381, 378
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337

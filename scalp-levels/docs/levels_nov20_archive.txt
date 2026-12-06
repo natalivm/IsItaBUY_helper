@@ -1,0 +1,53 @@
+A+ Scalp Setups - Fri Nov 20
+
+SPY
+❌ Rejection 720.07 🔻 715.22, 712.66, 710.08
+🔻 Breakdown 710.64 🔻 702.28, 700.09, 687.49
+🔼 Breakout 715.22 🔼 724.75, 726.94, 731.73 ⚠️ counter-trend
+🔄 Bounce 688.08 🔼 710.64, 715.21, 719.77
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for rips to be likely sold
+
+TSLA
+❌ Rejection 372.58 🔻 367.12, 363.86, 358.54
+🔻 Breakdown 362.05 🔻 354.47, 351.68, 326.63
+🔼 Breakout 371.00 🔼 376.64, 379.44, 384.07 ⚠️ counter-trend
+🔄 Bounce 366.05 🔼 370.96, 373.80, 376.64
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for rips to be likely sold
+
+NVDA
+❌ Rejection 145.68 🔻 144.56, 143.05, 141.54
+🔻 Breakdown 141.80 🔻 139.98, 138.35, 133.90
+🔼 Breakout 144.56 🔼 148.61, 150.24, 154.60
+🔄 Bounce 141.80 🔼 144.78, 146.68, 150.54
+Bias (before 10:00) Lean Bearish — watch for rejection first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+QQQ
+❌ Rejection 644.92 🔻 640.38, 637.00, 634.03
+🔻 Breakdown 634.72 🔻 631.06, 627.90, 614.05
+🔼 Breakout 640.38 🔼 651.56, 654.72, 662.16
+🔄 Bounce 634.72 🔼 639.87, 643.55, 651.56
+Bias (before 10:00) Neutral — watch for whipsaw first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+(read off the chart patterns tool, Thur Nov 19)
+PLTR: 164.57, 169.67, 176.54 | 159.24, 152.42, 143.59, 127.83
+GOOGL: 295.01, 296.80, 298.61, 301.38 | 293.00, 289.84, 288.03, 283.55
+META: 628.54, 631.88, 634.98, 641.55 | 621.18, 618.34, 615.24, 606.41
+
+(AVGO trade plan, Thur Nov 19 - ladder takes the edge of each zone price reaches first, every other quoted price is dashed below)
+AVGO: 367, 376, 385, 399 | 356, 348, 340, 334
++AVGO: 370, 371, 381, 382, 389, 391, 392, 403 | 353, 345, 337, 330
+
+(extra levels off the chart patterns tool, Thur Nov 19 - drawn dashed)
++AMD: 538.81, 561.59, 587.41 |
+
+(computed from the auto model on 20 Nov, anchored on the 19 Nov close alone - not read off the indicator)
+~MU: 700.53, 711.06, 719.84, 737.39 | 680.35, 669.82, 661.04, 629.45
+~AMD: 496.69, 504.52, 511.04, 524.08 | 481.69, 473.86, 467.34, 443.86
+~MSFT: 501.05, 503.91, 506.30, 511.07 | 495.55, 492.69, 490.30, 481.71
+~AMZN: 259.03, 260.76, 262.20, 265.08 | 255.71, 253.98, 252.54, 247.35
+~NFLX: 58.79, 59.13, 59.42, 59.99 | 58.13, 57.79, 57.50, 56.47
+~AAPL: 350.55, 351.94, 353.10, 355.43 | 347.87, 346.48, 345.32, 341.13

@@ -1,0 +1,1680 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Scalp Indicators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Single column, one card per file: heading and copy button on a row, source beneath in a scroll box. */
+  :root {
+    --bg: #f6f6f3;
+    --surface: #fffffe;
+    --fg: #1a1c1e;
+    --muted: #5e656c;
+    --line: #e3e3de;
+    --accent: #9a6410;
+    --accent-soft: #f6ecd8;
+    --code-bg: #fbfbf8;
+    --comment: #8a8f7e;
+    --ok: #0f7a52;
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131519; --surface: #1a1d22; --fg: #e7e8ea; --muted: #99a1aa;
+      --line: #292d34; --accent: #dfa43f; --accent-soft: #2a2317; --code-bg: #141116;
+      --comment: #7f8775; --ok: #4cc38a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131519; --surface: #1a1d22; --fg: #e7e8ea; --muted: #99a1aa;
+    --line: #292d34; --accent: #dfa43f; --accent-soft: #2a2317; --code-bg: #141116;
+    --comment: #7f8775; --ok: #4cc38a; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font-sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 36px 56px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  header h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+  header p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .steps { margin: 14px 0 0; padding: 12px 16px; background: var(--accent-soft); border-left: 3px solid var(--accent);
+           border-radius: 0 6px 6px 0; color: var(--fg); font-size: 0.875rem; }
+  .steps b { font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;
+          flex-wrap: wrap; padding: 18px 18px 0; }
+  .who { min-width: 0; flex: 1 1 320px; }
+  .head h2 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+  .desc { margin: 4px 0 0; color: var(--muted); font-size: 0.875rem; max-width: 60ch; }
+  .copy { flex: 0 0 auto; font: 500 0.8125rem/1 var(--font-sans); color: var(--bg); background: var(--accent);
+          border: 0; border-radius: 6px; padding: 9px 18px; cursor: pointer; min-width: 92px; }
+  .copy:hover { filter: brightness(1.08); }
+  .copy:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .copy.done { background: var(--ok); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0 18px 14px;
+          color: var(--muted); font: 400 0.75rem/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .code { margin: 0; border-top: 1px solid var(--line); background: var(--code-bg);
+          max-height: 460px; overflow: auto; padding: 16px 18px; }
+  .code code { font: 400 0.75rem/1.65 var(--font-mono); white-space: pre; display: block; }
+  .c { color: var(--comment); }
+  footer { color: var(--muted); font-size: 0.8125rem; }
+  @media (max-width: 460px) { .copy { width: 100%; } .code { max-height: 340px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Scalp Indicators</h1>
+    <p>Full Pine v6 source for both indicators. Copy a block and paste it straight into TradingView.</p>
+    <p class="steps"><b>Pine Editor → new indicator → select all → paste → Save → Add to chart.</b>
+       The line count beside each file is what the editor should show once pasted — worth a glance, since a short paste fails in odd ways rather than loudly.</p>
+  </header>
+  <article class="card">
+    <div class="head">
+      <div class="who">
+        <h2>Scalp Levels</h2>
+        <p class="desc">Reads the A+ Scalp Setups message and draws the Breakout and Breakdown ladders, rejection warnings, confluence SELL/BUY and the RSI move stars. Computes gray levels for any ticker you have nothing pasted for.</p>
+      </div>
+      <button class="copy" data-target="f0" type="button">Copy</button>
+    </div>
+    <p class="meta"><span>scalp-levels.pine</span><span>1238 lines</span><span>80.0 KB</span></p>
+    <pre class="code"><code id="f0"><span class="c">//@version=6</span>
+<span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
+<span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
+<span class="c">// Signals rebuilt from their tooltips and replayed on TSLA/CVX/MSFT 16 Oct 2026 data:</span>
+<span class="c">//   Stars — 10-min RSI move state machine (tag 30 / exhausted / complete) + T1/T2/T3 target hits</span>
+<span class="c">//   Confluence SELL/BUY — first 5m RSI + ORB/ARB break + EMA9 + VWAP bar of each 10m move</span>
+<span class="c">//   Rejections — ⚠ when a wick crosses a level and the body stays on one side, ▼/▲ on follow-through</span>
+indicator(&quot;Scalp Levels (clone)&quot;, &quot;Scalp Lvls&quot;, overlay = true, max_lines_count = 100, max_labels_count = 500)
+
+<span class="c">// ───────────── Inputs ─────────────</span>
+const string GRP_LV  = &quot;Levels&quot;
+const string GRP_AU  = &quot;Computed levels (gray)&quot;
+const string GRP_REJ = &quot;Rejections&quot;
+const string GRP_CF  = &quot;Confluence SELL / BUY&quot;
+const string GRP_ST  = &quot;RSI move stars&quot;
+const string GRP_DB  = &quot;Dashboard&quot;
+
+<span class="c">// Fixed by the rebuild, not settings: these are the values that reproduce the original, taken</span>
+<span class="c">// from its own tooltips or calibrated against 16 and 22 Oct. Changing one makes the clone wrong.</span>
+const string cfTf       = &quot;5&quot;           // their &quot;aggressive 5m&quot; confluence timeframe
+const int    cfRsiLen   = 14
+const float  cfRsiLv    = 40            // &quot;RSI&lt;40&quot; in their tooltip; BUY mirrors at 60
+const int    cfEmaLen   = 9             // &quot;EMA9&quot;
+const int    cfEmaBars  = 1             // 1 reproduces MSFT&#x27;s 9:35 SELL on 16 Oct, 2 moves it to 9:40
+const string cfBreak    = &quot;ORB or ARB&quot;  // the only choice that reproduces TSLA, CVX and MSFT on 16 Oct
+const string orbSess    = &quot;0930-0945&quot;   // New York time, nothing drawn for it
+const string arbSess    = &quot;1330-1500&quot;
+const string sigTf      = &quot;10&quot;          // their &quot;10-min RSI&quot; stars
+const int    sigLen     = 14
+const float  lvEntry    = 40            // move starts / tag / exhaust, from their tooltips;
+const float  lvTag      = 30            // the buy side mirrors these at 60 / 70 / 75
+const float  lvArm      = 25
+const int    tgtCount   = 3             // the original always shows T1/T2/T3
+const int    autoAtrLen = 14
+
+const string M_MANUAL   = &quot;Pasted only&quot;
+const string M_FALLBACK = &quot;Pasted, compute the rest&quot;
+
+levelMode  = input.string(M_FALLBACK, &quot;Levels source&quot;, options = [M_MANUAL, M_FALLBACK], group = GRP_LV)
+levelsText = input.text_area(&quot;A+ Scalp Setups - Fri Dec 4\n\nSPY\n❌ Rejection 739.66 🔻 737.67, 735.58, 733.44\n🔻 Breakdown 734.18 🔻 731.80, 729.86, 725.00\n🔼 Breakout 737.67 🔼 739.66, 741.60, 749.53\n🔄 Bounce 733.00 🔼 736.26, 738.52, 744.87\nBias (before 10:00) Lean Bearish — watch for rejection first\n(after 10:00) Lean Bearish — watch for rips to be likely sold\n\nTSLA\n❌ Rejection 425.23 🔻 420.75, 417.71, 413.90\n🔻 Breakdown 416.73 🔻 413.90, 411.29, 404.11\n🔼 Breakout 424.22 🔼 426.41, 429.02, 433.60\n🔄 Bounce 418.15 🔼 422.75, 425.79, 430.41\nBias (before 10:00) Lean Bearish — watch for rejection first\n(after 10:00) Neutral — watch for two-way trade environment\n\nNVDA\n❌ Rejection 146.54 🔻 144.84, 142.73, 139.00\n🔻 Breakdown 138.60 🔻 134.98, 132.86, 129.54\n🔼 Breakout 144.84 🔼 148.23, 150.04, 153.42 ⚠️ counter-trend\n🔄 Bounce 139.00 🔼 142.89, 145.01, 148.23\nBias (before 10:00) Bearish — watch for breakdown first\n(after 10:00) Bearish — watch for trend continuation likely\n\nQQQ\n❌ Rejection 670.77 🔻 664.21, 661.08, 657.66\n🔻 Breakdown 656.76 🔻 653.45, 650.64, 617.80\n🔼 Breakout 664.21 🔼 667.07, 669.88, 674.84 ⚠️ counter-trend\n🔄 Bounce 661.08 🔼 664.99, 668.27, 673.03\nBias (before 10:00) Bearish — watch for bounce first\n(after 10:00) Bearish — watch for trend continuation likely\n\n(Eight computed, AAPL added Fri 4 Dec, anchored on the 09:15 ET pre-market price with no offset:\n centre = that price itself, u = 0.165 x ATR14 as of the Wed 2 Dec close, and the two\n triggers sit 2.33u apart around it. u/ATR is the median over 14 real ladders across 25 Nov\n and 2 Dec, and the offset is 0 because the measured one changed sign from week to week.\n AAPL&#x27;s Mon 30 Nov Technical Outlook was retired on 4 Dec at the owner&#x27;s request: its ladder\n centred 9.15 u above that morning&#x27;s pre-market, and it drew solid, which reads as exact.\n Its 24 prices are archived. META, MSFT, PLTR and NFLX were published levels read off the\n GOAT indicator on 25 Nov; those exact numbers are archived and restorable.)\n~META: 639.67, 644.24, 648.25, 655.50 | 630.33, 624.28, 620.27, 607.52\n~MSFT: 472.70, 475.63, 478.20, 482.84 | 466.72, 462.84, 460.27, 452.11\n~PLTR: 184.32, 186.08, 187.62, 190.42 | 180.72, 178.39, 176.84, 171.93\n~NFLX: 59.60, 59.96, 60.27, 60.85 | 58.86, 58.39, 58.07, 57.07\n~GOOGL: 291.29, 293.51, 295.45, 298.97 | 286.77, 283.83, 281.89, 275.71\n~AVGO: 342.61, 346.13, 349.21, 354.79 | 335.43, 330.77, 327.69, 317.88\n~AAPL: 350.92, 352.35, 353.60, 355.87 | 348.01, 346.12, 344.87, 340.89\n~AMZN: 260.45, 262.34, 263.99, 266.99 | 256.60, 254.10, 252.44, 247.18\n\n(AMD read off the GOAT indicator, Thur 3 Dec. Full ladder both sides this time. u is 7.84,\n the trigger gap exactly 2.33 u - the model&#x27;s own default. The model put the up-trigger at\n 468.82 against a real 466.13, 0.34 u out, against 0.62 u yesterday before the anchor offset\n was zeroed. Its u is still 14% low on AMD, which is this ticker&#x27;s own quirk, not the model&#x27;s.)\nAMD: 466.13, 472.58, 480.42, 496.01 | 447.83, 440.50, 432.66, 414.31\n\n(MU read off the GOAT indicator, Thur 3 Dec. u is 10.22, confirmed on both sides; trigger\n gap 2.74 u. Replaces the live computed ladder MU fell back to when its 1 Dec trade plan\n was retired.)\nMU: 746.46, 756.24, 766.46, 818.67 | 718.43, 708.70, 698.48, 679.01\n\n(TSLA swing plan, daily and weekly descending channel, posted Mon Nov 30. Swing entry above\n 415-416, hurdle 419-420, targets to 453; short on a close below 380 and under 375, down to\n 337. ^shows on 4h and daily only.\n The Monday Intraday Trade Plan that used to sit on the +line was retired on 1 Dec with the\n arrival of that day&#x27;s A+ message - an intraday plan is a one-day document. Its eight rungs\n 405, 410, 413, 417 and 395, 393, 384, 381 are archived. The swing plan is multi-day and\n stays.)\n^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337&quot;, &quot;Pasted levels&quot;, tooltip = &quot;Paste the A+ Scalp Setups message as it comes — the ticker, then ❌ Rejection / 🔻 Breakdown / 🔼 Breakout / 🔄 Bounce, each a trigger and its targets, then Bias. One line or many, emojis and commas are fine.\n\nThe simple format still works too, one ticker per line:\nTICKER: bull levels | bear levels\n\nBoth can sit in the same box; a ticker&#x27;s setups win over its simple line.\n\nPut + in front of a simple line (+AMD: 538.81, 561.59 | ) to draw it dashed as an EXTRA set, alongside whatever that ticker already has. A ticker can carry its own levels and a + line at once, and the + line never suppresses the computed ladder.\n\nPut ^ in front of a simple line (^TSLA: 415, 428, ... | 380, 375, ...) to mark it as a SWING plan. It draws only from the timeframe set below upward (4h by default), so a hundred-point swing structure stays off your 5m chart. On a daily chart the swing levels are the only thing drawn.\n\nPut ~ in front of a simple line (~MU: 743.24, ... | 723.06, ...) to mark it as computed rather than published. It then draws gray with the uncertainty band, exactly like a ladder the script worked out itself, so a number you generated is never mistaken for one off the indicator.&quot;, group = GRP_LV)
+bullColor  = input.color(#00e676, &quot;▲ Bull&quot;, group = GRP_LV, inline = &quot;col&quot;)
+bearColor  = input.color(#ff7043, &quot;▼ Bear&quot;, group = GRP_LV, inline = &quot;col&quot;)
+rejSetCol  = input.color(#ff5252, &quot;❌ Rejection&quot;, group = GRP_LV, inline = &quot;col2&quot;)
+bncSetCol  = input.color(#26c6da, &quot;🔄 Bounce&quot;, group = GRP_LV, inline = &quot;col2&quot;)
+swingCol   = input.color(#4db6ac, &quot;^ Swing&quot;, group = GRP_LV, inline = &quot;col2&quot;, tooltip = &quot;Colour of the ^swing levels — a higher-timeframe plan, hidden on fast charts so it cannot bury the intraday ladder.&quot;)
+scalpMaxTf = input.int(15, &quot;Scalp levels stop above this timeframe (minutes)&quot;, minval = 1, group = GRP_LV, tooltip = &quot;Applies ONLY to a ticker that also has a ^swing line. There the two plans split by chart: the scalp ladder owns the fast timeframes and the swing plan owns the slow ones, so neither buries the other.\n\n15 = the ladder draws on 5m and 15m and stops above that. A ticker with no ^line is unaffected and draws on every intraday timeframe as before.&quot;)
+swingMinTf = input.int(240, &quot;Swing levels show from this timeframe up (minutes)&quot;, minval = 1, group = GRP_LV, tooltip = &quot;A swing plan spanning a hundred points is noise on a 5m chart and structure on a 4h one. 240 = 4h, so ^levels appear on 4h, daily and above and stay off 5m and 15m.\n\nOn a daily chart ONLY the ^swing levels draw — the intraday ladder is not meaningful there.&quot;)
+extCol     = input.color(#b39ddb, &quot;+ Extra&quot;, group = GRP_LV, inline = &quot;col2&quot;, tooltip = &quot;Colour of the dashed +extra levels — a second set from another tool, drawn beside this ticker&#x27;s own rather than instead of them.&quot;)
+showRB     = input.bool(false, &quot;Use ❌ Rejection / 🔄 Bounce setups&quot;, group = GRP_LV, inline = &quot;rb&quot;, tooltip = &quot;Setups only. Off (like the original): only the Breakout ▲ and Breakdown ▼ sets are drawn and used for warnings and triggers. On: the Rejection and Bounce triggers are drawn and used too; tick \&quot;targets\&quot; to draw their targets as well.&quot;)
+showRBtg   = input.bool(false, &quot;targets&quot;, group = GRP_LV, inline = &quot;rb&quot;)
+showSetSig = input.bool(true, &quot;Mark setup triggers and their target hits&quot;, group = GRP_LV, tooltip = &quot;Setups only. Breakout/Breakdown trigger on a close through the trigger; Rejection when a wick reaches it and the bar closes back under; Bounce when a wick reaches it and the bar closes back over. Each fires once per session, then ★ marks T1/T2/T3 as they are hit.&quot;)
+lineWidth  = input.int(1, &quot;Line width&quot;, minval = 1, maxval = 4, group = GRP_LV)
+labelShift = input.int(12, &quot;Price labels: bars right of last bar&quot;, minval = 0, maxval = 200, group = GRP_LV)
+alertCross = input.bool(true, &quot;alert() when a bar closes across a level&quot;, group = GRP_LV)
+
+
+autoBullCol = input.color(#b0bec5, &quot;Computed ▲&quot;, group = GRP_AU, inline = &quot;ac&quot;)
+autoBearCol = input.color(#78909c, &quot;Computed ▼&quot;, group = GRP_AU, inline = &quot;ac&quot;, tooltip = &quot;Computed levels are drawn in gray so they are never mistaken for the pasted ones. They appear only for a ticker with nothing pasted for it.&quot;)
+autoUnit   = input.float(0.165, &quot;× this = u&quot;, minval = 0.001, step = 0.005, group = GRP_AU, inline = &quot;u&quot;, tooltip = &quot;Every level is a multiple of one base unit u, and this sets its size.\n\nMeasured, not guessed: ten of the 23 Oct ladders were matched against real daily ATR(14) from the bar data in the isitabuy_helper repo, using the ATR as of the previous close since the levels are published pre-market. u / ATR came out at a median of 0.1496, range 0.138 to 0.158 — every ticker within 8% of the median.\n\nThat tightness is the finding: u really is a fixed multiple of ATR, the same multiple for SPY and for MU, so one setting works everywhere and no per-ticker tuning is needed.&quot;)
+autoTrigGap = input.float(2.3, &quot;Trigger gap = u ×&quot;, minval = 0.1, step = 0.1, group = GRP_AU, tooltip = &quot;Distance between the Breakout and Breakdown triggers, split evenly around the anchor. Median 2.32 across 22 real ladders, but the range is 0.97 to 3.96 and nothing observable predicts where in that range a given day lands — on 3 Nov alone, META came in at 1.96 u while AMD was 3.35 and MU 3.55.\n\nThis is the weakest part of the computed ladder and the reason its triggers can be a long way out. The rung spacing is sound; the placement of the pair is a median, not a prediction.&quot;)
+autoT1     = input.float(1.2, &quot;T1 = trigger + u ×&quot;, step = 0.1, group = GRP_AU, tooltip = &quot;Median 1.22 on the bull ladders and 1.09 on the bear ladders across the nine 23 Oct ladders, range 0.85-1.97. T2 always sits exactly one more u past T1, and that part is not a guess: the T1→T2 gap matched to the cent on both sides of all nine.&quot;)
+autoT3     = input.float(4.2, &quot;T3: up + u ×&quot;, step = 0.1, group = GRP_AU, inline = &quot;t3&quot;)
+autoT3Dn   = input.float(5.8, &quot;down −&quot;, step = 0.1, group = GRP_AU, inline = &quot;t3&quot;, tooltip = &quot;T3 is the weak input and it is not symmetric: the bear ladder reaches further than the bull. Medians across the eleven 23 Oct ladders were 4.21 up against 5.79 down. The spread is wide either way (3.66-8.77 up, 4.10-19.51 down) because T3 is a structural level rather than a multiple — SPY and QQQ both carry a deliberate flush target far below the rest.&quot;)
+anchorOff  = input.float(0.0, &quot;Anchor = pre-market + u ×&quot;, step = 0.05, group = GRP_AU, tooltip = &quot;Shifts the ladder centre off the pre-market print. DEFAULT IS 0, deliberately.\n\nIt was +0.41 u between 25 Nov and 2 Dec 2026, fitted to six ladders from one morning. On 2 Dec all five real ladders came in BELOW the pre-market price - SPY -0.32 u, TSLA -0.20, NVDA -0.07, QQQ -0.29, AMD -0.24, median -0.24 - so the fitted value was 0.66 u wrong on every computed ladder that day, in the same direction.\n\nThe offset is not a constant: +0.41 one week, -0.24 the next. Zero is the honest setting - it anchors on the price itself and leaves a worst case of about 0.4 u either way, against 0.66 u for a number fitted to the wrong morning.&quot;)
+autoTrigErr = input.float(0.8, &quot;Shade the computed triggers ± u ×&quot;, minval = 0, step = 0.1, group = GRP_AU, tooltip = &quot;Draws each computed trigger as a band rather than a line, because that is what it honestly is. Against 22 real ladders the predicted triggers land a root-mean-square 0.82 u out, and the band is that error made visible — about 7 points wide on MU, 1 on SPY.\n\nThe width comes from the trigger gap, which runs anywhere from 0.97 to 3.96 u with nothing observable predicting it, so the pair of triggers can sit well inside or well outside where the band is centred. The rungs within each ladder are far more reliable than the placement of the ladder itself.\n\nSet it to 0 for plain lines. Pasted levels are never banded — they are exact.&quot;)
+autoCal    = input.bool(false, &quot;Calibration: read u and the multipliers off the pasted levels&quot;, group = GRP_AU, tooltip = &quot;Works in any levels mode. Shows, top right, what u and which multipliers this ticker&#x27;s pasted levels actually imply, so the settings above can be matched to them.&quot;)
+
+const string R_TRIG = &quot;Setup triggers&quot;
+const string R_ALL  = &quot;Every drawn level&quot;
+
+rejScope = input.string(R_TRIG, &quot;Warn on&quot;, options = [R_TRIG, R_ALL], group = GRP_REJ, tooltip = &quot;Which levels can raise a \u26a0. With the A+ setups loaded there are sixteen drawn prices but only four triggers, and a target is somewhere price is heading rather than a level you trade off \u2014 warning on all sixteen is most of the clutter. Manual TICKER: a, b | c, d lists have no triggers, so they always warn on every level.&quot;)
+rejMode  = input.string(&quot;Latest level&quot;, &quot;Show&quot;, options = [&quot;All today&quot;, &quot;Latest level&quot;, &quot;Off&quot;], group = GRP_REJ, tooltip = &quot;\&quot;Latest level\&quot; keeps only the markers of the level tested most recently, which is what the original does (GOOGL 344.69, MSFT 528.77, META 713.19 on 16 Oct). It was worth defaulting to \&quot;All today\&quot; while the rebuild was being checked against their charts; for actually reading a chart it just accumulates.&quot;)
+rejTol   = input.float(0.0, &quot;Wick counts within % of the level&quot;, minval = 0, step = 0.05, group = GRP_REJ, tooltip = &quot;0 = the wick has to reach the level, like the original. Raise it (e.g. 0.10) to also warn on wicks that stall just short of a level.&quot;)
+rejBars  = input.int(3, &quot;Bars to confirm (▼ / ▲)&quot;, minval = 1, group = GRP_REJ, tooltip = &quot;After a ⚠, a close past the warning bar&#x27;s close on the rejection side (red bar back down after a Buy Rejection, green bar back up after a Sell Rejection) within this many bars confirms it. A close through the level the other way cancels it.&quot;)
+rejConf  = input.bool(true, &quot;Show confirmations (▼ / ▲, not in the original)&quot;, group = GRP_REJ)
+rejRearm = input.float(1.0, &quot;Warn again after price moves away by × ATR&quot;, minval = 0, step = 0.25, group = GRP_REJ, tooltip = &quot;Each level warns once per approach. After a ⚠ that side of the level stays quiet until a bar closes more than this many ATR(14) away from it, then the next test can warn again.&quot;)
+rejColor = input.color(#ffb300, &quot;Warning color&quot;, group = GRP_REJ, inline = &quot;rc&quot;)
+rejDn    = input.color(#f23645, &quot;Rejected ▼&quot;, group = GRP_REJ, inline = &quot;rc&quot;)
+rejUp    = input.color(#089981, &quot;Held ▲&quot;, group = GRP_REJ, inline = &quot;rc&quot;)
+
+showSig   = input.bool(true, &quot;Show SELL / BUY labels&quot;, group = GRP_CF)
+sigToday  = input.bool(true, &quot;Current session only&quot;, group = GRP_CF, tooltip = &quot;Clears SELL/BUY labels and all stars (RSI move and target stars) when a new regular session opens, so only today&#x27;s signals stay on the chart. Untick to keep the full history.&quot;)
+showStar  = input.bool(true, &quot;Show stars&quot;, group = GRP_ST)
+sigBuy    = input.bool(true, &quot;Buy side too (BUY labels, stars above bars)&quot;, group = GRP_ST)
+showTgt   = input.bool(true, &quot;Target stars (T1/T2/T3 = next levels past the entry)&quot;, group = GRP_ST)
+starColor = input.color(#ffd600, &quot;Star color&quot;, group = GRP_ST, inline = &quot;c&quot;)
+sellColor = input.color(#f23645, &quot;SELL&quot;, group = GRP_ST, inline = &quot;c&quot;)
+buyColor  = input.color(#089981, &quot;BUY&quot;, group = GRP_ST, inline = &quot;c&quot;)
+flashBars = input.int(3, &quot;Flash the newest ✸ for N bars (live only)&quot;, minval = 0, group = GRP_ST)
+debugSig  = input.bool(false, &quot;Debug: show the 10m RSI and move state&quot;, group = GRP_ST)
+
+showDash  = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB, tooltip = &quot;A small table reading out what this ticker&#x27;s levels are built on: the daily ATR, the base unit u derived from it, and how far the nearest level above and below sits in units of u.\n\nDistance in u is the number worth reading. One daily ATR is about 6.4 u, so a level 7 u away is more than an average day&#x27;s whole range - not a scalp target, whatever list it came from.&quot;)
+dashPos   = input.string(&quot;Top right&quot;, &quot;Position&quot;, options = [&quot;Top right&quot;, &quot;Top centre&quot;, &quot;Middle right&quot;, &quot;Bottom left&quot;], group = GRP_DB, tooltip = &quot;Top right is also where the calibration table goes, so move one of them if you run both.&quot;)
+dashWatch = input.bool(false, &quot;Add a watchlist of other tickers&quot;, group = GRP_DB, tooltip = &quot;One row per ticker below, each showing its daily ATR and that ATR as a percentage of price. Useful for judging reach across names: a 7% move is routine on MU, where ATR is near 10% of price, and rare on AAPL, where it is 2.3%.\n\nEach ticker costs one extra data request, so leave the ones you do not need blank.&quot;)
+wl1 = input.symbol(&quot;&quot;, &quot;1&quot;, group = GRP_DB, inline = &quot;w1&quot;)
+wl2 = input.symbol(&quot;&quot;, &quot;2&quot;, group = GRP_DB, inline = &quot;w1&quot;)
+wl3 = input.symbol(&quot;&quot;, &quot;3&quot;, group = GRP_DB, inline = &quot;w2&quot;)
+wl4 = input.symbol(&quot;&quot;, &quot;4&quot;, group = GRP_DB, inline = &quot;w2&quot;)
+wl5 = input.symbol(&quot;&quot;, &quot;5&quot;, group = GRP_DB, inline = &quot;w3&quot;)
+wl6 = input.symbol(&quot;&quot;, &quot;6&quot;, group = GRP_DB, inline = &quot;w3&quot;)
+
+<span class="c">// Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the</span>
+<span class="c">// glyph opens its tooltip.</span>
+const color NO_BG = color.new(color.black, 100)
+
+<span class="c">// ───────────── Pasted levels ─────────────</span>
+parseSide(string s) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    for tok in str.split(s, &quot;,&quot;)
+        float v = str.tonumber(tok)
+        if not na(v)
+            out.push(v)
+    out
+
+<span class="c">// A+ Scalp Setups: per ticker a trigger and targets for each of the four setups, plus the bias.</span>
+type Setup
+    string       kind            // &quot;Rejection&quot;, &quot;Breakdown&quot;, &quot;Breakout&quot;, &quot;Bounce&quot;
+    float        trig    = na
+    array&lt;float&gt; tgts
+    bool         counter = false // ⚠️ counter-trend
+    bool         fired   = false // triggered this session
+    int          hit     = 0     // targets reached since the trigger
+
+<span class="c">// u is the word in upper case</span>
+setupKind(string u) =&gt;
+    str.contains(u, &quot;REJECT&quot;) ? &quot;Rejection&quot; : str.contains(u, &quot;BREAKDOWN&quot;) ? &quot;Breakdown&quot; : str.contains(u, &quot;BREAKOUT&quot;) ? &quot;Breakout&quot; : str.contains(u, &quot;BOUNCE&quot;) ? &quot;Bounce&quot; : &quot;&quot;
+setupEmoji(string tok) =&gt;
+    str.contains(tok, &quot;❌&quot;) ? &quot;Rejection&quot; : str.contains(tok, &quot;🔄&quot;) ? &quot;Bounce&quot; : str.contains(tok, &quot;🔻&quot;) ? &quot;Breakdown&quot; : str.contains(tok, &quot;🔼&quot;) ? &quot;Breakout&quot; : &quot;&quot;
+<span class="c">// chart mark, like the original: ▲ / ▼ for the Breakout / Breakdown sets, ❌ / 🔄 for the other two</span>
+setupMark(string k) =&gt; k == &quot;Breakout&quot; ? &quot;▲&quot; : k == &quot;Breakdown&quot; ? &quot;▼&quot; : k == &quot;Rejection&quot; ? &quot;❌&quot; : &quot;🔄&quot;
+setupDown(string k) =&gt; k == &quot;Rejection&quot; or k == &quot;Breakdown&quot;
+setupColor(string k) =&gt; k == &quot;Rejection&quot; ? rejSetCol : k == &quot;Breakdown&quot; ? bearColor : k == &quot;Breakout&quot; ? bullColor : bncSetCol
+
+var array&lt;float&gt; manBull  = array.new&lt;float&gt;()
+var array&lt;float&gt; manBear  = array.new&lt;float&gt;()
+var bool         manAuto  = false              // this ticker&#x27;s pasted line was marked ~computed
+var array&lt;float&gt; extBull  = array.new&lt;float&gt;() // +extra levels, drawn dashed beside the rest
+var array&lt;float&gt; extBear  = array.new&lt;float&gt;()
+var array&lt;float&gt; swgBull  = array.new&lt;float&gt;() // ^swing levels, higher timeframes only
+var array&lt;float&gt; swgBear  = array.new&lt;float&gt;()
+var array&lt;Setup&gt; setups   = array.new&lt;Setup&gt;()
+var array&lt;float&gt; setupPx  = array.new&lt;float&gt;()  // every drawn trigger and target, once
+var array&lt;float&gt; trigPx   = array.new&lt;float&gt;()  // the setup triggers alone
+var string       biasPre  = &quot;&quot;
+var string       biasPost = &quot;&quot;
+if barstate.isfirst
+    string me     = str.upper(syminfo.ticker)
+    string stream = &quot;&quot;
+    for ln0 in str.split(str.replace_all(levelsText, &quot;\r&quot;, &quot;&quot;), &quot;\n&quot;)
+<span class="c">        // A leading ~ marks a line as computed rather than published, so it can be drawn gray with</span>
+<span class="c">        // its uncertainty band like the script&#x27;s own ladders. Without it there is no way to tell a</span>
+<span class="c">        // computed number someone pasted from a real one, and it would draw as if it were exact.</span>
+<span class="c">        // A leading + marks an EXTRA set: levels from somewhere else entirely, drawn dashed</span>
+<span class="c">        // beside whatever that ticker already has rather than replacing it. They do not count as</span>
+<span class="c">        // the ticker&#x27;s levels, so a computed ladder still draws under them.</span>
+        string lnRaw = str.replace_all(str.replace_all(ln0, &quot; &quot;, &quot;&quot;), &quot;\t&quot;, &quot;&quot;)
+        bool   isGen = str.startswith(lnRaw, &quot;~&quot;)
+        bool   isExt = str.startswith(lnRaw, &quot;+&quot;)
+        bool   isSwg = str.startswith(lnRaw, &quot;^&quot;)
+        string ln    = str.upper(isGen or isExt or isSwg ? str.substring(lnRaw, 1) : lnRaw)
+<span class="c">        // simple format: &quot;TICKER: …&quot; or &quot;EXCH:TICKER: …&quot; followed by a number</span>
+        if str.match(ln, &quot;^[A-Z0-9._!]+(:[A-Z0-9._!]+)?:[0-9]&quot;) != &quot;&quot;
+            array&lt;string&gt; parts = str.split(ln, &quot;:&quot;)
+            int n = parts.size()
+<span class="c">            // last two pieces are TICKER and the data, so &quot;NASDAQ:META: ...&quot; works too</span>
+            if n &gt;= 2 and parts.get(n - 2) == me
+                array&lt;string&gt; sides = str.split(parts.get(n - 1), &quot;|&quot;)
+                if isExt
+                    if sides.size() &gt; 0
+                        extBull := parseSide(sides.get(0))
+                    if sides.size() &gt; 1
+                        extBear := parseSide(sides.get(1))
+                else if isSwg
+                    if sides.size() &gt; 0
+                        swgBull := parseSide(sides.get(0))
+                    if sides.size() &gt; 1
+                        swgBear := parseSide(sides.get(1))
+                else
+                    if sides.size() &gt; 0
+                        manBull := parseSide(sides.get(0))
+                    if sides.size() &gt; 1
+                        manBear := parseSide(sides.get(1))
+                    manAuto := isGen
+        else
+            stream := stream + &quot; |NL| &quot; + ln0
+<span class="c">    // setups: walk the words; an all-caps word is a ticker, a setup word opens a setup whose first</span>
+<span class="c">    // number is the trigger and the rest are targets, &quot;Bias&quot; switches to collecting the bias text</span>
+<span class="c">    // Each setup is &quot;emoji trigger emoji targets&quot;: ❌ 357.83 🔻 354.47, 352.62, 350.80. So ❌ and 🔄 always</span>
+<span class="c">    // open a setup, and 🔻 / 🔼 open one (Breakdown / Breakout) unless the current setup has its trigger</span>
+<span class="c">    // but no targets yet — then they are the target marker. That works with or without the setup names</span>
+<span class="c">    // (on TSLA 19 Oct the names alone failed and Breakdown/Breakout ran into Rejection). A name, in any</span>
+<span class="c">    // case, also opens a setup; a name right after its own emoji is swallowed so it doesn&#x27;t open twice.</span>
+    string cur  = &quot;&quot;
+    string mode = &quot;&quot;
+    string part = &quot;&quot;
+    string skip = &quot;&quot;
+    int    nlRun = 0
+    Setup  cs   = na
+    for tok0 in str.split(str.replace_all(stream, &quot;\t&quot;, &quot; &quot;), &quot; &quot;)
+        string tok = str.replace_all(tok0, &quot;,&quot;, &quot;&quot;)
+        if tok == &quot;&quot;
+            mode := mode
+        else if tok == &quot;|NL|&quot;
+<span class="c">            // A blank line ends the bias once its &quot;(after 10:00)&quot; text is in, so a disclaimer or</span>
+<span class="c">            // sign-off below the message doesn&#x27;t run into the last ticker&#x27;s bias.</span>
+<span class="c">            // It has to be a blank line, not any line break: on 6 Nov the message put each</span>
+<span class="c">            // &quot;(after 10:00)&quot; phrase on its own line, and ending on a single break silently</span>
+<span class="c">            // dropped the second bias for all four tickers.</span>
+            nlRun += 1
+            if mode == &quot;bias&quot; and part == &quot;post&quot; and nlRun &gt;= 2
+                mode := &quot;&quot;
+        else
+            nlRun := 0
+            string skipIn  = skip
+            skip := &quot;&quot;
+            bool   isNum   = not na(str.tonumber(tok))
+            bool   hasWord = str.match(tok, &quot;[A-Za-z]{3,}&quot;) != &quot;&quot;
+            string emo     = setupEmoji(tok)
+            string word    = mode == &quot;bias&quot; ? &quot;&quot; : setupKind(str.upper(tok))
+            string opn     = &quot;&quot;
+            if str.match(tok, &quot;^[A-Z]{1,6}$&quot;) != &quot;&quot; and not array.from(&quot;VWAP&quot;, &quot;ORB&quot;, &quot;ARB&quot;, &quot;EMA&quot;, &quot;RSI&quot;, &quot;ATH&quot;, &quot;HOD&quot;, &quot;LOD&quot;, &quot;ET&quot;, &quot;AM&quot;, &quot;PM&quot;).includes(tok)
+                cur  := tok
+                mode := &quot;&quot;
+                part := &quot;&quot;
+                cs   := na
+            else if emo != &quot;&quot; and (emo == &quot;Rejection&quot; or emo == &quot;Bounce&quot; or hasWord or na(cs) or cs.tgts.size() &gt; 0 or mode != &quot;setup&quot;)
+                opn  := emo
+                skip := emo
+            else if emo != &quot;&quot;
+                mode := mode   // 🔻 / 🔼 before the targets
+            else if word != &quot;&quot; and word != skipIn
+                opn := word
+            else if word != &quot;&quot; and word == skipIn
+                mode := mode
+            else if str.contains(tok, &quot;counter-trend&quot;)
+                if not na(cs)
+                    cs.counter := true
+            else if tok == &quot;Bias&quot;
+                mode := &quot;bias&quot;
+                cs   := na
+            else if mode == &quot;bias&quot;
+                if str.contains(tok, &quot;(before&quot;)
+                    part := &quot;pre&quot;
+                else if str.contains(tok, &quot;(after&quot;)
+                    part := &quot;post&quot;
+                else if cur == me and str.match(tok, &quot;^[0-9]{1,2}:[0-9]{2}\\)?$&quot;) == &quot;&quot;
+                    if part == &quot;pre&quot;
+                        biasPre := biasPre == &quot;&quot; ? tok : biasPre + &quot; &quot; + tok
+                    else if part == &quot;post&quot;
+                        biasPost := biasPost == &quot;&quot; ? tok : biasPost + &quot; &quot; + tok
+            else if mode == &quot;setup&quot; and not na(cs) and isNum
+                float v = str.tonumber(tok)
+                if na(cs.trig)
+                    cs.trig := v
+                else
+                    cs.tgts.push(v)
+            if opn != &quot;&quot;
+                mode := &quot;setup&quot;
+                cs   := na
+                if cur == me
+                    cs := Setup.new(opn, na, array.new&lt;float&gt;())
+                    setups.push(cs)
+<span class="c">    // setupPx: every price that is drawn. trigPx: the triggers among them, which is what the</span>
+<span class="c">    // rejection warnings use by default — a target is a destination, not a level you trade off.</span>
+    for st in setups
+        bool rb = st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;
+        if not na(st.trig) and (not rb or showRB)
+            if not trigPx.includes(st.trig)
+                trigPx.push(st.trig)
+            if not setupPx.includes(st.trig)
+                setupPx.push(st.trig)
+            if not rb or showRBtg
+                for t in st.tgts
+                    if not setupPx.includes(t)
+                        setupPx.push(t)
+<span class="c">// Hard rule: a pasted level is never replaced, recomputed or dropped. Computed levels only ever</span>
+<span class="c">// fill in a ticker that has nothing pasted for it, and are drawn in gray so the two never blur.</span>
+bool useSetups = setups.size() &gt; 0
+bool hasManual = manBull.size() + manBear.size() &gt; 0 or useSetups
+
+<span class="c">// ───────────── Auto levels ─────────────</span>
+<span class="c">// Calibrated on eleven complete ladders from 23 Oct (SPY, TSLA, NVDA, QQQ, META, MU, PLTR, AMD,</span>
+<span class="c">// MSFT, NFLX, AAPL) — four from the A+ message, the rest read off the indicator. What held:</span>
+<span class="c">//   · one base unit u per ticker-day, shared by both ladders. The T1→T2 gap was identical up and</span>
+<span class="c">//     down to the cent on ten of eleven; only AAPL differed (1.08 up against 0.92 down). It holds</span>
+<span class="c">//     even where a ladder is displaced: SPY&#x27;s bear T1 sits 8.96 u below its trigger and the</span>
+<span class="c">//     spacing beyond it is still exactly 1 u.</span>
+<span class="c">//   · T2 is always exactly one more u past T1 — the one relationship with no exceptions</span>
+<span class="c">//   · T1 sits a median 1.24 u past its trigger (bull) and 1.09 u (bear), range 0.75-8.96</span>
+<span class="c">//   · T3 is the weak one: median 4.21 u up, 5.79 u down, range 3.66-19.51. A structural level</span>
+<span class="c">//     rather than a multiple, which is why the two sides get separate inputs.</span>
+<span class="c">//   · the two triggers straddle the anchor, median 2.17 u apart, range 1.18-2.95</span>
+<span class="c">//   · the midpoint between the triggers sat within 0.75 u of price on all seven symbols where the</span>
+<span class="c">//     chart showed one, and within 0.08 u on AMD — which is what anchoring on the open assumes</span>
+<span class="c">//   · AMD and META gapped on earnings and their ladders sat wholly outside the prior day&#x27;s range,</span>
+<span class="c">//     so the anchor follows the open, not yesterday&#x27;s bar — the old prior-day-range model could</span>
+<span class="c">//     not do that, and missed by 4-11% of the range even on the names that did not gap.</span>
+float dAtr   = na
+float dClose = na
+if levelMode != M_MANUAL or autoCal or showDash
+    [a, c] = request.security(syminfo.tickerid, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+    dAtr   := a
+    dClose := c
+
+<span class="c">// Late pre-market price, frozen at the bell, and today&#x27;s open as the fallback. Both are kept</span>
+<span class="c">// locally so the anchor needs no second request.</span>
+var float preMkt  = na
+var float sessOpen = na
+if session.ismarket and not session.ismarket[1]
+    preMkt := close[1]            // last print before the regular session opened
+if session.isfirstbar_regular
+    sessOpen := open
+
+<span class="c">// Anchor: the late pre-market price. The levels are PUBLISHED pre-market, so the original cannot</span>
+<span class="c">// be reading the 09:30 open — and measuring it says the same. Against the six real ladders of</span>
+<span class="c">// 25 Nov 2026 (SPY, TSLA, NVDA, QQQ, META, MSFT), the trigger midpoint sat:</span>
+<span class="c">//</span>
+<span class="c">//   previous close   median -4.29 u   spread 0.94 u     &lt;- the old fallback, hopeless on a gap day</span>
+<span class="c">//   09:30 open       median +0.58 u   spread 0.86 u</span>
+<span class="c">//   09:00 ET pre     median +0.63 u   spread 0.45 u</span>
+<span class="c">//   09:15 ET pre     median +0.41 u   spread 0.41 u     &lt;- used here</span>
+<span class="c">//</span>
+<span class="c">// Tested out of sample the same day on three tickers whose ladders were computed this way before</span>
+<span class="c">// their real ones arrived, then scored against them:</span>
+<span class="c">//</span>
+<span class="c">//   PLTR   centre -0.06 u   triggers -0.18 / +0.06 u   u 8% low</span>
+<span class="c">//   NFLX   centre -0.10 u   triggers +0.00 / -0.20 u   u 3% high</span>
+<span class="c">//   AAPL   centre +0.23 u   triggers +0.14 / +0.31 u   u 6% low</span>
+<span class="c">//</span>
+<span class="c">// Every centre inside 0.23 u, against the 0.8 u RMS the close/open blend carried. What error is</span>
+<span class="c">// left is in u, not in placement, and it does not share a sign — so it is noise in ATR rather</span>
+<span class="c">// than a bias in u/ATR worth correcting.</span>
+<span class="c">//</span>
+<span class="c">// Pre-market halves the spread against the open. That day gapped down hard — SPY closed 718.78</span>
+<span class="c">// and opened 703.20 — which is exactly when the close anchor falls apart and why the earlier</span>
+<span class="c">// close/open blend, tuned on quiet days, had to go: it would have put QQQ 2.7 u out.</span>
+<span class="c">//</span>
+<span class="c">// anchorOff shifts the midpoint up by a fraction of u, because the real ladders sit consistently</span>
+<span class="c">// above the pre-market print. That offset rests on six ladders from one day; the anchor choice</span>
+<span class="c">// rests on the mechanism as well.</span>
+<span class="c">//</span>
+<span class="c">// Be aware of what this still cannot do. The triggers land roughly 0.8 u out, because the real</span>
+<span class="c">// trigger gap varies from 0.97 to 4.79 u and nothing observable predicts it: prior-day range</span>
+<span class="c">// correlates -0.42 with it, the overnight gap -0.05, and 5-day realised volatility 0.25, over 22</span>
+<span class="c">// samples. The rung spacing is reliable; where the pair of triggers sits is not. For anything you</span>
+<span class="c">// actually trade, paste the real levels.</span>
+<span class="c">//</span>
+<span class="c">// Pre-market needs extended hours on (chart settings, Symbol, Extended trading hours). Without it</span>
+<span class="c">// preMkt never fills and this falls back to the open, then to the previous close.</span>
+float anchorRaw = na(preMkt) ? (na(sessOpen) ? dClose : sessOpen) : preMkt
+float autoU = na(dAtr) ? na : dAtr * autoUnit
+float anchorPx = na(anchorRaw) or na(autoU) ? anchorRaw : anchorRaw + anchorOff * autoU
+
+autoLadder(float ctr, float u, bool up) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    if not na(ctr) and not na(u) and u &gt; 0
+        float dir  = up ? 1.0 : -1.0
+        float t3   = up ? autoT3 : autoT3Dn
+        float trig = ctr + dir * (autoTrigGap / 2) * u
+        out.push(math.round_to_mintick(trig))
+        for m in array.from(autoT1, autoT1 + 1.0, t3)
+            out.push(math.round_to_mintick(trig + dir * m * u))
+    out
+
+bool useAuto = levelMode == M_FALLBACK and not hasManual
+array&lt;float&gt; bulls = useAuto ? autoLadder(anchorPx, autoU, true) : manBull
+array&lt;float&gt; bears = useAuto ? autoLadder(anchorPx, autoU, false) : manBear
+array&lt;float&gt; allLv = useSetups ? setupPx : bulls.copy()   // read-only below, so setupPx needs no copy
+if not useSetups
+    allLv.concat(bears)
+<span class="c">// Which levels can raise a ⚠. With setups that is the four triggers by default rather than all</span>
+<span class="c">// sixteen drawn prices: a target is somewhere price is going, not a level you trade off, and</span>
+<span class="c">// warning on every one of them buried the chart. Manual lists have no triggers, so they warn on</span>
+<span class="c">// everything as before.</span>
+array&lt;float&gt; rejLv = rejScope == R_TRIG and useSetups ? trigPx : allLv
+<span class="c">// Drawn gray, with an uncertainty band: either the script computed the ladder, or a pasted</span>
+<span class="c">// line was marked ~computed. Published levels are exact and are never banded.</span>
+bool isComputed = useAuto or manAuto
+
+<span class="c">// ───────────── Session start ─────────────</span>
+bool newDay = timeframe.change(&quot;D&quot;)
+var bool sawRegular = false
+if session.isfirstbar_regular
+    sawRegular := true
+bool dayStarts = session.isfirstbar_regular or (not sawRegular and newDay)
+var int dayStartBar = na
+if dayStarts
+    dayStartBar := bar_index
+
+var label lastFlash    = na
+var int   lastFlashBar = na
+
+<span class="c">// Every SELL/BUY label and star goes in here so a new session can wipe them (sigToday).</span>
+var array&lt;label&gt; sigLabels = array.new&lt;label&gt;()
+if sigToday and dayStarts
+    for lb in sigLabels
+        lb.delete()
+    sigLabels.clear()
+    lastFlash := na
+
+<span class="c">// SELL/BUY and setup-trigger labels: a second one on the same bar and side joins the first label</span>
+<span class="c">// (&quot;🔄 216.81&quot; + &quot;BUY&quot; → one label, both tooltips) instead of drawing on top of it.</span>
+var array&lt;label&gt;  sideLbl = array.new&lt;label&gt;(2)
+var array&lt;int&gt;    sideBar = array.new&lt;int&gt;(2, -1)
+var array&lt;string&gt; sideTip = array.new&lt;string&gt;(2, &quot;&quot;)
+sigLabel(bool above, string txt, color col, color txtCol, string tip) =&gt;
+    int k = above ? 0 : 1
+    if sideBar.get(k) == bar_index and not na(sideLbl.get(k))
+        label lb = sideLbl.get(k)
+        lb.set_text(lb.get_text() + &quot;\n&quot; + txt)
+        sideTip.set(k, sideTip.get(k) + &quot;\n\n&quot; + tip)
+        lb.set_tooltip(sideTip.get(k))
+    else
+        label lb = label.new(bar_index, 0, txt, yloc = above ? yloc.abovebar : yloc.belowbar, style = above ? label.style_label_down : label.style_label_up, color = col, textcolor = txtCol, size = size.tiny, tooltip = tip)
+        sigLabels.push(lb)
+        sideLbl.set(k, lb)
+        sideBar.set(k, bar_index)
+        sideTip.set(k, tip)
+
+float atrNow = ta.atr(14)
+
+<span class="c">// ───────────── Level lines (redrawn on the last bar only) ─────────────</span>
+var array&lt;line&gt;  lvLines  = array.new&lt;line&gt;()
+var array&lt;label&gt; lvLabels = array.new&lt;label&gt;()
+var array&lt;box&gt;   lvBoxes  = array.new&lt;box&gt;()   // uncertainty bands on the computed triggers
+
+<span class="c">// Lines go down immediately; labels are queued and emitted together by emitLabels once every set</span>
+<span class="c">// has been drawn. They have to be staggered as one group, not per set: a pasted ladder and its</span>
+<span class="c">// +extras are drawn by separate calls but land in the same price space, and APP on 1 Dec 2026 put</span>
+<span class="c">// its 419 trigger one point from its 418 extra, so the two labels sat exactly on top of each other.</span>
+<span class="c">// drawSetups has always staggered; this is the simple-line path catching up.</span>
+var array&lt;float&gt;  labPx  = array.new&lt;float&gt;()
+var array&lt;color&gt;  labCol = array.new&lt;color&gt;()
+var array&lt;string&gt; labTxt = array.new&lt;string&gt;()
+
+drawLevels(array&lt;float&gt; lv, color col, string arrow, int x1, int x2, string sty) =&gt;
+    for v in lv
+        lvLines.push(line.new(x1, v, x2, v, color = col, width = lineWidth, style = sty))
+        labPx.push(v)
+        labCol.push(col)
+        labTxt.push(arrow + &quot; &quot; + str.tostring(v, format.mintick))
+
+<span class="c">// Sort the queue high to low, then shift each label right of the one above it when they are closer</span>
+<span class="c">// together than gap. Selection sort: at most a few dozen levels, once per redraw.</span>
+<span class="c">//</span>
+<span class="c">// Staggering only applies on the fast charts. Whether two labels actually collide depends on the</span>
+<span class="c">// chart&#x27;s vertical zoom, which Pine cannot read, so gap is a proxy - ATR of the chart timeframe.</span>
+<span class="c">// That proxy inverts as the timeframe rises: on 4h, ATR is large enough that levels a point or two</span>
+<span class="c">// apart look &quot;close&quot; and every one of them gets pushed right, while on screen they were never</span>
+<span class="c">// touching. TSLA&#x27;s swing labels on 4h marched 21 bars right on 1 Dec 2026 for that reason.</span>
+<span class="c">// On the fast charts, where the ladder and its extras really do crowd, the proxy works.</span>
+emitLabels(int x2, float gap, bool stagger) =&gt;
+    int n = labPx.size()
+    array&lt;int&gt; idx = array.new&lt;int&gt;()
+    if n &gt; 0
+        for i = 0 to n - 1
+            idx.push(i)
+    if n &gt; 1
+        for i = 0 to n - 2
+            int best = i
+            for j = i + 1 to n - 1
+                if labPx.get(idx.get(j)) &gt; labPx.get(idx.get(best))
+                    best := j
+            if best != i
+                int t = idx.get(i)
+                idx.set(i, idx.get(best))
+                idx.set(best, t)
+    float prev = na
+    int   off  = 0
+    if n &gt; 0
+        for k = 0 to n - 1
+            int i    = idx.get(k)
+            float px = labPx.get(i)
+            off  := stagger and not na(prev) and prev - px &lt; gap ? off + 7 : 0
+            prev := px
+            color c = labCol.get(i)
+            lvLabels.push(label.new(x2 + off, px, labTxt.get(i), style = label.style_label_left, color = color.new(c, 82), textcolor = c, size = size.small))
+
+<span class="c">// Setups, drawn like the original: ▲ / ▼ and the price, no setup names. Breakout (▲) and Breakdown (▼)</span>
+<span class="c">// draw the trigger (a step thicker) and every target; Rejection (❌) and Bounce (🔄) draw their trigger,</span>
+<span class="c">// and their dotted targets only with showRBtg. A price in two setups gets one label (&quot;▼🔄 352.97&quot;).</span>
+<span class="c">// Labels closer than gap in price are staggered sideways so they don&#x27;t sit on top of each other.</span>
+drawSetups(int x1, int x2, float gap) =&gt;
+    map&lt;float, string&gt; marks = map.new&lt;float, string&gt;()
+    map&lt;float, color&gt;  cols  = map.new&lt;float, color&gt;()
+    for st in setups
+        if not na(st.trig) and (showRB or not (st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;))
+            color  c  = setupColor(st.kind)
+            string mk = setupMark(st.kind) + (st.counter ? &quot;⚠️&quot; : &quot;&quot;)
+            bool   rb = st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;
+            lvLines.push(line.new(x1, st.trig, x2, st.trig, color = c, width = lineWidth + 1))
+            marks.put(st.trig, marks.contains(st.trig) ? marks.get(st.trig) + mk : mk)
+            if not cols.contains(st.trig)
+                cols.put(st.trig, c)
+            if not rb or showRBtg
+                for t in st.tgts
+                    lvLines.push(line.new(x1, t, x2, t, color = rb ? color.new(c, 35) : c, width = lineWidth, style = rb ? line.style_dotted : line.style_solid))
+                    string m = setupMark(st.kind)
+                    marks.put(t, marks.contains(t) ? (str.contains(marks.get(t), m) ? marks.get(t) : marks.get(t) + m) : m)
+                    if not cols.contains(t)
+                        cols.put(t, c)
+    array&lt;float&gt; pxs = marks.keys()
+    pxs.sort(order.descending)
+    float prev = na
+    int   off  = 0
+    for px in pxs
+        off  := not na(prev) and prev - px &lt; gap ? off + 7 : 0
+        prev := px
+        color c = cols.get(px)
+        lvLabels.push(label.new(x2 + off, px, marks.get(px) + &quot; &quot; + str.tostring(px, format.mintick), style = label.style_label_left, color = color.new(c, 82), textcolor = c, size = size.small))
+
+biasNow() =&gt;
+    bool pre = hour(timenow, &quot;America/New_York&quot;) * 60 + minute(timenow, &quot;America/New_York&quot;) &lt; 600
+    [pre, pre ? biasPre : biasPost]
+
+var table note = table.new(position.bottom_right, 1, 2)
+float labelGap = atrNow * 0.4
+<span class="c">// The scalp ladder is an intraday object; the ^swing plan is a higher-timeframe one. Where a ticker</span>
+<span class="c">// has both, they split the chart between them rather than piling onto the same one: the ladder owns</span>
+<span class="c">// 5m and 15m, the swing plan owns 4h and up, and neither buries the other. TSLA on 30 Nov 2026 was</span>
+<span class="c">// the case that forced this — an intraday plan naming 21 prices and a swing plan naming 19, which</span>
+<span class="c">// together put 35 lines on a 5m chart.</span>
+<span class="c">//</span>
+<span class="c">// A ticker with no ^line is untouched by the split and draws on every intraday timeframe, exactly as</span>
+<span class="c">// before. That is what scopes this to the ticker that needs it, with no ticker named in the code.</span>
+bool hasSwing = swgBull.size() + swgBear.size() &gt; 0
+bool tfSwing  = hasSwing and timeframe.in_seconds() &gt;= swingMinTf * 60
+bool tfScalp  = timeframe.isintraday and (not hasSwing or timeframe.in_seconds() &lt;= scalpMaxTf * 60)
+<span class="c">// Label staggering is a fast-chart measure; see emitLabels. Keyed on the chart, not on the ticker,</span>
+<span class="c">// so a ticker with no ^line does not stagger on 4h either.</span>
+bool tfDense  = timeframe.in_seconds() &lt;= scalpMaxTf * 60
+if barstate.islast and (tfScalp or tfSwing)
+    for l in lvLines
+        l.delete()
+    lvLines.clear()
+    for lb in lvLabels
+        lb.delete()
+    lvLabels.clear()
+    for bx in lvBoxes
+        bx.delete()
+    lvBoxes.clear()
+    labPx.clear()
+    labCol.clear()
+    labTxt.clear()
+    int x1 = tfScalp and not na(dayStartBar) ? dayStartBar : math.max(bar_index - 100, 0)
+    int x2 = bar_index + labelShift
+<span class="c">    // Daily and up falls through both branches: only the ^swing levels below are drawn there.</span>
+    if tfScalp and useSetups
+        drawSetups(x1, x2, labelGap)
+    else if tfScalp
+<span class="c">        // The computed triggers get a band before the lines, so the lines sit on top of it. Only</span>
+<span class="c">        // the two triggers are banded: the rungs above and below each one are measured far better</span>
+<span class="c">        // than the trigger&#x27;s own placement, and banding all eight would just be soup.</span>
+<span class="c">        // Band width needs a u. For the script&#x27;s own ladder that is autoU; for a ~computed line</span>
+<span class="c">        // it is read back off the ladder itself, where T2 - T1 is exactly one u by construction.</span>
+        float bandU = useAuto ? autoU : (bulls.size() &gt; 2 ? bulls.get(2) - bulls.get(1) : na)
+        if isComputed and autoTrigErr &gt; 0 and not na(bandU) and bandU &gt; 0 and bulls.size() &gt; 0 and bears.size() &gt; 0
+            float e = autoTrigErr * bandU
+            lvBoxes.push(box.new(x1, bulls.get(0) + e, x2, bulls.get(0) - e, border_color = color.new(autoBullCol, 80), bgcolor = color.new(autoBullCol, 90)))
+            lvBoxes.push(box.new(x1, bears.get(0) + e, x2, bears.get(0) - e, border_color = color.new(autoBearCol, 80), bgcolor = color.new(autoBearCol, 90)))
+        drawLevels(bulls, isComputed ? autoBullCol : bullColor, &quot;▲&quot;, x1, x2, line.style_solid)
+        drawLevels(bears, isComputed ? autoBearCol : bearColor, &quot;▼&quot;, x1, x2, line.style_solid)
+<span class="c">    // Extras last and outside the if/else: they are additional to setups, pasted levels and the</span>
+<span class="c">    // computed ladder alike, never instead of any of them.</span>
+    if tfScalp
+        drawLevels(extBull, extCol, &quot;▲&quot;, x1, x2, line.style_dashed)
+        drawLevels(extBear, extCol, &quot;▼&quot;, x1, x2, line.style_dashed)
+    if tfSwing
+        drawLevels(swgBull, swingCol, &quot;▲&quot;, x1, x2, line.style_dashed)
+        drawLevels(swgBear, swingCol, &quot;▼&quot;, x1, x2, line.style_dashed)
+    emitLabels(x2, labelGap, tfDense)
+    if allLv.size() == 0 and extBull.size() + extBear.size() + swgBull.size() + swgBear.size() == 0
+        table.cell(note, 0, 0, &quot;No levels for &quot; + syminfo.ticker + &quot; — paste them in settings&quot;, text_color = color.gray, text_size = size.small)
+    else
+        table.clear(note, 0, 0)
+    [pre, bias] = biasNow()
+    if tfScalp and useSetups and bias != &quot;&quot;
+        color bc = str.contains(bias, &quot;Bearish&quot;) ? bearColor : str.contains(bias, &quot;Bullish&quot;) ? bullColor : color.gray
+        table.cell(note, 0, 1, syminfo.ticker + &quot; bias &quot; + (pre ? &quot;(before 10:00)&quot; : &quot;(after 10:00)&quot;) + &quot;: &quot; + bias, text_color = bc, text_size = size.small, bgcolor = color.new(color.black, 40))
+
+<span class="c">// ───────────── Setup triggers ─────────────</span>
+<span class="c">// Each setup fires once per session: Breakout/Breakdown on a close through the trigger; Rejection when</span>
+<span class="c">// the wick reaches the trigger and the whole body stays under it, Bounce when the wick reaches it and the</span>
+<span class="c">// body stays over it (the ⚠ rule — a candle that slices straight through is a breakdown/breakout, not a</span>
+<span class="c">// rejection). From the next bar on, ★ marks each target as it is reached. Runs before the ⚠ section so</span>
+<span class="c">// a level whose Rejection/Bounce just fired doesn&#x27;t also get a ⚠ on the same bar (firedNow).</span>
+array&lt;float&gt; firedNow = array.new&lt;float&gt;()
+if useSetups and dayStarts
+    for st in setups
+        st.fired := false
+        st.hit   := 0
+if useSetups and showSetSig and timeframe.isintraday and barstate.isconfirmed
+    for st in setups
+        if not na(st.trig) and (showRB or not (st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;))
+            bool   dn  = setupDown(st.kind)
+            string px  = str.tostring(st.trig, format.mintick)
+            string etT = &quot; @ &quot; + str.format_time(time, &quot;HH:mm&quot;, &quot;America/New_York&quot;) + &quot; ET&quot;
+            if not st.fired
+                bool go = switch st.kind
+                    &quot;Breakout&quot;  =&gt; close &gt; st.trig and close[1] &lt;= st.trig
+                    &quot;Breakdown&quot; =&gt; close &lt; st.trig and close[1] &gt;= st.trig
+                    &quot;Rejection&quot; =&gt; high &gt;= st.trig and math.max(open, close) &lt; st.trig
+                    =&gt; low &lt;= st.trig and math.min(open, close) &gt; st.trig
+                if go
+                    if st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;
+                        firedNow.push(st.trig)
+                    st.fired := true
+                    st.hit   := 0
+                    string tg = &quot;&quot;
+                    for [n, t] in st.tgts
+                        tg := tg + (n == 0 ? &quot;&quot; : &quot;, &quot;) + str.tostring(t, format.mintick)
+                    [pre, bias] = biasNow()
+                    string txt = setupMark(st.kind) + &quot; &quot; + px + &quot; triggered&quot; + etT + &quot; (&quot; + str.lower(st.kind) + &quot;)&quot; + &quot;\nTargets: &quot; + tg + (st.counter ? &quot;\n⚠️ counter-trend&quot; : &quot;&quot;) + (bias != &quot;&quot; ? &quot;\nBias &quot; + (pre ? &quot;(before 10:00)&quot; : &quot;(after 10:00)&quot;) + &quot;: &quot; + bias : &quot;&quot;)
+                    sigLabel(dn, setupMark(st.kind) + &quot; &quot; + px, setupColor(st.kind), color.black, txt)
+                    alert(syminfo.ticker + &quot; &quot; + setupMark(st.kind) + &quot; &quot; + px + &quot; triggered (&quot; + str.lower(st.kind) + &quot;) — targets &quot; + tg, alert.freq_once_per_bar_close)
+            else if st.hit &lt; st.tgts.size()
+                string hits = &quot;&quot;
+                while st.hit &lt; st.tgts.size() and (dn ? low &lt;= st.tgts.get(st.hit) : high &gt;= st.tgts.get(st.hit))
+                    string h = &quot;T&quot; + str.tostring(st.hit + 1) + &quot; Complete: &quot; + str.tostring(close, format.mintick) + &quot;\nTarget &quot; + str.tostring(st.tgts.get(st.hit), format.mintick) + &quot; reached&quot; + etT + &quot; (from &quot; + setupMark(st.kind) + &quot; &quot; + px + &quot;)&quot;
+                    hits := hits == &quot;&quot; ? h : hits + &quot;\n&quot; + h
+                    alert(syminfo.ticker + &quot; &quot; + setupMark(st.kind) + &quot; &quot; + px + &quot; T&quot; + str.tostring(st.hit + 1) + &quot; &quot; + str.tostring(st.tgts.get(st.hit), format.mintick) + &quot; reached&quot;, alert.freq_once_per_bar_close)
+                    st.hit += 1
+                if hits != &quot;&quot;
+                    sigLabels.push(label.new(bar_index, 0, &quot;★&quot;, yloc = dn ? yloc.belowbar : yloc.abovebar, style = label.style_label_center, color = NO_BG, textcolor = setupColor(st.kind), size = size.normal, tooltip = hits))
+
+<span class="c">// ───────────── Rejections ─────────────</span>
+<span class="c">// ⚠ is the original&#x27;s warning, at most once per approach to a level (see rejRearm).</span>
+<span class="c">// The name says whose push failed at the level:</span>
+<span class="c">//   &quot;Buy Rejection at L&quot;  — the wick reached L from below, the body stayed under it: buyers were turned</span>
+<span class="c">//                           away. ⚠ under the bar. GOOGL 11:40 + 11:45, MSFT 15:50, META 13:35 (16 Oct).</span>
+<span class="c">//   &quot;Sell Rejection at L&quot; — the wick reached L from above, the body stayed over it: sellers were turned</span>
+<span class="c">//                           away. ⚠ above the bar. MSFT 15:55.</span>
+<span class="c">// ▼ / ▲ are ours: follow-through after a ⚠. Within rejBars bars a red bar closes below both the level</span>
+<span class="c">// and the warning bar&#x27;s close (▼, after a Buy Rejection), or a green bar closes above both (▲, after a</span>
+<span class="c">// Sell Rejection). A close through the level the other way cancels the wait.</span>
+var array&lt;label&gt; rejLabels = array.new&lt;label&gt;()
+var array&lt;float&gt; rejLvls   = array.new&lt;float&gt;()  // level of each marker, for &quot;Latest level&quot;
+var array&lt;int&gt;   upBar     = array.new&lt;int&gt;()    // bar of the last Buy Rejection, per level
+var array&lt;float&gt; upClose   = array.new&lt;float&gt;()
+var array&lt;int&gt;   dnBar     = array.new&lt;int&gt;()    // bar of the last Sell Rejection, per level
+var array&lt;float&gt; dnClose   = array.new&lt;float&gt;()
+var array&lt;bool&gt;  upArm     = array.new&lt;bool&gt;()   // this side of the level may warn again
+var array&lt;bool&gt;  dnArm     = array.new&lt;bool&gt;()
+if upBar.size() != rejLv.size()
+    upBar   := array.new&lt;int&gt;(rejLv.size(), na)
+    upClose := array.new&lt;float&gt;(rejLv.size(), na)
+    dnBar   := array.new&lt;int&gt;(rejLv.size(), na)
+    dnClose := array.new&lt;float&gt;(rejLv.size(), na)
+    upArm   := array.new&lt;bool&gt;(rejLv.size(), true)
+    dnArm   := array.new&lt;bool&gt;(rejLv.size(), true)
+if dayStarts
+<span class="c">    // array.fill() errors on an empty array (a ticker with no levels), hence the size check</span>
+    if upArm.size() &gt; 0
+        upArm.fill(true)
+        dnArm.fill(true)
+    for lb in rejLabels
+        lb.delete()
+    rejLabels.clear()
+    rejLvls.clear()
+
+rejMark(float lv, string glyph, bool above, color col, string txt) =&gt;
+    if rejMode == &quot;Latest level&quot; and rejLabels.size() &gt; 0
+        for k = rejLabels.size() - 1 to 0
+            if rejLvls.get(k) != lv
+                rejLabels.get(k).delete()
+                rejLabels.remove(k)
+                rejLvls.remove(k)
+    rejLabels.push(label.new(bar_index, 0, glyph, yloc = above ? yloc.abovebar : yloc.belowbar, style = label.style_label_center, color = NO_BG, textcolor = col, size = size.small, tooltip = txt))
+    rejLvls.push(lv)
+    alert(syminfo.ticker + &quot; &quot; + txt, alert.freq_once_per_bar_close)
+
+if timeframe.isintraday and barstate.isconfirmed and rejMode != &quot;Off&quot;
+    for [i, v] in rejLv
+        float  tol    = v * rejTol / 100
+        string px     = str.tostring(v, format.mintick)
+        float  bodyHi = math.max(open, close)
+        float  bodyLo = math.min(open, close)
+<span class="c">        // one warning per approach: re-arm once a bar closes well away from the level without touching it</span>
+        if math.abs(close - v) &gt; rejRearm * atrNow and (high &lt; v - tol or low &gt; v + tol)
+            upArm.set(i, true)
+            dnArm.set(i, true)
+<span class="c">        // follow-through first, so a new ⚠ on this bar starts a fresh wait</span>
+        if not na(upBar.get(i))
+            if close &lt; v and close &lt; open and close &lt; upClose.get(i) and bar_index &gt; upBar.get(i)
+                upBar.set(i, na)
+                if rejConf
+                    rejMark(v, &quot;▼&quot;, true, rejDn, &quot;Rejected at &quot; + px + &quot; — follow-through after the Buy Rejection (sell)&quot;)
+            else if close &gt; v + tol or bar_index - upBar.get(i) &gt;= rejBars
+                upBar.set(i, na)
+        if not na(dnBar.get(i))
+            if close &gt; v and close &gt; open and close &gt; dnClose.get(i) and bar_index &gt; dnBar.get(i)
+                dnBar.set(i, na)
+                if rejConf
+                    rejMark(v, &quot;▲&quot;, false, rejUp, &quot;Held at &quot; + px + &quot; — follow-through after the Sell Rejection (buy)&quot;)
+            else if close &lt; v - tol or bar_index - dnBar.get(i) &gt;= rejBars
+                dnBar.set(i, na)
+        bool   setupHere = firedNow.includes(v)
+        if high &gt;= v - tol and bodyHi &lt; v and upArm.get(i) and not setupHere
+            upArm.set(i, false)
+            rejMark(v, &quot;⚠&quot;, false, rejColor, &quot;Buy Rejection at &quot; + px + &quot;\nWarning: buyers pushed into &quot; + px + &quot; and were turned back. If it holds as resistance, look to sell.&quot;)
+            upBar.set(i, bar_index)
+            upClose.set(i, close)
+        if low &lt;= v + tol and bodyLo &gt; v and dnArm.get(i) and not setupHere
+            dnArm.set(i, false)
+            rejMark(v, &quot;⚠&quot;, true, rejColor, &quot;Sell Rejection at &quot; + px + &quot;\nWarning: sellers pushed into &quot; + px + &quot; and were turned back. If it holds as support, look to buy.&quot;)
+            dnBar.set(i, bar_index)
+            dnClose.set(i, close)
+
+if timeframe.isintraday and barstate.isconfirmed and alertCross
+    for v in rejLv
+        if close[1] &lt;= v and close &gt; v
+            alert(syminfo.ticker + &quot; closed above &quot; + str.tostring(v, format.mintick), alert.freq_once_per_bar_close)
+        if close[1] &gt;= v and close &lt; v
+            alert(syminfo.ticker + &quot; closed below &quot; + str.tostring(v, format.mintick), alert.freq_once_per_bar_close)
+
+<span class="c">// ───────────── RSI moves, stars and SELL/BUY ─────────────</span>
+<span class="c">// Everything here was checked against TSLA and CVX 5m data for 16 Oct 2026 (Python replay of the same</span>
+<span class="c">// rules); it reproduces every marker on their charts and nothing else.</span>
+<span class="c">//</span>
+<span class="c">// Stars — one sell move on the 10-min RSI, as spelled out by their tooltips (TSLA 5m):</span>
+<span class="c">//   (start)           RSI crosses below 40 — no marker of its own</span>
+<span class="c">//   ✸ complete        RSI crosses back above 40 before tagging 30                  (11:35)</span>
+<span class="c">//   ★ tagged          RSI drops to 30                                              (13:05)</span>
+<span class="c">//   ✸ exhausted       after the tag, RSI hits 25 then reclaims 30                  (13:25)</span>
+<span class="c">//   ★ solid complete  after the ✸, RSI re-breaks 30 then crosses above 40          (15:45)</span>
+<span class="c">// Assumed, not yet seen: crossing above 40 after a tag (no 25) or after a ✸ (no re-break) also</span>
+<span class="c">// ends the move with the &quot;crossed back through 40&quot; ✸. The buy side mirrors around 50</span>
+<span class="c">// (seen: &quot;Gold star — 10-min RSI tagged 70 (buy) @ 12:55 ET&quot;, CVX 15m).</span>
+<span class="c">// Stars only show for a move that produced a SELL/BUY: TSLA and CVX had buy moves at the 9:35 gap</span>
+<span class="c">// but no BUY, and no stars there; CVX&#x27;s buy move started 11:45, BUY 12:30, star 12:55.</span>
+<span class="c">// Moves carry over from the previous session (MSFT&#x27;s 9:35 SELL and 9:45 ✸ need yesterday&#x27;s RSI).</span>
+<span class="c">//</span>
+<span class="c">// SELL/BUY — &quot;Confluence SELL — RSI&lt;40, ORB/ARB break, EMA9 x2, &lt;VWAP (aggressive 5m)&quot;:</span>
+<span class="c">// the first 5m bar of an active 10m move where all of these hold, once per move. That is why TSLA</span>
+<span class="c">// shows SELLs only at 11:05 and 11:45 (the two move starts), MSFT at its four move starts</span>
+<span class="c">// (9:35, 10:05, 10:25, 10:55) and CVX one BUY at 12:30 (first close above the opening range after</span>
+<span class="c">// its 11:45 move start).</span>
+<span class="c">//</span>
+<span class="c">// Targets — &quot;T1 Complete: 535.02&quot; (MSFT 5m 10:30): T1..Tn are the next levels past the signal bar&#x27;s</span>
+<span class="c">// 5m close (SELL 10:25 closed 535.33 → T1 534.70). A target completes on the first bar whose low</span>
+<span class="c">// (high for BUY) reaches it; the tooltip shows that bar&#x27;s close. A new signal replaces the targets,</span>
+<span class="c">// and they clear at the next session.</span>
+<span class="c">//</span>
+<span class="c">// Timing: each 10m value lands on the last 5m slice of its bar (13:20 bar → 13:25), and a 5m bar sees</span>
+<span class="c">// the move state after any 10m value landing on it. Tooltip times use that 5m clock on every chart</span>
+<span class="c">// (13:25 on TSLA 5m, 12:55 and 12:30 on CVX 15m).</span>
+const int STAMP_MS = 5 * 60 * 1000
+at(int t) =&gt; &quot; @ &quot; + str.format_time(t, &quot;HH:mm&quot;, &quot;America/New_York&quot;) + &quot; ET&quot;
+
+<span class="c">// 10m RSI values that finish on this chart bar, with their 10m close times. Charts at or above 10m</span>
+<span class="c">// scan the 10m bars inside the chart bar; charts below take each 10m bar on the chart bar that</span>
+<span class="c">// closes it, keyed on the close time the request returns.</span>
+<span class="c">// Only the request the chart needs runs (v6 allows requests inside if). TradingView still sets up every</span>
+<span class="c">// request when the script loads, so the lower-timeframe one must always ask for a valid timeframe:</span>
+<span class="c">// it falls back to the chart&#x27;s own when the chart is below sigTf (asking a 5m chart for 10m bars</span>
+<span class="c">// inside each bar is a runtime error even in a branch that never runs).</span>
+bool tenLtf = timeframe.in_seconds() &gt;= timeframe.in_seconds(sigTf)
+var int tenDone = na
+array&lt;float&gt; tenVals  = array.new&lt;float&gt;()
+array&lt;int&gt;   tenTimes = array.new&lt;int&gt;()
+if tenLtf
+    [tenIntra, tenIntraT] = request.security_lower_tf(syminfo.tickerid, tenLtf ? sigTf : timeframe.period, [ta.rsi(close, sigLen), time_close])
+    tenVals  := tenIntra
+    tenTimes := tenIntraT
+else
+    [tenHtf, tenHtfT] = request.security(syminfo.tickerid, sigTf, [ta.rsi(close, sigLen), time_close])
+    if not na(tenHtfT) and time_close &gt;= tenHtfT and (na(tenDone) or tenHtfT != tenDone)
+        tenVals.push(tenHtf)
+        tenTimes.push(tenHtfT)
+        tenDone := tenHtfT
+
+<span class="c">// 5m confluence, computed on 5m data so ORB/ARB/VWAP match on every chart timeframe.</span>
+confluence() =&gt;
+    var float orbHi  = na
+    var float orbLo  = na
+    var float arbHiB = na
+    var float arbLoB = na
+    var float arbHi  = na
+    var float arbLo  = na
+    var int   dn     = 0
+    var int   up     = 0
+    var bool  arbInLo = false  // a close at/above the ARB low since the day (or the ARB) started
+    var bool  arbInHi = false  // a close at/below the ARB high since then
+    bool inOrb = not na(time(timeframe.period, orbSess, &quot;America/New_York&quot;))
+    bool inArb = not na(time(timeframe.period, arbSess, &quot;America/New_York&quot;))
+    if timeframe.change(&quot;D&quot;)
+        orbHi   := na
+        orbLo   := na
+        arbInLo := false
+        arbInHi := false
+    if inOrb
+        orbHi := na(orbHi) ? high : math.max(orbHi, high)
+        orbLo := na(orbLo) ? low : math.min(orbLo, low)
+    if inArb and not inArb[1]
+        arbHiB := high
+        arbLoB := low
+    else if inArb
+        arbHiB := math.max(arbHiB, high)
+        arbLoB := math.min(arbLoB, low)
+    else if inArb[1]
+        arbHi   := arbHiB
+        arbLo   := arbLoB
+        arbInLo := false
+        arbInHi := false
+    float r  = ta.rsi(close, cfRsiLen)
+    float e  = ta.ema(close, cfEmaLen)
+    float vw = ta.vwap(hlc3)
+    dn := close &lt; e ? dn + 1 : 0
+    up := close &gt; e ? up + 1 : 0
+    bool orbDone = not inOrb and not na(orbLo)
+    bool oDn = orbDone and close &lt; orbLo
+    bool oUp = orbDone and close &gt; orbHi
+<span class="c">    // The ARB is only &quot;broken&quot; by crossing it: CVX opened above its ARB high and never came back, so</span>
+<span class="c">    // that did not count, while MSFT opened above its ARB low and the 9:35 drop through it did.</span>
+    bool aDn = not na(arbLo) and close &lt; arbLo and arbInLo
+    bool aUp = not na(arbHi) and close &gt; arbHi and arbInHi
+    if not na(arbLo) and close &gt;= arbLo
+        arbInLo := true
+    if not na(arbHi) and close &lt;= arbHi
+        arbInHi := true
+    bool brkDn = cfBreak == &quot;ORB only&quot; ? oDn : cfBreak == &quot;ORB or ARB&quot; ? oDn or aDn : oDn and aDn
+    bool brkUp = cfBreak == &quot;ORB only&quot; ? oUp : cfBreak == &quot;ORB or ARB&quot; ? oUp or aUp : oUp and aUp
+    bool sellC = r &lt; cfRsiLv and brkDn and dn &gt;= cfEmaBars and close &lt; vw
+    bool buyC  = r &gt; 100 - cfRsiLv and brkUp and up &gt;= cfEmaBars and close &gt; vw
+    [sellC, buyC, time, time_close, close]
+
+bool cfLtf = timeframe.in_seconds() &gt;= timeframe.in_seconds(cfTf)
+var int cfDone = na
+array&lt;bool&gt;  fiveSell  = array.new&lt;bool&gt;()
+array&lt;bool&gt;  fiveBuy   = array.new&lt;bool&gt;()
+array&lt;int&gt;   fiveTimes = array.new&lt;int&gt;()
+array&lt;float&gt; fivePx    = array.new&lt;float&gt;()
+if cfLtf
+    [cfSellArr, cfBuyArr, cfTimeArr, cfCloseArr, cfPxArr] = request.security_lower_tf(syminfo.tickerid, cfLtf ? cfTf : timeframe.period, confluence())
+    fiveSell  := cfSellArr
+    fiveBuy   := cfBuyArr
+    fiveTimes := cfTimeArr
+    fivePx    := cfPxArr
+else
+    [cfSellHtf, cfBuyHtf, cfTimeHtf, cfCloseHtf, cfPxHtf] = request.security(syminfo.tickerid, cfTf, confluence())
+    if not na(cfCloseHtf) and time_close &gt;= cfCloseHtf and (na(cfDone) or cfCloseHtf != cfDone)
+        fiveSell.push(cfSellHtf)
+        fiveBuy.push(cfBuyHtf)
+        fiveTimes.push(cfTimeHtf)
+        fivePx.push(cfPxHtf)
+        cfDone := cfCloseHtf
+
+const int EV_START     = 1
+const int EV_TAG       = 2
+const int EV_EXHAUST   = 3
+const int EV_COMPLETE  = 4
+const int EV_SOLID     = 5
+
+type Move
+    int   state   = 0     // 0 idle · 1 past 40 · 2 tagged 30 · 3 after the exhaustion ✸
+    bool  armed   = false
+    bool  rebroke = false
+    float prev    = na
+    int   id      = 0     // counts moves; bumps on every start
+    int   firedId = -1    // id of the last move that produced a SELL/BUY
+
+<span class="c">// x is RSI measured from the move&#x27;s side: RSI for sells, 100 − RSI for buys.</span>
+step(Move m, float x, array&lt;int&gt; ev) =&gt;
+    int s = m.state
+    if s == 0 and not na(m.prev) and m.prev &gt;= lvEntry and x &lt; lvEntry
+        ev.push(EV_START)
+        m.state := 1
+        m.id    += 1
+    if m.state == 1
+        if x &lt;= lvTag
+            ev.push(EV_TAG)
+            m.state := 2
+            m.armed := x &lt;= lvArm
+        else if s == 1 and x &gt;= lvEntry
+            ev.push(EV_COMPLETE)
+            m.state := 0
+    else if s == 2
+        if x &lt;= lvArm
+            m.armed := true
+        if m.armed and x &gt;= lvTag
+            ev.push(EV_EXHAUST)
+            m.state   := 3
+            m.armed   := false
+            m.rebroke := false
+        else if x &gt;= lvEntry
+            ev.push(EV_COMPLETE)
+            m.state := 0
+            m.armed := false
+    else if s == 3
+        if x &lt; lvTag
+            m.rebroke := true
+        if x &gt;= lvEntry
+            ev.push(m.rebroke ? EV_SOLID : EV_COMPLETE)
+            m.state   := 0
+            m.rebroke := false
+    m.prev := x
+
+<span class="c">// Feeds one 10m value (t = its close time); each event gets a 5m-clock stamp and its move&#x27;s id.</span>
+feed(Move m, float x, int t, array&lt;int&gt; ev, array&lt;int&gt; stamps, array&lt;int&gt; ids) =&gt;
+    step(m, x, ev)
+    while stamps.size() &lt; ev.size()
+        stamps.push(t - STAMP_MS)
+        ids.push(m.id)
+
+<span class="c">// A SELL/BUY can still fire for this move.</span>
+canFire(Move m) =&gt; m.state &gt;= 1 and m.firedId != m.id
+
+var Move sellMove = Move.new()
+var Move buyMove  = Move.new()
+array&lt;int&gt; sellEv = array.new&lt;int&gt;()
+array&lt;int&gt; buyEv  = array.new&lt;int&gt;()
+array&lt;int&gt; sellT  = array.new&lt;int&gt;()
+array&lt;int&gt; buyT   = array.new&lt;int&gt;()
+array&lt;int&gt; sellId = array.new&lt;int&gt;()
+array&lt;int&gt; buyId  = array.new&lt;int&gt;()
+int   cfSellT  = na
+int   cfBuyT   = na
+float cfSellPx = na
+float cfBuyPx  = na
+
+<span class="c">// Walk the 5m bars in order, landing each 10m value before the 5m bar it finishes on.</span>
+int j = 0
+for [k, ft] in fiveTimes
+    while j &lt; tenVals.size() and tenTimes.get(j) - STAMP_MS &lt;= ft
+        float v = tenVals.get(j)
+        if not na(v)
+            feed(sellMove, v, tenTimes.get(j), sellEv, sellT, sellId)
+            feed(buyMove, 100 - v, tenTimes.get(j), buyEv, buyT, buyId)
+        j += 1
+    if canFire(sellMove) and fiveSell.get(k)
+        sellMove.firedId := sellMove.id
+        cfSellT  := ft
+        cfSellPx := fivePx.get(k)
+    if canFire(buyMove) and fiveBuy.get(k)
+        buyMove.firedId := buyMove.id
+        cfBuyT  := ft
+        cfBuyPx := fivePx.get(k)
+while j &lt; tenVals.size()
+    float v = tenVals.get(j)
+    if not na(v)
+        feed(sellMove, v, tenTimes.get(j), sellEv, sellT, sellId)
+        feed(buyMove, 100 - v, tenTimes.get(j), buyEv, buyT, buyId)
+    j += 1
+
+string tfTxt = str.tostring(timeframe.in_seconds(sigTf) / 60) + &quot;-min&quot;
+fmt(float x) =&gt; str.tostring(x)
+
+eventText(int e, bool sell) =&gt;
+    string side  = sell ? &quot;sell&quot; : &quot;buy&quot;
+    string ent   = fmt(sell ? lvEntry : 100 - lvEntry)
+    string tag   = fmt(sell ? lvTag : 100 - lvTag)
+    string arm   = fmt(sell ? lvArm : 100 - lvArm)
+    string above = sell ? &quot;above&quot; : &quot;below&quot;
+    switch e
+        EV_TAG      =&gt; &quot;Gold star — &quot; + tfTxt + &quot; RSI tagged &quot; + tag + &quot; (&quot; + side + &quot;)&quot;
+        EV_EXHAUST  =&gt; &quot;Flashing gold star — &quot; + tfTxt + &quot; RSI hit &quot; + arm + &quot; then reclaimed &quot; + tag + &quot; (&quot; + side + &quot; move exhausted)&quot;
+        EV_COMPLETE =&gt; &quot;Flashing gold star — &quot; + tfTxt + &quot; RSI crossed back through &quot; + ent + &quot;, &quot; + side + &quot; move complete&quot;
+        EV_SOLID    =&gt; &quot;Solid gold star — RSI re-broke &quot; + tag + &quot; after the flashing star, then crossed &quot; + above + &quot; &quot; + ent + &quot;: &quot; + side + &quot; move complete&quot;
+        =&gt; &quot;&quot;
+
+<span class="c">// One short &quot;what to do&quot; line under the tooltip, for the star&#x27;s (latest) event.</span>
+eventHint(int e, bool sell) =&gt;
+    switch e
+        EV_TAG      =&gt; &quot;Stretched — watch for the move to run out.&quot;
+        EV_EXHAUST  =&gt; &quot;Take profits, don&#x27;t chase new &quot; + (sell ? &quot;shorts&quot; : &quot;longs&quot;) + &quot;.&quot;
+        EV_COMPLETE =&gt; &quot;Done for now — wait for the next setup.&quot;
+        EV_SOLID    =&gt; &quot;The last push failed — wait for the next setup.&quot;
+        =&gt; &quot;&quot;
+
+
+<span class="c">// One star per bar; when a 15m/4h bar holds several 10m events the star shows the latest one.</span>
+<span class="c">// The tooltip lists each kind of event once (its latest time) and ends with one hint line.</span>
+<span class="c">// Only moves that produced a SELL/BUY (by the end of this bar) get stars. Returns the ✸ it drew, or na.</span>
+drawEvents(array&lt;int&gt; ev, array&lt;int&gt; times, array&lt;int&gt; ids, int firedId, bool sell) =&gt;
+    array&lt;int&gt;    kinds = array.new&lt;int&gt;()
+    array&lt;string&gt; lines = array.new&lt;string&gt;()
+    int lastE = 0
+    for [i, e] in ev
+        if e != EV_START and ids.get(i) == firedId
+            string txt = eventText(e, sell) + at(times.get(i))
+            alert(syminfo.ticker + &quot; &quot; + txt, alert.freq_once_per_bar_close)
+            int k = kinds.indexof(e)
+            if k &gt;= 0
+                kinds.remove(k)
+                lines.remove(k)
+            kinds.push(e)
+            lines.push(txt)
+            lastE := e
+    string starTxt = lines.join(&quot;\n&quot;) + (lastE != 0 ? &quot;\n&quot; + eventHint(lastE, sell) : &quot;&quot;)
+    label flashLb = na
+    if showStar and lastE != 0
+        bool  flash = lastE == EV_EXHAUST or lastE == EV_COMPLETE
+        label lb    = label.new(bar_index, 0, flash ? &quot;✸&quot; : &quot;★&quot;, yloc = sell ? yloc.belowbar : yloc.abovebar, style = label.style_label_center, color = NO_BG, textcolor = starColor, size = size.normal, tooltip = starTxt)
+        sigLabels.push(lb)
+        if flash
+            flashLb := lb
+    flashLb
+
+label sellFlash = drawEvents(sellEv, sellT, sellId, sellMove.firedId, true)
+label buyFlash  = sigBuy ? drawEvents(buyEv, buyT, buyId, buyMove.firedId, false) : na
+for lb in array.from(sellFlash, buyFlash)
+    if not na(lb)
+        lastFlash    := lb
+        lastFlashBar := bar_index
+
+<span class="c">// Pine only redraws when a tick arrives, so the newest ✸ toggles on every live update.</span>
+varip bool blink = false
+if barstate.isrealtime and not na(lastFlash)
+    blink := not blink
+    bool flashing = bar_index - lastFlashBar &lt; flashBars
+    lastFlash.set_textcolor(flashing and blink ? color.new(starColor, 80) : starColor)
+
+string cfMode = cfTf == &quot;5&quot; ? &quot;aggressive 5m&quot; : str.tostring(timeframe.in_seconds(cfTf) / 60) + &quot;m&quot;
+string emaTxt = &quot;EMA&quot; + str.tostring(cfEmaLen) + &quot; x2&quot;
+string brkTxt = cfBreak == &quot;ORB only&quot; ? &quot;ORB break&quot; : &quot;ORB/ARB break&quot;
+
+<span class="c">// Targets for the latest signal: the next tgtCount levels past its 5m close. Checked from the</span>
+<span class="c">// bar after the signal; a new session clears them.</span>
+var array&lt;float&gt; tgts   = array.new&lt;float&gt;()
+var bool         tgtDn  = true
+var int          tgtHit = 0
+var float        tgtFrom = na  // the signal&#x27;s 5m close
+if dayStarts
+    tgts.clear()
+    tgtHit := 0
+string tgtTxt = &quot;&quot;
+if tgts.size() &gt; tgtHit and showTgt and not useSetups
+    while tgtHit &lt; tgts.size() and (tgtDn ? low &lt;= tgts.get(tgtHit) : high &gt;= tgts.get(tgtHit))
+        string t = &quot;T&quot; + str.tostring(tgtHit + 1) + &quot; Complete: &quot; + str.tostring(close, format.mintick) + &quot;\nTarget &quot; + str.tostring(tgts.get(tgtHit), format.mintick) + &quot; reached — level &quot; + str.tostring(tgtHit + 1) + (tgtDn ? &quot; below the SELL at &quot; : &quot; above the BUY at &quot;) + str.tostring(tgtFrom, format.mintick) + &quot;.&quot;
+        tgtTxt := tgtTxt == &quot;&quot; ? t : tgtTxt + &quot;\n&quot; + t
+        alert(syminfo.ticker + &quot; &quot; + t + &quot; (target &quot; + str.tostring(tgts.get(tgtHit), format.mintick) + &quot;)&quot;, alert.freq_once_per_bar_close)
+        tgtHit += 1
+if tgtTxt != &quot;&quot;
+    sigLabels.push(label.new(bar_index, 0, &quot;★&quot;, yloc = tgtDn ? yloc.belowbar : yloc.abovebar, style = label.style_label_center, color = NO_BG, textcolor = starColor, size = size.normal, tooltip = tgtTxt))
+
+setTargets(float px, bool dn) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    for v in allLv
+        if dn ? v &lt; px : v &gt; px
+            out.push(v)
+    out.sort(dn ? order.descending : order.ascending)
+    out.size() &gt; tgtCount ? out.slice(0, tgtCount) : out
+
+if not na(cfSellT)
+    string txt = &quot;Confluence SELL — RSI&lt;&quot; + fmt(cfRsiLv) + &quot;, &quot; + brkTxt + &quot;, &quot; + emaTxt + &quot;, &lt;VWAP (&quot; + cfMode + &quot;)&quot; + at(cfSellT)
+    alert(syminfo.ticker + &quot; &quot; + txt, alert.freq_once_per_bar_close)
+    if showSig
+        sigLabel(true, &quot;SELL&quot;, sellColor, color.white, txt)
+    tgts    := setTargets(cfSellPx, true)
+    tgtDn   := true
+    tgtHit  := 0
+    tgtFrom := cfSellPx
+if not na(cfBuyT) and sigBuy
+    string txt = &quot;Confluence BUY — RSI&gt;&quot; + fmt(100 - cfRsiLv) + &quot;, &quot; + brkTxt + &quot;, &quot; + emaTxt + &quot;, &gt;VWAP (&quot; + cfMode + &quot;)&quot; + at(cfBuyT)
+    alert(syminfo.ticker + &quot; &quot; + txt, alert.freq_once_per_bar_close)
+    if showSig
+        sigLabel(false, &quot;BUY&quot;, buyColor, color.white, txt)
+    tgts    := setTargets(cfBuyPx, false)
+    tgtDn   := false
+    tgtHit  := 0
+    tgtFrom := cfBuyPx
+
+<span class="c">// Debug: the RSI the stars run on and where each move is. Values show in the Data Window,</span>
+<span class="c">// the table sits bottom-left.</span>
+var int starCount = 0
+for e in sellEv
+    starCount += e != EV_START ? 1 : 0
+for e in buyEv
+    starCount += e != EV_START and sigBuy ? 1 : 0
+float dbgRsi = na
+if debugSig and tenVals.size() &gt; 0
+    dbgRsi := tenVals.last()
+plot(dbgRsi, &quot;Star RSI (10m)&quot;, color.yellow, display = display.data_window)
+plot(debugSig ? sellMove.state : na, &quot;Sell move state&quot;, color.red, display = display.data_window)
+plot(debugSig ? buyMove.state : na, &quot;Buy move state&quot;, color.green, display = display.data_window)
+var table dbg = table.new(position.bottom_left, 2, 6, bgcolor = color.new(color.black, 30))
+if debugSig and barstate.islast
+    dbg.cell(0, 0, &quot;10m feed&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 0, tenLtf ? &quot;10m bars inside chart bar&quot; : &quot;10m bar on its last chart bar&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(0, 1, &quot;10m values this bar&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 1, str.tostring(tenVals.size()), text_color = color.white, text_size = size.small)
+    dbg.cell(0, 2, &quot;last 10m RSI&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 2, str.tostring(sellMove.prev, &quot;#.0&quot;), text_color = color.white, text_size = size.small)
+    dbg.cell(0, 3, &quot;sell / buy state&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 3, str.tostring(sellMove.state) + &quot; / &quot; + str.tostring(buyMove.state), text_color = color.white, text_size = size.small)
+    dbg.cell(0, 4, &quot;star events so far&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 4, str.tostring(starCount), text_color = color.white, text_size = size.small)
+    string parsed = &quot;&quot;
+    for st in setups
+        parsed := parsed + (parsed == &quot;&quot; ? &quot;&quot; : &quot;  &quot;) + setupMark(st.kind) + &quot; &quot; + str.tostring(st.trig) + &quot; +&quot; + str.tostring(st.tgts.size())
+    dbg.cell(0, 5, &quot;setups parsed&quot;, text_color = color.white, text_size = size.small)
+    dbg.cell(1, 5, parsed == &quot;&quot; ? &quot;none&quot; : parsed, text_color = color.white, text_size = size.small)
+
+
+<span class="c">// ───────────── Calibration ─────────────</span>
+<span class="c">// What this ticker&#x27;s pasted levels imply, so the auto inputs can be matched to them. u is taken</span>
+<span class="c">// from the T1→T2 gap, the one spacing that held across every ticker checked.</span>
+pastedLadder(bool up) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    if useSetups
+        for st in setups
+            if st.kind == (up ? &quot;Breakout&quot; : &quot;Breakdown&quot;) and not na(st.trig)
+                out.push(st.trig)
+                for t in st.tgts
+                    out.push(t)
+    else
+        array&lt;float&gt; src = array.new&lt;float&gt;()
+        if up
+            src := manBull.copy()
+        else
+            src := manBear.copy()
+        src.sort(up ? order.ascending : order.descending)
+        out := src
+    out
+
+calRow(table t, int r, string k, string v) =&gt;
+    t.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
+    t.cell(1, r, v, text_color = color.white, text_size = size.small, text_halign = text.align_right)
+
+var table cal = table.new(position.top_right, 2, 8, bgcolor = color.new(color.black, 25))
+if autoCal and barstate.islast
+    array&lt;float&gt; upL = pastedLadder(true)
+    array&lt;float&gt; dnL = pastedLadder(false)
+    float uUp = upL.size() &gt; 2 ? math.abs(upL.get(2) - upL.get(1)) : na
+    float uDn = dnL.size() &gt; 2 ? math.abs(dnL.get(2) - dnL.get(1)) : na
+    float u   = na(uUp) ? uDn : na(uDn) ? uUp : (uUp + uDn) / 2
+    bool  ok  = not na(u) and u &gt; 0
+    calRow(cal, 0, syminfo.ticker + &quot; calibration&quot;, useSetups ? &quot;from setups&quot; : &quot;from pasted list&quot;)
+    calRow(cal, 1, &quot;anchor (pre-market)&quot;, na(anchorPx) ? &quot;n/a&quot; : str.tostring(anchorPx, format.mintick))
+    calRow(cal, 2, &quot;daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;)&quot;, na(dAtr) ? &quot;n/a&quot; : str.tostring(dAtr, &quot;#.##&quot;))
+    calRow(cal, 3, &quot;u implied (T1→T2 gap)&quot;, ok ? str.tostring(u, &quot;#.##&quot;) : &quot;needs 3+ levels&quot;)
+    calRow(cal, 4, &quot;→ u = ATR ×&quot;, ok and not na(dAtr) and dAtr &gt; 0 ? str.tostring(u / dAtr, &quot;#.###&quot;) : &quot;n/a&quot;)
+    calRow(cal, 5, &quot;→ T1 = u ×&quot;, ok and upL.size() &gt; 1 ? str.tostring(math.abs(upL.get(1) - upL.get(0)) / u, &quot;#.##&quot;) : &quot;n/a&quot;)
+    calRow(cal, 6, &quot;→ T3 = u ×&quot;, ok and upL.size() &gt; 3 ? str.tostring(math.abs(upL.get(3) - upL.get(0)) / u, &quot;#.##&quot;) : &quot;n/a&quot;)
+    calRow(cal, 7, &quot;→ trigger gap = u ×&quot;, ok and upL.size() &gt; 0 and dnL.size() &gt; 0 ? str.tostring((upL.get(0) - dnL.get(0)) / u, &quot;#.##&quot;) : &quot;n/a&quot;)
+
+<span class="c">// ───────────── Dashboard ─────────────</span>
+<span class="c">// What this ticker&#x27;s levels are actually built on, and how far the nearest ones are. Distance is</span>
+<span class="c">// given in u as well as in points, because u is the only unit that compares across tickers: on MU</span>
+<span class="c">// a daily ATR is near 10% of price and on AAPL it is 2.3%, so &quot;6 points away&quot; means nothing until</span>
+<span class="c">// you know which stock it is.</span>
+<span class="c">//</span>
+<span class="c">// The watchlist rows cost one data request each, which is why they are off by default and blank.</span>
+<span class="c">// request.security cannot be called from inside a loop with a varying symbol, so the six slots are</span>
+<span class="c">// unrolled rather than iterated.</span>
+<span class="c">// A blank slot still has to request something, because request.security needs a real symbol - it</span>
+<span class="c">// requests this chart&#x27;s own ticker and the row is simply not drawn. The calls sit at global scope</span>
+<span class="c">// and are written out one by one: request.* may not be called from a loop or a function body.</span>
+simple string s1 = wl1 == &quot;&quot; ? syminfo.tickerid : wl1
+simple string s2 = wl2 == &quot;&quot; ? syminfo.tickerid : wl2
+simple string s3 = wl3 == &quot;&quot; ? syminfo.tickerid : wl3
+simple string s4 = wl4 == &quot;&quot; ? syminfo.tickerid : wl4
+simple string s5 = wl5 == &quot;&quot; ? syminfo.tickerid : wl5
+simple string s6 = wl6 == &quot;&quot; ? syminfo.tickerid : wl6
+[a1, p1] = request.security(s1, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a2, p2] = request.security(s2, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a3, p3] = request.security(s3, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a4, p4] = request.security(s4, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a5, p5] = request.security(s5, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a6, p6] = request.security(s6, &quot;D&quot;, [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+
+dashPosition(string p) =&gt;
+    p == &quot;Top centre&quot; ? position.top_center : p == &quot;Middle right&quot; ? position.middle_right : p == &quot;Bottom left&quot; ? position.bottom_left : position.top_right
+
+<span class="c">// nearest drawn level either side of price, and how many are drawn at all</span>
+nearestLv(array&lt;float&gt; src, bool up) =&gt;
+    float best = na
+    for v in src
+        if up and v &gt; close and (na(best) or v &lt; best)
+            best := v
+        if not up and v &lt; close and (na(best) or v &gt; best)
+            best := v
+    best
+
+var table dash = table.new(position.top_right, 3, 12, bgcolor = color.new(color.black, 18), border_color = color.new(color.gray, 60), border_width = 1)
+
+dRow(table t, int r, string k, string v, color vc, string note) =&gt;
+    table.cell(t, 0, r, k,    text_color = color.new(color.white, 35), text_size = size.small, text_halign = text.align_left)
+    table.cell(t, 1, r, v,    text_color = vc,                          text_size = size.small, text_halign = text.align_right)
+    table.cell(t, 2, r, note, text_color = color.new(color.white, 55), text_size = size.small, text_halign = text.align_left)
+
+if showDash and barstate.islast
+    table.clear(dash, 0, 0, 2, 11)
+    table.set_position(dash, dashPosition(dashPos))
+
+<span class="c">    // every price currently drawn on this chart, so &quot;nearest&quot; matches what you can see</span>
+    array&lt;float&gt; drawn = array.new&lt;float&gt;()
+    if tfScalp
+        drawn.concat(allLv.copy())
+        drawn.concat(extBull.copy())
+        drawn.concat(extBear.copy())
+    if tfSwing
+        drawn.concat(swgBull.copy())
+        drawn.concat(swgBear.copy())
+
+    string src = useSetups ? &quot;A+ setups&quot; : manAuto ? &quot;computed&quot; : hasManual ? &quot;published&quot; : useAuto ? &quot;computed&quot; : &quot;none&quot;
+    color  srcC = src == &quot;computed&quot; ? color.new(color.silver, 0) : src == &quot;none&quot; ? color.new(color.gray, 40) : bullColor
+    float  uNow = na(dAtr) ? na : dAtr * autoUnit
+    float  atrPc = na(dAtr) or na(close) or close == 0 ? na : dAtr / close * 100
+
+    int r = 0
+    dRow(dash, r, syminfo.ticker, src, srcC, tfScalp and tfSwing ? &quot;scalp + swing&quot; : tfSwing ? &quot;swing only&quot; : tfScalp ? &quot;scalp&quot; : &quot;hidden here&quot;)
+    r += 1
+    dRow(dash, r, &quot;daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;)&quot;, na(dAtr) ? &quot;n/a&quot; : str.tostring(dAtr, format.mintick), color.new(color.white, 0), na(atrPc) ? &quot;&quot; : str.tostring(atrPc, &quot;#.#&quot;) + &quot;% of price&quot;)
+    r += 1
+    dRow(dash, r, &quot;u  = ATR x &quot; + str.tostring(autoUnit, &quot;#.###&quot;), na(uNow) ? &quot;n/a&quot; : str.tostring(uNow, format.mintick), color.new(color.white, 0), &quot;1 ATR = &quot; + (na(uNow) or uNow == 0 ? &quot;n/a&quot; : str.tostring(dAtr / uNow, &quot;#.#&quot;)) + &quot; u&quot;)
+    r += 1
+
+    float up = nearestLv(drawn, true)
+    float dn = nearestLv(drawn, false)
+    dRow(dash, r, &quot;next level up&quot;, na(up) ? &quot;-&quot; : str.tostring(up, format.mintick), bullColor, na(up) or na(uNow) or uNow == 0 ? &quot;&quot; : &quot;+&quot; + str.tostring((up - close) / uNow, &quot;#.##&quot;) + &quot; u&quot;)
+    r += 1
+    dRow(dash, r, &quot;next level down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(uNow) or uNow == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / uNow, &quot;#.##&quot;) + &quot; u&quot;)
+    r += 1
+    dRow(dash, r, &quot;levels drawn&quot;, str.tostring(drawn.size()), color.new(color.white, 0), extBull.size() + extBear.size() &gt; 0 or swgBull.size() + swgBear.size() &gt; 0 ? str.tostring(extBull.size() + extBear.size()) + &quot; extra, &quot; + str.tostring(swgBull.size() + swgBear.size()) + &quot; swing&quot; : &quot;&quot;)
+    r += 1
+
+<span class="c">    // which setups have fired today, and how many of their targets are in</span>
+    if useSetups
+        string fired = &quot;&quot;
+        int    hits  = 0
+        for st in setups
+            if st.fired
+                fired := fired + (fired == &quot;&quot; ? &quot;&quot; : &quot; &quot;) + setupMark(st.kind)
+                hits  += st.hit
+        dRow(dash, r, &quot;fired today&quot;, fired == &quot;&quot; ? &quot;none yet&quot; : fired, fired == &quot;&quot; ? color.new(color.white, 45) : starColor, hits &gt; 0 ? str.tostring(hits) + &quot; target&quot; + (hits == 1 ? &quot;&quot; : &quot;s&quot;) + &quot; hit&quot; : &quot;&quot;)
+        r += 1
+
+    if dashWatch
+        dRow(dash, r, &quot;watchlist&quot;, &quot;ATR&quot;, color.new(color.white, 35), &quot;% of price&quot;)
+        r += 1
+        for [i, sym] in array.from(wl1, wl2, wl3, wl4, wl5, wl6)
+            if sym != &quot;&quot; and r &lt; 12
+                float wa = i == 0 ? a1 : i == 1 ? a2 : i == 2 ? a3 : i == 3 ? a4 : i == 4 ? a5 : a6
+                float wp = i == 0 ? p1 : i == 1 ? p2 : i == 2 ? p3 : i == 3 ? p4 : i == 4 ? p5 : p6
+                dRow(dash, r, sym, na(wa) ? &quot;n/a&quot; : str.tostring(wa, &quot;#.##&quot;), color.new(color.white, 0), na(wa) or na(wp) or wp == 0 ? &quot;&quot; : str.tostring(wa / wp * 100, &quot;#.#&quot;) + &quot;%&quot;)
+                r += 1
+</code></pre>
+  </article>
+  <article class="card">
+    <div class="head">
+      <div class="who">
+        <h2>Mean Reversion</h2>
+        <p class="desc">Z-score oscillator with dots on the turn, a half-life readout that sizes the lookback, and a variance-ratio gate that hides signals while the symbol is trending.</p>
+      </div>
+      <button class="copy" data-target="f1" type="button">Copy</button>
+    </div>
+    <p class="meta"><span>mean-reversion.pine</span><span>175 lines</span><span>13.8 KB</span></p>
+    <pre class="code"><code id="f1"><span class="c">//@version=6</span>
+<span class="c">// Mean Reversion — z-score oscillator with turn dots, a half-life readout and a regime gate.</span>
+<span class="c">//</span>
+<span class="c">// The line is a z-score: how far price sits from its own rolling mean, measured in standard</span>
+<span class="c">// deviations of that same window. 0 is the mean, +2 is &quot;two sigma rich&quot;, -2 &quot;two sigma cheap&quot;.</span>
+<span class="c">//</span>
+<span class="c">// Defaults are set to match the IA-Mean-Reversion pane on PLTR 2h, read off the chart:</span>
+<span class="c">//   · drawn as a line, not a filled area (switch to Area for the mountains look)</span>
+<span class="c">//   · a zone either side of zero, roughly 0.382 to 0.618, rather than bands out at 2 and 3</span>
+<span class="c">//   · dots on every pivot that happens outside that zone, which is why there are so many of them</span>
+<span class="c">//   · no regime gate — that pane dotted straight through the PLTR run that never reverted</span>
+<span class="c">// The gate is still here and still the most useful thing in the file; it is just off by default so</span>
+<span class="c">// the output matches. Turn it on and the dots during a trend disappear.</span>
+<span class="c">//</span>
+<span class="c">// The rest of the reasoning is in README-mean-reversion.md:</span>
+<span class="c">//   · z-score, not raw distance — a $5 stretch means nothing until you know the stock&#x27;s own spread</span>
+<span class="c">//   · half-life from an AR(1) / Ornstein-Uhlenbeck fit, because knowing a series reverts is not</span>
+<span class="c">//     enough: a 5-bar snapback and a 50-bar grind are both &quot;mean reverting&quot; and only one is</span>
+<span class="c">//     tradeable on your timeframe. It also sets the lookback — convention is about 2x half-life.</span>
+<span class="c">//   · dots mark the turn, not the extreme. Being stretched is not a signal; rolling over is.</span>
+indicator(&quot;Mean Reversion (z-score)&quot;, &quot;MeanRev&quot;, overlay = false, max_labels_count = 500)
+
+<span class="c">// ───────────── Inputs ─────────────</span>
+const string GRP_Z   = &quot;Oscillator&quot;
+const string GRP_SIG = &quot;Turn dots&quot;
+const string GRP_REG = &quot;Regime gate&quot;
+const string GRP_VIS = &quot;Look&quot;
+
+const string D_PEAK  = &quot;At the turn (confirms later)&quot;
+const string D_CROSS = &quot;On the way back (immediate)&quot;
+const string P_LINE  = &quot;Line&quot;
+const string P_AREA  = &quot;Area (mountains)&quot;
+
+src      = input.source(close, &quot;Source&quot;, group = GRP_Z)
+len      = input.int(50, &quot;Lookback&quot;, minval = 5, group = GRP_Z, tooltip = &quot;Bars for the mean and the standard deviation. The convention is roughly twice the half-life — the table shows what that would be for this symbol right now, so you can match it.&quot;)
+smoothLn = input.int(3, &quot;Smooth over&quot;, minval = 1, maxval = 50, group = GRP_Z, tooltip = &quot;EMA applied to the z-score. A raw z-score is jagged enough to throw a pivot every few bars.\n\nThis was briefly raised to 5 because the reference pane on PLTR looked smoother than ours. That was a mistake: their pane covered twelve months and ours covered one, and at that compression any line looks smooth. The MRVL reference, spanning a similar year, is visibly spiky — which is what light smoothing really looks like. Back to 3.\n\nDot density was a fair comparison because it counts per bar, not per pixel; apparent smoothness is not. 1 turns smoothing off.&quot;)
+zoneIn   = input.float(0.382, &quot;Zone from ±&quot;, minval = 0.0, step = 0.01, group = GRP_Z, inline = &quot;lv&quot;)
+zoneOut  = input.float(0.618, &quot;to ±&quot;, minval = 0.01, step = 0.01, group = GRP_Z, inline = &quot;lv&quot;, tooltip = &quot;The shaded zone either side of zero, and the threshold a pivot must be beyond to earn a dot.\n\nThese defaults are measured off the PLTR screenshot, where the bands sit near 0.382 and 0.618 — fib numbers, which fits how the rest of this desk&#x27;s levels are built, though I am reading pixels, not source.\n\nThe textbook mean-reversion setting is 2.0 and 3.0: entry at two sigma, abandon past three. That gives far fewer dots and is the better starting point if you are trading this rather than matching the reference.&quot;)
+
+dotMode  = input.string(D_PEAK, &quot;Dot sits&quot;, options = [D_PEAK, D_CROSS], group = GRP_SIG, tooltip = &quot;\&quot;At the turn\&quot; puts the dot on the actual peak or trough, like the reference pane, but it can only be drawn once the next few bars confirm the turn — so it appears late and must not be read as a live entry. \&quot;On the way back\&quot; fires the moment z re-crosses the zone edge: worse price, honest timing.&quot;)
+confirm  = input.int(3, &quot;Bars either side of the turn&quot;, minval = 1, maxval = 20, group = GRP_SIG, tooltip = &quot;How many bars must be lower (for a peak) on both sides. Also how many bars late the dot appears. Raise it for fewer, larger turns.&quot;)
+newExt   = input.bool(true, &quot;Only on a new extreme&quot;, group = GRP_SIG, tooltip = &quot;Within one trip outside the zone, a dot fires on the first turn and then only on a turn that goes further than any before it. So a shallow dip and the deeper low that follows both get marked, but a shallower wiggle afterwards does not add a third. Turn it off and every qualifying pivot gets a dot, which runs about four times denser than the reference pane.&quot;)
+
+hlGate   = input.bool(true, &quot;Hide dots when the half-life is longer than the lookback&quot;, group = GRP_REG, tooltip = &quot;The half-life is how many bars this symbol has taken to close half the gap to its mean. When that is longer than the window being measured, the oscillator is tracking a drift it will not finish inside the lookback, and fading it is hopeless.\n\nMU on daily reads a half-life near 200 bars against a 50-bar lookback — about ten months to come halfway back — and its May 2026 red dot sat directly under a move from 430 to 900. PLTR on 2h reads 20 to 30 bars against the same 50, comfortably inside, so its dots are untouched by this.\n\nUnlike the trending filter below, this one is on by default: a half-life four times the lookback is not a close call.&quot;)
+gateOn   = input.bool(false, &quot;Hide dots when the symbol is trending&quot;, group = GRP_REG, tooltip = &quot;Off by default so the output matches the reference pane, which has no such filter. Turning it on is the one real improvement here: through a strong trend the z-score pins at an extreme and every fade loses, which is exactly what your own notes describe on AMD (\&quot;smashed out\&quot;) and PLTR (\&quot;no quit and did not mean revert\&quot;).&quot;)
+vrLag    = input.int(4, &quot;Variance ratio horizon (q)&quot;, minval = 2, maxval = 50, group = GRP_REG, tooltip = &quot;Compares the variance of q-bar moves with q times the variance of 1-bar moves. Below 1, moves partly cancel: mean reverting. Above 1, they compound: trending.&quot;)
+hurstMx  = input.float(0.5, &quot;Trade only while Hurst &lt;&quot;, minval = 0.3, maxval = 0.7, step = 0.01, group = GRP_REG, tooltip = &quot;Hurst is derived from the same variance ratio: H = 0.5 x (1 + ln(VR) / ln(q)). Below 0.5 is anti-persistent (reverting), 0.5 is a random walk, above is persistent (trending). Estimates are sensitive to q — change it and the reading moves, so do not tune it per symbol.&quot;)
+
+plotAs   = input.string(P_LINE, &quot;Draw as&quot;, options = [P_LINE, P_AREA], group = GRP_VIS, tooltip = &quot;Line matches the PLTR pane. Area gives the filled mountains from the AMD chart — same numbers, different fill.&quot;)
+upCol    = input.color(#4a7dff, &quot;Rich&quot;, group = GRP_VIS, inline = &quot;c&quot;)
+dnCol    = input.color(#4a7dff, &quot;Cheap&quot;, group = GRP_VIS, inline = &quot;c&quot;)
+hiDot    = input.color(#f23645, &quot;Turn down&quot;, group = GRP_VIS, inline = &quot;d&quot;)
+loDot    = input.color(#089981, &quot;Turn up&quot;, group = GRP_VIS, inline = &quot;d&quot;)
+showTbl  = input.bool(true, &quot;Stats table&quot;, group = GRP_VIS)
+
+<span class="c">// ───────────── Oscillator ─────────────</span>
+<span class="c">// Every ta.* call sits at the top level throughout this file: they keep rolling state, so a call</span>
+<span class="c">// skipped on one bar because a ternary took the other branch corrupts the series from there on.</span>
+float mean = ta.sma(src, len)
+float sd   = ta.stdev(src, len)
+float zRaw = sd &gt; 0 ? (src - mean) / sd : 0.0
+float zEma = ta.ema(zRaw, smoothLn)
+float z    = smoothLn &gt; 1 ? zEma : zRaw
+
+<span class="c">// ───────────── Half-life (AR(1) / Ornstein-Uhlenbeck) ─────────────</span>
+<span class="c">// Regress this bar&#x27;s change in z on last bar&#x27;s z: dz = a + b * z[1]. b is negative for a reverting</span>
+<span class="c">// series; phi = 1 + b is the AR(1) persistence and the half-life is -ln2 / ln(phi). phi &gt;= 1 means</span>
+<span class="c">// the fit found no pull back towards the mean at all, so there is no half-life to report.</span>
+float zPrev = z[1]
+float dz    = z - z[1]
+float sdP   = ta.stdev(zPrev, len)
+float sdD   = ta.stdev(dz, len)
+float corrD = ta.correlation(zPrev, dz, len)
+float slope = sdP &gt; 0 ? corrD * sdD / sdP : na
+float phi   = na(slope) ? na : 1 + slope
+float halfL = not na(phi) and phi &gt; 0 and phi &lt; 1 ? -math.log(2) / math.log(phi) : na
+
+<span class="c">// ───────────── Regime: variance ratio and Hurst ─────────────</span>
+<span class="c">// Var(q-bar returns) against q x Var(1-bar returns). Under a random walk variance grows linearly</span>
+<span class="c">// with the horizon and the ratio is 1; sub-linear growth (&lt; 1) is the mean-reverting case.</span>
+float r1    = src &gt; 0 and src[1] &gt; 0 ? math.log(src / src[1]) : na
+float rq    = src &gt; 0 and src[vrLag] &gt; 0 ? math.log(src / src[vrLag]) : na
+float sdR1  = ta.stdev(r1, len)
+float sdRq  = ta.stdev(rq, len)
+float v1    = math.pow(sdR1, 2)
+float vq    = math.pow(sdRq, 2)
+float vr    = v1 &gt; 0 and not na(vq) ? vq / (vrLag * v1) : na
+float hurst = not na(vr) and vr &gt; 0 ? 0.5 * (1 + math.log(vr) / math.log(vrLag)) : na
+bool  revert = na(hurst) or hurst &lt; hurstMx
+
+<span class="c">// ───────────── Turn dots ─────────────</span>
+<span class="c">// Being stretched is not a signal; rolling over is. Either a confirmed pivot in z (drawn back on</span>
+<span class="c">// the peak, late) or z crossing back inside the zone (on time). The reference pane dots pivots of</span>
+<span class="c">// every size as long as they happen outside the zone, which is why the default zone edge is low.</span>
+float ph = ta.pivothigh(z, confirm, confirm)
+float pl = ta.pivotlow(z, confirm, confirm)
+bool  peakHi  = not na(ph) and ph &gt;= zoneIn
+bool  peakLo  = not na(pl) and pl &lt;= -zoneIn
+bool  crossHi = z &lt; zoneIn and z[1] &gt;= zoneIn
+bool  crossLo = z &gt; -zoneIn and z[1] &lt;= -zoneIn
+
+bool  usePeak = dotMode == D_PEAK
+bool  slowRev = not na(halfL) and halfL &gt; len
+bool  gate    = (not gateOn or revert) and (not hlGate or not slowRev)
+int   dotOff  = usePeak ? -confirm : 0
+
+<span class="c">// A dot per new extreme. The first turn outside the zone is marked; after that only a turn that</span>
+<span class="c">// goes further than any before it in the same trip gets one. A shallow first dip therefore never</span>
+<span class="c">// hides the real low behind it — both are marked — while a shallower wiggle afterwards is ignored.</span>
+<span class="c">// Everything is judged on the pivot&#x27;s own bar (z[confirm]): by the time a pivot confirms, z has</span>
+<span class="c">// often already come back inside the zone, and resetting on the live bar would close the trip</span>
+<span class="c">// before its own pivots had a chance to confirm.</span>
+float zAtDot = usePeak ? z[confirm] : z
+var float hiBest = na
+var float loBest = na
+if zAtDot &lt; zoneIn
+    hiBest := na
+if zAtDot &gt; -zoneIn
+    loBest := na
+
+float hiVal = usePeak ? ph : z
+float loVal = usePeak ? pl : z
+bool  rawHi = usePeak ? peakHi : crossHi
+bool  rawLo = usePeak ? peakLo : crossLo
+bool  newHi = na(hiBest) or hiVal &gt; hiBest
+bool  newLo = na(loBest) or loVal &lt; loBest
+
+bool  dotHi = gate and rawHi and (not newExt or newHi)
+bool  dotLo = gate and rawLo and (not newExt or newLo)
+if rawHi and newHi
+    hiBest := hiVal
+if rawLo and newLo
+    loBest := loVal
+
+<span class="c">// ───────────── Plots ─────────────</span>
+<span class="c">// plot()&#x27;s style argument must be a constant, so both styles are plotted and the unused one is fed</span>
+<span class="c">// na. The line is always drawn; in Area mode the fill sits under it.</span>
+bool  asArea = plotAs == P_AREA
+color zFill  = z &gt;= 0 ? color.new(upCol, 72) : color.new(dnCol, 72)
+plot(asArea ? z : na, &quot;z-score fill&quot;, color = zFill, style = plot.style_area)
+plot(z, &quot;z-score&quot;, color = z &gt;= 0 ? upCol : dnCol, linewidth = 1)
+
+<span class="c">// Bands are plots rather than hlines: hline() only takes a const or an input, so -zoneIn is not a</span>
+<span class="c">// legal argument to it.</span>
+hline(0, &quot;mean&quot;, color = color.new(color.gray, 40), linestyle = hline.style_dotted)
+pEu = plot(zoneIn, &quot;zone inner rich&quot;, color = color.new(hiDot, 55))
+pSu = plot(zoneOut, &quot;zone outer rich&quot;, color = color.new(hiDot, 55))
+pEl = plot(-zoneIn, &quot;zone inner cheap&quot;, color = color.new(loDot, 55))
+pSl = plot(-zoneOut, &quot;zone outer cheap&quot;, color = color.new(loDot, 55))
+fill(pEu, pSu, color = color.new(hiDot, 78), title = &quot;rich zone&quot;)
+fill(pEl, pSl, color = color.new(loDot, 78), title = &quot;cheap zone&quot;)
+
+plotshape(dotHi ? (usePeak ? ph : z) : na, &quot;Turn down&quot;, shape.circle, location.absolute, hiDot, offset = dotOff, size = size.tiny)
+plotshape(dotLo ? (usePeak ? pl : z) : na, &quot;Turn up&quot;, shape.circle, location.absolute, loDot, offset = dotOff, size = size.tiny)
+
+alertcondition(dotHi, &quot;Mean reversion: turn down&quot;, &quot;Stretched rich and rolling over&quot;)
+alertcondition(dotLo, &quot;Mean reversion: turn up&quot;, &quot;Stretched cheap and turning up&quot;)
+
+<span class="c">// ───────────── Stats ─────────────</span>
+var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(color.black, 25))
+tRow(table tb, int r, string k, string v, color c) =&gt;
+    tb.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
+    tb.cell(1, r, v, text_color = c, text_size = size.small, text_halign = text.align_right)
+
+if showTbl and barstate.islast
+    string reg  = na(hurst) ? &quot;unknown&quot; : revert ? &quot;reverting&quot; : &quot;trending — fades are dangerous&quot;
+    color  regC = na(hurst) ? color.gray : revert ? loDot : hiDot
+    tRow(t, 0, &quot;z-score&quot;, str.tostring(z, &quot;#.00&quot;), math.abs(z) &gt;= zoneIn ? (z &gt; 0 ? hiDot : loDot) : color.white)
+    tRow(t, 1, &quot;half-life (bars)&quot;, na(halfL) ? &quot;no pull to the mean&quot; : str.tostring(halfL, &quot;#.0&quot;) + (slowRev ? &quot;  slower than the lookback&quot; : &quot;&quot;), slowRev ? hiDot : color.white)
+    float want = na(halfL) ? na : math.round(halfL * 2)
+    tRow(t, 2, &quot;→ lookback ≈ 2x&quot;, na(want) ? &quot;—&quot; : str.tostring(want, &quot;#&quot;) + (math.abs(want - len) &gt; len * 0.25 ? &quot;  (now &quot; + str.tostring(len) + &quot;)&quot; : &quot;&quot;), color.white)
+    tRow(t, 3, &quot;variance ratio q=&quot; + str.tostring(vrLag), na(vr) ? &quot;—&quot; : str.tostring(vr, &quot;#.00&quot;), color.white)
+    tRow(t, 4, &quot;Hurst&quot;, na(hurst) ? &quot;—&quot; : str.tostring(hurst, &quot;#.00&quot;), regC)
+    tRow(t, 5, &quot;regime&quot;, reg, regC)
+</code></pre>
+  </article>
+  <article class="card">
+    <div class="head">
+      <div class="who">
+        <h2>Mean Reversion notes</h2>
+        <p class="desc">What each number means, how the half-life and Hurst are derived, and where the method is thin.</p>
+      </div>
+      <button class="copy" data-target="f2" type="button">Copy</button>
+    </div>
+    <p class="meta"><span>README-mean-reversion.md</span><span>123 lines</span><span>6.4 KB</span></p>
+    <pre class="code"><code id="f2"># Mean Reversion (z-score) — what it computes and why
+
+## The oscillator (the &quot;mountains&quot;)
+
+```
+z = (price − SMA(price, len)) / stdev(price, len)
+```
+
+How far price sits from its own rolling mean, in standard deviations of that same window. Plotted as
+an area from zero, so stretches read as mountains above and below the line.
+
+A raw distance from a moving average is useless across symbols and across time — $5 away means one
+thing on AMD and another on SPY, and one thing in a calm week and another in a volatile one.
+Dividing by the rolling standard deviation makes the reading comparable.
+
+## Half-life — how fast it reverts
+
+Fits an AR(1), the discrete form of an Ornstein-Uhlenbeck process:
+
+```
+Δz_t = a + b·z_{t−1}        φ = 1 + b        half-life = −ln(2) / ln(φ)
+```
+
+The answer is in bars: how long the series has historically taken to close half the gap to its mean.
+
+This matters more than whether a series reverts at all. A name that snaps back in 5 bars and one
+that grinds back over 50 are both &quot;mean reverting&quot;, and only one is tradeable on a scalping
+timeframe. It also sets the lookback — the common convention is **about 2× the half-life**, and the
+table shows that number next to what you currently have set.
+
+When φ ≥ 1 the fit found no pull toward the mean and the table says so rather than printing a number.
+
+## Regime gate — the part that stops the losses
+
+A z-score pins at +3 for weeks during a strong trend, and every fade against it loses. This is the
+failure mode visible on the AMD chart that prompted the indicator.
+
+The gate is a **variance ratio**:
+
+```
+VR(q) = Var(q-bar returns) / (q × Var(1-bar returns))
+```
+
+Under a random walk, variance grows linearly with horizon and VR = 1. Below 1, moves partly cancel
+each other — mean reverting. Above 1, they compound — trending.
+
+Hurst comes from the same quantity, since `Var(q)/Var(1) = q^(2H)`:
+
+```
+H = 0.5 × (1 + ln(VR) / ln(q))
+```
+
+Below 0.5 anti-persistent, 0.5 random walk, above 0.5 persistent. While H is above the threshold the
+dots are hidden.
+
+## Dots — the turn, not the extreme
+
+Being stretched is a warning, not a signal; the signal is rolling over. Two modes:
+
+- **At the turn** — a confirmed pivot in z. Sits on the actual peak like the chart you showed, but
+  can only be drawn once `confirm` bars have passed, so it **appears late and is not a live entry**.
+- **On the way back** — fires as z re-crosses the threshold. Worse price, honest timing.
+
+## Calibration against the reference indicator
+
+Four screenshots of IA-Mean-Reversion, read structurally. No market data was available to compare
+numerically, so everything here is measured off images.
+
+| chart | oscillator range | zone edges (measured) | dots per bar |
+|---|---|---|---|
+| PLTR 2h, 12 months | −3.0 to +3.5 | ~0.38 / ~0.62 | 1 per 17 |
+| ALAB 1h, 5 months | −0.6 to +1.6 | ~0.21 / ~0.55 | 1 per 25 |
+| MRVL 4h, 12 months | −2.5 to +2.5 | ~0.32 / ~0.75 | 1 per 23 |
+| MU 4h, 10 months | −2.5 to +2.5 | ~0.25 / ~0.54 | 1 per 46 |
+
+**Settled:**
+
+- **Zone edges 0.382 / 0.618.** Three charts agree within reading error. ALAB looks different only
+  because its oscillator spans ±1.6 rather than ±3, so the same fixed band fills more of the pane.
+  That is itself the evidence the zone is a fixed value and not adaptive — adaptive bands would
+  have scaled per symbol and looked proportionally alike.
+- **Roughly one dot per 20 bars.** Consistent across all three. Before the fixes ours ran 1 per 4.
+- **Dots fire at modest extremes**, not just deep ones — red dots appear at 0.3 as readily as 1.5.
+
+- **It is a plain z-score.** PLTR ±3.5, MRVL ±2.5 and MU ±2.5 are all where a z-score lands. ALAB&#x27;s
+  ±1.6 is the exception and its own price action explains it: a sustained trend inflates the rolling
+  standard deviation, which compresses z.
+- **The half-life gate is timeframe-aware, as intended.** MU on 1D reads a half-life of 198.9 bars
+  against a 50-bar lookback, so the gate hides every dot. MU on 4h has six times as many bars per
+  unit of real time, the same drift measures as a far shorter half-life, and the reference pane is
+  full of dots there. Different answers on different timeframes is the gate working.
+
+**Not settled:**
+
+- **The exact zone edges.** Four readings of the lower edge: 0.38, 0.21, 0.32, 0.25 — a ±45% spread
+  on the value used as the dot threshold. Three of the four came in below the 0.382 default, so the
+  true lower edge may be nearer 0.25–0.30, and 0.236/0.618 is as plausible a fib pair as
+  0.382/0.618. Pixel measurement cannot resolve this; reading the value off a vertically stretched
+  reference pane can.
+- **Smoothing.** Comparing apparent smoothness across screenshots at different zoom levels is
+  invalid, and doing it once already produced a wrong change (3 → 5, since reverted). Only a
+  same-symbol, same-timeframe, same-zoom comparison can settle this.
+
+## Honest limits
+
+- **The thresholds are conventions, not optima.** ±2 entry, exit at the mean, abandon past ±3 are
+  what practitioners use; nothing I found backtests them out of sample. Treat them as a starting
+  point and test on your own symbols.
+- **Hurst and half-life estimates are sensitive to their parameters.** Change `q` or the lookback and
+  the reading moves. Don&#x27;t tune them per symbol until a reading looks favourable — that&#x27;s fitting.
+- **Half-life from a short or non-stationary sample is unreliable.** A proper workflow would confirm
+  stationarity with an ADF test, which this does not do.
+- **Nothing here is predictive.** Both the regime measures describe the recent past.
+
+## Sources
+
+- [Mean-Reversion Half-Life [RC Tools]](https://fr.tradingview.com/scripts/statisticalarbritrage/) — half-life as a holding-period guide
+- [Ornstein Uhlenbeck Regime Suite](https://www.mql5.com/en/market/product/187903) — z-score alone is ambiguous without a persistence measure
+- [Claude trading skill: mean reversion](https://skillselion.com/skills/agiprolabs/claude-trading-skills/mean-reversion) — 2× half-life lookback, ±2/0/±3 defaults
+- [Adaptive Hurst Exponent Regime Filter](https://it.tradingview.com/script/wWehKi0T-Adaptive-Hurst-Exponent-Regime-Filter) — Hurst as a regime gate
+- [Hurst Exponent Oscillator [PhenLabs]](https://kr.tradingview.com/scripts/hurstoscillator/) — variance-ratio estimation, parameter sensitivity
+- [Hurst Exponent — StrategyQuant](https://strategyquant.com/codebase/hurst-exponent/) — scaling-exponent method
+</code></pre>
+  </article>
+  <footer>Neither script has been compiled — paste one in and send me any error it raises.</footer>
+</div>
+
+<script>
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = document.getElementById(btn.dataset.target);
+      if (!code) return;
+      var text = code.textContent;
+      var done = function () {
+        var was = btn.textContent;
+        btn.textContent = "Copied";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = was; btn.classList.remove("done"); }, 1600);
+      };
+      var select = function () {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(code);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          btn.textContent = "Selected \u2014 press \u2318C";
+          setTimeout(function () { btn.textContent = "Copy"; }, 2600);
+        } catch (e) { btn.textContent = "Select it manually"; }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, select);
+        } else { select(); }
+      } catch (e) { select(); }
+    });
+  });
+</script>
+
+
+</body></html>

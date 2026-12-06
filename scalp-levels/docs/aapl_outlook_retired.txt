@@ -1,0 +1,11 @@
+(AAPL Technical Outlook, Mon Nov 30. Ladder takes the edge of each target zone price reaches
+ first, in the order the plan lists them. Resistance 360.83 is the bear trigger, the stated
+ break above 361 the bull one. The outlook is a multi-day one: measured from its own entry, most
+ of its targets sit far enough out to be a multi-day move - 398 is +10.2% from the 361 long,
+ 317 is -12.1% from the 360.83 short - so they are on the ^line, 4h and daily only. The +line
+ keeps what is within one daily ATR of price and so reachable in a session. ATR is 8.23.
+ Note that this split is a snapshot: the levels are fixed but price moves, so a level can
+ cross the boundary later. 347 did, which is why it is on the +line rather than the ^line.)
+AAPL: 361, 368, 376, 386 | 360.83, 355, 351, 344
++AAPL: 370 | 354, 347
+^AAPL: 383, 391, 398, 405, 410 | 340, 335, 334, 328, 325, 317, 315

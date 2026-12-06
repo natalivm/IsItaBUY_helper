@@ -1,0 +1,48 @@
+A+ Scalp Setups - Wed Nov 25
+
+SPY
+❌ Rejection 711.38 🔻 705.90, 703.16, 697.21
+🔻 Breakdown 703.08 🔻 692.15, 689.80, 681.71
+🔼 Breakout 705.90 🔼 709.29, 711.64, 717.84 ⚠️ counter-trend
+🔄 Bounce 703.46 🔼 709.29, 712.03, 715.33
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+TSLA
+❌ Rejection 381.86 🔻 375.31, 372.37, 369.43
+🔻 Breakdown 368.75 🔻 366.05, 363.08, 354.46
+🔼 Breakout 375.31 🔼 378.32, 381.29, 386.16 ⚠️ counter-trend
+🔄 Bounce 369.34 🔼 376.00, 379.17, 382.33
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for rips to be likely sold
+
+NVDA
+❌ Rejection 150.19 🔻 146.84, 144.54, 138.65
+🔻 Breakdown 144.72 🔻 141.80, 139.84, 124.51
+🔼 Breakout 149.63 🔼 151.86, 153.82, 157.00 ⚠️ counter-trend
+🔄 Bounce 145.15 🔼 148.72, 151.01, 154.43
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 628.56 🔻 620.80, 617.42, 614.05
+🔻 Breakdown 616.39 🔻 610.38, 607.05, 600.28
+🔼 Breakout 620.80 🔼 624.28, 627.61, 633.33 ⚠️ counter-trend
+🔄 Bounce 616.92 🔼 621.65, 625.53, 630.17
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+(read off the GOAT indicator, Wed Nov 25 - META, MSFT and PLTR had their bear T3 below the visible range)
+META: 581.92, 586.70, 590.06, 596.50 | 574.09, 569.01, 565.65
+MSFT: 490.75, 493.04, 495.85, 501.75 | 477.28, 470.88, 468.07
+PLTR: 155.87, 157.61, 159.21, 162.19 | 152.14, 150.24, 148.63
+NFLX: 58.50, 59.40, 59.70, 60.47 | 57.83, 57.23, 56.93, 55.87
+AAPL: 353.41, 355.38, 356.78, 359.37 | 350.12, 348.60, 347.20, 344.01
+
+(computed 25 Nov, anchored on the 09:15 ET pre-market price and calibrated on the six real
+ladders above - u/ATR 0.157, gap 2.33u, offset +0.42u. Not read off the indicator.)
+~GOOGL: 267.01, 269.07, 270.87, 274.14 | 262.81, 260.08, 258.27, 252.54
+~AVGO: 291.91, 295.43, 298.52, 304.12 | 284.70, 280.02, 276.93, 267.11
+~MU: 593.26, 605.36, 616.00, 635.27 | 568.48, 552.40, 541.76, 508.00
+~AMD: 396.60, 404.95, 412.29, 425.60 | 379.49, 368.39, 361.05, 337.75
+~AMZN: 244.95, 246.74, 248.30, 251.15 | 241.30, 238.93, 237.36, 232.38
