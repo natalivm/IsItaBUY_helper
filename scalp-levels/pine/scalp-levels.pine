@@ -295,8 +295,16 @@ bool hasManual = manBull.size() + manBear.size() > 0 or useSetups
 // owner, 6 Dec 2026). Everything below fits an arithmetic ladder to that output - an anchor, u as
 // a multiple of ATR, a trigger gap, T1/T2/T3 multiples - so it models the numbers, not the
 // mechanism. It fills a ticker with nothing pasted and draws gray for exactly that reason.
-// Reproducing the clusters from Yahoo 1h volume was tried on 6 Dec and failed against a null;
-// see RULES.md before trying again. On a day when price has left recent volume behind, this
+// Reproducing the clusters from Yahoo 1h volume was tried on 6 Dec and failed against a null,
+// and USING volume clusters as levels was then backtested twice and lost both times. Against
+// intraday turning points over 88 symbol-days they beat random on 27% (p<0.0001 the wrong way);
+// against volume-weighted time at price over 128 they beat random on 25%, and 34% when
+// restricted to clusters near price. Do not add them here; see RULES.md before trying again.
+// What those tests did support: this ladder is the best of the five schemes tried for marking
+// turning points (55/88 against random, p=0.025), and it is at or below random for marking
+// where price RESTS - because it leaves 2.33 u empty between the triggers and that empty middle
+// is where price spends the session. That is the dead zone the centre line exists for.
+// On a day when price has left recent volume behind, this
 // ladder will not be close - MU's real breakout trigger on 6 Dec sat 0.655 ATR BELOW the prior
 // close, where this model puts it a constant 0.183 ATR above the anchor.
 // Calibrated on eleven complete ladders from 23 Oct (SPY, TSLA, NVDA, QQQ, META, MU, PLTR, AMD,

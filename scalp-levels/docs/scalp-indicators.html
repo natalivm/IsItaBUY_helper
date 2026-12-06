@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1288 lines</span><span>84.6 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1296 lines</span><span>85.2 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -381,8 +381,16 @@ bool hasManual = manBull.size() + manBear.size() &gt; 0 or useSetups
 <span class="c">// owner, 6 Dec 2026). Everything below fits an arithmetic ladder to that output - an anchor, u as</span>
 <span class="c">// a multiple of ATR, a trigger gap, T1/T2/T3 multiples - so it models the numbers, not the</span>
 <span class="c">// mechanism. It fills a ticker with nothing pasted and draws gray for exactly that reason.</span>
-<span class="c">// Reproducing the clusters from Yahoo 1h volume was tried on 6 Dec and failed against a null;</span>
-<span class="c">// see RULES.md before trying again. On a day when price has left recent volume behind, this</span>
+<span class="c">// Reproducing the clusters from Yahoo 1h volume was tried on 6 Dec and failed against a null,</span>
+<span class="c">// and USING volume clusters as levels was then backtested twice and lost both times. Against</span>
+<span class="c">// intraday turning points over 88 symbol-days they beat random on 27% (p&lt;0.0001 the wrong way);</span>
+<span class="c">// against volume-weighted time at price over 128 they beat random on 25%, and 34% when</span>
+<span class="c">// restricted to clusters near price. Do not add them here; see RULES.md before trying again.</span>
+<span class="c">// What those tests did support: this ladder is the best of the five schemes tried for marking</span>
+<span class="c">// turning points (55/88 against random, p=0.025), and it is at or below random for marking</span>
+<span class="c">// where price RESTS - because it leaves 2.33 u empty between the triggers and that empty middle</span>
+<span class="c">// is where price spends the session. That is the dead zone the centre line exists for.</span>
+<span class="c">// On a day when price has left recent volume behind, this</span>
 <span class="c">// ladder will not be close - MU&#x27;s real breakout trigger on 6 Dec sat 0.655 ATR BELOW the prior</span>
 <span class="c">// close, where this model puts it a constant 0.183 ATR above the anchor.</span>
 <span class="c">// Calibrated on eleven complete ladders from 23 Oct (SPY, TSLA, NVDA, QQQ, META, MU, PLTR, AMD,</span>

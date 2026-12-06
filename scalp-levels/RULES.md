@@ -190,3 +190,44 @@ mechanically sits closer to price — the metric rewards that whether or not the
 *Method note: the first run of this backtest reported three schemes at a perfect 0.0000 median.
 That was timestamps being passed into `atr14` as highs, so every distance was divided by ~86400.
 A scheme scoring exactly zero is a bug, not a finding.*
+
+### Second backtest, 6 Dec: do the levels mark where price RESTS?
+
+Prompted by GOOGL on 4 Dec, where price consolidated around GOAT's 288.26 — true: 8 of the 27 15m
+bars contained it, 29.6% of the session, and the 12:00 bar opened on it to the cent. Our 287.43
+caught the same 8 bars, but **16.0M shares traded at GOAT's level against 6.0M at ours**, because
+the high-volume opening bars straddled 288.26 and not 287.43. That is a different question from
+the turning-point test above, so it was tested as one.
+
+Metric: share of the day's volume that traded in bars touching a level, averaged over 8 levels,
+128 symbol-days (AMD, MU, TSLA, NVDA, SPY, QQQ, GOOGL, META), every set built before the day.
+
+| scheme | mean | beats random | p |
+|---|---|---|---|
+| random (in the ladder's span) | 0.092 | — | — |
+| ATR ladder | 0.081 | 50/128 (39%) | 0.017 *worse* |
+| prior day H/L/C | 0.077 | 51/128 (40%) | 0.027 *worse* |
+| volume peaks near price | 0.053 | 37/108 (34%) | 0.0014 *worse* |
+| volume peaks, top 8 anywhere | 0.047 | 30/122 (25%) | <0.0001 *worse* |
+
+**Volume clusters lose on this metric too**, which is the one that should have suited them: they
+are derived from volume, so marking where volume goes is their home ground. Restricting them to
+clusters near price — closer to what GOAT would do for a scalp ladder — improves them from 25% to
+34% and they still lose. Two metrics, two losses. **Do not put volume clusters in the indicator.**
+
+**But read the table carefully: random wins it, and that is the metric failing, not random being
+clever.** Random levels drawn across the ladder's span land near the middle on average, and the
+middle is where price spends the day. The metric mostly measures "are your levels near price".
+
+**The one real finding is why the ATR ladder loses it.** The ladder leaves `2.33 u` empty between
+its triggers by construction and price rests in exactly that gap, so a scheme that puts levels
+there scores better on resting while scoring worse on turns. That is independent corroboration of
+the dead zone — found first on MU as 23.06 points with nothing drawn in them, and now as a measured
+deficit against random on 128 symbol-days. It is the argument for the centre line, arrived at from
+a completely different direction.
+
+**What the two backtests leave standing:** the ladder marks *turns* better than anything else tried
+(p = 0.025) and marks *rest* worse than nothing at all. Those are consistent — it is a ladder of
+triggers, and a trigger is where price turns, not where it sits. GOAT's levels do the other job.
+Neither test says GOAT's levels are better; the turning-point test had them at median 0.49 u against
+our 0.62 u over six published ladders, with neither beating its own null.
