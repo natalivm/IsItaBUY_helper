@@ -161,7 +161,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -248,15 +248,15 @@ print("\nMETA: level block")
 eups, edns, esr, erules, ebias = parse(plan, "META")
 for v, st, tag in esr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61]
-check("6 levels parsed", len(esr) == 6)
-check("all six prices present, in the order on the chart", [v for v, _, _ in esr] == META_WANT)
+META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327]
+check("7 levels parsed", len(esr) == 7)
+check("all seven prices present, highest first", [v for v, _, _ in esr] == META_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in esr))
 check("every level kept its label", all(tag for _, _, tag in esr))
-check("327 was not entered, not being printed on the chart",
-      all(abs(v - 327) > 1 for v, _, _ in esr) and all(tp != 327 for tp, _, _, _ in erules))
+check("327 entered as spoken, a whole number, unrated, with its note",
+      [(v, st) for v, st, tag in esr if v == 327 and "long-term support" in tag] == [(327, 0)])
 check("no ^META one-line form leaked in", eups == [] and edns == [])
 
 print("\nMETA: if-then rules")
@@ -280,22 +280,25 @@ check("509.77 draws once and names both targets",
 check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
 
 # --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
-# Unrated like MSFT and META. Two numbers on or around the chart must NOT appear: 487.89, the
-# charting tool's cursor readout in the yellow box, and "725 and change", recalled from memory.
+# Unrated like MSFT and META. 487.89, the charting tool's cursor readout in the yellow box, must NOT
+# appear: it is not in the commentary. 727.08 (last week's close) and 725 (the channel top, "725 and
+# change", recalled from memory) are spoken, so they are entered exactly as said.
 print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(plan, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MU_WANT = [1255.00, 996.38, 786.26, 720.69, 691.75, 538.38, 311.49]
-check("7 levels parsed", len(usr) == 7)
-check("all seven prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
+MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49]
+check("9 levels parsed", len(usr) == 9)
+check("all nine prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
 check("every level kept its label", all(tag for _, _, tag in usr))
-check("487.89 (cursor readout) and 725 (from memory) were not entered",
-      all(round(v) not in (488, 725) for v, _, _ in usr)
-      and all(round(x) not in (488, 725) for tp, _, tg, _ in urules for x in (tp, tg)))
+check("487.89 (cursor readout, not in the commentary) was not entered",
+      all(round(v) != 488 for v, _, _ in usr)
+      and all(round(x) != 488 for tp, _, tg, _ in urules for x in (tp, tg)))
+check("725 entered as said, its note saying it is from memory and not exact",
+      [st for v, st, tag in usr if v == 725 and "725 and change" in tag] == [0])
 check("no ^MU one-line form leaked in", uups == [] and udns == [])
 
 print("\nMU: if-then rules")
@@ -312,6 +315,26 @@ check("bias captured", ubias.startswith("Tested channel support"))
 print("    bias: " + ubias)
 udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
 check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
+
+# --- SPCX (SpaceX), from the commentary that follows MU, added 6 Dec ---
+# No chart came with it. 104.83 is the 3 Aug 2026 low, the all-time low, in public/bars/.
+print("\nSPCX: level block")
+xups, xdns, xsr, xrules, xbias = parse(plan, "SPCX")
+for v, st, tag in xsr:
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+check("2 levels parsed", len(xsr) == 2)
+check("both prices present, highest first", [v for v, _, _ in xsr] == [165.15, 104.83])
+check("neither level was given a star rating", all(st == 0 for _, st, _ in xsr))
+check("every level kept its label", all(tag for _, _, tag in xsr))
+check("no ^SPCX one-line form leaked in", xups == [] and xdns == [])
+print("\nSPCX: if-then rules")
+for tp, dn, tg, note in xrules:
+    print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+check("1 rule parsed, < 165.15 leads to 104.83",
+      [(x, y, z) for x, y, z, _ in xrules] == [(165.15, True, 104.83)])
+check("the rule's note survives", all(n for _, _, _, n in xrules))
+check("bias captured", xbias.startswith("Sell signal since the week of October 26"))
+print("    bias: " + xbias)
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

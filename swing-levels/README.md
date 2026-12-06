@@ -167,32 +167,42 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry four tickers:
+The defaults carry five tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
-| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
-| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
+| SPCX | the SpaceX commentary that follows MU's, entered 6 Dec 2026 | 2, unrated — no chart or panel came with it | 1 |
 
-The round trip of all four is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all five is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 8,249 characters** with all four tickers, a fifth of the 40,960-character
+**The default paste is 9,670 characters** with all five tickers, under a quarter of the 40,960-character
 string limit in TradingView's Pine documentation.
 
-**META's 327 is not entered.** The commentary names "327" as long-term support where the market
-can be bought, but no such price is printed on the chart, and the levels it does print near there
-are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
-drawn on a guess.
+**Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
+long-term support where the market can be bought, with no decimals and no matching print on the
+chart, so it goes in as `327`, a whole number, exactly as said. It was first held back as a
+possible mis-hearing and added on 6 Dec on request.
 
-**Two numbers on MU's chart are not levels either.** The yellow box reading 487.89 is the charting
-tool's cursor readout on the channel line, and the commentary's "725 and change" for last week's
-channel top is recalled from memory. The replay asserts neither was entered. MU's first call also
-carries a condition the script cannot express: 786.26 is "in reach especially if we open Monday
-above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the close above 720.69
-that already happened last week, with the open condition kept in its note.
+**MU carries two spoken numbers that are not on its chart.** 727.08 is last week's close, and 725 is
+the channel top as the commentary recalls it from memory: "725 and change". It is entered as `725`,
+the number said, and its note says it is not exact, so the true line sits a little above it. The
+yellow box reading 487.89 is the one number left out: it is the charting tool's cursor readout on
+the channel line, never spoken and not a published level, and the replay asserts it stays out.
+
+MU's first call also carries a condition the script cannot express: 786.26 is "in reach especially
+if we open Monday above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the
+close above 720.69 that already happened last week, with the open condition kept in its note.
+
+**SPCX is SpaceX**, named at the end of the MU segment with no chart of its own: a sell signal the
+week of October 26 below the 165.15 formation, which could contain weekly buying, and the 104.83
+August low as the objective. That is the ticker the rest of this repo uses for SpaceX, and 104.83
+is the 3 Aug 2026 low in `public/bars/SPCX_daily.json`, the lowest print so far, which is how the
+ticker was confirmed. The call already triggered, so it draws as a trigger line at 165.15.
 
 ## Trade hints — the report's own if-then calls
 
