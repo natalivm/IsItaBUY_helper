@@ -26,10 +26,49 @@ def parse_side(s):
             pass
     return out
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+UNIT_MS = {"d": 86400000, "w": 604800000, "m": 2629800000}
+
+def num(x):
+    """str.tonumber, for the shapes a tag can hold: None where the Pine would get na."""
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+def parse_win(t):
+    """parseWin in the Pine: "2-3w" -> (lo ms, hi ms, None, "2–3 wk"), "1w" -> (0, hi, None, "≤1 wk"),
+    "2027-01-31" -> (None, None, (2027, 1, 31), "by 31 Jan"). Anything else is no window at all."""
+    L = len(t)
+    if L == 10 and t[4] == "-" and t[7] == "-":
+        y, m, d = num(t[0:4]), num(t[5:7]), num(t[8:10])
+        if None not in (y, m, d):
+            return None, None, (int(y), int(m), int(d)), "by %d %s" % (int(d), MONTHS[int(m) - 1])
+        return None, None, None, ""
+    if L >= 2:
+        u, body = t[-1], t[:-1]
+        un = {"d": " d", "w": " wk"}.get(u, " mo")
+        dp = body.find("-")
+        a = 0.0 if dp < 0 else num(body[:dp])
+        b = num(body if dp < 0 else body[dp+1:])
+        ms = UNIT_MS.get(u)
+        if ms and a is not None and b is not None and b > 0 and b >= a:
+            f = lambda v: ("%.1f" % v).rstrip("0").rstrip(".")
+            lab = ("≤" + f(b) if dp < 0 else f(a) + "–" + f(b)) + un
+            return int(a * ms), int(b * ms), None, lab
+    return None, None, None, ""
+
+class Rules(list):
+    """The parsed calls, as (trigger, down, target, note), with each one's window alongside in
+    .wins so the tuples every check below unpacks keep their shape."""
+    def __init__(self):
+        super().__init__()
+        self.wins, self.tags = [], []
+
 def parse(text, ticker):
     """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules."""
     me, in_block = ticker.upper(), False
-    ups, dns, sr, rules = [], [], [], []
+    ups, dns, sr, rules = [], [], [], Rules()
     bias = ""
     for ln in text.split("\n"):
         handled = False
@@ -72,7 +111,15 @@ def parse(text, ticker):
                         tg = tt
                     else:
                         continue
-                    rules.append((tp, f1 == "<", tg, "" if sp2 < 0 else r2[sp2+1:].lstrip(" ")))
+                    rest, win, tag = "" if sp2 < 0 else r2[sp2+1:].lstrip(" "), parse_win(""), ""
+                    if rest.startswith("@"):
+                        sp3 = rest.find(" ")
+                        tag = rest[1:] if sp3 < 0 else rest[1:sp3]
+                        rest = "" if sp3 < 0 else rest[sp3+1:].lstrip(" ")
+                        win = parse_win(tag)
+                    rules.append((tp, f1 == "<", tg, rest))
+                    rules.wins.append(win)
+                    rules.tags.append(tag)
             else:
                 sa, sb = ln.find("*"), ln.find("-")
                 sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
@@ -211,8 +258,16 @@ def first_trig(rules, i):
     return not any(rules[j][0] == rules[i][0] and rules[j][1] == rules[i][1]
                    for j in range(i))
 def trig_targets(rules, px, dn):
-    return " / ".join(tg if isinstance(tg, str) else "%g" % tg
-                      for tp, d, tg, _ in rules if tp == px and d == dn)
+    """trigTargets in the Pine: where every call at the trigger gives the same time it is said
+    once at the end; where they differ each target carries its own."""
+    tstr = lambda tg: tg if isinstance(tg, str) else "%g" % tg
+    at = [i for i, (tp, d, _, _) in enumerate(rules) if tp == px and d == dn]
+    labs = [rules.wins[i][3] for i in at]
+    same = all(l == labs[0] for l in labs)
+    parts = [tstr(rules[i][2]) if same or not rules.wins[i][3]
+             else "%s (%s)" % (tstr(rules[i][2]), rules.wins[i][3]) for i in at]
+    s = " / ".join(parts)
+    return s + " (%s)" % labs[0] if same and labs and labs[0] else s
 
 print("\ntrigger dedupe")
 drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(mrules) if first_trig(mrules, i)]
@@ -221,10 +276,10 @@ for tp, dn in drawn:
 check("4 MSFT rules collapse to 2 drawn triggers", len(drawn) == 2)
 check("448.98 draws once, not three times",
       sum(1 for tp, _ in drawn if tp == 448.98) == 1)
-check("its arrow lists all three targets",
-      trig_targets(mrules, 448.98, True) == "428.4 / 398.01 / 350.55")
+check("its arrow lists all three targets, the time only on the one that gives one",
+      trig_targets(mrules, 448.98, True) == "428.4 / 398.01 (1–3 wk) / 350.55")
 check("no target is lost in the collapse",
-      sorted(float(x) for tp, dn in drawn
+      sorted(float(re.sub(r" \(.*?\)", "", x)) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
       == sorted(tg for _, _, tg, _ in mrules))
 # TSLA's five rules have five distinct triggers, so the helper must leave them alone.
@@ -346,7 +401,7 @@ print("    bias: " + xbias)
 xdrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(xrules) if first_trig(xrules, i)]
 check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
 check("139.83 draws once and names both ends of the target area",
-      trig_targets(xrules, 139.83, True) == "104.83 / 98.11")
+      trig_targets(xrules, 139.83, True) == "104.83 / 98.11 (3–5 wk)")
 
 def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collapse=None):
     print("\n%s: level block" % tk)
@@ -400,6 +455,52 @@ ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
     [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41)],
     2, "Tested the channel bottom a couple of weeks ago",
     absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
+
+# --- the time each call gives itself, from its @ tag ---
+# Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
+# than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the
+# window must be the one the words say. Calls that name no time carry no tag.
+print("\ntime windows")
+WINDOWS = {
+    "TSLA":  {(404.11, True): "1–2 d", (388.02, True): "1–2 wk", (432.42, False): "≤3 d",
+              (428.79, False): "2–3 mo"},
+    "MSFT":  {(448.98, True, 398.01): "1–3 wk", (495.90, False): "1–5 wk"},
+    "META":  {(640.70, False): "≤1 wk"},
+    "MU":    {(720.69, False): "≤1 wk", (786.26, False): "2–3 wk", (538.38, True): "3–5 wk"},
+    "SPCX":  {(139.83, True): "3–5 wk", (141.87, False): "by 31 Jan"},
+    "GOOGL": {(295.14, True): "2–5 wk", (295.14, False): "2–3 wk", (252.48, True): "2–3 mo",
+              (335.55, False): "2–5 mo"},
+    "AMZN":  {(281.94, False): "3–5 wk"},
+}
+ntag = 0
+for tk, want in WINDOWS.items():
+    rr = parse(plan, tk)[3]
+    got = {}
+    for (tp, dn, tg, note), win, tag in zip(rr, rr.wins, rr.tags):
+        if tag:
+            ntag += 1
+            check("%s %s %s: the tag @%s parses" % (tk, "<" if dn else ">", tp, tag), win[3] != "")
+        check("%s %s %s: no @ left in the note" % (tk, "<" if dn else ">", tp), "@" not in note)
+        key3, key2 = (tp, dn, tg), (tp, dn)
+        exp = want.get(key3, want.get(key2, "")) if key3 in want or not any(
+            k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
+        check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
+              win[3] == exp)
+check("18 tags in the plan, each one entered on purpose", ntag == 18)
+spcx = parse(plan, "SPCX")[3]
+by = [w[2] for w in spcx.wins if w[2]]
+check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
+check("a window is measured in calendar time: 3-5 weeks is 21 to 35 days",
+      parse_win("3-5w")[:2] == (21 * 86400000, 35 * 86400000))
+check("a single number is an upper bound, opening at the fire", parse_win("1w")[:2] == (0, 604800000))
+check("a month is 30.44 days", parse_win("2-3m")[0] == int(2 * 2629800000))
+for bad in ("3-5x", "5-3w", "w", "0w", "2027-13-x1"):
+    check("a mistyped tag @%s is no window, not a guessed one" % bad, parse_win(bad)[3] == "")
+pine_w = re.search(r'winFrom\s*=\s*input\.time\(timestamp\("([^"]+)"\)', src)
+check("clocks start from 30 Nov 2026, the week these calls were made",
+      bool(pine_w) and pine_w.group(1).startswith("30 Nov 2026"))
+check("a fire is clocked from the bar's close, not its open",
+      "int fc = na(time_close) ? time : time_close" in src and "rgFire.set(j, fc)" in src)
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of

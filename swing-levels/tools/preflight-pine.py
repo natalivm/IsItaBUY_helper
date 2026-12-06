@@ -4,7 +4,7 @@ KW = set('''if else for while break continue switch to by in and or not var vari
 method export import as true false na series simple const input defval'''.split())
 # bare built-ins Pine provides without a namespace
 BUILTIN = set('''open high low close volume time time_close hl2 hlc3 ohlc4 hlcc4 bar_index
-last_bar_index last_bar_time timenow year month weekofyear dayofmonth dayofweek hour minute second
+last_bar_index last_bar_time timenow timestamp year month weekofyear dayofmonth dayofweek hour minute second
 int float bool string color line label table box array matrix map chart polyline linefill
 indicator strategy library plot plotshape plotchar plotarrow plotcandle plotbar hline fill
 bgcolor barcolor alertcondition alert nz na fixnan max_bars_back

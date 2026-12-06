@@ -300,6 +300,62 @@ single day's range — so they draw everywhere. Where a trigger sits at exactly 
 level in a pasted list, only the trigger draws: it carries strictly more information, and two
 lines at one price is just a thicker line.
 
+### Time windows — when a call says it should play out
+
+Most calls give themselves a time: *388.02 is likely Tuesday or Wednesday*, *a three to five week
+sell signal*, *the low 180s by the end of January or sooner*. That goes in as a tag straight after
+the target:
+
+    < 388.02 => 350.13 @1-2w  Close below over 3 to 5 days and 350.13 is expected within 1 to 2 weeks
+    > 141.87 => 180.97 @2027-01-31  Close above 141.87 ... by the end of January or sooner
+
+| tag | means | shown as |
+|---|---|---|
+| `@1-2d` | one to two days after the close that fires it | `1–2 d` |
+| `@2-3w` | two to three weeks | `2–3 wk` |
+| `@2-3m` | two to three months (a month is 30.44 days) | `2–3 mo` |
+| `@1w` | within a week: a single number is an upper bound | `≤1 wk` |
+| `@2027-01-31` | by that date | `by 31 Jan` |
+
+The time shows beside the target wherever the target does: the trigger's label, the arrow's
+tooltip, the dashboard (`104.83 / 98.11 (3–5 wk)`; where calls at one trigger give different times
+each target carries its own, `428.40 / 398.01 (1–3 wk) / 350.55`). Once the trigger **fires**, a
+dotted box goes on the target price across the window, joined to the bar that fired by a dotted
+line. It turns **green, marked hit,** when price trades through the target, and **gray, marked
+missed,** if the window closes first. Windows are calendar time, counted from the **close** of the
+firing bar (a weekly close is Friday, not Monday's open).
+
+`Start the clocks from` (default **30 Nov 2026**, the week these calls were made) stops a close
+through the same price *before* anyone made the call from opening a window: that would grade the
+author on a call they never made. Its arrow still shows. Move the date forward when the plan is
+replaced with a new week of calls. A mistyped tag opens no window rather than a guessed one, and
+the replay checks that every tag parses to the time its call's words give.
+
+How each call's words became a tag, so any can be corrected:
+
+| call | words | tag |
+|---|---|---|
+| TSLA < 404.11 → 388.02 | Tuesday or Wednesday at the latest | `@1-2d` |
+| TSLA < 388.02 → 350.13 | within 1 to 2 weeks | `@1-2w` |
+| TSLA > 432.42 → 453.40 | close above Tue or Wed, 453.40 by Friday | `@3d` |
+| TSLA > 428.79 → 498.83 | within 2 to 3 months | `@2-3m` |
+| MSFT < 448.98 → 398.01 | one to three weeks | `@1-3w` |
+| MSFT > 495.90 → 536.96 | within one to three weeks, five at most | `@1-5w` |
+| META > 640.70 → 679.60 | likely next week | `@1w` |
+| MU > 720.69 → 786.26 | in reach this week | `@1w` |
+| MU > 786.26 → 996.38 | within two to three weeks, by the end of December | `@2-3w` |
+| MU < 538.38 → 311.49 | a three to five week sell signal | `@3-5w` |
+| SPCX < 139.83 → 104.83 / 98.11 | over the next three to five weeks | `@3-5w` |
+| SPCX > 141.87 → 180.97 | by the end of January or sooner | `@2027-01-31` |
+| GOOGL < 295.14 → 252.48 | a two to three, three to five week swing trade | `@2-5w` |
+| GOOGL > 295.14 → 335.55 | within two to three weeks | `@2-3w` |
+| GOOGL < 252.48 → 181.70 | another two to three months | `@2-3m` |
+| GOOGL > 335.55 → 450s | two to three, three to five months out | `@2-5m` |
+| AMZN > 281.94 → 308.41 | a three to five week signal | `@3-5w` |
+
+The rest name no time and carry no tag. GOOGL's 450s is a zone in words, so it gets the time on its
+label and no box: there is no price to put one on.
+
 ## The dashboard
 
 Thirteen rows, answering where we are and what happens next either way.
