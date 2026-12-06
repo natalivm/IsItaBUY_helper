@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1274 lines</span><span>82.5 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1276 lines</span><span>83.0 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -133,7 +133,7 @@ scalpMaxTf = input.int(15, &quot;Scalp levels stop above this timeframe (minutes
 swingMinTf = input.int(240, &quot;Swing levels show from this timeframe up (minutes)&quot;, minval = 1, group = GRP_LV, tooltip = &quot;A swing plan spanning a hundred points is noise on a 5m chart and structure on a 4h one. 240 = 4h, so ^levels appear on 4h, daily and above and stay off 5m and 15m.\n\nOn a daily chart ONLY the ^swing levels draw — the intraday ladder is not meaningful there.&quot;)
 extCol     = input.color(#b39ddb, &quot;+ Extra&quot;, group = GRP_LV, inline = &quot;col2&quot;, tooltip = &quot;Colour of the dashed +extra levels — a second set from another tool, drawn beside this ticker&#x27;s own rather than instead of them.&quot;)
 showCtr    = input.bool(true, &quot;Draw the ladder centre&quot;, group = GRP_LV, inline = &quot;ctr&quot;)
-ctrCol     = input.color(#90a4ae, &quot;&quot;, group = GRP_LV, inline = &quot;ctr&quot;, tooltip = &quot;The price the ladder is built around: the midpoint of its two triggers, which is the anchor the rungs were measured from. It is not a level to trade — nothing is projected off it — but it is the only line that says where the ladder is pinned, and the gap between the triggers has nothing else in it.\n\nThat gap is wide. Across the Fri 4 Dec ladders it runs from 0.66% of price on SPY to 3.33% on AMD, with MU at 3.17% — 23 points on a $727 stock, so a 5m chart can sit inside it all session with nothing drawn anywhere near price.\n\nPrice far from the centre is the warning that a close-anchored ladder has been overtaken. On 6 Dec 2026 the GOAT level at 726.80 on MU sat 0.28 from this centre while the nearest line this script drew was 11.25 away: the ladder was not missing a rung, it was missing its middle.&quot;)
+ctrCol     = input.color(#90a4ae, &quot;&quot;, group = GRP_LV, inline = &quot;ctr&quot;, tooltip = &quot;The midpoint of the two triggers. For a ladder this script computed that is its anchor, the price the rungs were measured from, and the line says where the ladder is pinned. For a PASTED ladder it is only a midpoint: the GOAT indicator derives its levels from volume clusters on the 1h chart, so those levels have no anchor to recover and the midpoint means nothing beyond itself. It is never a level to trade either way — nothing is projected off it — but the gap between the triggers has nothing else in it.\n\nThat gap is wide. Across the Fri 4 Dec ladders it runs from 0.66% of price on SPY to 3.33% on AMD, with MU at 3.17% — 23 points on a $727 stock, so a 5m chart can sit inside it all session with nothing drawn anywhere near price.\n\nPrice far from the centre is the warning that a close-anchored ladder has been overtaken. On 6 Dec 2026 the nearest line this script drew to the GOAT level at 726.80 on MU was 11.25 away, with the centre 0.28 from it — which was coincidence, 726.80 being one of eight volume-cluster levels, but the empty middle it exposed was not.&quot;)
 showRB     = input.bool(false, &quot;Use ❌ Rejection / 🔄 Bounce setups&quot;, group = GRP_LV, inline = &quot;rb&quot;, tooltip = &quot;Setups only. Off (like the original): only the Breakout ▲ and Breakdown ▼ sets are drawn and used for warnings and triggers. On: the Rejection and Bounce triggers are drawn and used too; tick \&quot;targets\&quot; to draw their targets as well.&quot;)
 showRBtg   = input.bool(false, &quot;targets&quot;, group = GRP_LV, inline = &quot;rb&quot;)
 showSetSig = input.bool(true, &quot;Mark setup triggers and their target hits&quot;, group = GRP_LV, tooltip = &quot;Setups only. Breakout/Breakdown trigger on a close through the trigger; Rejection when a wick reaches it and the bar closes back under; Bounce when a wick reaches it and the bar closes back over. Each fires once per session, then ★ marks T1/T2/T3 as they are hit.&quot;)
@@ -464,11 +464,13 @@ bool useAuto = levelMode == M_FALLBACK and not hasManual
 array&lt;float&gt; bulls = useAuto ? autoLadder(anchorPx, autoU, true) : manBull
 array&lt;float&gt; bears = useAuto ? autoLadder(anchorPx, autoU, false) : manBear
 <span class="c">// The centre of the ladder: the midpoint of the two triggers. For a ladder this script computed</span>
-<span class="c">// that is anchorPx back again; for a pasted one it is the anchor whoever built it used, recovered</span>
-<span class="c">// from the levels themselves, which is the only way to get at it. Nothing else on the chart marks</span>
-<span class="c">// it, and the triggers sit 2.33 u apart with nothing between them, so on a wide name price spends</span>
-<span class="c">// the session in a gap. Not drawn under A+ setups: those carry four triggers of their own and no</span>
-<span class="c">// such gap. ladderU is the pasted ladder&#x27;s own u, T2 - T1 being exactly one u by construction.</span>
+<span class="c">// that is anchorPx back again, and it is a real anchor. For a PASTED ladder it is a midpoint and</span>
+<span class="c">// nothing more - the GOAT indicator reads its levels off volume clusters on the 1h chart, so a</span>
+<span class="c">// published ladder was never built outward from a centre and has none to recover. Drawn anyway</span>
+<span class="c">// because the triggers sit 2.33 u apart with nothing between them and price spends the session in</span>
+<span class="c">// that gap on a wide name, which is worth seeing whatever produced the levels either side of it.</span>
+<span class="c">// Not drawn under A+ setups: those carry four triggers of their own and no such gap. ladderU is</span>
+<span class="c">// the pasted ladder&#x27;s own T2 - T1, one u by construction in a ladder this script built.</span>
 float ladderCtr = not useSetups and bulls.size() &gt; 0 and bears.size() &gt; 0 ? (bulls.get(0) + bears.get(0)) / 2 : na
 float ladderU   = not useSetups and bulls.size() &gt; 2 ? bulls.get(2) - bulls.get(1) : na
 array&lt;float&gt; allLv = useSetups ? setupPx : bulls.copy()   // read-only below, so setupPx needs no copy
