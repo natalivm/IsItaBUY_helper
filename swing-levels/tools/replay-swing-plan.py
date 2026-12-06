@@ -104,13 +104,10 @@ print("plan text as Pine sees it:\n  " + plan.replace("\n", "\n  ") + "\n")
 ups, dns, sr, rules, bias = parse(plan, "TSLA")
 
 # --- the retired ^TSLA swing plan ---
-# Retired from this script's paste box on 6 Dec, and Scalp Levels dropped its copy the same day,
-# so it is live nowhere. This folder's archive is the record and must hold all 20 prices, in
-# order, to the cent. Scalp Levels' full-reset archive of that day holds a second copy; where
-# that folder sits beside this one, the two are checked against each other.
+# Retired from this script's paste box on 6 Dec. This folder's archive is the record and must hold
+# all 20 prices, in order, to the cent. Nothing here reads scalp-levels/ any more.
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 ARCH = DOCS / 'tsla_swing_plan_retired_dec06.txt'
-FULL = DOCS.parent.parent / 'scalp-levels' / 'docs' / 'levels_dec06_pre_full_reset_archive.txt'
 
 def swing_line(text):
     m = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', text)
@@ -127,11 +124,6 @@ if a:
     check("all 20 prices, 11 up and 9 down", len(a[0]) == 11 and len(a[1]) == 9)
     print("    archived: %s | %s" % (", ".join("%g" % v for v in a[0]),
                                      ", ".join("%g" % v for v in a[1])))
-if FULL.exists():
-    check("Scalp Levels' full-reset archive holds the same 20, in order, to the cent",
-          swing_line(open(FULL, encoding='utf-8').read()) == a)
-else:
-    print("  skip  Scalp Levels' full-reset archive is not beside this folder")
 
 # --- the pasted support-and-resistance list ---
 print("\nTSLA: support-and-resistance block")

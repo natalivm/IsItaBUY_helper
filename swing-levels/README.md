@@ -18,13 +18,15 @@ in source and is obviously wrong on a chart.
 | `tools/replay-swing-plan.py` | parser replay for `planText`. **Run after every edit to it** |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
 | `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
+| `tools/check-pine.py`, `tools/preflight-pine.py` | static checks for the Pine source: escapes, indents, loop guards, undefined names. **Run both after every edit** |
+| `RULES.md` | the working rules, above all that a level the user provides is never altered |
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 
-Split out of `scalp-levels/` on 6 Dec 2026. Like that folder, nothing here is part of the IsItaBUY
-site build: `tsconfig.json` and `eslint.config.js` exclude both. Two things stay shared with Scalp
-Levels and live there: the static checks in `../scalp-levels/tools/` (see *Verifying a change*),
-and the working rules in `../scalp-levels/RULES.md`, above all that a level the user provides is
-never altered.
+Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
+folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
+`tools/` and the working rules into `RULES.md`, so a change to Scalp Levels cannot break a check
+here and the reverse. Like that folder, nothing here is part of the IsItaBUY site build:
+`tsconfig.json` and `eslint.config.js` exclude both.
 
 ## Pivots — the one setting that matters
 
@@ -341,8 +343,7 @@ The order is: **archive first, then remove, then say exactly what went.** All 20
 the archive holds all 20 to the cent, so the retirement cannot quietly lose a price.
 
 Scope was deliberately narrow: removed from **this script only**. Scalp Levels kept its copy until
-its own full reset later the same day, and that reset's archive holds the same 20 prices. Where
-`scalp-levels/` sits beside this folder, the replay checks the two copies agree.
+its own full reset later the same day; that is Scalp's record and is no longer checked from here.
 
 | | before | after |
 |---|---|---|
@@ -420,11 +421,10 @@ literal, re-implements the token loop, and checks every ticker's prices, star co
 if-then calls against what was entered, in order and to the cent. It also checks the retired
 `^TSLA` plan's archive.
 
-The static checks are shared with Scalp Levels and live in its folder. Give them this script's
-path:
+The static checks live in `tools/`; run them from this folder:
 
-    python3 ../scalp-levels/tools/check-pine.py pine/swing-levels.pine
-    python3 ../scalp-levels/tools/preflight-pine.py pine/swing-levels.pine
+    python3 tools/check-pine.py pine/swing-levels.pine
+    python3 tools/preflight-pine.py pine/swing-levels.pine
 
 `check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
 to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
