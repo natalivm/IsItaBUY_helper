@@ -356,5 +356,34 @@ check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
 check("139.83 draws once and names both ends of the target area",
       trig_targets(xrules, 139.83, True) == "104.83 / 98.11")
 
+# --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
+# planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
+# ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
+# constant string and cannot read the box, so it is checked here against the box instead: add a
+# ticker to the plan without adding it there and this fails.
+print("\ncoverage")
+def plan_tickers(text):
+    out = []
+    for ln in text.split("\n"):
+        bare = ln.replace("^", "")
+        cp = bare.find(":")
+        if cp > 0:
+            tk = bare[:cp].replace(" ", "").upper()
+            if 0 < len(tk) <= 12 and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._!" for c in tk) \
+                    and tk not in out:
+                out.append(tk)
+    return out
+tks = plan_tickers(plan)
+print("    plan covers: " + ", ".join(tks))
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX", tks == ["TSLA", "MSFT", "META", "MU", "SPCX"])
+mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
+check("the settings note lists the same tickers, in the same order",
+      bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
+check("a heading with a colon is not taken for a ticker",
+      plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
+for gate, n in (("if showPiv and active", 2), ("if showTl and active and", 1),
+                ("useAuto   = showLv and active and", 1), ("if not active", 1)):
+    check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
+
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

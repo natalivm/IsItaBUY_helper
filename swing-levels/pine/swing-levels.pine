@@ -76,6 +76,7 @@ planText  = input.text_area("(The ^TSLA swing plan of Mon 30 Nov was retired fro
 planMinTf = input.int(1, "Show pasted levels from this timeframe up (minutes)", minval = 1, group = GRP_PL, tooltip = "1 = every timeframe, which is the default because this script is read intraday as well as on the swing charts.\n\nScalp Levels gates the same paste at 240 (4h) to keep a hundred-point swing ladder off a 5m chart. That gate earned its place against a ^swing plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a different animal: its own labels say session containment and intra-day containment, and the prices far from the open simply sit off-screen on a fast chart rather than cluttering it.\n\nRaise it to 240 to get the old behaviour.")
 planCol   = input.color(#b39ddb, "Plan (^TICKER lines)", group = GRP_PL)
 srMinStars = input.int(0, "Draw list levels of at least this many stars", minval = 0, maxval = 5, group = GRP_PL, tooltip = "A published list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\n0 draws everything, including levels marked with a dash because their source gave no rating. Those carry zero stars, so any setting above 0 hides them.\n\nNothing is edited or removed by this. It only changes what is drawn.")
+onlyPlan  = input.bool(true, "Only draw on tickers in the plan", group = GRP_PL, tooltip = "On a chart whose ticker has no block in the Swing plan box, draw nothing: no pivots, trendlines or computed levels, just a dashboard line saying the chart is not covered. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the computed swing structure, the way this script behaved before 6 Dec.")
 
 showHint  = input.bool(true, "Mark a close through a trigger", group = GRP_HT, tooltip = "A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report's own sentence, placed where its condition came true.")
 showTrig  = input.bool(true, "Draw the trigger levels", group = GRP_HT, tooltip = "Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.")
@@ -84,7 +85,7 @@ trigCol   = input.color(#ffb300, "Trigger", group = GRP_HT)
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.")
 
-showDash = input.bool(true, "Show the dashboard", group = GRP_DB)
+showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX.\n\nThe dashboard's top row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
 dashSize = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
 dashW    = input.int(24, "Trim values to this many characters", minval = 12, maxval = 90, group = GRP_DB, tooltip = "A table in Pine grows to fit its widest cell, and a bias line from a report runs to a couple of sentences, so one row can push the dashboard across half the chart.\n\nNothing is lost to the trim: every value that gets shortened carries the whole text in its tooltip, so hovering the cell shows it in full.")
 keyStars = input.int(3, "Key pivots: levels of at least this many stars", minval = 1, maxval = 5, group = GRP_DB, tooltip = "Which levels get listed on the dashboard's key-pivots row -- the handful worth carrying in your head, rather than everything drawn.")
@@ -113,6 +114,37 @@ float viewRng = ta.highest(high, 100) - ta.lowest(low, 100)
 labRows(string s) =>
     s == "Tiny" ? 48 : s == "Small" ? 38 : s == "Large" ? 22 : 30
 
+// ───────────── Which charts the plan covers ─────────────
+// Every TICKER: the plan names, in the order it first appears, read with the same rule the
+// parser further down uses, so the list and what gets drawn cannot disagree. The dashboard's
+// top row shows it. With onlyPlan on, a chart whose ticker is not on it draws nothing at all
+// until a block is added for it. A heading that happens to carry a colon is not a ticker, so a
+// name must be short and made of the characters a ticker uses.
+isTickerName(string s) =>
+    int  L  = str.length(s)
+    bool ok = L > 0 and L <= 12
+    if L > 0
+        for i = 0 to L - 1
+            if not str.contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._!", str.substring(s, i, i + 1))
+                ok := false
+                break
+    ok
+
+planTickers(string txt) =>
+    array<string> out = array.new<string>()
+    for ln in str.split(txt, "\n")
+        string bare = str.replace_all(ln, "^", "")
+        int    cp   = str.pos(bare, ":")
+        if not na(cp) and cp > 0
+            string tk = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
+            if isTickerName(tk) and not out.includes(tk)
+                out.push(tk)
+    out
+
+var array<string> planTks = planTickers(planText)
+var bool covered = planTks.includes(str.upper(syminfo.ticker))
+bool active = covered or not onlyPlan
+
 // ───────────── Pivots ─────────────
 // ta.pivothigh keeps rolling state, so it is called once at the top level and never inside a
 // branch — the same rule the mean-reversion script follows for the same reason.
@@ -137,7 +169,7 @@ if not na(ph)
         phBx.shift()
     ph2 := ph1
     ph1 := ph
-    if showPiv
+    if showPiv and active
         string tg = na(ph2) ? "H" : ph1 > ph2 ? "HH" : "LH"
         label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
 
@@ -149,7 +181,7 @@ if not na(pl)
         plBx.shift()
     pl2 := pl1
     pl1 := pl
-    if showPiv
+    if showPiv and active
         string tg = na(pl2) ? "L" : pl1 > pl2 ? "HL" : "LL"
         label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
 
@@ -221,7 +253,7 @@ var array<float> supOut = array.new<float>(5, na)
 // Rebuilt only when a new pivot confirms — that is the only moment the answer can change — plus
 // on the last bar so the live chart is current. Searching every bar would be the same answer at
 // several thousand times the cost.
-if showTl and (not na(ph) or not na(pl) or barstate.islast)
+if showTl and active and (not na(ph) or not na(pl) or barstate.islast)
     findTl(phPx, phBx, true, atrv, resOut)
     findTl(plPx, plBx, false, atrv, supOut)
 
@@ -386,7 +418,7 @@ bool  planOn = tfMin >= planMinTf
 // The house rule, carried over from Scalp Levels: computed levels only fill in a ticker that has
 // nothing pasted for it. Trendlines are exempt -- no published list contains one.
 bool  hasPasted = srPx.size() > 0 or planUp.size() > 0 or planDn.size() > 0
-bool  useAuto   = showLv and levelMode == M_FALLBACK and not hasPasted
+bool  useAuto   = showLv and active and levelMode == M_FALLBACK and not hasPasted
 
 // True only for the first rule at a given price and direction, so a trigger that carries several
 // calls draws one line and fires one arrow instead of stacking identical ones.
@@ -725,7 +757,7 @@ dashPosition(string p) =>
 
 // The dashboard answers one question: where are we, and what happens next either way. The three
 // rows that matter intraday are the two nearest triggers and whichever one last fired.
-var table dash = table.new(position.top_right, 2, 12, bgcolor = color.new(color.black, 25))
+var table dash = table.new(position.top_right, 2, 13, bgcolor = color.new(color.black, 25))
 
 // Values are trimmed to keep the table narrow and carry the full text in the cell tooltip, so
 // nothing is lost -- a report's bias line runs to a couple of sentences and would otherwise
@@ -740,46 +772,63 @@ dRow(table tb, int r, string k, string v, color c) =>
 if showDash and barstate.islast
     table.set_position(dash, dashPosition(dashPos))
 
-    // Nearest trigger either side of price.
-    float upP = na
-    float dnP = na
-    int   upI = -1
-    int   dnI = -1
-    if rgPx.size() > 0
-        for i = 0 to rgPx.size() - 1
-            float tp = rgPx.get(i)
-            if tp > close and (na(upP) or tp < upP)
-                upP := tp
-                upI := i
-            if tp < close and (na(dnP) or tp > dnP)
-                dnP := tp
-                dnI := i
+    // Top row: the tickers this covers. The full note rides in the tooltip; the list itself is
+    // the visible text, so it reads without hovering, which a phone cannot do.
+    string tkList = ""
+    string tkTip  = ""
+    for t in planTks
+        tkList += (tkList == "" ? "" : " ") + t
+        tkTip  += (tkTip == "" ? "" : ", ") + t
+    string covNote = "The Swing plan box names no tickers yet."
+    if planTks.size() > 0
+        string other = onlyPlan ? "Any other chart stays blank until a TICKER: block for it is added to the Swing plan box." : "Only draw on tickers in the plan is off, so other charts get the computed swing structure."
+        covNote := "Swing Levels covers " + tkTip + ".\n\n" + other
+    dash.cell(0, 0, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
+    dash.cell(1, 0, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
-    // The handful worth carrying in your head.
-    string keyTxt = ""
-    if srPx.size() > 0
-        for i = 0 to srPx.size() - 1
-            if srSt.get(i) >= keyStars
-                keyTxt += (keyTxt == "" ? "" : "  ·  ") + str.tostring(srPx.get(i), format.mintick)
+    if not active
+        dRow(dash, 1, "this chart", str.upper(syminfo.ticker) + " not in the plan", #ffb300)
+    else
+        // Nearest trigger either side of price.
+        float upP = na
+        float dnP = na
+        int   upI = -1
+        int   dnI = -1
+        if rgPx.size() > 0
+            for i = 0 to rgPx.size() - 1
+                float tp = rgPx.get(i)
+                if tp > close and (na(upP) or tp < upP)
+                    upP := tp
+                    upI := i
+                if tp < close and (na(dnP) or tp > dnP)
+                    dnP := tp
+                    dnI := i
 
-    color tCol = str.startswith(trendS, "up") ? supCol : str.startswith(trendS, "down") ? resCol : color.gray
-    dRow(dash, 0, "structure", trendS, tCol)
-    dRow(dash, 1, "bias", biasTxt == "" ? "—" : biasTxt, biasTxt == "" ? color.gray : trigCol)
+        // The handful worth carrying in your head.
+        string keyTxt = ""
+        if srPx.size() > 0
+            for i = 0 to srPx.size() - 1
+                if srSt.get(i) >= keyStars
+                    keyTxt += (keyTxt == "" ? "" : "  ·  ") + str.tostring(srPx.get(i), format.mintick)
 
-    string upTxt = upI < 0 ? "—" : str.tostring(upP, format.mintick) + " → " + trigTargets(upP, false)
-    string dnTxt = dnI < 0 ? "—" : str.tostring(dnP, format.mintick) + " → " + trigTargets(dnP, true)
-    dRow(dash, 2, "next up", upTxt, upI < 0 ? color.gray : supCol)
-    dRow(dash, 3, "next down", dnTxt, dnI < 0 ? color.gray : resCol)
+        color tCol = str.startswith(trendS, "up") ? supCol : str.startswith(trendS, "down") ? resCol : color.gray
+        dRow(dash, 1, "structure", trendS, tCol)
+        dRow(dash, 2, "bias", biasTxt == "" ? "—" : biasTxt, biasTxt == "" ? color.gray : trigCol)
 
-    string sigTxt = lastSig == "" ? "none yet" : lastSig + "  " + str.tostring(bar_index - lastSigB) + "b"
-    dRow(dash, 4, "last signal", sigTxt, lastSig == "" ? color.gray : trigCol)
-    dRow(dash, 5, "key pivots", keyTxt == "" ? "—" : keyTxt, keyTxt == "" ? color.gray : color.white)
+        string upTxt = upI < 0 ? "—" : str.tostring(upP, format.mintick) + " → " + trigTargets(upP, false)
+        string dnTxt = dnI < 0 ? "—" : str.tostring(dnP, format.mintick) + " → " + trigTargets(dnP, true)
+        dRow(dash, 3, "next up", upTxt, upI < 0 ? color.gray : supCol)
+        dRow(dash, 4, "next down", dnTxt, dnI < 0 ? color.gray : resCol)
 
-    dRow(dash, 6, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
-    dRow(dash, 7, "swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
-    string rTxt = na(rNow) ? "none" : str.tostring(rNow, format.mintick) + "  " + str.tostring((rNow - close) / atrv, "#.0") + " ATR"
-    string sTxt = na(sNow) ? "none" : str.tostring(sNow, format.mintick) + "  " + str.tostring((close - sNow) / atrv, "#.0") + " ATR"
-    dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
-    dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
-    dRow(dash, 10, "channel", na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "  " + str.tostring(chWidth / atrv, "#.0") + " ATR", color.white)
-    dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        string sigTxt = lastSig == "" ? "none yet" : lastSig + "  " + str.tostring(bar_index - lastSigB) + "b"
+        dRow(dash, 5, "last signal", sigTxt, lastSig == "" ? color.gray : trigCol)
+        dRow(dash, 6, "key pivots", keyTxt == "" ? "—" : keyTxt, keyTxt == "" ? color.gray : color.white)
+
+        dRow(dash, 7, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
+        dRow(dash, 8, "swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
+        string rTxt = na(rNow) ? "none" : str.tostring(rNow, format.mintick) + "  " + str.tostring((rNow - close) / atrv, "#.0") + " ATR"
+        string sTxt = na(sNow) ? "none" : str.tostring(sNow, format.mintick) + "  " + str.tostring((close - sNow) / atrv, "#.0") + " ATR"
+        dRow(dash, 9, "resistance", rTxt, na(rNow) ? color.gray : resCol)
+        dRow(dash, 10, "support", sTxt, na(sNow) ? color.gray : supCol)
+        dRow(dash, 11, "channel", na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "  " + str.tostring(chWidth / atrv, "#.0") + " ATR", color.white)
+        dRow(dash, 12, "drawn", str.tostring(lvDrawn) + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)

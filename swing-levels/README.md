@@ -123,6 +123,25 @@ It replaced two proxies that both got this wrong:
 - **ATR**, which Scalp Levels uses. It shrinks relative to the pane on slow charts, and on 4h
   that sent its swing labels 21 bars right for prices that were never touching on screen.
 
+## Which charts it draws on
+
+**Only the tickers in the plan: TSLA, MSFT, META, MU and SPCX as shipped.** On any other chart the
+script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
+dashboard says so in two rows: the ⓘ list, and `this chart  XYZ not in the plan`. A chart joins the
+moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
+
+The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
+dashboard and what gets drawn cannot disagree. The list is the visible text rather than only a
+hover, because a phone cannot hover. A heading that happens to carry a colon is not a ticker: a
+name has to be at most 12 characters of letters, digits and `._!`.
+
+`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch. Off, every
+chart gets the computed swing structure, which is how the script behaved before 6 Dec.
+
+The note under the ⓘ of `Show the dashboard` in the settings lists the same tickers, but an input's
+tooltip has to be a constant, so it cannot read the box. **Add a ticker to the plan and add it
+there too**; `tools/replay-swing-plan.py` compares the two and fails until they match.
+
 ## Pasted levels
 
 Two formats. **Both draw on every timeframe by default**, because this script is read intraday as
@@ -259,10 +278,11 @@ lines at one price is just a thicker line.
 
 ## The dashboard
 
-Twelve rows, answering where we are and what happens next either way.
+Thirteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
+| ⓘ | the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 | structure | up / down / range, from the HH-HL-LH-LL reading |
 | bias | the `bias` line from the paste, verbatim |
 | next up | price, distance, and every target it leads to |
