@@ -82,7 +82,7 @@ onlyPlan  = input.bool(true, "Only draw on tickers in the plan", group = GRP_PL,
 
 showHint  = input.bool(true, "Mark a close through a trigger", group = GRP_HT, tooltip = "A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report's own sentence, placed where its condition came true.")
 showTrig  = input.bool(true, "Draw the trigger levels", group = GRP_HT, tooltip = "Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.")
-showWin   = input.bool(true, "Draw the time windows", group = GRP_HT, tooltip = "A call often says when it should play out: within two to three weeks, by the end of January. Tag it in the plan after the target, @2-3w for weeks, @1-2d for days, @2-3m for months, @1w for within a week, or @2027-01-31 for a date.\n\nOnce its trigger fires, a box goes on the target price across that window, joined to the bar that fired by a dotted line. It turns green when price reaches the target and gray, marked missed, if the window ends first. The window also shows beside the target on the trigger labels and the dashboard.")
+showWin   = input.bool(true, "Draw the time windows", group = GRP_HT, tooltip = "A call often says when it should play out: within two to three weeks, by the end of January. Tag it in the plan after the target, @2-3w for weeks, @1-2d for days, @2-3m for months, @1w for within a week, or @2027-01-31 for a date.\n\nOnce its trigger fires, a shaded box goes on the target price across that window. It turns green when price reaches the target and gray if the window ends first. The label at the target's price says it too, target (3-5 wk), then target hit or target missed. The window also shows beside the target on the trigger labels and the dashboard.")
 winFrom   = input.time(timestamp("30 Nov 2026 00:00 -0500"), "Start the clocks from", group = GRP_HT, tooltip = "A window opens only for a trigger that fires on or after this date, which is the week the calls in the plan were made. A close through the same price before then happened before anybody made the call, so it starts no clock and draws no box. Its arrow still shows.\n\nMove this forward when the plan is replaced with a new week of calls.")
 hintRearm = input.float(0.75, "Re-arm a trigger after price moves away by × ATR", minval = 0, step = 0.25, group = GRP_HT, tooltip = "Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels' rejection warnings.")
 trigCol   = input.color(#ffb300, "Trigger", group = GRP_HT)
@@ -524,6 +524,17 @@ trigTargets(float px, bool dn) =>
                 s += " (" + lab + ")"
     s
 
+// What a fired call's window says, for every one aimed at price v, joined. Each one told is marked
+// so it is not told again on a row of its own. "" when no window is open on v.
+winWords(array<float> px, array<string> txt, array<bool> told, float v) =>
+    string s = ""
+    if px.size() > 0
+        for k = 0 to px.size() - 1
+            if px.get(k) == v
+                s += (s == "" ? "" : " · ") + txt.get(k)
+                told.set(k, true)
+    s
+
 // The same, one call per line with its own wording, for the arrow's tooltip.
 trigNotes(float px, bool dn) =>
     string s = ""
@@ -821,6 +832,42 @@ if barstate.islast
     // levels that reach back to the pivot that built them looks like a drawing error.
     int planX = math.max(0, bar_index - 150)
 
+    // ── Time windows: where and when each call should play out ──
+    // Only for a call whose trigger has fired on this chart and whose target is a price. The box
+    // sits on the target across the window, one label row tall: the trigger colour while it is
+    // open, green once price has reached the target, gray once the window has closed without it.
+    // The box carries no text. Its window and state go on the label at the target's price, in the
+    // column at the right edge, where labels are kept apart: a box sits out in the future, and the
+    // long note of the level under it ran straight through any text it had (SPCX's 104.83 on the
+    // 1h). No line joins the box to the bar that fired either. That bar already has its arrow,
+    // and a dotted diagonal across the empty side of the chart read as one more trendline.
+    array<float>  wPx  = array.new<float>()
+    array<string> wTxt = array.new<string>()
+    array<color>  wCol = array.new<color>()
+    array<bool>   wTold = array.new<bool>()
+    if showWin and rgPx.size() > 0
+        float bh = (na(viewRng) or viewRng <= 0 ? close * 0.004 : viewRng / labRows(labSize)) / 2
+        for i = 0 to rgPx.size() - 1
+            int   f  = rgFire.get(i)
+            float tg = rgTgt.get(i)
+            bool  byDate = not na(rgTby.get(i))
+            if not na(f) and not na(tg) and (byDate or not na(rgTmax.get(i)))
+                int t0 = byDate ? f : f + rgTmin.get(i)
+                int t1 = byDate ? rgTby.get(i) : f + rgTmax.get(i)
+                if t1 > t0
+                    bool   hit  = rgHit.get(i) == 1.0
+                    bool   over = not hit and time > t1
+                    color  c    = hit ? supCol : over ? color.gray : trigCol
+                    dBoxes.push(box.new(t0, tg + bh, t1, tg - bh,
+                         xloc         = xloc.bar_time,
+                         border_color = color.new(c, 30),
+                         border_style = line.style_dotted,
+                         bgcolor      = color.new(c, 85)))
+                    wPx.push(tg)
+                    wTxt.push((hit ? "target hit" : over ? "target missed" : "target") + " (" + rgTlab.get(i) + ")")
+                    wCol.push(c)
+                    wTold.push(false)
+
     // Published support and resistance, exactly as listed. Weight follows the author's stars:
     // width 1 to 3 and fading transparency, so a **** multi-week containment reads as the heavier
     // line it is. Side follows price, because that is what makes a level support or resistance.
@@ -836,7 +883,8 @@ if barstate.islast
                 int   tr    = math.max(0, 60 - srSt.get(i) * 15)
                 bool  minor = srSt.get(i) > 0 and srSt.get(i) < srFullStars
                 addLine(minor ? xr - 8 : planX, v, xr, v, color.new(c, tr), w, line.style_solid)
-                addTag(v, "  " + srTag.get(i), c)
+                string ww    = winWords(wPx, wTxt, wTold, v)
+                addTag(v, "  " + (ww == "" ? "" : ww + "  ") + srTag.get(i), c)
                 if minor
                     lvTicks += 1
                 else
@@ -849,42 +897,16 @@ if barstate.islast
                 float tp = rgPx.get(i)
                 bool  dn = rgDown.get(i)
                 addLine(planX, tp, xr, tp, color.new(trigCol, 15), 2, line.style_dashed)
-                addTag(tp, "  " + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn), trigCol)
+                string ww = winWords(wPx, wTxt, wTold, tp)
+                addTag(tp, "  " + (ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn), trigCol)
                 lvDrawn += 1
 
-    // ── Time windows: where and when each call should play out ──
-    // Only for a call whose trigger has fired on this chart and whose target is a price. The box
-    // sits on the target across the window, one label row tall, and a dotted line runs to it from
-    // the trigger on the bar that fired. Green once price has reached the target, gray and marked
-    // missed once the window has closed without it, the trigger colour while it is still open.
-    if showWin and rgPx.size() > 0
-        float bh = (na(viewRng) or viewRng <= 0 ? close * 0.004 : viewRng / labRows(labSize)) / 2
-        for i = 0 to rgPx.size() - 1
-            int   f  = rgFire.get(i)
-            float tg = rgTgt.get(i)
-            bool  byDate = not na(rgTby.get(i))
-            if not na(f) and not na(tg) and (byDate or not na(rgTmax.get(i)))
-                int t0 = byDate ? f : f + rgTmin.get(i)
-                int t1 = byDate ? rgTby.get(i) : f + rgTmax.get(i)
-                if t1 > t0
-                    bool   hit  = rgHit.get(i) == 1.0
-                    bool   over = not hit and time > t1
-                    color  c    = hit ? supCol : over ? color.gray : trigCol
-                    string tag  = tgtStr(i) + "  " + rgTlab.get(i) + (hit ? "  hit" : over ? "  missed" : "")
-                    dBoxes.push(box.new(t0, tg + bh, t1, tg - bh,
-                         xloc         = xloc.bar_time,
-                         border_color = color.new(c, 30),
-                         border_style = line.style_dotted,
-                         bgcolor      = color.new(c, 85),
-                         text         = tag,
-                         text_color   = c,
-                         text_size    = txtSize(labSize),
-                         text_halign  = text.align_left))
-                    dLines.push(line.new(f, rgPx.get(i), t0, tg,
-                         xloc  = xloc.bar_time,
-                         color = color.new(c, 45),
-                         width = 1,
-                         style = line.style_dotted))
+    // A target with no row of its own to carry its window (not in the list, or filtered out of
+    // it) gets a row that says only that.
+    if wPx.size() > 0
+        for k = 0 to wPx.size() - 1
+            if not wTold.get(k)
+                addTag(wPx.get(k), "  " + wTxt.get(k), wCol.get(k))
 
     if planOn
         for v in planUp

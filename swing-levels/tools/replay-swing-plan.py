@@ -619,6 +619,24 @@ check("TSLA: the six unrated report levels are not made ticks",
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
+# --- time windows on the chart ---
+# The box sits out in the future, where the long note of the level under it ran straight through
+# any text it carried (SPCX's 104.83 on the 1h, 6 Dec). So the box is a plain shape and its words
+# go on the label at the target's price, in the right-hand column where labels are kept apart. The
+# dotted line from the bar that fired is gone too: that bar has its arrow, and the diagonal read
+# as one more trendline.
+print("\ntime windows on the chart")
+wb = src[src.index("// ── Time windows"):src.index("// Published support and resistance")]
+bx = wb[wb.index("box.new("):]
+bx = bx[:bx.index("))")]
+check("a window box carries no text", "text" not in bx)
+check("no line joins the box to the bar that fired", "line.new(" not in wb and "line.new(f," not in src)
+check("the window's words go on the list label and the trigger label at the target's price",
+      src.count("winWords(wPx, wTxt, wTold, ") == 2)
+check("a target with no row of its own still gets one", "if not wTold.get(k)" in src)
+for w in ('"target hit"', '"target missed"', '"target"'):
+    check("the label says %s" % w, w in wb)
+
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a

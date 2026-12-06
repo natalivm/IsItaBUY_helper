@@ -393,10 +393,18 @@ The time shows beside the target wherever the target does: the trigger's label, 
 tooltip, the dashboard (`104.83 / 98.11 (3–5 wk)`). Where calls at one trigger give different times,
 each time is said once after the run of targets that share it: `428.40 / 398.01 (1–3 wk) / 350.55`,
 `128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)`. Once the trigger **fires**, a
-dotted box goes on the target price across the window, joined to the bar that fired by a dotted
-line. It turns **green, marked hit,** when price trades through the target, and **gray, marked
-missed,** if the window closes first. Windows are calendar time, counted from the **close** of the
-firing bar (a weekly close is Friday, not Monday's open).
+shaded box goes on the target price across the window: the trigger colour while it is open,
+**green** when price trades through the target, **gray** if the window closes first. Windows are
+calendar time, counted from the **close** of the firing bar (a weekly close is Friday, not Monday's
+open).
+
+The box carries no text. Its words go on the label at the target's price, right after the price:
+`104.83  target (3–5 wk)  The August low…`, then `target hit` or `target missed`. A target that is
+also a trigger carries them on the trigger's label (`388.02  target (1–2 d)  ▼ → 350.13 (1–2 wk)`),
+and one with no row of its own gets a row saying only that. The box used to carry `104.83  3–5 wk`
+itself, and sat out in the future exactly where the long notes run: on SPCX's 1h the 104.83 note
+printed straight through it. A dotted line also ran from the bar that fired to the box, and across
+the empty side of the chart it read as one more trendline; the arrow on that bar already marks it.
 
 `Start the clocks from` (default **30 Nov 2026**, the week these calls were made) stops a close
 through the same price *before* anyone made the call from opening a window: that would grade the
