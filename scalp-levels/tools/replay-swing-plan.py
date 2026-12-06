@@ -166,7 +166,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("MU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -283,6 +283,40 @@ check("4 META rules collapse to 3 drawn triggers", len(edrawn) == 3)
 check("509.77 draws once and names both targets",
       trig_targets(erules, 509.77, True) == "384.33 / 358.61")
 check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
+
+# --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
+# Unrated like MSFT and META. Two numbers on or around the chart must NOT appear: 487.89, the
+# charting tool's cursor readout in the yellow box, and "725 and change", recalled from memory.
+print("\nMU: level block")
+uups, udns, usr, urules, ubias = parse(plan, "MU")
+for v, st, tag in usr:
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+MU_WANT = [1255.00, 996.38, 786.26, 720.69, 691.75, 538.38, 311.49]
+check("7 levels parsed", len(usr) == 7)
+check("all seven prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
+check("every price has 2 decimals preserved",
+      all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
+check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
+check("every level kept its label", all(tag for _, _, tag in usr))
+check("487.89 (cursor readout) and 725 (from memory) were not entered",
+      all(round(v) not in (488, 725) for v, _, _ in usr)
+      and all(round(x) not in (488, 725) for tp, _, tg, _ in urules for x in (tp, tg)))
+check("no ^MU one-line form leaked in", uups == [] and udns == [])
+
+print("\nMU: if-then rules")
+for tp, dn, tg, note in urules:
+    print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+check("4 rules parsed", len(urules) == 4)
+check("2 down and 2 up", sum(1 for _, d, _, _ in urules if d) == 2)
+check("every rule's note survives", all(n for _, _, _, n in urules))
+for a, b, c in ((720.69, False, 786.26), (786.26, False, 996.38),
+                (691.75, True, 538.38), (538.38, True, 311.49)):
+    check("%s %s leads to %s" % ("<" if b else ">", a, c),
+          (a, b, c) in [(x, y, z) for x, y, z, _ in urules])
+check("bias captured", ubias.startswith("Tested channel support"))
+print("    bias: " + ubias)
+udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
+check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

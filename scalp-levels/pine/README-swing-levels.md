@@ -151,21 +151,32 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry three tickers:
+The defaults carry four tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
+| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
 
-The round trip of all three is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all four is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
+
+**The default paste is 8,249 characters** with all four tickers, a fifth of the 40,960-character
+string limit in TradingView's Pine documentation.
 
 **META's 327 is not entered.** The commentary names "327" as long-term support where the market
 can be bought, but no such price is printed on the chart, and the levels it does print near there
 are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
 drawn on a guess.
+
+**Two numbers on MU's chart are not levels either.** The yellow box reading 487.89 is the charting
+tool's cursor readout on the channel line, and the commentary's "725 and change" for last week's
+channel top is recalled from memory. The replay asserts neither was entered. MU's first call also
+carries a condition the script cannot express: 786.26 is "in reach especially if we open Monday
+above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the close above 720.69
+that already happened last week, with the open condition kept in its note.
 
 ## Trade hints — the report's own if-then calls
 
@@ -285,7 +296,8 @@ stacked.
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
 level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
 into one line. META adds **6** the same way: six levels, three of them (509.77, 640.70, 679.60) drawn
-as triggers, with the two calls on 509.77 sharing one line. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
+as triggers, with the two calls on 509.77 sharing one line. MU adds **7**: seven levels, four of
+them triggers, none sharing a price. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
 one sitting "right on top of" the other. That is the published reading rather than a duplicate, so
 both are drawn.
 
