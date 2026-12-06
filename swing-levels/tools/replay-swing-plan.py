@@ -316,25 +316,45 @@ print("    bias: " + ubias)
 udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
 check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
 
-# --- SPCX (SpaceX), from the commentary that follows MU, added 6 Dec ---
-# No chart came with it. 104.83 is the 3 Aug 2026 low, the all-time low, in public/bars/.
+# --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
+# The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.
+# It gives the descending channel top twice, as 139.83 and then 149.83: both are entered as said.
+# The H/L/delta box at the top left of the chart is the tool's readout for the last bar: not levels.
+# Checked against public/bars/: 141.87 is the week of 23 Nov high, 185.00 the week of 15 Jun close.
 print("\nSPCX: level block")
 xups, xdns, xsr, xrules, xbias = parse(plan, "SPCX")
 for v, st, tag in xsr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("2 levels parsed", len(xsr) == 2)
-check("both prices present, highest first", [v for v, _, _ in xsr] == [165.15, 104.83])
-check("neither level was given a star rating", all(st == 0 for _, st, _ in xsr))
+SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11]
+check("9 levels parsed", len(xsr) == 9)
+check("all nine prices present, highest first", [v for v, _, _ in xsr] == SPCX_WANT)
+check("every price has 2 decimals preserved",
+      all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in xsr))
+check("not one level was given a star rating", all(st == 0 for _, st, _ in xsr))
 check("every level kept its label", all(tag for _, _, tag in xsr))
+check("both spoken channel tops are in, 149.83 noted as the second telling",
+      [v for v, _, tag in xsr if v == 149.83 and "139.83" in tag] == [149.83])
+check("the chart's data readout (137.68, 130.69, 132.01, 6.73) was not entered",
+      all(x not in (137.68, 130.69, 132.01, 6.73) for v, _, _ in xsr for x in (v,))
+      and all(x not in (137.68, 130.69, 132.01, 6.73) for tp, _, tg, _ in xrules for x in (tp, tg)))
 check("no ^SPCX one-line form leaked in", xups == [] and xdns == [])
+
 print("\nSPCX: if-then rules")
 for tp, dn, tg, note in xrules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
-check("1 rule parsed, < 165.15 leads to 104.83",
-      [(x, y, z) for x, y, z, _ in xrules] == [(165.15, True, 104.83)])
-check("the rule's note survives", all(n for _, _, _, n in xrules))
+check("4 rules parsed", len(xrules) == 4)
+check("3 down and 1 up", sum(1 for _, d, _, _ in xrules if d) == 3)
+check("every rule's note survives", all(n for _, _, _, n in xrules))
+for a, b, c in ((165.15, True, 104.83), (139.83, True, 104.83),
+                (139.83, True, 98.11), (141.87, False, 180.97)):
+    check("%s %s leads to %s" % ("<" if b else ">", a, c),
+          (a, b, c) in [(x, y, z) for x, y, z, _ in xrules])
 check("bias captured", xbias.startswith("Sell signal since the week of October 26"))
 print("    bias: " + xbias)
+xdrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(xrules) if first_trig(xrules, i)]
+check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
+check("139.83 draws once and names both ends of the target area",
+      trig_targets(xrules, 139.83, True) == "104.83 / 98.11")
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

@@ -175,12 +175,12 @@ The defaults carry five tickers:
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
-| SPCX | the SpaceX commentary that follows MU's, entered 6 Dec 2026 | 2, unrated — no chart or panel came with it | 1 |
+| SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
 
 The round trip of all five is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 9,670 characters** with all five tickers, under a quarter of the 40,960-character
+**The default paste is 11,892 characters** with all five tickers, under a third of the 40,960-character
 string limit in TradingView's Pine documentation.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
@@ -198,11 +198,19 @@ MU's first call also carries a condition the script cannot express: 786.26 is "i
 if we open Monday above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the
 close above 720.69 that already happened last week, with the open condition kept in its note.
 
-**SPCX is SpaceX**, named at the end of the MU segment with no chart of its own: a sell signal the
-week of October 26 below the 165.15 formation, which could contain weekly buying, and the 104.83
-August low as the objective. That is the ticker the rest of this repo uses for SpaceX, and 104.83
-is the 3 Aug 2026 low in `public/bars/SPCX_daily.json`, the lowest print so far, which is how the
-ticker was confirmed. The call already triggered, so it draws as a trigger line at 165.15.
+**SPCX is SpaceX.** The weekly chart prints 225.64 (the all-time high), 185.00 (that week's close),
+165.15 (an arrow at the rising channel's lower line, which the sell signal came below the week of
+October 26) and 104.83 (the August low, the all-time low). The commentary then moves to a second
+chart that was not shared, and its numbers go in as spoken: 139.83 and 141.87, a zone that can
+contain weekly buying; 98.11, the bottom of the 98.11 to 104.83 target three to five weeks out; and
+180.97, the low 180s expected by the end of January after a close above 141.87. 141.87, 185.00,
+225.64 and 104.83 each match a print in `public/bars/SPCX_*.json` to the cent.
+
+**One number is given two ways.** The descending channel top is spoken first as 139.83 and later as
+149.83, in the same breath as a close above 141.87 being "of course above" it. Only 139.83 fits
+that, and the "upper 130s, low 140s" zone, so 149.83 is probably a slip. Both are entered as said,
+and 149.83's note names the other; delete that line if it is the slip. The H, L and delta box at
+the top left of the chart is the charting tool's readout for the last bar and is not entered.
 
 ## Trade hints — the report's own if-then calls
 
