@@ -173,6 +173,18 @@ pretend to be one. Side follows price — above is resistance, below is support 
 what makes a level one or the other. `Draw list levels of at least this many stars` thins a
 twenty-odd price list down to the ones the author marked as significant without removing anything.
 
+**Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
+across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
+below `Full-width lines from this many stars` (default **2**) now draws as a short tick that ends
+where its label starts, at the right edge. The label, price and note are untouched and sit where
+they always did; only the line across the chart is gone. On TSLA that keeps full lines for the two
+`****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
+makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
+full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL and AMZN look exactly
+as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
+lines count towards `crowded`. Set it to 1 for every list level as a full line.
+
 **A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
 
 Either way, pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged

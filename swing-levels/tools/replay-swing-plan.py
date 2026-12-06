@@ -502,6 +502,32 @@ check("clocks start from 30 Nov 2026, the week these calls were made",
 check("a fire is clocked from the bar's close, not its open",
       "int fc = na(time_close) ? time : time_close" in src and "rgFire.set(j, fc)" in src)
 
+# --- ticks for the minor list levels ---
+# The draw loop in the Pine, mirrored: a list level that is also a trigger draws as the trigger; a
+# rated level under srFullStars is a short tick beside its label; everything else is a full line.
+# An unrated level (a dash) keeps its full line, since no grade was given and none is assumed here.
+print("\nticks for minor levels")
+fs = re.search(r'srFullStars\s*=\s*input\.int\((\d+)', src)
+FULL = int(fs.group(1)) if fs else None
+check("full-width lines start at 2 stars", FULL == 2)
+def split_levels(tk):
+    _, _, lv, rr, _ = parse(plan, tk)
+    trig = {tp for tp, _, _, _ in rr}
+    tick = [v for v, st, _ in lv if v not in trig and 0 < st < FULL]
+    line = [v for v, st, _ in lv if v not in trig and not 0 < st < FULL]
+    return tick, line, sorted(trig, reverse=True)
+tick, full, trig = split_levels("TSLA")
+print("    TSLA full lines: %s\n    TSLA triggers:   %s\n    TSLA ticks:      %s" % (full, trig, tick))
+check("TSLA: the two **** containments keep full lines", 428.14 in full and 417.83 in full)
+check("TSLA: 13 single-star minors become ticks",
+      tick == [453.40, 445.27, 440.22, 435.52, 410.65, 407.46, 397.45, 394.22, 377.58, 372.50,
+               368.27, 359.86, 354.02])
+check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
+check("TSLA: the six unrated report levels are not made ticks",
+      all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN"):
+    check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
+
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
