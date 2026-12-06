@@ -3,7 +3,8 @@
 # rather than on the chart.
 import io, re, sys
 
-SRC = '/home/user/scalp-levels.pine'
+import os
+SRC = os.environ.get('SCALP_PINE', '/home/user/scalp-levels.pine')
 s = io.open(SRC, encoding='utf-8').read()
 
 # ---- pull the levelsText literal out of the input.text_area( "..." , "Pasted levels" ...) call
@@ -60,7 +61,11 @@ def setup_emoji(t):
 SKIPWORDS = {"VWAP","ORB","ARB","EMA","RSI","ATH","HOD","LOD","ET","AM","PM"}
 
 def tonum(t):
-    try: return float(t)
+    # Mirrors parseSide in the Pine: the number is matched out of the token rather than the
+    # whole token being converted, so a carriage return left by a CRLF paste cannot drop a
+    # level. Pine has no way to write a CR, so it is ignored rather than stripped.
+    m = re.search(r'[0-9.]+', t)
+    try: return float(m.group(0)) if m else None
     except Exception: return None
 
 class Setup:

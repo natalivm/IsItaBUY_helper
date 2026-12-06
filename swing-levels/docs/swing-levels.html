@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing Levels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* VOICE: a utility page, quiet and exact, the sibling of the Scalp Indicators page.
+     IDEA: a source listing with a Copy button, read on a phone as often as a desk.
+     PICTURE: the script itself, in a scroll box under its heading.
+     COLOUR and TYPE: the indicator's own teal level colour as the accent; IBM Plex Sans and Mono.
+     LAYOUT: one column, one card per file, Copy on the heading row, full width on a phone. */
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f6f3; --surface: #fffffe; --fg: #1a1c1e; --muted: #5e656c; --line: #e3e3de;
+    --accent: #0f766e; --accent-soft: #e3f1ef; --code-bg: #fbfbf8; --comment: #8a8f7e;
+    --ok: #0f7a52; --warn: #8a5a00;
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131519; --surface: #1a1d22; --fg: #e7e8ea; --muted: #99a1aa; --line: #292d34;
+      --accent: #4db6ac; --accent-soft: #15292a; --code-bg: #141618; --comment: #7f8775;
+      --ok: #4cc38a; --warn: #e0b45a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #131519; --surface: #1a1d22; --fg: #e7e8ea; --muted: #99a1aa; --line: #292d34;
+    --accent: #4db6ac; --accent-soft: #15292a; --code-bg: #141618; --comment: #7f8775;
+    --ok: #4cc38a; --warn: #e0b45a;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font-sans);
+         padding: 36px max(16px, 4vw) 56px; overflow-x: clip; }
+  .wrap { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  header h1 { font-size: 2rem; line-height: 1.05; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  header p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .steps { margin: 14px 0 0; padding: 12px 16px; background: var(--accent-soft); border-radius: 8px;
+           color: var(--fg); font-size: 0.875rem; }
+  .steps b { font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between;
+          flex-wrap: wrap; padding: 18px 18px 0; }
+  .who { flex: 1 1 320px; }
+  .head h2 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+  .desc { margin: 4px 0 0; color: var(--muted); font-size: 0.875rem; max-width: 64ch; }
+  .copy { flex: 0 0 auto; font: 600 0.9375rem/1 var(--font-sans); color: #fff; background: var(--accent);
+          border: 0; border-radius: 8px; padding: 0 22px; min-height: 44px; min-width: 108px; cursor: pointer; }
+  :root[data-theme="dark"] .copy { color: #0d1a19; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .copy { color: #0d1a19; } }
+  .copy:hover { filter: brightness(1.08); }
+  .copy:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .copy.done { background: var(--ok); }
+  .copy.sel { background: var(--warn); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 0 18px 14px;
+          color: var(--muted); font: 400 0.8125rem/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .note { margin: 0; padding: 0 18px 14px; font-size: 0.875rem; color: var(--warn); }
+  .note:empty { display: none; }
+  .code { margin: 0; border-top: 1px solid var(--line); background: var(--code-bg);
+          max-height: 460px; overflow: auto; padding: 16px 18px; -webkit-overflow-scrolling: touch; }
+  .code code { font: 400 0.8125rem/1.65 var(--font-mono); white-space: pre; display: block; }
+  .c { color: var(--comment); }
+  footer { color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 600px) { .copy { width: 100%; } .code { max-height: 340px; } header h1 { font-size: 1.75rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Swing Levels</h1>
+    <p>Full Pine v6 source. Tap Copy and paste it straight into TradingView.</p>
+    <p class="steps"><b>Pine Editor &rarr; open Swing Levels &rarr; select all &rarr; paste &rarr; Save.</b>
+       The editor should show the line count beside the file once pasted. A short paste fails in odd
+       ways rather than loudly, so it is worth a glance.</p>
+  </header>
+  <article class="card">
+    <div class="head">
+      <div class="who">
+        <h2>Swing Levels</h2>
+        <p class="desc">Pivots tagged HH / HL / LH / LL, horizontal levels clustered from the chart&#x27;s own pivots, trendlines with their channels, and pasted support-and-resistance lists with their if-then triggers and the dashboard. Price labels sit in one column, number first.</p>
+      </div>
+      <button class="copy" data-target="f0" type="button">Copy</button>
+    </div>
+    <p class="meta"><span>swing-levels.pine</span><span>785 lines</span><span>53.5 KB</span></p>
+    <p class="note" aria-live="polite"></p>
+    <pre class="code"><code id="f0"><span class="c">//@version=6</span>
+<span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
+<span class="c">// trendlines with their channels.</span>
+<span class="c">//</span>
+<span class="c">// Companion to Scalp Levels, for the timeframes that script deliberately stays off. Almost</span>
+<span class="c">// everything here is derived from the chart rather than pasted, which is the point: a swing plan</span>
+<span class="c">// is written once a week, but the structure it is read against moves every day.</span>
+<span class="c">//</span>
+<span class="c">// Four things are drawn:</span>
+<span class="c">//</span>
+<span class="c">//   · Swing structure — confirmed pivots tagged HH / HL / LH / LL. A pivot is only confirmed</span>
+<span class="c">//     `Pivot strength` bars after it happened, and that lag is inherent, not a bug: a high is not</span>
+<span class="c">//     a high until something has failed to exceed it. Nothing here is an entry signal.</span>
+<span class="c">//</span>
+<span class="c">//   · Horizontal levels — pivot prices clustered within a tolerance of each other, drawn from the</span>
+<span class="c">//     oldest pivot in the cluster so the line covers the ground it earned. A price three separate</span>
+<span class="c">//     swings have turned at is a level; a price one swing turned at is just a swing high, and the</span>
+<span class="c">//     ×n on the label is that count. Levels are ranked by cluster size, not by recency.</span>
+<span class="c">//</span>
+<span class="c">//   · Trendlines — the best line through two pivot highs (resistance) and two through pivot lows</span>
+<span class="c">//     (support). &quot;Best&quot; is defined and checkable rather than eyeballed: of the candidate pairs,</span>
+<span class="c">//     keep only lines nothing has closed through since the first anchor, and among those take the</span>
+<span class="c">//     one the most other pivots touch. A line price has already closed through is not support,</span>
+<span class="c">//     whatever it looks like, so it is never the one drawn. Validity alone is not enough though:</span>
+<span class="c">//     a rising line above a market that has since pulled back is never broken, because price</span>
+<span class="c">//     never goes near it again, so a line too far from price is discarded as well.</span>
+<span class="c">//</span>
+<span class="c">//   · The channel — each trendline&#x27;s parallel, offset to the furthest opposite pivot, dotted.</span>
+<span class="c">//     This is what the TSLA swing plan means by &quot;daily and weekly descending channel&quot;, and it is</span>
+<span class="c">//     the half of a trendline that usually gets left off a chart.</span>
+<span class="c">//</span>
+<span class="c">// A ^swing plan in the house format can be pasted as well and is drawn alongside, unchanged and</span>
+<span class="c">// in its own colour, gated to 4h and up like the one in Scalp Levels. Pasted prices are never</span>
+<span class="c">// clustered, ranked or merged with the computed ones — they are data, not candidates.</span>
+indicator(&quot;Swing Levels&quot;, &quot;Swing&quot;, overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+<span class="c">// ───────────── Inputs ─────────────</span>
+const string GRP_SW = &quot;Swing structure&quot;
+const string GRP_LV = &quot;Horizontal levels&quot;
+const string GRP_TL = &quot;Trendlines&quot;
+const string GRP_PL = &quot;Pasted swing plan&quot;
+const string GRP_HT = &quot;Trade hints&quot;
+const string GRP_DB = &quot;Dashboard&quot;
+
+const string V_BODY = &quot;a body closing through it&quot;
+const string V_WICK = &quot;any wick touching through it&quot;
+
+pivLen  = input.int(10, &quot;Pivot strength (bars either side)&quot;, minval = 2, maxval = 50, group = GRP_SW, tooltip = &quot;How many bars either side must be lower for a high to count as a pivot. This is the one setting that decides what \&quot;swing\&quot; means here, and everything else follows from it.\n\n10 on a 4h chart is roughly a two-day swing; 10 on a daily is a two-week one. Raise it for fewer, larger structures. It is also the lag: a pivot cannot be drawn until this many bars have passed, so the newest pivot is always this far behind the right edge.&quot;)
+showPiv = input.bool(true, &quot;Tag pivots HH / HL / LH / LL&quot;, group = GRP_SW, tooltip = &quot;Higher-high, higher-low, lower-high, lower-low — read against the previous pivot of the same kind. The dashboard&#x27;s trend row is nothing more than these two readings agreeing.&quot;)
+pivCol  = input.color(#9e9e9e, &quot;Pivot tags&quot;, group = GRP_SW)
+
+const string M_MANUAL   = &quot;Pasted only&quot;
+const string M_FALLBACK = &quot;Pasted, compute the rest&quot;
+
+showLv  = input.bool(true, &quot;Draw horizontal levels&quot;, group = GRP_LV)
+levelMode = input.string(M_FALLBACK, &quot;Horizontal levels source&quot;, options = [M_MANUAL, M_FALLBACK], group = GRP_LV, tooltip = &quot;Same rule as Scalp Levels: computed levels only ever fill in a ticker that has NOTHING pasted for it. Paste a support-and-resistance list for this symbol and the clustering stops drawing, so a number the script worked out is never mixed in among published ones.\n\nThere is deliberately no \&quot;computed only\&quot; option. Trendlines are unaffected either way -- no pasted list contains them.&quot;)
+lvTol   = input.float(0.5, &quot;Cluster pivots within × ATR&quot;, minval = 0.05, step = 0.05, group = GRP_LV, tooltip = &quot;Two pivots this close together are treated as the same level. In ATR rather than percent so one setting works on MU and on AAPL — a half-ATR band is the same thing to a trader on both, where 0.5% is not.\n\nIt is applied as a PERCENTAGE, scaled off ATR at the right edge, not as a flat number of points. On a chart that has re-rated — MU ran from 80 to over 1000 across two years — a flat half-ATR band is 31 points, which is a quarter of the price back when the stock was 114, and every pivot from that era merges into one cluster that then outranks everything near today&#x27;s price. Scaling the band to each cluster&#x27;s own price fixes that.\n\nToo tight and every swing becomes its own level; too loose and the whole range collapses into two. 0.5 ATR is a starting point, not a measured constant — unlike u in Scalp Levels, nothing has been fitted here.&quot;)
+lvMinT  = input.int(2, &quot;Minimum pivots in a cluster&quot;, minval = 1, maxval = 10, group = GRP_LV, tooltip = &quot;1 draws a line at every swing high and low, which is a lot of lines. 2 is the first setting that means anything: price turned there more than once.&quot;)
+lvMaxD  = input.float(8.0, &quot;Ignore levels further than × ATR from price&quot;, minval = 1, step = 0.5, group = GRP_LV, tooltip = &quot;A level eight average days&#x27; range away is not somewhere this swing reaches, and because only the strongest few levels are drawn, one that far out costs a nearer one its place. Old congestion is exactly where pivots pile up, so without this the ranking fills with history.&quot;)
+lvMax   = input.int(8, &quot;Most levels to draw&quot;, minval = 1, maxval = 30, group = GRP_LV, tooltip = &quot;Taken in order of cluster size, so raising this adds weaker levels, never stronger ones. Past about 20 drawn objects a fast chart stops being readable — the dashboard counts them for you.&quot;)
+lvCol   = input.color(#4db6ac, &quot;Level&quot;, group = GRP_LV, inline = &quot;lc&quot;)
+lvWidth = input.int(1, &quot;width&quot;, minval = 1, maxval = 4, group = GRP_LV, inline = &quot;lc&quot;)
+
+showTl  = input.bool(true, &quot;Draw trendlines&quot;, group = GRP_TL)
+tlLook  = input.int(5, &quot;Pivots to search back&quot;, minval = 2, maxval = 12, group = GRP_TL, tooltip = &quot;How far back to look for the second anchor. The line is always anchored on one of the two most recent pivots — a trendline that does not touch recent price is history, not structure — and this sets how many earlier pivots it may reach back to for its partner.&quot;)
+tlSrcM  = input.string(V_BODY, &quot;A line is broken by&quot;, options = [V_BODY, V_WICK], group = GRP_TL, tooltip = &quot;What disqualifies a candidate line. Bodies is the trader&#x27;s convention and matches how Scalp Levels treats rejections: a wick through a level is a test, a body through it is a break.\n\nWicks is stricter and gives lines that sit on the extremes. It finds fewer valid lines, and on a noisy chart it may find none.&quot;)
+tlTol   = input.float(0.10, &quot;Allow a breach of × ATR&quot;, minval = 0, step = 0.05, group = GRP_TL, tooltip = &quot;Slack before a bar counts as having broken the line. 0 is exact and brittle — a single tick through, years ago, throws away an otherwise clean line.&quot;)
+tlMaxD  = input.float(6.0, &quot;Ignore a line further than × ATR from price&quot;, minval = 1, step = 0.5, group = GRP_TL, tooltip = &quot;The validity rule alone is not enough, and this is why: a RISING line drawn above a market that has since pulled back can never be closed through, so it passes untouched and gets drawn miles overhead. On MU&#x27;s daily that line sat at 1235 against a close of 727 — eight ATR up, unbreakable, and worthless. A line price cannot reach within the swing is not resistance.\n\n6 ATR on a daily chart is roughly a month of range. Lower it if you want only lines in play now; raise it and the pathology above comes back.&quot;)
+tlTouch = input.float(0.30, &quot;A pivot touches within × ATR&quot;, minval = 0.05, step = 0.05, group = GRP_TL, tooltip = &quot;How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.&quot;)
+showCh  = input.bool(true, &quot;Close the channel (parallel, dotted)&quot;, group = GRP_TL, tooltip = &quot;Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.&quot;)
+markBrk = input.bool(true, &quot;Mark closes through a trendline&quot;, group = GRP_TL, tooltip = &quot;A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.&quot;)
+resCol  = input.color(#ef5350, &quot;Resistance&quot;, group = GRP_TL, inline = &quot;tc&quot;)
+supCol  = input.color(#26a69a, &quot;Support&quot;, group = GRP_TL, inline = &quot;tc&quot;)
+
+planText  = input.text_area(&quot;(The ^TSLA swing plan of Mon 30 Nov was retired from this box on 6 Dec, replaced by the\n Wicked Stocks framework below. Its 20 prices are archived whole in\n docs/tsla_swing_plan_retired_dec06.txt. Scalp Levels dropped its copy the same day.)\n\n(Wicked Stocks support and resistance for TSLA, Fri 4 Dec 2026, entered exactly as published.\n The same 19 prices appear on the weekly chart and on the daily chart.)\nTSLA:\n453.40 *  session containment\n445.27 *  minor\n440.22 *  minor\n435.52 *  minor\n432.42 *  (1% above 428.14)\n428.14 ****  multi-week contain\n417.83 ****  multi-week contain\n410.65 *  minor\n407.46 *  minor\n404.11 *  intra-day containment\n397.45 *  minor\n394.22 *  minor\n388.02 *  session containment\n377.58 *  minor\n372.50 *  minor\n368.27 *  intra-day containment\n359.86 *  minor\n354.02 *  minor\n350.13 ***  wkly containment  DP\n\n(Named in the Monday report but not on the panel above. No star rating was given for any of\n these, so none is invented. They carry a dash marker, meaning unrated, and draw at base weight.)\nTSLA:\n557.42 -  Six year long term rising channel top\n498.83 -  Expected within 2 to 3 months if we hold above 428.79\n428.79 -  Weekly rising channel top back to the July low. Contained last week&#x27;s highs\n352.71 -  Rising two thirds speed line on the weekly\n270.88 -  Descending channel bottom\n231.16 -  Converging next spring, end of Q1 into early Q2\n\n(On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at channel lines rather than\n horizontals, so those three advance as the channels do and the printed number is today&#x27;s value.\n 417.83 is a true horizontal. 428.14 is the daily channel top and 428.79 the weekly one, which\n is why two numbers sit so close together.)\n\n(The report&#x27;s own if-then calls, in its words. Trigger first, then what it expects.)\nTSLA:\nbias Bearish. Path of least resistance is down. Sell the upper 420s, hold for the lower 350s.\n&lt; 404.11 =&gt; 388.02  Close below today and 388.02 is likely Tuesday or Wednesday at the latest\n&lt; 388.02 =&gt; 350.13  Close below over 3 to 5 days and 350.13 is expected within 1 to 2 weeks\n&lt; 350.13 =&gt; 270.88  Below here and the 352.71 speed line, aggressive sellers into later Q1\n&gt; 432.42 =&gt; 453.40  1 percent violation threshold. Close above Tue or Wed and 453.40 by Friday\n&gt; 428.79 =&gt; 498.83  Hold above into the weekly close and 498.83 within 2 to 3 months\n\n(Wicked Market Leaders MSFT weekly, from the Monday report, entered 6 Dec 2026. No star rated\n panel was published with this one, so every level carries a dash, meaning unrated, and draws at base weight.)\nMSFT:\n536.96 -  Structure the sell signal came below a month ago. The upper zone, 530s\n495.90 -  High of the low. An important upward pivot into later December\n451.13 -  Former channel top, sitting right on top of 448.98\n448.98 -  Rising channel bottom. Last week met the objective here\n428.40 -  5/8 downside pivot from the June low against the more recent November high\n398.01 -  Pivot area. Not significant support, more a target with present volatility\n350.55 -  Horizontal channel bottom that could contain selling through all of 2027\n349.67 -  Horizontal off the 2021 high. Drawn on the chart, not discussed in the report\n344.79 -  Horizontal at the 2025 low. Drawn on the chart, not discussed in the report\n\n(MSFT if-then calls, in the report&#x27;s words. Three share the 448.98 trigger on different horizons,\n so they draw as one line listing all three targets.)\nMSFT:\nbias Bottom picking territory. 448.98 to 451.13 is a significant pivot into Q1, poised for recovery unless we close below 448.98.\n&lt; 448.98 =&gt; 428.40  Close Monday below 448.98 and 428.40 is in reach, the 5/8 downside pivot\n&lt; 448.98 =&gt; 398.01  Close the week below 448.98 and 398.01 follows, one to three weeks\n&lt; 448.98 =&gt; 350.55  Close the week below and price erodes into the lower 350s, where a buy presents\n&gt; 495.90 =&gt; 536.96  Close the week above 495.90 for a good December low, then the 530s and into the 550s within one to three weeks, five at most. 536.96 is the only number given in that zone\n(META weekly, entered 6 Dec 2026 from the chart and the commentary read over it. No star rated\n panel came with it, so every level carries a dash, meaning unrated, and draws at base weight.)\nMETA:\n679.60 -  Holding below keeps a lid on buying. A close above is a good low, at least for December\n640.70 -  Close above this week and 679.60 is likely next week\n543.58 -  Long-term rising channel bottom, support in play by the end of December, January anyway\n509.77 -  Falling lower line of the congestion. A close below means erosion into 358 to 384\n384.33 -  Horizontal off the 2021 high\n358.61 -  5/8 of 22-25, as printed on the chart\n\n(543.58 and 509.77 are arrows pointing at sloped lines, not horizontals, so both move with their\n lines and the printed number is today&#x27;s value. 679.60, 640.70, 384.33 and 358.61 are horizontals.\n The commentary also names 327 as long-term support. It is not printed on the chart, so it is\n left out until it is confirmed.)\n\n(META if-then calls, in the commentary&#x27;s words. Two share the 509.77 trigger, so they draw as one\n line listing both targets. The call above 679.60 names a zone, not a price, so its target is\n entered as the words 780s-810s rather than a number picked from inside it.)\nMETA:\nbias Congestive, two-sided. Holding below 679.60 keeps a lid on buying, and the 509.77 to 543.58 long-term channel support remains in play by the end of December, end of January anyway.\n&lt; 509.77 =&gt; 384.33  Close below and price erodes into the 358 to 384 area. Not this week, and it may not happen at all\n&lt; 509.77 =&gt; 358.61  Close below and price erodes into the 358 to 384 area, the 5/8 level at the bottom of it\n&gt; 640.70 =&gt; 679.60  Close above this week and 679.60 is likely next week, where it can tap out into later December and fall away\n&gt; 679.60 =&gt; 780s-810s  Close above this week for a good low, at least for December. Old structure in the 780s to 810s is the expectation. Chances called slim, objective not yet mapped\n(MU weekly, entered 6 Dec 2026 from the chart and the commentary read over it. No star rated\n panel came with it, so every level carries a dash, meaning unrated, and draws at base weight.)\nMU:\n1255.00 -  The 2026 high. Drawn on the chart, not discussed in the commentary\n996.38 -  Descending channel top. Expected within one to two months of the channel support test\n786.26 -  In reach this week. A weekly close above brings 996.38 within two to three weeks\n720.69 -  High of the low. Settled above it last week by a narrow margin, at 727.08\n691.75 -  Short-term descending channel top. A weekly close back below means a 538.38 retest\n538.38 -  Channel bottom, tested two weeks ago. Base of support for monthly and quarterly selling\n311.49 -  Horizontal from the low before the 2026 run-up. Target of a weekly close below 538.38\n\n(996.38, 691.75 and 538.38 sit on sloped channel lines, so they move with their lines and the\n printed number is this week&#x27;s value. 1255.00 and 311.49 are horizontals. 786.26 and 720.69 are\n spoken, not on this chart. The yellow box reading 487.89 is the charting tool&#x27;s cursor readout,\n not a published level, and the 725 and change recalled from memory is not a price, so neither\n is entered.)\n\n(MU if-then calls, in the commentary&#x27;s words. The first is the close above the high of the low\n that already happened last week, by a hair. The commentary adds that it counts for more if\n Monday opens above 720.69 or 691.75, which an open-based trigger would need and this one is not.)\nMU:\nbias Tested channel support at 538.38 two weeks ago and should round up to 996.38 over the next month or two. Settled above the short-term channel top by a hair, so Monday could go either way, with the benefit of the doubt to the upside.\n&gt; 720.69 =&gt; 786.26  Settled above last week by a narrow margin, at 727.08. In reach especially if Monday opens above 720.69 or 691.75, with the week spent inside 691.75 to 786.26\n&gt; 786.26 =&gt; 996.38  Close this week above 786.26 and 996.38 is likely within two to three weeks, by the end of December\n&lt; 691.75 =&gt; 538.38  Close the week back below 691.75 and 538.38 is anticipated again as a retest\n&lt; 538.38 =&gt; 311.49  Close any week below 538.38 for a three to five week sell signal down to 311.49&quot;, &quot;Swing plan&quot;, group = GRP_PL, tooltip = &quot;One ticker per line, in the same format Scalp Levels uses:\n\n^TICKER: up levels | down levels\n\nThe ^ is optional here — everything in this script is a swing level. Prices are drawn exactly as pasted: never rounded, reordered, clustered or merged with the computed levels, and never dropped because they sit a long way from the rest.&quot;)
+planMinTf = input.int(1, &quot;Show pasted levels from this timeframe up (minutes)&quot;, minval = 1, group = GRP_PL, tooltip = &quot;1 = every timeframe, which is the default because this script is read intraday as well as on the swing charts.\n\nScalp Levels gates the same paste at 240 (4h) to keep a hundred-point swing ladder off a 5m chart. That gate earned its place against a ^swing plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a different animal: its own labels say session containment and intra-day containment, and the prices far from the open simply sit off-screen on a fast chart rather than cluttering it.\n\nRaise it to 240 to get the old behaviour.&quot;)
+planCol   = input.color(#b39ddb, &quot;Plan (^TICKER lines)&quot;, group = GRP_PL)
+srMinStars = input.int(0, &quot;Draw list levels of at least this many stars&quot;, minval = 0, maxval = 5, group = GRP_PL, tooltip = &quot;A published list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\n0 draws everything, including levels marked with a dash because their source gave no rating. Those carry zero stars, so any setting above 0 hides them.\n\nNothing is edited or removed by this. It only changes what is drawn.&quot;)
+
+showHint  = input.bool(true, &quot;Mark a close through a trigger&quot;, group = GRP_HT, tooltip = &quot;A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report&#x27;s own sentence, placed where its condition came true.&quot;)
+showTrig  = input.bool(true, &quot;Draw the trigger levels&quot;, group = GRP_HT, tooltip = &quot;Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.&quot;)
+hintRearm = input.float(0.75, &quot;Re-arm a trigger after price moves away by × ATR&quot;, minval = 0, step = 0.25, group = GRP_HT, tooltip = &quot;Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels&#x27; rejection warnings.&quot;)
+trigCol   = input.color(#ffb300, &quot;Trigger&quot;, group = GRP_HT)
+
+labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB, tooltip = &quot;Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.&quot;)
+
+showDash = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB)
+dashSize = input.string(&quot;Normal&quot;, &quot;Text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB)
+dashW    = input.int(24, &quot;Trim values to this many characters&quot;, minval = 12, maxval = 90, group = GRP_DB, tooltip = &quot;A table in Pine grows to fit its widest cell, and a bias line from a report runs to a couple of sentences, so one row can push the dashboard across half the chart.\n\nNothing is lost to the trim: every value that gets shortened carries the whole text in its tooltip, so hovering the cell shows it in full.&quot;)
+keyStars = input.int(3, &quot;Key pivots: levels of at least this many stars&quot;, minval = 1, maxval = 5, group = GRP_DB, tooltip = &quot;Which levels get listed on the dashboard&#x27;s key-pivots row -- the handful worth carrying in your head, rather than everything drawn.&quot;)
+dashPos  = input.string(&quot;Top right&quot;, &quot;Position&quot;, options = [&quot;Top right&quot;, &quot;Middle right&quot;, &quot;Bottom left&quot;], group = GRP_DB)
+
+<span class="c">// Markers use an invisible box rather than style_none so hovering the glyph opens its tooltip.</span>
+txtSize(string s) =&gt;
+    s == &quot;Tiny&quot; ? size.tiny : s == &quot;Small&quot; ? size.small : s == &quot;Large&quot; ? size.large : size.normal
+
+const color NO_BG = color.new(color.black, 100)
+const int   MAXPIV = 60     // pivots kept per side; older ones fall off the front
+const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
+
+float atrv = ta.atr(14)
+int   xr   = bar_index + 20
+
+<span class="c">// How much price one row of label text covers, used to keep labels apart. Pine cannot read the</span>
+<span class="c">// pane&#x27;s height or zoom, so this assumes the pane shows about the last 100 bars, which is what a</span>
+<span class="c">// chart opens on, and that a label takes up a fixed fraction of that height for its text size.</span>
+<span class="c">// It scales with the timeframe the way the pane does. The two proxies tried before did not:</span>
+<span class="c">// ATR shrinks relative to the pane on slow charts, and the span of the drawn levels includes</span>
+<span class="c">// prices hundreds of points off-screen. TSLA&#x27;s runs 231 to 557, which made every label within</span>
+<span class="c">// 27 points a &quot;collision&quot; on a 1h chart where a row of text is about 2 points tall.</span>
+float viewRng = ta.highest(high, 100) - ta.lowest(low, 100)
+
+labRows(string s) =&gt;
+    s == &quot;Tiny&quot; ? 48 : s == &quot;Small&quot; ? 38 : s == &quot;Large&quot; ? 22 : 30
+
+<span class="c">// ───────────── Pivots ─────────────</span>
+<span class="c">// ta.pivothigh keeps rolling state, so it is called once at the top level and never inside a</span>
+<span class="c">// branch — the same rule the mean-reversion script follows for the same reason.</span>
+float ph = ta.pivothigh(high, pivLen, pivLen)
+float pl = ta.pivotlow(low, pivLen, pivLen)
+
+var array&lt;float&gt; phPx = array.new&lt;float&gt;()
+var array&lt;int&gt;   phBx = array.new&lt;int&gt;()
+var array&lt;float&gt; plPx = array.new&lt;float&gt;()
+var array&lt;int&gt;   plBx = array.new&lt;int&gt;()
+
+var float ph1 = na   // most recent confirmed pivot high, and the one before it
+var float ph2 = na
+var float pl1 = na
+var float pl2 = na
+
+if not na(ph)
+    phPx.push(ph)
+    phBx.push(bar_index - pivLen)
+    if phPx.size() &gt; MAXPIV
+        phPx.shift()
+        phBx.shift()
+    ph2 := ph1
+    ph1 := ph
+    if showPiv
+        string tg = na(ph2) ? &quot;H&quot; : ph1 &gt; ph2 ? &quot;HH&quot; : &quot;LH&quot;
+        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+
+if not na(pl)
+    plPx.push(pl)
+    plBx.push(bar_index - pivLen)
+    if plPx.size() &gt; MAXPIV
+        plPx.shift()
+        plBx.shift()
+    pl2 := pl1
+    pl1 := pl
+    if showPiv
+        string tg = na(pl2) ? &quot;L&quot; : pl1 &gt; pl2 ? &quot;HL&quot; : &quot;LL&quot;
+        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+
+<span class="c">// Trend is the two readings agreeing. Anything else is a range, including the common case of</span>
+<span class="c">// higher highs against lower lows — a broadening structure is not an uptrend.</span>
+string trendS = na(ph2) or na(pl2) ? &quot;forming&quot; : ph1 &gt; ph2 and pl1 &gt; pl2 ? &quot;up — HH and HL&quot; : ph1 &lt; ph2 and pl1 &lt; pl2 ? &quot;down — LH and LL&quot; : &quot;range — mixed&quot;
+
+<span class="c">// ───────────── Trendlines ─────────────</span>
+<span class="c">// out: [0] x1, [1] y1, [2] slope, [3] touches, [4] 1 when a valid line was found</span>
+<span class="c">//</span>
+<span class="c">// Candidates are pairs anchored on one of the two most recent pivots, reaching back up to tlLook</span>
+<span class="c">// pivots for the partner. Each is disqualified if anything has traded through it since the first</span>
+<span class="c">// anchor, then scored by how many other pivots it touches. Highest score wins; ties go to the</span>
+<span class="c">// longest-standing line, since that is the one more of the chart has respected.</span>
+findTl(array&lt;float&gt; px, array&lt;int&gt; bx, bool isHigh, float atrNow, array&lt;float&gt; out) =&gt;
+    out.set(4, 0.0)
+    int n = px.size()
+    if n &gt;= 2 and not na(atrNow) and atrNow &gt; 0
+        float tol   = atrNow * tlTol
+        float tTol  = atrNow * tlTouch
+        int   bestT = -1
+        for jj = 0 to 1
+            int j = n - 1 - jj
+            if j &gt;= 1
+                int iLo = math.max(0, j - tlLook)
+                for i = iLo to j - 1
+                    float x1 = bx.get(i)
+                    float y1 = px.get(i)
+                    float x2 = bx.get(j)
+                    float y2 = px.get(j)
+                    if x2 &gt; x1
+                        float sl = (y2 - y1) / (x2 - x1)
+                        bool  ok = true
+                        int   k0 = math.max(int(x1), bar_index - SCANCAP)
+                        for k = k0 to bar_index
+                            int   back = bar_index - k
+                            float lineAt = y1 + sl * (k - x1)
+                            float v = isHigh ? (tlSrcM == V_WICK ? high[back] : math.max(open[back], close[back])) : (tlSrcM == V_WICK ? low[back] : math.min(open[back], close[back]))
+                            if isHigh and v &gt; lineAt + tol
+                                ok := false
+                                break
+                            if not isHigh and v &lt; lineAt - tol
+                                ok := false
+                                break
+<span class="c">                        // A line nothing has closed through can still be useless: a rising line</span>
+<span class="c">                        // above a market that has pulled back is never broken and never reached.</span>
+                        if ok
+                            float lineNow = y1 + sl * (bar_index - x1)
+                            if math.abs(lineNow - close) &gt; atrNow * tlMaxD
+                                ok := false
+                        if ok
+                            int tc = 0
+                            for m = 0 to n - 1
+                                float lineAtM = y1 + sl * (bx.get(m) - x1)
+                                if math.abs(px.get(m) - lineAtM) &lt;= tTol
+                                    tc += 1
+                            if tc &gt; bestT
+                                bestT := tc
+                                out.set(0, x1)
+                                out.set(1, y1)
+                                out.set(2, sl)
+                                out.set(3, tc)
+                                out.set(4, 1.0)
+    out
+
+var array&lt;float&gt; resOut = array.new&lt;float&gt;(5, na)
+var array&lt;float&gt; supOut = array.new&lt;float&gt;(5, na)
+
+<span class="c">// Rebuilt only when a new pivot confirms — that is the only moment the answer can change — plus</span>
+<span class="c">// on the last bar so the live chart is current. Searching every bar would be the same answer at</span>
+<span class="c">// several thousand times the cost.</span>
+if showTl and (not na(ph) or not na(pl) or barstate.islast)
+    findTl(phPx, phBx, true, atrv, resOut)
+    findTl(plPx, plBx, false, atrv, supOut)
+
+bool  rHas = not na(resOut.get(4)) and resOut.get(4) == 1.0
+bool  sHas = not na(supOut.get(4)) and supOut.get(4) == 1.0
+float rNow = rHas ? resOut.get(1) + resOut.get(2) * (bar_index - resOut.get(0)) : na
+float sNow = sHas ? supOut.get(1) + supOut.get(2) * (bar_index - supOut.get(0)) : na
+
+bool brkUp = markBrk and not na(rNow) and not na(rNow[1]) and close &gt; rNow and close[1] &lt;= rNow[1]
+bool brkDn = markBrk and not na(sNow) and not na(sNow[1]) and close &lt; sNow and close[1] &gt;= sNow[1]
+
+plotshape(brkUp, &quot;Close above the resistance trendline&quot;, shape.triangleup, location.belowbar, color = resCol, size = size.tiny)
+plotshape(brkDn, &quot;Close below the support trendline&quot;, shape.triangledown, location.abovebar, color = supCol, size = size.tiny)
+alertcondition(brkUp, &quot;Swing: close above the resistance trendline&quot;, &quot;Closed above the descending trendline&quot;)
+alertcondition(brkDn, &quot;Swing: close below the support trendline&quot;, &quot;Closed below the rising trendline&quot;)
+
+<span class="c">// ───────────── Pasted swing plan ─────────────</span>
+parseSide(string s) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    for tok in str.split(s, &quot;,&quot;)
+        float v = str.tonumber(tok)
+        if not na(v)
+            out.push(v)
+    out
+
+var array&lt;float&gt; planUp = array.new&lt;float&gt;()
+var array&lt;float&gt; planDn = array.new&lt;float&gt;()
+
+<span class="c">// A published support-and-resistance list, pasted as it comes: one price per line, the author&#x27;s</span>
+<span class="c">// star rating, then their note. Strength is the star count -- a **** multi-week containment and a</span>
+<span class="c">// * minor are not the same level and must not be drawn as though they were.</span>
+var array&lt;float&gt;  srPx  = array.new&lt;float&gt;()
+var array&lt;int&gt;    srSt  = array.new&lt;int&gt;()
+var array&lt;string&gt; srTag = array.new&lt;string&gt;()
+
+<span class="c">// The report&#x27;s own if-then calls: a trigger price, which side of it counts, and what it says to</span>
+<span class="c">// expect. Parsed from &quot;&lt; 404.11 =&gt; 388.02  note&quot; lines. A target can also be a zone in words,</span>
+<span class="c">// &quot;&gt; 679.60 =&gt; 780s-810s&quot;, where the report names no single price: rgTgt is then na and rgTgtS</span>
+<span class="c">// holds the words as written.</span>
+var array&lt;float&gt;  rgPx   = array.new&lt;float&gt;()
+var array&lt;bool&gt;   rgDown = array.new&lt;bool&gt;()
+var array&lt;float&gt;  rgTgt  = array.new&lt;float&gt;()
+var array&lt;string&gt; rgTgtS = array.new&lt;string&gt;()
+var array&lt;string&gt; rgTxt  = array.new&lt;string&gt;()
+var array&lt;float&gt;  rgArm  = array.new&lt;float&gt;()   // 1 = ready to fire again
+var string biasTxt  = &quot;&quot;
+var string lastSig  = &quot;&quot;
+var int    lastSigB = na
+
+lstrip(string s) =&gt;
+    int i = 0
+    int L = str.length(s)
+    while i &lt; L
+        if str.substring(s, i, i + 1) != &quot; &quot;
+            break
+        i += 1
+    i &lt; L ? str.substring(s, i) : &quot;&quot;
+
+hasDigit(string s) =&gt;
+    str.contains(s, &quot;0&quot;) or str.contains(s, &quot;1&quot;) or str.contains(s, &quot;2&quot;) or str.contains(s, &quot;3&quot;) or str.contains(s, &quot;4&quot;) or str.contains(s, &quot;5&quot;) or str.contains(s, &quot;6&quot;) or str.contains(s, &quot;7&quot;) or str.contains(s, &quot;8&quot;) or str.contains(s, &quot;9&quot;)
+
+<span class="c">// True when every character is a digit or a point. Decided here rather than left to str.tonumber,</span>
+<span class="c">// whose handling of trailing letters is undocumented: read leniently, the zone &quot;780s-810s&quot; would</span>
+<span class="c">// come back as 780, a price nobody published.</span>
+isPrice(string s) =&gt;
+    int  L  = str.length(s)
+    bool ok = hasDigit(s)
+    if L &gt; 0
+        for i = 0 to L - 1
+            if not str.contains(&quot;0123456789.&quot;, str.substring(s, i, i + 1))
+                ok := false
+                break
+    ok
+
+if barstate.isfirst
+    string me = str.upper(syminfo.ticker)
+    bool inBlock = false
+    for ln in str.split(planText, &quot;\n&quot;)
+        bool   handled = false
+        string bare = str.replace_all(ln, &quot;^&quot;, &quot;&quot;)
+        int    cp   = str.pos(bare, &quot;:&quot;)
+        if not na(cp) and cp &gt; 0
+            string tk   = str.upper(str.replace_all(str.substring(bare, 0, cp), &quot; &quot;, &quot;&quot;))
+            string body = str.substring(bare, cp + 1)
+            handled := true
+            if hasDigit(body)
+<span class="c">                // the one-line form, TICKER: a, b | c, d</span>
+                inBlock := false
+                if tk == me
+                    string bs = str.replace_all(body, &quot; &quot;, &quot;&quot;)
+                    int    bp = str.pos(bs, &quot;|&quot;)
+                    array&lt;float&gt; ups = parseSide(na(bp) ? bs : str.substring(bs, 0, bp))
+                    array&lt;float&gt; dns = parseSide(na(bp) ? &quot;&quot; : str.substring(bs, bp + 1))
+                    for v in ups
+                        planUp.push(v)
+                    for v in dns
+                        planDn.push(v)
+            else
+<span class="c">                // a bare &quot;TICKER:&quot; opens a support-and-resistance block</span>
+                inBlock := tk == me
+<span class="c">        // Inside a block: &quot;453.40 *  session containment&quot;. Anything that does not parse -- the</span>
+<span class="c">        // &quot;Support and Resistance&quot; heading, blank lines -- is skipped, so the panel can be pasted</span>
+<span class="c">        // whole without tidying it first.</span>
+        if not handled and inBlock
+            string lead = lstrip(ln)
+            int    LL   = str.length(lead)
+            string f1   = LL &gt; 0 ? str.substring(lead, 0, 1) : &quot;&quot;
+            if str.startswith(str.lower(lead), &quot;bias &quot;)
+                biasTxt := str.substring(lead, 5)
+            else if f1 == &quot;&lt;&quot; or f1 == &quot;&gt;&quot;
+<span class="c">                // &quot;&lt; 404.11 =&gt; 388.02  close below today and 388.02 is likely by Wednesday&quot;</span>
+                int ap = str.pos(lead, &quot;=&gt;&quot;)
+                if not na(ap) and ap &gt; 1
+                    float tp = str.tonumber(str.replace_all(str.substring(lead, 1, ap), &quot; &quot;, &quot;&quot;))
+                    string r2  = lstrip(str.substring(lead, ap + 2))
+                    int    sp2 = str.pos(r2, &quot; &quot;)
+                    string tt  = na(sp2) ? r2 : str.substring(r2, 0, sp2)
+                    float  tg  = isPrice(tt) ? str.tonumber(tt) : na
+<span class="c">                    // A zone such as &quot;780s-810s&quot; is kept in words rather than replaced by a number</span>
+<span class="c">                    // picked from inside it, which would be a level nobody published. It still has</span>
+<span class="c">                    // to contain a digit, so a stray word after &quot;=&gt;&quot; is not taken for a target.</span>
+                    if not na(tp) and (not na(tg) or hasDigit(tt))
+                        rgPx.push(tp)
+                        rgDown.push(f1 == &quot;&lt;&quot;)
+                        rgTgt.push(tg)
+                        rgTgtS.push(na(tg) ? tt : &quot;&quot;)
+                        rgTxt.push(na(sp2) ? &quot;&quot; : lstrip(str.substring(r2, sp2 + 1)))
+                        rgArm.push(1.0)
+            else
+<span class="c">                // A level line. The marker is a star rating, or &quot;-&quot; where the source gave none --</span>
+<span class="c">                // an unrated level draws at base weight rather than being assigned a rating here.</span>
+                int sa = str.pos(ln, &quot;*&quot;)
+                int sb = str.pos(ln, &quot;-&quot;)
+                int sp = na(sa) ? sb : (na(sb) ? sa : math.min(sa, sb))
+                if not na(sp) and sp &gt; 0
+                    float v = str.tonumber(str.replace_all(str.substring(ln, 0, sp), &quot; &quot;, &quot;&quot;))
+                    if not na(v)
+<span class="c">                        // Written so str.substring is reached only when k is in range: past the</span>
+<span class="c">                        // end it is an index error, and Pine is not documented to short-circuit.</span>
+                        int    L  = str.length(ln)
+                        int    k  = sp
+                        string stars = &quot;&quot;
+                        while k &lt; L
+                            if str.substring(ln, k, k + 1) != &quot;*&quot;
+                                break
+                            stars += &quot;*&quot;
+                            k += 1
+                        int st = str.length(stars)
+                        if st == 0
+                            k += 1                      // step over the &quot;-&quot;
+                        while k &lt; L
+                            if str.substring(ln, k, k + 1) != &quot; &quot;
+                                break
+                            k += 1
+                        string lab = k &lt; L ? str.substring(ln, k) : &quot;&quot;
+                        srPx.push(v)
+                        srSt.push(st)
+                        srTag.push(stars + (lab == &quot;&quot; ? &quot;&quot; : (st == 0 ? &quot;&quot; : &quot; &quot;) + lab))
+
+float tfMin  = timeframe.in_seconds(timeframe.period) / 60.0
+bool  planOn = tfMin &gt;= planMinTf
+<span class="c">// The house rule, carried over from Scalp Levels: computed levels only fill in a ticker that has</span>
+<span class="c">// nothing pasted for it. Trendlines are exempt -- no published list contains one.</span>
+bool  hasPasted = srPx.size() &gt; 0 or planUp.size() &gt; 0 or planDn.size() &gt; 0
+bool  useAuto   = showLv and levelMode == M_FALLBACK and not hasPasted
+
+<span class="c">// True only for the first rule at a given price and direction, so a trigger that carries several</span>
+<span class="c">// calls draws one line and fires one arrow instead of stacking identical ones.</span>
+isFirstTrig(int i) =&gt;
+    bool f = true
+    if i &gt; 0
+        for j = 0 to i - 1
+            if rgPx.get(j) == rgPx.get(i) and rgDown.get(j) == rgDown.get(i)
+                f := false
+    f
+
+<span class="c">// One call&#x27;s target as text: the price, or the zone as the report wrote it.</span>
+tgtStr(int i) =&gt;
+    na(rgTgt.get(i)) ? rgTgtS.get(i) : str.tostring(rgTgt.get(i), format.mintick)
+
+<span class="c">// &quot;428.40 / 398.01 / 350.55&quot; -- every target of the trigger at this price and direction.</span>
+trigTargets(float px, bool dn) =&gt;
+    string s = &quot;&quot;
+    if rgPx.size() &gt; 0
+        for i = 0 to rgPx.size() - 1
+            if rgPx.get(i) == px and rgDown.get(i) == dn
+                s += (s == &quot;&quot; ? &quot;&quot; : &quot; / &quot;) + tgtStr(i)
+    s
+
+<span class="c">// The same, one call per line with its own wording, for the arrow&#x27;s tooltip.</span>
+trigNotes(float px, bool dn) =&gt;
+    string s = &quot;&quot;
+    if rgPx.size() &gt; 0
+        for i = 0 to rgPx.size() - 1
+            if rgPx.get(i) == px and rgDown.get(i) == dn
+                s += (s == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;→ &quot; + tgtStr(i) + &quot;   &quot; + rgTxt.get(i)
+    s
+
+isTrigger(float v) =&gt;
+    bool f = false
+    if rgPx.size() &gt; 0
+        for i = 0 to rgPx.size() - 1
+            if rgPx.get(i) == v
+                f := true
+    f
+
+<span class="c">// A trigger fires on the bar that closes through it, then goes quiet until price has moved away</span>
+<span class="c">// again. Evaluated on every bar, so history shows where each call would have fired.</span>
+if showHint and rgPx.size() &gt; 0 and not na(atrv)
+    for i = 0 to rgPx.size() - 1
+        float tp    = rgPx.get(i)
+        bool  dn    = rgDown.get(i)
+        bool  armed = rgArm.get(i) == 1.0
+        bool  cross = dn ? (close &lt; tp and close[1] &gt;= tp) : (close &gt; tp and close[1] &lt;= tp)
+        if armed and cross and isFirstTrig(i)
+            rgArm.set(i, 0.0)
+            string arrow = dn ? &quot;▼ &quot; : &quot;▲ &quot;
+            string txt   = arrow + str.tostring(tp, format.mintick) + &quot;  →  &quot; + trigTargets(tp, dn)
+            lastSig  := txt
+            lastSigB := bar_index
+            label.new(bar_index, dn ? low : high, txt,
+                 style     = dn ? label.style_label_up : label.style_label_down,
+                 color     = NO_BG,
+                 textcolor = dn ? resCol : supCol,
+                 size      = txtSize(labSize),
+                 tooltip   = trigNotes(tp, dn))
+        else if not armed and math.abs(close - tp) &gt; atrv * hintRearm
+            rgArm.set(i, 1.0)
+
+<span class="c">// ───────────── Drawing (redrawn on the last bar only) ─────────────</span>
+var array&lt;line&gt;  dLines = array.new&lt;line&gt;()
+var array&lt;label&gt; dLabs  = array.new&lt;label&gt;()
+var int   lvDrawn = 0
+var float chWidth = na
+
+addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =&gt;
+    dLines.push(line.new(x1, y1, x2, y2, color = c, width = w, style = sty))
+
+<span class="c">// Labels are queued and emitted together once every set has been drawn, so they can be laid out</span>
+<span class="c">// as one column. Every label starts on the same bar and leads with its price, which puts the</span>
+<span class="c">// numbers in a straight line down the right edge. Labels that would overlap are moved apart</span>
+<span class="c">// vertically, never sideways. The old sideways stagger spread them over four columns 8 bars</span>
+<span class="c">// apart, and with the gap it used, almost every label on a busy chart was staggered.</span>
+var array&lt;float&gt;  qPx  = array.new&lt;float&gt;()
+var array&lt;color&gt;  qCol = array.new&lt;color&gt;()
+var array&lt;string&gt; qTxt = array.new&lt;string&gt;()
+
+<span class="c">// The price is written here rather than by each caller, so every label leads with its number and</span>
+<span class="c">// that number is always the price of its own line. That is what lets a label nudged off its line</span>
+<span class="c">// still be matched to it.</span>
+addTag(float y, string suffix, color c) =&gt;
+    qPx.push(y)
+    qCol.push(c)
+    qTxt.push(str.tostring(y, format.mintick) + suffix)
+
+emitTags(int x, float row) =&gt;
+    int nq = qPx.size()
+    if nq &gt; 0
+        array&lt;int&gt; oq = array.new&lt;int&gt;()
+        for i = 0 to nq - 1
+            oq.push(i)
+        if nq &gt; 1
+            for i = 0 to nq - 2
+                int best = i
+                for j = i + 1 to nq - 1
+                    if qPx.get(oq.get(j)) &gt; qPx.get(oq.get(best))
+                        best := j
+                if best != i
+                    int tmp = oq.get(i)
+                    oq.set(i, oq.get(best))
+                    oq.set(best, tmp)
+<span class="c">        // Labels that would overlap form a group, stacked one row apart and centred on the</span>
+<span class="c">        // average of their prices. A group that grows into its neighbour absorbs it, and that</span>
+<span class="c">        // repeats until no two groups touch, so a dense run of levels becomes one evenly spaced</span>
+<span class="c">        // stack instead of labels printed over each other. Order never changes: a stack reads</span>
+<span class="c">        // top to bottom in the same order as its lines, and each label sits within a row or so</span>
+<span class="c">        // of its own line.</span>
+        array&lt;int&gt;   gN = array.new&lt;int&gt;()     // labels in each group, in price order
+        array&lt;float&gt; gS = array.new&lt;float&gt;()   // sum of their prices
+        for i = 0 to nq - 1
+            gN.push(1)
+            gS.push(qPx.get(oq.get(i)))
+        bool merged = true
+        while merged
+            merged := false
+            int ng = gN.size()
+            if ng &gt; 1
+                for g = 0 to ng - 2
+                    float botA = gS.get(g) / gN.get(g) - (gN.get(g) - 1) * row / 2
+                    float topB = gS.get(g + 1) / gN.get(g + 1) + (gN.get(g + 1) - 1) * row / 2
+                    if botA - topB &lt; row
+                        gN.set(g, gN.get(g) + gN.get(g + 1))
+                        gS.set(g, gS.get(g) + gS.get(g + 1))
+                        gN.remove(g + 1)
+                        gS.remove(g + 1)
+                        merged := true
+                        break
+        int k = 0
+        if gN.size() &gt; 0
+            for g = 0 to gN.size() - 1
+                int   n   = gN.get(g)
+                float top = gS.get(g) / n + (n - 1) * row / 2
+                if n &gt; 0
+                    for r = 0 to n - 1
+                        int id = oq.get(k)
+                        dLabs.push(label.new(x, top - r * row, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize)))
+                        k += 1
+    qPx.clear()
+    qCol.clear()
+    qTxt.clear()
+
+if barstate.islast
+    for l in dLines
+        line.delete(l)
+    dLines.clear()
+    for lb in dLabs
+        label.delete(lb)
+    dLabs.clear()
+    lvDrawn := 0
+    chWidth := na
+
+<span class="c">    // ── Horizontal levels: cluster every pivot, both sides, by price ──</span>
+<span class="c">    // Index sort rather than array.sort so each price keeps its bar, which is what lets a level</span>
+<span class="c">    // start at the oldest pivot that built it instead of floating in from the left edge.</span>
+    array&lt;float&gt; aPx = array.new&lt;float&gt;()
+    array&lt;int&gt;   aBx = array.new&lt;int&gt;()
+    if phPx.size() &gt; 0
+        for i = 0 to phPx.size() - 1
+            aPx.push(phPx.get(i))
+            aBx.push(phBx.get(i))
+    if plPx.size() &gt; 0
+        for i = 0 to plPx.size() - 1
+            aPx.push(plPx.get(i))
+            aBx.push(plBx.get(i))
+
+    int nAll = aPx.size()
+    array&lt;int&gt; si = array.new&lt;int&gt;()
+    if nAll &gt; 0
+        for i = 0 to nAll - 1
+            si.push(i)
+    if nAll &gt; 1
+        for i = 0 to nAll - 2
+            int best = i
+            for j = i + 1 to nAll - 1
+                if aPx.get(si.get(j)) &lt; aPx.get(si.get(best))
+                    best := j
+            if best != i
+                int t = si.get(i)
+                si.set(i, si.get(best))
+                si.set(best, t)
+
+    array&lt;float&gt; cPx = array.new&lt;float&gt;()
+    array&lt;int&gt;   cN  = array.new&lt;int&gt;()
+    array&lt;int&gt;   cBx = array.new&lt;int&gt;()
+    if nAll &gt; 0 and not na(atrv) and atrv &gt; 0
+        float atrPct = atrv / close
+        float start  = aPx.get(si.get(0))
+        float sum   = 0.0
+        int   cnt   = 0
+        int   minB  = bar_index
+        for i = 0 to nAll - 1
+            int   id = si.get(i)
+            float v   = aPx.get(id)
+            float tol = start * atrPct * lvTol
+            if v - start &lt;= tol
+                sum  += v
+                cnt  += 1
+                minB := math.min(minB, aBx.get(id))
+            else
+                cPx.push(sum / cnt)
+                cN.push(cnt)
+                cBx.push(minB)
+                start := v
+                sum   := v
+                cnt   := 1
+                minB  := aBx.get(id)
+        cPx.push(sum / cnt)
+        cN.push(cnt)
+        cBx.push(minB)
+
+<span class="c">    // Rank clusters by size, descending, so raising &quot;most levels&quot; only ever adds weaker ones.</span>
+    int nC = cPx.size()
+    array&lt;int&gt; ord = array.new&lt;int&gt;()
+    if nC &gt; 0
+        for i = 0 to nC - 1
+            ord.push(i)
+    if nC &gt; 1
+        for i = 0 to nC - 2
+            int best = i
+            for j = i + 1 to nC - 1
+                if cN.get(ord.get(j)) &gt; cN.get(ord.get(best))
+                    best := j
+            if best != i
+                int t = ord.get(i)
+                ord.set(i, ord.get(best))
+                ord.set(best, t)
+
+    if useAuto and nC &gt; 0
+        for i = 0 to nC - 1
+            if lvDrawn &gt;= lvMax
+                break
+            int id = ord.get(i)
+            if cN.get(id) &gt;= lvMinT and math.abs(cPx.get(id) - close) &lt;= atrv * lvMaxD
+                float p = cPx.get(id)
+                addLine(cBx.get(id), p, xr, p, lvCol, lvWidth, line.style_solid)
+                addTag(p, &quot;  ×&quot; + str.tostring(cN.get(id)), lvCol)
+                lvDrawn += 1
+
+<span class="c">    // ── Trendlines and their channels ──</span>
+    if showTl and rHas
+        float x1 = resOut.get(0)
+        float y1 = resOut.get(1)
+        float sl = resOut.get(2)
+        float yr = y1 + sl * (xr - x1)
+        addLine(int(x1), y1, xr, yr, resCol, 2, line.style_solid)
+        addTag(yr, &quot;  R&quot;, resCol)
+        lvDrawn += 1
+<span class="c">        // Only pivots at or after the line&#x27;s own first anchor set the channel width. Measured</span>
+<span class="c">        // over all history instead, TSLA&#x27;s channel was offset by a selloff that happened long</span>
+<span class="c">        // before the line existed and came out wider than the panel.</span>
+        if showCh and plPx.size() &gt; 0
+            float far = 0.0
+            for m = 0 to plPx.size() - 1
+                if plBx.get(m) &gt;= x1
+                    float d = (y1 + sl * (plBx.get(m) - x1)) - plPx.get(m)
+                    if d &gt; far
+                        far := d
+            if far &gt; 0
+                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 45), 1, line.style_dotted)
+                lvDrawn += 1
+                chWidth := far
+
+    if showTl and sHas
+        float x1 = supOut.get(0)
+        float y1 = supOut.get(1)
+        float sl = supOut.get(2)
+        float yr = y1 + sl * (xr - x1)
+        addLine(int(x1), y1, xr, yr, supCol, 2, line.style_solid)
+        addTag(yr, &quot;  S&quot;, supCol)
+        lvDrawn += 1
+        if showCh and phPx.size() &gt; 0
+            float far = 0.0
+            for m = 0 to phPx.size() - 1
+                if phBx.get(m) &gt;= x1
+                    float d = phPx.get(m) - (y1 + sl * (phBx.get(m) - x1))
+                    if d &gt; far
+                        far := d
+            if far &gt; 0
+                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 45), 1, line.style_dotted)
+                lvDrawn += 1
+                if na(chWidth)
+                    chWidth := far
+
+<span class="c">    // ── Pasted plan, exactly as given ──</span>
+<span class="c">    // Pasted lines run back far enough to read against real bars. A 21-bar stub beside computed</span>
+<span class="c">    // levels that reach back to the pivot that built them looks like a drawing error.</span>
+    int planX = math.max(0, bar_index - 150)
+
+<span class="c">    // Published support and resistance, exactly as listed. Weight follows the author&#x27;s stars:</span>
+<span class="c">    // width 1 to 3 and fading transparency, so a **** multi-week containment reads as the heavier</span>
+<span class="c">    // line it is. Side follows price, because that is what makes a level support or resistance.</span>
+    if planOn and srPx.size() &gt; 0
+        for i = 0 to srPx.size() - 1
+            if srSt.get(i) &gt;= srMinStars and not (showTrig and isTrigger(srPx.get(i)))
+                float v  = srPx.get(i)
+                color c  = v &gt;= close ? resCol : supCol
+                int   w  = math.min(srSt.get(i), 3)
+                int   tr = math.max(0, 60 - srSt.get(i) * 15)
+                addLine(planX, v, xr, v, color.new(c, tr), w, line.style_solid)
+                addTag(v, &quot;  &quot; + srTag.get(i), c)
+                lvDrawn += 1
+
+<span class="c">    // Triggers last, dashed and heavier, each carrying what the report expects if it gives way.</span>
+    if showTrig and rgPx.size() &gt; 0
+        for i = 0 to rgPx.size() - 1
+            if isFirstTrig(i)
+                float tp = rgPx.get(i)
+                bool  dn = rgDown.get(i)
+                addLine(planX, tp, xr, tp, color.new(trigCol, 15), 2, line.style_dashed)
+                addTag(tp, &quot;  &quot; + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn), trigCol)
+                lvDrawn += 1
+
+    if planOn
+        for v in planUp
+            addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
+            addTag(v, &quot;  ▲&quot;, planCol)
+            lvDrawn += 1
+        for v in planDn
+            addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
+            addTag(v, &quot;  ▼&quot;, planCol)
+            lvDrawn += 1
+
+    float rowH = na(viewRng) or viewRng &lt;= 0 ? close * 0.004 : viewRng / labRows(labSize)
+    emitTags(xr, math.max(rowH, syminfo.mintick))
+
+<span class="c">// ───────────── Dashboard ─────────────</span>
+<span class="c">// Built at a fixed position and moved afterwards, the way Scalp Levels does it -- table.new</span>
+<span class="c">// wants a constant here.</span>
+dashPosition(string p) =&gt;
+    p == &quot;Middle right&quot; ? position.middle_right : p == &quot;Bottom left&quot; ? position.bottom_left : position.top_right
+
+<span class="c">// The dashboard answers one question: where are we, and what happens next either way. The three</span>
+<span class="c">// rows that matter intraday are the two nearest triggers and whichever one last fired.</span>
+var table dash = table.new(position.top_right, 2, 12, bgcolor = color.new(color.black, 25))
+
+<span class="c">// Values are trimmed to keep the table narrow and carry the full text in the cell tooltip, so</span>
+<span class="c">// nothing is lost -- a report&#x27;s bias line runs to a couple of sentences and would otherwise</span>
+<span class="c">// stretch the dashboard across half the chart.</span>
+clip(string s) =&gt;
+    str.length(s) &lt;= dashW ? s : str.substring(s, 0, dashW - 1) + &quot;…&quot;
+
+dRow(table tb, int r, string k, string v, color c) =&gt;
+    tb.cell(0, r, k, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left)
+    tb.cell(1, r, clip(v), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = str.length(v) &gt; dashW ? v : &quot;&quot;)
+
+if showDash and barstate.islast
+    table.set_position(dash, dashPosition(dashPos))
+
+<span class="c">    // Nearest trigger either side of price.</span>
+    float upP = na
+    float dnP = na
+    int   upI = -1
+    int   dnI = -1
+    if rgPx.size() &gt; 0
+        for i = 0 to rgPx.size() - 1
+            float tp = rgPx.get(i)
+            if tp &gt; close and (na(upP) or tp &lt; upP)
+                upP := tp
+                upI := i
+            if tp &lt; close and (na(dnP) or tp &gt; dnP)
+                dnP := tp
+                dnI := i
+
+<span class="c">    // The handful worth carrying in your head.</span>
+    string keyTxt = &quot;&quot;
+    if srPx.size() &gt; 0
+        for i = 0 to srPx.size() - 1
+            if srSt.get(i) &gt;= keyStars
+                keyTxt += (keyTxt == &quot;&quot; ? &quot;&quot; : &quot;  ·  &quot;) + str.tostring(srPx.get(i), format.mintick)
+
+    color tCol = str.startswith(trendS, &quot;up&quot;) ? supCol : str.startswith(trendS, &quot;down&quot;) ? resCol : color.gray
+    dRow(dash, 0, &quot;structure&quot;, trendS, tCol)
+    dRow(dash, 1, &quot;bias&quot;, biasTxt == &quot;&quot; ? &quot;—&quot; : biasTxt, biasTxt == &quot;&quot; ? color.gray : trigCol)
+
+    string upTxt = upI &lt; 0 ? &quot;—&quot; : str.tostring(upP, format.mintick) + &quot; → &quot; + trigTargets(upP, false)
+    string dnTxt = dnI &lt; 0 ? &quot;—&quot; : str.tostring(dnP, format.mintick) + &quot; → &quot; + trigTargets(dnP, true)
+    dRow(dash, 2, &quot;next up&quot;, upTxt, upI &lt; 0 ? color.gray : supCol)
+    dRow(dash, 3, &quot;next down&quot;, dnTxt, dnI &lt; 0 ? color.gray : resCol)
+
+    string sigTxt = lastSig == &quot;&quot; ? &quot;none yet&quot; : lastSig + &quot;  &quot; + str.tostring(bar_index - lastSigB) + &quot;b&quot;
+    dRow(dash, 4, &quot;last signal&quot;, sigTxt, lastSig == &quot;&quot; ? color.gray : trigCol)
+    dRow(dash, 5, &quot;key pivots&quot;, keyTxt == &quot;&quot; ? &quot;—&quot; : keyTxt, keyTxt == &quot;&quot; ? color.gray : color.white)
+
+    dRow(dash, 6, &quot;swing high&quot;, na(ph1) ? &quot;—&quot; : str.tostring(ph1, format.mintick), color.white)
+    dRow(dash, 7, &quot;swing low&quot;, na(pl1) ? &quot;—&quot; : str.tostring(pl1, format.mintick), color.white)
+    string rTxt = na(rNow) ? &quot;none&quot; : str.tostring(rNow, format.mintick) + &quot;  &quot; + str.tostring((rNow - close) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
+    string sTxt = na(sNow) ? &quot;none&quot; : str.tostring(sNow, format.mintick) + &quot;  &quot; + str.tostring((close - sNow) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
+    dRow(dash, 8, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
+    dRow(dash, 9, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
+    dRow(dash, 10, &quot;channel&quot;, na(chWidth) or na(atrv) or atrv &lt;= 0 ? &quot;—&quot; : str.tostring(chWidth, format.mintick) + &quot;  &quot; + str.tostring(chWidth / atrv, &quot;#.0&quot;) + &quot; ATR&quot;, color.white)
+    dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
+</code></pre>
+  </article>
+  <article class="card">
+    <div class="head">
+      <div class="who">
+        <h2>README</h2>
+        <p class="desc">How each part works, what was checked, and the known limits. Not needed in TradingView.</p>
+      </div>
+      <button class="copy" data-target="f1" type="button">Copy</button>
+    </div>
+    <p class="meta"><span>README.md</span><span>388 lines</span><span>23.0 KB</span></p>
+    <p class="note" aria-live="polite"></p>
+    <pre class="code"><code id="f1"># Swing Levels — what it computes and why
+
+Companion to Scalp Levels, for the timeframes that script deliberately stays off. Scalp Levels
+draws prices somebody published that morning. This one derives its levels from the chart in front
+of it, because a swing plan is written once a week and the structure it is read against moves
+every day.
+
+Everything below was checked by porting the algorithm to Python and running it against real daily
+bars for TSLA, MU, SPY and QQQ, then drawing the result. Two of the findings came from that run,
+not from reasoning, and both are recorded here because they are the kind of thing that looks fine
+in source and is obviously wrong on a chart.
+
+## This folder
+
+| | |
+|---|---|
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the pasted plan in `planText`, trade hints and the dashboard |
+| `tools/replay-swing-plan.py` | parser replay for `planText`. **Run after every edit to it** |
+| `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
+| `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
+| `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
+
+Split out of `scalp-levels/` on 6 Dec 2026. Like that folder, nothing here is part of the IsItaBUY
+site build: `tsconfig.json` and `eslint.config.js` exclude both. Two things stay shared with Scalp
+Levels and live there: the static checks in `../scalp-levels/tools/` (see *Verifying a change*),
+and the working rules in `../scalp-levels/RULES.md`, above all that a level the user provides is
+never altered.
+
+## Pivots — the one setting that matters
+
+`Pivot strength` is how many bars either side must be lower for a high to count. Ten on a 4h chart
+is roughly a two-day swing; ten on a daily is a two-week one. Everything else — the levels, the
+trendlines, the HH/HL/LH/LL tags, the trend row — is downstream of it.
+
+It is also the lag. A pivot cannot be confirmed until that many bars have passed, so the newest
+pivot is always that far behind the right edge. Nothing here is an entry signal and the lag is
+why.
+
+## Horizontal levels — clustered pivots, ranked by touches
+
+Every pivot, both sides, sorted by price and swept into clusters. A cluster&#x27;s price is the mean of
+its members and its strength is how many there are, which is the `×n` on the label. A price three
+separate swings have turned at is a level; a price one swing turned at is a swing high.
+
+Levels are ranked by cluster size, never by recency, so raising `Most levels to draw` only ever
+adds weaker ones. Each is drawn from the oldest pivot in its cluster, so the line covers the
+ground it actually earned.
+
+**The tolerance is a percentage, not a fixed number of points, and that was a bug fix.** The first
+version clustered within a flat 0.5 × ATR. On MU&#x27;s two-year daily — the stock ran from about 80 to
+over 1000 — half an ATR is 31 points, which is a quarter of the price back when MU was 114. Every
+pivot from that era collapsed into one cluster six deep, and because ranking is by cluster size it
+came out top of the list. The levels drawn against a close of 727 were `114.18 ×6` and `79.55 ×4`.
+Scaling the band to each cluster&#x27;s own price fixes it.
+
+**Levels further than `Ignore levels further than × ATR from price` are dropped before ranking.**
+Old congestion is exactly where pivots pile up, and because only the strongest few are drawn, one
+level eight average days&#x27; range away costs a nearer one its place.
+
+## Trendlines — &quot;best&quot; is defined, not eyeballed
+
+For resistance: candidate pairs are anchored on one of the two most recent pivot highs, reaching
+back up to `Pivots to search back` for the partner. A trendline that does not touch recent price is
+history, not structure. Each candidate is then:
+
+1. **Disqualified if anything traded through it** since the first anchor. With the default,
+   bodies break a line and wicks do not — the trader&#x27;s convention, and the same distinction Scalp
+   Levels makes between a rejection and a break.
+2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`.**
+3. **Scored** by how many other pivots fall within `A pivot touches within × ATR` of it.
+
+Highest score wins. Support is the mirror.
+
+**Rule 2 exists because rule 1 is not enough, and the chart is what showed it.** A *rising* line
+drawn above a market that has since pulled back can never be closed through — price never goes
+near it again — so it passes validity untouched and gets drawn miles overhead. On MU&#x27;s daily that
+line sat at **1235 against a close of 727**: eight ATR up, unbreakable, worthless. QQQ had the same
+line at 6.2 ATR. Both are now rejected, and both symbols honestly report &quot;no valid line&quot; for that
+side rather than drawing something unreachable.
+
+Reporting nothing is a real outcome here, not a failure. Across the four test symbols three of the
+eight line slots came back empty, each because the only valid candidates were too far away.
+
+## The channel
+
+Each trendline&#x27;s parallel, offset to the furthest pivot on the other side, drawn dotted. A
+descending trendline alone tells you where to sell; the channel tells you where that trade is
+finished. This is the half that usually gets left off a chart, and it is what the TSLA swing plan
+on file means by &quot;daily and weekly descending channel&quot;.
+
+**Only pivots at or after the line&#x27;s own first anchor set the width.** Measured over all stored
+history instead, TSLA&#x27;s channel was offset by a selloff that happened long before the line existed
+and came out wider than the chart panel.
+
+## Label collisions
+
+**Every price label sits in one column, number first.** They all start on the same bar, 20 bars
+past the last candle, and every label leads with its line&#x27;s price: `431.66  R` rather than
+`R 431.66`, `415  ▲` rather than `▲ 415`. The prices therefore line up down the right edge. The
+number is written by `addTag` itself rather than by each caller, so it is always the price of
+the label&#x27;s own line.
+
+**Labels that would overlap are stacked, never moved sideways.** Overlapping labels form a group,
+laid out one text row apart and centred on the average of their prices. A group that grows into
+its neighbour absorbs it, and that repeats until no two groups touch. Order never changes, so a
+stack reads top to bottom in the same order as its lines, and each label stays within a row or so
+of its own line. On TSLA&#x27;s 1h chart that moves six of 27 labels, each by under a point. On the
+daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
+spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
+
+**The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
+22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
+which is what a chart opens on. That is a proxy: Pine cannot read the pane&#x27;s height in pixels or
+its zoom, which is what overlap actually depends on. Zoomed far out, stacked labels can still
+touch. Zoomed far in, a stack is spaced wider than it needs to be.
+
+It replaced two proxies that both got this wrong:
+
+- **The drawn span ÷ 12**, with a four-column sideways stagger. The span includes levels far
+  off-screen. TSLA&#x27;s runs from 231.16 to 557.42, which put the gap at 27 points on a 1h chart
+  where one row of text is about 2 points tall. Nearly every label counted as a collision, and the
+  labels were scattered across four columns 8 bars apart.
+- **ATR**, which Scalp Levels uses. It shrinks relative to the pane on slow charts, and on 4h
+  that sent its swing labels 21 bars right for prices that were never touching on screen.
+
+## Pasted levels
+
+Two formats. **Both draw on every timeframe by default**, because this script is read intraday as
+well as on the swing charts — the name is just a name. Scalp Levels gates the same paste at 4h to
+keep a hundred-point swing ladder off a 5m chart; that gate earned its place against a `^`swing
+plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a
+different animal: its own labels say *session containment* and *intra-day containment*, and the
+prices far from the open sit off-screen on a fast chart rather than cluttering it. `Show pasted
+levels from this timeframe up` restores the old behaviour at 240.
+
+**A published support-and-resistance list**, pasted as it comes. Open a block with the ticker and
+a colon on its own line, then one price per line with the author&#x27;s stars and note:
+
+    TSLA:
+    453.40 *  session containment
+    428.14 ****  multi-week contain
+    350.13 ***  wkly containment  DP
+
+Anything that does not parse — the &quot;Support and Resistance&quot; heading, blank lines, your own notes —
+is skipped, so the panel can go in whole without tidying it first. Keep colons out of note lines:
+a colon is what opens a block.
+
+**Strength is the star count, and it is drawn.** Width runs 1 to 3 and transparency fades with it,
+so a `****` multi-week containment reads as the heavier line it is and a `*` minor does not
+pretend to be one. Side follows price — above is resistance, below is support — because that is
+what makes a level one or the other. `Draw list levels of at least this many stars` thins a
+twenty-odd price list down to the ones the author marked as significant without removing anything.
+
+**A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
+
+Either way, pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged
+with the computed levels, or dropped for sitting a long way from the rest. They are data, not
+candidates, and they go through none of the ranking or distance filters above.
+
+**Computed levels stand down wherever something is pasted for that ticker** — the same rule as
+`useAuto` in Scalp Levels, so a number the script worked out is never mixed in among published
+ones. Trendlines are exempt, since no published list contains one.
+
+**An unrated level is not a one-star level.** Where a source publishes prices without a star
+panel, they go in with a `-` marker and come back with zero stars, drawn at base weight. Inventing
+a rating is the same class of mistake as dropping a price, so the replay asserts that not one of
+them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
+unrated level at any setting above 0, which is why it defaults to 0.
+
+The defaults carry four tickers:
+
+| ticker | source | levels | triggers |
+|---|---|---|---|
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
+| MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
+| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+
+The round trip of all four is checked by `tools/replay-swing-plan.py`, down to the star counts
+and the note text.
+
+**The default paste is 8,249 characters** with all four tickers, a fifth of the 40,960-character
+string limit in TradingView&#x27;s Pine documentation.
+
+**META&#x27;s 327 is not entered.** The commentary names &quot;327&quot; as long-term support where the market
+can be bought, but no such price is printed on the chart, and the levels it does print near there
+are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
+drawn on a guess.
+
+**Two numbers on MU&#x27;s chart are not levels either.** The yellow box reading 487.89 is the charting
+tool&#x27;s cursor readout on the channel line, and the commentary&#x27;s &quot;725 and change&quot; for last week&#x27;s
+channel top is recalled from memory. The replay asserts neither was entered. MU&#x27;s first call also
+carries a condition the script cannot express: 786.26 is &quot;in reach especially if we open Monday
+above 720.69 or 691.75&quot;. Triggers here fire on closes, so it is entered as the close above 720.69
+that already happened last week, with the open condition kept in its note.
+
+## Trade hints — the report&#x27;s own if-then calls
+
+A daily report is mostly conditional: *close below this and expect that by Wednesday*. Each of
+those is a trigger, and they go in as one line each, inside a ticker block:
+
+    bias Bearish. Path of least resistance is down.
+    &lt; 404.11 =&gt; 388.02  Close below today and 388.02 is likely Tuesday or Wednesday
+    &gt; 432.42 =&gt; 453.40  1 percent violation threshold. Close above Tue or Wed, 453.40 by Friday
+
+`&lt;` means a close below it fires; `&gt;` means a close above. The text after the target is kept whole
+and becomes the arrow&#x27;s tooltip, so the reasoning stays attached to the level instead of living in
+a separate document nobody opens mid-session.
+
+**On the chart**, triggers draw dashed and heavier than anything else, labelled with their
+consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
+carrying the same thing, with the full sentence on hover. On history this marks where each call
+would have fired — it is the report&#x27;s own sentence placed where its condition came true, not a
+prediction and not an entry.
+
+**One price, several calls.** MSFT&#x27;s report hangs three separate calls off a close below 448.98
+— 428.40 on a Monday close, then 398.01 and 350.55 on a weekly close, one to three weeks out.
+Drawn literally that is three identical lines and three stacked arrows at one price. Instead the
+trigger draws **once** and names every target it leads to (`448.98 ▼ → 428.40 / 398.01 / 350.55`),
+with each call&#x27;s own sentence on its own line in the tooltip. The dashboard&#x27;s next-up and next-down
+rows list them the same way. The replay checks the collapse loses nothing: four rules become two
+drawn triggers, and every one of the four targets is still named.
+
+**A zone for a target.** Sometimes a call names a zone and no price. META&#x27;s commentary says a close
+above 679.60 points to the old structure &quot;in the 780s, 810s&quot;, with the objective not yet mapped.
+That goes in as the words, `&gt; 679.60 =&gt; 780s-810s`, and draws as `679.60 ▲ → 780s-810s`. Picking a
+number from inside the zone would put a level on the chart that nobody published, and dropping the
+call would lose it. Either is worse than a label in words. A word target must contain a digit, so a
+stray word after `=&gt;` is still rejected rather than taken for a target. The zone draws no line of
+its own and never fires anything: only the trigger price does.
+
+Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
+Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
+buries the one that mattered. Same idea as the re-arm on Scalp Levels&#x27; rejection warnings.
+
+**Triggers are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing ladder
+is noise on a 5m chart. The triggers are the day-trading layer — 404.11 and 388.02 are inside a
+single day&#x27;s range — so they draw everywhere. Where a trigger sits at exactly the same price as a
+level in a pasted list, only the trigger draws: it carries strictly more information, and two
+lines at one price is just a thicker line.
+
+## The dashboard
+
+Twelve rows, answering where we are and what happens next either way.
+
+| row | what it tells you |
+|---|---|
+| structure | up / down / range, from the HH-HL-LH-LL reading |
+| bias | the `bias` line from the paste, verbatim |
+| next up | price, distance, and every target it leads to |
+| next down | the same, below |
+| last signal | which trigger last fired, and how many bars ago |
+| key pivots | the levels rated at or above `Key pivots: at least this many stars` |
+| swing high / swing low | the most recent confirmed pivots |
+| resistance / support | the trendline&#x27;s value now and its distance in ATR |
+| channel | width, in price and in ATR |
+| drawn | the crowding check, flagged past 20 |
+
+### Making it readable
+
+Three settings, because the first two pull against each other and the right answer depends on the
+screen rather than on the script.
+
+`Text size` sets the dashboard (Tiny / Small / Normal / Large, default **Normal**) and
+`Chart label text size` sets the price labels, pivot tags and trigger arrows (default **Small**).
+Bigger text is wider text, so `Trim values to this many characters` (default **24**) is what keeps
+the table narrow: a value past the limit is cut with an ellipsis and the **whole** value is on the
+cell&#x27;s hover, so trimming never costs information. Row labels are terse for the same reason.
+
+The two trendline break markers stay at `size.tiny`. `plotshape` takes a compile-time constant for
+its size, so an input cannot drive it — and they are triangles rather than text.
+
+### Retiring a plan
+
+The `^TSLA` swing plan of Mon 30 Nov was retired from this script on 6 Dec, replaced by the Wicked
+Stocks framework. It was removed because it was the bulk of the crowding, not because it looked
+stale — the distinction matters, and the project rule is that a plan stays until it is replaced.
+
+The order is: **archive first, then remove, then say exactly what went.** All 20 prices are in
+`docs/tsla_swing_plan_retired_dec06.txt`, restorable by pasting one line back. The replay asserts
+the archive holds all 20 to the cent, so the retirement cannot quietly lose a price.
+
+Scope was deliberately narrow: removed from **this script only**. Scalp Levels kept its copy until
+its own full reset later the same day, and that reset&#x27;s archive holds the same 20 prices. Where
+`scalp-levels/` sits beside this folder, the replay checks the two copies agree.
+
+| | before | after |
+|---|---|---|
+| horizontal lines on TSLA | 45 | 25 |
+| closest pair of drawn lines | 0.02 | 0.65 |
+
+The 0.65 is 428.14 against 428.79 — two different channel tops, not a duplicate. Everything that
+was genuinely stacked (354 on 354.02, 428 on 428.14, 360 on 359.86, 445 on 445.27) is gone.
+
+### Two sources on one ticker
+
+With the `^`swing plan retired, TSLA carries the published list, the report&#x27;s extra levels and the
+triggers — **25 horizontal lines**, at the edge of the ~20 the project notes call readable. The
+dashboard&#x27;s `levels drawn` row flags the count. `srMinStars` thins it further without removing
+anything:
+
+| setting | lines drawn |
+|---|---|
+| as entered | 25 |
+| `srMinStars` 1 — hides the unrated report levels | 20 |
+| `srMinStars` 2 — panel drops to the `****` and `***` levels | 7 |
+
+On a fast chart the count overstates the crowding: most of these span 231 to 557 and simply sit
+off-screen. What matters is how many land near the open, and after the retirement nothing is
+stacked.
+
+MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
+level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
+into one line. META adds **6** the same way: six levels, three of them (509.77, 640.70, 679.60) drawn
+as triggers, with the two calls on 509.77 sharing one line. MU adds **7**: seven levels, four of
+them triggers, none sharing a price. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
+one sitting &quot;right on top of&quot; the other. That is the published reading rather than a duplicate, so
+both are drawn.
+
+### 428.14 against 428.79
+
+Two numbers 0.65 apart, and they are not a duplicate: **428.14 is the daily rising channel top**
+and **428.79 the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at
+channel lines rather than horizontals, so those three advance as the channels do and the printed
+number is only today&#x27;s value. 417.83 is a true horizontal. The replay asserts both 428s survive
+with their own ratings, because collapsing them into one is the one mistake that would quietly
+destroy the distinction.
+
+## Breaks
+
+A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
+Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line
+*as it stood at the time*. That is the honest reading, but it means old marks can sit off the line
+currently drawn.
+
+## Cost
+
+The pair search runs only when a new pivot confirms — the one moment the answer can change — plus
+on the last bar so the live chart is current. Running it every bar would be the same answer at
+several thousand times the cost. Each candidate&#x27;s validity scan is capped at 400 bars, which is
+also why `max_bars_back` is set to 500.
+
+## Honest limits
+
+- **Nothing here is fitted.** Scalp Levels&#x27; `u` is a measured multiple of ATR with a published
+  error distribution across 22 real ladders. The numbers in this script — 0.5 ATR clustering, 6
+  and 8 ATR distance caps, the 100-bar, 38-row label spacing — are reasonable starting points
+  that were sanity checked on four symbols. They are not calibrated and should not be quoted as
+  if they were.
+- **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
+  which is evidence the checking was worth doing, not evidence that no defects remain.
+- **A pivot is confirmed late, always.** See the first section.
+- **&quot;No valid line&quot; will happen often**, and more often on noisy charts or with the strict wick
+  setting. That is the design.
+
+## Verifying a change
+
+Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
+literal, re-implements the token loop, and checks every ticker&#x27;s prices, star counts, notes and
+if-then calls against what was entered, in order and to the cent. It also checks the retired
+`^TSLA` plan&#x27;s archive.
+
+The static checks are shared with Scalp Levels and live in its folder. Give them this script&#x27;s
+path:
+
+    python3 ../scalp-levels/tools/check-pine.py pine/swing-levels.pine
+    python3 ../scalp-levels/tools/preflight-pine.py pine/swing-levels.pine
+
+`check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
+to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
+brackets, a non-const `table.new` position, a `table.cell` past the row count, and
+`for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
+walks out through the enclosing scopes, since the guard is usually at the top of the function
+rather than on the line above. `preflight-pine.py` finds undefined names and names used before
+they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
+
+`tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
+symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against
+the candles. The two defects the introduction mentions were found by looking at that picture, not
+at the source.
+
+## The published page
+
+The script is published with a Copy button at https://claude.ai/artifact/VweXSasEvj3dMUutqQqJtZ,
+because a `.pine` file sent in chat opens blank in the Claude app and has no copy control. The page
+is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this README and
+`pine/swing-levels.pine`, byte-exact, with the round trip checked. **Rebuild and republish it after every
+edit to either file**, or the page goes on handing out the old script.
+</code></pre>
+  </article>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises.</footer>
+</div>
+<script>
+{
+  const note = (btn, msg) => { const n = btn.closest('.card').querySelector('.note'); if (n) n.textContent = msg; };
+  const flash = (btn, label, cls, ms) => {
+    btn.textContent = label; btn.classList.add(cls);
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove(cls); }, ms);
+  };
+  // Second route: a textarea and execCommand, which some app web views allow when the clipboard API is refused.
+  const legacy = (text) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  };
+  // Last route: select the whole listing so the device's own Copy works on it.
+  const selectAll = (btn, code) => {
+    try {
+      const r = document.createRange(); r.selectNodeContents(code);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      flash(btn, 'Selected', 'sel', 4000);
+      note(btn, 'This app blocked copying from the page. The whole script is selected: press and hold on it and choose Copy.');
+    } catch (e) { note(btn, 'Copying is blocked here. Press and hold in the listing, choose Select All, then Copy.'); }
+  };
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = document.getElementById(btn.dataset.target);
+      if (!code) return;
+      const text = code.textContent;
+      const ok = () => { note(btn, ''); flash(btn, 'Copied', 'done', 1800); };
+      const fail = () => { if (legacy(text)) ok(); else selectAll(btn, code); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+        else fail();
+      } catch (e) { fail(); }
+    });
+  });
+}
+</script>
+</body>
+</html>

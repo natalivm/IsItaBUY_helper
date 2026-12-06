@@ -25,6 +25,7 @@
     "noEmit": true
   },
   "exclude": [
-    "scalp-levels"
+    "scalp-levels",
+    "swing-levels"
   ]
 }

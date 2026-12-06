@@ -7,7 +7,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 export default tseslint.config(
   { ignores: ['dist/**', 'dev-dist/**', 'node_modules/**', 'public/**', 'archive/**',
       // Not part of the site: TradingView indicators and their tooling.
-      'scalp-levels/**'] },
+      'scalp-levels/**', 'swing-levels/**'] },
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: { parser: tseslint.parser },

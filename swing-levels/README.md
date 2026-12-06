@@ -1,0 +1,388 @@
+# Swing Levels — what it computes and why
+
+Companion to Scalp Levels, for the timeframes that script deliberately stays off. Scalp Levels
+draws prices somebody published that morning. This one derives its levels from the chart in front
+of it, because a swing plan is written once a week and the structure it is read against moves
+every day.
+
+Everything below was checked by porting the algorithm to Python and running it against real daily
+bars for TSLA, MU, SPY and QQQ, then drawing the result. Two of the findings came from that run,
+not from reasoning, and both are recorded here because they are the kind of thing that looks fine
+in source and is obviously wrong on a chart.
+
+## This folder
+
+| | |
+|---|---|
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the pasted plan in `planText`, trade hints and the dashboard |
+| `tools/replay-swing-plan.py` | parser replay for `planText`. **Run after every edit to it** |
+| `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
+| `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
+| `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
+
+Split out of `scalp-levels/` on 6 Dec 2026. Like that folder, nothing here is part of the IsItaBUY
+site build: `tsconfig.json` and `eslint.config.js` exclude both. Two things stay shared with Scalp
+Levels and live there: the static checks in `../scalp-levels/tools/` (see *Verifying a change*),
+and the working rules in `../scalp-levels/RULES.md`, above all that a level the user provides is
+never altered.
+
+## Pivots — the one setting that matters
+
+`Pivot strength` is how many bars either side must be lower for a high to count. Ten on a 4h chart
+is roughly a two-day swing; ten on a daily is a two-week one. Everything else — the levels, the
+trendlines, the HH/HL/LH/LL tags, the trend row — is downstream of it.
+
+It is also the lag. A pivot cannot be confirmed until that many bars have passed, so the newest
+pivot is always that far behind the right edge. Nothing here is an entry signal and the lag is
+why.
+
+## Horizontal levels — clustered pivots, ranked by touches
+
+Every pivot, both sides, sorted by price and swept into clusters. A cluster's price is the mean of
+its members and its strength is how many there are, which is the `×n` on the label. A price three
+separate swings have turned at is a level; a price one swing turned at is a swing high.
+
+Levels are ranked by cluster size, never by recency, so raising `Most levels to draw` only ever
+adds weaker ones. Each is drawn from the oldest pivot in its cluster, so the line covers the
+ground it actually earned.
+
+**The tolerance is a percentage, not a fixed number of points, and that was a bug fix.** The first
+version clustered within a flat 0.5 × ATR. On MU's two-year daily — the stock ran from about 80 to
+over 1000 — half an ATR is 31 points, which is a quarter of the price back when MU was 114. Every
+pivot from that era collapsed into one cluster six deep, and because ranking is by cluster size it
+came out top of the list. The levels drawn against a close of 727 were `114.18 ×6` and `79.55 ×4`.
+Scaling the band to each cluster's own price fixes it.
+
+**Levels further than `Ignore levels further than × ATR from price` are dropped before ranking.**
+Old congestion is exactly where pivots pile up, and because only the strongest few are drawn, one
+level eight average days' range away costs a nearer one its place.
+
+## Trendlines — "best" is defined, not eyeballed
+
+For resistance: candidate pairs are anchored on one of the two most recent pivot highs, reaching
+back up to `Pivots to search back` for the partner. A trendline that does not touch recent price is
+history, not structure. Each candidate is then:
+
+1. **Disqualified if anything traded through it** since the first anchor. With the default,
+   bodies break a line and wicks do not — the trader's convention, and the same distinction Scalp
+   Levels makes between a rejection and a break.
+2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`.**
+3. **Scored** by how many other pivots fall within `A pivot touches within × ATR` of it.
+
+Highest score wins. Support is the mirror.
+
+**Rule 2 exists because rule 1 is not enough, and the chart is what showed it.** A *rising* line
+drawn above a market that has since pulled back can never be closed through — price never goes
+near it again — so it passes validity untouched and gets drawn miles overhead. On MU's daily that
+line sat at **1235 against a close of 727**: eight ATR up, unbreakable, worthless. QQQ had the same
+line at 6.2 ATR. Both are now rejected, and both symbols honestly report "no valid line" for that
+side rather than drawing something unreachable.
+
+Reporting nothing is a real outcome here, not a failure. Across the four test symbols three of the
+eight line slots came back empty, each because the only valid candidates were too far away.
+
+## The channel
+
+Each trendline's parallel, offset to the furthest pivot on the other side, drawn dotted. A
+descending trendline alone tells you where to sell; the channel tells you where that trade is
+finished. This is the half that usually gets left off a chart, and it is what the TSLA swing plan
+on file means by "daily and weekly descending channel".
+
+**Only pivots at or after the line's own first anchor set the width.** Measured over all stored
+history instead, TSLA's channel was offset by a selloff that happened long before the line existed
+and came out wider than the chart panel.
+
+## Label collisions
+
+**Every price label sits in one column, number first.** They all start on the same bar, 20 bars
+past the last candle, and every label leads with its line's price: `431.66  R` rather than
+`R 431.66`, `415  ▲` rather than `▲ 415`. The prices therefore line up down the right edge. The
+number is written by `addTag` itself rather than by each caller, so it is always the price of
+the label's own line.
+
+**Labels that would overlap are stacked, never moved sideways.** Overlapping labels form a group,
+laid out one text row apart and centred on the average of their prices. A group that grows into
+its neighbour absorbs it, and that repeats until no two groups touch. Order never changes, so a
+stack reads top to bottom in the same order as its lines, and each label stays within a row or so
+of its own line. On TSLA's 1h chart that moves six of 27 labels, each by under a point. On the
+daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
+spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
+
+**The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
+22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
+which is what a chart opens on. That is a proxy: Pine cannot read the pane's height in pixels or
+its zoom, which is what overlap actually depends on. Zoomed far out, stacked labels can still
+touch. Zoomed far in, a stack is spaced wider than it needs to be.
+
+It replaced two proxies that both got this wrong:
+
+- **The drawn span ÷ 12**, with a four-column sideways stagger. The span includes levels far
+  off-screen. TSLA's runs from 231.16 to 557.42, which put the gap at 27 points on a 1h chart
+  where one row of text is about 2 points tall. Nearly every label counted as a collision, and the
+  labels were scattered across four columns 8 bars apart.
+- **ATR**, which Scalp Levels uses. It shrinks relative to the pane on slow charts, and on 4h
+  that sent its swing labels 21 bars right for prices that were never touching on screen.
+
+## Pasted levels
+
+Two formats. **Both draw on every timeframe by default**, because this script is read intraday as
+well as on the swing charts — the name is just a name. Scalp Levels gates the same paste at 4h to
+keep a hundred-point swing ladder off a 5m chart; that gate earned its place against a `^`swing
+plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a
+different animal: its own labels say *session containment* and *intra-day containment*, and the
+prices far from the open sit off-screen on a fast chart rather than cluttering it. `Show pasted
+levels from this timeframe up` restores the old behaviour at 240.
+
+**A published support-and-resistance list**, pasted as it comes. Open a block with the ticker and
+a colon on its own line, then one price per line with the author's stars and note:
+
+    TSLA:
+    453.40 *  session containment
+    428.14 ****  multi-week contain
+    350.13 ***  wkly containment  DP
+
+Anything that does not parse — the "Support and Resistance" heading, blank lines, your own notes —
+is skipped, so the panel can go in whole without tidying it first. Keep colons out of note lines:
+a colon is what opens a block.
+
+**Strength is the star count, and it is drawn.** Width runs 1 to 3 and transparency fades with it,
+so a `****` multi-week containment reads as the heavier line it is and a `*` minor does not
+pretend to be one. Side follows price — above is resistance, below is support — because that is
+what makes a level one or the other. `Draw list levels of at least this many stars` thins a
+twenty-odd price list down to the ones the author marked as significant without removing anything.
+
+**A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
+
+Either way, pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged
+with the computed levels, or dropped for sitting a long way from the rest. They are data, not
+candidates, and they go through none of the ranking or distance filters above.
+
+**Computed levels stand down wherever something is pasted for that ticker** — the same rule as
+`useAuto` in Scalp Levels, so a number the script worked out is never mixed in among published
+ones. Trendlines are exempt, since no published list contains one.
+
+**An unrated level is not a one-star level.** Where a source publishes prices without a star
+panel, they go in with a `-` marker and come back with zero stars, drawn at base weight. Inventing
+a rating is the same class of mistake as dropping a price, so the replay asserts that not one of
+them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
+unrated level at any setting above 0, which is why it defaults to 0.
+
+The defaults carry four tickers:
+
+| ticker | source | levels | triggers |
+|---|---|---|---|
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
+| MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
+| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+
+The round trip of all four is checked by `tools/replay-swing-plan.py`, down to the star counts
+and the note text.
+
+**The default paste is 8,249 characters** with all four tickers, a fifth of the 40,960-character
+string limit in TradingView's Pine documentation.
+
+**META's 327 is not entered.** The commentary names "327" as long-term support where the market
+can be bought, but no such price is printed on the chart, and the levels it does print near there
+are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
+drawn on a guess.
+
+**Two numbers on MU's chart are not levels either.** The yellow box reading 487.89 is the charting
+tool's cursor readout on the channel line, and the commentary's "725 and change" for last week's
+channel top is recalled from memory. The replay asserts neither was entered. MU's first call also
+carries a condition the script cannot express: 786.26 is "in reach especially if we open Monday
+above 720.69 or 691.75". Triggers here fire on closes, so it is entered as the close above 720.69
+that already happened last week, with the open condition kept in its note.
+
+## Trade hints — the report's own if-then calls
+
+A daily report is mostly conditional: *close below this and expect that by Wednesday*. Each of
+those is a trigger, and they go in as one line each, inside a ticker block:
+
+    bias Bearish. Path of least resistance is down.
+    < 404.11 => 388.02  Close below today and 388.02 is likely Tuesday or Wednesday
+    > 432.42 => 453.40  1 percent violation threshold. Close above Tue or Wed, 453.40 by Friday
+
+`<` means a close below it fires; `>` means a close above. The text after the target is kept whole
+and becomes the arrow's tooltip, so the reasoning stays attached to the level instead of living in
+a separate document nobody opens mid-session.
+
+**On the chart**, triggers draw dashed and heavier than anything else, labelled with their
+consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
+carrying the same thing, with the full sentence on hover. On history this marks where each call
+would have fired — it is the report's own sentence placed where its condition came true, not a
+prediction and not an entry.
+
+**One price, several calls.** MSFT's report hangs three separate calls off a close below 448.98
+— 428.40 on a Monday close, then 398.01 and 350.55 on a weekly close, one to three weeks out.
+Drawn literally that is three identical lines and three stacked arrows at one price. Instead the
+trigger draws **once** and names every target it leads to (`448.98 ▼ → 428.40 / 398.01 / 350.55`),
+with each call's own sentence on its own line in the tooltip. The dashboard's next-up and next-down
+rows list them the same way. The replay checks the collapse loses nothing: four rules become two
+drawn triggers, and every one of the four targets is still named.
+
+**A zone for a target.** Sometimes a call names a zone and no price. META's commentary says a close
+above 679.60 points to the old structure "in the 780s, 810s", with the objective not yet mapped.
+That goes in as the words, `> 679.60 => 780s-810s`, and draws as `679.60 ▲ → 780s-810s`. Picking a
+number from inside the zone would put a level on the chart that nobody published, and dropping the
+call would lose it. Either is worse than a label in words. A word target must contain a digit, so a
+stray word after `=>` is still rejected rather than taken for a target. The zone draws no line of
+its own and never fires anything: only the trigger price does.
+
+Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
+Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
+buries the one that mattered. Same idea as the re-arm on Scalp Levels' rejection warnings.
+
+**Triggers are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing ladder
+is noise on a 5m chart. The triggers are the day-trading layer — 404.11 and 388.02 are inside a
+single day's range — so they draw everywhere. Where a trigger sits at exactly the same price as a
+level in a pasted list, only the trigger draws: it carries strictly more information, and two
+lines at one price is just a thicker line.
+
+## The dashboard
+
+Twelve rows, answering where we are and what happens next either way.
+
+| row | what it tells you |
+|---|---|
+| structure | up / down / range, from the HH-HL-LH-LL reading |
+| bias | the `bias` line from the paste, verbatim |
+| next up | price, distance, and every target it leads to |
+| next down | the same, below |
+| last signal | which trigger last fired, and how many bars ago |
+| key pivots | the levels rated at or above `Key pivots: at least this many stars` |
+| swing high / swing low | the most recent confirmed pivots |
+| resistance / support | the trendline's value now and its distance in ATR |
+| channel | width, in price and in ATR |
+| drawn | the crowding check, flagged past 20 |
+
+### Making it readable
+
+Three settings, because the first two pull against each other and the right answer depends on the
+screen rather than on the script.
+
+`Text size` sets the dashboard (Tiny / Small / Normal / Large, default **Normal**) and
+`Chart label text size` sets the price labels, pivot tags and trigger arrows (default **Small**).
+Bigger text is wider text, so `Trim values to this many characters` (default **24**) is what keeps
+the table narrow: a value past the limit is cut with an ellipsis and the **whole** value is on the
+cell's hover, so trimming never costs information. Row labels are terse for the same reason.
+
+The two trendline break markers stay at `size.tiny`. `plotshape` takes a compile-time constant for
+its size, so an input cannot drive it — and they are triangles rather than text.
+
+### Retiring a plan
+
+The `^TSLA` swing plan of Mon 30 Nov was retired from this script on 6 Dec, replaced by the Wicked
+Stocks framework. It was removed because it was the bulk of the crowding, not because it looked
+stale — the distinction matters, and the project rule is that a plan stays until it is replaced.
+
+The order is: **archive first, then remove, then say exactly what went.** All 20 prices are in
+`docs/tsla_swing_plan_retired_dec06.txt`, restorable by pasting one line back. The replay asserts
+the archive holds all 20 to the cent, so the retirement cannot quietly lose a price.
+
+Scope was deliberately narrow: removed from **this script only**. Scalp Levels kept its copy until
+its own full reset later the same day, and that reset's archive holds the same 20 prices. Where
+`scalp-levels/` sits beside this folder, the replay checks the two copies agree.
+
+| | before | after |
+|---|---|---|
+| horizontal lines on TSLA | 45 | 25 |
+| closest pair of drawn lines | 0.02 | 0.65 |
+
+The 0.65 is 428.14 against 428.79 — two different channel tops, not a duplicate. Everything that
+was genuinely stacked (354 on 354.02, 428 on 428.14, 360 on 359.86, 445 on 445.27) is gone.
+
+### Two sources on one ticker
+
+With the `^`swing plan retired, TSLA carries the published list, the report's extra levels and the
+triggers — **25 horizontal lines**, at the edge of the ~20 the project notes call readable. The
+dashboard's `levels drawn` row flags the count. `srMinStars` thins it further without removing
+anything:
+
+| setting | lines drawn |
+|---|---|
+| as entered | 25 |
+| `srMinStars` 1 — hides the unrated report levels | 20 |
+| `srMinStars` 2 — panel drops to the `****` and `***` levels | 7 |
+
+On a fast chart the count overstates the crowding: most of these span 231 to 557 and simply sit
+off-screen. What matters is how many land near the open, and after the retirement nothing is
+stacked.
+
+MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
+level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
+into one line. META adds **6** the same way: six levels, three of them (509.77, 640.70, 679.60) drawn
+as triggers, with the two calls on 509.77 sharing one line. MU adds **7**: seven levels, four of
+them triggers, none sharing a price. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
+one sitting "right on top of" the other. That is the published reading rather than a duplicate, so
+both are drawn.
+
+### 428.14 against 428.79
+
+Two numbers 0.65 apart, and they are not a duplicate: **428.14 is the daily rising channel top**
+and **428.79 the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at
+channel lines rather than horizontals, so those three advance as the channels do and the printed
+number is only today's value. 417.83 is a true horizontal. The replay asserts both 428s survive
+with their own ratings, because collapsing them into one is the one mistake that would quietly
+destroy the distinction.
+
+## Breaks
+
+A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
+Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line
+*as it stood at the time*. That is the honest reading, but it means old marks can sit off the line
+currently drawn.
+
+## Cost
+
+The pair search runs only when a new pivot confirms — the one moment the answer can change — plus
+on the last bar so the live chart is current. Running it every bar would be the same answer at
+several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
+also why `max_bars_back` is set to 500.
+
+## Honest limits
+
+- **Nothing here is fitted.** Scalp Levels' `u` is a measured multiple of ATR with a published
+  error distribution across 22 real ladders. The numbers in this script — 0.5 ATR clustering, 6
+  and 8 ATR distance caps, the 100-bar, 38-row label spacing — are reasonable starting points
+  that were sanity checked on four symbols. They are not calibrated and should not be quoted as
+  if they were.
+- **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
+  which is evidence the checking was worth doing, not evidence that no defects remain.
+- **A pivot is confirmed late, always.** See the first section.
+- **"No valid line" will happen often**, and more often on noisy charts or with the strict wick
+  setting. That is the design.
+
+## Verifying a change
+
+Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
+literal, re-implements the token loop, and checks every ticker's prices, star counts, notes and
+if-then calls against what was entered, in order and to the cent. It also checks the retired
+`^TSLA` plan's archive.
+
+The static checks are shared with Scalp Levels and live in its folder. Give them this script's
+path:
+
+    python3 ../scalp-levels/tools/check-pine.py pine/swing-levels.pine
+    python3 ../scalp-levels/tools/preflight-pine.py pine/swing-levels.pine
+
+`check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
+to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
+brackets, a non-const `table.new` position, a `table.cell` past the row count, and
+`for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
+walks out through the enclosing scopes, since the guard is usually at the top of the function
+rather than on the line above. `preflight-pine.py` finds undefined names and names used before
+they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
+
+`tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
+symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against
+the candles. The two defects the introduction mentions were found by looking at that picture, not
+at the source.
+
+## The published page
+
+The script is published with a Copy button at https://claude.ai/artifact/VweXSasEvj3dMUutqQqJtZ,
+because a `.pine` file sent in chat opens blank in the Claude app and has no copy control. The page
+is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this README and
+`pine/swing-levels.pine`, byte-exact, with the round trip checked. **Rebuild and republish it after every
+edit to either file**, or the page goes on handing out the old script.

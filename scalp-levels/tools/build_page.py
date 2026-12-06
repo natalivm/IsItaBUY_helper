@@ -1,11 +1,13 @@
 # Re-embed the three source files into the published page, byte-exact, and verify the round trip.
 import io, re, html
 
-PAGE_IN  = '/root/.claude/projects/-home-user/eed23cd7-c71d-5453-95e7-f4394e709ec5/tool-results/artifact-22fb8041-1795098629-da97.html'
-PAGE_OUT = '/home/user/scalp-indicators.html'
-FILES = [('f0','/home/user/scalp-levels.pine'),
-         ('f1','/home/user/mean-reversion.pine'),
-         ('f2','/home/user/README-mean-reversion.md')]
+import os
+PAGE_IN  = os.environ['PAGE_IN']
+PAGE_OUT = os.environ['PAGE_OUT']
+BASE = os.environ.get('PINE_DIR', 'pine')
+FILES = [('f0', BASE + '/scalp-levels.pine'),
+         ('f1', BASE + '/mean-reversion.pine'),
+         ('f2', BASE + '/README-mean-reversion.md')]
 
 def embed(src, is_code):
     out = []

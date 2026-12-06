@@ -1,0 +1,23 @@
+(TSLA ^swing plan, posted Mon Nov 30 2026 - daily and weekly descending channel. Swing entry
+ above 415-416, hurdle 419-420, targets to 453; short on a close below 380 and under 375, down
+ to 337.
+
+ RETIRED FROM swing-levels.pine ON 6 Dec 2026, at the owner's instruction, after the Wicked
+ Stocks framework for TSLA replaced it: the published support-and-resistance panel of Fri 4 Dec
+ (19 prices, identical on the weekly and the daily chart), six further levels named in the
+ Monday report, and the report's five if-then triggers. A swing plan stays until it is replaced,
+ and this is the replacement.
+
+ It was removed because it was the bulk of the crowding, not because it looked stale: TSLA was
+ drawing 45 horizontal lines and 20 of them were this plan, with eight pairs sitting within a
+ point of a line already drawn - 354 against 354.02, 428 against 428.14, 360 against 359.86,
+ 445 against 445.27. Removing it takes TSLA to 25 lines.
+
+ SCOPE: removed from swing-levels.pine ONLY. It remains live and unchanged in
+ scalp-levels.pine, where it still draws on 4h and daily, by explicit instruction that no other
+ indicator be touched. This file is the record of the removal, not of a deletion - no price has
+ been lost from the project.
+
+ All 20 prices, exactly as they stood, restorable by pasting the line below back into the
+ Swing Levels paste box:)
+^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337
