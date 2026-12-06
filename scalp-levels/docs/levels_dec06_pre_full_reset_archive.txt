@@ -74,3 +74,18 @@ MU: 746.46, 756.24, 766.46, 818.67 | 718.43, 708.70, 698.48, 679.01
  stays.)
 ^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337
 ==============================================================================
+
+ALSO ARCHIVED: the eight computed ladders as they stood in the PUBLISHED artifact
+(claude.ai/artifact/5KYjjcTg5K2Rd3RrHj5oUT, version of 4 Dec), which had diverged from the
+repo copy above. The A+ block, AMD, MU and the ^TSLA swing line were identical in both; only
+these eight differed, both sets being machine-computed placeholders for the same day.
+Its header read: "Eight computed Fri 4 Dec, anchored on the 09:15 ET pre-market price with no
+offset ... u = 0.165 x ATR14 as of the Thu 3 Dec close".
+~META: 636.63, 641.17, 645.15, 652.36 | 627.35, 621.34, 617.36, 604.69
+~MSFT: 460.53, 463.39, 465.90, 470.45 | 454.67, 450.88, 448.37, 440.38
+~PLTR: 180.21, 181.90, 183.37, 186.05 | 176.77, 174.54, 173.06, 168.36
+~NFLX: 60.37, 60.72, 61.03, 61.60 | 59.65, 59.18, 58.87, 57.88
+~GOOGL: 291.15, 293.25, 295.10, 298.44 | 286.85, 284.06, 282.21, 276.34
+~AVGO: 331.04, 334.41, 337.37, 342.72 | 324.16, 319.69, 316.74, 307.34
+~AAPL: 350.92, 352.35, 353.60, 355.87 | 348.01, 346.12, 344.87, 340.89
+~AMZN: 259.02, 260.87, 262.49, 265.43 | 255.24, 252.79, 251.17, 246.01
