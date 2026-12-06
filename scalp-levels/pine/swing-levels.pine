@@ -1,0 +1,488 @@
+//@version=6
+// Swing Levels — swing structure, horizontal levels built from the chart's own pivots, and
+// trendlines with their channels.
+//
+// Companion to Scalp Levels, for the timeframes that script deliberately stays off. Almost
+// everything here is derived from the chart rather than pasted, which is the point: a swing plan
+// is written once a week, but the structure it is read against moves every day.
+//
+// Four things are drawn:
+//
+//   · Swing structure — confirmed pivots tagged HH / HL / LH / LL. A pivot is only confirmed
+//     `Pivot strength` bars after it happened, and that lag is inherent, not a bug: a high is not
+//     a high until something has failed to exceed it. Nothing here is an entry signal.
+//
+//   · Horizontal levels — pivot prices clustered within a tolerance of each other, drawn from the
+//     oldest pivot in the cluster so the line covers the ground it earned. A price three separate
+//     swings have turned at is a level; a price one swing turned at is just a swing high, and the
+//     ×n on the label is that count. Levels are ranked by cluster size, not by recency.
+//
+//   · Trendlines — the best line through two pivot highs (resistance) and two through pivot lows
+//     (support). "Best" is defined and checkable rather than eyeballed: of the candidate pairs,
+//     keep only lines nothing has closed through since the first anchor, and among those take the
+//     one the most other pivots touch. A line price has already closed through is not support,
+//     whatever it looks like, so it is never the one drawn. Validity alone is not enough though:
+//     a rising line above a market that has since pulled back is never broken, because price
+//     never goes near it again, so a line too far from price is discarded as well.
+//
+//   · The channel — each trendline's parallel, offset to the furthest opposite pivot, dotted.
+//     This is what the TSLA swing plan means by "daily and weekly descending channel", and it is
+//     the half of a trendline that usually gets left off a chart.
+//
+// A ^swing plan in the house format can be pasted as well and is drawn alongside, unchanged and
+// in its own colour, gated to 4h and up like the one in Scalp Levels. Pasted prices are never
+// clustered, ranked or merged with the computed ones — they are data, not candidates.
+indicator("Swing Levels", "Swing", overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+// ───────────── Inputs ─────────────
+const string GRP_SW = "Swing structure"
+const string GRP_LV = "Horizontal levels"
+const string GRP_TL = "Trendlines"
+const string GRP_PL = "Pasted swing plan"
+const string GRP_DB = "Dashboard"
+
+const string V_BODY = "a body closing through it"
+const string V_WICK = "any wick touching through it"
+
+pivLen  = input.int(10, "Pivot strength (bars either side)", minval = 2, maxval = 50, group = GRP_SW, tooltip = "How many bars either side must be lower for a high to count as a pivot. This is the one setting that decides what \"swing\" means here, and everything else follows from it.\n\n10 on a 4h chart is roughly a two-day swing; 10 on a daily is a two-week one. Raise it for fewer, larger structures. It is also the lag: a pivot cannot be drawn until this many bars have passed, so the newest pivot is always this far behind the right edge.")
+showPiv = input.bool(true, "Tag pivots HH / HL / LH / LL", group = GRP_SW, tooltip = "Higher-high, higher-low, lower-high, lower-low — read against the previous pivot of the same kind. The dashboard's trend row is nothing more than these two readings agreeing.")
+pivCol  = input.color(#9e9e9e, "Pivot tags", group = GRP_SW)
+
+showLv  = input.bool(true, "Draw horizontal levels", group = GRP_LV)
+lvTol   = input.float(0.5, "Cluster pivots within × ATR", minval = 0.05, step = 0.05, group = GRP_LV, tooltip = "Two pivots this close together are treated as the same level. In ATR rather than percent so one setting works on MU and on AAPL — a half-ATR band is the same thing to a trader on both, where 0.5% is not.\n\nIt is applied as a PERCENTAGE, scaled off ATR at the right edge, not as a flat number of points. On a chart that has re-rated — MU ran from 80 to over 1000 across two years — a flat half-ATR band is 31 points, which is a quarter of the price back when the stock was 114, and every pivot from that era merges into one cluster that then outranks everything near today's price. Scaling the band to each cluster's own price fixes that.\n\nToo tight and every swing becomes its own level; too loose and the whole range collapses into two. 0.5 ATR is a starting point, not a measured constant — unlike u in Scalp Levels, nothing has been fitted here.")
+lvMinT  = input.int(2, "Minimum pivots in a cluster", minval = 1, maxval = 10, group = GRP_LV, tooltip = "1 draws a line at every swing high and low, which is a lot of lines. 2 is the first setting that means anything: price turned there more than once.")
+lvMaxD  = input.float(8.0, "Ignore levels further than × ATR from price", minval = 1, step = 0.5, group = GRP_LV, tooltip = "A level eight average days' range away is not somewhere this swing reaches, and because only the strongest few levels are drawn, one that far out costs a nearer one its place. Old congestion is exactly where pivots pile up, so without this the ranking fills with history.")
+lvMax   = input.int(8, "Most levels to draw", minval = 1, maxval = 30, group = GRP_LV, tooltip = "Taken in order of cluster size, so raising this adds weaker levels, never stronger ones. Past about 20 drawn objects a fast chart stops being readable — the dashboard counts them for you.")
+lvCol   = input.color(#4db6ac, "Level", group = GRP_LV, inline = "lc")
+lvWidth = input.int(1, "width", minval = 1, maxval = 4, group = GRP_LV, inline = "lc")
+
+showTl  = input.bool(true, "Draw trendlines", group = GRP_TL)
+tlLook  = input.int(5, "Pivots to search back", minval = 2, maxval = 12, group = GRP_TL, tooltip = "How far back to look for the second anchor. The line is always anchored on one of the two most recent pivots — a trendline that does not touch recent price is history, not structure — and this sets how many earlier pivots it may reach back to for its partner.")
+tlSrcM  = input.string(V_BODY, "A line is broken by", options = [V_BODY, V_WICK], group = GRP_TL, tooltip = "What disqualifies a candidate line. Bodies is the trader's convention and matches how Scalp Levels treats rejections: a wick through a level is a test, a body through it is a break.\n\nWicks is stricter and gives lines that sit on the extremes. It finds fewer valid lines, and on a noisy chart it may find none.")
+tlTol   = input.float(0.10, "Allow a breach of × ATR", minval = 0, step = 0.05, group = GRP_TL, tooltip = "Slack before a bar counts as having broken the line. 0 is exact and brittle — a single tick through, years ago, throws away an otherwise clean line.")
+tlMaxD  = input.float(6.0, "Ignore a line further than × ATR from price", minval = 1, step = 0.5, group = GRP_TL, tooltip = "The validity rule alone is not enough, and this is why: a RISING line drawn above a market that has since pulled back can never be closed through, so it passes untouched and gets drawn miles overhead. On MU's daily that line sat at 1235 against a close of 727 — eight ATR up, unbreakable, and worthless. A line price cannot reach within the swing is not resistance.\n\n6 ATR on a daily chart is roughly a month of range. Lower it if you want only lines in play now; raise it and the pathology above comes back.")
+tlTouch = input.float(0.30, "A pivot touches within × ATR", minval = 0.05, step = 0.05, group = GRP_TL, tooltip = "How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.")
+showCh  = input.bool(true, "Close the channel (parallel, dotted)", group = GRP_TL, tooltip = "Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.")
+markBrk = input.bool(true, "Mark closes through a trendline", group = GRP_TL, tooltip = "A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.")
+resCol  = input.color(#ef5350, "Resistance", group = GRP_TL, inline = "tc")
+supCol  = input.color(#26a69a, "Support", group = GRP_TL, inline = "tc")
+
+planText  = input.text_area("^TSLA: 415, 416, 419, 420, 428, 432, 435, 441, 445, 449, 453 | 380, 375, 370, 360, 357, 354, 347, 343, 337", "Swing plan", group = GRP_PL, tooltip = "One ticker per line, in the same format Scalp Levels uses:\n\n^TICKER: up levels | down levels\n\nThe ^ is optional here — everything in this script is a swing level. Prices are drawn exactly as pasted: never rounded, reordered, clustered or merged with the computed levels, and never dropped because they sit a long way from the rest.")
+planMinTf = input.int(240, "Show the plan from this timeframe up (minutes)", minval = 1, group = GRP_PL, tooltip = "240 = 4h, matching Scalp Levels, where the same plan is hidden below this so a hundred-point swing structure stays off a 5m chart. The computed levels and trendlines on this script are built from the chart's own pivots and are meaningful at any timeframe, so they are not gated.")
+planCol   = input.color(#b39ddb, "Plan", group = GRP_PL)
+
+showDash = input.bool(true, "Show the dashboard", group = GRP_DB)
+dashPos  = input.string("Top right", "Position", options = ["Top right", "Middle right", "Bottom left"], group = GRP_DB)
+
+// Markers use an invisible box rather than style_none so hovering the glyph opens its tooltip.
+const color NO_BG = color.new(color.black, 100)
+const int   MAXPIV = 60     // pivots kept per side; older ones fall off the front
+const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
+
+float atrv = ta.atr(14)
+int   xr   = bar_index + 20
+
+// ───────────── Pivots ─────────────
+// ta.pivothigh keeps rolling state, so it is called once at the top level and never inside a
+// branch — the same rule the mean-reversion script follows for the same reason.
+float ph = ta.pivothigh(high, pivLen, pivLen)
+float pl = ta.pivotlow(low, pivLen, pivLen)
+
+var array<float> phPx = array.new<float>()
+var array<int>   phBx = array.new<int>()
+var array<float> plPx = array.new<float>()
+var array<int>   plBx = array.new<int>()
+
+var float ph1 = na   // most recent confirmed pivot high, and the one before it
+var float ph2 = na
+var float pl1 = na
+var float pl2 = na
+
+if not na(ph)
+    phPx.push(ph)
+    phBx.push(bar_index - pivLen)
+    if phPx.size() > MAXPIV
+        phPx.shift()
+        phBx.shift()
+    ph2 := ph1
+    ph1 := ph
+    if showPiv
+        string tg = na(ph2) ? "H" : ph1 > ph2 ? "HH" : "LH"
+        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = size.tiny)
+
+if not na(pl)
+    plPx.push(pl)
+    plBx.push(bar_index - pivLen)
+    if plPx.size() > MAXPIV
+        plPx.shift()
+        plBx.shift()
+    pl2 := pl1
+    pl1 := pl
+    if showPiv
+        string tg = na(pl2) ? "L" : pl1 > pl2 ? "HL" : "LL"
+        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = size.tiny)
+
+// Trend is the two readings agreeing. Anything else is a range, including the common case of
+// higher highs against lower lows — a broadening structure is not an uptrend.
+string trendS = na(ph2) or na(pl2) ? "forming" : ph1 > ph2 and pl1 > pl2 ? "up — HH and HL" : ph1 < ph2 and pl1 < pl2 ? "down — LH and LL" : "range — mixed"
+
+// ───────────── Trendlines ─────────────
+// out: [0] x1, [1] y1, [2] slope, [3] touches, [4] 1 when a valid line was found
+//
+// Candidates are pairs anchored on one of the two most recent pivots, reaching back up to tlLook
+// pivots for the partner. Each is disqualified if anything has traded through it since the first
+// anchor, then scored by how many other pivots it touches. Highest score wins; ties go to the
+// longest-standing line, since that is the one more of the chart has respected.
+findTl(array<float> px, array<int> bx, bool isHigh, float atrNow, array<float> out) =>
+    out.set(4, 0.0)
+    int n = px.size()
+    if n >= 2 and not na(atrNow) and atrNow > 0
+        float tol   = atrNow * tlTol
+        float tTol  = atrNow * tlTouch
+        int   bestT = -1
+        for jj = 0 to 1
+            int j = n - 1 - jj
+            if j >= 1
+                int iLo = math.max(0, j - tlLook)
+                for i = iLo to j - 1
+                    float x1 = bx.get(i)
+                    float y1 = px.get(i)
+                    float x2 = bx.get(j)
+                    float y2 = px.get(j)
+                    if x2 > x1
+                        float sl = (y2 - y1) / (x2 - x1)
+                        bool  ok = true
+                        int   k0 = math.max(int(x1), bar_index - SCANCAP)
+                        for k = k0 to bar_index
+                            int   back = bar_index - k
+                            float lineAt = y1 + sl * (k - x1)
+                            float v = isHigh ? (tlSrcM == V_WICK ? high[back] : math.max(open[back], close[back])) : (tlSrcM == V_WICK ? low[back] : math.min(open[back], close[back]))
+                            if isHigh and v > lineAt + tol
+                                ok := false
+                                break
+                            if not isHigh and v < lineAt - tol
+                                ok := false
+                                break
+                        // A line nothing has closed through can still be useless: a rising line
+                        // above a market that has pulled back is never broken and never reached.
+                        if ok
+                            float lineNow = y1 + sl * (bar_index - x1)
+                            if math.abs(lineNow - close) > atrNow * tlMaxD
+                                ok := false
+                        if ok
+                            int tc = 0
+                            for m = 0 to n - 1
+                                float lineAtM = y1 + sl * (bx.get(m) - x1)
+                                if math.abs(px.get(m) - lineAtM) <= tTol
+                                    tc += 1
+                            if tc > bestT
+                                bestT := tc
+                                out.set(0, x1)
+                                out.set(1, y1)
+                                out.set(2, sl)
+                                out.set(3, tc)
+                                out.set(4, 1.0)
+    out
+
+var array<float> resOut = array.new<float>(5, na)
+var array<float> supOut = array.new<float>(5, na)
+
+// Rebuilt only when a new pivot confirms — that is the only moment the answer can change — plus
+// on the last bar so the live chart is current. Searching every bar would be the same answer at
+// several thousand times the cost.
+if showTl and (not na(ph) or not na(pl) or barstate.islast)
+    findTl(phPx, phBx, true, atrv, resOut)
+    findTl(plPx, plBx, false, atrv, supOut)
+
+bool  rHas = not na(resOut.get(4)) and resOut.get(4) == 1.0
+bool  sHas = not na(supOut.get(4)) and supOut.get(4) == 1.0
+float rNow = rHas ? resOut.get(1) + resOut.get(2) * (bar_index - resOut.get(0)) : na
+float sNow = sHas ? supOut.get(1) + supOut.get(2) * (bar_index - supOut.get(0)) : na
+
+bool brkUp = markBrk and not na(rNow) and not na(rNow[1]) and close > rNow and close[1] <= rNow[1]
+bool brkDn = markBrk and not na(sNow) and not na(sNow[1]) and close < sNow and close[1] >= sNow[1]
+
+plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = resCol, size = size.tiny)
+plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = supCol, size = size.tiny)
+alertcondition(brkUp, "Swing: close above the resistance trendline", "Closed above the descending trendline")
+alertcondition(brkDn, "Swing: close below the support trendline", "Closed below the rising trendline")
+
+// ───────────── Pasted swing plan ─────────────
+parseSide(string s) =>
+    array<float> out = array.new<float>()
+    for tok in str.split(s, ",")
+        float v = str.tonumber(tok)
+        if not na(v)
+            out.push(v)
+    out
+
+var array<float> planUp = array.new<float>()
+var array<float> planDn = array.new<float>()
+
+if barstate.isfirst
+    string me = str.upper(syminfo.ticker)
+    for ln in str.split(planText, "\n")
+        string s  = str.replace_all(str.replace_all(ln, "^", ""), " ", "")
+        int    cp = str.pos(s, ":")
+        if not na(cp) and cp > 0
+            string tk = str.upper(str.substring(s, 0, cp))
+            if tk == me
+                string body = str.substring(s, cp + 1)
+                int    bp   = str.pos(body, "|")
+                array<float> ups = parseSide(na(bp) ? body : str.substring(body, 0, bp))
+                array<float> dns = parseSide(na(bp) ? "" : str.substring(body, bp + 1))
+                for v in ups
+                    planUp.push(v)
+                for v in dns
+                    planDn.push(v)
+
+float tfMin  = timeframe.in_seconds(timeframe.period) / 60.0
+bool  planOn = tfMin >= planMinTf
+
+// ───────────── Drawing (redrawn on the last bar only) ─────────────
+var array<line>  dLines = array.new<line>()
+var array<label> dLabs  = array.new<label>()
+var int   lvDrawn = 0
+var float chWidth = na
+
+addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =>
+    dLines.push(line.new(x1, y1, x2, y2, color = c, width = w, style = sty))
+
+// Labels are queued and emitted together once every set has been drawn, because two of them
+// collide only relative to the whole drawn span. Scalp Levels staggers on an ATR proxy, which
+// inverts on slow charts -- on 4h its swing labels marched 21 bars right for prices that were
+// never touching on screen. The span of what is actually drawn scales with the chart the way ATR
+// does not, so that is what the gap is measured against here.
+var array<float>  qPx  = array.new<float>()
+var array<color>  qCol = array.new<color>()
+var array<string> qTxt = array.new<string>()
+
+addTag(float y, string txt, color c) =>
+    qPx.push(y)
+    qCol.push(c)
+    qTxt.push(txt)
+
+emitTags(int x) =>
+    int nq = qPx.size()
+    array<int> oq = array.new<int>()
+    if nq > 0
+        for i = 0 to nq - 1
+            oq.push(i)
+    if nq > 1
+        for i = 0 to nq - 2
+            int best = i
+            for j = i + 1 to nq - 1
+                if qPx.get(oq.get(j)) > qPx.get(oq.get(best))
+                    best := j
+            if best != i
+                int tmp = oq.get(i)
+                oq.set(i, oq.get(best))
+                oq.set(best, tmp)
+    float spanHi = na
+    float spanLo = na
+    if nq > 0
+        spanHi := qPx.get(oq.get(0))
+        spanLo := qPx.get(oq.get(nq - 1))
+    // About twelve labels fit down the drawn span before they touch, with a floor so two lines a
+    // few cents apart still separate. Both are proxies: Pine cannot read the pane's height in
+    // pixels or its vertical zoom, which is what collision actually depends on.
+    float gap = na(spanHi) or spanHi <= spanLo ? close * 0.002 : math.max((spanHi - spanLo) / 12.0, close * 0.002)
+    float prev = na
+    int   step = 0
+    if nq > 0
+        for i = 0 to nq - 1
+            int id = oq.get(i)
+            float px = qPx.get(id)
+            // Four columns, then back to the first. An uncapped step is what sent Scalp Levels'
+            // 4h labels 21 bars right: on a dense ladder every label collides with the one above
+            // it and the offsets simply accumulate. Wrapping bounds the march at 24 bars, and a
+            // label four places away in price is far enough not to land back on its neighbour.
+            step := not na(prev) and prev - px < gap ? (step + 1) % 4 : 0
+            prev := px
+            dLabs.push(label.new(x + step * 8, px, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = size.tiny))
+    qPx.clear()
+    qCol.clear()
+    qTxt.clear()
+
+if barstate.islast
+    for l in dLines
+        line.delete(l)
+    dLines.clear()
+    for lb in dLabs
+        label.delete(lb)
+    dLabs.clear()
+    lvDrawn := 0
+    chWidth := na
+
+    // ── Horizontal levels: cluster every pivot, both sides, by price ──
+    // Index sort rather than array.sort so each price keeps its bar, which is what lets a level
+    // start at the oldest pivot that built it instead of floating in from the left edge.
+    array<float> aPx = array.new<float>()
+    array<int>   aBx = array.new<int>()
+    if phPx.size() > 0
+        for i = 0 to phPx.size() - 1
+            aPx.push(phPx.get(i))
+            aBx.push(phBx.get(i))
+    if plPx.size() > 0
+        for i = 0 to plPx.size() - 1
+            aPx.push(plPx.get(i))
+            aBx.push(plBx.get(i))
+
+    int nAll = aPx.size()
+    array<int> si = array.new<int>()
+    if nAll > 0
+        for i = 0 to nAll - 1
+            si.push(i)
+    if nAll > 1
+        for i = 0 to nAll - 2
+            int best = i
+            for j = i + 1 to nAll - 1
+                if aPx.get(si.get(j)) < aPx.get(si.get(best))
+                    best := j
+            if best != i
+                int t = si.get(i)
+                si.set(i, si.get(best))
+                si.set(best, t)
+
+    array<float> cPx = array.new<float>()
+    array<int>   cN  = array.new<int>()
+    array<int>   cBx = array.new<int>()
+    if nAll > 0 and not na(atrv) and atrv > 0
+        float atrPct = atrv / close
+        float start  = aPx.get(si.get(0))
+        float sum   = 0.0
+        int   cnt   = 0
+        int   minB  = bar_index
+        for i = 0 to nAll - 1
+            int   id = si.get(i)
+            float v   = aPx.get(id)
+            float tol = start * atrPct * lvTol
+            if v - start <= tol
+                sum  += v
+                cnt  += 1
+                minB := math.min(minB, aBx.get(id))
+            else
+                cPx.push(sum / cnt)
+                cN.push(cnt)
+                cBx.push(minB)
+                start := v
+                sum   := v
+                cnt   := 1
+                minB  := aBx.get(id)
+        cPx.push(sum / cnt)
+        cN.push(cnt)
+        cBx.push(minB)
+
+    // Rank clusters by size, descending, so raising "most levels" only ever adds weaker ones.
+    int nC = cPx.size()
+    array<int> ord = array.new<int>()
+    if nC > 0
+        for i = 0 to nC - 1
+            ord.push(i)
+    if nC > 1
+        for i = 0 to nC - 2
+            int best = i
+            for j = i + 1 to nC - 1
+                if cN.get(ord.get(j)) > cN.get(ord.get(best))
+                    best := j
+            if best != i
+                int t = ord.get(i)
+                ord.set(i, ord.get(best))
+                ord.set(best, t)
+
+    if showLv and nC > 0
+        for i = 0 to nC - 1
+            if lvDrawn >= lvMax
+                break
+            int id = ord.get(i)
+            if cN.get(id) >= lvMinT and math.abs(cPx.get(id) - close) <= atrv * lvMaxD
+                float p = cPx.get(id)
+                addLine(cBx.get(id), p, xr, p, lvCol, lvWidth, line.style_solid)
+                addTag(p, str.tostring(p, format.mintick) + "  ×" + str.tostring(cN.get(id)), lvCol)
+                lvDrawn += 1
+
+    // ── Trendlines and their channels ──
+    if showTl and rHas
+        float x1 = resOut.get(0)
+        float y1 = resOut.get(1)
+        float sl = resOut.get(2)
+        float yr = y1 + sl * (xr - x1)
+        addLine(int(x1), y1, xr, yr, resCol, 2, line.style_solid)
+        addTag(yr, "R " + str.tostring(yr, format.mintick), resCol)
+        lvDrawn += 1
+        // Only pivots at or after the line's own first anchor set the channel width. Measured
+        // over all history instead, TSLA's channel was offset by a selloff that happened long
+        // before the line existed and came out wider than the panel.
+        if showCh and plPx.size() > 0
+            float far = 0.0
+            for m = 0 to plPx.size() - 1
+                if plBx.get(m) >= x1
+                    float d = (y1 + sl * (plBx.get(m) - x1)) - plPx.get(m)
+                    if d > far
+                        far := d
+            if far > 0
+                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 45), 1, line.style_dotted)
+                lvDrawn += 1
+                chWidth := far
+
+    if showTl and sHas
+        float x1 = supOut.get(0)
+        float y1 = supOut.get(1)
+        float sl = supOut.get(2)
+        float yr = y1 + sl * (xr - x1)
+        addLine(int(x1), y1, xr, yr, supCol, 2, line.style_solid)
+        addTag(yr, "S " + str.tostring(yr, format.mintick), supCol)
+        lvDrawn += 1
+        if showCh and phPx.size() > 0
+            float far = 0.0
+            for m = 0 to phPx.size() - 1
+                if phBx.get(m) >= x1
+                    float d = phPx.get(m) - (y1 + sl * (phBx.get(m) - x1))
+                    if d > far
+                        far := d
+            if far > 0
+                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 45), 1, line.style_dotted)
+                lvDrawn += 1
+                if na(chWidth)
+                    chWidth := far
+
+    // ── Pasted plan, exactly as given ──
+    // Pasted lines run back far enough to read against real bars. A 21-bar stub beside computed
+    // levels that reach back to the pivot that built them looks like a drawing error.
+    int planX = math.max(0, bar_index - 150)
+    if planOn
+        for v in planUp
+            addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
+            addTag(v, "▲ " + str.tostring(v, format.mintick), planCol)
+            lvDrawn += 1
+        for v in planDn
+            addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
+            addTag(v, "▼ " + str.tostring(v, format.mintick), planCol)
+            lvDrawn += 1
+
+    emitTags(xr)
+
+// ───────────── Dashboard ─────────────
+// Built at a fixed position and moved afterwards, the way Scalp Levels does it -- table.new
+// wants a constant here.
+dashPosition(string p) =>
+    p == "Middle right" ? position.middle_right : p == "Bottom left" ? position.bottom_left : position.top_right
+
+var table dash = table.new(position.top_right, 2, 7, bgcolor = color.new(color.black, 25))
+
+dRow(table tb, int r, string k, string v, color c) =>
+    tb.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
+    tb.cell(1, r, v, text_color = c, text_size = size.small, text_halign = text.align_right)
+
+if showDash and barstate.islast
+    table.set_position(dash, dashPosition(dashPos))
+    color tCol = str.startswith(trendS, "up") ? supCol : str.startswith(trendS, "down") ? resCol : color.gray
+    dRow(dash, 0, "structure", trendS, tCol)
+    dRow(dash, 1, "last swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
+    dRow(dash, 2, "last swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
+    string rTxt = na(rNow) ? "no valid line" : str.tostring(rNow, format.mintick) + "   " + str.tostring((rNow - close) / atrv, "#.0") + " ATR"
+    string sTxt = na(sNow) ? "no valid line" : str.tostring(sNow, format.mintick) + "   " + str.tostring((close - sNow) / atrv, "#.0") + " ATR"
+    dRow(dash, 3, "resistance line", rTxt, na(rNow) ? color.gray : resCol)
+    dRow(dash, 4, "support line", sTxt, na(sNow) ? color.gray : supCol)
+    dRow(dash, 5, "channel width", na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "   " + str.tostring(chWidth / atrv, "#.0") + " ATR", color.white)
+    dRow(dash, 6, "levels drawn", str.tostring(lvDrawn) + (lvDrawn > 20 ? "   crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
