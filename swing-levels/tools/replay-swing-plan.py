@@ -200,7 +200,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -456,6 +456,40 @@ ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
     2, "Tested the channel bottom a couple of weeks ago",
     absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
 
+# --- TSM, added 6 Dec from two weekly charts and the commentary read over them ---
+# The transcript reads 384.22 and 385.46 as "3D422" and "3D546"; the charts print both. 191.44 is
+# printed and not discussed. The yellow box (384.24) is the tool's channel readout and the top-left box
+# (363.93, 356.34, 358.41, -17.64) its data for the last bar. No TSM candle file is here to check against.
+trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44],
+    [(384.22, True, 318.48), (384.22, True, 290.82), (385.46, False, 456.96)],
+    2, "Sellable resistance at the 384.22 channel bottom",
+    absent=(384.24, 363.93, 356.34, 358.41, 17.64), collapse=(384.22, True, "318.48 (1–2 wk) / 290.82 (3–5 wk)"))
+
+# --- PLTR, added 6 Dec from two weekly charts and the commentary read over them ---
+# The mid to upper 120s is the printed 126.23-128.87; 63.40-66.12 is printed and not discussed. 127.94 is
+# said once ("closing back below 127.94") and is on neither chart: entered as said, flagged. The candles
+# agree with every horizontal: 209.58 the high of the week of 5 Oct (the highest weekly CLOSE is 209.05),
+# 207.52 the high of 3 Nov 2025, 184.45 the low of 12 Oct, 167.13 the high of 16 Nov.
+prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 127.94, 126.23, 109.02, 66.12, 63.40],
+    [(147.94, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (184.45, False, "low-200s"),
+     (147.94, True, 128.87), (147.94, True, 126.23), (127.94, True, 109.02)],
+    4, "Held inside 167.13 to 184.45",
+    absent=(184.39, 176.82, 177.92, 3.85, 209.05),
+    collapse=(184.45, False, "207.52 (by 31 Dec) / 209.58 (by 31 Dec) / low-200s (2–3 wk)"))
+check("PLTR: the close below 147.94 names both ends of the 120s area once",
+      trig_targets(prules, 147.94, True) == "128.87 / 126.23 (2–3 wk)")
+check("PLTR: the low 200s is kept as the words", sum(1 for _, _, tg, _ in prules if tg == "low-200s") == 2)
+import json as _json
+_pb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'PLTR_weekly.json'))
+def _bar(day, k):
+    return _pb[k][_pb['t'].index(day)]
+check("PLTR: each horizontal is the week's high or low the charts say it is",
+      (_bar("2026-10-05", "h"), _bar("2025-11-03", "h"), _bar("2026-10-12", "l"), _bar("2026-11-16", "h"),
+       _bar("2026-06-22", "h"), _bar("2026-02-09", "l"), _bar("2025-04-07", "l"), _bar("2025-01-13", "l"))
+      == (209.58, 207.52, 184.45, 167.13, 128.87, 126.23, 66.12, 63.40))
+check("PLTR: closed below 147.94 three weeks ago and back above it the week after",
+      _bar("2026-11-16", "c") < 147.94 < _bar("2026-11-23", "c"))
+
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
 # than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the
@@ -471,6 +505,9 @@ WINDOWS = {
     "GOOGL": {(295.14, True): "2–5 wk", (295.14, False): "2–3 wk", (252.48, True): "2–3 mo",
               (335.55, False): "2–5 mo"},
     "AMZN":  {(281.94, False): "3–5 wk"},
+    "TSM":   {(384.22, True, 318.48): "1–2 wk", (384.22, True, 290.82): "3–5 wk", (385.46, False): "1–2 mo"},
+    "PLTR":  {(147.94, False): "1–2 mo", (184.45, False, 207.52): "by 31 Dec", (184.45, False, 209.58): "by 31 Dec",
+              (184.45, False, "low-200s"): "2–3 wk", (147.94, True): "2–3 wk", (127.94, True): "≤2 mo"},
 }
 ntag = 0
 for tk, want in WINDOWS.items():
@@ -486,7 +523,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("18 tags in the plan, each one entered on purpose", ntag == 18)
+check("28 tags in the plan, each one entered on purpose", ntag == 28)
 spcx = parse(plan, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -525,7 +562,7 @@ check("TSLA: 13 single-star minors become ticks",
 check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
 check("TSLA: the six unrated report levels are not made ticks",
       all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
-for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN"):
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
@@ -547,8 +584,8 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR"])
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)

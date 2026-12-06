@@ -13,6 +13,8 @@ whether it parses. Each check below exists because one of these cost a round tri
   const        table.new takes a const position; an input or ternary has to go to set_position.
   rows         A table.cell past the row count the table was built with is a runtime error.
   backloop     "for i = 0 to n - 1" counts BACKWARDS when n is 0, so it needs a size guard.
+  keyword      A Pine keyword used as a name ("int by = na"): TradingView refuses it with CE10150.
+               "by" read as an ordinary word for a deadline and cost a round trip.
 """
 import re, sys, pathlib
 
@@ -94,6 +96,29 @@ for path in paths:
             errs.append('%d: closing bracket with nothing open' % i); depth = 0
     if depth:
         errs.append('EOF: %d bracket(s) left open' % depth)
+
+    # --- keywords used as names ----------------------------------------------------------
+    # A declaration, reassignment, tuple slot, loop variable or function parameter named after a
+    # keyword. Read off the code with strings and comments blanked, so prose never trips it.
+    KEYWORDS = {'and', 'or', 'not', 'if', 'else', 'for', 'to', 'by', 'in', 'while', 'break',
+                'continue', 'switch', 'var', 'varip', 'import', 'export', 'method', 'type',
+                'enum', 'true', 'false', 'na', 'series', 'simple', 'const'}
+    q = False
+    for i, raw in enumerate(lines, 1):
+        code, q = strip(raw, q)
+        names = re.findall(r'(?:^|[\s\[,(])([A-Za-z_]\w*)\s*(?::=|=(?![=>]))', code)
+        for grp in re.findall(r'\[([^\]]*)\]\s*=(?![=>])', code):
+            names += [n.strip().split()[-1] for n in grp.split(',') if n.strip()]
+        m = re.match(r'^\s*for\s+(?:\[([^\]]*)\]|([A-Za-z_]\w*))', code)
+        if m:
+            names += re.findall(r'[A-Za-z_]\w*', m.group(1) or m.group(2))
+        m = re.match(r'^(?:method\s+)?[A-Za-z_]\w*\s*\(([^)]*)\)\s*=>', code)
+        if m:
+            names += [p.split('=')[0].strip().split()[-1] for p in m.group(1).split(',') if p.strip()]
+        for n in names:
+            if n in KEYWORDS:
+                errs.append('%d: "%s" is a Pine keyword and cannot be a variable or function name '
+                            '(CE10150)' % (i, n))
 
     # --- table.new position must be const ------------------------------------------------
     for m in re.finditer(r'table\.new\(\s*([^,]+),', src):

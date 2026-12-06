@@ -128,7 +128,7 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL and AMZN as shipped.** On any other chart the
+**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM and PLTR as shipped.** On any other chart the
 script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
 dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
 moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
@@ -181,7 +181,7 @@ they always did; only the line across the chart is gone. On TSLA that keeps full
 `****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
 makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
 full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
-it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL and AMZN look exactly
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM and PLTR look exactly
 as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
 lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
@@ -201,7 +201,7 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry seven tickers:
+The defaults carry nine tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -212,11 +212,13 @@ The defaults carry seven tickers:
 | SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
 | GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
+| TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
+| PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 11, all unrated — no star panel came with them | 7 |
 
-The round trip of all seven is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all nine is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 16,716 characters** with all seven tickers, about two fifths of the 40,960-character
+**The default paste is 23,798 characters** with all nine tickers, under three fifths of the 40,960-character
 string limit in TradingView's Pine documentation.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
@@ -262,6 +264,33 @@ settlement price"; the chart prints it and `public/bars/AMZN_weekly.json` agrees
 307.04 is printed on the second chart and not discussed. The transcript's "1184" and "30841" are
 211.84 and 308.41, both printed. The readout boxes at the top left of every chart are the tool's
 data for the last bar, and GOOGL's yellow box is its channel readout; none of them is entered.
+
+**TSM is Taiwan Semiconductor's US listing.** The transcript garbles its first two numbers as "3D422"
+and "3D546"; the charts print them as 384.22 (an arrow at the rising channel's bottom) and 385.46 (a
+horizontal, the high of the low), the sellable resistance zone. 318.48 is the low settlement three weeks
+ago, 290.82 an arrow at the former three-year channel top, and 456.96 an arrow at the descending channel
+top. 191.44, the long-term channel bottom, is printed and not discussed. The yellow box reading 384.24
+is the tool's channel readout and is not entered. There is no `public/bars/TSM_*.json`, so these are
+the charts' prints, not checked against candles. The two calls below 384.22 give different times, so the
+line reads `384.22 ▼ → 318.48 (1–2 wk) / 290.82 (3–5 wk)`.
+
+**PLTR's horizontals all match its weekly candles to the cent**: 207.52 the high of the week of 3 Nov
+2025, 184.45 the low of the week of 12 Oct (the low of the high), 167.13 the high of the week of 16 Nov
+(the high of the low), 128.87 and 126.23 a high in June and a low in February (the commentary's "mid to
+upper 120s"), and 66.12 and 63.40 the April and January 2025 lows, printed and not discussed. 147.94 is
+an arrow at the descending channel top on one chart and a horizontal on the other; 109.02 an arrow at the
+rising channel bottom. Two things are entered as said and flagged:
+
+- **209.58** is called "the high settlement price on the weekly chart". In the candles it is the
+  *high* of the week of 5 Oct; the highest weekly close is 209.05. The price is the one printed and
+  spoken, so it stays.
+- **127.94** is said once: 109.02 "within a couple of months of closing back below 127.94". It is on
+  neither chart, and 147.94 is said everywhere else, so it may be a slip. The level and the call are
+  entered at 127.94 as said; if it is the slip, the call belongs on 147.94 and the 127.94 line goes.
+
+The close above 184.45 carries three calls (207.52 and 209.58 by the end of December, and the low 200s
+within two to three weeks), so its line reads `184.45 ▲ → 207.52 (by 31 Dec) / 209.58 (by 31 Dec) /
+low-200s (2–3 wk)`. The low 200s is a zone in words, kept as `low-200s`.
 
 ## Trade hints — the report's own if-then calls
 
@@ -364,6 +393,14 @@ How each call's words became a tag, so any can be corrected:
 | GOOGL < 252.48 → 181.70 | another two to three months | `@2-3m` |
 | GOOGL > 335.55 → 450s | two to three, three to five months out | `@2-5m` |
 | AMZN > 281.94 → 308.41 | a three to five week signal | `@3-5w` |
+| TSM < 384.22 → 318.48 | in play over the next week or two | `@1-2w` |
+| TSM < 384.22 → 290.82 | over the next three to five weeks, by the end of January at the latest | `@3-5w` |
+| TSM > 385.46 → 456.96 | three to five weeks, may spill into January; call it one to two months or sooner | `@1-2m` |
+| PLTR > 147.94 → low 200s | over the next month or two | `@1-2m` |
+| PLTR > 184.45 → 207.52 / 209.58 | by the end of December or sooner | `@2026-12-31` |
+| PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
+| PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
+| PLTR < 127.94 → 109.02 | within a couple of months | `@2m` |
 
 The rest name no time and carry no tag. GOOGL's 450s is a zone in words, so it gets the time on its
 label and no box: there is no price to put one on.
@@ -496,8 +533,8 @@ The static checks live in `tools/`; run them from this folder:
 
 `check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
 to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
-brackets, a non-const `table.new` position, a `table.cell` past the row count, and
-`for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
+brackets, a non-const `table.new` position, a `table.cell` past the row count, a Pine keyword
+used as a name (`int by = na` was refused with CE10150), and `for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
 walks out through the enclosing scopes, since the guard is usually at the top of the function
 rather than on the line above. `preflight-pine.py` finds undefined names and names used before
 they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
