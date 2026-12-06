@@ -64,6 +64,8 @@ row is the cheap check. Past about 20 on a fast chart, say so.
 
 ## Model accuracy, measured 2 Dec over 14 real ladders
 
+**Read the section after this one before trusting any of it.** These are measurements of how close a fitted ladder lands. They are not evidence that the construction models anything, because it does not: the GOAT indicator reads volume clusters off the 1h chart.
+
 After the anchor offset went to 0, the computed up-trigger lands a **median 0.36 u** from the real
 one across every published ladder on record (25 Nov: SPY TSLA NVDA QQQ META MSFT PLTR NFLX AAPL;
 2 Dec: SPY TSLA NVDA QQQ AMD). Thirteen of fourteen are inside 0.5 u. That is roughly half the
@@ -83,3 +85,66 @@ Two things that audit established, worth not rediscovering:
 
 The trigger gap was left at 2.33 deliberately. The 14-ladder median is 2.20 and the difference moves
 a trigger by 0.065 u, which is inside the noise - not worth chasing a number that varies 1.20 to 4.79.
+
+## What GOAT actually does, and what that costs the model above
+
+**The GOAT indicator derives its levels from volume clusters on the 1h chart.** The owner said so
+on 6 Dec. Everything above that treats those levels as rungs of an arithmetic ladder — an anchor,
+`u = 0.165 x ATR`, a trigger gap, T1/T2/T3 multiples — is therefore a **fit to the output, not a
+model of the mechanism**. The accuracy figures stand as measurements; what they are not is evidence
+that the construction is right.
+
+This resolves three things the section above records as unexplained, and the cause is the same each
+time:
+
+- *"the trigger gap varies 1.20 to 4.79 and nothing observable predicts where a given day lands."*
+  There is no trigger gap. It is the distance between two volume clusters, set by where people
+  traded, not by ATR.
+- *"MSFT 25 Nov is the one bad miss at -2.68 u. Nothing observable predicted it. `u` was within 2%."*
+  A cluster was not where the model put it. Nothing observable could have been.
+- *"u/ATR drifts with the volatility regime."* `u` is not a parameter of anything. Cluster spacing
+  scales loosely with range, which is the whole reason ATR ever correlated.
+
+**Reproducing it from price data was tried on 6 Dec and failed. Do not redo this without better
+data.** Yahoo 1h bars, volume-by-price profile, peaks scored against MU's eight real levels and
+TSLA's four: best p = 0.021 on MU across 24 window/bin/count combinations, which does not survive
+24 tries, and TSLA's best was 0.416. A swing-pivot hypothesis failed the same null. MU's 760.01
+sits 0.01 from the 19 Nov 1h high and that is chance — with 117 candidate pivots in range the null
+expects a match that close, and it nearly got reported as proof. The likely reason is the data: the
+owner's chart reads "Indicative data / Get primary feed", and real volume is what that lacks.
+
+### Re-measured 6 Dec, over the seven complete real ladders on record
+
+SPY, TSLA, NVDA, QQQ for Fri 4 Dec (A+ message); MU and AMD for Thu 3 Dec; MU read 6 Dec. Both
+sides of each, so `u` is read twice per ladder.
+
+| | median | range |
+|---|---|---|
+| u / ATR14 | **0.1586** | 0.1443 – 0.1917 |
+| trigger gap, in u | **2.74** | 1.80 – 3.73 |
+| breakout trigger vs prior close, in ATR | −0.115 | −0.655 to +0.418 |
+
+Three corrections follow, all to claims made earlier the same day:
+
+- **Do not retune `autoUnit`.** Two ladders read 0.170 on 6 Dec and that was nearly taken as reason
+  to move the generator off 0.1569. Across all seven the median is **0.1586** and the spread is
+  33%; 0.170 is near the top of it. The generator's number is already within 1% of the median —
+  leave it. `Calibration` reads one ladder; it is not grounds for concluding the constant moved.
+- **`T2 = T1 + exactly 1 u` has an exception.** It is recorded as the one relationship with none,
+  and it is what `u` gets derived from when fitting a real ladder. Six of seven agree to 0.1% or
+  better. **NVDA on 4 Dec splits 15.8%** — 1.81 u bull side, 2.12 bear. A `u` read off one side of
+  one ladder can be wrong by that much.
+- **The trigger's placement carries no visible signal.** The model puts the breakout trigger a
+  constant `(gap/2) x unit` = 0.183 ATR above the anchor. Measured against the prior close the real
+  one spans **1.073 ATR**, median −0.115 — below the prior close as often as above. Part of that is
+  the overnight gap, which a pre-market anchor does capture and this test does not, so it is not a
+  direct refutation of the 0.36 u figure. MU on 6 Dec is not explained away that way: at −0.655 ATR
+  the whole ladder sits far from price, four bear levels at 607–645 where MU traded 24–27 Nov and
+  four bull levels at 686–760 where it traded in early December. That is where the volume is, and
+  it is not a ladder around anything.
+
+**What changes operationally: nothing.** A computed ladder was already a fallback that only fills a
+ticker with nothing pasted, already draws gray, and already reads "computed" on the dashboard. What
+changes is how much to claim for it. It is a plausible spread of levels near price, not a
+prediction of where the real ones will be, and on a day when price has left recent volume behind it
+will not be close. Paste the real levels.
