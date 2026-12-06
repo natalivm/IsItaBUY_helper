@@ -148,3 +148,45 @@ ticker with nothing pasted, already draws gray, and already reads "computed" on 
 changes is how much to claim for it. It is a plausible spread of levels near price, not a
 prediction of where the real ones will be, and on a day when price has left recent volume behind it
 will not be close. Paste the real levels.
+
+### Backtest, 6 Dec: can volume clusters make the computed ladder more precise?
+
+Asked after AMD on 4 Dec, where GOAT's 441.11 sat 0.24 under the 441.35 session low and price
+reversed +5.01 in that 15m bar, while our 443.63 held for an hour (lows 443.30, 443.40, 443.60)
+and then broke clean through. The observation is real. **It does not generalise, and volume is
+not the reason.**
+
+- **Volume density does not explain it.** 441.11 sits at the 43rd–68th percentile of
+  volume-at-price depending on window. Our 443.63 scores *higher*, 48th–85th. The level that
+  worked was at thinner volume than the one that failed.
+- **441.11 is within 0.01 of the 1 Dec 09:45 low (441.12)**, the opening-range low of the gap-up
+  day that began the move. That was the promising lead and it was tested, not assumed.
+
+Scored over **88 symbol-days** (AMD, MU, TSLA, NVDA, SPY, QQQ; one month of 15m bars), every
+scheme given exactly 8 levels built only from data before the day, measuring the median distance
+from each intraday turning point to the nearest level in ATR14:
+
+| scheme | median | beats random | p |
+|---|---|---|---|
+| **ATR ladder (ours)** | **0.0738** | **55/88 (62%)** | **0.025** |
+| prior day H/L/C | 0.1394 | 35/88 (40%) | 0.069 |
+| opening ranges | 0.1605 | 24/88 (27%) | <0.0001 *worse* |
+| volume peaks | 0.1758 | 27/82 (33%) | 0.0026 *worse* |
+
+**Both candidate replacements are significantly worse than random.** Snapping our levels to volume
+clusters, or to opening ranges, would make the ladder less precise, not more. The honest answer to
+"what is on volume that helps" is: nothing findable from this data.
+
+**And the ladder earns a defence it did not have.** This is the first positive evidence it does
+anything — best of the five, p = 0.025 — and it came from a test built to replace it. That does
+not resurrect the arithmetic as a *mechanism*; GOAT still reads volume clusters and the ladder is
+still a fit. It means the fit is a better bet than the obvious alternatives.
+
+**Do not retune the gap on this.** Variants scored gap 1.80 at 0.0690 against the current 2.33 at
+0.0738 and gap 2.74 at 0.0803. Three variants were tried, the spread between them is the same size
+as the random baseline's run-to-run noise (0.0957 to 0.1065 across two runs), and a narrower ladder
+mechanically sits closer to price — the metric rewards that whether or not the market does.
+
+*Method note: the first run of this backtest reported three schemes at a perfect 0.0000 median.
+That was timestamps being passed into `atr14` as highs, so every distance was divided by ~86400.
+A scheme scoring exactly zero is a bug, not a finding.*
