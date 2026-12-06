@@ -231,3 +231,32 @@ a completely different direction.
 triggers, and a trigger is where price turns, not where it sits. GOAT's levels do the other job.
 Neither test says GOAT's levels are better; the turning-point test had them at median 0.49 u against
 our 0.62 u over six published ladders, with neither beating its own null.
+
+### Seven attempts to improve the generation, 6 Dec. None worked.
+
+Logged so the same ground is not covered again. Metric A is distance from an intraday turning
+point to the nearest level; metric B is volume-weighted time at price. Both out of sample.
+
+| attempt | result |
+|---|---|
+| volume clusters as levels, metric A | 27% vs random, p<0.0001 **worse** |
+| volume clusters, metric B (their home ground) | 25%, p<0.0001 **worse**; 34% near price, p=0.0014 |
+| opening ranges of recent days | 27%, p<0.0001 **worse** |
+| prior day H/L/C | 40%, p=0.069 worse |
+| trigger gap 1.80 / 2.74 vs 2.33 | inside the random baseline's run-to-run noise |
+| `autoUnit` 0.1586 / 0.170 vs 0.1569 | inside a 33% spread; 0.170 was two cherry-picked ladders |
+| anchor x ATR length, 9 combinations | train winner **failed the holdout** |
+
+**The parameter sweep is the one worth reading.** Three anchors (prior close, prior mid (H+L)/2,
+prior typical (H+L+C)/3) by three ATR lengths (7, 14, 21), chosen on AMD/MU/TSLA/NVDA and reported
+on SPY/QQQ/GOOGL/META. On train, typical price with ATR14 beat the current prior close with ATR14,
+0.0689 against 0.0748 — an 8% gain, third place for the incumbent out of nine. On the holdout it
+**reversed**: 0.0853 against 0.0758, 12.5% worse, better on 29 of 57 days, p = 1.000.
+
+Swept without a holdout that would have shipped as an 8% improvement. It is the clearest example
+in this file of why a table is not a finding, and it belongs beside the "n is 23" section in the
+main CLAUDE.md, which says the same thing about the detector's tuning.
+
+**So the generator is unchanged and that is the result, not a failure to find one.** Seven
+attempts, zero improvements, and the incumbent settings survived a sweep built to beat them. The
+only shipped change of the day is the centre line, which draws a level rather than generating one.
