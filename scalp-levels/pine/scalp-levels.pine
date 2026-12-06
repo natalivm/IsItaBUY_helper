@@ -46,6 +46,8 @@ swingCol   = input.color(#4db6ac, "^ Swing", group = GRP_LV, inline = "col2", to
 scalpMaxTf = input.int(15, "Scalp levels stop above this timeframe (minutes)", minval = 1, group = GRP_LV, tooltip = "Applies ONLY to a ticker that also has a ^swing line. There the two plans split by chart: the scalp ladder owns the fast timeframes and the swing plan owns the slow ones, so neither buries the other.\n\n15 = the ladder draws on 5m and 15m and stops above that. A ticker with no ^line is unaffected and draws on every intraday timeframe as before.")
 swingMinTf = input.int(240, "Swing levels show from this timeframe up (minutes)", minval = 1, group = GRP_LV, tooltip = "A swing plan spanning a hundred points is noise on a 5m chart and structure on a 4h one. 240 = 4h, so ^levels appear on 4h, daily and above and stay off 5m and 15m.\n\nOn a daily chart ONLY the ^swing levels draw — the intraday ladder is not meaningful there.")
 extCol     = input.color(#b39ddb, "+ Extra", group = GRP_LV, inline = "col2", tooltip = "Colour of the dashed +extra levels — a second set from another tool, drawn beside this ticker's own rather than instead of them.")
+showCtr    = input.bool(true, "Draw the ladder centre", group = GRP_LV, inline = "ctr")
+ctrCol     = input.color(#90a4ae, "", group = GRP_LV, inline = "ctr", tooltip = "The price the ladder is built around: the midpoint of its two triggers, which is the anchor the rungs were measured from. It is not a level to trade — nothing is projected off it — but it is the only line that says where the ladder is pinned, and the gap between the triggers has nothing else in it.\n\nThat gap is wide. Across the Fri 4 Dec ladders it runs from 0.66% of price on SPY to 3.33% on AMD, with MU at 3.17% — 23 points on a $727 stock, so a 5m chart can sit inside it all session with nothing drawn anywhere near price.\n\nPrice far from the centre is the warning that a close-anchored ladder has been overtaken. On 6 Dec 2026 the GOAT level at 726.80 on MU sat 0.28 from this centre while the nearest line this script drew was 11.25 away: the ladder was not missing a rung, it was missing its middle.")
 showRB     = input.bool(false, "Use ❌ Rejection / 🔄 Bounce setups", group = GRP_LV, inline = "rb", tooltip = "Setups only. Off (like the original): only the Breakout ▲ and Breakdown ▼ sets are drawn and used for warnings and triggers. On: the Rejection and Bounce triggers are drawn and used too; tick \"targets\" to draw their targets as well.")
 showRBtg   = input.bool(false, "targets", group = GRP_LV, inline = "rb")
 showSetSig = input.bool(true, "Mark setup triggers and their target hits", group = GRP_LV, tooltip = "Setups only. Breakout/Breakdown trigger on a close through the trigger; Rejection when a wick reaches it and the bar closes back under; Bounce when a wick reaches it and the bar closes back over. Each fires once per session, then ★ marks T1/T2/T3 as they are hit.")
@@ -375,6 +377,14 @@ autoLadder(float ctr, float u, bool up) =>
 bool useAuto = levelMode == M_FALLBACK and not hasManual
 array<float> bulls = useAuto ? autoLadder(anchorPx, autoU, true) : manBull
 array<float> bears = useAuto ? autoLadder(anchorPx, autoU, false) : manBear
+// The centre of the ladder: the midpoint of the two triggers. For a ladder this script computed
+// that is anchorPx back again; for a pasted one it is the anchor whoever built it used, recovered
+// from the levels themselves, which is the only way to get at it. Nothing else on the chart marks
+// it, and the triggers sit 2.33 u apart with nothing between them, so on a wide name price spends
+// the session in a gap. Not drawn under A+ setups: those carry four triggers of their own and no
+// such gap. ladderU is the pasted ladder's own u, T2 - T1 being exactly one u by construction.
+float ladderCtr = not useSetups and bulls.size() > 0 and bears.size() > 0 ? (bulls.get(0) + bears.get(0)) / 2 : na
+float ladderU   = not useSetups and bulls.size() > 2 ? bulls.get(2) - bulls.get(1) : na
 array<float> allLv = useSetups ? setupPx : bulls.copy()   // read-only below, so setupPx needs no copy
 if not useSetups
     allLv.concat(bears)
@@ -570,6 +580,8 @@ if barstate.islast and (tfScalp or tfSwing)
             lvBoxes.push(box.new(x1, bears.get(0) + e, x2, bears.get(0) - e, border_color = color.new(autoBearCol, 80), bgcolor = color.new(autoBearCol, 90)))
         drawLevels(bulls, isComputed ? autoBullCol : bullColor, "▲", x1, x2, line.style_solid)
         drawLevels(bears, isComputed ? autoBearCol : bearColor, "▼", x1, x2, line.style_solid)
+        if showCtr and not na(ladderCtr)
+            drawLevels(array.from(ladderCtr), ctrCol, "○", x1, x2, line.style_dotted)
     // Extras last and outside the if/else: they are additional to setups, pasted levels and the
     // computed ladder alike, never instead of any of them.
     if tfScalp
@@ -1222,7 +1234,21 @@ if showDash and barstate.islast
     r += 1
     dRow(dash, r, "next level down", na(dn) ? "-" : str.tostring(dn, format.mintick), bearColor, na(dn) or na(uNow) or uNow == 0 ? "" : "-" + str.tostring((close - dn) / uNow, "#.##") + " u")
     r += 1
-    dRow(dash, r, "levels drawn", str.tostring(drawn.size()), color.new(color.white, 0), extBull.size() + extBear.size() > 0 or swgBull.size() + swgBear.size() > 0 ? str.tostring(extBull.size() + extBear.size()) + " extra, " + str.tostring(swgBull.size() + swgBear.size()) + " swing" : "")
+    // The centre is reported but deliberately kept out of nearestLv above: price sits closer to it
+    // than to anything else most of the day, and it would push the trigger - the line you act on -
+    // out of the two rows that exist to name it. Its own distance is what says whether the ladder
+    // still fits the day, so it gets a row rather than a place in that comparison.
+    if not na(ladderCtr)
+        float ctrU = na(ladderU) ? uNow : ladderU
+        float cOff = na(ctrU) or ctrU == 0 ? na : (close - ladderCtr) / ctrU
+        dRow(dash, r, "ladder centre", str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? "" : "price " + (cOff >= 0 ? "+" : "") + str.tostring(cOff, "#.##") + " u off it")
+        r += 1
+
+    int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0
+    string dNote = extBull.size() + extBear.size() > 0 or swgBull.size() + swgBear.size() > 0 ? str.tostring(extBull.size() + extBear.size()) + " extra, " + str.tostring(swgBull.size() + swgBear.size()) + " swing" : ""
+    if nCtr > 0
+        dNote := dNote == "" ? "1 is the centre, not a level" : dNote + ", 1 centre"
+    dRow(dash, r, "levels drawn", str.tostring(drawn.size() + nCtr), color.new(color.white, 0), dNote)
     r += 1
 
     // which setups have fired today, and how many of their targets are in

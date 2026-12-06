@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1248 lines</span><span>79.7 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1274 lines</span><span>82.5 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -132,6 +132,8 @@ swingCol   = input.color(#4db6ac, &quot;^ Swing&quot;, group = GRP_LV, inline = 
 scalpMaxTf = input.int(15, &quot;Scalp levels stop above this timeframe (minutes)&quot;, minval = 1, group = GRP_LV, tooltip = &quot;Applies ONLY to a ticker that also has a ^swing line. There the two plans split by chart: the scalp ladder owns the fast timeframes and the swing plan owns the slow ones, so neither buries the other.\n\n15 = the ladder draws on 5m and 15m and stops above that. A ticker with no ^line is unaffected and draws on every intraday timeframe as before.&quot;)
 swingMinTf = input.int(240, &quot;Swing levels show from this timeframe up (minutes)&quot;, minval = 1, group = GRP_LV, tooltip = &quot;A swing plan spanning a hundred points is noise on a 5m chart and structure on a 4h one. 240 = 4h, so ^levels appear on 4h, daily and above and stay off 5m and 15m.\n\nOn a daily chart ONLY the ^swing levels draw — the intraday ladder is not meaningful there.&quot;)
 extCol     = input.color(#b39ddb, &quot;+ Extra&quot;, group = GRP_LV, inline = &quot;col2&quot;, tooltip = &quot;Colour of the dashed +extra levels — a second set from another tool, drawn beside this ticker&#x27;s own rather than instead of them.&quot;)
+showCtr    = input.bool(true, &quot;Draw the ladder centre&quot;, group = GRP_LV, inline = &quot;ctr&quot;)
+ctrCol     = input.color(#90a4ae, &quot;&quot;, group = GRP_LV, inline = &quot;ctr&quot;, tooltip = &quot;The price the ladder is built around: the midpoint of its two triggers, which is the anchor the rungs were measured from. It is not a level to trade — nothing is projected off it — but it is the only line that says where the ladder is pinned, and the gap between the triggers has nothing else in it.\n\nThat gap is wide. Across the Fri 4 Dec ladders it runs from 0.66% of price on SPY to 3.33% on AMD, with MU at 3.17% — 23 points on a $727 stock, so a 5m chart can sit inside it all session with nothing drawn anywhere near price.\n\nPrice far from the centre is the warning that a close-anchored ladder has been overtaken. On 6 Dec 2026 the GOAT level at 726.80 on MU sat 0.28 from this centre while the nearest line this script drew was 11.25 away: the ladder was not missing a rung, it was missing its middle.&quot;)
 showRB     = input.bool(false, &quot;Use ❌ Rejection / 🔄 Bounce setups&quot;, group = GRP_LV, inline = &quot;rb&quot;, tooltip = &quot;Setups only. Off (like the original): only the Breakout ▲ and Breakdown ▼ sets are drawn and used for warnings and triggers. On: the Rejection and Bounce triggers are drawn and used too; tick \&quot;targets\&quot; to draw their targets as well.&quot;)
 showRBtg   = input.bool(false, &quot;targets&quot;, group = GRP_LV, inline = &quot;rb&quot;)
 showSetSig = input.bool(true, &quot;Mark setup triggers and their target hits&quot;, group = GRP_LV, tooltip = &quot;Setups only. Breakout/Breakdown trigger on a close through the trigger; Rejection when a wick reaches it and the bar closes back under; Bounce when a wick reaches it and the bar closes back over. Each fires once per session, then ★ marks T1/T2/T3 as they are hit.&quot;)
@@ -461,6 +463,14 @@ autoLadder(float ctr, float u, bool up) =&gt;
 bool useAuto = levelMode == M_FALLBACK and not hasManual
 array&lt;float&gt; bulls = useAuto ? autoLadder(anchorPx, autoU, true) : manBull
 array&lt;float&gt; bears = useAuto ? autoLadder(anchorPx, autoU, false) : manBear
+<span class="c">// The centre of the ladder: the midpoint of the two triggers. For a ladder this script computed</span>
+<span class="c">// that is anchorPx back again; for a pasted one it is the anchor whoever built it used, recovered</span>
+<span class="c">// from the levels themselves, which is the only way to get at it. Nothing else on the chart marks</span>
+<span class="c">// it, and the triggers sit 2.33 u apart with nothing between them, so on a wide name price spends</span>
+<span class="c">// the session in a gap. Not drawn under A+ setups: those carry four triggers of their own and no</span>
+<span class="c">// such gap. ladderU is the pasted ladder&#x27;s own u, T2 - T1 being exactly one u by construction.</span>
+float ladderCtr = not useSetups and bulls.size() &gt; 0 and bears.size() &gt; 0 ? (bulls.get(0) + bears.get(0)) / 2 : na
+float ladderU   = not useSetups and bulls.size() &gt; 2 ? bulls.get(2) - bulls.get(1) : na
 array&lt;float&gt; allLv = useSetups ? setupPx : bulls.copy()   // read-only below, so setupPx needs no copy
 if not useSetups
     allLv.concat(bears)
@@ -656,6 +666,8 @@ if barstate.islast and (tfScalp or tfSwing)
             lvBoxes.push(box.new(x1, bears.get(0) + e, x2, bears.get(0) - e, border_color = color.new(autoBearCol, 80), bgcolor = color.new(autoBearCol, 90)))
         drawLevels(bulls, isComputed ? autoBullCol : bullColor, &quot;▲&quot;, x1, x2, line.style_solid)
         drawLevels(bears, isComputed ? autoBearCol : bearColor, &quot;▼&quot;, x1, x2, line.style_solid)
+        if showCtr and not na(ladderCtr)
+            drawLevels(array.from(ladderCtr), ctrCol, &quot;○&quot;, x1, x2, line.style_dotted)
 <span class="c">    // Extras last and outside the if/else: they are additional to setups, pasted levels and the</span>
 <span class="c">    // computed ladder alike, never instead of any of them.</span>
     if tfScalp
@@ -1308,7 +1320,21 @@ if showDash and barstate.islast
     r += 1
     dRow(dash, r, &quot;next level down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(uNow) or uNow == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / uNow, &quot;#.##&quot;) + &quot; u&quot;)
     r += 1
-    dRow(dash, r, &quot;levels drawn&quot;, str.tostring(drawn.size()), color.new(color.white, 0), extBull.size() + extBear.size() &gt; 0 or swgBull.size() + swgBear.size() &gt; 0 ? str.tostring(extBull.size() + extBear.size()) + &quot; extra, &quot; + str.tostring(swgBull.size() + swgBear.size()) + &quot; swing&quot; : &quot;&quot;)
+<span class="c">    // The centre is reported but deliberately kept out of nearestLv above: price sits closer to it</span>
+<span class="c">    // than to anything else most of the day, and it would push the trigger - the line you act on -</span>
+<span class="c">    // out of the two rows that exist to name it. Its own distance is what says whether the ladder</span>
+<span class="c">    // still fits the day, so it gets a row rather than a place in that comparison.</span>
+    if not na(ladderCtr)
+        float ctrU = na(ladderU) ? uNow : ladderU
+        float cOff = na(ctrU) or ctrU == 0 ? na : (close - ladderCtr) / ctrU
+        dRow(dash, r, &quot;ladder centre&quot;, str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? &quot;&quot; : &quot;price &quot; + (cOff &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(cOff, &quot;#.##&quot;) + &quot; u off it&quot;)
+        r += 1
+
+    int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0
+    string dNote = extBull.size() + extBear.size() &gt; 0 or swgBull.size() + swgBear.size() &gt; 0 ? str.tostring(extBull.size() + extBear.size()) + &quot; extra, &quot; + str.tostring(swgBull.size() + swgBear.size()) + &quot; swing&quot; : &quot;&quot;
+    if nCtr &gt; 0
+        dNote := dNote == &quot;&quot; ? &quot;1 is the centre, not a level&quot; : dNote + &quot;, 1 centre&quot;
+    dRow(dash, r, &quot;levels drawn&quot;, str.tostring(drawn.size() + nCtr), color.new(color.white, 0), dNote)
     r += 1
 
 <span class="c">    // which setups have fired today, and how many of their targets are in</span>
