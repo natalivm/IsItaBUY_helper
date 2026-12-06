@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>834 lines</span><span>60.5 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>840 lines</span><span>61.3 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -159,6 +159,7 @@ tlTol   = input.float(0.10, &quot;Allow a breach of × ATR&quot;, minval = 0, st
 tlMaxD  = input.float(6.0, &quot;Ignore a line further than × ATR from price&quot;, minval = 1, step = 0.5, group = GRP_TL, tooltip = &quot;The validity rule alone is not enough, and this is why: a RISING line drawn above a market that has since pulled back can never be closed through, so it passes untouched and gets drawn miles overhead. On MU&#x27;s daily that line sat at 1235 against a close of 727 — eight ATR up, unbreakable, and worthless. A line price cannot reach within the swing is not resistance.\n\n6 ATR on a daily chart is roughly a month of range. Lower it if you want only lines in play now; raise it and the pathology above comes back.&quot;)
 tlTouch = input.float(0.30, &quot;A pivot touches within × ATR&quot;, minval = 0.05, step = 0.05, group = GRP_TL, tooltip = &quot;How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.&quot;)
 showCh  = input.bool(true, &quot;Close the channel (parallel, dotted)&quot;, group = GRP_TL, tooltip = &quot;Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.&quot;)
+chLineW = input.int(3, &quot;Parallel line width&quot;, minval = 1, maxval = 5, group = GRP_TL, tooltip = &quot;Thickness of the dotted channel parallel. It was 1 and faint, which on a busy chart read as a stray grid line. 3 makes the dots big enough to follow; the solid trendline it pairs with is 2.&quot;)
 markBrk = input.bool(true, &quot;Mark closes through a trendline&quot;, group = GRP_TL, tooltip = &quot;A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.&quot;)
 resCol  = input.color(#ef5350, &quot;Resistance&quot;, group = GRP_TL, inline = &quot;tc&quot;)
 supCol  = input.color(#26a69a, &quot;Support&quot;, group = GRP_TL, inline = &quot;tc&quot;)
@@ -563,9 +564,14 @@ if showHint and rgPx.size() &gt; 0 and not na(atrv)
             rgArm.set(i, 0.0)
             string arrow = dn ? &quot;▼ &quot; : &quot;▲ &quot;
             string txt   = arrow + str.tostring(tp, format.mintick) + &quot;  →  &quot; + trigTargets(tp, dn)
+<span class="c">            // On the chart the same text is stacked, a piece per line, so it is a price wide</span>
+<span class="c">            // rather than a sentence wide. On a fast chart price crosses a weekly trigger again</span>
+<span class="c">            // and again, and the one-line form ran each marker into the next until none could be</span>
+<span class="c">            // read. The dashboard keeps the one-line form.</span>
+            string stack = arrow + str.tostring(tp, format.mintick) + &quot;\n→ &quot; + str.replace_all(trigTargets(tp, dn), &quot; / &quot;, &quot;\n→ &quot;)
             lastSig  := txt
             lastSigB := bar_index
-            label.new(bar_index, dn ? low : high, txt,
+            label.new(bar_index, dn ? low : high, stack,
                  style     = dn ? label.style_label_up : label.style_label_down,
                  color     = NO_BG,
                  textcolor = dn ? resCol : supCol,
@@ -773,7 +779,7 @@ if barstate.islast
                     if d &gt; far
                         far := d
             if far &gt; 0
-                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 45), 1, line.style_dotted)
+                addLine(int(x1), y1 - far, xr, yr - far, color.new(resCol, 25), chLineW, line.style_dotted)
                 lvDrawn += 1
                 chWidth := far
 
@@ -793,7 +799,7 @@ if barstate.islast
                     if d &gt; far
                         far := d
             if far &gt; 0
-                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 45), 1, line.style_dotted)
+                addLine(int(x1), y1 + far, xr, yr + far, color.new(supCol, 25), chLineW, line.style_dotted)
                 lvDrawn += 1
                 if na(chWidth)
                     chWidth := far
@@ -933,7 +939,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>426 lines</span><span>25.9 KB</span></p>
+    <p class="meta"><span>README.md</span><span>430 lines</span><span>26.3 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -1020,7 +1026,8 @@ eight line slots came back empty, each because the only valid candidates were to
 
 ## The channel
 
-Each trendline&#x27;s parallel, offset to the furthest pivot on the other side, drawn dotted. A
+Each trendline&#x27;s parallel, offset to the furthest pivot on the other side, drawn dotted at
+`Parallel line width` (default **3**; it was 1 and faint enough to pass for a grid line). A
 descending trendline alone tells you where to sell; the channel tells you where that trade is
 finished. This is the half that usually gets left off a chart, and it is what the TSLA swing plan
 on file means by &quot;daily and weekly descending channel&quot;.
@@ -1183,7 +1190,10 @@ a separate document nobody opens mid-session.
 
 **On the chart**, triggers draw dashed and heavier than anything else, labelled with their
 consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
-carrying the same thing, with the full sentence on hover. On history this marks where each call
+carrying the same thing, with the full sentence on hover. That marker is stacked, one piece per
+line — `▼ 139.83`, then `→ 104.83`, then `→ 98.11` — so it is a price wide rather than a sentence
+wide: on a 15m chart price crosses a weekly trigger again and again, and the one-line form ran each
+marker into the next until none could be read. The dashboard&#x27;s `last signal` keeps the one line. On history this marks where each call
 would have fired — it is the report&#x27;s own sentence placed where its condition came true, not a
 prediction and not an entry.
 
@@ -1363,7 +1373,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 6467e5ea, 06 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 9db0ea57, 06 Dec 2026.</footer>
 </div>
 <script>
 {
