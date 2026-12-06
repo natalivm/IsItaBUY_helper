@@ -161,7 +161,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -356,6 +356,59 @@ check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
 check("139.83 draws once and names both ends of the target area",
       trig_targets(xrules, 139.83, True) == "104.83 / 98.11")
 
+def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collapse=None):
+    print("\n%s: level block" % tk)
+    ups, dns, sr, rules, bias = parse(plan, tk)
+    for v, st, tag in sr:
+        print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+    check("%d levels parsed" % len(want), len(sr) == len(want))
+    check("every price present, highest first", [v for v, _, _ in sr] == want)
+    check("every price has 2 decimals preserved",
+          all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in sr))
+    check("not one level was given a star rating", all(st == 0 for _, st, _ in sr))
+    check("every level kept its label", all(tag for _, _, tag in sr))
+    check("no ^%s one-line form leaked in" % tk, ups == [] and dns == [])
+    if absent:
+        check("not entered: %s" % ", ".join(str(a) for a in absent),
+              all(x not in absent for v, _, _ in sr for x in (v,))
+              and all(x not in absent for tp, _, tg, _ in rules for x in (tp, tg)))
+    print("\n%s: if-then rules" % tk)
+    for tp, dn, tg, note in rules:
+        print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+    check("%d rules parsed" % len(rules_want), len(rules) == len(rules_want))
+    check("every rule's note survives", all(n for _, _, _, n in rules))
+    for a, b, c in rules_want:
+        check("%s %s leads to %s" % ("<" if b else ">", a, c),
+              (a, b, c) in [(x, y, z) for x, y, z, _ in rules])
+    check("bias captured", bias.startswith(bias_start))
+    print("    bias: " + bias)
+    drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(rules) if first_trig(rules, i)]
+    check("%d rules draw as %d triggers" % (len(rules), drawn_n), len(drawn) == drawn_n)
+    if collapse:
+        px, dn, txt = collapse
+        check("%s draws once and names %s" % (px, txt), trig_targets(rules, px, dn) == txt)
+    return rules
+
+# --- GOOGL, added 6 Dec from two weekly charts and the commentary read over them ---
+# The charts print 363.23 and 181.70, the commentary's lower 180s. The yellow box on the first chart
+# (286.36, 287.61) is the tool's channel readout and the top-left box (294.42, 283.34, 285.39, 6.32)
+# its data for the last bar: neither is a level. 295.14 carries a call each way, and the call above
+# 335.55 names a zone in words.
+grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70],
+    [(295.14, True, 252.48), (295.14, False, 335.55), (252.48, True, 181.70), (335.55, False, "450s")],
+    4, "Sell signal since the week of October 19",
+    absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355))
+check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isinstance(tg, str)] == ["450s"])
+
+# --- AMZN, added 6 Dec from two weekly charts and the commentary read over them ---
+# 274.48 is the all-time high weekly close the commentary names without a number; public/bars/
+# agrees. 307.04 is printed on the second chart and not discussed. The transcript's 1184 and 30841
+# are 211.84 and 308.41, both printed on the charts.
+ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
+    [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41)],
+    2, "Tested the channel bottom a couple of weeks ago",
+    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
+
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
@@ -375,7 +428,8 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX", tks == ["TSLA", "MSFT", "META", "MU", "SPCX"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN"])
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)

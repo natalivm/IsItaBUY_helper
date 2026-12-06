@@ -126,7 +126,7 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU and SPCX as shipped.** On any other chart the
+**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL and AMZN as shipped.** On any other chart the
 script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
 dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
 moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
@@ -187,7 +187,7 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry five tickers:
+The defaults carry seven tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -196,11 +196,13 @@ The defaults carry five tickers:
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
 | SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
+| GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 
-The round trip of all five is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all seven is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 11,892 characters** with all five tickers, under a third of the 40,960-character
+**The default paste is 16,716 characters** with all seven tickers, about two fifths of the 40,960-character
 string limit in TradingView's Pine documentation.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
@@ -231,6 +233,21 @@ contain weekly buying; 98.11, the bottom of the 98.11 to 104.83 target three to 
 that, and the "upper 130s, low 140s" zone, so 149.83 is probably a slip. Both are entered as said,
 and 149.83's note names the other; delete that line if it is the slip. The H, L and delta box at
 the top left of the chart is the charting tool's readout for the last bar and is not entered.
+
+**GOOGL is Alphabet's class A share**, the ticker on both charts. A GOOG (class C) chart does not
+match it and stays blank; the two trade a little apart, so the levels would not carry across
+anyway. The commentary's "lower 180s" is the three-year trend line the second chart prints as
+181.70, so the call below 252.48 targets that number rather than the words. 363.23 is printed and
+not discussed. 295.14 carries a call each way, sell below it for 252.48 and a close above it for
+335.55, so it draws two trigger lines at one price. The call above 335.55 names a zone, the 450s,
+entered as the word. The transcript garbles two numbers, an early "1 to be 248" (most likely 252.48)
+and "3355" for 335.55, which is also said in full; neither adds a level.
+
+**AMZN's 274.48 is the all-time high weekly close**, which the commentary names only as "the high
+settlement price"; the chart prints it and `public/bars/AMZN_weekly.json` agrees (week of 3 Aug).
+307.04 is printed on the second chart and not discussed. The transcript's "1184" and "30841" are
+211.84 and 308.41, both printed. The readout boxes at the top left of every chart are the tool's
+data for the last bar, and GOOGL's yellow box is its channel readout; none of them is entered.
 
 ## Trade hints — the report's own if-then calls
 
