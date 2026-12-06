@@ -128,7 +128,7 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM and PLTR as shipped.** On any other chart the
+**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD as shipped.** On any other chart the
 script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
 dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
 moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
@@ -181,7 +181,7 @@ they always did; only the line across the chart is gone. On TSLA that keeps full
 `****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
 makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
 full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
-it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM and PLTR look exactly
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD look exactly
 as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
 lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
@@ -201,7 +201,7 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry nine tickers:
+The defaults carry twelve tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -214,12 +214,16 @@ The defaults carry nine tickers:
 | AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 | TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
 | PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 11, all unrated — no star panel came with them | 7 |
+| INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
+| AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
+| AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 
-The round trip of all nine is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all twelve is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 23,798 characters** with all nine tickers, under three fifths of the 40,960-character
-string limit in TradingView's Pine documentation.
+**The default paste is 33,231 characters** with all twelve tickers, about four fifths of the 40,960-character
+string limit in TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves
+room for two or three more before the notes have to get shorter or old blocks retire.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
 long-term support where the market can be bought, with no decimals and no matching print on the
@@ -291,6 +295,31 @@ rising channel bottom. Two things are entered as said and flagged:
 The close above 184.45 carries three calls (207.52 and 209.58 by the end of December, and the low 200s
 within two to three weeks), so its line reads `184.45 ▲ → 207.52 (by 31 Dec) / 209.58 (by 31 Dec) /
 low-200s (2–3 wk)`. The low 200s is a zone in words, kept as `low-200s`.
+
+**INTC's 84.75 comes from the chart, not the transcript.** The transcript reads "847838 subside
+Fibonacci"; the weekly chart prints `84.75 = 3/8`, so the level is 84.75, the 3/8 upside Fibonacci.
+The monthly chart adds 71.69 (the long-term rising channel top) and 41.76 (the former descending
+channel top); both charts print 139.57, the A-B+A 26-year wave count, which is not discussed. Two
+spoken numbers stay unsettled and are entered as said:
+
+- **"1690"**, the channel top that is the aggressive up pivot through December and well into
+  January, could be the monthly 71.69 or the weekly 60.90. Both are entered, so nothing is lost.
+- **"5818"**, the former channel bottom pushed through last week without a close above it, is
+  entered as 58.18. It is on neither chart, and the candles close last week at 58.51, above it.
+  Last week did trade through 60.90 and close back below it, which fits the sentence better.
+
+**AVGO's prints match the spoken prices once the decimals go back in.** 289.96 is the low of the
+week of 30 Mar and 251.88 the high of the week of 16 Dec 2024. The commentary ties 251.88 to "the
+settlement below this area a few months ago", underscored by a hold below 357.50; the call is put on
+357.50, the level it says to sell, which also carries the close above for the 394.16 to 404.37 area
+within a week, two at the most.
+
+**AMD's 382.61 is garbled four ways** (38261, 3D 261, 3261, 38.261) and printed on two charts as the
+rising channel bottom. 606.00 is the low of the week of the high (5 Oct), "the low of the high". 267.07
+is printed half under a yellow readout box; the candles have that week's high (27 Oct 2025) a cent
+higher, at 267.08, and the printed number is what is entered. The close above 633.46 "over the next
+month or so" is significantly bullish for Q1 but names no target, so it lives in the 633.46 note and
+the bias rather than as a call.
 
 ## Trade hints — the report's own if-then calls
 
@@ -401,6 +430,13 @@ How each call's words became a tag, so any can be corrected:
 | PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
 | PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
 | PLTR < 127.94 → 109.02 | within a couple of months | `@2m` |
+| INTC > 60.90 → 84.75 / 104.37 | three to five weeks would need more volatility; call it two to three months or sooner | `@2-3m` |
+| AVGO < 357.50 → 251.88 | in reach over the coming month or two | `@1-2m` |
+| AVGO > 357.50 → 394.16 / 404.37 | likely within another week, two at the most | `@2w` |
+| AVGO < 289.96 → 234.11 | within two to three weeks of closing below | `@2-3w` |
+| AMD > 382.61 → 514.29 | should test it over the next week or two | `@1-2w` |
+| AMD > 514.29 → 606.00 / 633.46 | the low 600s within about three to five weeks | `@3-5w` |
+| AMD < 382.61 → 267.07 | more price erosion within three to five weeks | `@3-5w` |
 
 The rest name no time and carry no tag. GOOGL's 450s is a zone in words, so it gets the time on its
 label and no box: there is no price to put one on.

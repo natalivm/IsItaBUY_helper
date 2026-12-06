@@ -200,7 +200,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -490,6 +490,52 @@ check("PLTR: each horizontal is the week's high or low the charts say it is",
 check("PLTR: closed below 147.94 three weeks ago and back above it the week after",
       _bar("2026-11-16", "c") < 147.94 < _bar("2026-11-23", "c"))
 
+# --- INTC, added 6 Dec from a monthly and a weekly chart and the commentary read over them ---
+# The weekly chart prints "84.75 = 3/8", which settles the transcript's 847838: 84.75, not 84.78.
+# 139.57 (the A-B+A wave count) and 71.69 are printed and not discussed by number. 58.18 is spoken
+# ("5818") and on neither chart. The top-left box (60.19, 57.68, 58.51, -4.55) is the tool's last bar.
+irules = ticker_section("INTC", [139.57, 104.37, 84.75, 71.69, 60.90, 58.18, 41.76],
+    [(60.90, False, 84.75), (60.90, False, 104.37), (60.90, True, 41.76)],
+    2, "Pushed through the former channel bottom last week",
+    absent=(84.78, 60.19, 57.68, 58.51, 4.55, 1690, 847838, 10437, 4176, 5818),
+    collapse=(60.90, False, "84.75 / 104.37 (2–3 mo)"))
+_ib = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'INTC_weekly.json'))
+_iw = _ib['t'].index("2026-11-30")
+check("INTC: last week traded through 60.90 and closed back below it",
+      _ib['h'][_iw] > 60.90 > _ib['c'][_iw])
+# Recorded rather than hidden: the commentary says last week did not close above 58.18, and the
+# candles close it at 58.51. The number is entered as said and its note says it is on neither chart.
+check("INTC: the 58.18 discrepancy is still what the notes describe (last close 58.51)",
+      _ib['c'][_iw] == 58.51)
+
+# --- AVGO, added 6 Dec from two weekly charts and the commentary read over them ---
+# Every spoken price is printed. The 251.88 call is put on 357.50, the hold below it that the
+# commentary says underscores it; 357.50 also carries the close above, so two lines at one price.
+arules = ticker_section("AVGO", [404.37, 394.16, 357.50, 289.96, 251.88, 234.11],
+    [(357.50, True, 251.88), (357.50, False, 394.16), (357.50, False, 404.37), (289.96, True, 234.11)],
+    3, "Closed below the channel bottom, now 404.37",
+    absent=(328.92, 312.80, 317.18, 26.90, 29.96, 394.404),
+    collapse=(357.50, False, "394.16 / 404.37 (≤2 wk)"))
+_ab = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AVGO_weekly.json'))
+check("AVGO: 289.96 is the low of the week of 30 Mar and 251.88 the high of the week of 16 Dec 2024",
+      _ab['l'][_ab['t'].index("2026-03-30")] == 289.96 and _ab['h'][_ab['t'].index("2024-12-16")] == 251.88)
+
+# --- AMD, added 6 Dec from three weekly charts and the commentary read over them ---
+# 382.61 is garbled four ways in the transcript and printed on the charts. The yellow boxes (379.00,
+# 382.61, 1.0541; 304.92) are the tool's channel readouts and the top-left box (466.00, 441.35, 451.14,
+# -39.29) its last bar. 267.07 is printed; the candles have that week's high a cent higher, at 267.08.
+mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07],
+    [(382.61, False, 514.29), (514.29, False, 606.00), (514.29, False, 633.46), (382.61, True, 267.07)],
+    3, "Tested the channel bottom a couple of weeks ago",
+    absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346),
+    collapse=(514.29, False, "606 / 633.46 (3–5 wk)"))
+_mb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AMD_weekly.json'))
+_mh = max(range(len(_mb['t'])), key=lambda i: _mb['h'][i])
+check("AMD: 606.00 is the low of the week that made the high (the low of the high)",
+      _mb['l'][_mh] == 606.00 and _mb['t'][_mh] == "2026-10-05")
+check("AMD: 267.07 sits a cent under the week of 27 Oct 2025's high, as the notes say",
+      _mb['h'][_mb['t'].index("2025-10-27")] == 267.08)
+
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
 # than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the
@@ -508,6 +554,9 @@ WINDOWS = {
     "TSM":   {(384.22, True, 318.48): "1–2 wk", (384.22, True, 290.82): "3–5 wk", (385.46, False): "1–2 mo"},
     "PLTR":  {(147.94, False): "1–2 mo", (184.45, False, 207.52): "by 31 Dec", (184.45, False, 209.58): "by 31 Dec",
               (184.45, False, "low-200s"): "2–3 wk", (147.94, True): "2–3 wk", (127.94, True): "≤2 mo"},
+    "INTC":  {(60.90, False): "2–3 mo"},
+    "AVGO":  {(357.50, True): "1–2 mo", (357.50, False): "≤2 wk", (289.96, True): "2–3 wk"},
+    "AMD":   {(382.61, False): "1–2 wk", (514.29, False): "3–5 wk", (382.61, True): "3–5 wk"},
 }
 ntag = 0
 for tk, want in WINDOWS.items():
@@ -523,7 +572,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("28 tags in the plan, each one entered on purpose", ntag == 28)
+check("38 tags in the plan, each one entered on purpose", ntag == 38)
 spcx = parse(plan, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -562,7 +611,7 @@ check("TSLA: 13 single-star minors become ticks",
 check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
 check("TSLA: the six unrated report levels are not made ticks",
       all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
-for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR"):
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
@@ -584,8 +633,8 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"])
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
