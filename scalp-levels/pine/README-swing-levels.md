@@ -151,15 +151,21 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry two tickers:
+The defaults carry three tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 6, all unrated — no star panel came with it | 4 |
 
-The round trip of both is checked by `tools/replay-swing-plan.py`, down to the star counts and the
-note text.
+The round trip of all three is checked by `tools/replay-swing-plan.py`, down to the star counts
+and the note text.
+
+**META's 327 is not entered.** The commentary names "327" as long-term support where the market
+can be bought, but no such price is printed on the chart, and the levels it does print near there
+are 358.61 and 384.33. It may be a mis-hearing, so it waits for confirmation rather than being
+drawn on a guess.
 
 ## Trade hints — the report's own if-then calls
 
@@ -187,6 +193,14 @@ trigger draws **once** and names every target it leads to (`448.98 ▼ → 428.4
 with each call's own sentence on its own line in the tooltip. The dashboard's next-up and next-down
 rows list them the same way. The replay checks the collapse loses nothing: four rules become two
 drawn triggers, and every one of the four targets is still named.
+
+**A zone for a target.** Sometimes a call names a zone and no price. META's commentary says a close
+above 679.60 points to the old structure "in the 780s, 810s", with the objective not yet mapped.
+That goes in as the words, `> 679.60 => 780s-810s`, and draws as `679.60 ▲ → 780s-810s`. Picking a
+number from inside the zone would put a level on the chart that nobody published, and dropping the
+call would lose it. Either is worse than a label in words. A word target must contain a digit, so a
+stray word after `=>` is still rejected rather than taken for a target. The zone draws no line of
+its own and never fires anything: only the trigger price does.
 
 Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
 Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
@@ -268,8 +282,10 @@ On a fast chart the count overstates the crowding: most of these span 231 to 557
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
 
-MSFT adds **11** — nine levels and two drawn triggers, the three calls on 448.98 collapsing into
-one line. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
+MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
+level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
+into one line. META adds **6** the same way: six levels, three of them (509.77, 640.70, 679.60) drawn
+as triggers, with the two calls on 509.77 sharing one line. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
 one sitting "right on top of" the other. That is the published reading rather than a duplicate, so
 both are drawn.
 

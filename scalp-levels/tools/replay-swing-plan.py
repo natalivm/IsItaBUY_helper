@@ -62,9 +62,15 @@ def parse(text, ticker):
                         continue
                     r2 = lead[ap+2:].lstrip(" ")
                     sp2 = r2.find(" ")
-                    try:
-                        tg = float(r2 if sp2 < 0 else r2[:sp2])
-                    except ValueError:
+                    tt = r2 if sp2 < 0 else r2[:sp2]
+                    # isPrice in the Pine: only digits and points make a price. Anything else
+                    # holding a digit is a zone in words ("780s-810s"), kept as written.
+                    has = any(c in DIGITS for c in tt)
+                    if has and all(c in "0123456789." for c in tt):
+                        tg = float(tt)
+                    elif has:
+                        tg = tt
+                    else:
                         continue
                     rules.append((tp, f1 == "<", tg, "" if sp2 < 0 else r2[sp2+1:].lstrip(" ")))
             else:
@@ -160,7 +166,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("MU", "SPY", "TSL", "TSLAA", "SUPPORT")
+leaks = [s for s in ("MU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -218,7 +224,8 @@ def first_trig(rules, i):
     return not any(rules[j][0] == rules[i][0] and rules[j][1] == rules[i][1]
                    for j in range(i))
 def trig_targets(rules, px, dn):
-    return " / ".join("%g" % tg for tp, d, tg, _ in rules if tp == px and d == dn)
+    return " / ".join(tg if isinstance(tg, str) else "%g" % tg
+                      for tp, d, tg, _ in rules if tp == px and d == dn)
 
 print("\ntrigger dedupe")
 drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(mrules) if first_trig(mrules, i)]
@@ -236,6 +243,46 @@ check("no target is lost in the collapse",
 # TSLA's five rules have five distinct triggers, so the helper must leave them alone.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
 check("TSLA's 5 rules still draw as 5 separate triggers", len(tdrawn) == 5)
+
+# --- META, added 6 Dec from a weekly chart and the commentary read over it ---
+# Like MSFT, no star panel came with it, so every level must come back unrated. Two things are
+# new here: two calls share the 509.77 trigger, and the call above 679.60 names a zone in words
+# ("780s-810s") rather than a price. The zone must survive as those exact words. Turned into a
+# number it would be a level nobody published; dropped, the call would vanish.
+print("\nMETA: level block")
+eups, edns, esr, erules, ebias = parse(plan, "META")
+for v, st, tag in esr:
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61]
+check("6 levels parsed", len(esr) == 6)
+check("all six prices present, in the order on the chart", [v for v, _, _ in esr] == META_WANT)
+check("every price has 2 decimals preserved",
+      all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
+check("not one level was given a star rating", all(st == 0 for _, st, _ in esr))
+check("every level kept its label", all(tag for _, _, tag in esr))
+check("327 was not entered, not being printed on the chart",
+      all(abs(v - 327) > 1 for v, _, _ in esr) and all(tp != 327 for tp, _, _, _ in erules))
+check("no ^META one-line form leaked in", eups == [] and edns == [])
+
+print("\nMETA: if-then rules")
+for tp, dn, tg, note in erules:
+    print("    %s %-7s =>  %-9s  %s" % ("<" if dn else ">", tp, tg, note[:54]))
+check("4 rules parsed", len(erules) == 4)
+check("2 down and 2 up", sum(1 for _, d, _, _ in erules if d) == 2)
+check("every rule's note survives", all(n for _, _, _, n in erules))
+for a, b, c in ((509.77, True, 384.33), (509.77, True, 358.61),
+                (640.70, False, 679.60), (679.60, False, "780s-810s")):
+    check("%s %s leads to %s" % ("<" if b else ">", a, c),
+          (a, b, c) in [(x, y, z) for x, y, z, _ in erules])
+check("the zone target is kept as the words, not a number",
+      [tg for _, _, tg, _ in erules if isinstance(tg, str)] == ["780s-810s"])
+check("bias captured", ebias.startswith("Congestive"))
+print("    bias: " + ebias)
+edrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(erules) if first_trig(erules, i)]
+check("4 META rules collapse to 3 drawn triggers", len(edrawn) == 3)
+check("509.77 draws once and names both targets",
+      trig_targets(erules, 509.77, True) == "384.33 / 358.61")
+check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
