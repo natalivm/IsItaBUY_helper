@@ -97,14 +97,30 @@ def check(label, cond):
 print("plan text as Pine sees it:\n  " + plan.replace("\n", "\n  ") + "\n")
 ups, dns, sr, rules, bias = parse(plan, "TSLA")
 
-# --- the ^TSLA swing plan, against the same line as it stands in scalp-levels.pine ---
+# --- the retired ^TSLA swing plan ---
+# Retired from THIS script on 6 Dec and archived. Two things must hold: it is gone from the paste
+# box, and not one of its 20 prices was lost in the process. scalp-levels.pine still carries the
+# live line and was deliberately not touched, so it is the reference the archive is checked against.
+ARCH = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'tsla_swing_plan_retired_dec06.txt'
 sl = open(PINE / 'scalp-levels.pine', encoding='utf-8').read()
 o = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', sl)
 want_up = [float(x) for x in o.group(1).replace(" ", "").strip(",").split(",") if x]
 want_dn = [float(x) for x in o.group(2).replace(" ", "").strip(",").split(",") if x]
-print("^TSLA swing plan")
-check("up side identical and in order to scalp-levels.pine (%d prices)" % len(want_up), ups == want_up)
-check("down side identical and in order (%d prices)" % len(want_dn), dns == want_dn)
+
+print("^TSLA swing plan (retired from this script)")
+check("gone from the Swing Levels paste box", ups == [] and dns == [])
+check("still live and unchanged in scalp-levels.pine (%d prices)" % (len(want_up)+len(want_dn)),
+      len(want_up) == 11 and len(want_dn) == 9)
+arch = open(ARCH, encoding='utf-8').read()
+a = re.search(r'\^TSLA: ([0-9, ]+)\|([0-9, ]+)', arch)
+check("the archive exists and holds a ^TSLA line", a is not None)
+if a:
+    arch_up = [float(x) for x in a.group(1).replace(" ", "").strip(",").split(",") if x]
+    arch_dn = [float(x) for x in a.group(2).replace(" ", "").strip(",").split(",") if x]
+    check("archive preserves all %d prices, in order, to the cent" % (len(want_up)+len(want_dn)),
+          arch_up == want_up and arch_dn == want_dn)
+    print("    archived: %s | %s" % (", ".join("%g" % v for v in arch_up),
+                                     ", ".join("%g" % v for v in arch_dn)))
 
 # --- the pasted support-and-resistance list ---
 print("\nTSLA: support-and-resistance block")

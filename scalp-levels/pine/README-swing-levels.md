@@ -96,7 +96,13 @@ is what collision actually depends on.
 
 ## Pasted levels
 
-Two formats, both gated to 4h and up — a hundred-point swing structure is noise on a 5m chart.
+Two formats. **Both draw on every timeframe by default**, because this script is read intraday as
+well as on the swing charts — the name is just a name. Scalp Levels gates the same paste at 4h to
+keep a hundred-point swing ladder off a 5m chart; that gate earned its place against a `^`swing
+plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a
+different animal: its own labels say *session containment* and *intra-day containment*, and the
+prices far from the open sit off-screen on a fast chart rather than cluttering it. `Show pasted
+levels from this timeframe up` restores the old behaviour at 240.
 
 **A published support-and-resistance list**, pasted as it comes. Open a block with the ticker and
 a colon on its own line, then one price per line with the author's stars and note:
@@ -116,8 +122,7 @@ pretend to be one. Side follows price — above is resistance, below is support 
 what makes a level one or the other. `Draw list levels of at least this many stars` thins a
 twenty-odd price list down to the ones the author marked as significant without removing anything.
 
-**A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here since
-everything in this script is a swing level.
+**A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
 
 Either way, pasted prices are drawn exactly as given: never rounded, reordered, clustered, merged
 with the computed levels, or dropped for sitting a long way from the rest. They are data, not
@@ -177,22 +182,44 @@ Twelve rows, answering where we are and what happens next either way.
 | channel width | in price and in ATR |
 | levels drawn | the crowding check, flagged past 20 |
 
+### Retiring a plan
+
+The `^TSLA` swing plan of Mon 30 Nov was retired from this script on 6 Dec, replaced by the Wicked
+Stocks framework. It was removed because it was the bulk of the crowding, not because it looked
+stale — the distinction matters, and the project rule is that a plan stays until it is replaced.
+
+The order is: **archive first, then remove, then say exactly what went.** All 20 prices are in
+`docs/tsla_swing_plan_retired_dec06.txt`, restorable by pasting one line back. The replay asserts
+the archive matches the still-live line in `scalp-levels.pine` to the cent, so the retirement
+cannot quietly lose a price.
+
+Scope was deliberately narrow: removed from **this script only**. It remains live and unchanged in
+`scalp-levels.pine`, which was not touched.
+
+| | before | after |
+|---|---|---|
+| horizontal lines on TSLA | 45 | 25 |
+| closest pair of drawn lines | 0.02 | 0.65 |
+
+The 0.65 is 428.14 against 428.79 — two different channel tops, not a duplicate. Everything that
+was genuinely stacked (354 on 354.02, 428 on 428.14, 360 on 359.86, 445 on 445.27) is gone.
+
 ### Two sources on one ticker
 
-TSLA currently carries the `^`swing plan, the published list, the report's extra levels and the
-triggers, which is **45 horizontal lines** — 20 of them the `^`swing plan alone. That is well over
-the ~20 the project notes call the readable limit, and it is the same pattern recorded for TSLA on
-1 Dec. Everything is kept because a swing plan stays until it is replaced; the dashboard's
-`levels drawn` row flags the count, and thinning it is the reader's call, not the script's.
-
-Two settings thin it without removing anything:
+With the `^`swing plan retired, TSLA carries the published list, the report's extra levels and the
+triggers — **25 horizontal lines**, at the edge of the ~20 the project notes call readable. The
+dashboard's `levels drawn` row flags the count. `srMinStars` thins it further without removing
+anything:
 
 | setting | lines drawn |
 |---|---|
-| as entered | 45 |
-| `srMinStars` 1 — hides the unrated report levels | 40 |
-| `srMinStars` 2 — panel drops to the `****` and `***` levels | 27 |
-| retiring the `^`swing plan, everything else as entered | 25 |
+| as entered | 25 |
+| `srMinStars` 1 — hides the unrated report levels | 20 |
+| `srMinStars` 2 — panel drops to the `****` and `***` levels | 7 |
+
+On a fast chart the count overstates the crowding: most of these span 231 to 557 and simply sit
+off-screen. What matters is how many land near the open, and after the retirement nothing is
+stacked.
 
 ### 428.14 against 428.79
 
