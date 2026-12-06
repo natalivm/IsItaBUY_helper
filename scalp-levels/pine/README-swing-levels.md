@@ -132,9 +132,21 @@ candidates, and they go through none of the ranking or distance filters above.
 `useAuto` in Scalp Levels, so a number the script worked out is never mixed in among published
 ones. Trendlines are exempt, since no published list contains one.
 
-The defaults are the TSLA swing plan carried in `scalp-levels.pine`, copied verbatim, and the
-Wicked Stocks weekly support-and-resistance list for TSLA dated Fri 4 Dec 2026. The round trip of
-both is checked by `tools/replay-swing-plan.py`, down to the star counts and the note text.
+**An unrated level is not a one-star level.** Where a source publishes prices without a star
+panel, they go in with a `-` marker and come back with zero stars, drawn at base weight. Inventing
+a rating is the same class of mistake as dropping a price, so the replay asserts that not one of
+them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
+unrated level at any setting above 0, which is why it defaults to 0.
+
+The defaults carry two tickers:
+
+| ticker | source | levels | triggers |
+|---|---|---|---|
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
+| MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
+
+The round trip of both is checked by `tools/replay-swing-plan.py`, down to the star counts and the
+note text.
 
 ## Trade hints — the report's own if-then calls
 
@@ -155,6 +167,14 @@ carrying the same thing, with the full sentence on hover. On history this marks 
 would have fired — it is the report's own sentence placed where its condition came true, not a
 prediction and not an entry.
 
+**One price, several calls.** MSFT's report hangs three separate calls off a close below 448.98
+— 428.40 on a Monday close, then 398.01 and 350.55 on a weekly close, one to three weeks out.
+Drawn literally that is three identical lines and three stacked arrows at one price. Instead the
+trigger draws **once** and names every target it leads to (`448.98 ▼ → 428.40 / 398.01 / 350.55`),
+with each call's own sentence on its own line in the tooltip. The dashboard's next-up and next-down
+rows list them the same way. The replay checks the collapse loses nothing: four rules become two
+drawn triggers, and every one of the four targets is still named.
+
 Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
 Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
 buries the one that mattered. Same idea as the re-arm on Scalp Levels' rejection warnings.
@@ -173,14 +193,28 @@ Twelve rows, answering where we are and what happens next either way.
 |---|---|
 | structure | up / down / range, from the HH-HL-LH-LL reading |
 | bias | the `bias` line from the paste, verbatim |
-| next trigger up | price, distance, and what it leads to |
-| next trigger down | the same, below |
+| next up | price, distance, and every target it leads to |
+| next down | the same, below |
 | last signal | which trigger last fired, and how many bars ago |
 | key pivots | the levels rated at or above `Key pivots: at least this many stars` |
-| last swing high / low | the most recent confirmed pivots |
-| resistance / support line | the trendline's value now and its distance in ATR |
-| channel width | in price and in ATR |
-| levels drawn | the crowding check, flagged past 20 |
+| swing high / swing low | the most recent confirmed pivots |
+| resistance / support | the trendline's value now and its distance in ATR |
+| channel | width, in price and in ATR |
+| drawn | the crowding check, flagged past 20 |
+
+### Making it readable
+
+Three settings, because the first two pull against each other and the right answer depends on the
+screen rather than on the script.
+
+`Text size` sets the dashboard (Tiny / Small / Normal / Large, default **Normal**) and
+`Chart label text size` sets the price labels, pivot tags and trigger arrows (default **Small**).
+Bigger text is wider text, so `Trim values to this many characters` (default **24**) is what keeps
+the table narrow: a value past the limit is cut with an ellipsis and the **whole** value is on the
+cell's hover, so trimming never costs information. Row labels are terse for the same reason.
+
+The two trendline break markers stay at `size.tiny`. `plotshape` takes a compile-time constant for
+its size, so an input cannot drive it — and they are triangles rather than text.
 
 ### Retiring a plan
 
@@ -220,6 +254,11 @@ anything:
 On a fast chart the count overstates the crowding: most of these span 231 to 557 and simply sit
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
+
+MSFT adds **11** — nine levels and two drawn triggers, the three calls on 448.98 collapsing into
+one line. Its closest pair is 451.13 and 448.98, 2.15 apart, which the source itself describes as
+one sitting "right on top of" the other. That is the published reading rather than a duplicate, so
+both are drawn.
 
 ### 428.14 against 428.79
 
@@ -261,6 +300,21 @@ also why `max_bars_back` is set to 500.
 Run `tools/replay-swing-plan.py` after touching `planText`: it unescapes the Pine string literal,
 re-implements the token loop, and checks the parsed prices against the same plan line as it stands
 in `scalp-levels.pine`, in order and to the cent.
+
+`tools/check-pine.py` runs the static checks on all three Pine files — the mistakes this project
+has actually made, each one a wasted round trip to the TradingView editor: unknown escapes,
+continuation lines indented on the 4-grid, unbalanced brackets, a non-const `table.new` position,
+a `table.cell` past the row count, and `for i = 0 to n - 1` without a size guard (it counts
+*backwards* when `n` is 0). The loop check walks out through the enclosing scopes, since the guard
+is usually at the top of the function rather than on the line above.
+
+It reports two findings in `scalp-levels.pine`, which was deliberately not touched. Neither is a
+compile error — Pine leaves an unknown escape's "meaning unchanged" rather than rejecting it, so
+these compile and then silently mean something other than what they look like:
+
+- line 71, `\u26a0` in a tooltip: renders as text, not as a warning sign.
+- line 149, `str.replace_all(levelsText, "\r", "")`: `\r` is not a Pine escape, so this strips no
+  carriage returns. It only matters for a paste carrying Windows line endings.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
 symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against

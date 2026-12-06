@@ -169,5 +169,63 @@ check("428.79 leads to 498.83", (428.79, False, 498.83) in [(a,b,c) for a,b,c,_ 
 check("bias captured", bias.startswith("Bearish"))
 print("    bias: " + bias)
 
+# --- MSFT, added 6 Dec from the Wicked Market Leaders weekly report ---
+# No star-rated panel was published with it, so every level must come back unrated (0 stars).
+# A level silently given a rating here would be an invented one, which is the same class of
+# failure as dropping a price.
+print("\nMSFT: level block")
+mups, mdns, msr, mrules, mbias = parse(plan, "MSFT")
+for v, st, tag in msr:
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+MSFT_WANT = [536.96, 495.90, 451.13, 448.98, 428.40, 398.01, 350.55, 349.67, 344.79]
+check("9 levels parsed", len(msr) == 9)
+check("all nine prices present, in the order published",
+      [v for v, _, _ in msr] == MSFT_WANT)
+check("every price has 2 decimals preserved",
+      all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in msr))
+check("not one level was given a star rating", all(st == 0 for _, st, _ in msr))
+check("every level kept its label", all(tag for _, _, tag in msr))
+check("no ^MSFT one-line form leaked in", mups == [] and mdns == [])
+
+print("\nMSFT: if-then rules")
+for tp, dn, tg, note in mrules:
+    print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
+check("4 rules parsed", len(mrules) == 4)
+check("3 down and 1 up", sum(1 for _, d, _, _ in mrules if d) == 3)
+check("every rule's note survives", all(n for _, _, _, n in mrules))
+for a, b, c in ((448.98, True, 428.40), (448.98, True, 398.01),
+                (448.98, True, 350.55), (495.90, False, 536.96)):
+    check("%s %s leads to %s" % ("<" if b else ">", a, c),
+          (a, b, c) in [(x, y, z) for x, y, z, _ in mrules])
+check("bias captured", mbias.startswith("Bottom picking"))
+print("    bias: " + mbias)
+
+# --- the trigger dedupe, replayed from the Pine helpers ---
+# isFirstTrig / trigTargets exist because MSFT's 448.98 carries three calls on three horizons.
+# Drawn naively that is three arrows stacked on one price; the helpers draw one and list the
+# targets. What must hold is that the collapse loses nothing -- every target still named.
+def first_trig(rules, i):
+    return not any(rules[j][0] == rules[i][0] and rules[j][1] == rules[i][1]
+                   for j in range(i))
+def trig_targets(rules, px, dn):
+    return " / ".join("%g" % tg for tp, d, tg, _ in rules if tp == px and d == dn)
+
+print("\ntrigger dedupe")
+drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(mrules) if first_trig(mrules, i)]
+for tp, dn in drawn:
+    print("    %s %-7s =>  %s" % ("<" if dn else ">", tp, trig_targets(mrules, tp, dn)))
+check("4 MSFT rules collapse to 2 drawn triggers", len(drawn) == 2)
+check("448.98 draws once, not three times",
+      sum(1 for tp, _ in drawn if tp == 448.98) == 1)
+check("its arrow lists all three targets",
+      trig_targets(mrules, 448.98, True) == "428.4 / 398.01 / 350.55")
+check("no target is lost in the collapse",
+      sorted(float(x) for tp, dn in drawn
+             for x in trig_targets(mrules, tp, dn).split(" / "))
+      == sorted(tg for _, _, tg, _ in mrules))
+# TSLA's five rules have five distinct triggers, so the helper must leave them alone.
+tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
+check("TSLA's 5 rules still draw as 5 separate triggers", len(tdrawn) == 5)
+
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
