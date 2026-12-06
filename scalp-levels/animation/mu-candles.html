@@ -52,6 +52,23 @@ button{font:500 .82rem/1 var(--fs);color:var(--fg);background:#311270;border:1px
 button:hover{border-color:var(--faint)}
 button:focus-visible{outline:2px solid var(--live);outline-offset:2px}
 button.primary{background:var(--live);color:#231000;border-color:var(--live);min-width:92px;font-weight:600}
+.symwrap{position:relative}
+.symbtn{background:none;border:0;padding:2px 5px;font:inherit;font-weight:600;font-size:1rem;
+  color:var(--fg);cursor:pointer;border-radius:5px;display:inline-flex;align-items:center;gap:7px}
+.symbtn:hover{background:rgba(255,255,255,.08)}
+.symbtn[aria-expanded="true"]{background:rgba(255,255,255,.12)}
+.symbtn::after{content:"";border:4px solid transparent;border-top-color:currentColor;
+  margin-top:4px;opacity:.55}
+.menu{position:absolute;top:calc(100% + 7px);left:0;z-index:30;min-width:238px;padding:4px;
+  background:#2b1066;border:1px solid var(--edge);border-radius:8px;
+  box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.menu button{display:flex;width:100%;gap:10px;align-items:baseline;border:0;border-radius:6px;
+  background:none;color:var(--fg);padding:8px 10px;text-align:left;cursor:pointer;font:inherit}
+.menu button:hover{background:rgba(255,255,255,.09)}
+.menu button[aria-selected="true"]{background:var(--live);color:#231000}
+.menu .tk{font-family:var(--fm);font-weight:600;font-size:.82rem;min-width:48px}
+.menu .co{font-size:.78rem;opacity:.72}
+.menu button[aria-selected="true"] .co{opacity:.88}
 .seg{display:flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0;padding:9px 10px;font-family:var(--fm);font-size:.76rem}
 .seg button+button{border-left:1px solid var(--edge)}
@@ -68,7 +85,11 @@ input[type=range]{flex:1 1 200px;min-width:130px;accent-color:var(--live)}
 <div class="wrap">
   <div class="term">
     <div class="topbar">
-      <span class="sym" id="nm">Micron Technology, Inc.</span>
+      <span class="symwrap">
+        <button class="symbtn" id="nm" aria-haspopup="listbox" aria-expanded="false"
+          >Micron Technology, Inc.</button>
+        <div class="menu" id="symMenu" role="listbox" aria-label="Symbol" hidden></div>
+      </span>
       <span class="tf" id="lTf">&middot; 5 &middot; NASDAQ</span>
       <span class="pill">Closed</span>
       <span class="tf">4 Dec 2026</span>
@@ -96,12 +117,6 @@ input[type=range]{flex:1 1 200px;min-width:130px;accent-color:var(--live)}
   </div>
 
   <div class="controls">
-    <div class="seg" role="group" aria-label="Symbol">
-      <button data-sym="MU" aria-pressed="true">MU</button>
-      <button data-sym="TSLA" aria-pressed="false">TSLA</button>
-      <button data-sym="PLTR" aria-pressed="false">PLTR</button>
-      <button data-sym="QQQ" aria-pressed="false">QQQ</button>
-    </div>
     <div class="seg" role="group" aria-label="Timeframe">
       <button data-grp="2" aria-pressed="false">2m</button>
       <button data-grp="5" aria-pressed="true">5m</button>
@@ -128,9 +143,9 @@ input[type=range]{flex:1 1 200px;min-width:130px;accent-color:var(--live)}
     <span>10 min at 1&times;</span>
   </div>
 
-  <p class="note">All 390 one-minute bars from Friday 4 Dec, replayed in order. Pick a
-    <b>symbol</b> — MU, TSLA, PLTR or QQQ — and a <b>timeframe</b>; the same minutes rebuild into
-    different candles. <b>RSI and the timeframe table are live</b> — RSI(14) is recomputed each
+  <p class="note">All 390 one-minute bars from Friday 4 Dec, replayed in order. Click the <b>company
+    name</b> above to switch symbol — MU, TSLA, PLTR or QQQ — and pick a <b>timeframe</b> below;
+    the same minutes rebuild into different candles. <b>RSI and the timeframe table are live</b> — RSI(14) is recomputed each
     step on each timeframe's own series, with the forming bar included, which is why the fast
     timeframes swing while 4H barely leaves 50.<br><br>
     The morning opening range is the <b>first 5-minute candle</b>, 09:30&ndash;09:35 — the shaded
@@ -219,8 +234,8 @@ function loadSym(sym){
   $('nm').textContent = d.name;
   $('lTf').innerHTML = '\u00b7 ' + GRP + ' \u00b7 ' + d.ex;
   $('lvSrc').textContent = d.lv.src;
-  document.querySelectorAll('.seg button[data-sym]').forEach(o =>
-    o.setAttribute('aria-pressed', String(o.dataset.sym === sym)));
+  document.querySelectorAll('#symMenu button[data-sym]').forEach(o =>
+    o.setAttribute('aria-selected', String(o.dataset.sym === sym)));
 }
 
 // Проходить по вже сформованих свічках і повертає те, що намалював би індикатор:
@@ -526,9 +541,22 @@ document.querySelectorAll('.seg button[data-spd]').forEach(b => b.onclick = () =
   speed = +b.dataset.spd; acc = 0;
   document.querySelectorAll('.seg button[data-spd]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
 });
-document.querySelectorAll('.seg button[data-sym]').forEach(b => b.onclick = () => {
-  pause(); loadSym(b.dataset.sym); setStep(0);
+const symMenu = $('symMenu'), symBtn = $('nm');
+symMenu.innerHTML = Object.keys(DATA).map(k =>
+  '<button role="option" data-sym="' + k + '"><span class="tk">' + k +
+  '</span><span class="co">' + DATA[k].name + '</span></button>').join('');
+function closeMenu(){ symMenu.hidden = true; symBtn.setAttribute('aria-expanded', 'false'); }
+symBtn.onclick = e => {
+  e.stopPropagation();
+  const opening = symMenu.hidden;
+  symMenu.hidden = !opening;
+  symBtn.setAttribute('aria-expanded', String(opening));
+};
+symMenu.onclick = e => e.stopPropagation();
+symMenu.querySelectorAll('button[data-sym]').forEach(b => b.onclick = () => {
+  closeMenu(); pause(); loadSym(b.dataset.sym); setStep(0); symBtn.focus();
 });
+addEventListener('click', closeMenu);
 document.querySelectorAll('.seg button[data-grp]').forEach(b => b.onclick = () => {
   GRP = +b.dataset.grp;
   document.querySelectorAll('.seg button[data-grp]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
@@ -536,7 +564,8 @@ document.querySelectorAll('.seg button[data-grp]').forEach(b => b.onclick = () =
   setStep(step);
 });
 addEventListener('keydown', e => {
-  if (e.key === ' '){ e.preventDefault(); $('play').click(); }
+  if (e.key === 'Escape'){ closeMenu(); return; }
+  if (e.key === ' '){ if (e.target === symBtn) return; e.preventDefault(); $('play').click(); }
   if (e.key === 'ArrowRight'){ pause(); setStep(step + 1); }
   if (e.key === 'ArrowLeft'){ pause(); setStep(step - 1); }
 });
