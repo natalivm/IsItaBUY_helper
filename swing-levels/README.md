@@ -111,6 +111,33 @@ of its own line. On TSLA's 1h chart that moves six of 27 labels, each by under a
 daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
 spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
 
+**Long labels wrap onto two or three lines.** A note on one line ran most of the way across the
+chart. Now a label longer than `Wrap labels at` (default **50** characters) breaks at the spaces
+between words, with the price leading the first line and the lines under it indented to start
+beneath the words:
+
+```
+104.83  The August low, the all-time low of the
+             short-lived stock. The objective, and the
+             top of the 98.11 to 104.83 area
+```
+
+A note that would need more than `Lines per label, at most` (default **3**) is given longer lines
+instead, so no word is ever dropped to keep a label short; the longest note in the plan (234
+characters) reads on three lines of about 80. Labels of 50 characters or fewer, which is every
+trigger label and the S, R and × tags, stay on one line. Set the width to 0 to put everything back
+on one line. Pine cannot measure text, so the indent counts a digit as two spaces and anything
+else as one, which is close to the chart font's proportions without being exact.
+
+The stack gives each label as many rows as it has lines, so a three-line label pushes the next one
+three rows down rather than one, and places the stack so labels sit as close to their own prices
+as the room allows (the least-squares fit, which for one-line labels is exactly the old centring
+on their average). The replay checks that the wrapping loses no word on any of the 110 labels the
+plan draws, that no stack prints a label over the next, and that with every label on one line the
+positions match the old stacking exactly. Wrapping does cost some distance on crowded charts: at a
+row of 1.2% of price the furthest label from its line goes from 0.7 rows to 2.3 on MU and from
+0.6 to 1.6 on MSFT, and stays put on TSLA, whose notes are mostly short.
+
 **The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
 22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
 which is what a chart opens on. That is a proxy: Pine cannot read the pane's height in pixels or

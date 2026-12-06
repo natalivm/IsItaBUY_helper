@@ -637,6 +637,152 @@ check("a target with no row of its own still gets one", "if not wTold.get(k)" in
 for w in ('"target hit"', '"target missed"', '"target"'):
     check("the label says %s" % w, w in wb)
 
+# --- long labels wrap onto two or three lines ---
+# wrapWords, wrapTag and the stacking in emitTags, mirrored. A long note on one line ran most of the
+# way across the chart (6 Dec). Now it breaks at the spaces into lines of about labWrap characters,
+# and one that would need more than labLines lines gets longer lines instead, so no word is lost.
+# The stack gives each label as many rows as it has lines, so a wrapped label cannot overlap the
+# next one; with every label on one line it must place them exactly where the old stacking did.
+print("\nlong labels wrap")
+mw = re.search(r'labWrap\s*=\s*input\.int\((\d+)', src)
+ml = re.search(r'labLines\s*=\s*input\.int\((\d+)', src)
+WRAP, LINES = (int(mw.group(1)) if mw else None), (int(ml.group(1)) if ml else None)
+check("labels wrap at 50 characters, three lines at most", (WRAP, LINES) == (50, 3))
+
+def wrap_words(ws, w):
+    out, cur = [], ""
+    for t in ws:
+        if cur == "":
+            cur = t
+        elif t != "" and len(cur) + 1 + len(t) > w:
+            out.append(cur)
+            cur = t
+        else:
+            cur += " " + t
+    if cur != "":
+        out.append(cur)
+    return out
+
+def wrap_tag(lead, body, w, max_l):
+    txt = lead + body
+    if not (w > 0 and len(txt) > w and body != ""):
+        return txt, 1
+    ws = body.split(" ")
+    wd = max(w - len(lead), 12)
+    ls, guard = wrap_words(ws, wd), 0
+    while len(ls) > max_l and guard < 60:
+        wd += 4
+        ls = wrap_words(ws, wd)
+        guard += 1
+    ind = "".join("  " if c in "0123456789" else " " for c in lead)
+    return lead + ("\n" + ind).join(ls), max(len(ls), 1)
+
+def stack(items, row):
+    """items: (price, lines). Returns (price, y, lines) top to bottom, as emitTags places them."""
+    order = sorted(range(len(items)), key=lambda i: -items[i][0])
+    gr = [[1, items[i][1], items[i][0] + items[i][1] * row / 2] for i in order]
+    merged = True
+    while merged:
+        merged = False
+        for g in range(len(gr) - 1):
+            A, B = gr[g], gr[g + 1]
+            if A[2] / A[0] - A[1] * row < B[2] / B[0]:
+                gr[g] = [A[0] + B[0], A[1] + B[1], A[2] + B[2] + B[0] * A[1] * row]
+                del gr[g + 1]
+                merged = True
+                break
+    out, k = [], 0
+    for n, H, S in gr:
+        y = S / n
+        for _ in range(n):
+            i = order[k]
+            h = items[i][1]
+            out.append((items[i][0], y - h * row / 2, h))
+            y -= h * row
+            k += 1
+    return out
+
+def stack_old(prices, row):
+    """The stacking before wrapping: one row per label, centred on the average of its prices."""
+    ps = sorted(prices, reverse=True)
+    gN, gS = [1] * len(ps), list(ps)
+    merged = True
+    while merged:
+        merged = False
+        for g in range(len(gN) - 1):
+            botA = gS[g] / gN[g] - (gN[g] - 1) * row / 2
+            topB = gS[g + 1] / gN[g + 1] + (gN[g + 1] - 1) * row / 2
+            if botA - topB < row:
+                gN[g] += gN[g + 1]; gS[g] += gS[g + 1]
+                del gN[g + 1], gS[g + 1]
+                merged = True
+                break
+    out = []
+    for n, S in zip(gN, gS):
+        top = S / n + (n - 1) * row / 2
+        out += [top - r * row for r in range(n)]
+    return out
+
+def chart_labels(tk):
+    """(price, lead, body) for every label the plan draws on tk, before any call has fired."""
+    _, _, lv, rr, _ = parse(plan, tk)
+    trig = {tp for tp, _, _, _ in rr}
+    out = []
+    for v, st, lab in lv:
+        if v not in trig:
+            out.append((v, "%.2f  " % v, ("*" * st) + ((" " if st else "") + lab if lab else "")))
+    seen = set()
+    for tp, dn, _, _ in rr:
+        if (tp, dn) not in seen:
+            seen.add((tp, dn))
+            out.append((tp, "%.2f  " % tp, ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
+    return out
+
+TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD")
+alltags, lost, toolong, shortwrapped, overlap, moved, same = 0, [], [], [], [], [], True
+for tk in TICKERS:
+    labs = chart_labels(tk)
+    wrapped = [(v, *wrap_tag(lead, body, WRAP, LINES)) for v, lead, body in labs]
+    for (v, lead, body), (_, txt, n) in zip(labs, wrapped):
+        alltags += 1
+        if txt.split() != (lead + body).split():
+            lost.append("%s %s" % (tk, v))
+        if n > LINES:
+            toolong.append("%s %s" % (tk, v))
+        if len(lead + body) <= WRAP and n != 1:
+            shortwrapped.append("%s %s" % (tk, v))
+    med = sorted(v for v, _, _ in labs)[len(labs) // 2]
+    for frac in (0.004, 0.012, 0.03):
+        row = med * frac
+        placed = stack([(v, n) for v, _, n in wrapped], row)
+        for a, b in zip(placed, placed[1:]):
+            if a[1] - a[2] * row / 2 < b[1] + b[2] * row / 2 - 1e-9 or not a[0] >= b[0]:
+                overlap.append("%s %s/%s" % (tk, a[0], b[0]))
+        one = stack([(v, 1) for v, _, _ in labs], row)
+        if any(abs(y - z) > 1e-9 for (_, y, _), z in zip(one, stack_old([v for v, _, _ in labs], row))):
+            same = False
+        if frac == 0.012:
+            drift = max(abs(y - v) / row for v, y, _ in placed)
+            drift1 = max(abs(y - v) / row for v, y, _ in one)
+            moved.append("%s %.1f→%.1f" % (tk, drift1, drift))
+    if tk == "SPCX":
+        print("    SPCX, as the labels now read:")
+        for v, txt, n in sorted(wrapped, key=lambda r: -r[0]):
+            print("      " + txt.replace("\n", "\n      "))
+
+check("all %d labels: not a word lost or changed by the wrapping" % alltags, not lost)
+check("no label takes more than %d lines" % LINES, not toolong)
+check("a label of %d characters or fewer stays on one line" % WRAP, not shortwrapped)
+_, t104, n104 = [w for w in [(v, *wrap_tag(l, b, WRAP, LINES)) for v, l, b in chart_labels("SPCX")] if w[0] == 104.83][0]
+check("SPCX 104.83 reads on three lines, none much past %d characters" % WRAP,
+      n104 == 3 and max(len(x.strip()) for x in t104.split("\n")) <= WRAP + 8)
+lead, body = "225.64  ", "a" * 30 + " " + " ".join(["word"] * 60)
+txt, n = wrap_tag(lead, body, WRAP, LINES)
+check("a note too long for three lines gets longer lines, not a fourth", n == 3 and txt.split() == (lead + body).split())
+check("a stack never prints a label over the next one, at three row heights", not overlap)
+check("with every label on one line the stack places them exactly as before", same)
+print("    furthest a label sits from its line, in rows (one line each → wrapped): " + ", ".join(moved))
+
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a

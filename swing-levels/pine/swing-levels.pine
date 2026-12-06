@@ -87,7 +87,9 @@ winFrom   = input.time(timestamp("30 Nov 2026 00:00 -0500"), "Start the clocks f
 hintRearm = input.float(0.75, "Re-arm a trigger after price moves away by × ATR", minval = 0, step = 0.25, group = GRP_HT, tooltip = "Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels' rejection warnings.")
 trigCol   = input.color(#ffb300, "Trigger", group = GRP_HT)
 
-labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack one row apart, and the row height follows this size.")
+labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.")
+labWrap  = input.int(50, "Wrap labels at (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.")
+labLines = input.int(3, "Lines per label, at most", minval = 1, maxval = 6, group = GRP_DB, tooltip = "A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.")
 
 showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD.\n\nThe dashboard's bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
 dashSize = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
@@ -615,15 +617,69 @@ addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =>
 // apart, and with the gap it used, almost every label on a busy chart was staggered.
 var array<float>  qPx  = array.new<float>()
 var array<color>  qCol = array.new<color>()
-var array<string> qTxt = array.new<string>()
+var array<string> qLead = array.new<string>()   // the price and the gap after it
+var array<string> qTxt  = array.new<string>()   // the words after that
 
 // The price is written here rather than by each caller, so every label leads with its number and
 // that number is always the price of its own line. That is what lets a label nudged off its line
 // still be matched to it.
 addTag(float y, string suffix, color c) =>
+    string body = lstrip(suffix)
     qPx.push(y)
     qCol.push(c)
-    qTxt.push(str.tostring(y, format.mintick) + suffix)
+    qLead.push(str.tostring(y, format.mintick) + str.substring(suffix, 0, str.length(suffix) - str.length(body)))
+    qTxt.push(body)
+
+// Breaks words into lines of at most w characters, at the spaces. A word longer than w gets a line
+// to itself rather than being cut. Splitting on one space keeps a double space as an empty word,
+// so the two-space gaps the labels use survive inside a line; at the start of a line they go.
+wrapWords(array<string> ws, int w) =>
+    array<string> out = array.new<string>()
+    string cur = ""
+    if ws.size() > 0
+        for i = 0 to ws.size() - 1
+            string t = ws.get(i)
+            if cur == ""
+                cur := t
+            else if t != "" and str.length(cur) + 1 + str.length(t) > w
+                out.push(cur)
+                cur := t
+            else
+                cur += " " + t
+    if cur != ""
+        out.push(cur)
+    out
+
+// A label's text wrapped to about w characters a line, and how many lines it takes. A long note
+// on one line ran most of the way across the chart. The price leads the first line and the lines
+// under it are indented to start beneath the words after it. Pine cannot measure text, so the
+// indent counts a digit as two spaces and anything else as one, which is close to the chart
+// font's proportions. A note that would need more than maxL lines at w is given longer lines
+// until it fits in maxL, so no word is ever dropped to keep a label short.
+wrapTag(string lead, string body, int w, int maxL) =>
+    string txt = lead + body
+    int    nl  = 1
+    if w > 0 and str.length(txt) > w and body != ""
+        array<string> ws = str.split(body, " ")
+        int           wd = math.max(w - str.length(lead), 12)
+        array<string> ls = wrapWords(ws, wd)
+        int guard = 0
+        while ls.size() > maxL and guard < 60
+            wd    += 4
+            ls    := wrapWords(ws, wd)
+            guard += 1
+        string ind = ""
+        int    LL  = str.length(lead)
+        if LL > 0
+            for i = 0 to LL - 1
+                ind += str.contains("0123456789", str.substring(lead, i, i + 1)) ? "  " : " "
+        nl  := ls.size()
+        txt := lead
+        if nl > 0
+            for i = 0 to nl - 1
+                txt += (i == 0 ? "" : "\n" + ind) + ls.get(i)
+        nl := math.max(nl, 1)
+    [txt, nl]
 
 emitTags(int x, float row) =>
     int nq = qPx.size()
@@ -641,44 +697,61 @@ emitTags(int x, float row) =>
                     int tmp = oq.get(i)
                     oq.set(i, oq.get(best))
                     oq.set(best, tmp)
-        // Labels that would overlap form a group, stacked one row apart and centred on the
-        // average of their prices. A group that grows into its neighbour absorbs it, and that
-        // repeats until no two groups touch, so a dense run of levels becomes one evenly spaced
-        // stack instead of labels printed over each other. Order never changes: a stack reads
-        // top to bottom in the same order as its lines, and each label sits within a row or so
-        // of its own line.
-        array<int>   gN = array.new<int>()     // labels in each group, in price order
-        array<float> gS = array.new<float>()   // sum of their prices
+        // Each label is wrapped first, because how many lines it takes is how much room it needs.
+        array<string> wt = array.new<string>()
+        array<int>    wh = array.new<int>()
         for i = 0 to nq - 1
+            [wtx, wln] = wrapTag(qLead.get(i), qTxt.get(i), labWrap, labLines)
+            wt.push(wtx)
+            wh.push(wln)
+        // Labels that would overlap form a group, stacked with each one taking as many rows as it
+        // has lines, and placed so the labels sit as close to their own prices as the stack
+        // allows: the least-squares fit, which for one-line labels is centring the stack on the
+        // average of their prices. A group that grows into its neighbour absorbs it, and that
+        // repeats until no two groups touch, so a dense run of levels becomes one stack instead
+        // of labels printed over each other. Order never changes: a stack reads top to bottom in
+        // the same order as its lines, and each label sits as near its own line as the room allows.
+        array<int>   gN = array.new<int>()     // labels in each group, in price order
+        array<int>   gH = array.new<int>()     // rows they take together
+        array<float> gS = array.new<float>()   // sum of each one's price plus its middle's depth below the top
+        for i = 0 to nq - 1
+            int h = wh.get(oq.get(i))
             gN.push(1)
-            gS.push(qPx.get(oq.get(i)))
+            gH.push(h)
+            gS.push(qPx.get(oq.get(i)) + h * row / 2)
         bool merged = true
         while merged
             merged := false
             int ng = gN.size()
             if ng > 1
                 for g = 0 to ng - 2
-                    float botA = gS.get(g) / gN.get(g) - (gN.get(g) - 1) * row / 2
-                    float topB = gS.get(g + 1) / gN.get(g + 1) + (gN.get(g + 1) - 1) * row / 2
-                    if botA - topB < row
+                    float botA = gS.get(g) / gN.get(g) - gH.get(g) * row
+                    float topB = gS.get(g + 1) / gN.get(g + 1)
+                    if botA < topB
+                        // The lower group's labels move down by the upper group's height.
+                        gS.set(g, gS.get(g) + gS.get(g + 1) + gN.get(g + 1) * gH.get(g) * row)
                         gN.set(g, gN.get(g) + gN.get(g + 1))
-                        gS.set(g, gS.get(g) + gS.get(g + 1))
+                        gH.set(g, gH.get(g) + gH.get(g + 1))
                         gN.remove(g + 1)
+                        gH.remove(g + 1)
                         gS.remove(g + 1)
                         merged := true
                         break
         int k = 0
         if gN.size() > 0
             for g = 0 to gN.size() - 1
-                int   n   = gN.get(g)
-                float top = gS.get(g) / n + (n - 1) * row / 2
+                int   n = gN.get(g)
+                float y = gS.get(g) / n     // the stack's top edge
                 if n > 0
                     for r = 0 to n - 1
                         int id = oq.get(k)
-                        dLabs.push(label.new(x, top - r * row, qTxt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize)))
+                        int h  = wh.get(id)
+                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left))
+                        y -= h * row
                         k += 1
     qPx.clear()
     qCol.clear()
+    qLead.clear()
     qTxt.clear()
 
 if barstate.islast
