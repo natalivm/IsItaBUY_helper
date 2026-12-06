@@ -131,13 +131,77 @@ The defaults are the TSLA swing plan carried in `scalp-levels.pine`, copied verb
 Wicked Stocks weekly support-and-resistance list for TSLA dated Fri 4 Dec 2026. The round trip of
 both is checked by `tools/replay-swing-plan.py`, down to the star counts and the note text.
 
+## Trade hints — the report's own if-then calls
+
+A daily report is mostly conditional: *close below this and expect that by Wednesday*. Each of
+those is a trigger, and they go in as one line each, inside a ticker block:
+
+    bias Bearish. Path of least resistance is down.
+    < 404.11 => 388.02  Close below today and 388.02 is likely Tuesday or Wednesday
+    > 432.42 => 453.40  1 percent violation threshold. Close above Tue or Wed, 453.40 by Friday
+
+`<` means a close below it fires; `>` means a close above. The text after the target is kept whole
+and becomes the arrow's tooltip, so the reasoning stays attached to the level instead of living in
+a separate document nobody opens mid-session.
+
+**On the chart**, triggers draw dashed and heavier than anything else, labelled with their
+consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
+carrying the same thing, with the full sentence on hover. On history this marks where each call
+would have fired — it is the report's own sentence placed where its condition came true, not a
+prediction and not an entry.
+
+Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
+Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
+buries the one that mattered. Same idea as the re-arm on Scalp Levels' rejection warnings.
+
+**Triggers are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing ladder
+is noise on a 5m chart. The triggers are the day-trading layer — 404.11 and 388.02 are inside a
+single day's range — so they draw everywhere. Where a trigger sits at exactly the same price as a
+level in a pasted list, only the trigger draws: it carries strictly more information, and two
+lines at one price is just a thicker line.
+
+## The dashboard
+
+Twelve rows, answering where we are and what happens next either way.
+
+| row | what it tells you |
+|---|---|
+| structure | up / down / range, from the HH-HL-LH-LL reading |
+| bias | the `bias` line from the paste, verbatim |
+| next trigger up | price, distance, and what it leads to |
+| next trigger down | the same, below |
+| last signal | which trigger last fired, and how many bars ago |
+| key pivots | the levels rated at or above `Key pivots: at least this many stars` |
+| last swing high / low | the most recent confirmed pivots |
+| resistance / support line | the trendline's value now and its distance in ATR |
+| channel width | in price and in ATR |
+| levels drawn | the crowding check, flagged past 20 |
+
 ### Two sources on one ticker
 
-TSLA currently carries both, which is **39 horizontal lines**, with eight pairs sitting within a
-point of each other — 354 against 354.02, 428 against 428.14, 360 against 359.86. That is over the
-~20 the project notes call the readable limit, and it is the same pattern recorded for TSLA on
-1 Dec. Both are kept because a swing plan stays until it is replaced; the dashboard's `levels
-drawn` row flags the count, and thinning it is the reader's call, not the script's.
+TSLA currently carries the `^`swing plan, the published list, the report's extra levels and the
+triggers, which is **45 horizontal lines** — 20 of them the `^`swing plan alone. That is well over
+the ~20 the project notes call the readable limit, and it is the same pattern recorded for TSLA on
+1 Dec. Everything is kept because a swing plan stays until it is replaced; the dashboard's
+`levels drawn` row flags the count, and thinning it is the reader's call, not the script's.
+
+Two settings thin it without removing anything:
+
+| setting | lines drawn |
+|---|---|
+| as entered | 45 |
+| `srMinStars` 1 — hides the unrated report levels | 40 |
+| `srMinStars` 2 — panel drops to the `****` and `***` levels | 27 |
+| retiring the `^`swing plan, everything else as entered | 25 |
+
+### 428.14 against 428.79
+
+Two numbers 0.65 apart, and they are not a duplicate: **428.14 is the daily rising channel top**
+and **428.79 the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at
+channel lines rather than horizontals, so those three advance as the channels do and the printed
+number is only today's value. 417.83 is a true horizontal. The replay asserts both 428s survive
+with their own ratings, because collapsing them into one is the one mistake that would quietly
+destroy the distinction.
 
 ## Breaks
 

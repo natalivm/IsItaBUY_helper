@@ -27,9 +27,10 @@ def parse_side(s):
     return out
 
 def parse(text, ticker):
-    """Mirrors the Pine loop: one-line ^TICKER: a|b form, and TICKER: blocks of 'price *** note'."""
+    """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules."""
     me, in_block = ticker.upper(), False
-    ups, dns, sr = [], [], []
+    ups, dns, sr, rules = [], [], [], []
+    bias = ""
     for ln in text.split("\n"):
         handled = False
         bare = ln.replace("^", "")
@@ -48,19 +49,44 @@ def parse(text, ticker):
             else:
                 in_block = (tk == me)
         if not handled and in_block:
-            sp = ln.find("*")
-            if sp > 0:
-                try:
-                    v = float(ln[:sp].replace(" ", ""))
-                except ValueError:
-                    continue
-                k, L, stars = sp, len(ln), ""
-                while k < L and ln[k] == "*":
-                    stars += "*"; k += 1
-                while k < L and ln[k] == " ":
-                    k += 1
-                sr.append((v, len(stars), (stars + (" " + ln[k:] if k < L else "")).strip()))
-    return ups, dns, sr
+            lead = ln.lstrip(" ")
+            f1 = lead[:1]
+            if lead.lower().startswith("bias "):
+                bias = lead[5:]
+            elif f1 in "<>":
+                ap = lead.find("=>")
+                if ap > 1:
+                    try:
+                        tp = float(lead[1:ap].replace(" ", ""))
+                    except ValueError:
+                        continue
+                    r2 = lead[ap+2:].lstrip(" ")
+                    sp2 = r2.find(" ")
+                    try:
+                        tg = float(r2 if sp2 < 0 else r2[:sp2])
+                    except ValueError:
+                        continue
+                    rules.append((tp, f1 == "<", tg, "" if sp2 < 0 else r2[sp2+1:].lstrip(" ")))
+            else:
+                sa, sb = ln.find("*"), ln.find("-")
+                sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
+                if sp > 0:
+                    try:
+                        v = float(ln[:sp].replace(" ", ""))
+                    except ValueError:
+                        continue
+                    k, L, stars = sp, len(ln), ""
+                    while k < L and ln[k] == "*":
+                        stars += "*"; k += 1
+                    st = len(stars)
+                    if st == 0:
+                        k += 1
+                    while k < L and ln[k] == " ":
+                        k += 1
+                    lab = ln[k:] if k < L else ""
+                    sr.append((v, st, lab))
+    return ups, dns, sr, rules, bias
+
 
 ok = True
 def check(label, cond):
@@ -69,7 +95,7 @@ def check(label, cond):
     ok = ok and cond
 
 print("plan text as Pine sees it:\n  " + plan.replace("\n", "\n  ") + "\n")
-ups, dns, sr = parse(plan, "TSLA")
+ups, dns, sr, rules, bias = parse(plan, "TSLA")
 
 # --- the ^TSLA swing plan, against the same line as it stands in scalp-levels.pine ---
 sl = open(PINE / 'scalp-levels.pine', encoding='utf-8').read()
@@ -83,26 +109,49 @@ check("down side identical and in order (%d prices)" % len(want_dn), dns == want
 # --- the pasted support-and-resistance list ---
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
-    print("    %8.2f  %-4s %s" % (v, "*" * st, tag[st:].strip()))
-check("19 levels parsed", len(sr) == 19)
-check("strictly descending, as printed", all(sr[i][0] > sr[i+1][0] for i in range(len(sr)-1)))
+    print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
+check("25 levels parsed (19 panel + 6 unrated from the report)", len(sr) == 25)
+panel = sr[:19]
+check("the 19 panel prices come first and descend, as printed",
+      all(panel[i][0] > panel[i+1][0] for i in range(18)))
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in sr))
 stars = {v: st for v, st, _ in sr}
 check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(417.83) == 4)
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
-check("the other 16 carry 1 star", sum(1 for _, st, _ in sr if st == 1) == 16)
+check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
+unrated = [v for v, st, _ in sr if st == 0]
+check("6 unrated levels, none given a star rating here",
+      unrated == [557.42, 498.83, 428.79, 352.71, 270.88, 231.16])
 check("453.40 and 417.83 match the lines drawn on the chart",
       453.40 in stars and 417.83 in stars)
 check("the label on 432.42 survives whole",
       any(t.endswith("(1% above 428.14)") for _, _, t in sr))
-check("428.79 was NOT silently merged into the list", 428.79 not in stars)
+# 428.14 is the DAILY channel top and 428.79 the WEEKLY one. They are two different lines that
+# happen to sit 0.65 apart, so the one thing that must never happen is them collapsing into one.
+check("428.14 and 428.79 both present, neither merged into the other",
+      428.14 in stars and 428.79 in stars and stars[428.14] == 4 and stars[428.79] == 0)
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("MU", "SPY", "TSL", "TSLAA", "SUPPORT") if any(parse(plan, s))]
+leaks = [s for s in ("MU", "SPY", "TSL", "TSLAA", "SUPPORT")
+         if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
+
+print("\nif-then rules")
+for tp, dn, tg, note in rules:
+    print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:58]))
+check("5 rules parsed", len(rules) == 5)
+check("3 down and 2 up", sum(1 for _, d, _, _ in rules if d) == 3)
+check("every rule's note survives", all(n for _, _, _, n in rules))
+check("404.11 leads to 388.02", (404.11, True, 388.02) in [(a,b,c) for a,b,c,_ in rules])
+check("388.02 leads to 350.13", (388.02, True, 350.13) in [(a,b,c) for a,b,c,_ in rules])
+check("350.13 leads to 270.88", (350.13, True, 270.88) in [(a,b,c) for a,b,c,_ in rules])
+check("432.42 leads to 453.40", (432.42, False, 453.40) in [(a,b,c) for a,b,c,_ in rules])
+check("428.79 leads to 498.83", (428.79, False, 498.83) in [(a,b,c) for a,b,c,_ in rules])
+check("bias captured", bias.startswith("Bearish"))
+print("    bias: " + bias)
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
