@@ -89,3 +89,10 @@ The whole of that block, verbatim:
  reset means a full one. Its 20 prices are in the archive named above and again in
  docs/tsla_swing_plan_retired_dec06.txt, restorable by pasting the one line back. No swing
  line is left anywhere in this script now, and none in Swing Levels either.)
+
+==============================================================================
+Removed later on Mon 7 Dec, when MU's published GOAT ladder was entered: MU's computed
+pre-market ladder, which published levels supersede. Its eight prices, verbatim:
+~MU: 697.13, 709.00, 719.41, 738.25 | 672.87, 657.15, 646.74, 613.63
+Nothing else was removed. AMD and GOOGL keep their computed ladders; their published
+levels went on +extra lines beside them.
