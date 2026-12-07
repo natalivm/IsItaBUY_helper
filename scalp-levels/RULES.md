@@ -17,9 +17,18 @@ This is enforced in `scalp-levels.pine`:
 
 ## Verifying a levels edit
 
-After changing `levelsText`, re-run the parser replay in the scratchpad before reporting done:
-it unescapes the Pine string literal and re-implements the token loop, so it catches a mis-parse
-that would silently drop a ticker's setups.
+After changing `levelsText`, re-run the parser replay before reporting done — it lives in the
+repo now, as `tools/verify.py`, run with `SCALP_PINE=pine/scalp-levels.pine`. It unescapes the
+Pine string literal and re-implements the token loop, so it catches a mis-parse that would
+silently drop a ticker's setups.
+
+**It catches the opposite too, and that one is easy to walk into.** The parser reads *rejection*,
+*breakdown*, *breakout* and *bounce* as setup keywords wherever they appear — the prose inside a
+`(...)` note included. On 7 Dec a note explaining why SPY had been moved to a computed ladder
+named all four beside their prices, and the replay showed SPY's old numbers hanging off TSLA as
+six phantom setups. Write a note about a ticker's setups without using those four words; say
+"triggers and targets", or "the up side" and "the down side". The lint names the line and the
+word, so a FAIL here is almost always this.
 
 ## Don't flag far-out rungs
 

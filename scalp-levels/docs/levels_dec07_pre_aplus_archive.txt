@@ -96,3 +96,19 @@ pre-market ladder, which published levels supersede. Its eight prices, verbatim:
 ~MU: 697.13, 709.00, 719.41, 738.25 | 672.87, 657.15, 646.74, 613.63
 Nothing else was removed. AMD and GOOGL keep their computed ladders; their published
 levels went on +extra lines beside them.
+
+==============================================================================
+Removed later on Mon 7 Dec at the owner's request: SPY's whole A+ Scalp Setups block for
+Mon Dec 7, so that SPY falls back to a computed ladder. Sixteen prices, verbatim, restorable
+by pasting this block back above the TSLA one:
+------------------------------------------------------------------------------
+SPY
+❌ Rejection 732.78 🔻 729.03, 726.77, 724.98
+🔻 Breakdown 724.33 🔻 708.37, 706.43, 695.45
+🔼 Breakout 729.03 🔼 732.78, 734.72, 739.66 ⚠️ counter-trend
+🔄 Bounce 724.64 🔼 727.59, 729.85, 736.15
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+------------------------------------------------------------------------------
+Nothing else was removed. TSLA, NVDA and QQQ keep their A+ setups.
