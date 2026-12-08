@@ -260,11 +260,27 @@ The defaults carry fourteen tickers:
 The round trip of all fourteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 39,241 characters** with all fourteen tickers (39,668 as the source writes it,
-each line break two characters), 97% of the 40,960-character string limit in TradingView's Pine
-documentation. AKAM took about 3,000, so **there is no room for another ticker as written**: the
-next one needs the notes shortened or an old block retired first. The replay fails if the
-paste reaches the limit counted either way.
+**The default paste is 36,470 characters** with all fourteen tickers (36,897 as the source writes it,
+each line break two characters, and 37,215 UTF-8 bytes), 90% of the 40,960-character string limit
+in TradingView's Pine documentation. It was 39,241 (97%) before the notes were shortened on 8 Dec,
+which freed about 2,800, so there is room for one more ticker the size of AKAM's block (about
+3,000). The replay fails if the paste reaches the limit counted any of the three ways.
+
+**Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
+labels are untouched. Only the words around them are shortened:
+
+| symbol | means |
+|---|---|
+| `▲ 141.87` / `▼ 238.79` | a close above / below it; `Daily ▲`, `wkly ▼`, `mthly ▲` name the timeframe of the close |
+| `> 495.90` / `< 538.38` | trading above / below it, not a close |
+| `99.25–101.04`, `3–5 wk`, `1–2 mo` | a range of prices or of time |
+| `→` | leads to, from one price to another |
+| `~2 wk`, `6¢`, `47%`, `5.5×` | about, cents, percent, times |
+| `wk`, `mo`, `wkly`, `mthly`, `avg`, `ATH`, `HH/HL`, `w/`, `w/o`, `&` | the words they stand for |
+
+`▲` and `▼` stand only before a price or "the", so a close that names no level stays in words. A
+number word right after a comparison stays a word ("the close below three weeks ago"), and a
+comment line that would then begin with a digit, `<`, `>`, `▲` or `▼` keeps its original wording.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
 long-term support where the market can be bought, with no decimals and no matching print on the

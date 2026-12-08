@@ -13,7 +13,9 @@ src = open(PINE / 'swing-levels.pine', encoding='utf-8').read()
 
 m = re.search(r'planText\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"', src)
 assert m, "could not find the planText default"
-plan = m.group(1).encode().decode('unicode_escape')
+# Non-ASCII notes (arrows, dashes) are escaped first so unicode_escape reads them as characters,
+# not as the UTF-8 bytes it would otherwise take for Latin-1.
+plan = m.group(1).encode('latin-1', 'backslashreplace').decode('unicode_escape')
 
 DIGITS = set("0123456789")
 
@@ -345,7 +347,7 @@ check("487.89 (cursor readout, not in the commentary) was not entered",
       all(round(v) != 488 for v, _, _ in usr)
       and all(round(x) != 488 for tp, _, tg, _ in urules for x in (tp, tg)))
 check("725 entered as said, its note saying it is from memory and not exact",
-      [st for v, st, tag in usr if v == 725 and "725 and change" in tag] == [0])
+      [st for v, st, tag in usr if v == 725 and "725 & change" in tag] == [0])
 check("no ^MU one-line form leaked in", uups == [] and udns == [])
 
 print("\nMU: if-then rules")
@@ -396,7 +398,7 @@ for a, b, c in ((165.15, True, 104.83), (139.83, True, 104.83),
                 (139.83, True, 98.11), (141.87, False, 180.97)):
     check("%s %s leads to %s" % ("<" if b else ">", a, c),
           (a, b, c) in [(x, y, z) for x, y, z, _ in xrules])
-check("bias captured", xbias.startswith("Sell signal since the week of October 26"))
+check("bias captured", xbias.startswith("Sell signal since the week of Oct 26"))
 print("    bias: " + xbias)
 xdrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(xrules) if first_trig(xrules, i)]
 check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
@@ -443,7 +445,7 @@ def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collaps
 # 335.55 names a zone in words.
 grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70],
     [(295.14, True, 252.48), (295.14, False, 335.55), (252.48, True, 181.70), (335.55, False, "450s")],
-    4, "Sell signal since the week of October 19",
+    4, "Sell signal since the week of Oct 19",
     absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355))
 check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isinstance(tg, str)] == ["450s"])
 
@@ -453,7 +455,7 @@ check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isin
 # are 211.84 and 308.41, both printed on the charts.
 ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
     [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41)],
-    2, "Tested the channel bottom a couple of weeks ago",
+    2, "Tested the channel bottom ~2 wk ago",
     absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
 
 # --- TSM, added 6 Dec from two weekly charts and the commentary read over them ---
@@ -473,7 +475,7 @@ trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44],
 prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 126.23, 109.02, 66.12, 63.40],
     [(147.94, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (184.45, False, "low-200s"),
      (147.94, True, 128.87), (147.94, True, 126.23), (147.94, True, 109.02)],
-    3, "Held inside 167.13 to 184.45",
+    3, "Held inside 167.13–184.45",
     absent=(184.39, 176.82, 177.92, 3.85, 209.05, 127.94),
     collapse=(184.45, False, "207.52 / 209.58 (by 31 Dec) / low-200s (2–3 wk)"))
 # 127.94 was said once and read as a slip for 147.94 on 6 Dec, on request: the same sentence sets up
@@ -530,7 +532,7 @@ check("AVGO: 289.96 is the low of the week of 30 Mar and 251.88 the high of the 
 # -39.29) its last bar. 267.07 is printed; the candles have that week's high a cent higher, at 267.08.
 mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07],
     [(382.61, False, 514.29), (514.29, False, 606.00), (514.29, False, 633.46), (382.61, True, 267.07)],
-    3, "Tested the channel bottom a couple of weeks ago",
+    3, "Tested the channel bottom ~2 wk ago",
     absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346),
     collapse=(514.29, False, "606 / 633.46 (3–5 wk)"))
 _mb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AMD_weekly.json'))
@@ -545,8 +547,13 @@ check("AMD: 267.07 sits a cent under the week of 27 Oct 2025's high, as the note
 # characters) and as the string holds it, so whichever way the compiler counts, the default fits.
 _pm = re.search(r'planText\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"', src)
 _praw = _pm.group(1) if _pm else ""
-print("\npaste size: %d characters as written, %d as held" % (len(_praw), len(plan)))
+# The notes carry arrows and dashes, each one character but three UTF-8 bytes, so the byte count is
+# checked too in case the limit is ever applied to bytes.
+_pbytes = len(_praw.encode('utf-8'))
+print("\npaste size: %d characters as written, %d as held, %d UTF-8 bytes as written"
+      % (len(_praw), len(plan), _pbytes))
 check("the default paste is under 40,960 characters both ways", 0 < len(plan) <= len(_praw) < 40960)
+check("and under 40,960 even counted in UTF-8 bytes", _pbytes < 40960)
 
 # --- SNDK, added 8 Dec from the user's daily chart of 4 Dec ---
 # Eight levels are the user's, entered as given. 106.48, 78.25 and 67.02 were read off the volume and
@@ -558,7 +565,7 @@ SNDK_VOL = (106.48, 78.25, 67.02)
 snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 106.48, 101.04, 100.44, 99.25, 91.10, 88.22, 78.25, 67.02],
     [(101.04, False, 110.28), (110.28, False, 121.02), (121.02, False, 126.99), (99.25, True, 88.22),
      (88.22, True, 78.25), (78.25, True, 67.02)],
-    6, "Back under the 99.25 to 101.04 pivot zone",
+    6, "Back under the 99.25–101.04 pivot zone",
     absent=(77.0, 78.0, 77.95, 66.62, 126.38, 121.00, 100.50, 88.28, 72.0, 81.0))
 _, _, _snl, _, _ = parse(plan, "SNDK")
 check("SNDK: the three volume levels, and only they, say they were added from the volume",
@@ -586,7 +593,7 @@ check("SNDK: 78.25 is the 20 Nov low, the candle price at the volume point of co
 AKAM_PLAN = (124.97, 113.61, 102.25)
 akrules = ticker_section("AKAM", [147.71, 131.08, 128.46, 124.97, 113.61, 108.84, 104.07, 102.25, 100.77, 93.53],
     [(113.61, False, 124.97), (124.97, False, 131.08), (131.08, False, 147.71), (102.25, True, 93.53)],
-    4, "Up 47 percent from the 77.37 low",
+    4, "Up 47% from the 77.37 low",
     absent=(136.33, 147.69, 103.95, 110.66, 113.62, 113.94, 125.23, 77.37))
 _, _, _akl, _, _ = parse(plan, "AKAM")
 check("AKAM: the plan's three prices, and only they, say they are from the plan",
