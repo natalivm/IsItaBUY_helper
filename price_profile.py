@@ -242,7 +242,7 @@ def shelter_stop(bars, timeframe, entry, direction, upto, weight='volume'):
     return min(over) if over else None
 
 
-def write_stops(apply=False, verbose=True):
+def write_stops(apply=False, verbose=True, restamp=False):
     """Record `profileStop` on every confirmed setup that does not have one.
 
     Write-once, like `breakInvalidation`, though for a different reason: that one
@@ -253,10 +253,10 @@ def write_stops(apply=False, verbose=True):
     inheriting the old setup's, which is the mistake META's redraw made with
     `breakInvalidation`.
 
-    **Stops written before Dec 8 were counted by time and keep that number.** From
-    then on the profile weighs volume, so a new stop is a volume stop and an old
-    one is not rewritten. Recomputed on the same candles, volume moves 195 of the
-    273 stops both methods can place, by a median 5.0% of entry, about as often
+    **Every stop is a volume stop since Dec 8**, when the stored ones, counted by
+    time until then, were restamped once (`restamp` below). Recomputed on the
+    same candles, volume moved 195 of the 273 stops both methods can place, by a
+    median 5.0% of entry, about as often
     wider (96) as tighter (99); median risk 14.3% of entry counting time, 13.5% by
     volume. As shelter the two are a wash: price has already traded through 66 of
     298 time stops and 71 of 308 volume ones, and where they differ the tighter of
@@ -271,19 +271,30 @@ def write_stops(apply=False, verbose=True):
     ledger still shows as live, price had already traded through the frozen stop
     on 141 of 319 and through this one on 50 of 230.
 
+    **`restamp` rewrites the stored ones** — every confirmed or retest setup, by
+    the profile as it is now, removing a stop the profile can no longer place. It
+    is for a change of method, not a routine pass: write-once is what makes the
+    field mean anything, and the one time it ran was Dec 8, moving every stop
+    from time to volume so that the field means one thing across the ledger. It
+    acts only where the candles carry volume, and leaves a stop alone otherwise.
+
     No economic filter — not MIN_RR, not a distance cap. The field states where
     agreed price is, which is a fact about the chart; whether that makes a trade
     worth taking is a separate question and not this function's to answer.
     """
     with open(pw.WATCHLIST_FILE) as fh:
         text = fh.read()
-    edits, done, skipped = [], [], []
+    edits, done, skipped, moved, dropped = [], [], [], [], []
     for e in pw.parse_watchlist(text):
         main = {k: v[2] for k, v in e['fields'].items()}
         for label, s, pos in pw._setups(e):
             pattern = s.get('pattern') or main.get('pattern') or ''
             name = f"{main['ticker']} ({label}, {pattern})"
-            if s.get('stage') != 'confirmed' or s.get('profileStop') is not None:
+            had = s.get('profileStop')
+            if restamp:
+                if s.get('stage') not in ('confirmed', 'retest'):
+                    continue
+            elif s.get('stage') != 'confirmed' or had is not None:
                 continue
             entry, dirn = s.get('confirm'), s.get('direction')
             tf = s.get('timeframe') or main.get('timeframe') or 'daily'
@@ -299,20 +310,40 @@ def write_stops(apply=False, verbose=True):
             if i == 0:
                 skipped.append((name, 'the break is the first candle on file'))
                 continue
+            if restamp and not bars.get('v'):
+                skipped.append((name, 'no volume in the candles'))
+                continue
             at = shelter_stop(bars, tf, entry, dirn, bars['t'][i - 1])
             if at is None:
-                skipped.append((name, 'no agreed price beyond the entry in the window'))
+                if had is not None:
+                    # Take ", profileStop: x" out from the comma before it.
+                    a, b = pos['profileStop'][:2]
+                    edits.append((text.rfind(',', 0, a), b, ''))
+                    dropped.append((name, entry, had))
+                else:
+                    skipped.append((name, 'no agreed price beyond the entry in the window'))
                 continue
             at = pw._fmt_price(at)
+            if had is not None:
+                if float(at) != had:
+                    a, b = pos['profileStop'][:2]
+                    edits.append((a, b, at))
+                    moved.append((name, entry, had, float(at)))
+                continue
             b = pos[anchor][1]
             edits.append((b, b, f", profileStop: {at}"))
             done.append((name, entry, float(at), abs(float(at) - entry) / entry * 100))
     if verbose:
         for name, entry, at, risk in done:
             print(f"SHELTER  {name}: entry {entry}, stop {at} ({risk:.1f}%)")
+        for name, entry, was, at in moved:
+            print(f"MOVED    {name}: entry {entry}, stop {was} -> {at}")
+        for name, entry, was in dropped:
+            print(f"DROPPED  {name}: entry {entry}, stop {was} (no agreed price beyond the entry)")
         for name, why in skipped:
             print(f"SKIP     {name}: {why}")
-        print(f"\n{len(done)} shelter stop(s) recorded, {len(skipped)} skipped.")
+        print(f"\n{len(done)} shelter stop(s) recorded, {len(skipped)} skipped."
+              + (f" {len(moved)} moved, {len(dropped)} dropped." if restamp else ""))
     if apply and edits:
         for a, b, v in sorted(edits, key=lambda x: x[0], reverse=True):
             text = text[:a] + v + text[b:]
@@ -327,6 +358,8 @@ if __name__ == '__main__':
     ap.add_argument('ticker', nargs='?', help='omit with --stops')
     ap.add_argument('--stops', action='store_true',
                     help='record profileStop on confirmed setups in the ledger')
+    ap.add_argument('--restamp', action='store_true',
+                    help='with --stops: rewrite the stored ones too (a change of method only)')
     ap.add_argument('--apply', action='store_true', help='write them (default is a dry run)')
     ap.add_argument('--timeframe', default='daily', choices=('daily', 'weekly', 'monthly'))
     ap.add_argument('--since', help='first candle date to include (YYYY-MM-DD)')
@@ -343,7 +376,7 @@ if __name__ == '__main__':
         y = today.year + (m - 1) // 12
         since = today.replace(year=y, month=(m - 1) % 12 + 1, day=1).isoformat()
     if args.stops:
-        write_stops(apply=args.apply)
+        write_stops(apply=args.apply, restamp=args.restamp)
     elif args.ticker:
         report(args.ticker, args.timeframe, since, args.until, args.rows,
                weight='time' if args.time else 'volume')

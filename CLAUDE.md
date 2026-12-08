@@ -463,10 +463,13 @@ the 273 both methods can place, by a median 5.0% of entry, as often wider (96) a
 through 66 of 298 time stops against 71 of 308 volume ones: a wash, the tighter of a pair
 being the one touched more whichever method drew it. The case for volume is what the level
 claims — where shares changed hands, which is what a stop sheltering behind holders means —
-not a measured gain. **Stored stops were not rewritten** (`write_stops` is write-once), so
-stops recorded before Dec 8 are time stops and later ones volume stops. Rewriting all of
-them would take 7 of the 17 setups off the 💀 list and put 8 on, take the reward:risk list
-from 47 to 40, and move the slots on 37 rows.
+not a measured gain. **The stored stops were restamped once, on Dec 8**
+(`python3 price_profile.py --stops --restamp --apply`), so that the field means one thing
+across the ledger: 199 moved, 25 were dropped where volume finds no agreed price beyond the
+entry, and 35 setups that had none got one. Measured beforehand, that takes 7 of the 17
+setups off the 💀 list and puts 8 on, takes the reward:risk list from 47 to 40, and moves the
+slots on 37 rows at the next reslot. `--restamp` is for a change of method only: the field is
+write-once otherwise, and it leaves a stop alone wherever the candles carry no volume.
 
 It reports POC, VAH/VAL (70% value area grown pairwise from the POC), HVN bands, and thin
 bands split into `pocket` (thick price both sides — price slices through) and `shelf` (thin
