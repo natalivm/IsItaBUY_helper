@@ -370,7 +370,8 @@ so. They are written on daily closes and carry no time, since no one named one. 
 entered as given and every one checks against the candles: 126.99 is the close of 29 Jul to the cent,
 121.02 and 100.44 are the high and low of 5 Nov within six cents, 101.04 sits between the closes of
 16 Nov and 3 Dec, and the 7 Dec low of 88.28 held six cents above 88.22. The volume, fetched from
-Yahoo for this because the bar files do not keep it, agrees with the levels: 29 Jul and 5 Nov were
+Yahoo for this because the bar files did not keep it then (the price job on `main` writes it as `v`
+from the 8 Dec run on), agrees with the levels: 29 Jul and 5 Nov were
 volume spikes (1.9 and 3.3 times the 50-day average), since 1 Oct the most traded price is 100 to
 101 and the next most 88 to 94, and 121 to 127 is nearly empty. The calls follow from that: the
 99.25 to 101.04 zone is the pivot (above 101.04 to 110.28, then 121.02, then through the empty pocket
