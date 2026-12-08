@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1081 lines</span><span>97.2 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1093 lines</span><span>98.6 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -160,6 +160,7 @@ tlMaxD  = input.float(6.0, &quot;Ignore a line further than × ATR from price&qu
 tlTouch = input.float(0.30, &quot;A pivot touches within × ATR&quot;, minval = 0.05, step = 0.05, group = GRP_TL, tooltip = &quot;How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.&quot;)
 showCh  = input.bool(true, &quot;Close the channel (parallel, dotted)&quot;, group = GRP_TL, tooltip = &quot;Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.&quot;)
 chLineW = input.int(3, &quot;Parallel line width&quot;, minval = 1, maxval = 5, group = GRP_TL, tooltip = &quot;Thickness of the dotted channel parallel. It was 1 and faint, which on a busy chart read as a stray grid line. 3 makes the dots big enough to follow; the solid trendline it pairs with is 2.&quot;)
+tlEvery = input.bool(true, &quot;Trendlines on every chart&quot;, group = GRP_TL, tooltip = &quot;Draws the trendlines, their channel and the closes through them on any chart this is added to, whether or not its ticker has a block in the Swing plan box. They are built from the chart&#x27;s own pivots, so they need nothing pasted.\n\nPivot tags and computed levels still stay to the tickers in the plan while Only draw on tickers in the plan is on. Off, a chart outside the plan stays blank.&quot;)
 markBrk = input.bool(true, &quot;Mark closes through a trendline&quot;, group = GRP_TL, tooltip = &quot;A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.&quot;)
 resCol  = input.color(#ef5350, &quot;Resistance&quot;, group = GRP_TL, inline = &quot;tc&quot;)
 supCol  = input.color(#26a69a, &quot;Support&quot;, group = GRP_TL, inline = &quot;tc&quot;)
@@ -169,7 +170,7 @@ planMinTf = input.int(1, &quot;Show pasted levels from this timeframe up (minute
 planCol   = input.color(#b39ddb, &quot;Plan (^TICKER lines)&quot;, group = GRP_PL)
 srMinStars = input.int(0, &quot;Draw list levels of at least this many stars&quot;, minval = 0, maxval = 5, group = GRP_PL, tooltip = &quot;A published list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\n0 draws everything, including levels marked with a dash because their source gave no rating. Those carry zero stars, so any setting above 0 hides them.\n\nNothing is edited or removed by this. It only changes what is drawn.&quot;)
 srFullStars = input.int(2, &quot;Full-width lines from this many stars&quot;, minval = 1, maxval = 6, group = GRP_PL, tooltip = &quot;A list level rated below this draws as a short tick beside its label at the right edge instead of a line across the chart. The label, its price and its note are unchanged and stay where they are. On the TSLA list, 2 keeps full lines for the two **** multi-week containments and the *** weekly containment, and turns the single-star minors into ticks.\n\nLevels marked with a dash, because their source gave no rating, keep full lines: no grade was given, so none is assumed. Triggers always draw full width.\n\n1 draws every list level as a full line, as before.&quot;)
-onlyPlan  = input.bool(true, &quot;Only draw on tickers in the plan&quot;, group = GRP_PL, tooltip = &quot;On a chart whose ticker has no block in the Swing plan box, draw nothing: no pivots, trendlines or computed levels, just a dashboard line saying the chart is not covered. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the computed swing structure, the way this script behaved before 6 Dec.&quot;)
+onlyPlan  = input.bool(true, &quot;Only draw on tickers in the plan&quot;, group = GRP_PL, tooltip = &quot;On a chart whose ticker has no block in the Swing plan box, draw no pivot tags or computed levels, and say on the dashboard that the chart is not covered. Its trendlines still draw while Trendlines on every chart is on. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the whole computed swing structure, the way this script behaved before 6 Dec.&quot;)
 
 showHint  = input.bool(true, &quot;Mark a close through a trigger&quot;, group = GRP_HT, tooltip = &quot;A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report&#x27;s own sentence, placed where its condition came true.&quot;)
 showTrig  = input.bool(true, &quot;Draw the trigger levels&quot;, group = GRP_HT, tooltip = &quot;Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.&quot;)
@@ -241,6 +242,9 @@ planTickers(string txt) =&gt;
 var array&lt;string&gt; planTks = planTickers(planText)
 var bool covered = planTks.includes(str.upper(syminfo.ticker))
 bool active = covered or not onlyPlan
+<span class="c">// Trendlines are the chart&#x27;s own, built from its pivots, so they can draw anywhere: on 8 Dec they</span>
+<span class="c">// were asked for on every stock the script is added to, while the rest stays to the plan.</span>
+bool tlOn = active or tlEvery
 
 <span class="c">// ───────────── Pivots ─────────────</span>
 <span class="c">// ta.pivothigh keeps rolling state, so it is called once at the top level and never inside a</span>
@@ -350,7 +354,7 @@ var array&lt;float&gt; supOut = array.new&lt;float&gt;(5, na)
 <span class="c">// Rebuilt only when a new pivot confirms — that is the only moment the answer can change — plus</span>
 <span class="c">// on the last bar so the live chart is current. Searching every bar would be the same answer at</span>
 <span class="c">// several thousand times the cost.</span>
-if showTl and active and (not na(ph) or not na(pl) or barstate.islast)
+if showTl and tlOn and (not na(ph) or not na(pl) or barstate.islast)
     findTl(phPx, phBx, true, atrv, resOut)
     findTl(plPx, plBx, false, atrv, supOut)
 
@@ -1118,14 +1122,24 @@ if showDash and barstate.islast
         tkTip  += (tkTip == &quot;&quot; ? &quot;&quot; : &quot;, &quot;) + t
     string covNote = &quot;The Swing plan box names no tickers yet.&quot;
     if planTks.size() &gt; 0
-        string other = onlyPlan ? &quot;Any other chart stays blank until a TICKER: block for it is added to the Swing plan box.&quot; : &quot;Only draw on tickers in the plan is off, so other charts get the computed swing structure.&quot;
+        string other = not onlyPlan ? &quot;Only draw on tickers in the plan is off, so other charts get the computed swing structure.&quot; : tlEvery ? &quot;Any other chart gets its trendlines and their channel, and nothing else until a TICKER: block for it is added to the Swing plan box.&quot; : &quot;Any other chart stays blank until a TICKER: block for it is added to the Swing plan box.&quot;
         covNote := &quot;Swing Levels covers &quot; + tkTip + &quot;.\n\n&quot; + other
-    int infoR = active ? 12 : 1
+<span class="c">    // On a chart outside the plan with its trendlines drawn, the three trendline rows sit under the</span>
+<span class="c">    // not-covered line, so what is on the chart is read off the board as it is on a covered one.</span>
+    bool tlRows = not active and tlEvery and showTl
+    int  infoR  = active ? 12 : tlRows ? 4 : 1
     dash.cell(0, infoR, &quot;ⓘ&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == &quot;&quot; ? &quot;none&quot; : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
+    string rTxt = na(rNow) ? &quot;none&quot; : str.tostring(rNow, format.mintick) + &quot;  &quot; + str.tostring((rNow - close) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
+    string sTxt = na(sNow) ? &quot;none&quot; : str.tostring(sNow, format.mintick) + &quot;  &quot; + str.tostring((close - sNow) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
+    string cTxt = na(chWidth) or na(atrv) or atrv &lt;= 0 ? &quot;—&quot; : str.tostring(chWidth, format.mintick) + &quot;  &quot; + str.tostring(chWidth / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
     if not active
-        dRow(dash, 0, &quot;this chart&quot;, str.upper(syminfo.ticker) + &quot; not in the plan&quot;, #ffb300)
+        dRow(dash, 0, &quot;this chart&quot;, str.upper(syminfo.ticker) + (tlRows ? &quot; not in the plan: trendlines only&quot; : &quot; not in the plan&quot;), #ffb300)
+        if tlRows
+            dRow(dash, 1, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
+            dRow(dash, 2, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
+            dRow(dash, 3, &quot;channel&quot;, cTxt, color.white)
     else
 <span class="c">        // Nearest trigger either side of price.</span>
         float upP = na
@@ -1164,11 +1178,9 @@ if showDash and barstate.islast
 
         dRow(dash, 6, &quot;swing high&quot;, na(ph1) ? &quot;—&quot; : str.tostring(ph1, format.mintick), color.white)
         dRow(dash, 7, &quot;swing low&quot;, na(pl1) ? &quot;—&quot; : str.tostring(pl1, format.mintick), color.white)
-        string rTxt = na(rNow) ? &quot;none&quot; : str.tostring(rNow, format.mintick) + &quot;  &quot; + str.tostring((rNow - close) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
-        string sTxt = na(sNow) ? &quot;none&quot; : str.tostring(sNow, format.mintick) + &quot;  &quot; + str.tostring((close - sNow) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
         dRow(dash, 8, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
-        dRow(dash, 10, &quot;channel&quot;, na(chWidth) or na(atrv) or atrv &lt;= 0 ? &quot;—&quot; : str.tostring(chWidth, format.mintick) + &quot;  &quot; + str.tostring(chWidth / atrv, &quot;#.0&quot;) + &quot; ATR&quot;, color.white)
+        dRow(dash, 10, &quot;channel&quot;, cTxt, color.white)
         dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
 </code></pre>
   </article>
@@ -1180,7 +1192,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>627 lines</span><span>41.4 KB</span></p>
+    <p class="meta"><span>README.md</span><span>637 lines</span><span>42.0 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -1339,18 +1351,28 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD as shipped.** On any other chart the
-script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
-dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
-moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
+**The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
+PLTR, INTC, AVGO and AMD as shipped. The trendlines: every chart.** The trendlines, their dotted
+channel and the triangles on closes through them are built from the chart&#x27;s own pivots and ATR,
+with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
+to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
+computed levels, as asked on 6 Dec. The dashboard says `this chart  XYZ not in the plan:
+trendlines only`, then the resistance, support and channel rows exactly as a covered chart shows
+them, then the ⓘ list. A chart gets the rest the moment a `TICKER:` block for it goes into the
+paste box; there is no other list to keep.
+
+`Trendlines on every chart` (in the trendline group, default **on**) is that switch. Off, a chart
+outside the plan stays blank, as it did from 6 to 8 Dec, and the dashboard shows only the
+not-covered line and the ⓘ list.
 
 The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
 dashboard and what gets drawn cannot disagree. The list is the visible text rather than only a
 hover, because a phone cannot hover. A heading that happens to carry a colon is not a ticker: a
 name has to be at most 12 characters of letters, digits and `._!`.
 
-`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch. Off, every
-chart gets the computed swing structure, which is how the script behaved before 6 Dec.
+`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch for the rest.
+Off, every chart gets the whole computed swing structure, which is how the script behaved before
+6 Dec.
 
 The note under the ⓘ of `Show the dashboard` in the settings lists the same tickers, but an input&#x27;s
 tooltip has to be a constant, so it cannot read the box. **Add a ticker to the plan and add it
@@ -1811,7 +1833,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 0c37f20d, 06 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 1e8d415a, 08 Dec 2026.</footer>
 </div>
 <script>
 {
