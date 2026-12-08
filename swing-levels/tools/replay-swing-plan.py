@@ -809,7 +809,11 @@ check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
 check("a heading with a colon is not taken for a ticker",
       plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
-for gate, n in (("if showPiv and active", 2), ("if showTl and active and", 1),
+check("trendlines draw on every chart by default, built from its own pivots",
+      re.search(r'tlEvery = input\.bool\(true,', src) is not None and "bool tlOn = active or tlEvery" in src)
+check("only the trendlines are let through: pivot tags and computed levels still need the plan",
+      src.count("tlOn") == 2)
+for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1),
                 ("useAuto   = showLv and active and", 1), ("if not active", 1)):
     check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
 

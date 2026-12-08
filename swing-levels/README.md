@@ -155,18 +155,28 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD as shipped.** On any other chart the
-script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
-dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
-moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
+**The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
+PLTR, INTC, AVGO and AMD as shipped. The trendlines: every chart.** The trendlines, their dotted
+channel and the triangles on closes through them are built from the chart's own pivots and ATR,
+with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
+to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
+computed levels, as asked on 6 Dec. The dashboard says `this chart  XYZ not in the plan:
+trendlines only`, then the resistance, support and channel rows exactly as a covered chart shows
+them, then the ⓘ list. A chart gets the rest the moment a `TICKER:` block for it goes into the
+paste box; there is no other list to keep.
+
+`Trendlines on every chart` (in the trendline group, default **on**) is that switch. Off, a chart
+outside the plan stays blank, as it did from 6 to 8 Dec, and the dashboard shows only the
+not-covered line and the ⓘ list.
 
 The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
 dashboard and what gets drawn cannot disagree. The list is the visible text rather than only a
 hover, because a phone cannot hover. A heading that happens to carry a colon is not a ticker: a
 name has to be at most 12 characters of letters, digits and `._!`.
 
-`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch. Off, every
-chart gets the computed swing structure, which is how the script behaved before 6 Dec.
+`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch for the rest.
+Off, every chart gets the whole computed swing structure, which is how the script behaved before
+6 Dec.
 
 The note under the ⓘ of `Show the dashboard` in the settings lists the same tickers, but an input's
 tooltip has to be a constant, so it cannot read the box. **Add a ticker to the plan and add it
