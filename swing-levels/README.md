@@ -260,10 +260,10 @@ The defaults carry fourteen tickers:
 The round trip of all fourteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 36,470 characters** with all fourteen tickers (36,897 as the source writes it,
-each line break two characters, and 37,215 UTF-8 bytes), 90% of the 40,960-character string limit
+**The default paste is 36,165 characters** with all fourteen tickers (36,592 as the source writes it,
+each line break two characters, and 36,942 UTF-8 bytes), 88% of the 40,960-character string limit
 in TradingView's Pine documentation. It was 39,241 (97%) before the notes were shortened on 8 Dec,
-which freed about 2,800, so there is room for one more ticker the size of AKAM's block (about
+which freed about 3,100, so there is room for one more ticker the size of AKAM's block (about
 3,000). The replay fails if the paste reaches the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
@@ -275,12 +275,16 @@ labels are untouched. Only the words around them are shortened:
 | `> 495.90` / `< 538.38` | trading above / below it, not a close |
 | `99.25–101.04`, `3–5 wk`, `1–2 mo` | a range of prices or of time |
 | `→` | leads to, from one price to another |
+| `↑ 127` / `↓ 82–93` | up to / down to it |
+| `✕` | the stop |
 | `~2 wk`, `6¢`, `47%`, `5.5×` | about, cents, percent, times |
 | `wk`, `mo`, `wkly`, `mthly`, `avg`, `ATH`, `HH/HL`, `w/`, `w/o`, `&` | the words they stand for |
 
+A price range is already a band, so "the 82–93 band" (or zone, or area) is written `82–93`, except
+in an aside after a comma. "The next stop" as a destination stays in words.
 `▲` and `▼` stand only before a price or "the", so a close that names no level stays in words. A
 number word right after a comparison stays a word ("the close below three weeks ago"), and a
-comment line that would then begin with a digit, `<`, `>`, `▲` or `▼` keeps its original wording.
+comment line that would then begin with a digit, `<`, `>`, `▲`, `▼`, `↑`, `↓` or `✕` keeps its original wording.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
 long-term support where the market can be bought, with no decimals and no matching print on the
