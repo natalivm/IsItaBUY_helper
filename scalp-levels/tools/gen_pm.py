@@ -1,18 +1,64 @@
-# Ladders anchored on the 09:15 ET pre-market price, calibrated on today's six real ladders.
-import json, sys, urllib.request, statistics as S
+# Ladders anchored on the 09:15 ET pre-market price. Use this on a trading morning, when the
+# overnight gap is already known; tools/gen_close_yf.py is the same ladder anchored on the last
+# completed close, for when no pre-market print exists yet.
+#
+# It is gen_close_yf.py with one difference, the anchor. Same frozen constants, same Yahoo
+# daily bars for ATR, same zero offset: the ladder centre IS the anchor.
+#
+# It used to calibrate itself on every run, from a hardcoded block of four real ladders, and on
+# 7 Dec 2026 that silently produced ladders sitting entirely above price - MU's lowest trigger
+# 711.21 against a 685.00 pre-market, 26 points clear, and AMD and GOOGL the same way. The
+# block held ladders from late November while pm915() fetched TODAY's prices, so it measured
+# a three-week-old centre against a current price and read the difference as an anchor offset:
+# +3.12 u, where the settled value is 0, with the trigger gap collapsing to 1.46 u against
+# 2.33. Nothing failed; the numbers just came out plausible and wrong, which is why the
+# calibration is gone rather than refreshed. `Calibration` in the indicator reads u and the
+# multiples off a pasted ladder when they need measuring again, on real levels rather than
+# on a copy that goes stale in a file.
+import json, re, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
-BARS='/home/user/natalivm/isitabuy_helper/public/bars/%s_daily.json'
-REAL={'SPY' :((729.27,[739.90,742.31,749.53]),(726.36,[722.59,720.18,715.96])),
-      'TSLA':((392.36,[396.23,399.31,406.59]),(387.18,[384.02,380.94,375.50])),
-      'NVDA':((154.40,[156.95,158.94,163.47]),(150.77,[148.80,146.81,141.37])),
-      'QQQ' :((649.64,[653.20,656.47,664.43]),(645.61,[638.14,634.87,631.15]))}
-def atr14(d,n=14):
-    h,l,c=d['h'],d['l'],d['c']
-    tr=[max(h[i]-l[i],abs(h[i]-c[i-1]),abs(l[i]-c[i-1])) for i in range(1,len(c))]
+UNIT,GAP,T1U,T1D,T3U,T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
+
+def check_constants(path=__file__.rsplit('/',1)[0]+'/gen_close_yf.py'):
+    """The two generators must build the same ladder. Fail loudly if they have drifted apart,
+    rather than quietly emitting a second opinion."""
+    try: src=open(path,encoding='utf-8').read()
+    except OSError: return
+    m=re.search(r'UNIT,GAP,T1U,T1D,T3U,T3D\s*=\s*([-\d.,\s]+)',src)
+    if not m: return
+    theirs=tuple(float(x) for x in m.group(1).split(','))
+    if theirs!=(UNIT,GAP,T1U,T1D,T3U,T3D):
+        raise SystemExit("constants differ from gen_close_yf.py: %s here, %s there. "
+                         "Change both or neither."%((UNIT,GAP,T1U,T1D,T3U,T3D),theirs))
+
+def get(url,tries=5):
+    for i in range(tries):
+        try:
+            return json.loads(urllib.request.urlopen(
+                urllib.request.Request(url,headers=H),timeout=30).read().decode())
+        except Exception:
+            if i==tries-1: raise
+            time.sleep(2*(i+1))          # Yahoo 429s under a burst of symbols
+
+def daily(sym):
+    r=get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=3mo&interval=1d"%sym)
+    res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]
+    today=datetime.now(ET).date(); out=[]
+    for ts,o,h,l,c in zip(res["timestamp"],q["open"],q["high"],q["low"],q["close"]):
+        if None in (o,h,l,c): continue
+        d=datetime.fromtimestamp(ts,tz=ET).date()
+        if d>=today: continue             # never let today's partial bar in
+        out.append((d,float(h),float(l),float(c)))
+    return out
+
+def atr14(bars,n=14):
+    tr=[max(bars[i][1]-bars[i][2],abs(bars[i][1]-bars[i-1][3]),abs(bars[i][2]-bars[i-1][3]))
+        for i in range(1,len(bars))]
     a=sum(tr[:n])/n
     for x in tr[n:]: a=(a*(n-1)+x)/n
     return a
+
 def pm915(sym, day=None):
     """Last pre-market print at or before 09:15 ET on `day` (default: today, ET).
 
@@ -23,9 +69,8 @@ def pm915(sym, day=None):
     Fail loudly instead."""
     if day is None:
         day = datetime.now(ET).date()
-    url=("https://query1.finance.yahoo.com/v8/finance/chart/%s"
-         "?range=5d&interval=5m&includePrePost=true"%sym)
-    r=json.loads(urllib.request.urlopen(urllib.request.Request(url,headers=H),timeout=25).read().decode())
+    r=get("https://query1.finance.yahoo.com/v8/finance/chart/%s"
+          "?range=5d&interval=5m&includePrePost=true"%sym)
     res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]; last=None; newest=None
     for ts,c in zip(res["timestamp"],q["close"]):
         if c is None: continue
@@ -37,20 +82,15 @@ def pm915(sym, day=None):
                          "Refusing to anchor on an older session."
                          % (sym, day, newest.strftime('%Y-%m-%d %H:%M ET') if newest else 'none'))
     return last
-uA,gp,off,t1u,t1d,t3u,t3d=[],[],[],[],[],[],[]
-for t,((bt,bg),(st,sg)) in REAL.items():
-    u=round(bg[1]-bg[0],4); a=atr14(json.load(open(BARS%t))); p=pm915(t)
-    uA.append(u/a); gp.append((bt-st)/u); off.append(((bt+st)/2-p)/u)
-    t1u.append((bg[0]-bt)/u); t1d.append((st-sg[0])/u); t3u.append((bg[2]-bt)/u)
-    if sg[2] is not None: t3d.append((st-sg[2])/u)
-m=S.median
-UNIT,GAP,OFF,T1U,T1D,T3U,T3D=m(uA),m(gp),m(off),m(t1u),m(t1d),m(t3u),m(t3d)
-print('calibrated on %d ladders, 09:15 ET anchor: u/ATR %.4f  gap %.2fu  offset %+.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
-      %(len(REAL),UNIT,GAP,OFF,T1U,T1D,T3U,T3D), file=sys.stderr)
+
+check_constants()
+print('09:15 ET anchor, no offset: u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
+      %(UNIT,GAP,T1U,T1D,T3U,T3D), file=sys.stderr)
 for t in sys.argv[1:]:
-    a=atr14(json.load(open(BARS%t))); u=UNIT*a; p=pm915(t)
-    ctr=p+OFF*u; bt,st=ctr+GAP/2*u, ctr-GAP/2*u
+    b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p=pm915(t)
+    u=UNIT*a; bt,st=p+GAP/2*u, p-GAP/2*u
     f=lambda xs:', '.join('%.2f'%x for x in xs)
     print('~%s: %s | %s'%(t,f([bt]+[bt+k*u for k in (T1U,T1U+1,T3U)]),
                             f([st]+[st-k*u for k in (T1D,T1D+1,T3D)])))
-    print('   # pm09:15 %.2f  ATR %.2f  u %.2f'%(p,a,u), file=sys.stderr)
+    print('   # %s close %.2f -> pm09:15 %.2f (%+.2f%%)  ATR %.2f  u %.2f'
+          %(d,c,p,100*(p-c)/c,a,u), file=sys.stderr)

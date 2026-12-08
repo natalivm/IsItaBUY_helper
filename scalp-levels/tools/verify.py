@@ -153,7 +153,13 @@ for t in TICKERS:
     st, mb, mr, auto, eb, er, bp, bq, sb, sr = parse(t)
     if st:
         cells = '  '.join('%s %s+%d%s' % (s.kind[:4], s.trig, len(s.tgts), '⚠' if s.counter else '') for s in st)
-        print('%-6s %s | bias: %s / %s' % (t, cells, bp, bq))
+        # A ticker with setups can still carry +extra and ^swing lines, and the Pine draws them
+        # beside the setups. This branch used to print neither, so 30 extra SPY levels were
+        # invisible here on 8 Dec while the chart drew all of them. Report them.
+        more = ''
+        if eb or er: more += '  +extra \u25b2%d \u25bc%d' % (len(eb), len(er))
+        if sb or sr: more += '  ^swing \u25b2%d \u25bc%d' % (len(sb), len(sr))
+        print('%-6s %s%s | bias: %s / %s' % (t, cells, more, bp, bq))
     elif mb or mr or eb or er or sb or sr:
         u = round(mb[2] - mb[1], 4) if len(mb) > 2 else None
         print('%-6s %-9s ▲%d ▼%d  u=%s  +extra ▲%d ▼%d'
