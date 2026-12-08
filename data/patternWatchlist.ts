@@ -174,7 +174,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 760.64,
     invalidation: 804.74,
     breakInvalidation: 774.67,
-    profileStop: 762.13,
     target: 679.48,
     lines: [
       { from: ["2026-03-30", 719.45], to: ["2026-11-02", 874.86] },
@@ -291,7 +290,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 100.69,
     confirm: 95.08,
     invalidation: 109.52, breakInvalidation: 100.93,
-    profileStop: 119.56,
+    profileStop: 117.44,
     target: 30.85,
     lines: [
       { from: ["2026-06-25", 152.4], to: ["2026-12-04", 179.36] },
@@ -386,7 +385,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 470.56,
     invalidation: 499.57,
     breakInvalidation: 493.5,
-    profileStop: 551.46,
+    profileStop: 554.1,
     target: 317.25,
     lines: [
       { from: ["2026-05-07", 576.65], to: ["2026-12-04", 675.14] },
@@ -514,7 +513,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 981.41,
     confirm: 1017.77,
     invalidation: 663.02,
-    profileStop: 765.43,
+    profileStop: 309.13,
     target: 1436.78,
     failRule: "a completed weekly close below $663.02, then a follow-through close below that candle's low.",
     keyLevel: {
@@ -555,7 +554,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 126.75,
     invalidation: 128.92,
     breakInvalidation: 132.84,
-    profileStop: 170.12,
+    profileStop: 172.92,
     target: 45.53,
     lines: [
       { from: ["2026-08-06", 232.9], to: ["2026-12-04", 216.43] },
@@ -573,7 +572,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 94.18,
       invalidation: 79.5,
       breakInvalidation: 83.25,
-      profileStop: 93.48,
       target: 142.12,
       lines: [
         { from: ["2026-09-24", 267.16], to: ["2026-12-04", 79.5] },
@@ -637,7 +635,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 43.29,
     confirm: 48.97,
     invalidation: 36.92, breakInvalidation: 41.7,
-    profileStop: 43.07,
+    profileStop: 41.07,
     target: 73.99,
     lines: [
       { from: ["2026-09-24", 116.64], to: ["2026-12-04", 36.92] },
@@ -735,7 +733,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 118.81,
     invalidation: 125.26,
     breakInvalidation: 134.6,
-    profileStop: 171.24,
+    profileStop: 160.07,
     target: 40.73,
     lines: [
       { from: ["2026-08-07", 275.17], to: ["2026-12-04", 219.79] },
@@ -753,7 +751,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 107.86,
       invalidation: 87.83,
       breakInvalidation: 91.48,
-      profileStop: 104.77,
+      profileStop: 89.81,
       target: 146.26,
       lines: [
         { from: ["2026-09-23", 273.88], to: ["2026-12-04", 87.83] },
@@ -811,7 +809,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stage: "confirmed",
     stageDate: "2026-12-07",
     confirm: 14.04,
-    invalidation: 17.17, profileStop: 16.57,
+    invalidation: 17.17, profileStop: 19.1,
     target: 10.91,
     note: "Auto-detected evening star on the daily chart. A daily close below $14.04 would confirm it.",
     alt: {
@@ -914,7 +912,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 403.99,
       confirm: 377.22,
       invalidation: 486.40,
-      breakInvalidation: 461.14,
+      breakInvalidation: 461.14, profileStop: 452.7,
       target: 292.28,
       lines: [
         { from: ["2026-02-23", 420.34], to: ["2026-11-02", 490.29] },
@@ -949,7 +947,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-30",
         signal: 390.99,
         confirm: 401.18,
-        invalidation: 342.53, breakInvalidation: 343.33, profileStop: 347.76,
+        invalidation: 342.53, breakInvalidation: 343.33, profileStop: 345.94,
         target: 449.27,
         lines: [
           { from: ["2026-10-16", 418.41], to: ["2026-12-04", 386.27] },
@@ -1032,7 +1030,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 721.30,
     invalidation: 1030.17,
     breakInvalidation: 830.91,
-    profileStop: 745.45,
+    profileStop: 738.9,
     target: 519.93,
     lines: [
       { from: ["2026-08-05", 601.0], to: ["2026-11-04", 927.99] },
@@ -1123,7 +1121,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 248.44,
     confirm: 239.64,
     invalidation: 283.13, breakInvalidation: 251.82,
-    profileStop: 262.35,
+    profileStop: 274.99,
     target: 74.89,
     lines: [
       { from: ["2026-05-26", 343.31], to: ["2026-12-04", 456.69] },
@@ -1503,7 +1501,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 357.33,
     confirm: 354.22,
     invalidation: 395.37, breakInvalidation: 359.33,
-    profileStop: 391.05,
+    profileStop: 383.3,
     target: 241.07,
     lines: [
       { from: ["2026-06-11", 389.5], to: ["2026-12-04", 511.64] },
@@ -1539,7 +1537,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 380.03,
         confirm: 357.61,
         invalidation: 432.61, breakInvalidation: 397.56,
-        profileStop: 413.63,
+        profileStop: 405.79,
         target: 223.85,
         lines: [
           { from: ["2025-01-06", 241.75], to: ["2026-11-30", 588.79] },
@@ -1557,7 +1555,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 346.3,
         confirm: 328.58,
         invalidation: 454.07, breakInvalidation: 449.43,
-        profileStop: 413.18,
+        profileStop: 407.27,
         target: 218.42,
         lines: [
           { from: ["2025-06-09", 394.49], to: ["2026-11-30", 454.07] },
@@ -1804,7 +1802,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-30",
         confirm: 149.98,
         invalidation: 117.8,
-        profileStop: 78.25,
+        profileStop: 76.09,
         target: 182.16,
         note: "Auto-detected hammer on the weekly chart. The break was confirmed with a weekly close above $149.98 on Nov 30.",
       },
@@ -1841,7 +1839,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 294.28,
     confirm: 279.14,
     invalidation: 326.74,
-    breakInvalidation: 295.57,
+    breakInvalidation: 295.57, profileStop: 366.58,
     target: 164.74,
     lines: [
       { from: ["2026-07-31", 342.0], to: ["2026-12-04", 456.29] },
@@ -1858,7 +1856,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 203.01,
       confirm: 209.0,
       invalidation: 169.17,
-      breakInvalidation: 196.24,
+      breakInvalidation: 196.24, profileStop: 203.31,
       target: 327.76,
       lines: [
         { from: ["2026-10-02", 466.95], to: ["2026-12-04", 169.17] },
@@ -1878,7 +1876,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 226.0,
         invalidation: 231.57,
         breakInvalidation: 241.7,
-        profileStop: 300.53,
+        profileStop: 302.1,
         target: 131.1,
         lines: [
           { from: ["2026-08-24", 377.88], to: ["2026-12-04", 343.14] },
@@ -2005,7 +2003,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-10-26",
         signal: 310.58,
         confirm: 304.27,
-        invalidation: 318.34, breakInvalidation: 311.87,
+        invalidation: 318.34, breakInvalidation: 311.87, profileStop: 409.26,
         target: 165.42,
         lines: [
           { from: ["2026-03-30", 418.23], to: ["2026-11-30", 463.5] },
@@ -2042,7 +2040,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 323.1,
         confirm: 306.84,
         invalidation: 334.7, breakInvalidation: 325.04,
-        profileStop: 405.86,
+        profileStop: 328.16,
         target: 188.93,
         lines: [
           { from: ["2026-07-17", 430.99], to: ["2026-12-04", 468.87] },
@@ -2102,7 +2100,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 95.94,
     invalidation: 29.57,
     breakInvalidation: 91,
-    profileStop: 87.68,
+    profileStop: 87.12,
     target: 128.47,
     lines: [
       { from: ["2026-06-25", 140.72], to: ["2026-11-06", 49.07] },
@@ -2167,7 +2165,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 198.77,
     invalidation: 203.72,
     breakInvalidation: 213.45,
-    profileStop: 284.19,
+    profileStop: 227.24,
     target: 102.2,
     lines: [
       { from: ["2026-06-30", 361.95], to: ["2026-12-04", 315.4] },
@@ -2452,7 +2450,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 282.67,
     invalidation: 304.43,
     breakInvalidation: 310.96,
-    profileStop: 328.14,
+    profileStop: 322.57,
     target: 180.77,
     lines: [
       { from: ["2026-07-14", 466.66], to: ["2026-12-04", 435.25] },
@@ -2469,7 +2467,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 253.5,
       confirm: 280.0,
       invalidation: 232.48,
-      breakInvalidation: 248.25,
+      breakInvalidation: 248.25, profileStop: 265.01,
       target: 402.25,
       lines: [
         { from: ["2026-09-24", 495.31], to: ["2026-12-04", 232.48] },
@@ -2545,7 +2543,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 928.48,
     invalidation: 415.07,
     breakInvalidation: 544.74,
-    profileStop: 377.18,
+    profileStop: 753.44,
     target: 1202.20,
     lines: [
       { from: ["2026-04-27", 1123.42], to: ["2026-11-02", 613.98] },
@@ -2570,7 +2568,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 184.33,
     confirm: 148.00,
     invalidation: 305.43,
-    profileStop: 216.39,
     target: 56.82,
     lines: [
       { from: ["2026-01-12", 207.8], to: ["2026-11-02", 296.94] },
@@ -2615,7 +2612,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 183.49,
     confirm: 177.24,
     invalidation: 190.78, breakInvalidation: 183.84,
-    profileStop: 187.06,
+    profileStop: 185.21,
     target: 158.51,
     lines: [
       { from: ["2026-06-01", 170.67], to: ["2026-12-04", 215.76] },
@@ -2818,7 +2815,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 421.02,
     invalidation: 588.56,
     breakInvalidation: 468.11,
-    profileStop: 489.34,
+    profileStop: 455.72,
     target: 300.46,
     lines: [
       { from: ["2025-04-07", 509.56], to: ["2026-10-19", 738.99] },
@@ -2851,7 +2848,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-04",
         signal: 467.88,
         confirm: 465.51,
-        invalidation: 468.8, breakInvalidation: 468.8, profileStop: 509.8,
+        invalidation: 468.8, breakInvalidation: 468.8, profileStop: 504.74,
         target: 358.26,
         lines: [
           { from: ["2026-04-17", 431.58], to: ["2026-12-04", 578.42] },
@@ -2868,7 +2865,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-08-03",
         signal: 381.92,
         confirm: 466.84,
-        invalidation: 315.34, breakInvalidation: 378.22, profileStop: 379.8,
+        invalidation: 315.34, breakInvalidation: 378.22, profileStop: 377.53,
         target: 652.28,
         lines: [
           { from: ["2024-12-30", 685.22], to: ["2026-11-30", 315.34] },
@@ -2885,7 +2882,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-20",
         signal: 517.15,
         confirm: 496.51,
-        invalidation: 581.49, breakInvalidation: 573.06, profileStop: 532.38,
+        invalidation: 581.49, breakInvalidation: 573.06, profileStop: 527.27,
         target: 410.33,
         lines: [
           { from: ["2026-04-17", 431.58], to: ["2026-12-04", 581.49] },
@@ -3002,7 +2999,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 51.89,
     confirm: 48.27,
     invalidation: 54.43, breakInvalidation: 52.08,
-    profileStop: 59.92,
+    profileStop: 59.62,
     target: 42.77,
     lines: [
       { from: ["2026-08-18", 49.79], to: ["2026-12-04", 63.55] },
@@ -3087,7 +3084,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 275.75,
     invalidation: 126.1,
     breakInvalidation: 266.65,
-    profileStop: 262.91,
+    profileStop: 275.66,
     target: 411.59,
     lines: [
       { from: ["2026-08-31", 416.34], to: ["2026-12-04", 268.85] },
@@ -3124,7 +3121,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 253.48,
         invalidation: 127.79,
         breakInvalidation: 140.97,
-        profileStop: 177.16,
+        profileStop: 219.12,
         target: 358.69,
         lines: [
           { from: ["2025-03-03", 362.15], to: ["2026-11-30", 210.54] },
@@ -3215,7 +3212,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 496.54,
     invalidation: 592.88,
     breakInvalidation: 515.22,
-    profileStop: 700.23,
     target: 159.34,
     lines: [
       { from: ["2026-07-09", 715.77], to: ["2026-10-28", 888.85] },
@@ -3298,7 +3294,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 238.06,
     confirm: 225.04,
     invalidation: 327.89, breakInvalidation: 309.55,
-    profileStop: 242.57,
     target: 154.45,
     lines: [
       { from: ["2026-05-04", 190.31], to: ["2026-11-30", 327.89] },
@@ -3334,7 +3329,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 227.07,
         confirm: 225.15,
         invalidation: 301.16, breakInvalidation: 286.18,
-        profileStop: 249.76,
+        profileStop: 248.64,
         target: 146.23,
         lines: [
           { from: ["2026-04-21", 193.56], to: ["2026-12-04", 301.16] },
@@ -3415,7 +3410,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 141.23,
       confirm: 153.2,
       invalidation: 125.76, breakInvalidation: 140.32,
-      profileStop: 74.39,
+      profileStop: 149.03,
       target: 235.45,
       lines: [
         { from: ["2025-09-08", 184.0], to: ["2026-11-30", 125.76] },
@@ -3493,7 +3488,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 717.03,
     confirm: 689.7,
     invalidation: 747.64, breakInvalidation: 727.23,
-    profileStop: 786.08,
     target: 329.56,
     lines: [
       { from: ["2026-10-01", 675.87], to: ["2026-12-04", 1135.11] },
@@ -3565,7 +3559,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 570.64,
     confirm: 593.8,
     invalidation: 554.07,
-    profileStop: 580.14,
+    profileStop: 549.8,
     target: 736.28,
     signalRule: "a completed weekly close above $570.64, the neckline. The week of Oct 19 closed $584.22.",
     confirmRule: "a later completed weekly close above $593.80, the high of the week that signalled. The week of Nov 2 closed $603.01.",
@@ -3598,7 +3592,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 479.69,
         confirm: 528.09,
         invalidation: 333.04, breakInvalidation: 358.14,
-        profileStop: 455.49,
+        profileStop: 452.6,
         target: 728.8,
         lines: [
           { from: ["2025-03-10", 865.34], to: ["2026-11-30", 383.28] },
@@ -3624,7 +3618,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 70.79,
     confirm: 69.02,
     invalidation: 86.4, breakInvalidation: 71.74,
-    profileStop: 72.3,
+    profileStop: 74.53,
     target: 41.68,
     lines: [
       { from: ["2026-07-22", 70.57], to: ["2026-12-04", 115.51] },
@@ -3641,7 +3635,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 67.16,
       confirm: 64.1,
       invalidation: 65.85, breakInvalidation: 66.94,
-      profileStop: 83.59,
+      profileStop: 73.97,
       target: 20.45,
       lines: [
         { from: ["2025-03-10", 132.15], to: ["2026-11-30", 112.56] },
@@ -3678,7 +3672,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 71.27,
         confirm: 66.75,
         invalidation: 76.49, breakInvalidation: 73.01,
-        profileStop: 83.76,
+        profileStop: 73.8,
         target: 24.95,
         lines: [
           { from: ["2025-12-29", 94.97], to: ["2026-11-30", 122.81] },
@@ -3696,7 +3690,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 69.11,
         confirm: 67.79,
         invalidation: 81.64, breakInvalidation: 82.15,
-        profileStop: 72.3,
+        profileStop: 74.53,
         target: 52.56,
         lines: [
           { from: ["2026-06-08", 83.08], to: ["2026-12-04", 81.64] },
@@ -3890,7 +3884,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 199.7,
     invalidation: 176.01,
     breakInvalidation: 173.41,
-    profileStop: 172.03,
+    profileStop: 171.14,
     target: 233.79,
     lines: [
       { from: ["2025-11-17", 234.83], to: ["2026-11-30", 161.64] },
@@ -3928,7 +3922,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 196.98,
         confirm: 198.9,
         invalidation: 195.17,
-        breakInvalidation: 196.26,
+        breakInvalidation: 196.26, profileStop: 187.68,
         target: 236.94,
         lines: [
           { from: ["2026-07-10", 232.54], to: ["2026-12-04", 195.17] },
@@ -3989,7 +3983,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 553.14,
     invalidation: 509.57,
     breakInvalidation: 537.64,
-    profileStop: 498.11,
+    profileStop: 489.62,
     target: 697.97,
     signalRule: "a completed weekly close above $542.32.",
     confirmRule: "a later completed weekly close above $553.14, beyond the signal candle's high.",
@@ -4052,7 +4046,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-02",
         signal: 4.16,
         confirm: 4.89,
-        invalidation: 3.71, breakInvalidation: 4.01,
+        invalidation: 3.71, breakInvalidation: 4.01, profileStop: 4,
         target: 7.14,
         lines: [
           { from: ["2026-09-24", 11.11], to: ["2026-12-04", 3.71] },
@@ -4223,7 +4217,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 232.73,
     invalidation: 256.07,
     breakInvalidation: 242.83,
-    profileStop: 254.35,
+    profileStop: 242.2,
     target: 166.77,
     lines: [
       { from: ["2026-08-21", 291.29], to: ["2026-12-04", 331.58] },
@@ -4241,7 +4235,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 180.0,
       invalidation: 243.85,
       breakInvalidation: 236.9,
-      profileStop: 239.75,
+      profileStop: 212.63,
       target: 134.14,
       lines: [
         { from: ["2025-10-27", 138.18], to: ["2026-11-30", 336.19] },
@@ -4354,7 +4348,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 9.93,
         confirm: 11.07,
         invalidation: 6.75, breakInvalidation: 7.15,
-        profileStop: 10.45,
+        profileStop: 9.23,
         target: 17.98,
         lines: [
           { from: ["2026-08-06", 36.93], to: ["2026-12-04", 8.93] },
@@ -4372,7 +4366,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 10.63,
         confirm: 11.07,
         invalidation: 9.65, breakInvalidation: 10.3,
-        profileStop: 10.45,
+        profileStop: 9.23,
         target: 19.19,
         lines: [
           { from: ["2026-08-14", 34.93], to: ["2026-12-04", 9.65] },
@@ -4411,7 +4405,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-12-04",
     signal: 148.3,
     confirm: 170.31,
-    invalidation: 146.95, breakInvalidation: 146.95, profileStop: 156.29,
+    invalidation: 146.95, breakInvalidation: 146.95, profileStop: 122.19,
     target: 202.4,
     lines: [
       { from: ["2026-09-18", 220.19], to: ["2026-12-04", 146.95] },
@@ -4543,7 +4537,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 103.33,
         invalidation: 99.16,
         breakInvalidation: 91.54,
-        profileStop: 77.47,
+        profileStop: 46.33,
         target: 121.42,
         lines: [
           { from: ["2024-11-04", 50.75], to: ["2026-11-30", 99.16] },
@@ -4656,7 +4650,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-10-14",
         signal: 46.1,
         confirm: 44.89,
-        invalidation: 53.91, breakInvalidation: 46.51, profileStop: 54.51,
+        invalidation: 53.91, breakInvalidation: 46.51, profileStop: 72.22,
         target: 29.24,
         lines: [
           { from: ["2026-08-07", 53.7], to: ["2026-12-04", 70.77] },
@@ -4716,7 +4710,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 193.49,
       confirm: 192.35,
       invalidation: 231.4,
-      breakInvalidation: 200.69,
+      breakInvalidation: 200.69, profileStop: 196.03,
       target: 138.30,
       lines: [
         { from: ["2026-06-08", 201.3], to: ["2026-11-02", 272.95] },
@@ -4773,7 +4767,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 256.79,
     confirm: 273.14,
     invalidation: 196.71, breakInvalidation: 208.57,
-    profileStop: 253.97,
+    profileStop: 238.96,
     target: 340.23,
     lines: [
       { from: ["2025-08-11", 352.57], to: ["2026-11-30", 207.83] },
@@ -4872,7 +4866,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 727.74,
     confirm: 681.23,
     invalidation: 750.96, breakInvalidation: 731.61,
-    profileStop: 731.8,
+    profileStop: 712.14,
     target: 431.25,
     lines: [
       { from: ["2025-12-15", 853.95], to: ["2026-11-30", 1047.45] },
@@ -4942,7 +4936,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 674.36,
         confirm: 631.01,
         invalidation: 631.53, breakInvalidation: 672.64,
-        profileStop: 716.83,
+        profileStop: 721.01,
         target: 500.89,
         lines: [
           { from: ["2026-07-09", 983.16], to: ["2026-12-04", 805.0] },
@@ -5017,7 +5011,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 871.16,
     invalidation: 1215.02,
     breakInvalidation: 1215.02,
-    profileStop: 893.56,
+    profileStop: 1004.53,
     target: 568.09,
     lines: [
       { from: ["2026-03-09", 1174.32], to: ["2026-11-02", 1217.56] },
@@ -5040,7 +5034,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 963.16,
       confirm: 871.16,
       invalidation: 969.11,
-      profileStop: 893.56,
+      profileStop: 1004.53,
       target: 647.04,
       lines: [
         { from: ["2025-08-18", 607.07], to: ["2026-11-02", 981.99] },
@@ -5067,7 +5061,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 220.78,
     confirm: 194.15,
     invalidation: 301.38,
-    profileStop: 224.53,
+    profileStop: 206.15,
     target: 117.3,
     lines: [
       { from: ["2026-07-09", 276.08], to: ["2026-12-04", 301.38] },
@@ -5085,7 +5079,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 194.15,
       invalidation: 243.85,
       breakInvalidation: 224.62,
-      profileStop: 224.53,
+      profileStop: 206.15,
       target: 123.76,
       lines: [
         { from: ["2026-07-29", 254.35], to: ["2026-12-04", 340.88] },
@@ -5221,7 +5215,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 74.56,
       invalidation: 83.85,
       breakInvalidation: 82.3,
-      profileStop: 130.81,
+      profileStop: 161.41,
       target: 53.3,
       lines: [
         { from: ["2026-03-02", 81.85], to: ["2026-11-30", 112.08] },
@@ -5241,7 +5235,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 84.9,
         invalidation: 112.08,
         breakInvalidation: 104.33,
-        profileStop: 150.72,
+        profileStop: 152.08,
         target: 62.69,
         lines: [
           { from: ["2026-03-02", 81.85], to: ["2026-11-30", 112.08] },
@@ -5318,7 +5312,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 180.81,
     invalidation: 211.32,
     breakInvalidation: 187.7,
-    profileStop: 198.48,
+    profileStop: 194.34,
     target: 139.82,
     lines: [
       { from: ["2026-06-15", 134.98], to: ["2026-12-04", 258.19] },
@@ -5436,7 +5430,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2025-12-01",
       signal: 162.92,
       confirm: 159.0,
-      invalidation: 196.48, breakInvalidation: 165.5, profileStop: 169.75,
+      invalidation: 196.48, breakInvalidation: 165.5, profileStop: 192.34,
       target: 60.4,
       lines: [
         { from: ["2021-11-01", 141.52], to: ["2026-12-01", 299.0] },
@@ -5454,7 +5448,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-10",
         signal: 104.12,
         confirm: 101.8,
-        invalidation: 108.14, breakInvalidation: 104.72, profileStop: 121.6,
+        invalidation: 108.14, breakInvalidation: 104.72, profileStop: 108.65,
         target: 46.94,
         lines: [
           { from: ["2026-06-01", 139.2], to: ["2026-12-04", 165.33] },
@@ -5470,7 +5464,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stage: "confirmed",
         stageDate: "2026-11-01",
         confirm: 103.51,
-        invalidation: 159.5, profileStop: 117.54,
+        invalidation: 159.5, profileStop: 138.65,
         target: 47.52,
         note: "Auto-detected evening star on the monthly chart. The break was confirmed with a monthly close below $103.51 on Nov 1.",
       },
@@ -5639,7 +5633,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-12-01",
     signal: 104.99,
     confirm: 109.97,
-    invalidation: 91.25, breakInvalidation: 92.02,
+    invalidation: 91.25, breakInvalidation: 92.02, profileStop: 105.75,
     target: 187.56,
     lines: [
       { from: ["2026-06-30", 271.78], to: ["2026-12-04", 98.69] },
@@ -5660,7 +5654,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 120.75,
       confirm: 115.4,
       invalidation: 122.62, breakInvalidation: 120.84,
-      profileStop: 167.78,
+      profileStop: 126.76,
       target: 66.63,
       lines: [
         { from: ["2026-07-28", 168.62], to: ["2026-12-04", 176.74] },
@@ -5696,7 +5690,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-01",
         signal: 105.22,
         confirm: 109.97,
-        invalidation: 98.45, breakInvalidation: 103.53,
+        invalidation: 98.45, breakInvalidation: 103.53, profileStop: 105.75,
         target: 135.72,
         lines: [
           { from: ["2026-09-28", 179.76], to: ["2026-12-04", 98.45] },
@@ -5768,7 +5762,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 240.41,
     confirm: 233.79,
     invalidation: 245.95, breakInvalidation: 240.86,
-    profileStop: 240.84,
+    profileStop: 258.95,
     target: 161.32,
     lines: [
       { from: ["2026-05-05", 256.62], to: ["2026-12-04", 325.04] },
@@ -5865,7 +5859,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 307.49,
     confirm: 312.18,
     invalidation: 269.32, breakInvalidation: 292.51,
-    profileStop: 309.42,
     target: 351.07,
     lines: [
       { from: ["2026-06-23", 420.66], to: ["2026-12-04", 257.97] },
@@ -5899,7 +5892,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-30",
         signal: 317.24,
         confirm: 324.54,
-        invalidation: 306.79, breakInvalidation: 315.15,
+        invalidation: 306.79, breakInvalidation: 315.15, profileStop: 299.29,
         target: 430.57,
         lines: [
           { from: ["2026-08-10", 478.17], to: ["2026-12-04", 306.79] },
@@ -6082,7 +6075,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 102.14,
     invalidation: 151.66,
     breakInvalidation: 148.66,
-    profileStop: 122.72,
     target: 55.56,
     lines: [
       { from: ["2024-04-08", 125.76], to: ["2026-11-30", 151.66] },
@@ -6192,7 +6184,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 402.12,
     confirm: 382.62,
     invalidation: 389.78, breakInvalidation: 401.61,
-    profileStop: 427.63,
+    profileStop: 384.84,
     target: 268.75,
     lines: [
       { from: ["2026-07-21", 572.5], to: ["2026-12-04", 523.14] },
@@ -6349,7 +6341,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-11-30",
       signal: 394.79,
       confirm: 404.88,
-      invalidation: 386.24, profileStop: 304.03,
+      invalidation: 386.24, profileStop: 339.46,
       target: 614.66,
       lines: [
         { from: ["2026-04-24", 651.29], to: ["2026-12-04", 386.24] },
@@ -6409,7 +6401,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 4.45,
     invalidation: 4.61,
     breakInvalidation: 4.56,
-    profileStop: 4.69,
+    profileStop: 4.62,
     target: 2.11,
     lines: [
       { from: ["2026-09-21", 4.15], to: ["2026-12-04", 7.0] },
@@ -6425,7 +6417,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-12-03",
       confirm: 4.45,
       invalidation: 4.95,
-      profileStop: 4.69,
+      profileStop: 4.62,
       target: 3.95,
       note: "Auto-detected bearish engulfing on the daily chart. The break was confirmed with a daily close below $4.45 on Dec 3.",
     },
@@ -6532,7 +6524,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 1629.98,
     confirm: 1535.33,
     invalidation: 1679.32, breakInvalidation: 1632.04,
-    profileStop: 1657.86,
+    profileStop: 1684.18,
     target: 1155.02,
     lines: [
       { from: ["2026-04-28", 1839.78], to: ["2026-12-04", 2154.29] },
@@ -6568,7 +6560,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 1739.58,
         confirm: 1594.03,
         invalidation: 1858.34, breakInvalidation: 1756.54,
-        profileStop: 1853.58,
+        profileStop: 1826.97,
         target: 1224.69,
         lines: [
           { from: ["2025-02-10", 778.36], to: ["2026-11-30", 2373.23] },
@@ -6642,7 +6634,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 47.57,
     invalidation: 62.09,
     breakInvalidation: 59.02,
-    profileStop: 64.47,
+    profileStop: 65.19,
     target: 19.22,
     lines: [
       { from: ["2026-06-29", 91.82], to: ["2026-10-19", 98.82] },
@@ -6674,7 +6666,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 361.53,
     invalidation: 247.11,
     breakInvalidation: 247.11,
-    profileStop: 299.8,
+    profileStop: 338,
     target: 528.33,
     lines: [
       { from: ["2026-07-20", 739.6], to: ["2026-12-04", 351.63] },
@@ -6692,7 +6684,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 388.56,
       invalidation: 442.4,
       breakInvalidation: 431.86,
-      profileStop: 439.95,
+      profileStop: 514.33,
       target: 175.24,
       lines: [
         { from: ["2026-03-02", 588.38], to: ["2026-11-30", 691.13] },
@@ -6712,7 +6704,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 361.53,
         invalidation: 351.63,
         breakInvalidation: 351.63,
-        profileStop: 299.8,
+        profileStop: 338,
         target: 475.53,
         lines: [
           { from: ["2026-08-19", 651.61], to: ["2026-12-04", 351.63] },
@@ -6774,7 +6766,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 3146.0,
     invalidation: 2737.85,
     breakInvalidation: 2894.72,
-    profileStop: 2930.35,
     target: 4211.42,
     lines: [
       { from: ["2025-05-12", 4855.57], to: ["2026-11-30", 2737.85] },
@@ -6792,7 +6783,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 3146.0,
       invalidation: 2628.01,
       breakInvalidation: 2704.99,
-      profileStop: 2930.35,
       target: 3641.58,
       lines: [
         { from: ["2025-05-26", 4764.06], to: ["2026-11-30", 2784.05] },
@@ -6810,7 +6800,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-01",
         signal: 3348.33,
         confirm: 3259.65,
-        invalidation: 3449.28,
+        invalidation: 3449.28, profileStop: 3263.85,
         target: 2844.65,
         lines: [
           { from: ["2026-08-07", 3129.09], to: ["2026-12-04", 3449.28] },
@@ -6828,7 +6818,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 3280.15,
         confirm: 3259.65,
         invalidation: 3329.62,
-        breakInvalidation: 3292.51,
+        breakInvalidation: 3292.51, profileStop: 3263.85,
         target: 1955.37,
         lines: [
           { from: ["2026-06-01", 3046.43], to: ["2026-12-04", 4654.4] },
@@ -6870,7 +6860,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 151.35,
     confirm: 147.23,
     invalidation: 154.26, breakInvalidation: 151.65,
-    profileStop: 152.2,
+    profileStop: 174.06,
     target: 65.83,
     lines: [
       { from: ["2026-04-21", 193.92], to: ["2026-12-04", 239.78] },
@@ -6887,7 +6877,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 177.82,
       confirm: 170.12,
       invalidation: 214.98, breakInvalidation: 216.82,
-      profileStop: 172.18,
+      profileStop: 203.12,
       target: 111.33,
       lines: [
         { from: ["2025-10-06", 225.0], to: ["2026-11-30", 214.98] },
@@ -6905,7 +6895,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-04",
         signal: 155.54,
         confirm: 158.13,
-        invalidation: 130.27, breakInvalidation: 154.39,
+        invalidation: 130.27, breakInvalidation: 154.39, profileStop: 149.47,
         target: 185.76,
         lines: [
           { from: ["2026-08-19", 216.42], to: ["2026-12-04", 130.27] },
@@ -7055,7 +7045,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 78.92,
     confirm: 75.74,
     invalidation: 103.72, breakInvalidation: 100.48,
-    profileStop: 90.25,
+    profileStop: 87.48,
     target: 36.42,
     lines: [
       { from: ["2025-07-07", 92.47], to: ["2026-11-30", 103.72] },
@@ -7072,7 +7062,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 58.32,
       confirm: 60.15,
       invalidation: 57.75, breakInvalidation: 58.03,
-      profileStop: 51.53,
+      profileStop: 50.96,
       target: 82.7,
       lines: [
         { from: ["2026-06-03", 93.71], to: ["2026-12-04", 57.75] },
@@ -7091,7 +7081,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 56.01,
         confirm: 59.82,
         invalidation: 50.99, breakInvalidation: 50.45,
-        profileStop: 51.78,
+        profileStop: 50.81,
         target: 72.06,
         lines: [
           { from: ["2026-08-14", 75.65], to: ["2026-12-04", 46.74] },
@@ -7109,7 +7099,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 73.96,
         confirm: 66.22,
         invalidation: 93.4, breakInvalidation: 75.81,
-        profileStop: 90.25,
+        profileStop: 86.56,
         target: 42.51,
         lines: [
           { from: ["2025-09-22", 67.45], to: ["2026-11-30", 124.84] },
@@ -7167,7 +7157,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 88.41,
     confirm: 95.6,
     invalidation: 75.29, breakInvalidation: 85.78,
-    profileStop: 88.01,
     target: 138.32,
     lines: [
       { from: ["2026-09-14", 227.45], to: ["2026-12-04", 75.29] },
@@ -7184,7 +7173,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 161.21,
       confirm: 145.75,
       invalidation: 155.57, breakInvalidation: 160.91,
-      profileStop: 228.05,
+      profileStop: 187.89,
       target: 67.13,
       lines: [
         { from: ["2026-05-27", 269.39], to: ["2026-12-04", 249.65] },
@@ -7250,7 +7239,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 279.6,
     invalidation: 193.68,
     breakInvalidation: 253.08,
-    profileStop: 277.45,
+    profileStop: 256.64,
     target: 401.83,
     lines: [
       { from: ["2025-08-18", 442.4], to: ["2026-11-30", 193.68] },
@@ -7268,7 +7257,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 251.31,
       invalidation: 266.92,
       breakInvalidation: 262.98,
-      profileStop: 283.41,
+      profileStop: 280.7,
       target: 204.98,
       lines: [
         { from: ["2026-06-16", 272.42], to: ["2026-12-04", 324.49] },
@@ -7443,7 +7432,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 240.17,
     invalidation: 274.04,
     breakInvalidation: 250.2,
-    profileStop: 249.98,
+    profileStop: 264.08,
     target: 183.59,
     lines: [
       { from: ["2026-07-06", 209.5], to: ["2026-12-04", 337.06] },
@@ -7689,7 +7678,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 198.19,
       confirm: 186.51,
       invalidation: 194.45, breakInvalidation: 198.01,
-      profileStop: 236.91,
+      profileStop: 253.92,
       target: 112.27,
       lines: [
         { from: ["2026-05-26", 304.25], to: ["2026-12-04", 280.37] },
@@ -7777,7 +7766,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 619.95,
       invalidation: 742.37,
       breakInvalidation: 725.78,
-      profileStop: 643.55,
       target: 404.05,
       lines: [
         { from: ["2025-09-08", 483.38], to: ["2026-11-30", 1014.33] },
@@ -7833,7 +7821,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 621.13,
         invalidation: 696.78,
         breakInvalidation: 698.06,
-        profileStop: 638.98,
+        profileStop: 648.65,
         target: 546.61,
         lines: [
           { from: ["2026-07-15", 711.0], to: ["2026-12-04", 696.78] },
@@ -7876,7 +7864,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 344.19,
     confirm: 353.5,
     invalidation: 238.19, breakInvalidation: 247.13,
-    profileStop: 318.71,
+    profileStop: 315.95,
     target: 508.06,
     lines: [
       { from: ["2026-09-10", 741.4], to: ["2026-12-04", 323.28] },
@@ -7893,7 +7881,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 396.31,
       confirm: 366.62,
       invalidation: 384.17, breakInvalidation: 395.74,
-      profileStop: 444.92,
+      profileStop: 473.84,
       target: 207.97,
       lines: [
         { from: ["2026-08-11", 619.35], to: ["2026-12-04", 572.51] },
@@ -8024,7 +8012,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 706.84,
       confirm: 691.09,
       invalidation: 857.18, breakInvalidation: 860.16,
-      profileStop: 786.04,
+      profileStop: 789.88,
       target: 513.69,
       lines: [
         { from: ["2026-05-20", 870.79], to: ["2026-12-04", 857.18] },
@@ -8158,7 +8146,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 145.08,
     invalidation: 304.81,
     breakInvalidation: 198.27,
-    profileStop: 162.49,
+    profileStop: 164.12,
     target: 119.67,
     lines: [
       { from: ["2025-09-01", 124.29], to: ["2026-11-02", 304.81] },
@@ -8181,7 +8169,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         flag: "Monthly close pending",
         confirm: 242.93,
         invalidation: 158.38,
-        profileStop: 159.01,
+        profileStop: 157.28,
         target: 327.48,
         confirmRule: "a completed monthly close above $242.93.",
         failRule: "a completed monthly close below $158.38.",
@@ -8211,7 +8199,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-09",
         signal: 178.93,
         confirm: 171.03,
-        invalidation: 190.82, breakInvalidation: 180.11, profileStop: 262.58,
+        invalidation: 190.82, breakInvalidation: 180.11, profileStop: 226.9,
         target: 58.53,
         lines: [
           { from: ["2026-07-01", 246.38], to: ["2026-12-04", 311.22] },
@@ -8238,7 +8226,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 412.7,
     confirm: 386.01,
     invalidation: 429.23, breakInvalidation: 415.06,
-    profileStop: 427.58,
+    profileStop: 393.97,
     target: 213.98,
     lines: [
       { from: ["2024-07-15", 335.12], to: ["2026-11-30", 627.96] },
@@ -8254,7 +8242,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-12-03",
       signal: 327.9,
       confirm: 353.32,
-      invalidation: 319.13, breakInvalidation: 322.05,
+      invalidation: 319.13, breakInvalidation: 322.05, profileStop: 345.66,
       target: 450.38,
       lines: [
         { from: ["2026-08-06", 564.48], to: ["2026-12-04", 319.13] },
@@ -8274,7 +8262,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 369.97,
         confirm: 350.05,
         invalidation: 364.58, breakInvalidation: 369.71,
-        profileStop: 396.48,
+        profileStop: 375.85,
         target: 298.33,
         lines: [
           { from: ["2026-07-02", 463.94], to: ["2026-12-04", 436.22] },
@@ -8292,7 +8280,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 365.44,
         confirm: 350.05,
         invalidation: 383.04, breakInvalidation: 366.27,
-        profileStop: 396.48,
+        profileStop: 375.85,
         target: 220.27,
         lines: [
           { from: ["2026-05-14", 409.99], to: ["2026-12-04", 528.21] },
@@ -8309,7 +8297,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-03",
         signal: 331.96,
         confirm: 353.32,
-        invalidation: 292.81, breakInvalidation: 294.25,
+        invalidation: 292.81, breakInvalidation: 294.25, profileStop: 345.66,
         target: 412.27,
         lines: [
           { from: ["2026-09-03", 510.56], to: ["2026-12-04", 323.18] },
@@ -8387,7 +8375,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 102.21,
         confirm: 90.06,
         invalidation: 95.85, breakInvalidation: 101.3,
-        profileStop: 121.82,
+        profileStop: 116.13,
         target: 54.84,
         lines: [
           { from: ["2026-05-18", 168.68], to: ["2026-11-30", 143.23] },
@@ -8502,7 +8490,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 10.63,
     invalidation: 7.87,
     breakInvalidation: 9.95,
-    profileStop: 9,
     target: 15.61,
     lines: [
       { from: ["2025-04-07", 16.82], to: ["2026-11-30", 7.87] },
@@ -8594,7 +8581,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 55.85,
     confirm: 56.1,
     invalidation: 55.56, breakInvalidation: 55.79,
-    profileStop: 49.34,
+    profileStop: 54.43,
     target: 69.97,
     lines: [
       { from: ["2026-06-01", 62.9], to: ["2026-12-04", 55.56] },
@@ -8629,7 +8616,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 48.87,
         confirm: 45.66,
         invalidation: 69.89,
-        profileStop: 54.66,
+        profileStop: 47.37,
         target: 20.24,
         lines: [
           { from: ["2024-11-04", 62.07], to: ["2026-11-30", 69.89] },
@@ -8704,7 +8691,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 50.03,
     confirm: 43.38,
     invalidation: 52.1,
-    breakInvalidation: 51.07,
+    breakInvalidation: 51.07, profileStop: 62.14,
     target: 24.43,
     lines: [
       { from: ["2026-06-01", 64.25], to: ["2026-11-30", 77.7] },
@@ -8722,7 +8709,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 50.83,
       invalidation: 77.49,
       breakInvalidation: 75.33,
-      profileStop: 63.52,
+      profileStop: 62.93,
       target: 31.35,
       lines: [
         { from: ["2026-06-02", 64.25], to: ["2026-12-04", 77.49] },
@@ -8742,7 +8729,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 50.83,
         invalidation: 59.01,
         breakInvalidation: 55.44,
-        profileStop: 63.52,
+        profileStop: 62.93,
         target: 33.86,
         lines: [
           { from: ["2026-05-28", 57.82], to: ["2026-12-04", 80.25] },
@@ -8821,7 +8808,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 120.28,
     confirm: 119.79,
     invalidation: 127.54, breakInvalidation: 120.84,
-    profileStop: 124.01,
+    profileStop: 122.83,
     target: 69.69,
     lines: [
       { from: ["2026-05-14", 99.36], to: ["2026-12-04", 178.13] },
@@ -8932,7 +8919,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 324.03,
     confirm: 336.3,
     invalidation: 240.65,
-    breakInvalidation: 213.25, profileStop: 309.22,
+    breakInvalidation: 213.25, profileStop: 259.61,
     target: 521.79,
     lines: [
       { from: ["2026-01-26", 569.38], to: ["2026-11-02", 205.91] },
@@ -8949,7 +8936,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-11-18",
       signal: 345.24,
       confirm: 319.84,
-      invalidation: 346.63,
+      invalidation: 346.63, profileStop: 324.76,
       target: 259.37,
       lines: [
         { from: ["2026-08-24", 372.98], to: ["2026-12-04", 346.63] },
@@ -9008,7 +8995,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 212.67,
       confirm: 216.84,
       invalidation: 189.86, breakInvalidation: 189.9,
-      profileStop: 195.9,
+      profileStop: 196.93,
       target: 241.87,
       lines: [
         { from: ["2026-07-15", 226.33], to: ["2026-12-04", 211.8] },
@@ -9293,7 +9280,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-11-30",
     signal: 132.71,
     confirm: 142.18,
-    invalidation: 121.13, breakInvalidation: 130.78,
+    invalidation: 121.13, breakInvalidation: 130.78, profileStop: 142.13,
     target: 169.99,
     lines: [
       { from: ["2026-10-02", 207.98], to: ["2026-11-27", 132.71] },
@@ -9342,7 +9329,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-12-07",
     signal: 31.75,
     confirm: 31.1,
-    invalidation: 41.93, breakInvalidation: 31.81, profileStop: 38.09,
+    invalidation: 41.93, breakInvalidation: 31.81, profileStop: 40.52,
     target: 21.56,
     lines: [
       { from: ["2026-09-15", 38.38], to: ["2026-12-04", 41.93] },
@@ -9533,7 +9520,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 198.39,
     confirm: 208.42,
     invalidation: 140.27, breakInvalidation: 142.47,
-    profileStop: 199.44,
     target: 305.36,
     lines: [
       { from: ["2026-08-20", 465.37], to: ["2026-12-04", 187.11] },
@@ -9568,7 +9554,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 298.95,
         confirm: 317.13,
         invalidation: 132.96, breakInvalidation: 191.73,
-        profileStop: 264.87,
+        profileStop: 276.35,
         target: 440.44,
         lines: [
           { from: ["2026-06-01", 485.02], to: ["2026-11-30", 182.66] },
@@ -9610,7 +9596,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 1543.31,
     confirm: 1469.01,
     invalidation: 1537.07, breakInvalidation: 1540.19,
-    profileStop: 1708.73,
+    profileStop: 1737.62,
     target: 569.25,
     lines: [
       { from: ["2024-12-30", 2667.07], to: ["2026-11-30", 2511.13] },
@@ -9627,7 +9613,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 1627.65,
       confirm: 1469.01,
       invalidation: 1715.86, breakInvalidation: 1662.94,
-      profileStop: 1711.91,
+      profileStop: 1493.33,
       target: 1044.21,
       lines: [
         { from: ["2026-05-22", 1703.92], to: ["2026-12-04", 2299.3] },
@@ -9647,7 +9633,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 1600.33,
         confirm: 1469.01,
         invalidation: 1551.96, breakInvalidation: 1580.99,
-        profileStop: 1711.91,
+        profileStop: 1493.33,
         target: 1319.61,
         lines: [
           { from: ["2026-07-17", 2069.73], to: ["2026-12-04", 1832.69] },
@@ -9725,7 +9711,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 517.31,
     invalidation: 598.83,
     breakInvalidation: 532.02,
-    profileStop: 531.29,
     target: 459.94,
     lines: [
       { from: ["2026-10-12", 484.82], to: ["2026-12-04", 666.14] },
@@ -9742,7 +9727,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 542.46,
       confirm: 543.66,
       invalidation: 539.47,
-      breakInvalidation: 539.47,
+      breakInvalidation: 539.47, profileStop: 539.61,
       target: 637.97,
       lines: [
         { from: ["2026-03-16", 650.22], to: ["2026-11-30", 539.47] },
@@ -9857,7 +9842,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 44.38,
     confirm: 43.65,
     invalidation: 49.79, breakInvalidation: 44.79,
-    profileStop: 46.69,
     target: 34.38,
     lines: [
       { from: ["2025-09-15", 33.56], to: ["2026-11-30", 59.79] },
@@ -9893,7 +9877,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-10-19",
         signal: 45.25,
         confirm: 45.94,
-        invalidation: 41.37, breakInvalidation: 45.03,
+        invalidation: 41.37, breakInvalidation: 45.03, profileStop: 44.13,
         target: 50.78,
         lines: [
           { from: ["2026-07-09", 52.9], to: ["2026-12-04", 41.37] },
@@ -10114,7 +10098,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 148.8,
       invalidation: 184.63,
       breakInvalidation: 184,
-      profileStop: 192.64,
+      profileStop: 193.62,
       target: 122.42,
       lines: [
         { from: ["2025-09-01", 225.34], to: ["2026-11-30", 245.9] },
@@ -10196,7 +10180,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 39.88,
     confirm: 40.57,
     invalidation: 38.86, breakInvalidation: 39.74,
-    profileStop: 38.04,
     target: 48.14,
     lines: [
       { from: ["2026-06-26", 55.24], to: ["2026-12-04", 38.86] },
@@ -10232,7 +10215,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 45.46,
         confirm: 42.72,
         invalidation: 49.73, breakInvalidation: 46.17,
-        profileStop: 50.63,
+        profileStop: 50.38,
         target: 36.46,
         lines: [
           { from: ["2026-03-02", 44.85], to: ["2026-11-30", 58.73] },
@@ -10324,7 +10307,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 5.8,
       invalidation: 6.15,
       breakInvalidation: 6.35,
-      profileStop: 11.36,
+      profileStop: 11.02,
       target: 2.76,
       lines: [
         { from: ["2026-02-02", 12.06], to: ["2026-11-30", 9.89] },
@@ -10436,7 +10419,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 45.87,
     confirm: 44.28,
     invalidation: 53.93, breakInvalidation: 46.09,
-    profileStop: 45.72,
+    profileStop: 44.75,
     target: 28.87,
     lines: [
       { from: ["2026-06-26", 46.53], to: ["2026-12-04", 70.92] },
@@ -10452,7 +10435,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-09-28",
       signal: 50.71,
       confirm: 46.74,
-      invalidation: 62.75, breakInvalidation: 52.9,
+      invalidation: 62.75, breakInvalidation: 52.9, profileStop: 57.53,
       target: 16.77,
       lines: [
         { from: ["2026-04-13", 60.56], to: ["2026-11-30", 96.69] },
@@ -10489,7 +10472,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 38.76,
         confirm: 37.48,
         invalidation: 38.15, breakInvalidation: 38.67,
-        profileStop: 44.93,
+        profileStop: 38.17,
         target: 26.06,
         lines: [
           { from: ["2026-07-13", 54.96], to: ["2026-12-04", 50.85] },
@@ -10568,7 +10551,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 20.54,
     invalidation: 16.34,
     breakInvalidation: 17.49,
-    profileStop: 18.33,
+    profileStop: 18.22,
     target: 27.22,
     lines: [
       { from: ["2026-06-03", 30.48], to: ["2026-12-04", 16.0] },
@@ -10587,7 +10570,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 22.8,
       invalidation: 24.62,
       breakInvalidation: 25.47,
-      profileStop: 23.69,
+      profileStop: 24.34,
       target: 13.64,
       lines: [
         { from: ["2025-12-08", 27.96], to: ["2026-11-30", 24.62] },
@@ -10607,7 +10590,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 18.15,
         invalidation: 20.91,
         breakInvalidation: 20.72,
-        profileStop: 26.94,
+        profileStop: 27.61,
         target: 14.0,
         lines: [
           { from: ["2026-03-23", 23.93], to: ["2026-11-30", 27.34] },
@@ -10663,7 +10646,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 19.53,
         invalidation: 23.2,
         breakInvalidation: 21.2,
-        profileStop: 23.7,
+        profileStop: 20.31,
         target: 10.2,
         lines: [
           { from: ["2026-06-16", 21.58], to: ["2026-12-04", 34.1] },
@@ -10750,7 +10733,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 105.93,
     confirm: 110.02,
     invalidation: 81.01, breakInvalidation: 103.67,
-    profileStop: 90.07,
+    profileStop: 88.95,
     target: 158.28,
     lines: [
       { from: ["2026-10-08", 171.64], to: ["2026-12-04", 81.01] },
@@ -10785,7 +10768,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-04",
         signal: 117.67,
         confirm: 120.48,
-        invalidation: 99.52, breakInvalidation: 99.52,
+        invalidation: 99.52, breakInvalidation: 99.52, profileStop: 100.72,
         target: 148.22,
         lines: [
           { from: ["2026-10-01", 156.83], to: ["2026-12-04", 116.78] },
@@ -10874,7 +10857,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 153.5,
     confirm: 147.77,
     invalidation: 172.59, breakInvalidation: 154.13,
-    profileStop: 178.49,
+    profileStop: 163.92,
     target: 55.56,
     lines: [
       { from: ["2026-04-17", 168.7], to: ["2026-12-04", 270.54] },
@@ -10927,7 +10910,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 115.38,
         confirm: 89.28,
         invalidation: 104.64, breakInvalidation: 108.94,
-        profileStop: 195.99,
+        profileStop: 185.83,
         target: 70.12,
         lines: [
           { from: ["2026-06-08", 203.62], to: ["2026-11-30", 149.9] },
@@ -11036,7 +11019,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 83.73,
     confirm: 80.61,
     invalidation: 82.25, breakInvalidation: 83.54,
-    profileStop: 85.14,
+    profileStop: 97.5,
     target: 50.89,
     lines: [
       { from: ["2026-05-14", 129.03], to: ["2026-12-04", 115.09] },
@@ -11053,7 +11036,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 84.2,
       confirm: 80.61,
       invalidation: 87.67, breakInvalidation: 84.66,
-      profileStop: 85.14,
+      profileStop: 97.5,
       target: 66.39,
       lines: [
         { from: ["2026-09-25", 94.12], to: ["2026-12-04", 105.48] },
@@ -11072,7 +11055,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 99.62,
         confirm: 93.86,
         invalidation: 100.84, breakInvalidation: 99.85,
-        profileStop: 129.15,
+        profileStop: 126.75,
         target: 54.71,
         lines: [
           { from: ["2025-08-04", 138.13], to: ["2026-11-30", 145.74] },
@@ -11162,7 +11145,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 21.16,
     confirm: 21.47,
     invalidation: 15.55, breakInvalidation: 18.02,
-    profileStop: 20.72,
+    profileStop: 20.48,
     target: 26.15,
     lines: [
       { from: ["2026-06-26", 29.34], to: ["2026-12-04", 16.45] },
@@ -11178,7 +11161,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-08-31",
       signal: 23.21,
       confirm: 22.9,
-      invalidation: 27.81, breakInvalidation: 27.45,
+      invalidation: 27.81, breakInvalidation: 27.45, profileStop: 25.86,
       target: 14.28,
       lines: [
         { from: ["2026-02-23", 26.7], to: ["2026-11-30", 27.81] },
@@ -11402,7 +11385,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 144.22,
     invalidation: 114.28,
     breakInvalidation: 140.21,
-    profileStop: 131.61,
+    profileStop: 127.79,
     target: 168.44,
     lines: [
       { from: ["2026-10-07", 188.45], to: ["2026-12-04", 141.36] },
@@ -11420,7 +11403,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 151.29,
       invalidation: 121.06,
       breakInvalidation: 129.64,
-      profileStop: 112.74,
+      profileStop: 146.55,
       target: 189.95,
       lines: [
         { from: ["2025-08-18", 192.91], to: ["2026-11-30", 121.06] },
@@ -11535,7 +11518,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 180.28,
         confirm: 172.01,
         invalidation: 177.79, breakInvalidation: 180.11,
-        profileStop: 283.88,
+        profileStop: 221.98,
         target: 79.34,
         lines: [
           { from: ["2026-07-23", 294.34], to: ["2026-12-04", 278.74] },
@@ -11629,7 +11612,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 29.39,
     invalidation: 42.98,
     breakInvalidation: 43.3,
-    profileStop: 38.9,
+    profileStop: 32.3,
     target: 12.04,
     lines: [
       { from: ["2026-06-09", 44.95], to: ["2026-12-04", 42.98] },
@@ -11647,7 +11630,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 28.61,
       invalidation: 64.58,
       breakInvalidation: 37.02,
-      profileStop: 34.67,
+      profileStop: 46.82,
       target: 13.87,
       lines: [
         { from: ["2026-02-23", 33.86], to: ["2026-11-30", 83.97] },
@@ -11796,7 +11779,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 6.72,
         confirm: 7.38,
         invalidation: 6.07, breakInvalidation: 6.68,
-        profileStop: 2.47,
+        profileStop: 6.8,
         target: 11.73,
         lines: [
           { from: ["2025-12-01", 7.94], to: ["2026-11-30", 6.07] },
@@ -11878,7 +11861,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 280.96,
     confirm: 295.81,
     invalidation: 270.26, breakInvalidation: 278.28,
-    profileStop: 294.78,
     target: 335.66,
     lines: [
       { from: ["2026-10-02", 387.9], to: ["2026-12-04", 270.26] },
@@ -11895,7 +11877,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 316.34,
       confirm: 295.26,
       invalidation: 351.6, breakInvalidation: 323.4,
-      profileStop: 341.29,
+      profileStop: 327.98,
       target: 215.27,
       lines: [
         { from: ["2026-03-09", 184.74], to: ["2026-11-30", 452.67] },
@@ -11949,7 +11931,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 311.04,
         confirm: 295.26,
         invalidation: 327.81, breakInvalidation: 311.74,
-        profileStop: 347.31,
+        profileStop: 344.14,
         target: 241.06,
         lines: [
           { from: ["2026-07-06", 323.03], to: ["2026-12-04", 397.79] },
@@ -11967,7 +11949,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 312.86,
         confirm: 295.26,
         invalidation: 396.5, breakInvalidation: 380.79,
-        profileStop: 347.31,
+        profileStop: 344.14,
         target: 230.78,
         lines: [
           { from: ["2026-06-18", 316.6], to: ["2026-12-04", 396.5] },
@@ -11994,7 +11976,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 437.37,
     invalidation: 479.12,
     breakInvalidation: 455.68,
-    profileStop: 470.12,
+    profileStop: 446.21,
     target: 334.94,
     lines: [
       { from: ["2026-07-21", 391.03], to: ["2026-12-04", 595.59] },
@@ -12108,7 +12090,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 15.29,
     confirm: 14.66,
     invalidation: 16.15, breakInvalidation: 15.36,
-    profileStop: 17.47,
+    profileStop: 15.73,
     target: 7.42,
     lines: [
       { from: ["2026-07-21", 17.67], to: ["2026-12-04", 24.02] },
@@ -12129,7 +12111,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 14.04,
       confirm: 13.52,
       invalidation: 13.94, breakInvalidation: 14.03,
-      profileStop: 17.47,
+      profileStop: 15.72,
       target: 9.79,
       lines: [
         { from: ["2026-04-21", 19.77], to: ["2026-12-04", 18.19] },
@@ -12168,7 +12150,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 17.33,
         confirm: 16.93,
         invalidation: 22.22, breakInvalidation: 18.14,
-        profileStop: 29.68,
+        profileStop: 28.64,
         target: 11.06,
         lines: [
           { from: ["2026-06-15", 18.7], to: ["2026-11-30", 28.49] },
@@ -12263,7 +12245,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 464.2,
     invalidation: 454.62,
     breakInvalidation: 454.62,
-    profileStop: 386.46,
+    profileStop: 382.04,
     target: 586.51,
     lines: [
       { from: ["2024-11-18", 599.9], to: ["2026-11-30", 454.62] },
@@ -12302,7 +12284,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 469.2,
         invalidation: 509.79,
         breakInvalidation: 476.37,
-        profileStop: 474.1,
+        profileStop: 469.77,
         target: 339.03,
         lines: [
           { from: ["2026-08-07", 413.2], to: ["2026-12-04", 644.35] },
@@ -12379,7 +12361,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 1.76,
     confirm: 1.54,
     invalidation: 1.8, breakInvalidation: 1.77,
-    profileStop: 2.39,
+    profileStop: 1.98,
     target: 0.54,
     lines: [
       { from: ["2026-04-17", 2.78], to: ["2026-12-04", 3.02] },
@@ -12396,7 +12378,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 1.32,
       confirm: 1.36,
       invalidation: 0.93, breakInvalidation: 1.01,
-      profileStop: 1.21,
+      profileStop: 1.32,
       target: 2.13,
       lines: [
         { from: ["2026-08-13", 3.94], to: ["2026-12-04", 1.14] },
@@ -12450,7 +12432,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 1.98,
         confirm: 1.76,
         invalidation: 2.76,
-        profileStop: 2.38,
+        profileStop: 1.98,
         target: 0.82,
         lines: [
           { from: ["2026-05-13", 2.9], to: ["2026-12-04", 2.76] },
@@ -12468,7 +12450,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 1.56,
         confirm: 1.41,
         invalidation: 1.51, breakInvalidation: 1.56,
-        profileStop: 2.06,
+        profileStop: 1.84,
         target: 0.48,
         lines: [
           { from: ["2026-06-10", 2.97], to: ["2026-12-04", 2.59] },
@@ -12494,7 +12476,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 364.33,
     confirm: 384.5,
     invalidation: 269.53, breakInvalidation: 273.86,
-    profileStop: 356.13,
+    profileStop: 344.39,
     target: 488.55,
     lines: [
       { from: ["2026-05-19", 467.62], to: ["2026-12-04", 350.78] },
@@ -12600,7 +12582,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 64.45,
     invalidation: 85.02,
     breakInvalidation: 64.93,
-    profileStop: 65.92,
+    profileStop: 66.62,
     target: 44.71,
     lines: [
       { from: ["2026-05-22", 74.97], to: ["2026-12-04", 85.02] },
@@ -12617,7 +12599,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 71.13,
       confirm: 70.06,
       invalidation: 72.55,
-      breakInvalidation: 71.25,
+      breakInvalidation: 71.25, profileStop: 83.28,
       target: 36.07,
       lines: [
         { from: ["2024-12-16", 94.39], to: ["2026-11-30", 107.61] },
@@ -12713,7 +12695,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 152.12,
     confirm: 142.15,
     invalidation: 243.9,
-    profileStop: 170.08,
+    profileStop: 170.96,
     target: 50.68,
     lines: [
       { from: ["2025-01-20", 199.84], to: ["2026-11-30", 243.9] },
@@ -12748,7 +12730,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 152.23,
         confirm: 142.15,
         invalidation: 189.06, breakInvalidation: 154.28,
-        profileStop: 170.08,
+        profileStop: 170.96,
         target: 83.39,
         lines: [
           { from: ["2026-01-26", 167.88], to: ["2026-11-30", 257.9] },
@@ -12765,7 +12747,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-08-31",
         signal: 134.86,
         confirm: 144.03,
-        invalidation: 110.08, breakInvalidation: 133.09,
+        invalidation: 110.08, breakInvalidation: 133.09, profileStop: 141.9,
         target: 177.07,
         lines: [
           { from: ["2025-08-04", 232.21], to: ["2026-11-30", 110.08] },
@@ -12842,7 +12824,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 383.37,
       confirm: 331.81,
       invalidation: 366.49, breakInvalidation: 376.13,
-      profileStop: 573.62,
+      profileStop: 384.6,
       target: 210.01,
       lines: [
         { from: ["2026-05-18", 607.36], to: ["2026-11-30", 539.86] },
@@ -12961,7 +12943,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 354.91,
     invalidation: 349.07,
     breakInvalidation: 351.27,
-    profileStop: 315.02,
+    profileStop: 311.67,
     target: 420.27,
     lines: [
       { from: ["2026-07-01", 429.14], to: ["2026-12-04", 349.07] },
@@ -13038,7 +13020,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 261.52,
       invalidation: 184.96,
       breakInvalidation: 185.42,
-      profileStop: 220.46,
+      profileStop: 228.98,
       target: 317.92,
       lines: [
         { from: ["2026-10-02", 285.74], to: ["2026-12-04", 239.49] },
@@ -13096,7 +13078,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 261.52,
         invalidation: 240.03,
         breakInvalidation: 242,
-        profileStop: 220.46,
+        profileStop: 228.98,
         target: 314.12,
         lines: [
           { from: ["2026-10-16", 273.49], to: ["2026-12-04", 240.03] },
@@ -13174,7 +13156,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-11-04",
     signal: 44.2,
     confirm: 45.29,
-    invalidation: 33.24, breakInvalidation: 37.41, profileStop: 43.93,
+    invalidation: 33.24, breakInvalidation: 37.41, profileStop: 45.08,
     target: 53.39,
     lines: [
       { from: ["2026-08-17", 57.21], to: ["2026-11-04", 41.7] },
@@ -13388,7 +13370,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 246.65,
     invalidation: 295.75,
     breakInvalidation: 261.47,
-    profileStop: 268.33,
     target: 187.3,
     lines: [
       { from: ["2025-12-08", 168.07], to: ["2026-11-30", 362.3] },
@@ -13525,7 +13506,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 95.54,
       confirm: 94.77,
       invalidation: 125.56, breakInvalidation: 125.43,
-      profileStop: 124.12,
+      profileStop: 111.32,
       target: 45.21,
       lines: [
         { from: ["2026-01-05", 124.35], to: ["2026-11-30", 125.56] },
@@ -13566,7 +13547,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 90.66,
         confirm: 96.1,
         invalidation: 25.1, breakInvalidation: 51.57,
-        profileStop: 72.92,
+        profileStop: 70.66,
         target: 144.74,
         lines: [
           { from: ["2025-08-18", 169.16], to: ["2026-11-30", 43.94] },
@@ -13638,7 +13619,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 95.08,
     invalidation: 93.21,
     breakInvalidation: 93,
-    profileStop: 89.1,
+    profileStop: 87.48,
     target: 119.81,
     lines: [
       { from: ["2024-01-22", 85.51], to: ["2026-11-30", 93.21] },
@@ -13678,7 +13659,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 87.0,
         confirm: 88.04,
         invalidation: 81.13,
-        breakInvalidation: 86.7,
+        breakInvalidation: 86.7, profileStop: 82.34,
         target: 101.67,
         lines: [
           { from: ["2026-07-09", 96.38], to: ["2026-12-04", 81.13] },
@@ -13734,7 +13715,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 31.94,
     confirm: 30.86,
     invalidation: 32.84, breakInvalidation: 32,
-    profileStop: 30.86,
+    profileStop: 33.23,
     target: 15.19,
     lines: [
       { from: ["2026-07-10", 46.5], to: ["2026-12-04", 49.59] },
@@ -13751,7 +13732,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 28.16,
       confirm: 26.68,
       invalidation: 26.8, breakInvalidation: 28.07,
-      profileStop: 33.3,
+      profileStop: 29.78,
       target: 17.8,
       lines: [
         { from: ["2026-07-10", 46.5], to: ["2026-12-04", 37.16] },
@@ -13769,7 +13750,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-03",
         signal: 22.22,
         confirm: 22.55,
-        invalidation: 20.95, breakInvalidation: 21.59,
+        invalidation: 20.95, breakInvalidation: 21.59, profileStop: 22.06,
         target: 36.96,
         lines: [
           { from: ["2026-10-08", 46.38], to: ["2026-12-04", 20.95] },
@@ -13860,7 +13841,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 56.34,
     confirm: 55.03,
     invalidation: 55.57, breakInvalidation: 56.22,
-    profileStop: 61.61,
+    profileStop: 65.64,
     target: 35.79,
     lines: [
       { from: ["2026-07-24", 81.59], to: ["2026-12-04", 76.12] },
@@ -13876,7 +13857,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-11-02",
       signal: 63.25,
       confirm: 61.43,
-      invalidation: 65.72, breakInvalidation: 63.75,
+      invalidation: 65.72, breakInvalidation: 63.75, profileStop: 70.68,
       target: 41.83,
       lines: [
         { from: ["2025-02-10", 40.8], to: ["2026-11-30", 87.14] },
@@ -14058,7 +14039,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 131.55,
       invalidation: 142.55,
       breakInvalidation: 142.82,
-      profileStop: 208.13,
+      profileStop: 213.41,
       target: 79.43,
       lines: [
         { from: ["2026-02-23", 216.35], to: ["2026-11-16", 206.19] },
@@ -14096,7 +14077,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 136.89,
         invalidation: 164.6,
         breakInvalidation: 162.2,
-        profileStop: 213.16,
+        profileStop: 215.37,
         target: 89.26,
         lines: [
           { from: ["2026-02-09", 211.7], to: ["2026-11-30", 236.94] },
@@ -14141,7 +14122,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 87.79,
     invalidation: 96.34,
     breakInvalidation: 89.92,
-    profileStop: 89.1,
+    profileStop: 109.95,
     target: 18.99,
     lines: [
       { from: ["2025-04-07", 105.28], to: ["2026-11-02", 163.77] },
@@ -14164,7 +14145,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-11-02",
       signal: 78.76,
       confirm: 73.89,
-      invalidation: 77.29, breakInvalidation: 78.7, profileStop: 89.93,
+      invalidation: 77.29, breakInvalidation: 78.7, profileStop: 95.97,
       target: 42.14,
       lines: [
         { from: ["2026-04-17", 123.69], to: ["2026-12-04", 113.91] },
@@ -14190,7 +14171,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 170.4,
     confirm: 166.45,
     invalidation: 175.01, breakInvalidation: 171.11,
-    profileStop: 177.18,
     target: 148.41,
     lines: [
       { from: ["2026-05-28", 150.21], to: ["2026-12-04", 197.01] },
@@ -14207,7 +14187,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 156.79,
       confirm: 161.67,
       invalidation: 138.59, breakInvalidation: 155.66,
-      profileStop: 145.18,
+      profileStop: 146.58,
       target: 190.96,
       lines: [
         { from: ["2026-03-09", 181.83], to: ["2026-11-30", 138.59] },
@@ -14226,7 +14206,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 171.32,
         confirm: 167.39,
         invalidation: 197.01, breakInvalidation: 189.92,
-        profileStop: 177.18,
         target: 149.88,
         lines: [
           { from: ["2026-05-28", 150.21], to: ["2026-12-04", 197.01] },
@@ -14301,7 +14280,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 207.02,
     confirm: 213.72,
     invalidation: 204.78, breakInvalidation: 206.74,
-    profileStop: 203.61,
+    profileStop: 182.59,
     target: 303.12,
     lines: [
       { from: ["2024-02-12", 245.7], to: ["2026-11-30", 204.78] },
@@ -14358,7 +14337,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 206.09,
         confirm: 207.26,
         invalidation: 177.62, breakInvalidation: 204.1,
-        profileStop: 201.88,
+        profileStop: 200.92,
         target: 291.09,
         lines: [
           { from: ["2026-05-27", 265.67], to: ["2026-12-04", 177.62] },
@@ -14585,7 +14564,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 348.72,
     confirm: 363.83,
     invalidation: 315.69, breakInvalidation: 344.76,
-    profileStop: 319.69,
+    profileStop: 321.28,
     target: 544.23,
     lines: [
       { from: ["2024-05-27", 488.76], to: ["2026-11-30", 315.69] },
@@ -14657,7 +14636,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 348.53,
         confirm: 363.83,
         invalidation: 292.63, breakInvalidation: 302.66,
-        profileStop: 319.69,
+        profileStop: 321.28,
         target: 403.24,
         lines: [
           { from: ["2025-09-22", 385.83], to: ["2026-11-30", 323.33] },
@@ -14700,7 +14679,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 68.48,
     invalidation: 77.8,
     breakInvalidation: 72.53,
-    profileStop: 83.45,
+    profileStop: 82.67,
     target: 44.42,
     lines: [
       { from: ["2026-06-04", 53.97], to: ["2026-12-04", 105.5] },
@@ -14872,7 +14851,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 345.07,
     confirm: 352.33,
     invalidation: 339.64, breakInvalidation: 344.46,
-    profileStop: 332.96,
+    profileStop: 331.3,
     target: 409.32,
     lines: [
       { from: ["2026-07-08", 371.3], to: ["2026-12-04", 339.64] },
@@ -15039,7 +15018,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 443.74,
     confirm: 420.03,
     invalidation: 578.05, breakInvalidation: 447.37,
-    profileStop: 428.61,
+    profileStop: 438.37,
     target: 139.19,
     lines: [
       { from: ["2026-07-21", 534.12], to: ["2026-12-04", 882.6] },
@@ -15074,7 +15053,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-09-28",
         signal: 405.26,
         confirm: 418.93,
-        invalidation: 126.06, breakInvalidation: 319.35,
+        invalidation: 126.06, breakInvalidation: 319.35, profileStop: 372.93,
         target: 518.21,
         lines: [
           { from: ["2026-05-11", 748.89], to: ["2026-11-30", 126.06] },
@@ -15291,7 +15270,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-08-17",
     signal: 25.2,
     confirm: 26.76,
-    invalidation: 22.64, breakInvalidation: 24.9, profileStop: 24.77,
+    invalidation: 22.64, breakInvalidation: 24.9, profileStop: 24.12,
     target: 39.86,
     lines: [
       { from: ["2024-05-27", 42.35], to: ["2026-11-30", 22.64] },
@@ -15434,7 +15413,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-11-30",
       confirm: 55.66,
       invalidation: 65.27,
-      profileStop: 56,
+      profileStop: 63.7,
       target: 46.05,
       note: "Auto-detected bearish engulfing on the weekly chart. The break was confirmed with a weekly close below $55.66 on Nov 30.",
     },
@@ -15452,7 +15431,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 54.86,
         confirm: 59.38,
         invalidation: 54.01,
-        profileStop: 51.24,
+        profileStop: 50.72,
         target: 65.92,
         lines: [
           { from: ["2026-06-01", 59.08], to: ["2026-12-04", 54.01] },
@@ -15548,7 +15527,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     trend: "flat",
     signal: 34.03,
     confirm: 32.4,
-    invalidation: 34.7, breakInvalidation: 34.25, profileStop: 35.95,
+    invalidation: 34.7, breakInvalidation: 34.25, profileStop: 33.58,
     target: 13.52,
     lines: [
       { from: ["2026-06-01", 49.39], to: ["2026-11-30", 55.2] },
@@ -15661,7 +15640,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 130.07,
     invalidation: 84.9,
     breakInvalidation: 87.32,
-    profileStop: 122.3,
+    profileStop: 118.59,
     target: 175.45,
     lines: [
       { from: ["2026-05-08", 207.56], to: ["2026-12-04", 120.63] },
@@ -15741,7 +15720,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 21.64,
     confirm: 18.76,
     invalidation: 25.15,
-    breakInvalidation: 22.03,
+    breakInvalidation: 22.03, profileStop: 20.2,
     target: 9.46,
     lines: [
       { from: ["2026-01-12", 19.39], to: ["2026-11-30", 37.33] },
@@ -15833,7 +15812,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 71.51,
     confirm: 64.81,
     invalidation: 74.68, breakInvalidation: 72.31,
-    profileStop: 72.52,
+    profileStop: 74.13,
     target: 39.19,
     lines: [
       { from: ["2026-06-09", 87.38], to: ["2026-12-04", 107.0] },
@@ -15850,7 +15829,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 63.08,
       confirm: 60.56,
       invalidation: 60.84, breakInvalidation: 62.92,
-      profileStop: 72.52,
+      profileStop: 74.13,
       target: 42.56,
       lines: [
         { from: ["2026-10-02", 88.4], to: ["2026-12-04", 81.36] },
@@ -15965,7 +15944,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 171.02,
         invalidation: 214.72,
         breakInvalidation: 210.28,
-        profileStop: 199.58,
         target: 135.06,
         lines: [
           { from: ["2026-07-06", 196.09], to: ["2026-11-30", 214.72] },
@@ -16103,7 +16081,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 32.79,
     confirm: 33.6,
     invalidation: 32.75, breakInvalidation: 32.75,
-    profileStop: 27.41,
+    profileStop: 29.54,
     target: 42.98,
     lines: [
       { from: ["2026-05-21", 38.57], to: ["2026-12-04", 32.75] },
@@ -16137,7 +16115,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-12-07",
         signal: 33.73,
         confirm: 34.29,
-        invalidation: 27.72, breakInvalidation: 33.75, profileStop: 27.41,
+        invalidation: 27.72, breakInvalidation: 33.75, profileStop: 29.54,
         target: 39.74,
         lines: [
           { from: ["2026-09-03", 32.35], to: ["2026-12-04", 33.73] },
@@ -16231,7 +16209,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     trend: "down",
     signal: 1.18,
     confirm: 1.4,
-    invalidation: 0.83, breakInvalidation: 0.83,
+    invalidation: 0.83, breakInvalidation: 0.83, profileStop: 1.19,
     target: 4.03,
     lines: [
       { from: ["2026-05-11", 9.99], to: ["2026-11-30", 0.86] },
@@ -16289,7 +16267,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     confirm: 35.71,
     invalidation: 42.44,
     breakInvalidation: 40.04,
-    profileStop: 43.43,
+    profileStop: 44.21,
     target: 26.46,
     lines: [
       { from: ["2026-09-10", 48.7], to: ["2026-12-04", 55.9] },
@@ -16309,7 +16287,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 31.11,
       confirm: 31.59,
       invalidation: 30.1,
-      profileStop: 30.7,
+      profileStop: 31.54,
       target: 41.64,
       lines: [
         { from: ["2026-09-18", 57.36], to: ["2026-12-04", 30.1] },
@@ -16396,7 +16374,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 45.46,
     confirm: 43.17,
     invalidation: 48.86, breakInvalidation: 45.55,
-    profileStop: 47.5,
+    profileStop: 51.27,
     target: 27.2,
     lines: [
       { from: ["2026-07-02", 57.46], to: ["2026-12-04", 67.12] },
@@ -16412,7 +16390,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       stageDate: "2026-07-06",
       signal: 54.02,
       confirm: 52.98,
-      invalidation: 85.09, breakInvalidation: 79.29,
+      invalidation: 85.09, breakInvalidation: 79.29, profileStop: 82.55,
       target: 23.81,
       lines: [
         { from: ["2026-01-26", 72.93], to: ["2026-11-30", 85.09] },
@@ -16447,7 +16425,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-07-06",
         signal: 54.0,
         confirm: 52.98,
-        invalidation: 72.17, breakInvalidation: 55.58,
+        invalidation: 72.17, breakInvalidation: 55.58, profileStop: 82.55,
         target: 31.46,
         lines: [
           { from: ["2026-03-02", 63.9], to: ["2026-11-30", 94.71] },
@@ -16612,7 +16590,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
     stageDate: "2026-12-07",
     confirm: 10.92,
     invalidation: 13.47,
-    profileStop: 13.08,
     target: 8.37,
     note: "Auto-detected evening star on the daily chart. A daily close below $10.92 would confirm it.",
     alt: {
@@ -16626,7 +16603,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
       confirm: 10.92,
       invalidation: 14.42,
       breakInvalidation: 11.71,
-      profileStop: 13.08,
       target: 8.92,
       lines: [
         { from: ["2026-10-15", 13.1], to: ["2026-12-04", 14.42] },
@@ -16686,7 +16662,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 39.81,
     confirm: 38.24,
     invalidation: 50.65, breakInvalidation: 50.14,
-    profileStop: 41.17,
+    profileStop: 41.59,
     target: 26.71,
     lines: [
       { from: ["2026-05-11", 47.59], to: ["2026-12-04", 50.65] },
@@ -16703,7 +16679,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 37.8,
       confirm: 37.52,
       invalidation: 39.3, breakInvalidation: 37.91,
-      profileStop: 41.53,
+      profileStop: 41.74,
       target: 20.34,
       lines: [
         { from: ["2026-05-18", 41.85], to: ["2026-12-04", 56.75] },
@@ -16722,7 +16698,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 38.05,
         confirm: 44.14,
         invalidation: 27.82, breakInvalidation: 36.84,
-        profileStop: 34.7,
+        profileStop: 32.49,
         target: 52.1,
         lines: [
           { from: ["2025-12-29", 56.69], to: ["2026-11-30", 27.82] },
@@ -17053,7 +17029,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 22.8,
       confirm: 18.4,
       invalidation: 22.36, breakInvalidation: 22.67,
-      profileStop: 32.25,
+      profileStop: 19.14,
       target: 9.51,
       lines: [
         { from: ["2026-06-03", 39.0], to: ["2026-12-04", 35.64] },
@@ -17162,7 +17138,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 230.26,
       confirm: 238.34,
       invalidation: 227.73, breakInvalidation: 229.62,
-      profileStop: 236.23,
+      profileStop: 231.82,
       target: 285.52,
       lines: [
         { from: ["2026-07-14", 291.51], to: ["2026-12-04", 227.73] },
@@ -17453,7 +17429,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 7.42,
         invalidation: 7.66,
         breakInvalidation: 8.23,
-        profileStop: 12.75,
+        profileStop: 9.78,
         target: 2.84,
         lines: [
           { from: ["2026-04-29", 15.68], to: ["2026-12-04", 13.07] },
@@ -17608,7 +17584,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 57.17,
     confirm: 54.6,
     invalidation: 86.8, breakInvalidation: 73.53,
-    profileStop: 59.62,
+    profileStop: 56.44,
     target: 36.99,
     lines: [
       { from: ["2025-07-07", 46.44], to: ["2026-11-30", 86.8] },
@@ -17662,7 +17638,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 55.09,
         confirm: 58.99,
         invalidation: 41.89, breakInvalidation: 45.9,
-        profileStop: 44.77,
+        profileStop: 40.52,
         target: 68.02,
         lines: [
           { from: ["2026-03-09", 69.77], to: ["2026-11-30", 40.42] },
@@ -17738,7 +17714,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 1.31,
     confirm: 1.22,
     invalidation: 1.28, breakInvalidation: 1.31,
-    profileStop: 1.49,
+    profileStop: 1.51,
     target: 0.43,
     lines: [
       { from: ["2026-07-14", 2.36], to: ["2026-12-04", 2.16] },
@@ -17755,7 +17731,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 1.38,
       confirm: 1.35,
       invalidation: 1.43, breakInvalidation: 1.38,
-      profileStop: 1.9,
+      profileStop: 1.94,
       target: 0.62,
       lines: [
         { from: ["2026-09-25", 2.03], to: ["2026-12-04", 2.19] },
@@ -17775,7 +17751,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 1.14,
         confirm: 1.2,
         invalidation: 1.08, breakInvalidation: 1.12,
-        profileStop: 0.96,
+        profileStop: 0.95,
         target: 1.51,
         lines: [
           { from: ["2026-08-24", 2.52], to: ["2026-12-04", 1.08] },
@@ -17854,7 +17830,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 93.24,
     confirm: 74.12,
     invalidation: 132.94,
-    profileStop: 93.82,
+    profileStop: 77.6,
     target: 45.69,
     lines: [
       { from: ["2026-01-26", 130.19], to: ["2026-11-30", 132.94] },
@@ -17871,7 +17847,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       signal: 93.24,
       confirm: 74.12,
       invalidation: 96.22, breakInvalidation: 95.23,
-      profileStop: 93.82,
+      profileStop: 77.6,
       target: 50.55,
       lines: [
         { from: ["2026-02-09", 118.09], to: ["2026-11-30", 138.91] },
@@ -17889,7 +17865,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         stageDate: "2026-11-27",
         signal: 64.22,
         confirm: 68.12,
-        invalidation: 56.77, breakInvalidation: 62.98,
+        invalidation: 56.77, breakInvalidation: 62.98, profileStop: 64.42,
         target: 84.22,
         lines: [
           { from: ["2026-09-28", 116.36], to: ["2026-12-04", 56.77] },
@@ -17967,7 +17943,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 78.5,
     confirm: 75.49,
     invalidation: 86.67, breakInvalidation: 79.32,
-    profileStop: 86.36,
+    profileStop: 88.63,
     target: 49.86,
     lines: [
       { from: ["2026-05-18", 58.53], to: ["2026-12-04", 115.32] },
@@ -18002,7 +17978,6 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 74.47,
         confirm: 72.7,
         invalidation: 100.5, breakInvalidation: 92.69,
-        profileStop: 104.32,
         target: 44.34,
         lines: [
           { from: ["2026-06-01", 62.97], to: ["2026-11-30", 130.63] },
@@ -18080,7 +18055,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 56.86,
     confirm: 58.72,
     invalidation: 55.39, breakInvalidation: 55.98,
-    profileStop: 44.37,
+    profileStop: 55.3,
     target: 66.07,
     lines: [
       { from: ["2026-08-17", 77.93], to: ["2026-12-04", 55.39] },
@@ -18157,7 +18132,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 9.84,
     confirm: 10.49,
     invalidation: 9.53, breakInvalidation: 9.68,
-    profileStop: 8.44,
+    profileStop: 9.07,
     target: 13.66,
     lines: [
       { from: ["2026-09-10", 18.66], to: ["2026-12-04", 9.53] },
@@ -18263,7 +18238,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 1.29,
     confirm: 1.38,
     invalidation: 1.02, breakInvalidation: 1.23,
-    profileStop: 1.26,
+    profileStop: 1.17,
     target: 2.16,
     lines: [
       { from: ["2026-09-08", 5.29], to: ["2026-12-04", 1.02] },
@@ -18339,7 +18314,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         confirm: 107.14,
         invalidation: 128.87,
         breakInvalidation: 127.31,
-        profileStop: 122.69,
+        profileStop: 121.63,
         target: 76.59,
         lines: [
           { from: ["2026-03-30", 119.77], to: ["2026-11-30", 128.87] },
@@ -18521,7 +18496,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     signal: 59.42,
     confirm: 57.24,
     invalidation: 62.8, breakInvalidation: 59.76,
-    profileStop: 67.36,
+    profileStop: 68.09,
     target: 17.89,
     lines: [
       { from: ["2026-05-06", 79.48], to: ["2026-12-04", 104.32] },
@@ -18557,7 +18532,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
         signal: 63.55,
         confirm: 59.21,
         invalidation: 61.02, breakInvalidation: 63.23,
-        profileStop: 76.97,
+        profileStop: 75.96,
         target: 38.66,
         lines: [
           { from: ["2026-05-18", 94.77], to: ["2026-11-30", 85.91] },
