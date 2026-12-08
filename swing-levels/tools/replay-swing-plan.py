@@ -549,16 +549,20 @@ print("\npaste size: %d characters as written, %d as held" % (len(_praw), len(pl
 check("the default paste is under 40,960 characters both ways", 0 < len(plan) <= len(_praw) < 40960)
 
 # --- SNDK, added 8 Dec from the user's daily chart of 4 Dec ---
-# The eight levels are the user's, entered as given. The calls are Claude's, drawn from those levels,
-# the candles and the volume, since no commentary came with the chart, and they carry no time. The
-# volume profile's other prices (the 72 to 81 February base, its 77 to 78 point of control, the 67.02
-# and 66.62 lows, the 106.48 high of 4 Dec) are reported, not entered: a computed level only ever
-# fills a ticker with nothing pasted.
-snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 101.04, 100.44, 99.25, 91.10, 88.22],
+# Eight levels are the user's, entered as given. 106.48, 78.25 and 67.02 were read off the volume and
+# added the same day on the user's request, and their notes say so. The calls are Claude's, drawn from
+# the levels, the candles and the volume, since no commentary came with the chart, and they carry no
+# time. The other volume prices (the 72 to 81 base as a range, the 66.62 low) stay out.
+SNDK_USER = (126.99, 121.02, 110.28, 101.04, 100.44, 99.25, 91.10, 88.22)
+SNDK_VOL = (106.48, 78.25, 67.02)
+snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 106.48, 101.04, 100.44, 99.25, 91.10, 88.22, 78.25, 67.02],
     [(101.04, False, 110.28), (110.28, False, 121.02), (121.02, False, 126.99), (99.25, True, 88.22),
-     (88.22, True, "70s")],
-    5, "Back under the 99.25 to 101.04 pivot zone",
-    absent=(106.48, 77.0, 78.0, 77.95, 67.02, 66.62, 126.38, 121.00, 100.50, 88.28))
+     (88.22, True, 78.25), (78.25, True, 67.02)],
+    6, "Back under the 99.25 to 101.04 pivot zone",
+    absent=(77.0, 78.0, 77.95, 66.62, 126.38, 121.00, 100.50, 88.28, 72.0, 81.0))
+_, _, _snl, _, _ = parse(plan, "SNDK")
+check("SNDK: the three volume levels, and only they, say they were added from the volume",
+      all(("From the volume" in lab) == (v in SNDK_VOL) for v, _, lab in _snl))
 _sb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'SNDK_daily.json'))
 _sd = lambda d, k: _sb[k][_sb['t'].index(d)]
 check("SNDK: 126.99 is the close of 29 Jul to the cent", _sd("2026-07-29", 'c') == 126.99)
@@ -566,9 +570,12 @@ check("SNDK: 121.02 and 100.44 are the 5 Nov high and low within six cents (121.
       round(abs(_sd("2026-11-05", 'h') - 121.02), 2) <= 0.06 and round(abs(_sd("2026-11-05", 'l') - 100.44), 2) <= 0.06)
 check("SNDK: 101.04 sits under the 3 Dec close that fired the call above it (101.12)",
       _sd("2026-12-02", 'c') < 101.04 < _sd("2026-12-03", 'c'))
-check("SNDK: every call's target is one of the user's levels or a zone in words",
-      all(tg in (126.99, 121.02, 110.28, 101.04, 100.44, 99.25, 91.10, 88.22) or isinstance(tg, str)
-          for _, _, tg, _ in snrules))
+check("SNDK: every call's target is one of the block's levels",
+      all(tg in SNDK_USER + SNDK_VOL for _, _, tg, _ in snrules))
+check("SNDK: 106.48 is the 4 Dec high and 67.02 the 25 Nov low",
+      _sd("2026-12-04", 'h') == 106.48 and _sd("2026-11-25", 'l') == 67.02)
+check("SNDK: 78.25 is the 20 Nov low, the candle price at the volume point of control",
+      _sd("2026-11-20", 'l') == 78.25)
 
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather

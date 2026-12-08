@@ -254,12 +254,12 @@ The defaults carry thirteen tickers:
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 | AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
-| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 8, all unrated | 5 |
+| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 
 The round trip of all thirteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 35,678 characters** with all thirteen tickers (36,072 as the source writes it,
+**The default paste is 36,287 characters** with all thirteen tickers (36,685 as the source writes it,
 each line break two characters), about seven eighths of the 40,960-character string limit in
 TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves room for
 one or two more before the notes have to get shorter or old blocks retire. The replay fails if the
@@ -375,8 +375,13 @@ volume spikes (1.9 and 3.3 times the 50-day average), since 1 Oct the most trade
 101 and the next most 88 to 94, and 121 to 127 is nearly empty. The calls follow from that: the
 99.25 to 101.04 zone is the pivot (above 101.04 to 110.28, then 121.02, then through the empty pocket
 to 126.99; below 99.25 to 88.22), and below 88.22 the next heavy volume is the February base, 72 to
-81, written as a zone in words (`70s`) because none of its prices is one of the user's. Those and the
-106.48 high of 4 Dec are reported in the comment and not entered.
+81. **Three levels were then added from the volume, on request**, and each note opens "From the
+volume, added 8 Dec": 106.48, the 4 Dec high where the break stopped (1.7 times average volume);
+78.25, the point of control of the last twelve months' volume, which is also the 20 Nov low to the
+cent; and 67.02, the 25 Nov low, sitting on the 30 Jan low of 66.62 made on the heaviest volume of the
+year. The call below 88.22 now names 78.25 rather than the zone, and a close below 78.25 names 67.02.
+This is the one block where computed levels sit beside pasted ones, and only because the user asked;
+the replay checks that the three, and only they, carry the note.
 
 ## Trade hints — the report's own if-then calls
 
