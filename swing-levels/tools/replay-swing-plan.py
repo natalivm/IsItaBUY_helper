@@ -200,7 +200,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD", "SND", "SNDKK")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -540,6 +540,36 @@ check("AMD: 606.00 is the low of the week that made the high (the low of the hig
 check("AMD: 267.07 sits a cent under the week of 27 Oct 2025's high, as the notes say",
       _mb['h'][_mb['t'].index("2025-10-27")] == 267.08)
 
+# --- the paste fits in one Pine string ---
+# TradingView caps a string at 40,960 characters. Counted both as the source writes it (each \n two
+# characters) and as the string holds it, so whichever way the compiler counts, the default fits.
+_pm = re.search(r'planText\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"', src)
+_praw = _pm.group(1) if _pm else ""
+print("\npaste size: %d characters as written, %d as held" % (len(_praw), len(plan)))
+check("the default paste is under 40,960 characters both ways", 0 < len(plan) <= len(_praw) < 40960)
+
+# --- SNDK, added 8 Dec from the user's daily chart of 4 Dec ---
+# The eight levels are the user's, entered as given. The calls are Claude's, drawn from those levels,
+# the candles and the volume, since no commentary came with the chart, and they carry no time. The
+# volume profile's other prices (the 72 to 81 February base, its 77 to 78 point of control, the 67.02
+# and 66.62 lows, the 106.48 high of 4 Dec) are reported, not entered: a computed level only ever
+# fills a ticker with nothing pasted.
+snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 101.04, 100.44, 99.25, 91.10, 88.22],
+    [(101.04, False, 110.28), (110.28, False, 121.02), (121.02, False, 126.99), (99.25, True, 88.22),
+     (88.22, True, "70s")],
+    5, "Back under the 99.25 to 101.04 pivot zone",
+    absent=(106.48, 77.0, 78.0, 77.95, 67.02, 66.62, 126.38, 121.00, 100.50, 88.28))
+_sb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'SNDK_daily.json'))
+_sd = lambda d, k: _sb[k][_sb['t'].index(d)]
+check("SNDK: 126.99 is the close of 29 Jul to the cent", _sd("2026-07-29", 'c') == 126.99)
+check("SNDK: 121.02 and 100.44 are the 5 Nov high and low within six cents (121.00, 100.50)",
+      round(abs(_sd("2026-11-05", 'h') - 121.02), 2) <= 0.06 and round(abs(_sd("2026-11-05", 'l') - 100.44), 2) <= 0.06)
+check("SNDK: 101.04 sits under the 3 Dec close that fired the call above it (101.12)",
+      _sd("2026-12-02", 'c') < 101.04 < _sd("2026-12-03", 'c'))
+check("SNDK: every call's target is one of the user's levels or a zone in words",
+      all(tg in (126.99, 121.02, 110.28, 101.04, 100.44, 99.25, 91.10, 88.22) or isinstance(tg, str)
+          for _, _, tg, _ in snrules))
+
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
 # than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the
@@ -616,7 +646,7 @@ check("TSLA: 13 single-star minors become ticks",
 check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
 check("TSLA: the six unrated report levels are not made ticks",
       all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
-for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"):
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
 # --- time windows on the chart ---
@@ -738,7 +768,7 @@ def chart_labels(tk):
             out.append((tp, "%.2f  " % tp, ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
     return out
 
-TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD")
+TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK")
 alltags, lost, toolong, shortwrapped, overlap, moved, same = 0, [], [], [], [], [], True
 for tk in TICKERS:
     labs = chart_labels(tk)
@@ -802,8 +832,8 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK"])
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)

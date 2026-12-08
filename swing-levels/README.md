@@ -156,7 +156,7 @@ It replaced two proxies that both got this wrong:
 ## Which charts it draws on
 
 **The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
-PLTR, INTC, AVGO and AMD as shipped. The trendlines: every chart.** The trendlines, their dotted
+PLTR, INTC, AVGO, AMD and SNDK as shipped. The trendlines: every chart.** The trendlines, their dotted
 channel and the triangles on closes through them are built from the chart's own pivots and ATR,
 with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
 to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
@@ -218,7 +218,7 @@ they always did; only the line across the chart is gone. On TSLA that keeps full
 `****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
 makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
 full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
-it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD look exactly
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD and SNDK look exactly
 as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
 lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
@@ -238,7 +238,7 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry twelve tickers:
+The defaults carry thirteen tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -254,13 +254,16 @@ The defaults carry twelve tickers:
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
 | AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 8, all unrated | 5 |
 
-The round trip of all twelve is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all thirteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 33,218 characters** with all twelve tickers, about four fifths of the 40,960-character
-string limit in TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves
-room for two or three more before the notes have to get shorter or old blocks retire.
+**The default paste is 35,678 characters** with all thirteen tickers (36,072 as the source writes it,
+each line break two characters), about seven eighths of the 40,960-character string limit in
+TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves room for
+one or two more before the notes have to get shorter or old blocks retire. The replay fails if the
+paste reaches the limit counted either way.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
 long-term support where the market can be bought, with no decimals and no matching print on the
@@ -359,6 +362,21 @@ is printed half under a yellow readout box; the candles have that week's high (2
 higher, at 267.08, and the printed number is what is entered. The close above 633.46 "over the next
 month or so" is significantly bullish for Q1 but names no target, so it lives in the 633.46 note and
 the bias rather than as a call.
+
+**SNDK is the first block whose calls are not an author's.** The user sent the eight levels on a
+daily chart of 4 Dec with no commentary and asked for a strategy, so the five calls and the bias are
+Claude's, drawn on 8 Dec from those levels, the daily candles and their volume, and the block says
+so. They are written on daily closes and carry no time, since no one named one. The levels are
+entered as given and every one checks against the candles: 126.99 is the close of 29 Jul to the cent,
+121.02 and 100.44 are the high and low of 5 Nov within six cents, 101.04 sits between the closes of
+16 Nov and 3 Dec, and the 7 Dec low of 88.28 held six cents above 88.22. The volume, fetched from
+Yahoo for this because the bar files do not keep it, agrees with the levels: 29 Jul and 5 Nov were
+volume spikes (1.9 and 3.3 times the 50-day average), since 1 Oct the most traded price is 100 to
+101 and the next most 88 to 94, and 121 to 127 is nearly empty. The calls follow from that: the
+99.25 to 101.04 zone is the pivot (above 101.04 to 110.28, then 121.02, then through the empty pocket
+to 126.99; below 99.25 to 88.22), and below 88.22 the next heavy volume is the February base, 72 to
+81, written as a zone in words (`70s`) because none of its prices is one of the user's. Those and the
+106.48 high of 4 Dec are reported in the comment and not entered.
 
 ## Trade hints — the report's own if-then calls
 
