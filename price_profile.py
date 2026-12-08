@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Time-at-price (TPO) profile for the candles in public/bars/.
+Volume profile for the candles in public/bars/.
 
-The original Market Profile counts *time* at each price, not volume: every
-bracket contributes one TPO to every price level its range covers, and the
-price with the most of them is the Point of Control. Volume Profile is the
-later variant that weights each bracket by what traded in it.
+Each candle's volume is spread evenly over the price bins its range covers, and
+the bin with the most volume is the Point of Control. A candle does not say
+where inside its range the shares traded, so a wide day's volume is smeared
+across it; that is the approximation every profile built from OHLC makes.
 
-We build the TPO version because the candle files were t/o/h/l/c only until
-Dec 8, when `write_chart_bars` started writing `v` beside them. Files rewritten
-since carry volume, so the volume variant is now computable, but this module
-has not been switched and still counts time. The cost is explicit and worth repeating wherever
-one of these levels is used: a quiet drift through a price counts exactly as
-much as a capitulation through it. A POC here says price spent a long time
-there, never that a lot changed hands there.
+Until Dec 8 the candle files were t/o/h/l/c only, and this module counted
+*time* at price instead (Market Profile's TPO: one count per candle per bin it
+covers). That reading cannot tell a quiet drift through a price from a
+capitulation through it. It is still what `build` falls back to wherever
+there is no volume to read (a file written before Dec 8, or an index, which
+Yahoo sends none for) and what `--time` asks for, and the profile says which
+one it used under `weight`.
 
-  POC          the price level with the most time at it
-  VAH / VAL    edges of the value area, the band holding VALUE_AREA of the time
+  POC          the price level with the most volume at it
+  VAH / VAL    edges of the value area, the band holding VALUE_AREA of the volume
   HVN          a local peak — price agreed on, where it stalls and chops
   LVN          a local trough *between* two peaks — the air pocket price moves
                through quickly, and the one shape the thin tails of a profile
@@ -27,20 +27,25 @@ there, never that a lot changed hands there.
   python3 price_profile.py CRWD --timeframe weekly
   python3 price_profile.py PANW --since 2026-06-01
   python3 price_profile.py PANW --rows 40        # coarser bins
+  python3 price_profile.py PANW --time           # count time, as before Dec 8
 
-**The window is the parameter, not a detail.** PANW is the case. Read over a
-year of daily candles the profile puts $380 inside the year's thickest band
-($321-$387) and finds nothing thin until $414 — price is in agreed value, with
-resistance overhead. Read over three months the same candles say the opposite:
-agreement ends at $377.83, and $385-$407 is a plateau of 6-8 bars out of 81
-against a median of 12. Price closed $380.55, right on that edge.
+**The window is the parameter, not a detail.** PANW is the case, and it was
+found counting time. Over a year of daily candles to Oct 23 the time profile puts
+$380 inside the year's thickest band ($321-$387) and finds nothing thin until
+$414 — price in agreed value, resistance overhead. Over three months (Jul 1 to
+Oct 23, 81 bars) the same candles say the opposite: agreement ends at $377.83,
+and $394-$404 and $407-$431 are plateaus of 6-8 bars against a median of 12.
+Price closed $380.55, right on that edge. The three-month reading is the one
+that matched a hand read of the volume profile, which called the thin band and
+named $400.
 
-The second reading is the one that matched a hand read of the volume profile,
-which called the thin band and named $400. Nothing is wrong with the one-year
-profile — it is answering a different question, about where the stock has spent
-the year rather than what is overhead now. A long window buries a recent
-thinness under months of older trade, so a profile asked about a current break
-wants a window near the length of the move.
+Weighted by volume the three-month edge is the same $377.83, the POC moves up to
+$375.98 right beneath it, and the thin band is one piece from $390.76 to
+$431.41. But the year now finds the edge too: its top band ends at $377.44 and
+thin price starts at $394.52. Counting time, a long window buried a recent
+thinness under months of older drift; by volume the heavy recent trade holds its
+own. That is one stock, not a rule, so STOP_WINDOW is unchanged: a profile asked
+about a current break still wants a window near the length of the move.
 """
 
 import argparse
@@ -72,13 +77,25 @@ def load_bars(ticker, timeframe='daily'):
         return json.load(fh)
 
 
-def build(bars, since=None, until=None, rows=None, bin_pct=BIN_PCT):
-    """Count how many bars' ranges cover each price bin over the window."""
+def build(bars, since=None, until=None, rows=None, bin_pct=BIN_PCT, weight='volume'):
+    """Weigh each price bin by the volume traded across it over the window.
+
+    A candle says how much traded and over what range, not where inside the range,
+    so its volume is spread evenly over the bins its range covers. Counting time
+    instead gives every candle one count per bin it covers whatever traded.
+
+    Time is what you get when there is no volume to read: a file written before
+    Dec 8, an index (Yahoo sends it none, which reads 0), or `weight='time'`.
+    The profile records which one it used under `weight`.
+    """
     t, h, l = bars['t'], bars['h'], bars['l']
     idx = [i for i in range(len(t))
            if (since is None or t[i] >= since) and (until is None or t[i] <= until)]
     if not idx:
         return None
+    v = bars.get('v')
+    by_volume = (weight == 'volume' and v is not None and len(v) == len(t)
+                 and sum(v[i] for i in idx) > 0)
     hi = max(h[i] for i in idx)
     lo = min(l[i] for i in idx)
     if hi <= lo:
@@ -93,10 +110,13 @@ def build(bars, since=None, until=None, rows=None, bin_pct=BIN_PCT):
         return min(n - 1, max(0, int((p - lo) / width)))
 
     for i in idx:
-        for b in range(binof(l[i]), binof(h[i]) + 1):
-            counts[b] += 1
+        a, b = binof(l[i]), binof(h[i])
+        share = v[i] / (b - a + 1) if by_volume else 1
+        for k in range(a, b + 1):
+            counts[k] += share
     return {'lo': lo, 'hi': hi, 'width': width, 'counts': counts,
-            'bars': len(idx), 'from': t[idx[0]], 'to': t[idx[-1]]}
+            'bars': len(idx), 'from': t[idx[0]], 'to': t[idx[-1]],
+            'weight': 'volume' if by_volume else 'time'}
 
 
 def price_of(p, b):
@@ -164,12 +184,12 @@ def nodes(p):
     return hvn, thin
 
 
-def report(ticker, timeframe='daily', since=None, until=None, rows=None):
+def report(ticker, timeframe='daily', since=None, until=None, rows=None, weight='volume'):
     bars = load_bars(ticker, timeframe)
     if not bars:
         print(f"no candles for {ticker} {timeframe}")
         return None
-    p = build(bars, since, until, rows)
+    p = build(bars, since, until, rows, weight=weight)
     if not p:
         print(f"no bars in that window for {ticker} {timeframe}")
         return None
@@ -179,7 +199,7 @@ def report(ticker, timeframe='daily', since=None, until=None, rows=None):
     rng = lambda a, b: (f"${price_of(p, a):.2f}" if a == b
                         else f"${price_of(p, a):.2f}-${price_of(p, b):.2f}")
     print(f"{ticker} {timeframe}: {p['bars']} bars {p['from']} to {p['to']}, "
-          f"{len(p['counts'])} bins of ${p['width']:.2f}")
+          f"{len(p['counts'])} bins of ${p['width']:.2f}, weighted by {p['weight']}")
     print(f"  POC  ${price_of(p, c):.2f}")
     print(f"  VAH  ${price_of(p, va_hi):.2f}")
     print(f"  VAL  ${price_of(p, va_lo):.2f}")
@@ -204,13 +224,14 @@ def _since(months, iso):
     return '%04d-%02d-01' % (y + (m - 1) // 12, (m - 1) % 12 + 1)
 
 
-def shelter_stop(bars, timeframe, entry, direction, upto):
+def shelter_stop(bars, timeframe, entry, direction, upto, weight='volume'):
     """The near edge of the nearest band of agreed price beyond `entry`.
 
     `upto` is the last candle the profile may see — the bar before the break, so
     the level is what the chart said when the trade started and no later.
     """
-    p = build(bars, since=_since(STOP_WINDOW.get(timeframe, 12), upto), until=upto)
+    p = build(bars, since=_since(STOP_WINDOW.get(timeframe, 12), upto), until=upto,
+              weight=weight)
     if not p:
         return None
     bands = [(price_of(p, a), price_of(p, b)) for a, b in nodes(p)[0]]
@@ -232,7 +253,18 @@ def write_stops(apply=False, verbose=True):
     inheriting the old setup's, which is the mistake META's redraw made with
     `breakInvalidation`.
 
-    **Nothing ranks on it.** It exists because it is the only stop on a row that
+    **Stops written before Dec 8 were counted by time and keep that number.** From
+    then on the profile weighs volume, so a new stop is a volume stop and an old
+    one is not rewritten. Recomputed on the same candles, volume moves 195 of the
+    273 stops both methods can place, by a median 5.0% of entry, about as often
+    wider (96) as tighter (99); median risk 14.3% of entry counting time, 13.5% by
+    volume. As shelter the two are a wash: price has already traded through 66 of
+    298 time stops and 71 of 308 volume ones, and where they differ the tighter of
+    the pair is the one touched more, whichever method drew it. Measured on
+    candles fetched Dec 8; the time profile reproduced all 298 stored stops.
+
+    **It was written when nothing ranked on it**; slot_score, stop_fault and the
+    💀 report read it now. It exists because it is the only stop on a row that
     does not walk: an invalidation is a trendline at the latest candle and drifts
     4.4x with age (7.1% of entry at 0-15 days, 31.2% past 120), freezing it cuts
     that to 1.5x, and this does not drift at all. On the confirmed setups the
@@ -301,6 +333,8 @@ if __name__ == '__main__':
     ap.add_argument('--months', type=int, help='include only the last N months (overrides --since)')
     ap.add_argument('--until', help='last candle date to include (YYYY-MM-DD)')
     ap.add_argument('--rows', type=int, help=f'bin count (default: bins of {BIN_PCT:.1%} of price)')
+    ap.add_argument('--time', action='store_true',
+                    help='count time at price rather than volume (the profile before Dec 8)')
     args = ap.parse_args()
     since = args.since
     if args.months:
@@ -311,6 +345,7 @@ if __name__ == '__main__':
     if args.stops:
         write_stops(apply=args.apply)
     elif args.ticker:
-        report(args.ticker, args.timeframe, since, args.until, args.rows)
+        report(args.ticker, args.timeframe, since, args.until, args.rows,
+               weight='time' if args.time else 'volume')
     else:
         ap.error('give a ticker, or --stops')

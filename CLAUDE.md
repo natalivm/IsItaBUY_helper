@@ -447,30 +447,42 @@ a different number wearing the same name.
 
 ### A stop that does not walk: `profileStop`
 
-`price_profile.py` builds a **time-at-price (TPO) profile** from the candles in
-`public/bars/`. The original Market Profile counts time rather than volume — every bar
-contributes one count to each price bin its range covers — and that was the variant we could
-build, because until Dec 8 `write_chart_bars` kept `t/o/h/l/c` and dropped volume. The
-cost is explicit and belongs beside every level it produces: **a quiet drift through a
-price counts exactly as much as a capitulation through it.** A POC here says price spent a
-long time there, never that a lot changed hands there. **The candle files carry `v` since
-Dec 8** (`fetch_chart_bars` keeps Yahoo's volume, and the live week or month bar adds its
-own, which is the latest session's alone), so a file rewritten since then can weight each
-bar by what traded; `price_profile.py` has not been switched and still counts time.
+`price_profile.py` builds a **volume profile** from the candles in `public/bars/`: each
+candle's volume is spread evenly over the price bins its range covers. **The candle files
+carry `v` since Dec 8** (`fetch_chart_bars` keeps Yahoo's volume, and the live week or month
+bar adds its own, which is the latest session's alone). Before that it could only count
+**time at price** (Market Profile's TPO, one count per candle per bin), which cannot tell a
+quiet drift through a price from a capitulation through it. It still counts time where
+there is no volume to read (a file written before Dec 8, or an index, which Yahoo sends
+none for) and with `--time`; the profile records which under `weight`.
+
+**Switching changed the reading, not the quality of the stop.** Recomputed on candles
+fetched Dec 8, the time profile reproduces all 298 stored stops, and volume moves 195 of
+the 273 both methods can place, by a median 5.0% of entry, as often wider (96) as tighter
+(99). Median risk is 14.3% counting time and 13.5% by volume, and price has already traded
+through 66 of 298 time stops against 71 of 308 volume ones: a wash, the tighter of a pair
+being the one touched more whichever method drew it. The case for volume is what the level
+claims — where shares changed hands, which is what a stop sheltering behind holders means —
+not a measured gain. **Stored stops were not rewritten** (`write_stops` is write-once), so
+stops recorded before Dec 8 are time stops and later ones volume stops. Rewriting all of
+them would take 7 of the 17 setups off the 💀 list and put 8 on, take the reward:risk list
+from 47 to 40, and move the slots on 37 rows.
 
 It reports POC, VAH/VAL (70% value area grown pairwise from the POC), HVN bands, and thin
 bands split into `pocket` (thick price both sides — price slices through) and `shelf` (thin
 to one end of the range). Bands rather than local extrema, because a thin *tail* is a real
 shape and a trough-between-peaks rule cannot express it.
 
-**The window is the parameter, not a detail.** PANW is the case. Over a year of daily
-candles the profile puts $380 inside the year's thickest band ($321–$387) with nothing thin
-until $414 — price sitting mid-value with resistance overhead. Over three months the same
-candles say the opposite: agreement ends at $377.83 and $385–$407 is a plateau of 6–8 bars
-out of 81 against a median of 12, with price closed at $380.55 right on that edge. The
-second reading is the one that matched a hand read of the volume profile. A long window
-buries a recent thinness under months of older trade, so `--months` is usually what you
-want.
+**The window is the parameter, not a detail.** PANW is the case, and it was found counting
+time. Over a year of daily candles the time profile puts $380 inside the year's thickest band
+($321–$387) with nothing thin until $414 — price sitting mid-value with resistance overhead.
+Over three months the same candles say the opposite: agreement ends at $377.83 and $385–$407
+is a plateau of 6–8 bars out of 81 against a median of 12, with price closed at $380.55 right
+on that edge. The second reading is the one that matched a hand read of the volume profile.
+By volume the three-month edge is the same $377.83 with the thin band one piece from $390.76
+to $431.41 — but the year finds the edge as well (top band ends $377.44, thin from $394.52),
+so by volume a long window buries less. One stock is not a rule: `--months` is still usually
+what you want, and `STOP_WINDOW` is unchanged.
 
 **`profileStop`** (`write_stops()`, `python3 price_profile.py --stops [--apply]`) records,
 on each confirmed setup, the near edge of the nearest HVN band beyond its entry — a stop
