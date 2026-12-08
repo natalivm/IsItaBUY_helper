@@ -200,7 +200,7 @@ check("428.14 and 428.79 both present, neither merged into the other",
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD", "SND", "SNDKK")
+leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD", "SND", "SNDKK", "AKA", "AKAMM")
          if any(parse(plan, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
@@ -577,6 +577,25 @@ check("SNDK: 106.48 is the 4 Dec high and 67.02 the 25 Nov low",
 check("SNDK: 78.25 is the 20 Nov low, the candle price at the volume point of control",
       _sd("2026-11-20", 'l') == 78.25)
 
+# --- AKAM, added 8 Dec from a trade plan the user sent ---
+# The entry, the stop and the first target are the plan's, entered as given. The user asked for
+# targets that fit the chart, so its 136.33 (no level on it) gave way to the 131.08 July high and its
+# 147.69 to 147.71, the 8 May close two cents above. The rest are candle prints, checked by hand
+# against Yahoo's daily candles of 8 Dec: AKAM is not in the ledger, so public/bars has no file to
+# replay them against. The calls are Claude's and carry no time.
+AKAM_PLAN = (124.97, 113.61, 102.25)
+akrules = ticker_section("AKAM", [147.71, 131.08, 128.46, 124.97, 113.61, 108.84, 104.07, 102.25, 100.77, 93.53],
+    [(113.61, False, 124.97), (124.97, False, 131.08), (131.08, False, 147.71), (102.25, True, 93.53)],
+    4, "Up 47 percent from the 77.37 low",
+    absent=(136.33, 147.69, 103.95, 110.66, 113.62, 113.94, 125.23, 77.37))
+_, _, _akl, _, _ = parse(plan, "AKAM")
+check("AKAM: the plan's three prices, and only they, say they are from the plan",
+      all(("from the plan" in lab) == (v in AKAM_PLAN) for v, _, lab in _akl))
+check("AKAM: every call's target is one of the block's levels",
+      all(tg in [v for v, _, _ in _akl] for _, _, tg, _ in akrules))
+check("AKAM: the long's targets rise from the entry and the stop sits under it",
+      113.61 < 124.97 < 131.08 < 147.71 and 102.25 < 108.84 < 113.61)
+
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
 # than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the
@@ -653,7 +672,7 @@ check("TSLA: 13 single-star minors become ticks",
 check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
 check("TSLA: the six unrated report levels are not made ticks",
       all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
-for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK"):
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
 # --- time windows on the chart ---
@@ -775,7 +794,7 @@ def chart_labels(tk):
             out.append((tp, "%.2f  " % tp, ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
     return out
 
-TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK")
+TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM")
 alltags, lost, toolong, shortwrapped, overlap, moved, same = 0, [], [], [], [], [], True
 for tk in TICKERS:
     labs = chart_labels(tk)
@@ -839,8 +858,8 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM"])
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)

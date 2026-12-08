@@ -156,7 +156,7 @@ It replaced two proxies that both got this wrong:
 ## Which charts it draws on
 
 **The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
-PLTR, INTC, AVGO, AMD and SNDK as shipped. The trendlines: every chart.** The trendlines, their dotted
+PLTR, INTC, AVGO, AMD, SNDK and AKAM as shipped. The trendlines: every chart.** The trendlines, their dotted
 channel and the triangles on closes through them are built from the chart's own pivots and ATR,
 with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
 to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
@@ -218,7 +218,7 @@ they always did; only the line across the chart is gone. On TSLA that keeps full
 `****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
 makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
 full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
-it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD and SNDK look exactly
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK and AKAM look exactly
 as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
 lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
@@ -238,7 +238,7 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry thirteen tickers:
+The defaults carry fourteen tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -255,14 +255,15 @@ The defaults carry thirteen tickers:
 | AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
+| AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
 
-The round trip of all thirteen is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all fourteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 36,287 characters** with all thirteen tickers (36,685 as the source writes it,
-each line break two characters), about seven eighths of the 40,960-character string limit in
-TradingView's Pine documentation. At roughly 2,500 to 3,000 characters a ticker, that leaves room for
-one or two more before the notes have to get shorter or old blocks retire. The replay fails if the
+**The default paste is 39,241 characters** with all fourteen tickers (39,668 as the source writes it,
+each line break two characters), 97% of the 40,960-character string limit in TradingView's Pine
+documentation. AKAM took about 3,000, so **there is no room for another ticker as written**: the
+next one needs the notes shortened or an old block retired first. The replay fails if the
 paste reaches the limit counted either way.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
@@ -383,6 +384,22 @@ cent; and 67.02, the 25 Nov low, sitting on the 30 Jan low of 66.62 made on the 
 year. The call below 88.22 now names 78.25 rather than the zone, and a close below 78.25 names 67.02.
 This is the one block where computed levels sit beside pasted ones, and only because the user asked;
 the replay checks that the three, and only they, carry the note.
+
+**AKAM came as a trade plan, not a chart.** The user sent a long entry at 113.61 with a stop at
+102.25 and targets at 10, 20 and 30 percent (124.97, 136.33, 147.69), asked whether it agreed with
+the volume and the candles, and then for the chart with targets that fit. AKAM is not in the ledger,
+so its candles and volume were fetched from Yahoo on 8 Dec for this, and the replay cannot check
+them against `public/bars/`; every print was checked by hand that day. The entry, the stop and the
+first target go in as given and their notes say "from the plan". 124.97 sits just under the summer
+ceiling (125.23 to 128.46, the top of 25 Sep, the heaviest volume day of the year), so it stays.
+136.33 is no level on the chart, so the second target is the 131.08 July high, and above that
+almost nothing traded up to the May highs, so the third is 147.71, the close of the 8 May earnings
+gap, two cents over the plan's 147.69. The stop agrees with the volume: the profile of the last
+three months puts one at 103.95, the bottom of the 104 to 110.66 band, and 102.25 is just under it.
+The plan's weakness is the entry, after a 47% run from the 5 Nov low with RSI at 71, so the block
+adds 108.84 (the low of 8 Dec and of 26 Jun) as a better one, inside that band. The four calls are
+Claude's, on daily closes, with no time: the entry to 124.97, then 131.08, then 147.71, and the stop
+to 93.53, the top of the 82 to 93 band below.
 
 ## Trade hints — the report's own if-then calls
 
