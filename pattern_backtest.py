@@ -54,7 +54,7 @@ def bars_for(ticker, tf):
         finally:
             pw.CHART_RANGES[tf] = saved
         data = {k: [] for k in 'tohlc'}
-        for d, o, h, l, c in rows:
+        for d, o, h, l, c, *_ in rows:
             for k, v in zip('tohlc', (d, o, h, l, c)):
                 data[k].append(v if k == 't' else round(v, 2))
         with open(path, 'w') as fh:

@@ -91,7 +91,7 @@ The watchlist ledger (`#watchlist`, the app's main list) reads `data/patternWatc
 
 `note` prose is hand-written and isn't rewritten when the price moves. Re-read it when a setup changes stage.
 
-**Charts in the expanded rows** (`components/SetupChart.tsx`, TradingView `lightweight-charts`, loaded on first expand) read candles from `public/bars/TICKER_timeframe.json`. The price run rewrites these for every watchlist setup's timeframe (daily 1y, weekly 5y, monthly 10y, regular session only); refresh them by hand with `python3 pattern_watchlist.py --bars`. A setup's levels are drawn as labelled lines and its `stageDate` as a marker. Trendlines come from the setup's (or its `alt`'s) `lines: [{ from: ['YYYY-MM-DD', price], to: ['YYYY-MM-DD', price] }, …]`; the chart extends them to the newest candle.
+**Charts in the expanded rows** (`components/SetupChart.tsx`, TradingView `lightweight-charts`, loaded on first expand) read candles from `public/bars/TICKER_timeframe.json` (`t`, `o`, `h`, `l`, `c`, and since Dec 8 `v`, the share volume, which the chart does not read). The price run rewrites these for every watchlist setup's timeframe (daily 1y, weekly 5y, monthly 10y, regular session only); refresh them by hand with `python3 pattern_watchlist.py --bars`. A setup's levels are drawn as labelled lines and its `stageDate` as a marker. Trendlines come from the setup's (or its `alt`'s) `lines: [{ from: ['YYYY-MM-DD', price], to: ['YYYY-MM-DD', price] }, …]`; the chart extends them to the newest candle.
 
 **When the detector runs.** A setup takes time to develop, so the daily price job does
 **not** go looking for new ones: `prune_finished` closes the setups that finished, which
@@ -449,12 +449,14 @@ a different number wearing the same name.
 
 `price_profile.py` builds a **time-at-price (TPO) profile** from the candles in
 `public/bars/`. The original Market Profile counts time rather than volume — every bar
-contributes one count to each price bin its range covers — and that is the variant we can
-build, because `write_chart_bars` keeps `t/o/h/l/c` and drops volume at aggregation. The
+contributes one count to each price bin its range covers — and that was the variant we could
+build, because until Dec 8 `write_chart_bars` kept `t/o/h/l/c` and dropped volume. The
 cost is explicit and belongs beside every level it produces: **a quiet drift through a
 price counts exactly as much as a capitulation through it.** A POC here says price spent a
-long time there, never that a lot changed hands there. Adding volume to the fetch is what
-would turn this from a proxy into the real measure.
+long time there, never that a lot changed hands there. **The candle files carry `v` since
+Dec 8** (`fetch_chart_bars` keeps Yahoo's volume, and the live week or month bar adds its
+own, which is the latest session's alone), so a file rewritten since then can weight each
+bar by what traded; `price_profile.py` has not been switched and still counts time.
 
 It reports POC, VAH/VAL (70% value area grown pairwise from the POC), HVN bands, and thin
 bands split into `pocket` (thick price both sides — price slices through) and `shelf` (thin

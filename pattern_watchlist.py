@@ -265,7 +265,10 @@ def chart_timeframes(path=None):
 
 
 def fetch_chart_bars(sym, timeframe, headers, opener=None):
-    """Regular-session OHLC candles as [(YYYY-MM-DD, o, h, l, c)], oldest first."""
+    """Regular-session candles as [(YYYY-MM-DD, o, h, l, c, v)], oldest first, v the share volume.
+
+    Volume was dropped here until Dec 8, which left price_profile.py counting time at price where
+    it wanted volume. A symbol Yahoo sends no volume for (an index) reads 0."""
     interval, rng = CHART_RANGES.get(timeframe, CHART_RANGES['daily'])
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
            f"?range={rng}&interval={interval}&includePrePost=false")
@@ -273,12 +276,18 @@ def fetch_chart_bars(sym, timeframe, headers, opener=None):
     resp = opener.open(req, timeout=15) if opener else urllib.request.urlopen(req, timeout=15)
     res = json.loads(resp.read().decode())["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
+    stamps = res.get("timestamp", [])
+    vols = q.get("volume") or [0] * len(stamps)
     bars = {}
-    for ts, o, h, l, c in zip(res.get("timestamp", []), q["open"], q["high"], q["low"], q["close"]):
+    for ts, o, h, l, c, v in zip(stamps, q["open"], q["high"], q["low"], q["close"], vols):
         if None in (o, h, l, c):
             continue
+        v = int(v or 0)
         day = datetime.fromtimestamp(ts, tz=timezone.utc).date()
         # Yahoo sends the live week/month as an extra bar dated today: fold it into its period.
+        # Its volume is the latest session's alone, not the period's so far (checked Dec 8: SNDK's
+        # December bar held 563.1M through the 4th and the live bar 116.7M, the 7th's volume), so
+        # the two add.
         if timeframe == 'weekly':
             key = day - timedelta(days=day.weekday())
         elif timeframe == 'monthly':
@@ -286,11 +295,19 @@ def fetch_chart_bars(sym, timeframe, headers, opener=None):
         else:
             key = day
         if key in bars:
-            d0, o0, h0, l0, _ = bars[key]
-            bars[key] = (d0, o0, max(h0, h), min(l0, l), c)
+            d0, o0, h0, l0, _, v0 = bars[key]
+            bars[key] = (d0, o0, max(h0, h), min(l0, l), c, v0 + v)
         else:
-            bars[key] = (day.isoformat(), o, h, l, c)
+            bars[key] = (day.isoformat(), o, h, l, c, v)
     return [bars[k] for k in sorted(bars)]
+
+
+def bars_json(bars):
+    """A candle file's contents: t, then o/h/l/c to the cent, then v, the volume in whole shares.
+    Every reader picks the keys it uses, so v sits beside the prices without disturbing them."""
+    r = lambda x: round(x, 2)
+    return {"t": [b[0] for b in bars], "o": [r(b[1]) for b in bars], "h": [r(b[2]) for b in bars],
+            "l": [r(b[3]) for b in bars], "c": [r(b[4]) for b in bars], "v": [int(b[5]) for b in bars]}
 
 
 def write_chart_bars(headers, path=None, bars_dir=BARS_DIR, opener=None):
@@ -307,11 +324,8 @@ def write_chart_bars(headers, path=None, bars_dir=BARS_DIR, opener=None):
             if not bars:
                 failed.append(f"{sym} {tf} (no data)")
                 continue
-            r = lambda v: round(v, 2)
-            data = {"t": [b[0] for b in bars], "o": [r(b[1]) for b in bars], "h": [r(b[2]) for b in bars],
-                    "l": [r(b[3]) for b in bars], "c": [r(b[4]) for b in bars]}
             with open(os.path.join(bars_dir, f"{sym}_{tf}.json"), 'w') as fh:
-                json.dump(data, fh, separators=(',', ':'))
+                json.dump(bars_json(bars), fh, separators=(',', ':'))
             written.append(f"{sym}_{tf}")
     return written, failed
 

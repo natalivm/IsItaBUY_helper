@@ -704,11 +704,9 @@ def get_bars(ticker, tf, refresh):
     path = os.path.join(pw.BARS_DIR, f"{ticker}_{tf}.json")
     if refresh or not os.path.exists(path):
         bars = pw.fetch_chart_bars(ticker, tf, HEADERS)
-        data = {"t": [b[0] for b in bars], "o": [_r(b[1]) for b in bars], "h": [_r(b[2]) for b in bars],
-                "l": [_r(b[3]) for b in bars], "c": [_r(b[4]) for b in bars]}
         os.makedirs(pw.BARS_DIR, exist_ok=True)
         with open(path, 'w') as fh:
-            json.dump(data, fh, separators=(',', ':'))
+            json.dump(pw.bars_json(bars), fh, separators=(',', ':'))
     with open(path) as fh:
         return json.load(fh)
 

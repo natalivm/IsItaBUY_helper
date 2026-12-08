@@ -7,9 +7,10 @@ bracket contributes one TPO to every price level its range covers, and the
 price with the most of them is the Point of Control. Volume Profile is the
 later variant that weights each bracket by what traded in it.
 
-We build the TPO version because our candle files are t/o/h/l/c only —
-`write_chart_bars` drops volume at aggregation — so the volume variant is not
-computable from stored data. The cost is explicit and worth repeating wherever
+We build the TPO version because the candle files were t/o/h/l/c only until
+Dec 8, when `write_chart_bars` started writing `v` beside them. Files rewritten
+since carry volume, so the volume variant is now computable, but this module
+has not been switched and still counts time. The cost is explicit and worth repeating wherever
 one of these levels is used: a quiet drift through a price counts exactly as
 much as a capitulation through it. A POC here says price spent a long time
 there, never that a lot changed hands there.
