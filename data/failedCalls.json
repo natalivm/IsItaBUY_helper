@@ -840,6 +840,18 @@
     "lastPrice": 209.76
   },
   {
+    "ticker": "MARA",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-07",
+    "confirm": 6.02,
+    "invalidation": 4.95,
+    "target": 9.58,
+    "lastPrice": 4.75
+  },
+  {
     "ticker": "META",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -994,6 +1006,18 @@
     "invalidation": 151.31,
     "target": 53.23,
     "lastPrice": 165.05
+  },
+  {
+    "ticker": "NVDA",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-07",
+    "confirm": 153.47,
+    "invalidation": 138.17,
+    "target": 175.97,
+    "lastPrice": 130.87
   },
   {
     "ticker": "OIH",

@@ -5,8 +5,8 @@ export const ONDS = defineStock({
   name: 'Ondas Inc.',
   sector: 'Defense Drones / Autonomous Systems',
   themeColor: '#6366f1',
-  currentPrice: 4.34,
-  updatedOn: '12/05',
+  currentPrice: 4.07,
+  updatedOn: '12/08',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
   fairPriceRange: '$13 - $25',  // stockanalysis.com analyst target range, Nov 2026
