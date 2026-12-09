@@ -5,10 +5,10 @@ export const CEG = defineStock({
   name: 'Constellation Energy',
   sector: 'Power',
   themeColor: '#3b82f6',
-  updatedOn: '12/08',
+  updatedOn: '12/09',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
-  currentPrice: 243.23,
+  currentPrice: 240.12,
   fairPriceRange: '$240 - $399',  // stockanalysis.com analyst target range, Nov 16 2026
   shares0: 354,        // Q3 2026 diluted weighted average (was 358; $3.0B repurchased in 9M 2026)
   rev25: 25200,        // FY2025; FY26E consensus $36.5B (+43% with Calpine), FY27E $36.85B (stockanalysis, Nov 16 2026)

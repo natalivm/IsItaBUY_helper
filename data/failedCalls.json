@@ -612,6 +612,18 @@
     "lastPrice": 62.88
   },
   {
+    "ticker": "FISV",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-08",
+    "confirm": 59.38,
+    "invalidation": 54.01,
+    "target": 65.92,
+    "lastPrice": 52.33
+  },
+  {
     "ticker": "FN",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -946,6 +958,18 @@
     "invalidation": 499.74,
     "target": 685.42,
     "lastPrice": 498.3
+  },
+  {
+    "ticker": "MSFT",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-08",
+    "confirm": 465.51,
+    "invalidation": 468.8,
+    "target": 358.26,
+    "lastPrice": 476.88
   },
   {
     "ticker": "MU",
