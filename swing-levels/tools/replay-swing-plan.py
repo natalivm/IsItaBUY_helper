@@ -555,6 +555,19 @@ print("\npaste size: %d characters as written, %d as held, %d UTF-8 bytes as wri
 check("the default paste is under 40,960 characters both ways", 0 < len(plan) <= len(_praw) < 40960)
 check("and under 40,960 even counted in UTF-8 bytes", _pbytes < 40960)
 
+# --- the notes are in short form ---
+# tools/shorten-notes.py wrote every ticker's notes with symbols. A block pasted since in longhand
+# fails here until the tool is run over it, so the style holds without anyone remembering it.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("shorten_notes", pathlib.Path(__file__).resolve().parent / "shorten-notes.py")
+_sn = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_sn)
+_short = _sn.shorten(plan)
+_left = [ln for ln, sh in zip(plan.split("\n"), _short.split("\n")) if ln != sh]
+for ln in _left[:5]:
+    print("    longhand: " + ln[:100])
+check("the notes are already short: tools/shorten-notes.py would change nothing", not _left)
+
 # --- SNDK, added 8 Dec from the user's daily chart of 4 Dec ---
 # Eight levels are the user's, entered as given. 106.48, 78.25 and 67.02 were read off the volume and
 # added the same day on the user's request, and their notes say so. The calls are Claude's, drawn from

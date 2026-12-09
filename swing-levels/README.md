@@ -267,7 +267,10 @@ which freed about 3,100, so there is room for one more ticker the size of AKAM's
 3,000). The replay fails if the paste reaches the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
-labels are untouched. Only the words around them are shortened:
+labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
+(dry run, or `--apply` to write it into the Pine). It refuses to write if any line would lose or
+change a price, marker or call, and the replay fails while any note is still in longhand, so a new
+ticker's block is entered as given and then shortened by the tool:
 
 | symbol | means |
 |---|---|
