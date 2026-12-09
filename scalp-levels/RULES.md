@@ -313,3 +313,91 @@ four are the lowest four (median 0.1494), 3 and 6 Dec's five the highest (0.1712
 days of regime, not a constant measured wrong. The holdout sweep the same day showed parameter
 changes chosen on one sample reversing on another. Monday's real ladders are the proper batch.
 **If they also read high, that is three dates running and the number should move.**
+
+### The condition was met and the answer was no — 28 ladders, 9 Dec
+
+The section above left a standing test: *"Monday's real ladders are the proper batch. If they
+also read high, that is three dates running and the number should move."* Monday's arrived, and
+two more days with them. **Monday read low, so the number does not move for that reason** — but
+`autoUnit` moved anyway, for a different one.
+
+Measured over **every real A+ ladder on record**: SPY, TSLA, NVDA and QQQ for each of 1, 2, 3, 4,
+7, 8 and 9 Dec, both sides of all 28, `u = T2 - T1` against Wilder ATR14 on bars strictly before
+the day. The 1-4 Dec messages came out of the session transcript; 7 Dec's arrived mid-turn and
+survives only in `docs/levels_dec07_pre_aplus_archive.txt` (SPY, the block that was swapped for a
+computed ladder) and `docs/levels_dec08_pre_aplus_archive.txt` (the other three).
+
+| | median | range |
+|---|---|---|
+| u / ATR14, 56 readings | **0.1591** | 0.1275 - 0.1866 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1549 |
+| Wed 2 Dec | 0.1704 | | TSLA | 0.1576 |
+| Thu 3 Dec | 0.1575 | | NVDA | 0.1592 |
+| Fri 4 Dec | 0.1493 | | QQQ | 0.1602 |
+| **Mon 7 Dec** | **0.1503** | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+
+**The two columns are the finding.** Across seven sessions the daily medians span 15%; across the
+four tickers they span 3.4%. `u/ATR` is a property of the day, not of the name — which is what
+"drifts with the volatility regime" above was reaching for, now with the ticker axis controlled.
+It also kills the idea that any constant is right: on 1 Dec every ladder read above 0.159 and on
+4 Dec every one read below 0.160.
+
+**Why the nine-reading median of 0.1703 was high.** It drew five of its nine from 3 and 6 Dec, the
+top of this stretch, and three of those were MU and AMD rather than the four core names. Seven
+consecutive sessions of the same four tickers is the sample that answers the question; 0.1591 is
+where it lands, and the five days either side of 6 Dec do not support 0.1703.
+
+**What changed: `autoUnit` 0.165 -> 0.1569, so the project has one number.** This is not a retune.
+The Pine's input and both generators had disagreed by 5% for as long as anyone looked, which is how
+two sessions came to generate ladders for the same ten tickers on 7 Dec that differed by up to
+0.61% on the outermost rungs, with whichever published the artifact last deciding what the chart
+showed. 0.1569 was chosen over 0.165 because it sits 1.4% under the 28-ladder median against
+0.165's 3.7% over, and because two files already carried it against the Pine's one. **Having one
+number is the point; which of the two it is barely matters** — both sit inside a spread running
+0.1275 to 0.1866.
+
+**Both generators now refuse to run if the three disagree.** `check_constants()` in
+`tools/gen_pm.py` and `tools/gen_close_yf.py` reads the other generator's tuple and the Pine's
+`autoUnit`, and exits non-zero naming the gap. Verified three ways: passing as the files stand,
+failing on a Pine flipped back to 0.165, failing on one generator's `UNIT` changed alone. It
+cannot catch a session that runs neither generator — what catches that one is the Pine now
+carrying the right number, since a session reading the indicator's default gets 0.1569.
+
+**Two corroborations worth keeping:**
+
+- **The method reproduces this file's own numbers.** TSLA 0.1443, SPY 0.1476 and QQQ 0.1511 for
+  4 Dec come back to the digit. NVDA's recorded 0.1729 is the *mean* of its two sides that day
+  (0.1866 bear, 0.1593 bull) - the 15.8% split already recorded two sections above, which is worth
+  knowing because it means the earlier table mixes per-side and averaged readings.
+- **`T2 = T1 + 1u` holds on 25 of 28 ladders exactly.** The three exceptions are NVDA on 4 Dec
+  (17.1%), NVDA on 7 Dec (16.6%) and TSLA on 7 Dec (16.5%); TSLA on 2 Dec splits 0.4%. So a `u`
+  read off one side of one ladder is usually right and occasionally 17% wrong, and the exceptions
+  cluster on consecutive days rather than on a ticker.
+
+**The first run of this measurement returned n=6 and a median of 0.1570 — "-0.0% from the
+generators' number".** The block extractor truncated at the first line beginning `(`, and every
+ticker's `(after 10:00)` bias line begins with one, so only the first ticker of each block
+survived. A broken parse produced an answer that looked like a perfect confirmation of what the
+project already did. It belongs beside the note that *a scheme scoring exactly zero is a bug, not
+a finding*: **check the n before reading the number.** The A+ block also has to be bounded
+explicitly, because the prose around it names Breakout and Breakdown beside prices and an
+unbounded scan invents ladders out of the commentary - the same keyword trap the parser has.
+
+**The collision recurred while this was being written, which is the clearest argument for the
+change.** At 14:22 on 9 Dec the other session published again: it regenerated all nine computed
+ladders with `u = 0.165` - its note says so, and says they replace "this morning's earlier set of
+nine, which used u = 0.1569" - and reverted `autoUnit` to 0.165 along with them. Third collision in
+three days. The merge carried **its** nine ladders verbatim, because computed or not they are
+levels in the box and recomputing them is not this task's business, and kept **0.1569** in
+`autoUnit`. So the nine `~` lines are 0.165-derived and the indicator's own constant is 0.1569
+until tomorrow's refresh; they draw gray, they are a fallback, and the gap is 5% in u.
+
+**A guard in the generators cannot reach another session — only the Pine's default can.** That is
+the whole reason the number had to move in the indicator rather than in the tools: a session that
+runs neither generator reads `autoUnit` and now gets 0.1569. If ladders built on 0.165 keep
+appearing, something outside this checkout still carries the old number.

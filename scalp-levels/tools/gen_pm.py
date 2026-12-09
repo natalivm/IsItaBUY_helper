@@ -20,17 +20,29 @@ from datetime import datetime, timezone, timedelta
 H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
 UNIT,GAP,T1U,T1D,T3U,T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
 
-def check_constants(path=__file__.rsplit('/',1)[0]+'/gen_close_yf.py'):
-    """The two generators must build the same ladder. Fail loudly if they have drifted apart,
-    rather than quietly emitting a second opinion."""
-    try: src=open(path,encoding='utf-8').read()
-    except OSError: return
+def check_constants():
+    """u/ATR is written down three times: here, in the other generator, and as `autoUnit` in
+    pine/scalp-levels.pine. They have to agree. Until 9 Dec 2026 they did not - the Pine read
+    0.165 and both generators 0.1569 - and two sessions generating ladders for the same tickers
+    published numbers 5% apart in u, with whichever published the artifact last deciding what
+    the chart showed. Fail loudly rather than quietly emit a second opinion."""
+    here=__file__.rsplit('/',1)[0]
+    try: src=open(here+'/gen_close_yf.py',encoding='utf-8').read()
+    except OSError: src=''
     m=re.search(r'UNIT,GAP,T1U,T1D,T3U,T3D\s*=\s*([-\d.,\s]+)',src)
-    if not m: return
-    theirs=tuple(float(x) for x in m.group(1).split(','))
-    if theirs!=(UNIT,GAP,T1U,T1D,T3U,T3D):
-        raise SystemExit("constants differ from gen_close_yf.py: %s here, %s there. "
-                         "Change both or neither."%((UNIT,GAP,T1U,T1D,T3U,T3D),theirs))
+    if m:
+        theirs=tuple(float(x) for x in m.group(1).split(','))
+        if theirs!=(UNIT,GAP,T1U,T1D,T3U,T3D):
+            raise SystemExit("constants differ from gen_close_yf.py: %s here, %s there. "
+                             "Change both or neither."%((UNIT,GAP,T1U,T1D,T3U,T3D),theirs))
+    try: pine=open(here+'/../pine/scalp-levels.pine',encoding='utf-8').read()
+    except OSError: return
+    m=re.search(r'autoUnit\s*=\s*input\.float\(\s*([\d.]+)',pine)
+    if m and abs(float(m.group(1))-UNIT)>1e-9:
+        raise SystemExit("u/ATR differs from the indicator: autoUnit %s in pine/scalp-levels.pine, "
+                         "UNIT %s here - %.1f%% apart in u, so the two draw different ladders for "
+                         "the same ticker. Change both or neither."
+                         %(m.group(1),UNIT,100*abs(float(m.group(1))/UNIT-1)))
 
 def get(url,tries=5):
     for i in range(tries):
