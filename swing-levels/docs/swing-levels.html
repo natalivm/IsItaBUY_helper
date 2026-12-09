@@ -1192,7 +1192,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>698 lines</span><span>47.0 KB</span></p>
+    <p class="meta"><span>README.md</span><span>701 lines</span><span>47.3 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -1463,7 +1463,10 @@ which freed about 3,100, so there is room for one more ticker the size of AKAM&#
 3,000). The replay fails if the paste reaches the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel&#x27;s printed
-labels are untouched. Only the words around them are shortened:
+labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
+(dry run, or `--apply` to write it into the Pine). It refuses to write if any line would lose or
+change a price, marker or call, and the replay fails while any note is still in longhand, so a new
+ticker&#x27;s block is entered as given and then shortened by the tool:
 
 | symbol | means |
 |---|---|
