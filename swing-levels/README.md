@@ -393,7 +393,9 @@ Claude's, drawn on 8 Dec from those levels, the daily candles and their volume, 
 so. They are written on daily closes and carry no time, since no one named one. The levels are
 entered as given and every one checks against the candles: 126.99 is the close of 29 Jul to the cent,
 121.02 and 100.44 are the high and low of 5 Nov within six cents, 101.04 sits between the closes of
-16 Nov and 3 Dec, and the 7 Dec low of 88.28 held six cents above 88.22. The volume, fetched from
+16 Nov and 3 Dec, and the 7 Dec low of 88.28 held six cents above 88.22. (It has held on closes
+since, not intraday: 8 Dec traded down to 86.01 and 9 Dec to 87.79, and both closed back above, so
+the call to 88.22 counts as reached on 8 Dec and the call below it has not fired.) The volume, fetched from
 Yahoo for this because the bar files did not keep it then (the price job on `main` writes it as `v`
 from the 8 Dec run on), agrees with the levels: 29 Jul and 5 Nov were
 volume spikes (1.9 and 3.3 times the 50-day average), since 1 Oct the most traded price is 100 to
