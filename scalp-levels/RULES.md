@@ -401,3 +401,42 @@ until tomorrow's refresh; they draw gray, they are a fallback, and the gap is 5%
 the whole reason the number had to move in the indicator rather than in the tools: a session that
 runs neither generator reads `autoUnit` and now gets 0.1569. If ladders built on 0.165 keep
 appearing, something outside this checkout still carries the old number.
+
+### Thu 10 Dec: an eighth date, and where the 0.165 is still coming from
+
+Today's four A+ ladders read, both sides each, against ATR14 as of the Wed 9 Dec close:
+
+| ticker | u | ATR14 | u/ATR |
+|---|---|---|---|
+| TSLA | 3.43 | 19.90 | 0.1723 |
+| QQQ | 3.07 | 17.33 | 0.1772 |
+| SPY | 2.24 | 12.47 | 0.1796 |
+| NVDA | 1.92 | 10.69 | 0.1797 |
+
+**Median 0.1784, the highest of the eight dates** (the others run 0.1493 to 0.1716), and all four
+sides agree exactly, so `T2 = T1 + 1u` holds on every one. **It is not grounds for retuning, and
+the reason is specific rather than the usual caution.** The denominator is ATR14 as of yesterday's
+close, and today is a large down day that has not entered it yet - SPY fell from 721.54 to 705.42
+through the session. A ratio whose denominator is a day behind a volatility expansion reads high by
+construction. Re-measuring these same four ladders tomorrow, against an ATR that includes today,
+would be the honest test, and it would bring the number down rather than up.
+
+**All four ladders were overtaken intraday.** By 14:12 ET price sat under the lower trigger on
+every one, by 11.2 points on SPY and 9.7 on QQQ. The levels went in exactly as published - the
+`ladder state` row added on 6 Dec is what reads the position, which is the case it was built for.
+
+**The nine computed ladders are the other half of the same move.** Anchored on the 09:15 pre-market
+as the convention says, and by 14:12 seven of the nine sat entirely above price, centres 2.2 to
+4.4 u away (GOOGL -4.43, AAPL -4.31); AVGO and NFLX the other way. They were left on the stated
+anchor rather than re-centred mid-session, which is a reproducibility choice, not a claim that they
+are useful this afternoon. **A pre-market anchor is only good for the morning.** If a ladder is
+wanted mid-session on a trending day it has to be re-anchored, and that is a decision to take
+deliberately rather than by editing a note.
+
+**Where the 0.165 lives is now narrowed, and it is not the indicator.** The concurrent session
+published at 14:22 today with a second set of nine for the same date and the same 09:15 anchor,
+its note saying `u = 0.165 x ATR14`. Its copy of the Pine carries **autoUnit 0.1569** - the two
+files differ in `levelsText` and nothing else. So that session is not reading the number off the
+indicator: it holds 0.165 somewhere else, a generator or a constant of its own outside this
+checkout. Yesterday's guard cannot see it, and neither can the Pine's default. Its prices are in
+`docs/levels_dec10_pre_aplus_archive.txt`.
