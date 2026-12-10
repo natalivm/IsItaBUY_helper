@@ -71,52 +71,69 @@ def atr14(bars,n=14):
     for x in tr[n:]: a=(a*(n-1)+x)/n
     return a
 
-def pm915(sym, day=None):
-    """The close of the 09:15-09:20 ET pre-market bar on `day` (default: today, ET).
+def pm_mid(sym, day=None):
+    """Pre-market RANGE MIDPOINT on `day`: (highest high + lowest low) / 2 over every 5m bar
+    before 09:15 ET. Returns (midpoint, high, low, spot_0915) - the last three for reporting.
 
-    NOT "at or before 09:15", which is what this said until 10 Dec 2026. Yahoo stamps a 5m bar
-    with its START - the series opens at 04:00, when the pre-market session does - so the bar
-    matched by (hour,minute) <= (9,15) runs from 09:15 to 09:20 and its close is five minutes
-    after the stated anchor. Measured on 10 Dec across the nine computed tickers, those five
-    minutes moved the anchor by a median 0.29 u and up to 0.58 u (AVGO), all nine the same way
-    on a down morning. That is the size of the median 0.36 u the computed trigger is recorded as
-    landing from the real one, so it is not a rounding detail.
+    Replaced the 09:15 spot anchor on 10 Dec 2026. Measured over all 32 real A+ ladders on
+    record (SPY TSLA NVDA QQQ x 1,2,3,4,7,8,9,10 Dec), distance from the anchor to the real
+    ladder's centre in that ladder's own u: **0.241 u against the spot anchor's 0.528**, train
+    0.234 and holdout 0.251 on a split fixed in advance, closer on 6 of 8 dates and on all four
+    tickers separately. Full workings and caveats in RULES.md.
 
-    The behaviour is left as it is on purpose: it has been this way for every ladder ever
-    measured, so the accuracy figures in RULES.md are self-consistent with it, and a close nearer
-    the open is the more useful anchor anyway. Only the description was wrong. Changing the cutoff
-    to < (9,15) would make the name true and invalidate the comparison; that is a decision, not a
-    fix.
+    Why a midpoint rather than a better clock time: the A+ message publishes at 09:15 ET
+    (16:15 Kyiv), and GOAT derives its levels from volume clusters on the 1h chart - so the
+    centre of its ladder is where the session has traded, not the spot price at publication.
+    By 09:15 price has usually drifted to one edge of the pre-market range. An 08:00 spot
+    measured just as well and was rejected: it was the best of eleven swept clock times, while
+    a range midpoint has no parameter to tune and so cannot be overfitted the same way.
 
-    The date guard is the point. Without it the hour/minute filter happily matches 09:15 on an
-    OLDER session when the feed has nothing for today yet, and the caller gets a stale price with
-    no indication anything is wrong — which is exactly what happened on 27 Nov 2026, when Yahoo's
-    newest bar was still 25 Nov and the implied anchor offset came out at +7.7 u instead of +0.4 u.
-    Fail loudly instead."""
+    The cutoff is STRICT. Yahoo stamps a 5m bar with its start, so the bar stamped 09:15 runs
+    to 09:20 and holds five minutes the publisher had not seen; `< (9,15)` stops at 09:10-09:15.
+
+    The date guard is kept from the old pm915 and is the point of it. Without it the time
+    filter happily matches an OLDER session when the feed has nothing for today yet, and the
+    caller gets a stale anchor with no indication anything is wrong - which is what happened on
+    27 Nov 2026, when Yahoo's newest bar was still 25 Nov and the implied offset came out at
+    +7.7 u instead of +0.4 u. Fail loudly instead.
+
+    Known weakness: a midpoint of a high and a low is moved by a single spike in a thin
+    pre-market session. A trimmed or quartile centre would be steadier and would put a
+    parameter back in; not done.
+    """
     if day is None:
         day = datetime.now(ET).date()
     r=get("https://query1.finance.yahoo.com/v8/finance/chart/%s"
           "?range=5d&interval=5m&includePrePost=true"%sym)
-    res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]; last=None; newest=None
-    for ts,c in zip(res["timestamp"],q["close"]):
-        if c is None: continue
+    res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]
+    his=[]; los=[]; spot=None; newest=None
+    for ts,h,l,c in zip(res["timestamp"],q["high"],q["low"],q["close"]):
+        if h is None or l is None: continue
         t=datetime.fromtimestamp(ts,tz=ET)
         newest = t if newest is None or t > newest else newest
-        if t.date()==day and (t.hour,t.minute)<=(9,15): last=float(c)
-    if last is None:
-        raise SystemExit("%s: no pre-market bar for %s (newest bar the feed has is %s). "
-                         "Refusing to anchor on an older session."
+        if t.date()==day and (t.hour,t.minute)<(9,15):
+            his.append(float(h)); los.append(float(l))
+            if c is not None: spot=float(c)
+    if not his:
+        raise SystemExit("%s: no pre-market bar before 09:15 ET for %s (newest bar the feed has "
+                         "is %s). Refusing to anchor on an older session."
                          % (sym, day, newest.strftime('%Y-%m-%d %H:%M ET') if newest else 'none'))
-    return last
+    hi, lo = max(his), min(los)
+    return (hi+lo)/2.0, hi, lo, spot
 
 check_constants()
-print('09:15 ET anchor, no offset: u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
+print('pre-market range-mid anchor (bars before 09:15 ET), no offset: '
+      'u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
       %(UNIT,GAP,T1U,T1D,T3U,T3D), file=sys.stderr)
 for t in sys.argv[1:]:
-    b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p=pm915(t)
+    b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p,hi,lo,spot=pm_mid(t)
     u=UNIT*a; bt,st=p+GAP/2*u, p-GAP/2*u
     f=lambda xs:', '.join('%.2f'%x for x in xs)
     print('~%s: %s | %s'%(t,f([bt]+[bt+k*u for k in (T1U,T1U+1,T3U)]),
                             f([st]+[st-k*u for k in (T1D,T1D+1,T3D)])))
-    print('   # %s close %.2f -> pm09:15 %.2f (%+.2f%%)  ATR %.2f  u %.2f'
-          %(d,c,p,100*(p-c)/c,a,u), file=sys.stderr)
+    # the old 09:15 spot is printed alongside so a surprising ladder can be read against the
+    # anchor this tool used until 10 Dec 2026.
+    print('   # %s close %.2f -> pm range %.2f-%.2f mid %.2f (%+.2f%%)  '
+          '[09:15 spot %s]  ATR %.2f  u %.2f'
+          %(d,c,lo,hi,p,100*(p-c)/c,'%.2f'%spot if spot is not None else 'n/a',a,u),
+          file=sys.stderr)

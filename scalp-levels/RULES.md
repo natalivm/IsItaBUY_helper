@@ -562,5 +562,20 @@ volume-weighted anchor works" if the diagnostic had not been printed. It also co
 second direction what this file already suspected of the owner's feed - the "Indicative data"
 warning - and it is the reason the 6 Dec volume-cluster work had nothing to find.
 
-**Not implemented.** Changing the anchor changes every future computed ladder, and the current
-one is the basis of every accuracy figure on record. It is the owner's call.
+**Implemented 10 Dec on the owner's instruction.** `pm915` became `pm_mid` in
+`tools/gen_pm.py`: it returns `(high + low)/2` over every 5m bar stamped before 09:15 ET, with
+the 27 Nov date guard kept intact and a strict `< (9,15)` cutoff, so no bar the publisher had
+not seen enters it. The old 09:15 spot is still printed beside each ladder, so a surprising set
+can be read against the anchor this tool used until today.
+
+**End-to-end check on today's four, after the switch:** median **0.150 u** against the old
+anchor's **0.905**, reproducing the sweep's prediction for 10 Dec to the digit. Per ticker
+NVDA 0.006, TSLA 0.060, QQQ 0.239 - and **SPY 0.789, no better than the spot's 0.783**. One name
+in four got nothing today, which is the shape of the 6-of-8-dates result seen close up, and is
+worth remembering before quoting the median as if it were a guarantee.
+
+**The changeover date matters for anything measured later.** Every accuracy figure recorded in
+this file above - the 0.36 u trigger distance, the u/ATR series, the two backtests - was taken
+with ladders built on the 09:15 spot anchor. Computed ladders from 11 Dec 2026 onward are built
+on the range midpoint and are not the same object. Re-measure rather than compare across the
+boundary.
