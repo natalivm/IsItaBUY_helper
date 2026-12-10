@@ -471,3 +471,47 @@ the read was stale and nothing said so. This time the read is correct and the *d
 wrong, which is quieter and survived longer - the function has been right about what it fetches
 and wrong about what it is called since it was written. Check what a number is, not just that it
 is there.
+
+### Which anchor time is most accurate — swept 10 Dec, 32 ladders, with a holdout
+
+Asked straight out, so measured straight out. Metric: `|anchor - (real up trigger + real down
+trigger)/2|` in the real ladder's own u. The anchor's only job is to sit at the ladder centre, so
+this isolates it from the gap constant, unlike the 0.36 u trigger figure which mixes the two.
+All 32 real A+ ladders: SPY, TSLA, NVDA, QQQ for each of 1, 2, 3, 4, 7, 8, 9, 10 Dec.
+Train = 1-4 Dec, holdout = 7-10 Dec, fixed before looking.
+
+| anchor | all 32 | train | holdout |
+|---|---|---|---|
+| prior close | 1.438 | 1.403 | 1.472 |
+| 04:00 | 0.560 | 0.541 | 0.600 |
+| 07:00 | 0.429 | 0.415 | 0.429 |
+| **08:00** | **0.305** | **0.304** | **0.305** |
+| 08:30 | 0.441 | 0.633 | 0.380 |
+| 09:00 | 0.466 | 0.359 | 0.494 |
+| 09:15 bar (current) | 0.528 | 0.426 | 0.718 |
+| 09:20 bar | 0.534 | 0.390 | 0.554 |
+
+**08:00 is best on all three columns - rank 1 of 11 on the holdout as well as on train.** That is
+the test the 6 Dec anchor x ATR sweep failed, where the train winner came 12.5% worse out of
+sample. Closer on 7 of the 8 dates. Paired bootstrap, 4000 resamples: **+0.223 u, 95% CI [0.020,
+0.437]**, excluding zero - stronger than all three changes in the "n is 23" table, every one of
+which touched it.
+
+**Three reasons it is still not a decision:**
+
+- **The exact minute is noise.** The 15-minute grid reads 07:45 0.337, 08:00 0.305, 08:15 0.409,
+  and wobbles on the way up (06:45 0.381, 07:15 0.478). What is real is a **basin of roughly
+  07:45-08:15** below everything from 08:45 on. 08:00 is the centre of that basin, not a minimum
+  worth trusting to the minute.
+- **Thu 3 Dec goes the other way hard**, 1.388 u at 08:00 against 0.683 at 09:15.
+- **n is 32 over eight consecutive December sessions**, four tickers, one volatility regime.
+
+**The thing that would settle it is not more sweeping - it is the publication time of the A+
+message.** The curve falls to a floor near 08:00 and rises again through 09:00-09:25, which is
+the signature of the levels being FIXED around then and price drifting off them afterwards. If
+GOAT publishes near 08:00 this is a mechanism; if it publishes at 06:00 or 09:00, the dip is
+luck and the anchor should stay. Ask before moving it.
+
+**Keep it in proportion: the pre-market anchor already won the big fight.** Prior close is
+1.438 u, nearly five times worse than any pre-market time. Everything above is a refinement
+inside a choice that is already right, which is why nothing was changed on the strength of it.
