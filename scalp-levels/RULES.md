@@ -506,12 +506,61 @@ which touched it.
 - **Thu 3 Dec goes the other way hard**, 1.388 u at 08:00 against 0.683 at 09:15.
 - **n is 32 over eight consecutive December sessions**, four tickers, one volatility regime.
 
-**The thing that would settle it is not more sweeping - it is the publication time of the A+
-message.** The curve falls to a floor near 08:00 and rises again through 09:00-09:25, which is
-the signature of the levels being FIXED around then and price drifting off them afterwards. If
-GOAT publishes near 08:00 this is a mechanism; if it publishes at 06:00 or 09:00, the dip is
-luck and the anchor should stay. Ask before moving it.
+**The owner answered within the hour: the A+ message is published at 16:15 Kyiv time, which in
+December is EET (UTC+2) = 14:15 UTC = 09:15 ET exactly.** So `pm915` was named for the right
+reason, and by the test set out immediately above, **the 08:00 dip is luck.** It is a sweep
+minimum that survived a holdout and still means nothing, which is the sharpest example in this
+file of why a holdout is necessary but not sufficient: the mechanism has to agree, and here it
+does not. Do not move the anchor to 08:00.
+
+The publication time also settles the 09:15-vs-09:20 question from the section above, though it
+barely matters: a 09:15 publication means the current bar close uses five minutes of price the
+publisher had not seen. The two measure the same (0.520 against 0.528, holdout 0.721 against
+0.718), so there is nothing to gain either way; the next section replaces both anyway.
 
 **Keep it in proportion: the pre-market anchor already won the big fight.** Prior close is
 1.438 u, nearly five times worse than any pre-market time. Everything above is a refinement
 inside a choice that is already right, which is why nothing was changed on the strength of it.
+
+### The anchor should be the pre-market RANGE MIDPOINT, not a price at a clock time
+
+Publication is 09:15 ET, so the 08:00 result is dead (above). But the question it was asking has
+a better answer, and this one has a mechanism behind it rather than a sweep.
+
+**GOAT reads volume clusters off the 1h chart**, so the centre of its ladder is not the spot price
+at publication - it is where the session has actually traded. By 09:15 price has usually drifted
+to an edge of the pre-market range, which is exactly why a 09:15 spot anchor sits off-centre and
+why an earlier spot sometimes accidentally does better. The quantity to use is a centre of mass,
+not a timestamp.
+
+Same metric, same 32 ladders, same train/holdout split, every anchor using only bars before 09:15:
+
+| anchor | all 32 | train | holdout |
+|---|---|---|---|
+| 09:15 bar close (current) | 0.528 | 0.426 | 0.718 |
+| 09:15 spot, true cutoff | 0.520 | 0.345 | 0.721 |
+| 08:00 spot (rejected, see above) | 0.305 | 0.304 | 0.305 |
+| **pre-market range mid** | **0.241** | **0.234** | **0.251** |
+
+**Range mid vs the current anchor: +0.288 u, 95% CI [+0.074, +0.502], closer on 6 of 8 dates and
+on 21 of 32 ladders.** Consistent across names - NVDA 0.237, QQQ 0.269, SPY 0.245, TSLA 0.194 -
+so it is not one ticker carrying it. Against the 08:00 spot it is +0.065 u with the CI touching
+zero, i.e. **statistically indistinguishable from 08:00 - and it should still be preferred,
+because it has no free parameter.** 08:00 was chosen as the best of eleven swept clock times;
+the range midpoint is a defined quantity with nothing to tune, so it cannot be overfitted the way
+a swept constant can.
+
+Two dates go the other way, Fri 4 Dec (1.059 against 0.464) and Mon 7 Dec (0.858 against 0.674).
+n is 32 over one regime. And a midpoint of a high and a low is sensitive to a single thin-session
+spike; a trimmed or quartile-based centre might be steadier, but that reintroduces a parameter.
+
+**A warning that nearly became a false finding: Yahoo reports ZERO volume on every pre-market
+bar - all 32 ladders, total volume 0.** The "pre-market VWAP" row in the first run of this test
+was never a VWAP: the divide-by-zero guard fell through to an unweighted mean, which is why VWAP
+and TWAP came out identical to the last decimal on all 32. It would have been reported as "a
+volume-weighted anchor works" if the diagnostic had not been printed. It also confirms from a
+second direction what this file already suspected of the owner's feed - the "Indicative data"
+warning - and it is the reason the 6 Dec volume-cluster work had nothing to find.
+
+**Not implemented.** Changing the anchor changes every future computed ladder, and the current
+one is the basis of every accuracy figure on record. It is the owner's call.
