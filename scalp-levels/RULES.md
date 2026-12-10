@@ -440,3 +440,34 @@ files differ in `levelsText` and nothing else. So that session is not reading th
 indicator: it holds 0.165 somewhere else, a generator or a constant of its own outside this
 checkout. Yesterday's guard cannot see it, and neither can the Pine's default. Its prices are in
 `docs/levels_dec10_pre_aplus_archive.txt`.
+
+### The pre-market anchor is 09:20, not 09:15 (found 10 Dec)
+
+Asked whether the pre-market read had been checked, the nine reads were verified against raw
+Yahoo bars: every prior close matches the 9 Dec daily close and every 09:15 value matches the
+last pre-market bar on today's date, so the date guard added after the 27 Nov failure is doing
+its job. **But the bar it picks is not the one the name claims.**
+
+Yahoo stamps a 5m bar with its **start** - the pre-market series opens at 04:00, which is when
+the session opens, not 04:05 - so `(t.hour,t.minute) <= (9,15)` matches the bar running 09:15 to
+09:20 and takes its close. The anchor is the 09:20 price. `pm915`'s docstring said "at or before
+09:15", and every archive note says "anchored on that ticker's 09:15 ET pre-market price".
+
+Sized on today's nine: median **0.29 u**, worst **0.58 u** (AVGO 319.49 at 09:10 against 317.90
+at 09:15), and all nine moved the same way, because on a trending morning five minutes is
+direction rather than noise. For scale, this file records the computed trigger landing a median
+**0.36 u** from the real one - so the mislabelled offset is the same size as the accuracy being
+claimed.
+
+**Nothing in this file is invalidated, and that is why the behaviour was not changed.** Every
+ladder ever measured was built on this same bar, so the 0.36 u figure and the u/ATR series are
+self-consistent with a 09:20 anchor. Tightening the cutoff to `< (9,15)` would make the name
+true and put every recorded measurement on a different anchor from the code that produced it.
+The docstring was corrected to describe what the function does; the cutoff is untouched and
+moving it is a decision for the owner.
+
+**The general lesson is the one the 27 Nov failure already taught in a louder way.** That time
+the read was stale and nothing said so. This time the read is correct and the *description* is
+wrong, which is quieter and survived longer - the function has been right about what it fetches
+and wrong about what it is called since it was written. Check what a number is, not just that it
+is there.

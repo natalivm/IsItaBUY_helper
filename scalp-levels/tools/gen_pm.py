@@ -72,7 +72,21 @@ def atr14(bars,n=14):
     return a
 
 def pm915(sym, day=None):
-    """Last pre-market print at or before 09:15 ET on `day` (default: today, ET).
+    """The close of the 09:15-09:20 ET pre-market bar on `day` (default: today, ET).
+
+    NOT "at or before 09:15", which is what this said until 10 Dec 2026. Yahoo stamps a 5m bar
+    with its START - the series opens at 04:00, when the pre-market session does - so the bar
+    matched by (hour,minute) <= (9,15) runs from 09:15 to 09:20 and its close is five minutes
+    after the stated anchor. Measured on 10 Dec across the nine computed tickers, those five
+    minutes moved the anchor by a median 0.29 u and up to 0.58 u (AVGO), all nine the same way
+    on a down morning. That is the size of the median 0.36 u the computed trigger is recorded as
+    landing from the real one, so it is not a rounding detail.
+
+    The behaviour is left as it is on purpose: it has been this way for every ladder ever
+    measured, so the accuracy figures in RULES.md are self-consistent with it, and a close nearer
+    the open is the more useful anchor anyway. Only the description was wrong. Changing the cutoff
+    to < (9,15) would make the name true and invalidate the comparison; that is a decision, not a
+    fix.
 
     The date guard is the point. Without it the hour/minute filter happily matches 09:15 on an
     OLDER session when the feed has nothing for today yet, and the caller gets a stale price with
