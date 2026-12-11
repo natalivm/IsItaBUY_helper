@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1281 lines</span><span>125.1 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1303 lines</span><span>126.9 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -123,8 +123,10 @@
 <span class="c">//   · Fibonacci — two ladders from the chart&#x27;s own swings, drawn the way a trading video of</span>
 <span class="c">//     10 Dec 2026 draws them on SPY, QQQ, NVDA and TSLA: from a swing low up to the swing high that</span>
 <span class="c">//     followed, 0 at the high, 1 at the low, extensions to 2 below it. The level price last closed</span>
-<span class="c">//     below is the breakdown point. Like the trendlines, these are the chart&#x27;s own and are never</span>
-<span class="c">//     merged into a pasted list.</span>
+<span class="c">//     below is the breakdown point. A swing is a turn of 3 ATR (recent) or 5 ATR (major) and never</span>
+<span class="c">//     moves once confirmed, so a ladder holds still until price makes a new swing (11 Dec). The</span>
+<span class="c">//     chart&#x27;s own, never merged into a pasted list, and kept apart from the trendlines: they have</span>
+<span class="c">//     their own switch and draw whatever the trendline settings say.</span>
 <span class="c">//</span>
 <span class="c">// Pasted levels, triggers and Fibonacci lines share one colour rule (11 Dec): under the close is</span>
 <span class="c">// the bear case, red, where a breakdown runs; at or above it is the bull case, green, what a bounce</span>
@@ -173,15 +175,14 @@ tlMaxD  = input.float(6.0, &quot;Ignore a line further than × ATR from price&qu
 tlTouch = input.float(0.30, &quot;A pivot touches within × ATR&quot;, minval = 0.05, step = 0.05, group = GRP_TL, tooltip = &quot;How near a pivot must come to count as touching the line. This is the score: among valid candidates, the line the most pivots touch wins. Widening it flatters every candidate equally, so it changes which line wins less than you would expect.&quot;)
 showCh  = input.bool(true, &quot;Close the channel (parallel, dotted)&quot;, group = GRP_TL, tooltip = &quot;Offsets each trendline to the furthest pivot on the other side. The parallel is where the move runs out if the channel holds, and it is the half people leave off: a descending trendline alone tells you where to sell, the channel tells you where that trade is finished.&quot;)
 chLineW = input.int(3, &quot;Parallel line width&quot;, minval = 1, maxval = 5, group = GRP_TL, tooltip = &quot;Thickness of the dotted channel parallel. It was 1 and faint, which on a busy chart read as a stray grid line. 3 makes the dots big enough to follow; the solid trendline it pairs with is 2.&quot;)
-tlEvery = input.bool(true, &quot;Trendlines on every chart&quot;, group = GRP_TL, tooltip = &quot;Draws the trendlines, their channel and the closes through them on any chart this is added to, whether or not its ticker has a block in the Swing plan box. They are built from the chart&#x27;s own pivots, so they need nothing pasted.\n\nPivot tags and computed levels still stay to the tickers in the plan while Only draw on tickers in the plan is on. Off, a chart outside the plan stays blank.&quot;)
+tlEvery = input.bool(true, &quot;Trendlines on every chart&quot;, group = GRP_TL, tooltip = &quot;Draws the trendlines, their channel and the closes through them on any chart this is added to, whether or not its ticker has a block in the Swing plan box. They are built from the chart&#x27;s own pivots, so they need nothing pasted.\n\nPivot tags and computed levels still stay to the tickers in the plan while Only draw on tickers in the plan is on. Off, a chart outside the plan shows only the Fibonacci levels, which have their own switch.&quot;)
 markBrk = input.bool(true, &quot;Mark closes through a trendline&quot;, group = GRP_TL, tooltip = &quot;A triangle on the bar that closes through. Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line as it stood at the time — which is the honest reading, but it means old marks can sit off the line drawn now.&quot;)
 resCol  = input.color(#ef5350, &quot;Resistance&quot;, group = GRP_TL, inline = &quot;tc&quot;)
 supCol  = input.color(#26a69a, &quot;Support&quot;, group = GRP_TL, inline = &quot;tc&quot;)
 
-showFib   = input.bool(true, &quot;Draw Fibonacci levels&quot;, group = GRP_FB, tooltip = &quot;Two ladders from this chart&#x27;s own swings, each drawn from a swing low up to the swing high that followed it: 0 at the high, 1 at the low, the retracements 0.236 to 0.786 between them and the extensions 1.236 to 2 below the low. That is how the trading video of 10 Dec 2026 draws them, and on that day&#x27;s candles these settings rebuild his QQQ, TSLA and NVDA ladders and his large SPY one exactly. tools/fib-check.py replays it.\n\nThe nearest level above the close that price has just closed below is the breakdown point: bearish below it, and it should hold as resistance. The nearest level below is the follow-through. Turning bullish takes recapturing the lost levels in order.\n\nThese are computed, like the trendlines, so they draw beside a pasted list, dotted and tagged Fib, and are never merged into it. They take the pasted levels&#x27; colours, set under Level colours in the plan group. The defaults are for the daily chart.&quot;)
-fibSwLen  = input.int(20, &quot;Recent swing: low within the last N bars&quot;, minval = 5, maxval = 400, group = GRP_FB, tooltip = &quot;The recent ladder starts at the lowest low of the last N bars that a real leg up started from, and runs to the highest high since. 20 daily bars is about a month, which on 10 Dec finds the 20 Nov low under QQQ, TSLA and NVDA, the anchor he used on all three.\n\nA bar that makes a fresh low today does not replace the swing low it just broke, because the leg up from it is not yet a leg. That keeps a broken ladder on the chart while its extensions are the targets the break is aimed at.&quot;)
-fibMajLen = input.int(100, &quot;Major swing: high within the last N bars&quot;, minval = 20, maxval = 400, group = GRP_FB, tooltip = &quot;The major ladder ends at the highest high of the last N bars and starts at the lowest low before it in the window: the swing low the final leg into the high started from. 100 daily bars is about five months, which on 10 Dec finds SPY&#x27;s 29 Jul low under its 6 Oct high, his large ladder.\n\nThis one setting was matched to one chart, SPY, so treat it as a starting point.&quot;)
-fibMinAtr = input.float(2.0, &quot;A swing must span at least × ATR&quot;, minval = 0.5, step = 0.5, group = GRP_FB, tooltip = &quot;A leg shorter than this is noise, not a swing, and draws no ladder.&quot;)
+showFib   = input.bool(true, &quot;Draw Fibonacci levels&quot;, group = GRP_FB, tooltip = &quot;Two ladders from this chart&#x27;s own swings, each drawn from a swing low up to the swing high that followed it: 0 at the high, 1 at the low, the retracements 0.236 to 0.786 between them and the extensions 1.236 to 2 below the low. That is how the trading video of 10 Dec 2026 draws them, and tools/fib-check.py replays it on that day&#x27;s candles.\n\nWhen a ladder moves: on two events only, both judged on a closed bar. Price confirms a new swing low by rallying the set number of ATR off it, which starts a new ladder from that low. Or the leg up from the last swing low is still rising and makes a new high, which lifts the 0 and the levels with it. Nothing else moves it: not the bars going by, not price breaking under the 1 (the extensions are where that break is aimed), not the top being confirmed. Between those events the levels stay put to the cent, and on a bar still trading they show the last close&#x27;s ladder.\n\nThe nearest level above the close that price has just closed below is the breakdown point: bearish below it, and it should hold as resistance. The nearest level below is the follow-through. Turning bullish takes recapturing the lost levels in order.\n\nThese are computed, so they draw beside a pasted list, dotted and tagged Fib, and are never merged into it. They draw on every chart, in the plan or not, whatever the trendline settings say: this switch is the one that turns them off. They take the pasted levels&#x27; colours, set under Level colours in the plan group. The defaults are for the daily chart.&quot;)
+fibRev    = input.float(3.0, &quot;Recent swing: a turn of at least × ATR&quot;, minval = 0.5, step = 0.5, group = GRP_FB, tooltip = &quot;A high counts as a swing high once price has come down this many ATR from it, and a low as a swing low once price has gone this many ATR up from it, the ATR being the one on the bar that does it. The recent ladder runs from the last swing low to the high after it.\n\n3 on the daily chart rebuilds his QQQ, TSLA and NVDA ladders of 10 Dec, all from the 20 Nov low, and so do 2.5 and 3.5. A fixed percentage cannot: SPY&#x27;s swing needs 5% and NVDA&#x27;s 15%, which is why the turn is measured in ATR.&quot;)
+fibMajRev = input.float(5.0, &quot;Major swing: a turn of at least × ATR&quot;, minval = 1, step = 0.5, group = GRP_FB, tooltip = &quot;The same rule with a bigger turn, for the ladder of the larger move. 5 on the daily chart runs TSLA&#x27;s from the 29 Jul low to the 3 Dec high, whose 0.618 is the 348.23 his Wicked Stocks note calls the 5/8 Fibonacci, and 5.5 gives the same ladders on every chart checked.\n\nHis large SPY ladder, from the 29 Jul low to the 6 Oct high, is not one swing at any size: the dip into 29 Jul was smaller than one in the middle of the leg up. It is in the paste box instead.&quot;)
 fibConf   = input.float(0.10, &quot;Confluence: two levels within × ATR&quot;, minval = 0, step = 0.05, group = GRP_FB, tooltip = &quot;Where a level of one ladder sits this close to a level of the other, they draw as one line named for both. That is where he puts his weight: SPY&#x27;s 702.38 against 702.72 and 708.87 against 708.95.&quot;)
 fibNear   = input.int(3, &quot;Levels either side of price&quot;, minval = 1, maxval = 13, group = GRP_FB, tooltip = &quot;Only the nearest levels above and below the close are drawn. Two full ladders are 26 lines.&quot;)
 fibRecent = input.int(10, &quot;Lost within this many bars is a breakdown&quot;, minval = 1, maxval = 100, group = GRP_FB, tooltip = &quot;The nearest level above the close is called the breakdown point when price closed at or above it within this many bars. Lost longer ago than that it is just resistance.&quot;)
@@ -195,7 +196,7 @@ bullCol   = input.color(#26a69a, &quot;Bullish&quot;, group = GRP_PL, inline = &
 bearCol   = input.color(#ef5350, &quot;Bearish&quot;, group = GRP_PL, inline = &quot;bb&quot;)
 srMinStars = input.int(0, &quot;Draw list levels of at least this many stars&quot;, minval = 0, maxval = 5, group = GRP_PL, tooltip = &quot;A published list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\n0 draws everything, including levels marked with a dash because their source gave no rating. Those carry zero stars, so any setting above 0 hides them.\n\nNothing is edited or removed by this. It only changes what is drawn.&quot;)
 srFullStars = input.int(2, &quot;Full-width lines from this many stars&quot;, minval = 1, maxval = 6, group = GRP_PL, tooltip = &quot;A list level rated below this draws as a short tick beside its label at the right edge instead of a line across the chart. The label, its price and its note are unchanged and stay where they are. On the TSLA list, 2 keeps full lines for the two **** multi-week containments and the *** weekly containment, and turns the single-star minors into ticks.\n\nLevels marked with a dash, because their source gave no rating, keep full lines: no grade was given, so none is assumed. Triggers always draw full width.\n\n1 draws every list level as a full line, as before.&quot;)
-onlyPlan  = input.bool(true, &quot;Only draw on tickers in the plan&quot;, group = GRP_PL, tooltip = &quot;On a chart whose ticker has no block in the Swing plan box, draw no pivot tags or computed levels, and say on the dashboard that the chart is not covered. Its trendlines still draw while Trendlines on every chart is on. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the whole computed swing structure, the way this script behaved before 6 Dec.&quot;)
+onlyPlan  = input.bool(true, &quot;Only draw on tickers in the plan&quot;, group = GRP_PL, tooltip = &quot;On a chart whose ticker has no block in the Swing plan box, draw no pivot tags or computed levels, and say on the dashboard that the chart is not covered. Its trendlines still draw while Trendlines on every chart is on, and its Fibonacci levels while Draw Fibonacci levels is. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the whole computed swing structure, the way this script behaved before 6 Dec.&quot;)
 
 showHint  = input.bool(true, &quot;Mark a close through a trigger&quot;, group = GRP_HT, tooltip = &quot;A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report&#x27;s own sentence, placed where its condition came true.&quot;)
 showTrig  = input.bool(true, &quot;Draw the trigger levels&quot;, group = GRP_HT, tooltip = &quot;Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.&quot;)
@@ -403,48 +404,69 @@ alertcondition(brkDn, &quot;Swing: close below the support trendline&quot;, &quo
 <span class="c">// more recent bar, as the Python does.</span>
 var array&lt;float&gt; FIB_R = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1.236, 1.382, 1.5, 1.618, 1.786, 2.0)
 
-<span class="c">// The recent leg: the lowest low of the last n bars that a leg of at least minLeg started from, then</span>
-<span class="c">// the highest high since it. A bar making a fresh low today has no leg yet, so it cannot replace the</span>
-<span class="c">// swing low it just broke, and the broken ladder stays up while its extensions are the targets.</span>
-fibRecentLeg(int n, float minLeg) =&gt;
-    int   N   = math.min(n, bar_index + 1)
-    int   lo  = -1
-    float top = na
-    if N &gt; 0
-        for k = 0 to N - 1
-            top := na(top) ? high[k] : math.max(top, high[k])
-            if top - low[k] &gt;= minLeg and (lo &lt; 0 or low[k] &lt; low[lo])
-                lo := k
-    int   hi  = 0
-    float loP = na
-    float hiP = na
-    if lo &gt;= 0
-        for k = 0 to lo
-            if high[k] &gt; high[hi]
-                hi := k
-        loP := low[lo]
-        hiP := high[hi]
-    [loP, lo, hiP, hi]
+<span class="c">// The swings. A high is a swing high once price has come down rev ATR from it, a low a swing low once</span>
+<span class="c">// price has gone rev ATR up from it, the ATR being the one on the bar that does it. Once confirmed a</span>
+<span class="c">// swing never moves, so a ladder stays where it is until price makes a new one instead of sliding as</span>
+<span class="c">// the bars go by, which is what the fixed windows before 11 Dec did. It is judged on closed bars only,</span>
+<span class="c">// so a bar still trading cannot move a ladder and then take it back.</span>
+<span class="c">// Called once per bar at the top level, like ta.pivothigh, because its state lives in var. Returns the</span>
+<span class="c">// ladder: the last confirmed swing low and the high after it, which while that leg is still rising is</span>
+<span class="c">// the highest high so far, each with its bar and time.</span>
+fibZig(float rev) =&gt;
+    var int   zD    = 0
+    var float zExt  = na
+    var int   zExtB = na
+    var int   zExtT = na
+    var float zLo   = na
+    var int   zLoB  = na
+    var int   zLoT  = na
+    var float zHi   = na
+    var int   zHiB  = na
+    var int   zHiT  = na
+    if barstate.isconfirmed and not na(atrv)
+        float zR = rev * atrv
+        if zD == 0
+            zD    := 1
+            zExt  := high
+            zExtB := bar_index
+            zExtT := time
+        else if zD == 1
+            if high &gt; zExt
+                zExt  := high
+                zExtB := bar_index
+                zExtT := time
+            else if zExt - low &gt;= zR
+                zHi   := zExt
+                zHiB  := zExtB
+                zHiT  := zExtT
+                zD    := -1
+                zExt  := low
+                zExtB := bar_index
+                zExtT := time
+        else
+            if low &lt; zExt
+                zExt  := low
+                zExtB := bar_index
+                zExtT := time
+            else if high - zExt &gt;= zR
+                zLo   := zExt
+                zLoB  := zExtB
+                zLoT  := zExtT
+                zD    := 1
+                zExt  := high
+                zExtB := bar_index
+                zExtT := time
+    bool zUp = zD == 1
+    [zLo, zLoB, zLoT, zUp ? zExt : zHi, zUp ? zExtB : zHiB, zUp ? zExtT : zHiT]
 
-<span class="c">// The major leg: the highest high of the last n bars, and the lowest low before it in the window.</span>
-fibMajorLeg(int n) =&gt;
-    int N  = math.min(n, bar_index + 1)
-    int hi = 0
-    if N &gt; 0
-        for k = 0 to N - 1
-            if high[k] &gt; high[hi]
-                hi := k
-    int lo = hi
-    for k = hi to N - 1
-        if low[k] &lt; low[lo]
-            lo := k
-    [low[lo], lo, high[hi], hi]
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT] = fibZig(fibRev)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT] = fibZig(fibMajRev)
 
 fibRatio(float r) =&gt;
     str.tostring(r, &quot;#.###&quot;)
 
-fibDate(int off) =&gt;
-    str.format_time(time[off], &quot;d MMM yy&quot;, syminfo.timezone)
+fibDate(int t) =&gt;
+    str.format_time(t, &quot;d MMM yy&quot;, syminfo.timezone)
 
 var string fibTxt = &quot;&quot;
 var string fibTip = &quot;&quot;
@@ -1182,12 +1204,9 @@ if barstate.islast
     fibTxt   := &quot;&quot;
     fibTip   := &quot;&quot;
     fibDrawn := 0
-    if showFib and tlOn and not na(atrv) and atrv &gt; 0
-        float minLeg = fibMinAtr * atrv
-        [rLo, rLoO, rHi, rHiO] = fibRecentLeg(fibSwLen, minLeg)
-        [mLo, mLoO, mHi, mHiO] = fibMajorLeg(fibMajLen)
-        bool rOk = not na(rLo) and rHi - rLo &gt;= minLeg
-        bool mOk = not na(mLo) and mHi - mLo &gt;= minLeg
+    if showFib and not na(atrv) and atrv &gt; 0
+        bool rOk = not na(zrLo)
+        bool mOk = not na(zmLo)
 <span class="c">        // Every level of both ladders, the major one first. A recent level within fibConf ATR of a</span>
 <span class="c">        // major one is the same line, named for both: 1 = major only, 2 = recent only, 3 = both.</span>
         array&lt;float&gt;  fPx  = array.new&lt;float&gt;()
@@ -1197,9 +1216,9 @@ if barstate.islast
         for s = 0 to 1
             bool ok = s == 0 ? mOk : rOk
             if ok
-                float lo = s == 0 ? mLo : rLo
-                float hi = s == 0 ? mHi : rHi
-                int   x0 = bar_index - (s == 0 ? mLoO : rLoO)
+                float lo = s == 0 ? zmLo : zrLo
+                float hi = s == 0 ? zmHi : zrHi
+                int   x0 = math.max(s == 0 ? zmLoB : zrLoB, bar_index - 4999)
                 for r in FIB_R
                     float  p  = hi - r * (hi - lo)
                     string nm = (s == 0 ? &quot;major &quot; : &quot;recent &quot;) + fibRatio(r)
@@ -1218,9 +1237,9 @@ if barstate.islast
                         fX.push(x0)
                         fSrc.push(s + 1)
         if mOk
-            fibTip += &quot;major &quot; + str.tostring(mLo, format.mintick) + &quot; (&quot; + fibDate(mLoO) + &quot;) → &quot; + str.tostring(mHi, format.mintick) + &quot; (&quot; + fibDate(mHiO) + &quot;)&quot;
+            fibTip += &quot;major &quot; + str.tostring(zmLo, format.mintick) + &quot; (&quot; + fibDate(zmLoT) + &quot;) → &quot; + str.tostring(zmHi, format.mintick) + &quot; (&quot; + fibDate(zmHiT) + &quot;)&quot;
         if rOk
-            fibTip += (fibTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;recent &quot; + str.tostring(rLo, format.mintick) + &quot; (&quot; + fibDate(rLoO) + &quot;) → &quot; + str.tostring(rHi, format.mintick) + &quot; (&quot; + fibDate(rHiO) + &quot;)&quot;
+            fibTip += (fibTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;recent &quot; + str.tostring(zrLo, format.mintick) + &quot; (&quot; + fibDate(zrLoT) + &quot;) → &quot; + str.tostring(zrHi, format.mintick) + &quot; (&quot; + fibDate(zrHiT) + &quot;)&quot;
 <span class="c">        // The nearest levels above and below the close, nearest first.</span>
         array&lt;int&gt; up = array.new&lt;int&gt;()
         array&lt;int&gt; dn = array.new&lt;int&gt;()
@@ -1313,7 +1332,8 @@ if showDash and barstate.islast
 <span class="c">    // On a chart outside the plan with its trendlines drawn, the three trendline rows sit under the</span>
 <span class="c">    // not-covered line, so what is on the chart is read off the board as it is on a covered one.</span>
     bool tlRows = not active and tlEvery and showTl
-    int  infoR  = active ? 13 : tlRows ? 5 : 1
+    bool fbRows = not active and showFib
+    int  infoR  = active ? 13 : (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
     dash.cell(0, infoR, &quot;ⓘ&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == &quot;&quot; ? &quot;none&quot; : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
@@ -1321,12 +1341,14 @@ if showDash and barstate.islast
     string sTxt = na(sNow) ? &quot;none&quot; : str.tostring(sNow, format.mintick) + &quot;  &quot; + str.tostring((close - sNow) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
     string cTxt = na(chWidth) or na(atrv) or atrv &lt;= 0 ? &quot;—&quot; : str.tostring(chWidth, format.mintick) + &quot;  &quot; + str.tostring(chWidth / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
     if not active
-        dRow(dash, 0, &quot;this chart&quot;, str.upper(syminfo.ticker) + (tlRows ? &quot; not in the plan: trendlines only&quot; : &quot; not in the plan&quot;), #ffb300)
+        string only = tlRows and fbRows ? &quot;: trendlines &amp; fib only&quot; : tlRows ? &quot;: trendlines only&quot; : fbRows ? &quot;: fib only&quot; : &quot;&quot;
+        dRow(dash, 0, &quot;this chart&quot;, str.upper(syminfo.ticker) + &quot; not in the plan&quot; + only, #ffb300)
         if tlRows
             dRow(dash, 1, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
             dRow(dash, 2, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
             dRow(dash, 3, &quot;channel&quot;, cTxt, color.white)
-            fibRow(dash, 4)
+        if fbRows
+            fibRow(dash, tlRows ? 4 : 1)
     else
 <span class="c">        // Nearest trigger either side of price.</span>
         float upP = na
@@ -1380,7 +1402,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>891 lines</span><span>61.8 KB</span></p>
+    <p class="meta"><span>README.md</span><span>949 lines</span><span>66.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -1512,15 +1534,14 @@ high 430.50 puts the 0.618 at 348.23 to the cent**, the level Wicked Stocks call
 Fibonacci. That also says the Jul low is 297.38, as the candles have it; the 11 Dec commentary
 spoke 297.83, and that is what is entered.
 
-**What the script draws**, in the `Fibonacci` group, on every chart, like the trendlines (RULES.md):
+**What the script draws**, in the `Fibonacci` group, on every chart (RULES.md). It has its own
+switch and answers to nothing in the trendline group: asked on 11 Dec to keep the two apart.
 
-- **The recent ladder** starts at the lowest low of the last `fibSwLen` bars (default **20**) that a
-  leg of at least `fibMinAtr` ATR (default **2**) started from, and ends at the highest high since.
-  The leg rule is what keeps a broken ladder up: a bar making a fresh low today has no leg yet, so it
-  cannot replace the swing low it just broke. NVDA&#x27;s 20 Nov ladder survives the 11 Dec undercut of
-  124.50 (low 123.88) for that reason, and its extensions are the targets the break aims at.
-- **The major ladder** ends at the highest high of the last `fibMajLen` bars (default **100**) and
-  starts at the lowest low before it in the window. On SPY that is his large ladder.
+- **Swings, not windows (11 Dec).** A high is a swing high once price has come down `fibRev` ATR
+  from it, a low a swing low once price has gone `fibRev` ATR up from it, the ATR being the one on
+  the bar that does it. The **recent ladder** runs from the last swing low to the high after it,
+  with `fibRev` **3**. The **major ladder** is the same rule with `fibMajRev` **5**. While the leg up
+  from the last swing low is still rising, the ladder&#x27;s 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
 - **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
@@ -1533,24 +1554,81 @@ spoke 297.83, and that is what is entered.
 - **The dashboard&#x27;s `fib` row** reads `▼ lost 640.85 2b · next 637.13`, or `637.13 – 640.85` when
   nothing was lost lately; the anchors and their dates are on its hover.
 
-`tools/fib-check.py` ports the layer line for line and replays it on the candles of 10 and 11 Dec in
-`tools/fixtures/fib_bars_dec11.json`; the replay runs it and checks the Pine&#x27;s inputs and ratios
-match the port. At the close of Fri 11 Dec it reads:
+Both sizes rebuild his recent ladders: 3 ATR finds the 20 Nov low under QQQ, TSLA and NVDA, and so
+do 2.5 and 3.5. A fixed percentage cannot do that, since SPY&#x27;s swing needs 5% and NVDA&#x27;s 15%. 5 ATR
+runs TSLA&#x27;s major ladder from the 29 Jul low, which is where the 348.23 above comes from, and 5.5
+gives the same major ladders on all seven charts.
+
+### When a ladder moves
+
+A swing never moves once it is confirmed, so **a ladder changes on two events only**, both judged
+on a closed bar:
+
+1. **A new swing low is confirmed**: price rallies `fibRev` ATR (`fibMajRev` for the major) off the
+   lowest low since the last swing high. A new ladder starts from that low.
+2. **The leg up from the last swing low is still rising and makes a new high.** The 0 moves up to
+   it and the levels move with it. This stops once price falls `fibRev` ATR off the high, which
+   confirms it as the top. Confirming the top changes nothing on the chart.
+
+Nothing else moves a ladder. That includes the bars going by and price breaking under the 1: NVDA&#x27;s
+20 Nov ladder survives the 11 Dec undercut of 124.50 (low 123.88), because its extensions are where
+that break is aimed. While a bar is still trading the ladder is the last close&#x27;s, so it cannot jump
+intraday and jump back. Colours and the breakdown read still follow the live price.
+
+**This replaced fixed windows**, which drifted. Before 11 Dec the recent ladder was the lowest low of
+the last 20 bars and the major one the highest high of the last 100 with the lowest low before it.
+SPY, QQQ, NVDA, TSLA and AMZN&#x27;s major low was 29 Jul, 95 bars back on 11 Dec, so from about 18 Dec
+it would have left the window. The low would then have crept forward a bar a day with no new swing
+behind it, and the levels with it; the recent ladders would have done the same from about 21 Dec.
+`tools/fib-check.py` checks all of this on two years of daily candles for seven charts:
+
+- across the two years every change of ladder is one of the two events: 98 new ladders and 980
+  rises of a leg still going up, and nothing else;
+- twenty more sessions like Fri 11 Dec move no ladder on any chart, where the old window rule
+  moves the major low on all seven;
+- starting the candles a year later, on 1 Dec 2025, gives every chart the same ladders, so it does
+  not matter where a chart&#x27;s history begins.
+
+What would move each one next, from the close of Fri 11 Dec. Rise prices are at Friday&#x27;s ATR, so
+they shift a little as it changes, and move down with the low if price makes a lower one first:
+
+| chart | recent ladder | moves when | major ladder | moves when |
+|---|---|---|---|---|
+| SPY | 686.75 (20 Nov) → 741.32 (2 Dec) | a rise to 740.67 starts one from the 701.80 low | 629.28 (30 Mar) → 781.62 (6 Oct) | a rise to 751.54 starts one from 686.75 |
+| QQQ | 606.23 (20 Nov) → 675.47 (3 Dec), still rising | a high above 675.47 lifts it | 661.14 (29 Jul) → 762.86 (6 Oct) | a rise to 694.33 starts one from 606.23 |
+| NVDA | 124.50 (20 Nov) → 171.50 (23 Nov) | a rise to 154.16 starts one from 123.88 | 189.80 (29 Jun) → 243.37 (6 Oct) | a rise to 174.34 starts one from 123.88 |
+| TSLA | 344.33 (20 Nov) → 430.50 (3 Dec) | a rise to 400.41 starts one from 343.60 | 297.38 (29 Jul) → 430.50 (3 Dec), still rising | a high above 430.50 lifts it |
+| IWM | 256.32 (20 Nov) → 278.25 (4 Dec) | a rise to 277.59 starts one from 262.33 | 238.69 (30 Mar) → 305.18 (14 Aug) | a rise to 281.75 starts one from 256.32 |
+| META | 558.68 (20 Nov) → 687.93 (11 Dec), still rising | a high above 687.93 lifts it | 524.49 (30 Jul) → 779.82 (24 Sep) | a rise to 688.19 starts one from 558.68 |
+| AMZN | 235.96 (25 Nov) → 267.00 (2 Dec), still rising | a high above 267.00 lifts it | 225.55 (25 Jun) → 287.20 (3 Aug) | a rise to 272.77 starts one from 229.36 |
+
+META&#x27;s major ladder is the one about to change: Friday&#x27;s high of 687.93 came 0.26 short of the
+688.19 that makes 558.68 a major swing low, and it would then run 558.68 → 687.93 like the recent
+one. A swing is judged against the ATR of the day, so a quieter tape can also tip a turn that was
+just short. That is one step to a new fixed ladder, never a slide.
+
+`tools/fib-check.py` ports the layer line for line and replays it on two years of daily candles to
+11 Dec in `tools/fixtures/fib_bars_dec11.json`; the replay runs it and checks the Pine&#x27;s inputs and
+ratios match the port. At the close of Fri 11 Dec it reads:
 
 | chart | close | nearest above | nearest below |
 |---|---|---|---|
-| SPY | 705.29 | 707.60, recent 0.618, lost 2 bars ago | 702.84, major 1.5 |
+| SPY | 705.29 | 705.45, major 0.5, lost 2 bars ago | 698.43, recent 0.786 |
 | QQQ | 640.57 | 640.85, recent 0.5, lost 2 bars ago | 637.13, major 1.236 |
 | NVDA | 127.53 | 134.56, recent 0.786, lost 5 bars ago | 124.50, recent 1 |
 | TSLA | 349.17 | 363.94, major 0.5 = recent 0.786, lost 3 bars ago | 348.23, major 0.618 |
-| IWM | 263.25 | 264.70, recent 0.618, lost 2 bars ago | 261.01, recent 0.786 |
+| IWM | 263.25 | 264.09, major 0.618, lost 1 bar ago | 261.01, recent 0.786 |
 | META | 687.34 | 687.93, recent 0, the day&#x27;s high | 682.28, major 0.382 |
 | AMZN | 252.39 | 255.14, recent 0.382, lost 2 bars ago | 251.48, recent 0.5 |
 
-**It is a method, not his chart.** Where he anchored a ladder somewhere the windows do not look,
-the layer draws a different one: by 10 Dec SPY&#x27;s recent window finds 20 Nov to 2 Dec, not his
-5 Nov to 12 Nov, which is why his SPY levels are in the paste box and the layer&#x27;s 707.60 is not his
-702.38. His levels are the paste; the layer is what the same rule finds on any chart.
+**It is a method, not his chart.** Neither of his SPY ladders is a single swing on these candles.
+His small one (5 Nov to 12 Nov) sits inside the leg down into 20 Nov, so the recent swing is
+20 Nov to 2 Dec. His large one (29 Jul to 6 Oct) is two legs to any rule: the dip into 29 Jul,
+755.58 to 729.10, was 26.48 points, smaller than the 29.77 of the dip in the middle of the leg up,
+779.37 to 749.60. No swing size counts the first as a turn and not the second, so the major swing
+is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 Jul low, but only
+because SPY&#x27;s lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
+702.38 and 696.49 included. The layer is what the same rule finds on any chart.
 
 ## Label collisions
 
@@ -1614,13 +1692,15 @@ It replaced two proxies that both got this wrong:
 
 **The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
 PLTR, INTC, AVGO, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM and VIX as shipped. The trendlines and the
-Fibonacci layer: every chart.** The trendlines, their dotted
+Fibonacci layer: every chart, each on its own switch.** The trendlines, their dotted
 channel and the triangles on closes through them are built from the chart&#x27;s own pivots and ATR,
 with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
 to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
-computed levels, as asked on 6 Dec. The dashboard says `this chart  XYZ not in the plan:
-trendlines only`, then the resistance, support and channel rows exactly as a covered chart shows
-them, then the ⓘ list. A chart gets the rest the moment a `TICKER:` block for it goes into the
+computed levels, as asked on 6 Dec. The Fibonacci layer draws there too, on `Draw Fibonacci
+levels` alone; since 11 Dec it no longer follows `Trendlines on every chart`. The dashboard says
+`this chart  XYZ not in the plan: trendlines &amp; fib only`, then the resistance, support and channel
+rows exactly as a covered chart shows them, the `fib` row, then the ⓘ list. With one of the two off
+it says `trendlines only` or `fib only` and leaves that one&#x27;s rows out. A chart gets the rest the moment a `TICKER:` block for it goes into the
 paste box; there is no other list to keep.
 
 `Trendlines on every chart` (in the trendline group, default **on**) is that switch. Off, a chart
@@ -2232,9 +2312,9 @@ also why `max_bars_back` is set to 500.
 - **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
   which is evidence the checking was worth doing, not evidence that no defects remain.
 - **A pivot is confirmed late, always.** See the first section.
-- **The Fibonacci windows are a starting point too.** 20 and 100 bars were checked on daily
-  candles of seven symbols against one trader&#x27;s ladders. On a 1h chart 20 bars is three sessions,
-  and the layer will anchor on intraday swings he would not draw.
+- **The Fibonacci swing sizes are a starting point too.** 3 and 5 ATR were checked on two years
+  of daily candles of seven symbols against one trader&#x27;s ladders. On a 1h chart a 3 ATR turn is an
+  intraday swing he would not draw.
 - **&quot;No valid line&quot; will happen often**, and more often on noisy charts or with the strict wick
   setting. That is the design.
 
@@ -2275,7 +2355,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 4fea9b86, 11 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 8bdf1531, 11 Dec 2026.</footer>
 </div>
 <script>
 {
