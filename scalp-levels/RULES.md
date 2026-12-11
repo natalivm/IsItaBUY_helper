@@ -838,6 +838,57 @@ also cheap to check: every archived screenshot read is in `docs/levels_dec*_pre_
 with its date. Measure the non-A+ reads against their own ATRs and see whether the gap holds on
 other dates before touching the constant.
 
+### Measured, and the answer is the opposite - 29 chart readings over 6 dates
+
+The check above was run the same afternoon. **Every A+ message on record carries exactly SPY,
+TSLA, NVDA and QQQ** - checked, all eight saved messages - so the split is clean: the message
+gives the core four and everything else on record was read off the owner's chart.
+
+Sources: `docs/msg_*.txt` for 20, 25, 27 Nov and 1-4 Dec; the A+ blocks inside
+`docs/levels_dec08..11_pre_aplus_archive.txt` for 7-10 Dec; the live box for 11 Dec. Chart reads
+with the dates their own archive notes give them: META, MSFT, PLTR, NFLX, AAPL on 25 Nov; AMD on
+2 and 3 Dec; MU on 3 Dec; GOOGL on 4 Dec; MU and AMZN read 6 Dec for Mon 7 Dec; META, AMZN, AAPL
+and PLTR on 11 Dec. **102 A+ readings against 29 chart readings**, both sides of each ladder,
+ATR14 strictly before the date in every case.
+
+| | n | median u/ATR | range |
+|---|---|---|---|
+| A+ message (SPY, TSLA, NVDA, QQQ) | 102 | 0.1596 | 0.1275 - 0.1992 |
+| read off the chart (everything else) | 29 | 0.1633 | 0.1402 - 0.2010 |
+
+Paired by date, which is the comparison that matters, because `u/ATR` is a property of the day:
+
+| date | A+ median | chart median | diff | chart tickers |
+|---|---|---|---|---|
+| 25 Nov | 0.1566 | 0.1679 | **+0.0113** | AAPL META MSFT NFLX PLTR |
+| 2 Dec | 0.1704 | 0.2010 | **+0.0307** | AMD |
+| 3 Dec | 0.1575 | 0.1752 | **+0.0177** | AMD MU |
+| 4 Dec | 0.1493 | 0.1547 | **+0.0054** | GOOGL |
+| 7 Dec | 0.1534 | 0.1763 | **+0.0228** | AMZN MU |
+| 11 Dec | 0.1698 | 0.1545 | **-0.0153** | AAPL AMZN META PLTR |
+
+**Five of six go the other way.** The non-core tickers read *higher* than the A+ four, median
+**+0.0145**, and the one date that reads lower is 11 Dec - the date the hypothesis was built on.
+Sign test 5 of 6, exact two-sided **p = 0.219**; paired bootstrap median **+0.0145, 95% CI
+[-0.0050, +0.0267]**, which crosses zero. So there is no significant difference either way, and
+what signal there is points opposite to the claim.
+
+**The 11 Dec observation was a one-day artifact and the concern it raised is dismissed.** The
+worry was that `autoUnit` is tuned to a population that runs high, so the nine computed ladders
+would come out too wide. The data says the non-core names run *high* if anything, so a constant
+fitted to the A+ four is, if biased at all, biased the harmless way.
+
+**Two things worth keeping out of this.** AMD carries the top per-ticker median at 0.1964 over
+four readings and is the single biggest contributor to the positive sign - 2 and 3 Dec are both
+AMD dates. Drop AMD and the effect is small. And the chart reads happen on days the owner chose
+to look, which is not a random sample of days; pairing by date controls the day but not that.
+
+**The method is the reusable part.** `docs/msg_*.txt` plus the archive A+ blocks plus the dated
+chart reads is a 131-reading corpus that answers questions like this in one run. It also
+reproduces the file's own recorded figures - AMD 3 Dec 0.1918 against a recorded 0.1917, MU 3 Dec
+0.1586 exactly, MU 6 Dec 0.1712 exactly, AMZN 6 Dec 0.1824/0.1813 against a recorded 0.1782 which
+is the mean of the two sides.
+
 ### Two things the 11 Dec screenshots showed that are not levels
 
 - **`Scalp Lvls` is hidden on every chart in all four screenshots** (the eye-slash in the legend),
@@ -917,6 +968,41 @@ Three decisions worth keeping:
 
 They are counted in the dashboard's `levels drawn` row and named in its note. That row is the
 cheap check for a chart going unreadable, so a line it cannot see is a line it cannot warn about.
+
+**Previous week added, and on a fast chart only two of the six draw (11 Dec, on the owner's
+instruction).** Six prior boundaries within a few ticks of each other is the pile the line-count
+rule is about, and the owner asked for the day pair to take priority, the week to take over once
+the day levels are crossed and the month once the week's are - and, of the day pair itself, for
+the nearest to show unless price sits between them.
+
+Both of those are one rule: **the nearest boundary above price and the nearest below, chosen by
+tier first - day, then week, then month.** A level on the wrong side of price is not a candidate,
+which is what makes a tier drop out once price has moved past it. Active at or below
+`scalpMaxTf` (15m by default), so on 5m and 15m; above that every enabled line draws as before.
+`refCascade` turns it off.
+
+Simulated before it went anywhere near a chart, with day 346.00/340.40, week 350.00/335.00,
+month 360.00/330.00:
+
+| price | above | below |
+|---|---|---|
+| inside yesterday's range | PrevD H | PrevD L |
+| above PrevD H | PrevW H | PrevD H |
+| above PrevD H and PrevW H | PrevM H | PrevD H |
+| above everything | - | PrevD H |
+| below PrevD L | PrevD L | PrevW L |
+
+Two lines in every case but the last, where nothing is left overhead.
+
+**One consequence to know about, because it is a choice rather than an accident.** On row three
+price is at 352 with PrevW H at 350 just under it, and the line drawn below is PrevD H at 346 -
+the *nearer* level is skipped because the day tier outranks the week. That is "prioritise prev d"
+applied literally on both sides. If the near support matters more than the tier on the side price
+has already crossed, the fix is to drop the tier test in `refPick` for `above = false`, which is
+one line.
+
+The dashboard's note names the pair it picked (`2 reference (PrevW H / PrevD H)`), so what is on
+the chart can be read without counting lines.
 
 **Not yet confirmed against TradingView's compiler.** `check-pine.py` and `preflight-pine.py` pass
 (405 declarations, 30 functions, no unresolved identifiers) and the parser replay is clean, but

@@ -107,6 +107,14 @@ wl6 = input.symbol("", "6", group = GRP_DB, inline = "w3")
 // one is worth knowing, and a ladder sitting nowhere near any of them is worth knowing too.
 // Drawn dotted, in their own colours, and named rather than arrowed - they have no direction.
 //
+// On a fast chart they are drawn ONE ABOVE AND ONE BELOW rather than all six, because six prior
+// boundaries within a few ticks of each other is the pile the line-count rule warns about. The
+// pick is by tier first - day, then week, then month - and the tier is skipped on a side once
+// price has left it behind, so the line above is always the nearest boundary price has not taken
+// out and the line below is the nearest it has. With price inside yesterday's range that is
+// exactly PrevD H above and PrevD L below; above yesterday's high it is PrevW H above and
+// PrevD H below, which is the day pair collapsing to whichever half is nearer.
+//
 // Read from the CHART's own data, never from an outside feed. That is the right source whether
 // or not the two agree: these are reference lines for this chart, so they should come from the
 // series the chart is drawing. The dashboard also prints this chart's own prior daily close, so
@@ -114,8 +122,11 @@ wl6 = input.symbol("", "6", group = GRP_DB, inline = "w3")
 showPrevD  = input.bool(true, "Previous day high / low", group = GRP_RF, inline = "pd")
 prevDCol   = input.color(#ffa726, "", group = GRP_RF, inline = "pd")
 showPrevDC = input.bool(false, "Previous day close", group = GRP_RF, tooltip = "Off by default. The previous close is already the reference every % change on the chart is quoted against, and it is usually inside the day's range rather than at an edge of it, so it adds a line in the busiest part of the chart. Turn it on when you want the gap drawn.")
+showPrevW  = input.bool(true, "Previous week high / low", group = GRP_RF, inline = "pw")
+prevWCol   = input.color(#66bb6a, "", group = GRP_RF, inline = "pw")
 showPrevM  = input.bool(true, "Previous month high / low", group = GRP_RF, inline = "pm")
 prevMCol   = input.color(#ab47bc, "", group = GRP_RF, inline = "pm")
+refCascade = input.bool(true, "On fast charts show only the nearest above and below", group = GRP_RF, tooltip = "Applies at or below the scalp timeframe set in Levels (15m by default), so on 5m and 15m.\n\nInstead of six prior-period lines it draws two: the nearest boundary above price and the nearest below. Day beats week beats month, and a tier drops out on a side once price has moved past it - so the line above is the nearest level price has not taken out, and the line below is the nearest it has.\n\nWith price inside yesterday's range that gives PrevD H above and PrevD L below. Above yesterday's high it gives PrevW H above and PrevD H below: the day pair collapses to the half nearer price, and the week steps up to be the thing overhead.\n\nOff draws every enabled line on every timeframe, which is what slower charts do either way.")
 showPreMkt = input.bool(true, "Today's pre-market high / low", group = GRP_RF, inline = "pk")
 preMktCol  = input.color(#42a5f5, "", group = GRP_RF, inline = "pk", tooltip = "The high and low of today's pre-market, 04:00 ET to the open.\n\nRequested from the extended-hours session at 5m rather than read off this chart, so it is exact whatever timeframe you are on and whether or not the chart itself has extended hours switched on. Reading it off the chart would be wrong above 15m: a 1h bar running 09:00-10:00 straddles the open, so the last half hour of pre-market would be missing from the range.")
 
@@ -486,6 +497,13 @@ float atrNow = ta.atr(14)
 // so a disagreement between this chart's prior close and the one a generator used is visible.
 [pdHigh, pdLow, pdClose] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
 
+float pwHigh = na
+float pwLow  = na
+if showPrevW
+    [pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+    pwHigh := pwh
+    pwLow  := pwl
+
 float pmHigh = na
 float pmLow  = na
 if showPrevM
@@ -526,6 +544,7 @@ var array<line>  lvLines  = array.new<line>()
 var array<label> lvLabels = array.new<label>()
 var array<box>   lvBoxes  = array.new<box>()   // uncertainty bands on the computed triggers
 var int          nRef     = 0                  // reference levels drawn, for the dashboard count
+var string       refNote  = ""                 // which two the cascade picked, for the dashboard
 
 // Lines go down immediately; labels are queued and emitted together by emitLabels once every set
 // has been drawn. They have to be staggered as one group, not per set: a pasted ladder and its
@@ -555,6 +574,19 @@ drawRef(float v, color col, string name, int x1, int x2) =>
         labTxt.push(name + " " + str.tostring(v, format.mintick))
         n := 1
     n
+
+// Pick one reference level for a side: lowest tier first (day 1, week 2, month 3), and within a
+// tier the one nearest price. A level on the wrong side of price is not a candidate, which is
+// what makes the tier "drop out" once price has moved past it. Returns an index, or -1.
+refPick(array<float> v, array<int> tier, bool above) =>
+    int bi = -1
+    for [i, x] in v
+        if not na(x) and (above ? x > close : x < close)
+            bool first  = bi == -1
+            bool better = first or tier.get(i) < tier.get(bi) or (tier.get(i) == tier.get(bi) and (above ? x < v.get(bi) : x > v.get(bi)))
+            if better
+                bi := i
+    bi
 
 // Sort the queue high to low, then shift each label right of the one above it when they are closer
 // together than gap. Selection sort: at most a few dozen levels, once per redraw.
@@ -691,14 +723,51 @@ if barstate.islast and (tfScalp or tfSwing)
     // from. Outside the tfScalp/tfSwing split for the same reason - they belong to the chart, not
     // to a plan.
     nRef := 0
+    refNote := ""
+    array<float>  rfV = array.new<float>()
+    array<int>    rfT = array.new<int>()
+    array<string> rfN = array.new<string>()
+    array<color>  rfC = array.new<color>()
     if showPrevD
-        nRef += drawRef(pdHigh, prevDCol, "PrevD H", x1, x2)
-        nRef += drawRef(pdLow, prevDCol, "PrevD L", x1, x2)
+        rfV.push(pdHigh)
+        rfT.push(1)
+        rfN.push("PrevD H")
+        rfC.push(prevDCol)
+        rfV.push(pdLow)
+        rfT.push(1)
+        rfN.push("PrevD L")
+        rfC.push(prevDCol)
+    if showPrevW
+        rfV.push(pwHigh)
+        rfT.push(2)
+        rfN.push("PrevW H")
+        rfC.push(prevWCol)
+        rfV.push(pwLow)
+        rfT.push(2)
+        rfN.push("PrevW L")
+        rfC.push(prevWCol)
+    if showPrevM
+        rfV.push(pmHigh)
+        rfT.push(3)
+        rfN.push("PrevM H")
+        rfC.push(prevMCol)
+        rfV.push(pmLow)
+        rfT.push(3)
+        rfN.push("PrevM L")
+        rfC.push(prevMCol)
+    if refCascade and tfDense
+        int ia = refPick(rfV, rfT, true)
+        int ib = refPick(rfV, rfT, false)
+        if ia >= 0
+            nRef += drawRef(rfV.get(ia), rfC.get(ia), rfN.get(ia), x1, x2)
+        if ib >= 0
+            nRef += drawRef(rfV.get(ib), rfC.get(ib), rfN.get(ib), x1, x2)
+        refNote := (ia >= 0 ? rfN.get(ia) : "-") + " / " + (ib >= 0 ? rfN.get(ib) : "-")
+    else
+        for [i, x] in rfV
+            nRef += drawRef(x, rfC.get(i), rfN.get(i), x1, x2)
     if showPrevDC
         nRef += drawRef(pdClose, prevDCol, "PrevD C", x1, x2)
-    if showPrevM
-        nRef += drawRef(pmHigh, prevMCol, "PrevM H", x1, x2)
-        nRef += drawRef(pmLow, prevMCol, "PrevM L", x1, x2)
     if showPreMkt
         nRef += drawRef(preHigh, preMktCol, "PreM H", x1, x2)
         nRef += drawRef(preLow, preMktCol, "PreM L", x1, x2)
@@ -1385,7 +1454,8 @@ if showDash and barstate.islast
     // Reference levels are counted too. This row is the cheap check for a chart going unreadable,
     // so a line it cannot see is a line it cannot warn about.
     if nRef > 0
-        dNote := dNote == "" ? str.tostring(nRef) + " reference" : dNote + ", " + str.tostring(nRef) + " reference"
+        string rTx = str.tostring(nRef) + " reference" + (refNote == "" ? "" : " (" + refNote + ")")
+        dNote := dNote == "" ? rTx : dNote + ", " + rTx
     dRow(dash, r, "levels drawn", str.tostring(drawn.size() + nCtr + nRef), color.new(color.white, 0), dNote)
     r += 1
 
