@@ -804,6 +804,52 @@ for name, val in (("fibMinAtr", _fc.MIN_ATR), ("fibConf", _fc.CONF_ATR)):
 _fr = re.search(r'FIB_R\s*=\s*array\.from\(([^)]*)\)', src)
 check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.group(1).split(",")] == [float(r) for r in _fc.RATIOS])
 
+# --- colours: bull case above, bear case below ---
+# Asked for on 11 Dec: the levels the video calls bearish, under the breakdown, red, and the bullish
+# ones, what a bounce has to recapture, green, on every chart. One rule, levCol() in the Pine, colours
+# the pasted levels, the triggers and the Fibonacci lines: under the close red, at or above it green.
+# The setting Level colours turns it back to red resistance above and green support below.
+print("\ncolours")
+_lc = re.search(r'levCol\(float v\) =>\n    bool above = v >= close\n    colMode == CM_BB \? \(above \? bullCol : bearCol\) : \(above \? bearCol : bullCol\)', src)
+check("levCol: at or above the close is bullish, under it bearish, and the other mode swaps them", _lc is not None)
+check("it defaults to bull above, bear below, red bearish and green bullish",
+      re.search(r'colMode\s*=\s*input\.string\(CM_BB,', src) is not None
+      and re.search(r'bullCol\s*=\s*input\.color\(#26a69a,', src) is not None
+      and re.search(r'bearCol\s*=\s*input\.color\(#ef5350,', src) is not None)
+check("the pasted levels, the triggers and the Fibonacci lines all take it",
+      "color c     = levCol(v)" in src and "color tc = levCol(tp)" in src and "color c = levCol(p)" in src
+      and src.count("levCol(") == 4)
+check("no ladder colours are left: a fib line's colour says which side it is on, its tag which ladder",
+      "fibMajCol" not in src and "fibSwCol" not in src)
+
+def colours(tk, close):
+    """(price, kind, colour) for every line levCol draws on tk's chart, highest first."""
+    _, _, lv, rr, _ = parse(BOXES, tk)
+    trig = {tp for tp, _, _, _ in rr}
+    out = [(v, "level", "green" if v >= close else "red") for v, _, _ in lv if v not in trig]
+    seen = set()
+    for tp, dn, _, _ in rr:
+        if (tp, dn) not in seen:
+            seen.add((tp, dn))
+            out.append((tp, "▼ trigger" if dn else "▲ trigger", "green" if tp >= close else "red"))
+    return sorted(out, key=lambda r: -r[0])
+for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "META", "AMZN"):
+    c = fbar(sym, "2026-12-11", "c")
+    cs = colours(sym, c)
+    g = ", ".join("%g%s" % (v, "▲" if "▲" in k else "▼" if "▼" in k else "") for v, k, col in cs if col == "green")
+    r = ", ".join("%g%s" % (v, "▲" if "▲" in k else "▼" if "▼" in k else "") for v, k, col in cs if col == "red")
+    print("    %-5s close %-7g green %s\n          %-13s red   %s" % (sym, c, g or "-", "", r or "-"))
+_col = lambda sym: {v: col for v, _, col in colours(sym, fbar(sym, "2026-12-11", "c"))}
+_s, _n, _i = _col("SPY"), _col("NVDA"), _col("IWM")
+check("SPY at Friday's close: under the 702.38 breakdown, 701, 699, 696.49 and 687.63 are red",
+      all(_s[v] == "red" for v in (702.38, 701, 699, 696.49, 687.63)))
+check("SPY: 708.95, 708.87, 713.97 and the lost 725.55, 729.10, 732.71, the bull case, are green",
+      all(_s[v] == "green" for v in (708.95, 708.87, 713.97, 725.55, 729.10, 732.71)))
+check("NVDA: 129, 131, 133 and 134.5, bullish only once recaptured, are green; 124.5 and 113.4 red",
+      all(_n[v] == "green" for v in (129, 131, 133, 134.5)) and all(_n[v] == "red" for v in (124.5, 113.4)))
+check("IWM: 265, lost on 10 Dec, and 266 are green, to recapture; 260 under them red",
+      _i[265] == "green" and _i[266] == "green" and _i[260] == "red")
+
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
 # than a wrong box, so the danger is a silent typo: every tag must come back as a window, and the

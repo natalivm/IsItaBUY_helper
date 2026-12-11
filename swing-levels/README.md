@@ -139,8 +139,9 @@ spoke 297.83, and that is what is entered.
   starts at the lowest low before it in the window. On SPY that is his large ladder.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
-- **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, blue for the
-  major ladder and green for the recent one, from the ladder's low to the right edge. The nearest
+- **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
+  ladder's low to the right edge, red under the close and green at or above it like every level
+  (see the colours below); the tag says which ladder. The nearest
   above is the **breakdown point** (`▼ breakdown point, lost 2b ago. Bearish below, recapture to
   turn`) when a close at or above it came within `fibRecent` bars (default **10**), and plain
   resistance otherwise; the ones above it are `recapture next`. The nearest below is `support, a
@@ -279,9 +280,30 @@ a colon is what opens a block.
 
 **Strength is the star count, and it is drawn.** Width runs 1 to 3 and transparency fades with it,
 so a `****` multi-week containment reads as the heavier line it is and a `*` minor does not
-pretend to be one. Side follows price — above is resistance, below is support — because that is
-what makes a level one or the other. `Draw list levels of at least this many stars` thins a
-twenty-odd price list down to the ones the author marked as significant without removing anything.
+pretend to be one. `Draw list levels of at least this many stars` thins a twenty-odd price list
+down to the ones the author marked as significant without removing anything.
+
+**Colour is the side of the close: the bear case red, the bull case green** (11 Dec, on request,
+on every chart). The video of 10 Dec reads a chart from its breakdown point: under it is bearish,
+the levels a breakdown runs to; over it is what a bounce has to recapture before it turns bullish.
+So a pasted level under the close draws **red** and one at or above it **green**, and the same
+`levCol()` colours the triggers and the Fibonacci lines, so a fib and a pasted level at one price
+never disagree. The breakdown point is then the first green level over a run of red. At the close
+of Fri 11 Dec:
+
+| | close | green, the bull case | red, the bear case |
+|---|---|---|---|
+| SPY | 705.29 | 708.87, ▲708.95, 713.97, 725.55, 729.10, 732.71 | ▼702.38, 701, 699, ▼696.49, 687.63 |
+| QQQ | 640.57 | ▲640.85, 649.02 | 634, ▼632.68, 621.05 |
+| NVDA | 127.53 | 129, 131, 133, ▲134.5 | ▼124.5, 113.4 |
+| IWM | 263.25 | ▼265 (lost 10 Dec), 266 | 260 |
+| VIX | 23.25 | 24, 26, 28.3, 31 | 22.8 |
+
+Until 11 Dec the colours meant the opposite, red resistance above and green support below.
+`Level colours` in the plan group (`Resistance above, support below`) restores that, and
+`Bullish` / `Bearish` set the two colours. Trigger lines took the level colours too: the trigger
+colour, amber, is left for a time window still open and the dashboard's bias and last-signal rows.
+The trendlines keep their own resistance and support colours.
 
 **Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
 across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
