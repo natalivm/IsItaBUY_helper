@@ -25,6 +25,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
+| `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
 folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
@@ -285,7 +286,7 @@ It replaced two proxies that both got this wrong:
 ## Which charts it draws on
 
 **The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
-PLTR, INTC, AVGO, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM and VIX as shipped. The trendlines and the
+PLTR, INTC, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM, VIX and AVGO as shipped. The trendlines and the
 Fibonacci layer: every chart, each on its own switch.** The trendlines, their dotted
 channel and the triangles on closes through them are built from the chart's own pivots and ATR,
 with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
@@ -406,7 +407,7 @@ The defaults carry nineteen tickers, the last five in the second box:
 | TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
 | PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
-| AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026; a trade plan the user sent, entered 11 Dec | 30, all unrated: 6 from the charts, 24 from the plan | 12 |
+| AVGO | a trade plan the user sent, entered 11 Dec 2026; it replaced the 6 Dec weekly read, retired and archived the same day | 24, all unrated | 8 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
@@ -420,17 +421,18 @@ The round trip of all nineteen is checked by `tools/replay-swing-plan.py`, down 
 and the note text.
 
 **Two paste boxes, because one Pine string holds at most 40,960 characters.** The first,
-`planText`, is 38,088 characters with its fourteen tickers (38,534 as the source writes it, each
-line break two characters, and 38,917 UTF-8 bytes), 93% of the limit in TradingView's Pine
-documentation, 95% in bytes. It was 39,241 (97%) before the notes were shortened on 8 Dec, which
+`planText`, is 35,263 characters with its thirteen tickers (35,680 as the source writes it, each
+line break two characters, and 36,031 UTF-8 bytes), 86% of the limit in TradingView's Pine
+documentation, 88% in bytes. It was 39,241 (97%) before the notes were shortened on 8 Dec, which
 freed about 3,100; TSLA's 11 Dec block took about 2,350 of that back and the retirement the same day
-returned about 530. So the second box, `Swing plan, more tickers` (`planText2`), was opened on
-11 Dec and **new tickers go there**: it holds 10,727 characters (10,963 UTF-8 bytes, 27%). The Pine
-reads the first box and then the second, a block ending where its box does. A ticker can have
-blocks in both and gets all of them; a `bias` line in the second box replaces the first box's,
-which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries one on purpose:
-the trade plan of 11 Dec is an update meant to take over from the 6 Dec weekly read. The replay fails if either box
-reaches the limit counted any of the three ways.
+returned about 530, leaving it at 38,088 (93%). So the second box, `Swing plan, more tickers`
+(`planText2`), was opened on 11 Dec and **new tickers go there**. Retiring AVGO's 6 Dec read later
+that day returned another 2,825 to the first box. The second holds 10,814 characters (11,052 UTF-8
+bytes, 27%). The Pine reads the first box and then the second, a block ending where its box does. A
+ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
+first box's, which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries
+one: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
+any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -544,7 +546,8 @@ spoken numbers stay unsettled and are entered as said:
 week of 30 Mar and 251.88 the high of the week of 16 Dec 2024. The commentary ties 251.88 to "the
 settlement below this area a few months ago", underscored by a hold below 357.50; the call is put on
 357.50, the level it says to sell, which also carries the close above for the 394.16 to 404.37 area
-within a week, two at the most.
+within a week, two at the most. This read was retired on 11 Dec, when the user's trade plan
+replaced it; it is archived whole (see Retiring a plan).
 
 **AMD's 382.61 is garbled four ways** (38261, 3D 261, 3261, 38.261) and printed on two charts as the
 rising channel bottom. 606.00 is the low of the week of the high (5 Oct), "the low of the high". 267.07
@@ -717,14 +720,12 @@ How each call's words became a tag, so any can be corrected:
 | PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
 | PLTR < 147.94 → 109.02 | within a couple of months (said as 127.94, read as a slip) | `@2m` |
 | INTC > 60.90 → 84.75 / 104.37 | three to five weeks would need more volatility; call it two to three months or sooner | `@2-3m` |
-| AVGO < 357.50 → 251.88 | in reach over the coming month or two | `@1-2m` |
-| AVGO > 357.50 → 394.16 / 404.37 | likely within another week, two at the most | `@2w` |
-| AVGO < 289.96 → 234.11 | within two to three weeks of closing below | `@2-3w` |
 | AMD > 382.61 → 514.29 | should test it over the next week or two | `@1-2w` |
 | AMD > 514.29 → 606.00 / 633.46 | the low 600s within about three to five weeks | `@3-5w` |
 | AMD < 382.61 → 267.07 | more price erosion within three to five weeks | `@3-5w` |
 
-The rest name no time and carry no tag. GOOGL's 450s is a zone in words, so it gets the time on its
+The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
+`@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags. GOOGL's 450s is a zone in words, so it gets the time on its
 label and no box: there is no price to put one on.
 
 ## The dashboard
@@ -798,6 +799,22 @@ report were retired at the user's instruction, archived first in `docs/tsla_plan
 The 4 Dec star panel stays, as do 557.42, 498.83, 270.88 and 231.16. 498.83's note still names
 428.79, as the report wrote it. The replay checks the archive parses back into the same two
 levels, five calls and bias, and that none of the eight is still in the box.
+
+**The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
+read was retired at the user's instruction: six levels, four calls, the bias and the three comments
+that went with them, archived first, verbatim, in `docs/avgo_weekly_retired_dec11.txt`.
+
+| line | why it went |
+|---|---|
+| bias, the weekly chart read bearish | replaced by the plan's bullish bias, already the one read since a second-box bias wins |
+| < 357.50 → 251.88, > 357.50 → 394.16 / 404.37 | never fired: AVGO last closed at or above 357.50 on 12 Nov, and since 30 Nov it traded 300.75–353.22. The plan's 355 entry and 356.64 resistance now mark that area |
+| < 289.96 → 234.11 | never fired; the lowest close since 30 Nov is 310.22 |
+| 404.37, 394.16 | sloped lines read in the week of 30 Nov, so they have moved since |
+| 357.50, 289.96, 251.88, 234.11 | horizontals no longer part of the read being traded |
+
+AVGO now has no block in the first box, so it is listed last among the tickers, after VIX. The
+replay checks the archive parses back into the same six levels, four calls with their tags and the
+bias, and that none of its lines or comments is left in either box.
 
 ### Two sources on one ticker
 
@@ -885,27 +902,29 @@ predates the call.
 
 ### The AVGO trade plan of 11 Dec
 
-A trade plan the user sent on 11 Dec, entered as given in the second box beside the 6 Dec weekly
-block, which stays as it was. Every price it names is a level, unrated, and a zone goes in by both
-ends: 359.49–361, 367–369, 369–372, 376–380, 388–392, 397–399, 400–402, 410–412 and 328–326.
+A trade plan the user sent on 11 Dec, entered as given in the second box. It replaced the 6 Dec
+weekly read, which was retired from the first box the same day at the user's request (see
+Retiring a plan). Every price it names is a level, unrated, and a zone goes in by both ends:
+359.49–361, 367–369, 369–372, 376–380, 388–392, 397–399, 400–402, 410–412 and 328–326.
 
 - **The calls sit on its three long entries**: above 355 to 359.49–361, then 369–372 and 376–380;
   above 370, best on a daily close and hold, to 380 and then 388–392; above 382 to 388–392,
   397–399 and 400–402. Their targets stay zones, written as the plan writes them, the way META's
   `780s-810s` is. The small resistance at 356.64 and the resistance near 385 are levels, the
   breaks the plan says the first and third entries have to make.
-- **Its bias takes over from the 6 Dec one**, which read the weekly chart bearish: a close above
-  352, a break through 367–369, a close above 370 and a successful test of 380 keep the structure
-  bullish, the final support is 335 and 328–326, and a daily close under 326 weakens it.
+- **Its bias is now AVGO's only one**, the bearish 6 Dec bias having gone with the retirement: a
+  close above 352, a break through 367–369, a close above 370 and a successful test of 380 keep
+  the structure bullish, the final support is 335 and 328–326, and a daily close under 326
+  weakens it.
 - **No call for the downside.** The plan gives no target under 326, so that close is a level and
   part of the bias rather than a call with a made-up objective.
 - **Against the candles**: Fri 11 Dec traded 329.50–353.22 and closed 350.80, 1.20 under 352. If
   "today" in the plan means Friday, that close missed. 367–369 sits just under the November highs,
   369.82 on 12 Nov and 369.26 on 19 Nov. No call has fired: AVGO last closed above 355 on
   12 Nov, at 364.36.
-- **AVGO now draws 31 lines**: 25 levels and 6 trigger lines, plus up to 6 Fibonacci lines,
-  past the 20 at which the dashboard's `drawn` row says crowded. The 6 Dec block's 404.37, 394.16,
-  357.50, 289.96, 251.88 and 234.11 are its own read, and retiring them is the user's call.
+- **AVGO draws 24 lines**: 21 levels and the 3 entry triggers, plus up to 6 Fibonacci lines,
+  still past the 20 at which the dashboard's `drawn` row says crowded. It was 31 with the 6 Dec
+  read.
 
 ## Breaks
 

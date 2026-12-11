@@ -589,31 +589,55 @@ check("INTC: last week traded through 60.90 and closed back below it",
 check("INTC: the 58.18 discrepancy is still what the notes describe (last close 58.51)",
       _ib['c'][_iw] == 58.51)
 
-# --- AVGO, added 6 Dec from two weekly charts and the commentary read over them ---
-# Every spoken price is printed. The 251.88 call is put on 357.50, the hold below it that the
-# commentary says underscores it; 357.50 also carries the close above, so two lines at one price.
-# The second box adds the trade plan the user sent on 11 Dec: three long entries, each with its
-# targets, the structure it needs and where it fails. Every price it names is entered, a zone by
-# both ends, and its zones stay zones as call targets. Its bias line takes over from the first box's.
+# --- AVGO: the trade plan the user sent on 11 Dec, in the second box ---
+# Three long entries, each with its targets, the structure it needs and where it fails. Every price
+# it names is entered, a zone by both ends, and its zones stay zones as call targets. The 6 Dec weekly
+# read it replaced was retired from the first box the same day; see the archive check below.
 AVGO_PLAN = [412, 410, 402, 400, 399, 397, 392, 388, 385, 382, 380, 376, 372, 370, 369, 367, 361, 359.49,
              356.64, 355, 352, 335, 328, 326]
-arules = ticker_section("AVGO", [404.37, 394.16, 357.50, 289.96, 251.88, 234.11] + AVGO_PLAN,
-    [(357.50, True, 251.88), (357.50, False, 394.16), (357.50, False, 404.37), (289.96, True, 234.11),
-     (355, False, "359.49-361"), (355, False, "369-372"), (355, False, "376-380"), (370, False, 380),
+AVGO_OLD = (404.37, 394.16, 357.50, 289.96, 251.88, 234.11)
+arules = ticker_section("AVGO", AVGO_PLAN,
+    [(355, False, "359.49-361"), (355, False, "369-372"), (355, False, "376-380"), (370, False, 380),
      (370, False, "388-392"), (382, False, "388-392"), (382, False, "397-399"), (382, False, "400-402")],
-    6, "Bullish while it builds the structure the plan asks for",
-    absent=(328.92, 312.80, 317.18, 26.90, 29.96, 394.404),
-    collapse=(357.50, False, "394.16 / 404.37 (≤2 wk)"))
-check("AVGO: the first entry draws once and names its three target zones",
-      trig_targets(arules, 355, False) == "359.49-361 / 369-372 / 376-380")
+    3, "Bullish while it builds the structure the plan asks for",
+    absent=AVGO_OLD + (328.92, 312.80, 317.18, 26.90, 29.96, 394.404),
+    collapse=(355, False, "359.49-361 / 369-372 / 376-380"))
 check("AVGO: the 370 and 382 entries name theirs",
       trig_targets(arules, 370, False) == "380 / 388-392" and trig_targets(arules, 382, False) == "388-392 / 397-399 / 400-402")
 check("AVGO: every target of the plan is above its entry, the low end of each zone included",
-      all(float(str(tg).split("-")[0]) > tp for tp, dn, tg, _ in arules if tp in (355, 370, 382)))
+      all(float(str(tg).split("-")[0]) > tp for tp, dn, tg, _ in arules))
 check("AVGO: the plan's bias says where it fails, a daily close under 326",
       parse(BOXES, "AVGO")[4].endswith("Daily ▼ 326 weakens the bullish setup."))
+check("AVGO: the first box has no AVGO block left, so the plan is all the chart reads",
+      parse(plan1, "AVGO")[2:4] == ([], []) and "\nAVGO:\n" not in plan1)
+
+# --- the 6 Dec AVGO read, retired 11 Dec ---
+# The weekly charts' six levels, four calls and bias left the first box on 11 Dec at the user's
+# request, once the trade plan replaced them. The archive is the record: every line verbatim, the
+# comments with them, parseable back into the same levels, calls, tags and bias, none left in a box.
+ARCH4 = DOCS / 'avgo_weekly_retired_dec11.txt'
+print("\nAVGO: the 6 Dec read, retired 11 Dec")
+check("the AVGO archive exists", ARCH4.exists())
+if ARCH4.exists():
+    _a4 = open(ARCH4, encoding='utf-8').read()
+    _v4 = _a4[_a4.index("(Broadcom wkly"):]
+    _, _, a4sr, a4rules, a4bias = parse(_v4, "AVGO")
+    print("    archived levels: %s" % ", ".join("%.2f" % v for v, _, _ in a4sr))
+    for tp, dn, tg, _ in a4rules:
+        print("    archived call:   %s %.2f => %.2f" % ("<" if dn else ">", tp, tg))
+    check("it holds the six levels, unrated, in order", [(v, st) for v, st, _ in a4sr] == [(v, 0) for v in AVGO_OLD])
+    check("it holds the four calls, in order",
+          [(a, b, c) for a, b, c, _ in a4rules] == [(357.50, True, 251.88), (357.50, False, 394.16),
+           (357.50, False, 404.37), (289.96, True, 234.11)])
+    check("with their time tags", [w[3] for w in a4rules.wins] == ["1–2 mo", "≤2 wk", "≤2 wk", "2–3 wk"])
+    check("it holds the 6 Dec bias", a4bias.startswith("Closed below the channel bottom, now 404.37"))
+    _a4_lines = [l for l in _v4.split("\n") if l and not l.startswith(("(", " ", "AVGO:"))]
+    check("11 lines archived, none still in either box",
+          len(_a4_lines) == 11 and not any(l in plan for l in _a4_lines))
+    check("the comments went with them", "(Broadcom wkly" not in plan and "(AVGO if-then calls" not in plan
+          and "(Broadcom wkly" in _a4 and "(AVGO if-then calls" in _a4)
 _ab = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AVGO_weekly.json'))
-check("AVGO: 289.96 is the low of the week of 30 Mar and 251.88 the high of the week of 16 Dec 2024",
+check("AVGO: the archived 289.96 is the low of the week of 30 Mar and 251.88 the high of the week of 16 Dec 2024",
       _ab['l'][_ab['t'].index("2026-03-30")] == 289.96 and _ab['h'][_ab['t'].index("2024-12-16")] == 251.88)
 
 # --- AMD, added 6 Dec from three weekly charts and the commentary read over them ---
@@ -799,7 +823,7 @@ check("AMZN: the call under 246.8 has not fired", fires("AMZN", 246.8, True) == 
 _said = plan2.replace("\n ", " ")
 check("AVGO: the Nov highs in the comment are the candles', 369.82 on 12 Nov and 369.26 on 19 Nov",
       (fbar("AVGO", "2026-11-12", "h"), fbar("AVGO", "2026-11-19", "h")) == (369.82, 369.26)
-      and "369.82 on 12 Nov" in plan2 and "369.26 on 19 Nov" in plan2)
+      and "369.82 on 12 Nov" in plan2.replace("\n ", " ") and "369.26 on 19 Nov" in plan2.replace("\n ", " "))
 for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN", "AVGO"):
     l, h, c = (fbar(sym, "2026-12-11", k) for k in ("l", "h", "c"))
     pat = r"Fri 11 Dec(?:, the day after,)? traded %.2f(?: to |–)%.2f & closed %.2f" % (l, h, c)
@@ -900,7 +924,6 @@ WINDOWS = {
               (184.45, False, "low-200s"): "2–3 wk", (147.94, True, 128.87): "2–3 wk",
               (147.94, True, 126.23): "2–3 wk", (147.94, True, 109.02): "≤2 mo"},
     "INTC":  {(60.90, False): "2–3 mo"},
-    "AVGO":  {(357.50, True): "1–2 mo", (357.50, False): "≤2 wk", (289.96, True): "2–3 wk"},
     "AMD":   {(382.61, False): "1–2 wk", (514.29, False): "3–5 wk", (382.61, True): "3–5 wk"},
 }
 ntag = 0
@@ -917,7 +940,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("41 tags in the plan, each one entered on purpose", ntag == 41)
+check("37 tags in the plan, each one entered on purpose", ntag == 37)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -1080,8 +1103,8 @@ def chart_labels(tk):
             out.append((tp, "%.2f  " % tp, ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
     return out
 
-TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
-           "SPY", "QQQ", "NVDA", "IWM", "VIX")
+TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD", "SNDK", "AKAM",
+           "SPY", "QQQ", "NVDA", "IWM", "VIX", "AVGO")
 alltags, lost, toolong, shortwrapped, overlap, moved, same = 0, [], [], [], [], [], True
 for tk in TICKERS:
     labs = chart_labels(tk)
@@ -1146,10 +1169,10 @@ def plan_tickers(text):
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
 # planTickers(planText, planText2) in the Pine reads the first box, then the second.
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM,\n"
-      "        then SPY, QQQ, NVDA, IWM, VIX from the second box",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
-              "SPY", "QQQ", "NVDA", "IWM", "VIX"])
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AMD, SNDK, AKAM,\n"
+      "        then SPY, QQQ, NVDA, IWM, VIX and AVGO from the second box, AVGO's only block since 11 Dec",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD", "SNDK", "AKAM",
+              "SPY", "QQQ", "NVDA", "IWM", "VIX", "AVGO"])
 check("the Pine collects the tickers from both boxes", "planTickers(planText, planText2)" in src
       and "for planBox in array.from(planText, planText2)" in src)
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
