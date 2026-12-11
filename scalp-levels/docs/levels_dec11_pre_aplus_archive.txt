@@ -129,3 +129,19 @@ Its prices, verbatim:
 ~PLTR: 180.61, 182.29, 183.76, 186.43 | 177.19, 174.96, 173.49, 168.81
 ------------------------------------------------------------------------------
 Its MU, +AMD and +GOOGL lines were identical to this session's and are not repeated.
+
+==============================================================================
+LATER THE SAME DAY: META moved from computed to published.
+
+Mid-morning on 11 Dec the owner sent a screenshot of her 1h META chart with the GOAT ladder on
+it. Those levels went into the box as a PUBLISHED line, replacing the computed one generated at
+09:25. The computed line, now superseded:
+
+~META: 654.74, 659.21, 663.13, 670.24 | 645.60, 639.67, 635.75, 623.27
+
+The published ladder read off the chart:
+
+META: 664.82, 668.60, 672.67, 679.71 | 657.00, 653.05, 648.98, 640.74
+
+Read off an image, so worth the check that was done: T2 - T1 is 4.07 on BOTH sides to the cent,
+which is u by construction and is not a relationship a misread digit would preserve.

@@ -690,3 +690,87 @@ is who *reads* it, and an unattended job reading a prompt is a reader no file-le
 see. Before concluding a number is reconciled, enumerate the things that consume it — here that
 was two generators, one Pine input and one cron prompt, and only the first three were ever
 counted.
+
+### The range-midpoint anchor's first bad day — META, 11 Dec, and what not to do about it
+
+The owner's 1h META chart showed the GOAT ladder a long way from ours. Measured against it:
+
+| | computed 09:25 | real (GOAT) | out by |
+|---|---|---|---|
+| u | 3.92 | **4.07** | 3.7% low |
+| centre | 650.17 | **660.91** | **-10.74 = -2.64 u** |
+
+**u was nearly right and the anchor was badly wrong**, which is the diagnosis to reach for first
+every time: `u` is read off ATR and is usually within a few percent, so a ladder that is visibly
+displaced is almost always the centre. META's real u/ATR was 0.1627 against the 0.1569 used - well
+inside the recorded band, and no reason to touch anything.
+
+**The cause is the weakness `pm_mid`'s own docstring names.** META's pre-market range was 636.30 to
+664.03 - **27.73 points, 1.11x the whole ATR14** - and the midpoint of a range that wide is dragged
+a long way by one spike. The 09:15 spot would have been 2.86 out (0.70 u) against the midpoint's
+10.74.
+
+**Scored across all five real ladders available today** (the A+ four plus META read off the chart):
+
+| anchor | median err | won |
+|---|---|---|
+| 09:15 spot (the old one) | **0.574 u** | NVDA, QQQ, META |
+| pre-market range mid (current) | 0.830 u | SPY, TSLA |
+
+**So the new anchor lost today, 3-2, and lost the median.** Both numbers are also far worse than
+their long-run figures of 0.528 and 0.241, so this was a bad morning for anchoring generally - a
+gap-up day after a large down day, with pre-market ranges running 0.44 to 1.11 ATR.
+
+**Nothing was changed on the strength of it, and that is the point of writing it down.** n is 5,
+on one day, against 32 ladders over eight days with a train/holdout split fixed in advance that
+the midpoint won on both halves. Reverting an anchor on one session is the exact move the 6 Dec
+parameter sweep and the 0.1703 u/ATR episode are both recorded here as warnings against. What
+today earns is a **hypothesis worth testing on the next batch**: the midpoint's error looks like
+it scales with the pre-market range, so a range wider than ~0.8 ATR may be where it should fall
+back to the spot. That is a conditional rule with a free parameter in it, so it needs measuring
+over many days before it goes anywhere near the generator.
+
+**What to do on the day instead: paste the real ladder.** META's went in as a published line and
+the computed one was archived. That is the system working as designed - a computed ladder is a
+fallback for a ticker with nothing pasted, and the moment the real levels are visible they win.
+
+### The owner's chart and Yahoo disagree about META's previous close by 10.00
+
+Her 1h chart read 674.22, +14.88 (+2.26%), which puts its previous close at 659.34. Yahoo's
+10 Dec close for META is **649.34** - exactly 10.00 apart. Her chart carries the Indicative data /
+Get primary feed warning, which this file already suspects of having no real volume behind it.
+
+**The consequence for anything built here: a level computed off Yahoo and pasted in can be drawn
+in the wrong place on her chart while looking authoritative.** It does not invalidate the u/ATR
+work - that measures a published ladder against an ATR, both in the same units, and a constant
+offset cancels - but it does rule out one tempting shortcut: computing prior-period highs and lows
+in Python and pasting them as levels.
+
+### Reference levels: prior day, prior month, pre-market (added 11 Dec)
+
+Asked for after the same screenshot - the chart's other tools draw them and ours did not. New
+`Reference levels` group: previous day high / low (and close, off by default), previous month
+high / low, today's pre-market high / low. Dotted, each in its own colour, **named rather than
+arrowed** ("PrevD H 673.42") because they have no direction and are not rungs.
+
+Three decisions worth keeping:
+
+- **They are read from the CHART's own data, never from an outside feed**, for the reason the
+  section above gives. `request.security(syminfo.tickerid, "D" / "M", [high[1], low[1], ...])`.
+- **Nothing is projected off them and they suppress nothing.** They sit outside the tfScalp /
+  tfSwing split and behave like the `+extras`: additional to a ladder, never instead of one.
+- **The pre-market range is requested from the extended-hours session at 5m, not read off the
+  chart.** Reading it off the chart fails twice over: the chart may have extended hours switched
+  off, and above 15m its bars straddle the open - a 1h bar running 09:00-10:00 is a market bar, so
+  the last half hour of pre-market would silently drop out of the range. The accumulator resets on
+  the day change, which inside the extended session is 04:00 ET rather than 09:30, and shuts at
+  the first regular bar so the afternoon's post-market cannot reopen it.
+
+They are counted in the dashboard's `levels drawn` row and named in its note. That row is the
+cheap check for a chart going unreadable, so a line it cannot see is a line it cannot warn about.
+
+**Not yet confirmed against TradingView's compiler.** `check-pine.py` and `preflight-pine.py` pass
+(405 declarations, 30 functions, no unresolved identifiers) and the parser replay is clean, but
+those are static checks. `ticker.new` with `session.extended`, and a stateful accumulator function
+called inside `request.security`, are both new to this file - paste it in once and confirm it
+compiles before relying on the lines.
