@@ -1,0 +1,131 @@
+Full archive of scalp-levels.pine levelsText, taken Fri 11 Dec 2026 at 09:25 ET, immediately
+before the A+ Scalp Setups message for Fri Dec 11 was entered.
+Every price below is verbatim as it stood. Restorable by pasting the block back into the
+Pasted levels box, or by reinstating the string literal in pine/scalp-levels.pine.
+
+What this A+ message replaced, and what it did not:
+  REPLACED - the A+ setups of Thu 10 Dec for SPY, TSLA, NVDA and QQQ, 64 prices, below. All
+             four were overtaken to the downside during Thursday's session and are superseded
+             by Friday's ladders.
+  REPLACED - the nine computed ladders of Thu 10 Dec, 72 prices, below. They were the last set
+             anchored on the 09:15 ET pre-market PRICE; Friday's nine are the first anchored
+             on the pre-market RANGE MIDPOINT (gen_pm.pm_mid, switched 10 Dec), so the two
+             sets are not the same object and should not be compared rung for rung.
+  KEPT - MU's published GOAT ladder of Sat 6 Dec. MU closed 709.77 on Thursday and is 729.68
+         pre-market, back above its 726.80 rung.
+  KEPT - the +AMD and +GOOGL sets of Thu 4 Dec. Both still sit entirely above price
+         (AMD 407.45 vs lowest 418.76, GOOGL 271.98 vs lowest 280.68). Published levels,
+         not plans, so no rule retires them; flagged for the owner, not removed.
+  NOTHING RETIRED - no intraday trade plan was in the box.
+==============================================================================
+A+ Scalp Setups - Thur Dec 10
+
+SPY
+❌ Rejection 723.88 🔻 721.54, 718.92, 716.73
+🔻 Breakdown 716.63 🔻 711.85, 709.61, 702.28
+🔼 Breakout 721.54 🔼 723.88, 726.12, 732.47 ⚠️ counter-trend
+🔄 Bounce 717.37 🔼 720.91, 723.53, 728.30
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+TSLA
+❌ Rejection 354.65 🔻 347.78, 343.78, 338.96
+🔻 Breakdown 348.61 🔻 345.29, 341.86, 331.47
+🔼 Breakout 354.18 🔼 357.00, 360.43, 366.54 ⚠️ counter-trend
+🔄 Bounce 349.30 🔼 355.39, 359.39, 363.32
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+NVDA
+❌ Rejection 137.57 🔻 135.11, 133.29, 131.46
+🔻 Breakdown 131.04 🔻 129.45, 127.53, 123.00
+🔼 Breakout 135.11 🔼 137.57, 139.49, 147.23 ⚠️ counter-trend
+🔄 Bounce 131.46 🔼 134.69, 136.93, 141.05
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 653.15 🔻 651.07, 647.63, 643.68
+🔻 Breakdown 644.33 🔻 640.13, 637.06, 618.27
+🔼 Breakout 651.07 🔼 655.32, 658.39, 664.51 ⚠️ counter-trend
+🔄 Bounce 644.82 🔼 649.49, 652.40, 655.32
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Thu 10 Dec, and
+ they replace Wednesday's, archived in docs/levels_dec10_pre_aplus_archive.txt. All four were
+ overtaken during the session: by 14:12 ET price sat under the lower trigger on every one -
+ SPY 705.42 against 716.63, QQQ 634.68 against 644.33, NVDA 126.38 against 131.04, TSLA
+ 346.55 against 348.61. Entered exactly as published; the dashboard's ladder state row is
+ what reads where price sits.)
+
+(Nine computed, Thu 10 Dec, from tools/gen_pm.py: each anchored on that ticker's 09:15 ET
+ pre-market price with no offset, so the anchor is the ladder centre, u = 0.1569 x ATR14 as of
+ the Wed 9 Dec close, the two triggers 2.33 u apart, rungs 1.14 and 3.95 u above and 1.51 and
+ 5.69 u below. Every line carries ~, so each draws gray with the uncertainty band and the
+ dashboard reads computed. This is the first set generated since autoUnit and both generators
+ were put on one number, so the box and the indicator now agree.
+ The anchor is pre-market and the market fell through the session: at 14:12 ET seven of the
+ nine sit entirely above price, their centres 2.2 to 4.4 u away - GOOGL and AAPL furthest at
+ -4.43 and -4.31 u. AVGO and NFLX sit the other way. Left on the stated anchor rather than
+ re-centred mid-session.)
+~AMD: 432.93, 439.72, 445.67, 456.44 | 419.07, 410.08, 404.13, 385.20
+~AAPL: 349.19, 350.49, 351.64, 353.70 | 346.53, 344.80, 343.66, 340.03
+~AMZN: 255.30, 256.88, 258.27, 260.78 | 252.06, 249.97, 248.58, 244.17
+~AVGO: 321.11, 324.25, 327.01, 331.99 | 314.69, 310.53, 307.78, 299.01
+~GOOGL: 280.95, 282.78, 284.39, 287.31 | 277.19, 274.76, 273.15, 268.03
+~META: 658.69, 663.08, 666.93, 673.91 | 649.71, 643.89, 640.04, 627.79
+~MSFT: 455.03, 457.92, 460.44, 465.02 | 449.15, 445.33, 442.80, 434.76
+~NFLX: 59.69, 60.03, 60.32, 60.86 | 59.00, 58.56, 58.26, 57.33
+~PLTR: 187.19, 188.75, 190.11, 192.58 | 184.02, 181.96, 180.59, 176.26
+
+(MU read off the GOAT indicator on Sat 6 Dec. Four sessions old and the one set that is
+ working today: MU is at 720.87, up 7.5% from yesterday, clear of its 685.71 upper trigger and
+ sitting between the 715.98 and 726.80 rungs. Left as read.)
+MU: 685.71, 715.98, 726.80, 760.01 | 645.33, 635.72, 624.91, 607.43
+
+(AMD and GOOGL read off the GOAT indicator on Thu 4 Dec, partial ladders, on +lines beside
+ their computed ones. Six sessions old, and both have now walked out from under price: AMD is
+ 412.85 against a lowest level of 418.76, GOOGL 271.98 against a lowest of 280.68, so every
+ price on both lines sits above the market. GOOGL joined AMD there today. Left as read - these
+ are published levels, not plans, so no rule retires them, but they are stale.)
++AMD: 441.11, 462.21, 470.76 | 428.29, 418.76
++GOOGL: 280.68, 282.59, 284.32, 288.26 |
+==============================================================================
+SUPERSEDED, SAME DAY: the concurrent session's nine computed ladders for Fri 11 Dec.
+
+At 09:18 ET on 11 Dec the other session published its own refresh to the artifact. Its A+
+block was still Thu 10 Dec's - it had not received this morning's message - and it carried
+nine computed ladders for 11 Dec built the old way: anchored on the 09:15 ET pre-market
+PRICE, u = 0.165 x ATR14. Its copy of the Pine carries autoUnit 0.1569 (its own note says
+the dashboard u row therefore runs ~5% under its rung spacing), so the 0.165 still comes
+from somewhere outside this checkout - a fourth day of the same.
+
+This merge published THIS session's box instead, for two reasons:
+  1. its A+ block is a day old and this one is today's published message;
+  2. its nine are anchored on the 09:15 price and scaled with 0.165, both of which the owner
+     replaced on 10 Dec ("switch it to range midpoint", and autoUnit 0.1569 on 9 Dec).
+Both sets are COMPUTED fallbacks for tickers with nothing pasted, drawing gray, so neither is
+a level the owner gave; no hard rule protects either. The two centres differ by a median
+0.35 u and by up to 2.30 u (META), almost all of it the anchor rather than u.
+
+Its prices, verbatim:
+------------------------------------------------------------------------------
+(Nine computed, Fri 11 Dec: each anchored on that ticker's 09:15 ET pre-market price with
+ no offset, so the anchor is the ladder centre, u = 0.165 x ATR14 as of the Thu 10 Dec
+ close, the two triggers 2.33 u apart, rungs 1.14 and 3.95 u above and 1.51 and 5.69 u
+ below. Every line carries ~, so each draws gray with the uncertainty band and the
+ dashboard reads computed. The autoUnit input further down still reads 0.1569, so the
+ dashboard u row runs about 5% under the rung spacing of these ladders until the two
+ numbers are reconciled.)
+~AMD: 419.18, 426.38, 432.69, 444.11 | 404.48, 394.95, 388.63, 368.56
+~AAPL: 342.64, 344.07, 345.32, 347.58 | 339.73, 337.84, 336.59, 332.62
+~AMZN: 253.04, 254.71, 256.18, 258.83 | 249.63, 247.42, 245.95, 241.29
+~AVGO: 331.32, 334.78, 337.81, 343.31 | 324.24, 319.66, 316.62, 306.97
+~GOOGL: 268.90, 270.85, 272.56, 275.66 | 264.90, 262.32, 260.60, 255.15
+~META: 664.01, 668.71, 672.83, 680.29 | 654.40, 648.18, 644.05, 630.95
+~MSFT: 441.39, 444.51, 447.24, 452.19 | 435.01, 430.88, 428.15, 419.45
+~NFLX: 59.93, 60.29, 60.60, 61.16 | 59.20, 58.73, 58.42, 57.43
+~PLTR: 180.61, 182.29, 183.76, 186.43 | 177.19, 174.96, 173.49, 168.81
+------------------------------------------------------------------------------
+Its MU, +AMD and +GOOGL lines were identical to this session's and are not repeated.

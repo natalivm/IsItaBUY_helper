@@ -579,3 +579,65 @@ this file above - the 0.36 u trigger distance, the u/ATR series, the two backtes
 with ladders built on the 09:15 spot anchor. Computed ladders from 11 Dec 2026 onward are built
 on the range midpoint and are not the same object. Re-measure rather than compare across the
 boundary.
+
+### Fri 11 Dec: the stale-ATR prediction was right in direction, and the regime is still high
+
+Yesterday's note set a test: 10 Dec's ladders read 0.1784, the highest of eight dates, and the
+reason offered was that ATR14 as of the 9 Dec close did not yet contain 10 Dec's large down day,
+so the ratio read high by construction - *"re-measuring these same four ladders tomorrow, against
+an ATR that includes today, would bring the number down rather than up."*
+
+Done, both ways:
+
+| | median u/ATR | range |
+|---|---|---|
+| Thu 10 Dec ladders, ATR as published (excl. 10 Dec) | 0.1784 | 0.1723 - 0.1797 |
+| **the same four ladders, 10 Dec now in the ATR** | **0.1728** | 0.1695 - 0.1832 |
+| Fri 11 Dec ladders, ATR as of the 10 Dec close | **0.1698** | 0.1673 - 0.1992 |
+
+**Right in direction, too small to be the whole story.** The stale denominator was worth 0.0056,
+about a third of the gap to the 28-ladder median of 0.1591. What is left is regime: 9, 10 and 11
+Dec read 0.1656, 0.1728 and 0.1698, all above 0.159, against 4, 7 and 8 Dec at 0.1493, 0.1503 and
+0.1520. **Three consecutive sessions high, which is the condition the 6 Dec section set for
+moving the number** - and `autoUnit` still is not moved, for a reason that has nothing to do with
+the median: the daily medians across nine dates now span 0.1493 to 0.1784, a 19% spread, so no
+constant is right on a given day and chasing the trailing three is how the 0.1703 nine-reading
+figure went wrong a week ago. The 6 Dec sweep's holdout lesson stands.
+
+**`T2 = T1 + 1u` broke on TSLA, the fourth instance.** 3.36 u on the up side against 3.92 on the
+down, a **14.3% split**, with SPY, NVDA and QQQ exact to 0.3% or better. Running tally of the
+exceptions: NVDA 4 Dec (17.1%), NVDA 7 Dec (16.6%), TSLA 7 Dec (16.5%), TSLA 11 Dec (14.3%) - all
+on SPY/TSLA/NVDA/QQQ days where the other three ladders agree exactly. A `u` read off one side of
+one ladder is still usually right and occasionally ~15% wrong.
+
+**A QQQ shape that looks wrong and is not.** Its 🔄 trigger sits 8.63 **below** its 🔻 one, where
+the other three ladders put the pair within 0.67. Checked against every archived A+ message
+before raising it: the same inversion appears on SPY 20 Nov (-22.56), TSLA 8 Dec (-8.59), NVDA
+1 Dec (-4.79), TSLA 30 Nov and 1 Dec (-3.99), NVDA 27 Nov (-2.09), SPY 4 Dec (-1.18) and SPY 3
+Dec (-0.25) - 8 of 48. Entered as given and nothing said, per the "don't flag far-out rungs"
+rule. **The check is the point, not the result**: the rule bans flagging the merely unusual, and
+the way to obey it is to measure how unusual before deciding, not to guess.
+
+### The fourth collision, and the first one where the other session's levels were dropped
+
+At 09:18 ET the other session published again: its A+ block was still **Thu 10 Dec's** - it had
+not received this morning's message - with nine computed ladders for 11 Dec on the old anchor and
+`u = 0.165`. Its copy of the Pine carries `autoUnit` **0.1569** and its own note says so, adding
+that the dashboard u row therefore runs ~5% under its rung spacing. So the 0.165 is still held
+somewhere outside this checkout, a fourth day running, and it now knowingly disagrees with the
+indicator it publishes.
+
+**This merge published this session's box instead of carrying theirs, which is a departure from
+9 and 10 Dec** and worth stating plainly:
+
+- its A+ block is a day old and the one entered here is today's published message;
+- its nine are anchored on the 09:15 **price** and scaled with 0.165, both of which the owner
+  replaced on 10 Dec ("switch it to range midpoint") and 9 Dec (`autoUnit` 0.1569).
+
+The hard rule protects **levels the owner gave**. Both sets are computed fallbacks for tickers
+with nothing pasted, drawing gray, so neither is one - and when two computed sets compete, the
+one built the way the owner last asked for wins. Theirs is archived verbatim with its provenance
+in `docs/levels_dec11_pre_aplus_archive.txt`. The two centres differ by a median **0.35 u** and by
+up to **2.30 u** (META, then AVGO 1.96, GOOGL -1.32); AMD, AAPL, MSFT, NFLX and PLTR are inside
+0.9 u. Almost all of that is the anchor rather than u, which is the anchor change showing up at
+production scale for the first time.
