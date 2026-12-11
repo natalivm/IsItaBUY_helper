@@ -145,3 +145,27 @@ META: 664.82, 668.60, 672.67, 679.71 | 657.00, 653.05, 648.98, 640.74
 
 Read off an image, so worth the check that was done: T2 - T1 is 4.07 on BOTH sides to the cent,
 which is u by construction and is not a relationship a misread digit would preserve.
+
+================================================================================
+AMZN moved from a computed ladder to a published one, Fri 11 Dec, late morning
+================================================================================
+
+Read off the GOAT indicator on the owner's 1h chart (second screenshot of the
+morning). The computed line below was in the box until then; it is superseded,
+not corrected, and is kept here because a computed ladder is a fallback and the
+real levels win the moment they are visible.
+
+superseded (computed, pre-market range-midpoint anchor, u = 0.1569 x ATR14):
+~AMZN: 251.30, 252.89, 254.28, 256.80 | 248.05, 245.95, 244.55, 240.12
+
+published (read off GOAT):
+AMZN: 252.25, 253.55, 254.92, 257.84 | 250.26, 249.05, 247.67, 245.31
+
+u read off the real ladder: 1.37 up side, 1.38 down side, a 0.7% split.
+computed u 1.39, 1.1% high.  computed centre 249.68 against the real 251.25,
+1.58 low = 1.15 u.  The 09:15 spot anchor would have been 0.42 u low.
+The real pair of triggers is 1.99 apart = 1.45 u, against the generator's 2.33.
+
+NVDA was checked at the same time against its own screenshot (15m chart) and the
+A+ ladder entered this morning matches GOAT on all eight levels to the cent. No
+change was needed and none was made.

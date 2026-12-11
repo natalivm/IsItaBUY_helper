@@ -734,17 +734,78 @@ over many days before it goes anywhere near the generator.
 the computed one was archived. That is the system working as designed - a computed ladder is a
 fallback for a ticker with nothing pasted, and the moment the real levels are visible they win.
 
-### The owner's chart and Yahoo disagree about META's previous close by 10.00
+**AMZN and NVDA, read off two more screenshots the same morning, make it six ladders.** AMZN's
+GOAT ladder is 252.25, 253.55, 254.92, 257.84 up and 250.26, 249.05, 247.67, 245.31 down: both
+sides give u = 1.37 and 1.38, a 0.7% split, and the pair of triggers sits 1.99 apart = 1.45 u
+against the generator's 2.33. Our computed u was 1.39, 1.1% high, and the centre 1.58 low = 1.15
+u - **the same diagnosis as META, u nearly right and the anchor out.** AMZN went in published and
+its computed line was archived.
 
-Her 1h chart read 674.22, +14.88 (+2.26%), which puts its previous close at 659.34. Yahoo's
-10 Dec close for META is **649.34** - exactly 10.00 apart. Her chart carries the Indicative data /
-Get primary feed warning, which this file already suspects of having no real volume behind it.
+**NVDA is the control, and it is the reassuring one: the pasted A+ ladder matches GOAT on the
+screen to the cent, all eight levels.** Checked programmatically against the box rather than by
+eye. So the 11 Dec entry pass is confirmed correct from a second source, and what is wrong today
+is confined to the computed fallbacks.
 
-**The consequence for anything built here: a level computed off Yahoo and pasted in can be drawn
-in the wrong place on her chart while looking authoritative.** It does not invalidate the u/ATR
-work - that measures a published ladder against an ATR, both in the same units, and a constant
-offset cancels - but it does rule out one tempting shortcut: computing prior-period highs and lows
-in Python and pasting them as levels.
+| | range-mid err | 09:15 spot err | pre-market range |
+|---|---|---|---|
+| TSLA | 0.02 u | 0.48 u | 9.22 |
+| SPY | 0.53 | 0.99 | 8.89 |
+| NVDA | 0.83 | 0.21 | 4.58 |
+| AMZN | 1.15 | 0.42 | - |
+| QQQ | 1.52 | 0.57 | 12.65 |
+| META | 2.64 | 0.70 | 27.73 |
+| **median** | **0.990** | **0.525** | |
+
+**Spot closer on 4 of 6, and the median gap widened from the five-ladder table above.** Still
+nothing changed: n is 6 on one day against 32 over eight days with a split fixed in advance that
+the midpoint won on both halves, and both columns are far worse today than their long-run 0.241
+and 0.528, which says the morning was bad for anchoring rather than that the anchor is wrong.
+**The ordering does support the hypothesis the section above records** - META's 27.73-point
+pre-market range is the widest and its error the largest, TSLA's error the smallest - but with
+six points and one of them (AMZN) having no measured range, that is a shape to test on the next
+batch, not a rule.
+
+### A feed discrepancy claimed, then withdrawn the same day
+
+**The claim, as it was first written here, was that the owner's chart and Yahoo disagree about
+META's previous close by exactly 10.00.** It came from one screenshot: the header read
+`674.22  +14.88 (+2.26%)`, and `14.88 / 0.0226 = 658.41` with a rounding band of 656.9-659.9,
+against Yahoo's 10 Dec close of 649.34. A round 10.00 gap looked like a feed offset.
+
+**Two more screenshots arrived within the hour and the same method gives three different
+offsets:**
+
+| ticker | header | implied prior close | Yahoo prior close | gap |
+|---|---|---|---|---|
+| META | 674.22  +14.88 (+2.26%) | 658.41 | 649.34 | **+9.07** |
+| AMZN | 253.26  +2.39 (+0.95%) | 251.58 | 249.89 | **+1.69** |
+| NVDA | 126.33  +0.91 (+0.73%) | 124.66 | 125.57 | **-0.91** |
+
+Different in size and in sign, so it is not an offset. Run the other way - assume Yahoo's prior
+close is right and ask what percentage the header should then show - NVDA reproduces
+(+0.725% against a header reading +0.73%), AMZN is out by 0.01pp and META by 0.03pp. **A stale
+or lagging header fits all three; a feed offset fits one.**
+
+**Withdrawn, and the two places that repeated it as fact were corrected:** this section, and a
+comment above the `Reference levels` inputs in the Pine.
+
+What survives is smaller and still worth having. The only clean 10.00 in the data is between
+META's *displayed quote* (674.22) and the quote its own change implies (664.22), which is a
+disagreement inside one screenshot rather than between two sources, and an image cannot settle
+it. **So the right response is not a correction factor, it is a number on the chart:** the
+dashboard now prints `prior close (this chart)`, read with `request.security(syminfo.tickerid,
+"D", close[1])`, so a disagreement with whatever a generator used is read off rather than
+inferred from a rounded header.
+
+**The reference levels were already built the right way and stay that way** - from the chart's
+own series, never from Yahoo. That was argued from "these are reference lines for this chart"
+and not from the offset, so the withdrawal costs it nothing.
+
+**The lesson is the one two sections below about the 09:15 anchor already states in another
+form: check what a number is, not just that it is there.** Here a quantity was inferred from
+two rounded fields in a screenshot, landed on a suspiciously round value, and was written up
+as established within the same turn. The cheap test - apply the method to another ticker - was
+available immediately and was only run because two more screenshots happened to arrive.
 
 ### Reference levels: prior day, prior month, pre-market (added 11 Dec)
 
