@@ -11,11 +11,21 @@ import re, sys, pathlib
 PINE = pathlib.Path(__file__).resolve().parent.parent / 'pine'
 src = open(PINE / 'swing-levels.pine', encoding='utf-8').read()
 
-m = re.search(r'planText\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"', src)
-assert m, "could not find the planText default"
-# Non-ASCII notes (arrows, dashes) are escaped first so unicode_escape reads them as characters,
-# not as the UTF-8 bytes it would otherwise take for Latin-1.
-plan = m.group(1).encode('latin-1', 'backslashreplace').decode('unicode_escape')
+def read_box(name):
+    """A paste box's default as the source writes it and as the Pine string holds it. "planText"
+    cannot match "planText2": the 2 stands where the pattern wants a space or the =."""
+    m = re.search(r'%s\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"' % name, src)
+    assert m, "could not find the %s default" % name
+    # Non-ASCII notes (arrows, dashes) are escaped first so unicode_escape reads them as characters,
+    # not as the UTF-8 bytes it would otherwise take for Latin-1.
+    return m.group(1), m.group(1).encode('latin-1', 'backslashreplace').decode('unicode_escape')
+
+# Two boxes since 11 Dec: the first was nearly at the 40,960-character limit of one Pine string.
+# The Pine reads them one after the other, a block ending where its box does, so parse() takes both.
+RAW1, plan1 = read_box("planText")
+RAW2, plan2 = read_box("planText2")
+BOXES = (plan1, plan2)
+plan = plan1 + "\n" + plan2          # for searching the text; parsing goes through BOXES
 
 DIGITS = set("0123456789")
 
@@ -68,78 +78,81 @@ class Rules(list):
         self.wins, self.tags = [], []
 
 def parse(text, ticker):
-    """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules."""
-    me, in_block = ticker.upper(), False
+    """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules.
+    text is one box or the tuple of boxes; a block never runs on from one box into the next."""
+    me = ticker.upper()
     ups, dns, sr, rules = [], [], [], Rules()
     bias = ""
-    for ln in text.split("\n"):
-        handled = False
-        bare = ln.replace("^", "")
-        cp = bare.find(":")
-        if cp > 0:
-            tk = bare[:cp].replace(" ", "").upper()
-            body = bare[cp+1:]
-            handled = True
-            if any(c in DIGITS for c in body):
-                in_block = False
-                if tk == me:
-                    bs = body.replace(" ", "")
-                    bp = bs.find("|")
-                    ups += parse_side(bs if bp < 0 else bs[:bp])
-                    dns += parse_side("" if bp < 0 else bs[bp+1:])
-            else:
-                in_block = (tk == me)
-        if not handled and in_block:
-            lead = ln.lstrip(" ")
-            f1 = lead[:1]
-            if lead.lower().startswith("bias "):
-                bias = lead[5:]
-            elif f1 in "<>":
-                ap = lead.find("=>")
-                if ap > 1:
-                    try:
-                        tp = float(lead[1:ap].replace(" ", ""))
-                    except ValueError:
-                        continue
-                    r2 = lead[ap+2:].lstrip(" ")
-                    sp2 = r2.find(" ")
-                    tt = r2 if sp2 < 0 else r2[:sp2]
-                    # isPrice in the Pine: only digits and points make a price. Anything else
-                    # holding a digit is a zone in words ("780s-810s"), kept as written.
-                    has = any(c in DIGITS for c in tt)
-                    if has and all(c in "0123456789." for c in tt):
-                        tg = float(tt)
-                    elif has:
-                        tg = tt
-                    else:
-                        continue
-                    rest, win, tag = "" if sp2 < 0 else r2[sp2+1:].lstrip(" "), parse_win(""), ""
-                    if rest.startswith("@"):
-                        sp3 = rest.find(" ")
-                        tag = rest[1:] if sp3 < 0 else rest[1:sp3]
-                        rest = "" if sp3 < 0 else rest[sp3+1:].lstrip(" ")
-                        win = parse_win(tag)
-                    rules.append((tp, f1 == "<", tg, rest))
-                    rules.wins.append(win)
-                    rules.tags.append(tag)
-            else:
-                sa, sb = ln.find("*"), ln.find("-")
-                sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
-                if sp > 0:
-                    try:
-                        v = float(ln[:sp].replace(" ", ""))
-                    except ValueError:
-                        continue
-                    k, L, stars = sp, len(ln), ""
-                    while k < L and ln[k] == "*":
-                        stars += "*"; k += 1
-                    st = len(stars)
-                    if st == 0:
-                        k += 1
-                    while k < L and ln[k] == " ":
-                        k += 1
-                    lab = ln[k:] if k < L else ""
-                    sr.append((v, st, lab))
+    for box in ((text,) if isinstance(text, str) else text):
+        in_block = False
+        for ln in box.split("\n"):
+            handled = False
+            bare = ln.replace("^", "")
+            cp = bare.find(":")
+            if cp > 0:
+                tk = bare[:cp].replace(" ", "").upper()
+                body = bare[cp+1:]
+                handled = True
+                if any(c in DIGITS for c in body):
+                    in_block = False
+                    if tk == me:
+                        bs = body.replace(" ", "")
+                        bp = bs.find("|")
+                        ups += parse_side(bs if bp < 0 else bs[:bp])
+                        dns += parse_side("" if bp < 0 else bs[bp+1:])
+                else:
+                    in_block = (tk == me)
+            if not handled and in_block:
+                lead = ln.lstrip(" ")
+                f1 = lead[:1]
+                if lead.lower().startswith("bias "):
+                    bias = lead[5:]
+                elif f1 in "<>":
+                    ap = lead.find("=>")
+                    if ap > 1:
+                        try:
+                            tp = float(lead[1:ap].replace(" ", ""))
+                        except ValueError:
+                            continue
+                        r2 = lead[ap+2:].lstrip(" ")
+                        sp2 = r2.find(" ")
+                        tt = r2 if sp2 < 0 else r2[:sp2]
+                        # isPrice in the Pine: only digits and points make a price. Anything else
+                        # holding a digit is a zone in words ("780s-810s"), kept as written.
+                        has = any(c in DIGITS for c in tt)
+                        if has and all(c in "0123456789." for c in tt):
+                            tg = float(tt)
+                        elif has:
+                            tg = tt
+                        else:
+                            continue
+                        rest, win, tag = "" if sp2 < 0 else r2[sp2+1:].lstrip(" "), parse_win(""), ""
+                        if rest.startswith("@"):
+                            sp3 = rest.find(" ")
+                            tag = rest[1:] if sp3 < 0 else rest[1:sp3]
+                            rest = "" if sp3 < 0 else rest[sp3+1:].lstrip(" ")
+                            win = parse_win(tag)
+                        rules.append((tp, f1 == "<", tg, rest))
+                        rules.wins.append(win)
+                        rules.tags.append(tag)
+                else:
+                    sa, sb = ln.find("*"), ln.find("-")
+                    sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
+                    if sp > 0:
+                        try:
+                            v = float(ln[:sp].replace(" ", ""))
+                        except ValueError:
+                            continue
+                        k, L, stars = sp, len(ln), ""
+                        while k < L and ln[k] == "*":
+                            stars += "*"; k += 1
+                        st = len(stars)
+                        if st == 0:
+                            k += 1
+                        while k < L and ln[k] == " ":
+                            k += 1
+                        lab = ln[k:] if k < L else ""
+                        sr.append((v, st, lab))
     return ups, dns, sr, rules, bias
 
 
@@ -150,7 +163,7 @@ def check(label, cond):
     ok = ok and cond
 
 print("plan text as Pine sees it:\n  " + plan.replace("\n", "\n  ") + "\n")
-ups, dns, sr, rules, bias = parse(plan, "TSLA")
+ups, dns, sr, rules, bias = parse(BOXES, "TSLA")
 
 # --- the retired ^TSLA swing plan ---
 # Retired from this script's paste box on 6 Dec. This folder's archive is the record and must hold
@@ -178,7 +191,8 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("30 levels parsed (19 panel + 4 unrated from the Mon report + 7 from the 11 Dec one)", len(sr) == 30)
+check("32 levels parsed (19 panel + 4 unrated from the Mon report + 7 from the 11 Dec one, then 2 from\n"
+      "        the 10 Dec video in the second box)", len(sr) == 32)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -189,9 +203,17 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("11 unrated levels, none given a star rating here",
+check("13 unrated levels, none given a star rating here",
       unrated == [557.42, 498.83, 270.88, 231.16,
-                  433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83])
+                  433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83, 352, 344.3])
+# The 10 Dec video's TSLA levels are in the second box. 344.3 is his fib 1, the 20 Nov low 344.33,
+# a cent from the Wicked trigger 344.31: both were said, so both are entered and neither replaces
+# the other. 352 is his triangle breakdown, a whole number as spoken.
+_, _, _tsr2, _tr2, _tb2 = parse(plan2, "TSLA")
+check("the second box gives TSLA 352 and 344.3, as spoken, unrated, with no call and no bias",
+      [(v, st) for v, st, _ in _tsr2] == [(352, 0), (344.3, 0)] and len(_tr2) == 0 and _tb2 == "")
+check("344.3 and the trigger 344.31 are both kept, a cent apart",
+      344.3 in stars and any(tp == 344.31 for tp, _, _, _ in rules))
 # 297.83 is the Jul low as the 11 Dec commentary spoke it. The candles say 297.38, and the rule is
 # that a level the user gave is entered as given, so the spoken number is the one that must survive.
 check("297.83 kept as spoken, not swapped for the candle low 297.38",
@@ -234,8 +256,8 @@ check("no 4 Dec call is left in the box", not any(tp in (404.11, 388.02, 350.13,
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
-leaks = [s for s in ("M", "MUU", "SPY", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD", "SND", "SNDKK", "AKA", "AKAMM")
-         if any(parse(plan, s)[i] for i in range(4))]
+leaks = [s for s in ("M", "MUU", "SP", "SPYY", "QQ", "QQQQ", "NVD", "NVDAA", "IW", "IWMM", "VI", "VIXX", "TSL", "TSLAA", "SUPPORT", "MET", "METAA", "SPC", "SPCXX", "GOOG", "GOOGLL", "AMZ", "AMZNN", "TS", "TSMM", "PLT", "PLTRR", "INT", "INTCC", "AVG", "AVGOO", "AM", "AMDD", "SND", "SNDKK", "AKA", "AKAMM")
+         if any(parse(BOXES, s)[i] for i in range(4))]
 check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
       "no other ticker picks anything up", not leaks)
 
@@ -261,7 +283,7 @@ print("    bias: " + bias)
 # A level silently given a rating here would be an invented one, which is the same class of
 # failure as dropping a price.
 print("\nMSFT: level block")
-mups, mdns, msr, mrules, mbias = parse(plan, "MSFT")
+mups, mdns, msr, mrules, mbias = parse(BOXES, "MSFT")
 for v, st, tag in msr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 MSFT_WANT = [536.96, 495.90, 451.13, 448.98, 428.40, 398.01, 350.55, 349.67, 344.79]
@@ -334,12 +356,14 @@ check("344.31 lists its three targets",
 # ("780s-810s") rather than a price. The zone must survive as those exact words. Turned into a
 # number it would be a level nobody published; dropped, the call would vanish.
 print("\nMETA: level block")
-eups, edns, esr, erules, ebias = parse(plan, "META")
+eups, edns, esr, erules, ebias = parse(BOXES, "META")
 for v, st, tag in esr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327]
-check("7 levels parsed", len(esr) == 7)
-check("all seven prices present, highest first", [v for v, _, _ in esr] == META_WANT)
+# The second box adds the 10 Dec video's five, after the first box's seven. 648.5 and 648.4 were
+# both said for one level, the 11 Nov high 648.45, so both are entered.
+META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327] + [655, 648.5, 648.4, 640, 627]
+check("12 levels parsed, 7 from the weekly chart of 6 Dec and 5 from the 10 Dec video", len(esr) == 12)
+check("every price present, each box highest first", [v for v, _, _ in esr] == META_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in esr))
@@ -351,19 +375,19 @@ check("no ^META one-line form leaked in", eups == [] and edns == [])
 print("\nMETA: if-then rules")
 for tp, dn, tg, note in erules:
     print("    %s %-7s =>  %-9s  %s" % ("<" if dn else ">", tp, tg, note[:54]))
-check("4 rules parsed", len(erules) == 4)
-check("2 down and 2 up", sum(1 for _, d, _, _ in erules if d) == 2)
+check("5 rules parsed, the fifth from the 10 Dec video", len(erules) == 5)
+check("3 down and 2 up", sum(1 for _, d, _, _ in erules if d) == 3)
 check("every rule's note survives", all(n for _, _, _, n in erules))
 for a, b, c in ((509.77, True, 384.33), (509.77, True, 358.61),
-                (640.70, False, 679.60), (679.60, False, "780s-810s")):
+                (640.70, False, 679.60), (679.60, False, "780s-810s"), (637, True, 627)):
     check("%s %s leads to %s" % ("<" if b else ">", a, c),
           (a, b, c) in [(x, y, z) for x, y, z, _ in erules])
 check("the zone target is kept as the words, not a number",
       [tg for _, _, tg, _ in erules if isinstance(tg, str)] == ["780s-810s"])
-check("bias captured", ebias.startswith("Congestive"))
+check("bias captured, the 6 Dec one: the second box gives META none", ebias.startswith("Congestive"))
 print("    bias: " + ebias)
 edrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(erules) if first_trig(erules, i)]
-check("4 META rules collapse to 3 drawn triggers", len(edrawn) == 3)
+check("5 META rules collapse to 4 drawn triggers", len(edrawn) == 4)
 check("509.77 draws once and names both targets",
       trig_targets(erules, 509.77, True) == "384.33 / 358.61")
 check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
@@ -373,7 +397,7 @@ check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) ==
 # appear: it is not in the commentary. 727.08 (last week's close) and 725 (the channel top, "725 and
 # change", recalled from memory) are spoken, so they are entered exactly as said.
 print("\nMU: level block")
-uups, udns, usr, urules, ubias = parse(plan, "MU")
+uups, udns, usr, urules, ubias = parse(BOXES, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49]
@@ -411,7 +435,7 @@ check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
 # The H/L/delta box at the top left of the chart is the tool's readout for the last bar: not levels.
 # Checked against public/bars/: 141.87 is the week of 23 Nov high, 185.00 the week of 15 Jun close.
 print("\nSPCX: level block")
-xups, xdns, xsr, xrules, xbias = parse(plan, "SPCX")
+xups, xdns, xsr, xrules, xbias = parse(BOXES, "SPCX")
 for v, st, tag in xsr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11]
@@ -447,11 +471,11 @@ check("139.83 draws once and names both ends of the target area",
 
 def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collapse=None):
     print("\n%s: level block" % tk)
-    ups, dns, sr, rules, bias = parse(plan, tk)
+    ups, dns, sr, rules, bias = parse(BOXES, tk)
     for v, st, tag in sr:
         print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
     check("%d levels parsed" % len(want), len(sr) == len(want))
-    check("every price present, highest first", [v for v, _, _ in sr] == want)
+    check("every price present, in the order entered", [v for v, _, _ in sr] == want)
     check("every price has 2 decimals preserved",
           all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in sr))
     check("not one level was given a star rating", all(st == 0 for _, st, _ in sr))
@@ -493,10 +517,12 @@ check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isin
 # 274.48 is the all-time high weekly close the commentary names without a number; public/bars/
 # agrees. 307.04 is printed on the second chart and not discussed. The transcript's 1184 and 30841
 # are 211.84 and 308.41, both printed on the charts.
-ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29],
-    [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41)],
-    2, "Tested the channel bottom ~2 wk ago",
-    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841), collapse=(238.79, True, "211.84 / 198.29"))
+# The second box adds the 10 Dec video's four and its call under the 200 DMA. Its "39.5" is read
+# as 239.5, the only reading near the price; 248 is his about-the-200-DMA, which Yahoo puts at 248.41.
+ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29] + [257.7, 252.3, 248, 239.5],
+    [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41), (246.8, True, 239.5)],
+    3, "Tested the channel bottom ~2 wk ago",
+    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841, 39.5, 248.41, 256.41), collapse=(238.79, True, "211.84 / 198.29"))
 
 # --- TSM, added 6 Dec from two weekly charts and the commentary read over them ---
 # The transcript reads 384.22 and 385.46 as "3D422" and "3D546"; the charts print both. 191.44 is
@@ -582,18 +608,17 @@ check("AMD: 606.00 is the low of the week that made the high (the low of the hig
 check("AMD: 267.07 sits a cent under the week of 27 Oct 2025's high, as the notes say",
       _mb['h'][_mb['t'].index("2025-10-27")] == 267.08)
 
-# --- the paste fits in one Pine string ---
+# --- each paste box fits in one Pine string ---
 # TradingView caps a string at 40,960 characters. Counted both as the source writes it (each \n two
 # characters) and as the string holds it, so whichever way the compiler counts, the default fits.
-_pm = re.search(r'planText\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"', src)
-_praw = _pm.group(1) if _pm else ""
 # The notes carry arrows and dashes, each one character but three UTF-8 bytes, so the byte count is
-# checked too in case the limit is ever applied to bytes.
-_pbytes = len(_praw.encode('utf-8'))
-print("\npaste size: %d characters as written, %d as held, %d UTF-8 bytes as written"
-      % (len(_praw), len(plan), _pbytes))
-check("the default paste is under 40,960 characters both ways", 0 < len(plan) <= len(_praw) < 40960)
-check("and under 40,960 even counted in UTF-8 bytes", _pbytes < 40960)
+# checked too in case the limit is ever applied to bytes. Each box is its own string.
+for _name, _praw, _held in (("planText", RAW1, plan1), ("planText2", RAW2, plan2)):
+    _pbytes = len(_praw.encode('utf-8'))
+    print("\n%s size: %d characters as written, %d as held, %d UTF-8 bytes as written (%d%%)"
+          % (_name, len(_praw), len(_held), _pbytes, round(100 * _pbytes / 40960)))
+    check("%s: the default is under 40,960 characters both ways" % _name, 0 < len(_held) <= len(_praw) < 40960)
+    check("%s: and under 40,960 even counted in UTF-8 bytes" % _name, _pbytes < 40960)
 
 # --- the notes are in short form ---
 # tools/shorten-notes.py wrote every ticker's notes with symbols. A block pasted since in longhand
@@ -602,11 +627,11 @@ import importlib.util
 _spec = importlib.util.spec_from_file_location("shorten_notes", pathlib.Path(__file__).resolve().parent / "shorten-notes.py")
 _sn = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_sn)
-_short = _sn.shorten(plan)
-_left = [ln for ln, sh in zip(plan.split("\n"), _short.split("\n")) if ln != sh]
+_left = [ln for _b in BOXES for ln, sh in zip(_b.split("\n"), _sn.shorten(_b).split("\n")) if ln != sh]
 for ln in _left[:5]:
     print("    longhand: " + ln[:100])
-check("the notes are already short: tools/shorten-notes.py would change nothing", not _left)
+check("the notes are already short in both boxes: tools/shorten-notes.py would change nothing", not _left)
+check("the shortener reads both boxes", getattr(_sn, "BOXES", None) == ("planText", "planText2"))
 
 # --- SNDK, added 8 Dec from the user's daily chart of 4 Dec ---
 # Eight levels are the user's, entered as given. 106.48, 78.25 and 67.02 were read off the volume and
@@ -620,7 +645,7 @@ snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 106.48, 101.04, 100.44
      (88.22, True, 78.25), (78.25, True, 67.02)],
     6, "Back under the 99.25–101.04 pivot zone",
     absent=(77.0, 78.0, 77.95, 66.62, 126.38, 121.00, 100.50, 88.28, 72.0, 81.0))
-_, _, _snl, _, _ = parse(plan, "SNDK")
+_, _, _snl, _, _ = parse(BOXES, "SNDK")
 check("SNDK: the three volume levels, and only they, say they were added from the volume",
       all(("From the volume" in lab) == (v in SNDK_VOL) for v, _, lab in _snl))
 _sb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'SNDK_daily.json'))
@@ -648,13 +673,127 @@ akrules = ticker_section("AKAM", [147.71, 131.08, 128.46, 124.97, 113.61, 108.84
     [(113.61, False, 124.97), (124.97, False, 131.08), (131.08, False, 147.71), (102.25, True, 93.53)],
     4, "Up 47% from the 77.37 low",
     absent=(136.33, 147.69, 103.95, 110.66, 113.62, 113.94, 125.23, 77.37))
-_, _, _akl, _, _ = parse(plan, "AKAM")
+_, _, _akl, _, _ = parse(BOXES, "AKAM")
 check("AKAM: the plan's three prices, and only they, say they are from the plan",
       all(("from the plan" in lab) == (v in AKAM_PLAN) for v, _, lab in _akl))
 check("AKAM: every call's target is one of the block's levels",
       all(tg in [v for v, _, _ in _akl] for _, _, tg, _ in akrules))
 check("AKAM: the long's targets rise from the entry and the stop sits under it",
       113.61 < 124.97 < 131.08 < 147.71 and 102.25 < 108.84 < 113.61)
+
+# --- the second box: SPY, QQQ, NVDA, IWM and VIX from a trading video of Thu 10 Dec ---
+# Recorded after the close on the day of the CPI print and entered on 11 Dec, after that day's close.
+# Where he read a level off a fib printed on his chart, the printed fib is entered and the spoken
+# number is in its note (his 709 is the 708.87 and 708.95 printed beside each other, his 632.6 the
+# 632.68). Whole numbers he only spoke (701, 699, 634, 266, 260, the VIX levels) go in as spoken.
+# The candles are tools/fixtures/fib_bars_dec11.json, Yahoo's daily bars to the close of 11 Dec.
+_fspec = importlib.util.spec_from_file_location("fib_check", pathlib.Path(__file__).resolve().parent / "fib-check.py")
+_fc = importlib.util.module_from_spec(_fspec)
+_fspec.loader.exec_module(_fc)
+FB = _fc.BARS
+def fbar(sym, day, k):
+    return FB[sym][k][FB[sym]['t'].index(day)]
+def fib_at(lo, hi, r):
+    return round(hi - r * (hi - lo), 2)
+def fires(sym, tp, dn, since="2026-11-30"):
+    """The closes since winFrom that cross tp the call's way, as ta.crossunder / ta.crossover see them."""
+    b, out = FB[sym], []
+    for i in range(1, len(b['t'])):
+        a, c = b['c'][i-1], b['c'][i]
+        if b['t'][i] >= since and ((dn and a >= tp > c) or (not dn and a <= tp < c)):
+            out.append(b['t'][i])
+    return out
+def sma(sym, day, n):
+    b = FB[sym]
+    i = b['t'].index(day)
+    return round(sum(b['c'][i-n+1:i+1]) / n, 2)
+
+print("\nthe second box")
+check("it opens with a comment, so no block runs on into it from the first box",
+      plan2.lstrip().startswith("(") and plan2.split("\n")[0].startswith("(Second box"))
+
+ticker_section("SPY", [732.71, 729.10, 725.55, 713.97, 708.87, 701, 699, 687.63],
+    [(702.38, True, 696.49), (696.49, True, 687.63), (708.95, False, 713.97)],
+    3, "Bearish < 702.38",
+    absent=(732.7, 729, 725.5, 714, 709, 702.4, 696.5, 687.6, 702.72, 781.86, 781.62, 763.04, 705.29))
+check("SPY: 732.71 is the 5 Nov low, 729.10 the 29 Jul low and 763.04 the 12 Nov high",
+      (fbar("SPY", "2026-11-05", "l"), fbar("SPY", "2026-07-29", "l"), fbar("SPY", "2026-11-12", "h"))
+      == (732.71, 729.10, 763.04))
+check("SPY: the small ladder 732.71 to 763.04 prints 725.55, 713.97, 708.87, 702.38 at 1.236, 1.618, 1.786, 2",
+      [fib_at(732.71, 763.04, r) for r in (1.236, 1.618, 1.786, 2)] == [725.55, 713.97, 708.87, 702.38])
+check("SPY: the large ladder 729.10 to his chart's 781.86 prints 708.95, 696.49, 687.63 at 1.382, 1.618, 1.786",
+      [fib_at(729.10, 781.86, r) for r in (1.382, 1.618, 1.786)] == [708.95, 696.49, 687.63])
+check("SPY: Yahoo's 6 Oct high is 781.62, not his 781.86, so the levels are entered as his chart prints them",
+      fbar("SPY", "2026-10-06", "h") == 781.62)
+check("SPY: no call has fired since 30 Nov; 11 Dec held 702.38 on the close and stayed under 708.95",
+      not any(fires("SPY", tp, dn) for tp, dn in ((702.38, True), (696.49, True), (708.95, False))))
+
+ticker_section("QQQ", [649.02, 634, 621.05],
+    [(632.68, True, 621.05), (640.85, False, 649.02)],
+    2, "Super bearish",
+    absent=(649, 640.8, 632.6, 621, 606.23, 675.47))
+check("QQQ: the ladder runs from the 20 Nov low 606.23 to the 3 Dec high 675.47",
+      (fbar("QQQ", "2026-11-20", "l"), fbar("QQQ", "2026-12-03", "h")) == (606.23, 675.47))
+check("QQQ: it prints 649.02, 640.85, 632.68, 621.05 at 0.382, 0.5, 0.618, 0.786",
+      [fib_at(606.23, 675.47, r) for r in (0.382, 0.5, 0.618, 0.786)] == [649.02, 640.85, 632.68, 621.05])
+check("QQQ: the close below 632.68 fired on 10 Dec at 632.60, the close he called 632.6",
+      fires("QQQ", 632.68, True) == ["2026-12-10"] and fbar("QQQ", "2026-12-10", "c") == 632.60)
+check("QQQ: 11 Dec closed 640.57, back over 632.68 and 28 cents short of firing 640.85",
+      fires("QQQ", 640.85, False) == [] and fbar("QQQ", "2026-12-11", "c") == 640.57)
+
+ticker_section("NVDA", [133, 131, 129, 113.4],
+    [(124.5, True, 113.4), (134.5, False, "20DMA")],
+    2, "Bearish < 134.5",
+    absent=(134.56, 113.41, 171.50, 134.39, 147.64))
+check("NVDA: 134.5 and 113.4 are the 0.786 and 1.236 of the 20 Nov low 124.50 to the 23 Nov high 171.50",
+      (fbar("NVDA", "2026-11-20", "l"), fbar("NVDA", "2026-11-23", "h")) == (124.50, 171.50)
+      and round(fib_at(124.50, 171.50, 0.786), 1) == 134.6 and round(fib_at(124.50, 171.50, 1.236), 1) == 113.4)
+check("NVDA: the 9 Dec backtest of 134.5 topped at 134.39", fbar("NVDA", "2026-12-09", "h") == 134.39)
+check("NVDA: the 20 DMA was 147.64 on 10 Dec, kept as the words 20DMA since it moves daily",
+      sma("NVDA", "2026-12-10", 20) == 147.64)
+check("NVDA: 11 Dec traded under 124.5 and closed back above it, so the call has not fired",
+      fbar("NVDA", "2026-12-11", "l") < 124.5 < fbar("NVDA", "2026-12-11", "c") and fires("NVDA", 124.5, True) == [])
+
+ticker_section("IWM", [266, 260], [(265, True, 260)], 1, "Lots of bearish follow through",
+    absent=(264.70,))
+check("IWM: the close below 265 fired on 10 Dec at 264.13, and 11 Dec closed under it again at 263.25",
+      fires("IWM", 265, True) == ["2026-12-10"] and fbar("IWM", "2026-12-11", "c") == 263.25)
+
+ticker_section("VIX", [31, 28.3, 26, 24, 22.8], [], 0, "Watching for the right shoulder")
+
+# The video's TSLA, META and AMZN levels went into the second box too. TSLA's are checked with the
+# rest of TSLA above, META's and AMZN's in their sections; what is left is the candles they cite.
+check("META: 648.45 is the 11 Nov high, said as both 648.4 and 648.5", fbar("META", "2026-11-11", "h") == 648.45)
+check("META: the 50 DMA was 655.27 on 10 Dec, his about 655", sma("META", "2026-12-10", 50) == 655.27)
+# winFrom is 30 Nov for every call, so a cross before 10 Dec shows too. META closed under 637 on
+# 3 Dec, a week before the video named the level: that arrow predates the call.
+check("META: the close below 637 shows a fire on 3 Dec, before the call was made, and none since",
+      fires("META", 637, True) == ["2026-12-03"])
+check("AMZN: the call under 246.8 has not fired", fires("AMZN", 246.8, True) == [])
+
+# Each block's comment says how Fri 11 Dec traded. Every one of those numbers is a candle.
+_said = plan2.replace("\n ", " ")
+for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN"):
+    l, h, c = (fbar(sym, "2026-12-11", k) for k in ("l", "h", "c"))
+    pat = r"Fri 11 Dec(?:, the day after,)? traded %.2f(?: to |–)%.2f & closed %.2f" % (l, h, c)
+    check("%s: the comment's Fri 11 Dec range and close are the candle's, %.2f to %.2f, closed %.2f" % (sym, l, h, c),
+          re.search(pat, _said) is not None)
+check("META: the comment's Fri 11 Dec open and close are the candle's, 668.05 and 687.34",
+      "Fri 11 Dec opened %.2f & closed %.2f" % (fbar("META", "2026-12-11", "o"), fbar("META", "2026-12-11", "c")) in _said)
+
+# --- the Fibonacci layer the Pine draws from each chart's own swings ---
+print("\nFibonacci layer (tools/fib-check.py)")
+check("tools/fib-check.py passes: the layer rebuilds his QQQ, TSLA, NVDA and SPY ladders from the candles",
+      _fc.run())
+check("the layer has its own switch and is on by default", re.search(r'showFib\s*=\s*input\.bool\(true,', src) is not None)
+for name, val in (("fibSwLen", _fc.SW_LEN), ("fibMajLen", _fc.MJ_LEN), ("fibRecent", _fc.RECENT)):
+    mm = re.search(r'%s\s*=\s*input\.int\((\d+)' % name, src)
+    check("the Pine's %s is the %d the port checks" % (name, val), bool(mm) and int(mm.group(1)) == val)
+for name, val in (("fibMinAtr", _fc.MIN_ATR), ("fibConf", _fc.CONF_ATR)):
+    mm = re.search(r'%s\s*=\s*input\.float\(([\d.]+)' % name, src)
+    check("the Pine's %s is the %g the port checks" % (name, val), bool(mm) and float(mm.group(1)) == val)
+_fr = re.search(r'FIB_R\s*=\s*array\.from\(([^)]*)\)', src)
+check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.group(1).split(",")] == [float(r) for r in _fc.RATIOS])
 
 # --- the time each call gives itself, from its @ tag ---
 # Entered from the words of each call. A tag that does not parse draws nothing in the Pine rather
@@ -683,7 +822,7 @@ WINDOWS = {
 }
 ntag = 0
 for tk, want in WINDOWS.items():
-    rr = parse(plan, tk)[3]
+    rr = parse(BOXES, tk)[3]
     got = {}
     for (tp, dn, tg, note), win, tag in zip(rr, rr.wins, rr.tags):
         if tag:
@@ -696,7 +835,7 @@ for tk, want in WINDOWS.items():
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
 check("41 tags in the plan, each one entered on purpose", ntag == 41)
-spcx = parse(plan, "SPCX")[3]
+spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
 check("a window is measured in calendar time: 3-5 weeks is 21 to 35 days",
@@ -720,7 +859,7 @@ fs = re.search(r'srFullStars\s*=\s*input\.int\((\d+)', src)
 FULL = int(fs.group(1)) if fs else None
 check("full-width lines start at 2 stars", FULL == 2)
 def split_levels(tk):
-    _, _, lv, rr, _ = parse(plan, tk)
+    _, _, lv, rr, _ = parse(BOXES, tk)
     trig = {tp for tp, _, _, _ in rr}
     tick = [v for v, st, _ in lv if v not in trig and 0 < st < FULL]
     line = [v for v, st, _ in lv if v not in trig and not 0 < st < FULL]
@@ -732,10 +871,11 @@ check("TSLA: all 16 single-star minors become ticks, none is a trigger since 11 
       tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
                388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 11 unrated report levels are not made ticks",
+check("TSLA: the 13 unrated levels are not made ticks",
       all(v in full for v in (557.42, 498.83, 270.88, 231.16, 433.16, 398.12, 378.12, 348.23,
-                              344.84, 321.46, 297.83)))
-for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM"):
+                              344.84, 321.46, 297.83, 352, 344.3)))
+for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
+           "SPY", "QQQ", "NVDA", "IWM", "VIX"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
 # --- time windows on the chart ---
@@ -844,7 +984,7 @@ def stack_old(prices, row):
 
 def chart_labels(tk):
     """(price, lead, body) for every label the plan draws on tk, before any call has fired."""
-    _, _, lv, rr, _ = parse(plan, tk)
+    _, _, lv, rr, _ = parse(BOXES, tk)
     trig = {tp for tp, _, _, _ in rr}
     out = []
     for v, st, lab in lv:
@@ -857,7 +997,8 @@ def chart_labels(tk):
             out.append((tp, "%.2f  " % tp, ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
     return out
 
-TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM")
+TICKERS = ("TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
+           "SPY", "QQQ", "NVDA", "IWM", "VIX")
 alltags, lost, toolong, shortwrapped, overlap, moved, same = 0, [], [], [], [], [], True
 for tk in TICKERS:
     labs = chart_labels(tk)
@@ -921,8 +1062,13 @@ def plan_tickers(text):
     return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM"])
+# planTickers(planText, planText2) in the Pine reads the first box, then the second.
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM,\n"
+      "        then SPY, QQQ, NVDA, IWM, VIX from the second box",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
+              "SPY", "QQQ", "NVDA", "IWM", "VIX"])
+check("the Pine collects the tickers from both boxes", "planTickers(planText, planText2)" in src
+      and "for planBox in array.from(planText, planText2)" in src)
 mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
 check("the settings note lists the same tickers, in the same order",
       bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
@@ -930,9 +1076,11 @@ check("a heading with a colon is not taken for a ticker",
       plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
 check("trendlines draw on every chart by default, built from its own pivots",
       re.search(r'tlEvery = input\.bool\(true,', src) is not None and "bool tlOn = active or tlEvery" in src)
-check("only the trendlines are let through: pivot tags and computed levels still need the plan",
-      src.count("tlOn") == 2)
-for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1),
+# The Fibonacci layer is let through on the same switch as the trendlines: both are built from the
+# chart's own swings, so neither is a level filled in for a ticker the plan covers.
+check("only the trendlines and the Fibonacci layer are let through: pivot tags and computed levels\n"
+      "        still need the plan", src.count("tlOn") == 3)
+for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1), ("if showFib and tlOn and", 1),
                 ("useAuto   = showLv and active and", 1), ("if not active", 1)):
     check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
 

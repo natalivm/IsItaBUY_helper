@@ -19,6 +19,23 @@ This is enforced in `swing-levels.pine`:
 - `onlyPlan` (default on): a chart whose ticker has no block in the plan draws nothing at all.
 - Pasted prices are never clustered, ranked or merged with the computed ones.
 
+**Two layers are drawn on every chart, pasted levels or not**, because neither is a level filled
+in for a ticker: the **trendlines** (no published list contains one) and, since 11 Dec at the
+user's request, the **Fibonacci layer**, two ladders built from the chart's own swings. Both are
+gated by `tlOn`, both are switched off by their own input (`showTl`, `showFib`), and the Fibonacci
+lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
+a published level. Neither touches the pasted arrays: no pasted level is moved, hidden, merged or
+re-rated by them. Anything else computed still stands down wherever something is pasted.
+
+## Two paste boxes
+
+One Pine string holds at most 40,960 characters and the first box reached 93% on 11 Dec, so a
+second box, `planText2`, was opened. **New tickers go in the second box.** The Pine reads the first
+box, then the second, and a block ends where its box ends. A ticker with blocks in both gets all of
+them; **a `bias` line in the second box replaces the first box's**, so a ticker's second-box block
+carries no bias line unless it is meant to take over. The replay, the shortener and the size check
+read both boxes.
+
 ## Entering a transcript or a chart
 
 - **Enter what was said or printed, exactly.** A spoken whole number goes in as that number
@@ -33,7 +50,11 @@ This is enforced in `swing-levels.pine`:
 - **Where the transcript says one level two ways**, enter both and say in the note which one fits
   (SPCX's 139.83 and 149.83). The user decides which to delete.
 - **Check against `public/bars/`** when a level should be a candle print, an all-time high or a
-  weekly close. Say in the comment when it matches.
+  weekly close. Say in the comment when it matches. `public/bars/` on this branch stops on 4 Dec;
+  for later candles fetch them from Yahoo and keep what the check needs as a fixture in
+  `tools/fixtures/`, as `fib_bars_dec11.json` does.
+- **A level read off a fib printed on the chart goes in as printed**, the spoken rounding in its
+  note (SPY's 708.95, spoken 709). A number only spoken goes in as spoken.
 - **Comment lines carry no colon, no `"` and no `\`.** A colon would make the line a ticker. A
   comment line that starts with a number must not contain `*` or `-` either, or it parses as a level.
 

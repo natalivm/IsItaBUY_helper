@@ -156,12 +156,20 @@ def faults(old, new):
 
 
 PINE = pathlib.Path(__file__).resolve().parent.parent / 'pine' / 'swing-levels.pine'
-PLAN = re.compile(r'(planText\s*=\s*input\.text_area\(")((?:[^"\\]|\\.)*)(")')
+# The two paste boxes. "planText" cannot match "planText2", the 2 standing where \s*= is wanted.
+BOXES = ('planText', 'planText2')
 
 
-def read_plan(src):
-    m = PLAN.search(src)
-    assert m, "could not find the planText default"
+def plan_re(name):
+    return re.compile(r'(%s\s*=\s*input\.text_area\(")((?:[^"\\]|\\.)*)(")' % name)
+
+
+PLAN = plan_re('planText')
+
+
+def read_plan(src, name='planText'):
+    m = plan_re(name).search(src)
+    assert m, "could not find the %s default" % name
     # Non-ASCII notes are escaped first so unicode_escape reads them as characters.
     return m, m.group(2).encode('latin-1', 'backslashreplace').decode('unicode_escape')
 
@@ -169,24 +177,32 @@ def read_plan(src):
 def main(argv):
     apply = '--apply' in argv
     src = PINE.read_text(encoding='utf-8')
-    m, old = read_plan(src)
-    new = shorten(old)
-    bad = faults(old, new)
-    for f in bad:
-        print("REFUSED  " + f)
-    if bad:
-        print("nothing written")
-        return 1
-    changed = [(i, x, y) for i, (x, y) in enumerate(zip(old.split('\n'), new.split('\n')), 1) if x != y]
-    for i, x, y in changed:
-        print("%4d  %s\n   →  %s" % (i, x, y))
-    print("\n%d of %d lines shorter, %d -> %d characters" %
-          (len(changed), old.count('\n') + 1, len(old), len(new)))
-    if apply and changed:
-        out = src[:m.start(2)] + new.replace('\n', '\\n') + src[m.end(2):]
+    edits, total = [], 0
+    for name in BOXES:
+        m, old = read_plan(src, name)
+        new = shorten(old)
+        bad = faults(old, new)
+        for f in bad:
+            print("REFUSED  %s %s" % (name, f))
+        if bad:
+            print("nothing written")
+            return 1
+        changed = [(i, x, y) for i, (x, y) in enumerate(zip(old.split('\n'), new.split('\n')), 1) if x != y]
+        print("%s:" % name)
+        for i, x, y in changed:
+            print("%4d  %s\n   →  %s" % (i, x, y))
+        print("%d of %d lines shorter, %d -> %d characters\n" %
+              (len(changed), old.count('\n') + 1, len(old), len(new)))
+        if changed:
+            edits.append((m.start(2), m.end(2), new.replace('\n', '\\n')))
+        total += len(changed)
+    if apply and total:
+        out = src
+        for a, b, txt in sorted(edits, reverse=True):   # from the end, so earlier offsets hold
+            out = out[:a] + txt + out[b:]
         PINE.write_text(out, encoding='utf-8')
         print("written to %s; run the replay, check-pine and preflight next" % PINE.name)
-    elif changed:
+    elif total:
         print("dry run: --apply to write")
     return 0
 

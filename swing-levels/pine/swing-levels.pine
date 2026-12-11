@@ -29,6 +29,12 @@
 //     This is what the TSLA swing plan means by "daily and weekly descending channel", and it is
 //     the half of a trendline that usually gets left off a chart.
 //
+//   · Fibonacci — two ladders from the chart's own swings, drawn the way a trading video of
+//     10 Dec 2026 draws them on SPY, QQQ, NVDA and TSLA: from a swing low up to the swing high that
+//     followed, 0 at the high, 1 at the low, extensions to 2 below it. The level price last closed
+//     below is the breakdown point. Like the trendlines, these are the chart's own and are never
+//     merged into a pasted list.
+//
 // A ^swing plan in the house format can be pasted as well and is drawn alongside, unchanged and
 // in its own colour, gated to 4h and up like the one in Scalp Levels. Pasted prices are never
 // clustered, ranked or merged with the computed ones — they are data, not candidates.
@@ -38,6 +44,7 @@ indicator("Swing Levels", "Swing", overlay = true, max_lines_count = 500, max_la
 const string GRP_SW = "Swing structure"
 const string GRP_LV = "Horizontal levels"
 const string GRP_TL = "Trendlines"
+const string GRP_FB = "Fibonacci"
 const string GRP_PL = "Pasted swing plan"
 const string GRP_HT = "Trade hints"
 const string GRP_DB = "Dashboard"
@@ -74,7 +81,18 @@ markBrk = input.bool(true, "Mark closes through a trendline", group = GRP_TL, to
 resCol  = input.color(#ef5350, "Resistance", group = GRP_TL, inline = "tc")
 supCol  = input.color(#26a69a, "Support", group = GRP_TL, inline = "tc")
 
+showFib   = input.bool(true, "Draw Fibonacci levels", group = GRP_FB, tooltip = "Two ladders from this chart's own swings, each drawn from a swing low up to the swing high that followed it: 0 at the high, 1 at the low, the retracements 0.236 to 0.786 between them and the extensions 1.236 to 2 below the low. That is how the trading video of 10 Dec 2026 draws them, and on that day's candles these settings rebuild his QQQ, TSLA and NVDA ladders and his large SPY one exactly. tools/fib-check.py replays it.\n\nThe nearest level above the close that price has just closed below is the breakdown point: bearish below it, and it should hold as resistance. The nearest level below is the follow-through. Turning bullish takes recapturing the lost levels in order.\n\nThese are computed, like the trendlines, so they draw beside a pasted list in their own colours and are never merged into it. The defaults are for the daily chart.")
+fibSwLen  = input.int(20, "Recent swing: low within the last N bars", minval = 5, maxval = 400, group = GRP_FB, tooltip = "The recent ladder starts at the lowest low of the last N bars that a real leg up started from, and runs to the highest high since. 20 daily bars is about a month, which on 10 Dec finds the 20 Nov low under QQQ, TSLA and NVDA, the anchor he used on all three.\n\nA bar that makes a fresh low today does not replace the swing low it just broke, because the leg up from it is not yet a leg. That keeps a broken ladder on the chart while its extensions are the targets the break is aimed at.")
+fibMajLen = input.int(100, "Major swing: high within the last N bars", minval = 20, maxval = 400, group = GRP_FB, tooltip = "The major ladder ends at the highest high of the last N bars and starts at the lowest low before it in the window: the swing low the final leg into the high started from. 100 daily bars is about five months, which on 10 Dec finds SPY's 29 Jul low under its 6 Oct high, his blue ladder.\n\nThis one setting was matched to one chart, SPY, so treat it as a starting point.")
+fibMinAtr = input.float(2.0, "A swing must span at least × ATR", minval = 0.5, step = 0.5, group = GRP_FB, tooltip = "A leg shorter than this is noise, not a swing, and draws no ladder.")
+fibConf   = input.float(0.10, "Confluence: two levels within × ATR", minval = 0, step = 0.05, group = GRP_FB, tooltip = "Where a level of one ladder sits this close to a level of the other, they draw as one line named for both. That is where he puts his weight: SPY's 702.38 against 702.72 and 708.87 against 708.95.")
+fibNear   = input.int(3, "Levels either side of price", minval = 1, maxval = 13, group = GRP_FB, tooltip = "Only the nearest levels above and below the close are drawn. Two full ladders are 26 lines.")
+fibRecent = input.int(10, "Lost within this many bars is a breakdown", minval = 1, maxval = 100, group = GRP_FB, tooltip = "The nearest level above the close is called the breakdown point when price closed at or above it within this many bars. Lost longer ago than that it is just resistance.")
+fibMajCol = input.color(#5b8def, "Major", group = GRP_FB, inline = "fc")
+fibSwCol  = input.color(#8bc34a, "Recent", group = GRP_FB, inline = "fc")
+
 planText  = input.text_area("(The ^TSLA swing plan of Mon 30 Nov was retired from this box on 6 Dec, replaced by the\n Wicked Stocks framework below. Its 20 prices are archived whole in\n docs/tsla_swing_plan_retired_dec06.txt. Scalp Levels dropped its copy the same day.)\n(The 4 Dec calls & bias, 428.79 & 352.71 were retired on 11 Dec, played out or replaced by\n the 11 Dec commentary. All 8 lines are archived whole in docs/tsla_plan_retired_dec11.txt.\n Its note on 498.83 still names 428.79, as the report wrote it.)\n\n(Wicked Stocks support & resistance for TSLA, Fri 4 Dec 2026, entered exactly as published.\n The same 19 prices appear on the wkly chart & on the daily chart.)\nTSLA:\n453.40 *  session containment\n445.27 *  minor\n440.22 *  minor\n435.52 *  minor\n432.42 *  (1% above 428.14)\n428.14 ****  multi-week contain\n417.83 ****  multi-week contain\n410.65 *  minor\n407.46 *  minor\n404.11 *  intra-day containment\n397.45 *  minor\n394.22 *  minor\n388.02 *  session containment\n377.58 *  minor\n372.50 *  minor\n368.27 *  intra-day containment\n359.86 *  minor\n354.02 *  minor\n350.13 ***  wkly containment  DP\n\n(Named in the Mon report but not on the panel above. No star rating was given for any of\n these, so none is invented. They carry a dash marker, meaning unrated, & draw at base weight.)\nTSLA:\n557.42 -  6 yr long term rising channel top\n498.83 -  Expected within 2–3 mo if we hold > 428.79\n270.88 -  Descending channel bottom\n231.16 -  Converging next spring, end of Q1 into early Q2\n\n(On the daily chart 428.14, 388.02 & 350.13 are arrows pointing at channel lines rather than\n horizontals, so those three advance as the channels do & the printed number is today's value.\n 417.83 is a true horizontal.)\n\n(Wicked Stocks TSLA commentary, Fri 11 Dec 2026 premarket, entered as spoken. The gap down\n followed the weekend news of no SpaceX merger any time soon. Prices spoken run together are\n written w/ their decimal, 43316 as 433.16 & 27088 as 270.88. 417.83, 270.88 & 231.16 are\n already listed above, so what this report says of them is in the calls & the bias. The two\n triggers draw their own lines, so they are not listed again as levels.)\nTSLA:\n433.16 -  Channel top. Top of the 417.83–433.16 resistance range, where it can top out again through Jan & fall away\n398.12 -  In reach by the end of next week after a daily ▲ 362.45\n378.12 -  Likely Mon–Tue after a daily ▲ 362.45\n348.23 -  5/8 downside Fibonacci\n344.84 -  The same two thirds speed line on the daily chart\n321.46 -  Likely by the end of next week after a daily ▼ 344.31\n297.83 -  The Jul low, within 2–3 wk after a daily ▼ 344.31\n\n(The Jul low on the candles is 297.38 on 29 Jul, close 298.32. 297.83 is kept as spoken.\n Both calls were for the close of Fri 11 Dec. That close was 349.17 & fired neither, the day\n trading 343.60–352.95. 362.45 is the 10 Dec high.)\n(The commentary's own if-then calls. Trigger first, then what it expects.)\n(An @ tag after the target is the time the call gives itself, counted from the close that fires it.\n For example a 1-2d tag is 1–2 d, 1w within a week, 2-3m 2–3 mo, & a date\n such as 2027-01-31 means by that date. Calls that name no time carry no tag.)\nTSLA:\nbias Sitting just above support. 344.31–348.23 can contain selling through Dec into Jan & a round back ↑ 417.83–433.16 remains realistic. Long for 3–5 wk swing traders while closes hold > 344.31. Daily ▲ 362.45 is a momentum reversal, daily ▼ 344.31 a go short strategy into later Jan\n> 362.45 => 378.12 @2026-12-15  Close above today, Fri 11 Dec, is a milestone & a momentum reversal. 378.12 Mon–Tue, likely Mon\n> 362.45 => 398.12 @2026-12-18  398.12 in reach by the end of next week. Buy on strength w/ ▲ 362.45, follow through buying into next week\n> 362.45 => 417.83 @2w  With present volatility, ↑ 417.83 over the next couple of weeks, the long term channel bottom\n> 362.45 => 433.16 @2w  And on ↑ 433.16, the channel top, where it can top out again through Jan & fall away\n< 344.31 => 321.46 @2026-12-18  Close below today, Fri 11 Dec, under the wkly rising two thirds speed line, 344.84 on the daily. 321.46 likely by the end of next week\n< 344.31 => 297.83 @2-3w  The Jul low within 2–3 wk\n< 344.31 => 270.88 @2027-02-28  Within 1–2 mo, by the end of Feb at the latest, then into the 260s. Part of a range ↓ 231.16 that may contain selling through all of 2027. A go short strategy through Dec into later Jan\n\n(Wicked Market Leaders MSFT wkly, from the Mon report, entered 6 Dec 2026. No star rated\n panel was published w/ this one, so every level carries a dash, meaning unrated, & draws at base weight.)\nMSFT:\n536.96 -  Structure the sell signal came below a month ago. The upper zone, 530s\n495.90 -  High of the low. An important upward pivot into later Dec\n451.13 -  Former channel top, sitting right on top of 448.98\n448.98 -  Rising channel bottom. Last week met the objective here\n428.40 -  5/8 downside pivot from the Jun low against the more recent Nov high\n398.01 -  Pivot area. Not significant support, more a target w/ present volatility\n350.55 -  Horizontal channel bottom that could contain selling through all of 2027\n349.67 -  Horizontal off the 2021 high. Drawn on the chart, not discussed in the report\n344.79 -  Horizontal at the 2025 low. Drawn on the chart, not discussed in the report\n\n(MSFT if-then calls, in the report's words. Three share the 448.98 trigger on different horizons,\n so they draw as one line listing all three targets.)\nMSFT:\nbias Bottom picking territory. 448.98–451.13 is a significant pivot into Q1, poised for recovery unless we ▼ 448.98.\n< 448.98 => 428.40  Close Mon < 448.98 & 428.40 is in reach, the 5/8 downside pivot\n< 448.98 => 398.01 @1-3w  Close the week < 448.98 & 398.01 follows, 1–3 wk\n< 448.98 => 350.55  Close the week below & price erodes into the lower 350s, where a buy presents\n> 495.90 => 536.96 @1-5w  Close the week > 495.90 for a good Dec low, then the 530s & into the 550s within 1–3 wk, five at most. 536.96 is the only number given in that zone\n(META wkly, entered 6 Dec 2026 from the chart & the commentary read over it. No star rated\n panel came w/ it, so every level carries a dash, meaning unrated, & draws at base weight.)\nMETA:\n679.60 -  Holding below keeps a lid on buying. A close above is a good low, at least for Dec\n640.70 -  ▲ this week & 679.60 is likely next week\n543.58 -  Long-term rising channel bottom, support in play by the end of Dec, Jan anyway\n509.77 -  Falling lower line of the congestion. A close below means erosion into 358–384\n384.33 -  Horizontal off the 2021 high\n358.61 -  5/8 of 22-25, as printed on the chart\n327 -  Lower zone of long-term support where the market can be bought long term. Significant enough to absorb selling on an annual basis\n\n(543.58 & 509.77 are arrows pointing at sloped lines, not horizontals, so both move w/ their\n lines & the printed number is today's value. 679.60, 640.70, 384.33 & 358.61 are horizontals.\n The commentary also names 327 as long term support. It is not printed on the chart, & it is\n entered as spoken, a whole number w/ no decimals given.)\n\n(META if-then calls, in the commentary's words. Two share the 509.77 trigger, so they draw as one\n line listing both targets. The call > 679.60 names a zone, not a price, so its target is\n entered as the words 780s-810s rather than a number picked from inside it.)\nMETA:\nbias Congestive, two-sided. Holding < 679.60 keeps a lid on buying, & the 509.77–543.58 long-term channel support remains in play by the end of Dec, end of Jan anyway.\n< 509.77 => 384.33  Close below & price erodes into 358–384. Not this week, & it may not happen at all\n< 509.77 => 358.61  Close below & price erodes into 358–384, the 5/8 level at the bottom of it\n> 640.70 => 679.60 @1w  ▲ this week & 679.60 is likely next week, where it can tap out into later Dec & fall away\n> 679.60 => 780s-810s  ▲ this week for a good low, at least for Dec. Old structure in the 780s to 810s is the expectation. Chances called slim, objective not yet mapped\n(MU wkly, entered 6 Dec 2026 from the chart & the commentary read over it. No star rated\n panel came w/ it, so every level carries a dash, meaning unrated, & draws at base weight.)\nMU:\n1255.00 -  The 2026 high. Drawn on the chart, not discussed in the commentary\n996.38 -  Descending channel top. Expected within 1–2 mo of the channel support test\n786.26 -  In reach this week. A wkly close above brings 996.38 within 2–3 wk\n727.08 -  Last week's close, above the high of the low & the channel top by a hair. Mon could go either way\n725 -  Channel top as recalled from memory, 725 & change, so not an exact price. Last week closed above it by a hair\n720.69 -  High of the low. Settled above it last week by a narrow margin, at 727.08\n691.75 -  Short-term descending channel top. A wkly close back below means a 538.38 retest\n538.38 -  Channel bottom, tested 2 wk ago. Base of support for mthly & quarterly selling\n311.49 -  Horizontal from the low before the 2026 run-up. Target of wkly ▼ 538.38\n\n(996.38, 691.75 & 538.38 sit on sloped channel lines, so they move w/ their lines & the\n printed number is this week's value. 1255.00 & 311.49 are horizontals. 786.26, 727.08, 725\n & 720.69 are spoken, not on this chart. 727.08 is last week's close. 725 is the channel top\n as recalled from memory, 725 & change, so the true number sits a little above that line. The\n yellow box reading 487.89 is the charting tool's cursor readout, not a published level & not\n in the commentary, so it is not entered.)\n\n(MU if-then calls, in the commentary's words. The first is the ▲ the high of the low\n that already happened last week, by a hair. The commentary adds that it counts for more if\n Mon opens > 720.69 or 691.75, which an open-based trigger would need & this one is not.)\nMU:\nbias Tested channel support at 538.38 2 wk ago & should ↑ 996.38 over the next month or two. Settled above the short-term channel top by a hair, so Mon could go either way, w/ the benefit of the doubt to the upside.\n> 720.69 => 786.26 @1w  Settled above last week by a narrow margin, at 727.08. In reach especially if Mon opens > 720.69 or 691.75, w/ the week spent inside 691.75–786.26\n> 786.26 => 996.38 @2-3w  Close this week > 786.26 & 996.38 is likely within 2–3 wk, by the end of Dec\n< 691.75 => 538.38  Close the week back < 691.75 & 538.38 is anticipated again as a retest\n< 538.38 => 311.49 @3-5w  Close any week < 538.38 for a 3–5 wk sell signal ↓ 311.49\n(SpaceX wkly, ticker SPCX, entered 6 Dec 2026 from the chart & the commentary read over it. The\n commentary then moves to a second chart that was not shared, & its numbers are entered as spoken.\n No star rated panel came w/ either, so every level carries a dash, meaning unrated.)\nSPCX:\n225.64 -  The ATH, in Jun. Drawn on the chart, not discussed in the commentary\n185.00 -  Close of the week that made the 225.64 high. Drawn on the chart, not discussed in the commentary\n180.97 -  The low 180s. Expected by the end of Jan or sooner after ▲ 141.87\n165.15 -  Rising channel bottom, the formation the sell signal came below the week of Oct 26. Could contain wkly buying pressures\n149.83 -  The descending channel top as spoken the second time. The first time it was 139.83\n141.87 -  High of the low. A close above is a good low for Dec. Go long, stay long through Dec\n139.83 -  Descending channel top, coming down. With 141.87 a zone to respect for containing wkly buying pressures\n104.83 -  The Aug low, the all-time low of the short-lived stock. The objective, & the top of 98.11–104.83\n98.11 -  Bottom of 98.11–104.83, the 3–5 wk target\n\n(225.64, 185.00, 165.15 & 104.83 are printed on the wkly chart. 165.15 is an arrow at the lower\n line of the rising channel, so it moves w/ that line, & 225.64 & 104.83 are horizontals. The\n other five are spoken over the second chart. The commentary gives the descending channel top twice,\n as 139.83 & later as 149.83. The first fits the upper 130s, low 140s zone & the words of course\n above for a close over 141.87, so 149.83 looks like a slip of the tongue, but both are entered as said.\n In the candle data 141.87 is the high of the week of 23 Nov, 185.00 the close of the week of 15 Jun\n & 104.83 the low of 3 Aug. The H, L & delta readout at the top left of the chart is the charting\n tool's data box for the last bar, not a level, so none of it is entered.)\n\n(SpaceX if-then calls, in the commentary's words. The sell signal < 165.15 triggered the week\n of Oct 26. Two calls share the 139.83 trigger, so they draw as one line naming both ends of\n the 98.11–104.83 target area.)\nSPCX:\nbias Sell signal since the week of Oct 26 < 165.15. 139.83–141.87 can contain wkly buying, so sell the upper 130s, low 140s for the upper 90s, low 100s within 3–5 wk. Out or short until ▲ 141.87, then go long & stay long through Dec.\n< 165.15 => 104.83  Sell signal the week of Oct 26 below this formation. The 104.83 Aug low, the all-time low, can still be seen as an objective\n< 139.83 => 104.83 @3-5w  Below the zone, a fall into 98.11–104.83 over the next 3–5 wk\n< 139.83 => 98.11 @3-5w  Below the zone, a fall into 98.11–104.83. Sell the upper 130s, low 140s for the upper 90s, low 100s\n> 141.87 => 180.97 @2027-01-31  ▲ 141.87, above the descending channel top too, for a good Dec low. Low 180s, 180.97, by the end of Jan or sooner. Go long, stay long through Dec\n\n(Alphabet wkly, ticker GOOGL, entered 6 Dec 2026 from two wkly charts & the commentary read\n over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nGOOGL:\n363.23 -  Steep rising line, broken in Oct. Drawn on the chart, not discussed in the commentary\n335.55 -  Descending channel top. A significant pivot into later Q1. A wkly settlement above is a significant buy signal\n295.14 -  Former channel bottom that held last week's highs. Near-term resistance to sell while price cannot close above it\n252.48 -  Former three-year rising channel top. Can absorb selling through Dec & Q1, a level to buy aggressively. Could be a long-term low\n181.70 -  Simple three-year long-term trend line, the lower 180s. May contain quarterly selling pressures when tested\n\n(295.14, 252.48, 363.23 & 181.70 are arrows at sloped lines, so each moves w/ its line & the\n printed number is this week's value. The first chart also draws 252.48 as a horizontal, half hidden\n by a yellow box that is the charting tool's channel readout, not a level. 335.55 is spoken & is on\n neither chart. Two numbers come through garbled in the transcript, an early one read as 1 to be 248,\n most likely 252.48, & 3355, said twice for 335.55, which is also said in full. Neither adds a level.\n The commentary's lower 180s is the trend line the second chart prints as 181.70.)\n\n(GOOGL if-then calls, in the commentary's words. 295.14 carries a call each way. The call > 335.55\n names a zone, the 450s, rather than a price, so its target is entered as those words.)\nGOOGL:\nbias Sell signal since the week of Oct 19. Two-sided for the rest of Dec between 252.48 support, which can be bought aggressively, & 295.14 near-term resistance. Two places to buy, bottom-picking 252.48 or wkly ▲ 335.55.\n< 295.14 => 252.48 @2-5w  Unable to close above, sell 295.14 & anticipate 252.48. A 2–3, 3–5 wk swing trade\n> 295.14 => 335.55 @2-3w  Close above for a good low for Dec, then 335.55 within 2–3 wk\n< 252.48 => 181.70 @2-3m  Close below & another 2–3 mo of bearish continuation into the lower 180s, the three-year trend line\n> 335.55 => 450s @2-5m  Wkly ▲ the descending channel top is a significant buy signal. The rising channel top in the 450s & climbing, 2–3, 3–5 mo out\n\n(Amazon wkly, ticker AMZN, entered 6 Dec 2026 from two wkly charts & the commentary read over\n them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nAMZN:\n308.41 -  Four-year channel top, the low 300 region. Where Amazon could top out through Q1 & into later 2027\n307.04 -  Channel top as drawn on the second chart. Drawn on the chart, not discussed in the commentary\n281.94 -  Top of the mid 270s to low 280s near-term resistance. Can absorb buying into Jan\n274.48 -  The high settlement price, the ATH on the wkly chart. Named in the commentary w/o a number\n238.79 -  A wkly close below means longer-term support in 198.29–211.84. Until then, stay long\n211.84 -  Top of the four-year channel support band. Can contain selling through all of 2027\n198.29 -  Bottom of the four-year channel support band. The four-year bull trend holds above it\n\n(308.41, 307.04, 281.94, 211.84 & 198.29 are arrows at sloped lines, so each moves w/ its line\n & the printed number is this week's value. 238.79 is a horizontal on the first chart & an arrow\n at a rising line on the second. 274.48 is a horizontal, & the candle data agrees it is the highest\n wkly close, the week of 3 Aug. Two numbers come through garbled in the transcript, 1184 for 211.84\n & 30841 for 308.41, & both are printed on the charts. The readout box at the top left of every\n chart here is the charting tool's data for the last bar, not a level, so none of it is entered.)\n\n(AMZN if-then calls, in the commentary's words. Two share the 238.79 trigger, so they draw as one line\n naming both ends of the four-year support band.)\nAMZN:\nbias Tested the channel bottom ~2 wk ago. Stay long as a 3–5 mo holder into the low 300s unless wkly ▼ 238.79. The mid 270s to low 280s, w/ the ATH wkly settlement & 281.94, is near-term resistance that can absorb buying into Jan. Could trade inside the low 300s to low 200s through 2027 & then some.\n< 238.79 => 211.84  ▼ this week for longer-term support in 198.29–211.84, the four-year channel band\n< 238.79 => 198.29  ▼ this week & the four-year band ↓ 198.29 can contain selling through all of 2027\n> 281.94 => 308.41 @3-5w  Close above at the end of this week, not likely, for a 3–5 wk signal to 308.41, the low 300 region\n\n(Taiwan Semiconductor wkly, ticker TSM, entered 6 Dec 2026 from two wkly charts & the commentary\n read over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nTSM:\n456.96 -  Descending channel top. The objective of a close this week > 385.46, 1–2 mo or sooner. Can absorb buying on a mthly basis\n385.46 -  High of the low. With 384.22, sellable resistance that was almost tested last week. A close this week above is a nice buy signal\n384.22 -  Channel bottom. With 385.46, sellable resistance, the area below which 318.48 & 290.82 are in play\n318.48 -  The low settlement price from 3 wk ago. In play over the next week or two < 384.22–385.46\n290.82 -  Former three-year channel top. An objective over the next 3–5 wk, by the end of Jan at the latest. Can absorb selling through Q1, & price can round up nicely from there\n191.44 -  Long-term channel bottom. Drawn on the chart, not discussed in the commentary\n\n(On these charts 456.96, 384.22, 290.82 & 191.44 are arrows at sloped lines, so each moves w/ its line\n & the printed number is this week's value. 385.46 & 318.48 are horizontals. The transcript reads the\n first two numbers as 3D422 & 3D546, & the charts print them as 384.22 & 385.46. The yellow box\n reading 384.24 on the first chart is the charting tool's channel readout, & the box at the top left\n of both charts is its data for the last bar, so neither is a level. There is no TSM candle file here\n to check the prices against.)\n\n(TSM if-then calls, in the commentary's words. Two share the 384.22 trigger, the zone below which both\n targets are in play, so they draw as one line naming both, each w/ its own time.)\nTSM:\nbias Sellable resistance at the 384.22 channel bottom to the 385.46 high of the low, almost tested last week. Below it 318.48 is in play over the next week or two & 290.82 over 3–5 wk, by the end of Jan at the latest. A close this week > 385.46 is a nice buy signal for 456.96 within 1–2 mo or sooner.\n< 384.22 => 318.48 @1-2w  Below the 384.22–385.46 sellable resistance, 318.48, the low settlement price from 3 wk ago, is in play over the next week or two\n< 384.22 => 290.82 @3-5w  Over the next 3–5 wk, by the end of Jan at the latest, 290.82 remains an objective\n> 385.46 => 456.96 @1-2m  Close this week above for a nice buy signal. 3–5 wk, perhaps spilling into Jan w/ volatility. Call it 1–2 mo or sooner. Settled above it would mark a significant rally into later Q1\n\n(Palantir wkly, ticker PLTR, entered 6 Dec 2026 from two wkly charts & the commentary read over\n them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nPLTR:\n209.58 -  The high settlement price on the wkly chart, as spoken. May contain mthly buying pressures. Top of 207.52–209.58\n207.52 -  Bottom of 207.52–209.58, expected by the end of Dec or sooner after a close this week > 184.45\n184.45 -  Low of the high. Price held below it the last few weeks. A close this week above → 207.52–209.58\n167.13 -  High of the low. Price held above it the last few weeks & could keep trading between here & 184.45\n147.94 -  The structure. A close above a few months ago was a buy signal, the close below three weeks ago its rejection, & the close back above ~2 wk ago the rejection of a rejection\n128.87 -  Top of 126.23–128.87, the mid to upper 120s. A 2–3 wk target after ▼ 147.94\n126.23 -  Bottom of 126.23–128.87, the mid to upper 120s\n109.02 -  Rising channel bottom. Likely within ~2 mo of ▼ 147.94\n66.12 -  Top of 63.40–66.12. Drawn on the chart, not discussed in the commentary\n63.40 -  Bottom of 63.40–66.12. Drawn on the chart, not discussed in the commentary\n\n(On the first chart 147.94 is an arrow at the descending channel top & on the second a horizontal. The\n arrow at 109.02 points at the rising channel bottom, so it moves w/ that line & the printed number\n is this week's value. The rest are horizontals. In the candle data 209.58 is the high of the week of the\n fifth of Oct, not a close, & the highest wkly close is 209.05, so the high settlement price is\n entered as spoken. The 207.52 high is the week of 3 Nov 2025, 184.45 the low of the week of 12 Oct,\n & 167.13 the high of the week of 16 Nov. The 126.23 low is in Feb & the 128.87 high in Jun,\n & the 63.40 & 66.12 lows are Jan & Apr 2025. The commentary's mid to upper 120s is the area\n the second chart prints as 126.23–128.87. The box at the top left of both charts is the tool's data\n for the last bar.)\n\n(The commentary once says 109.02 is likely within ~2 mo of ▼ 127.94. That\n number is on neither chart, 147.94 is said everywhere else, & the same sentence sets up both targets\n from the ▼ 147.94, so 127.94 is read as a slip & the call sits on 147.94. Changed on 6 Dec\n on request. The level was entered first as said & is no longer drawn.)\n\n(PLTR if-then calls, in the commentary's words. Three share the 184.45 trigger & three the close below\n the 147.94 structure, each drawing as one line naming every target. The low 200s is a zone in words\n & is entered as those words.)\nPLTR:\nbias Held inside 167.13–184.45 over the last few weeks & could keep trading inside it. Closed back > 147.94 ~2 wk ago, the rejection of a rejection, so a push into the low 200s over the next month or two. A floor of support here, & ▼ 147.94 is not seen as a likelihood.\n> 147.94 => low-200s @1-2m  Having closed back > 147.94, price can push back into the low 200s over the next month or two\n> 184.45 => 207.52 @2026-12-31  Close this week > 184.45 & 207.52–209.58 is anticipated by the end of Dec or sooner\n> 184.45 => 209.58 @2026-12-31  The top of that area, the high settlement price on the wkly chart, which may contain mthly buying pressures\n> 184.45 => low-200s @2-3w  The low 200 target that comes w/ the ▲ 147.94, within 2–3 wk of closing this week > 184.45\n< 147.94 => 128.87 @2-3w  Close below & the mid to upper 120s is a 2–3 wk target. Not seen as a likelihood\n< 147.94 => 126.23 @2-3w  The bottom of the mid to upper 120s area\n< 147.94 => 109.02 @2m  Ultimately 109.02 is likely within ~2 mo of ▼ 147.94. Said here as 127.94, read as a slip\n\n(Intel mthly & wkly, ticker INTC, entered 6 Dec 2026 from the two charts & the commentary read\n over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nINTC:\n139.57 -  A-B+A, the 26 yr wave count. Drawn on both charts, not discussed in the commentary\n104.37 -  Descending channel top. The realistic 2–3 mo target of ▲ 60.90, where price could tap out on a mthly basis & fall away again\n84.75 -  The 3/8 upside Fibonacci. 2–3 mo or sooner after ▲ 60.90, 3–5 wk only w/ an expansion of volatility\n71.69 -  Long-term rising channel top on the mthly chart. Drawn on the chart. The spoken channel top at 1690, the aggressive up pivot through Dec & well into Jan, is this or 60.90\n60.90 -  Channel top. A close above is the go-long strategy into the first quarter. Holding below keeps 41.76 in reach\n58.18 -  Former channel bottom, spoken as 5818. Pushed through last week w/o a close above it. On neither chart\n41.76 -  Former channel top on the mthly chart. In reach while holding < 60.90. Can contain selling through all of 2027 perhaps\n\n(On the wkly chart 104.37 is an arrow at the descending channel top & 60.90 an arrow at the upper line\n of the newer inner channel. The 139.57 & 84.75 levels are horizontals, & 84.75 is printed as the 3/8\n Fibonacci. On the mthly chart 71.69 is an arrow at the long-term rising channel top & 41.76 an arrow\n at the former descending channel top, so the sloped ones move w/ their lines & the printed number is\n this week or this month's value. The transcript garbles several numbers. Its 847838 is the chart's 84.75\n & 3/8, & its 10437 & 4176 are 104.37 & 41.76. Its channel top at 1690 could be the mthly 71.69\n or the wkly 60.90, both of which are entered. Its 5818 is entered as 58.18, a former channel bottom\n pushed through last week w/o a close above it. That number is on neither chart, & in the candle\n data last week closed at 58.51, above it, so the line or the number may be off. The box at the top left\n of both charts is the tool's data for the last bar.)\n\n(INTC if-then calls, in the commentary's words. Two share the ▲ 60.90 & give the same two to\n three months, so they draw as one line naming both with the time once.)\nINTC:\nbias Pushed through the former channel bottom last week w/o closing above it. A channel top is the aggressive up pivot through Dec & well into Jan w/ reduced volatility. ▲ 60.90 is the go-long strategy into the first quarter, for 84.75 & 104.37 in 2–3 mo or sooner. Until then, holding < 60.90 keeps 41.76 in reach.\n> 60.90 => 84.75 @2-3m  ▲ 60.90, the go-long strategy into the first quarter. 3–5 wk would require an expansion of volatility, so call it 2–3 mo or sooner. The 3/8 upside Fibonacci\n> 60.90 => 104.37 @2-3m  The realistic 2–3 mo target, where price could tap out on a mthly basis & fall away again\n< 60.90 => 41.76  Until then, holding < 60.90 keeps the former channel top at 41.76 in reach. It can contain selling through all of 2027 perhaps\n\n(Broadcom wkly, ticker AVGO, entered 6 Dec 2026 from two wkly charts & the commentary read over\n them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)\nAVGO:\n404.37 -  Rising channel bottom, closed below in mid-Sep. With 394.16, the area ▲ 357.50 reaches within a week, two at the most\n394.16 -  Newly formed descending channel top. If tested in the coming weeks can absorb buying well into the first quarter, & price can fall away again\n357.50 -  Wkly resistance that can be sold. Holding below underscores 251.88 in reach, w/ a fall back through the rest of Dec\n289.96 -  The low area, tested quite a bit over the last month & a half. A close below → 234.11 within 2–3 wk\n251.88 -  Top of 234.11–251.88. In reach over the coming month or two. A zone to buy, covering shorts, & to go long well into the first quarter\n234.11 -  Descending four-month channel bottom. The objective of ▼ 289.96, within 2–3 wk\n\n(On the first chart 404.37 is an arrow at the rising channel bottom, 234.11 an arrow at the descending\n four-month channel bottom, & 289.96 & 251.88 are horizontals. On the second, 394.16 is an arrow at\n the descending channel top & 357.50 an arrow at the newer descending line inside it, so the sloped\n ones move w/ their lines & the printed number is this week's value. In the candle data 289.96 is\n the low of the week of 30 Mar & 251.88 the high of the week of 16 Dec 2024. The transcript garbles\n the prices w/o decimals & says 29.96 once for 289.96. Its 394.404 area is the 394.16–404.37\n area. The box at the top left of both charts is the tool's data for the last bar.)\n\n(AVGO if-then calls, in the commentary's words. The commentary ties 251.88 to the settlement below the\n channel bottom months ago, underscored by a hold < 357.50, so the call sits on 357.50, the level it\n says to sell. ▲ 357.50 → both ends of 394.16–404.37, & a close below\n the 289.96 low area to 234.11.)\nAVGO:\nbias Closed below the channel bottom, now 404.37, in mid-Sep, & that settlement still keeps 251.88 in reach over the coming month or two. The 357.50 wkly resistance can be sold, w/ a fall back through the rest of Dec. 234.11–251.88 can be bought, covering shorts, & is an area to go long well into the first quarter.\n< 357.50 => 251.88 @1-2m  The ▼ the channel bottom a few months ago still keeps 251.88 in reach over the coming month or two, underscored by a hold < 357.50\n> 357.50 => 394.16 @2w  ▲ 357.50 for the significant 394.16–404.37, likely within another week, two at the most, where price can top out well into Q1\n> 357.50 => 404.37 @2w  The top of that area, the channel bottom closed below in mid-Sep\n< 289.96 => 234.11 @2-3w  ▼ the low area, tested quite a bit over the last month & a half, & finally anticipate the descending four-month channel bottom at 234.11 within 2–3 wk\n\n(AMD wkly, entered 6 Dec 2026 from three wkly charts & the commentary read over them. No star\n rated panel came w/ them, so every level carries a dash, meaning unrated.)\nAMD:\n633.46 -  Descending channel top. With 606.00, an area that may contain buying through Jan before a fall away. A close above over the next month or so would be significantly bullish for Q1, not expected w/o ▲ 514.29\n606.00 -  Low of the high. The low 600s, expected within ~3–5 wk of a close this week > 514.29\n514.29 -  The formation to test over the next week or two, which may contain Dec highs. A close this week above → the low 600s\n382.61 -  Rising channel bottom, tested ~2 wk ago. Defines the bullish trend & the HH/HL framework. Investment grade support that can be bought through Q1\n267.07 -  The area ▼ 382.61 erodes to within 3–5 wk. May contain mthly selling pressures\n\n(On the first & third charts 514.29 is an arrow at the middle line of the rising channel & 382.61 an\n arrow at its bottom, so both move w/ their lines & the printed number is this week's value. On the\n second, 633.46 is an arrow at the descending channel top & 606.00 & 514.29 are horizontals. A yellow\n box, the charting tool's channel readout, half hides the 267.07 horizontal on the first chart, and\n another reading 304.92 sits on the third. The box at the top left of every chart is the tool's data\n for the last bar. In the candle data 606.00 is the low of the week of 5 Oct, the week of the high, and\n the 267.07 horizontal sits 1¢ under the high of the week of 27 Oct 2025, which reads 267.08 there.\n The transcript garbles 382.61 several ways, as 38261, 3D 261, 3261 & 38.261, & the charts print it,\n along w/ 514.29 & 633.46.)\n\n(AMD if-then calls, in the commentary's words. 382.61 carries a call each way. The ▲ 514.29\n names the low 600s & the area ↑ 633.46 channel top, so it draws as one line naming both.)\nAMD:\nbias Tested the channel bottom ~2 wk ago. The 382.61 channel bottom defines the trend, which remains bullish, w/ the HH/HL framework intact above it, & can be bought through Q1. 514.29 should be tested over the next week or two & may contain Dec highs, w/ trade inside this band possible for 3–5 wk or ~2 mo. ▼ 382.61 ends the longer-term trend strategy into later 2027.\n> 382.61 => 514.29 @1-2w  Holding > 382.61, the bullish trend, 514.29 should be tested over the next week or two, where Dec highs may be contained\n> 514.29 => 606.00 @3-5w  ▲ the 514.29 formation this week & the low 600s are expected within ~3–5 wk\n> 514.29 => 633.46 @3-5w  The top of that area, the descending channel top, which may contain buying through Jan before a fall away\n< 382.61 => 267.07 @3-5w  ▼ 382.61 for more price erosion within 3–5 wk to the 267.07 area, which may contain mthly selling pressures. Off the longer-term trend strategy\n\nSNDK:\n126.99 -  Close of 29 Jul, a day on 1.9× the 50-day avg volume. Top of the thin volume pocket 121–127\n121.02 -  High of 5 Nov, the gap down on the heaviest volume since Feb, 3.3× avg. Bottom of the thin pocket above\n110.28 -  The closes of 9 & 13 Nov, 110.81 & 110.63, on a volume shelf\n106.48 -  From the volume, added 8 Dec. High of 4 Dec, where the break above the pivot zone stopped, on 1.7× avg volume\n101.04 -  Closes of 16 Nov & 3 Dec, 101.14 & 101.12. Top of the pivot zone, the most traded price since Oct\n100.44 -  Low of 5 Nov, 100.50 on the candles, the heavy volume day. Inside the pivot zone\n99.25 -  Bottom of the pivot zone. High of 23 Nov, 99.07\n91.10 -  Inside the 88–94 volume shelf, the second most traded since Oct. Close of 7 Dec, 90.83\n88.22 -  Support on closes. The lows of 88.28 on 7 Dec, 86.01 on 8 Dec & 87.79 on 9 Dec all closed back above it\n78.25 -  From the volume, added 8 Dec. The most traded price of the last 12 mo, inside the 72–81 Feb base. Also the low of 20 Nov\n67.02 -  From the volume, added 8 Dec. Low of 25 Nov, the low of the decline, on top of the 30 Jan low of 66.62 made on the heaviest volume of the year, 3.1× avg\n\n(Levels from the daily chart of 4 Dec 2026, as given, all unrated, except 106.48, 78.25 & 67.02,\n which were read off the volume & added on 8 Dec on request, & say so. Checked against the daily\n candles & their volume on 8 Dec. 126.99 is the exact close of 29 Jul, & 121.02 & 100.44 the\n high & low of 5 Nov to within 6¢, both days volume spikes. Since 1 Oct the most traded\n price is 100–101, the 99.25–101.04 zone, the next most 88–94, & 121–127 is nearly\n empty, so a move into it tends to run through it. < 88 the most traded prices of the year are\n the Feb base, 72–81.)\n\n(SNDK if-then calls. Not from a commentary. Claude drew them on 8 Dec from these levels, the candles\n & the volume, on daily closes, & they carry no time. The ▲ 101.04 fired on 3 Dec and\n the ▼ 99.25 on 7 Dec.)\nSNDK:\nbias Back under the 99.25–101.04 pivot zone, the most traded prices since Oct, after the 3 & 4 Dec break above it failed at 106.48 on 7 Dec. 88.22 held on closes after lows of 86.01 on 8 Dec & 87.79 on 9 Dec. Daily ▲ 101.04 turns it up, one < 88.22 → 78.25, the most traded price of the year.\n> 101.04 => 110.28  ▲ the pivot zone & the first target is the 110.28 volume shelf, past 106.48, where the 4 Dec break stopped\n> 110.28 => 121.02  Through the shelf, the high of the 5 Nov gap down is next\n> 121.02 => 126.99  > 121.02 there is almost no volume ↑ 127, so the 29 Jul close is the next stop\n< 99.25 => 88.22  ▼ the pivot zone & 88.22 is next. Fired 7 Dec & reached 8 Dec, at a low of 86.01\n< 88.22 => 78.25  ▼ 88.22 & the next heavy volume is the Feb base, 72–81, w/ the point of control of the year at 78.25\n< 78.25 => 67.02  ▼ the point of control & the 67.02 low of 25 Nov is next, on the 30 Jan low of 66.62\n\nAKAM:\n147.71 -  Third target. Close of 8 May, the earnings gap, on 5.5× a normal day's volume. Wkly closes held 147–151 for 5 wk\n131.08 -  Second target. High of 10 Jul, the summer high. Above it almost nothing traded ↑ the May highs\n128.46 -  High of 25 Sep, the heaviest volume day of the year at 8× normal. It opened 125.23 & closed 113.94. Top of the summer range\n124.97 -  First target, from the plan. Just under the 125–128.46 summer ceiling. Take half off & move ✕ to the entry\n113.61 -  Entry, from the plan. The 8 Dec close was 113.62, on the 113.94 close of 25 Sep, whose sellers sit overhead\n108.84 -  Better entry. Low of 8 Dec & of 26 Jun to the cent, inside 104–110.66, the most traded since Sep\n104.07 -  Low of 25 Aug. Bottom of that volume band, where the volume profile puts ✕, at 103.95\n102.25 -  ✕, from the plan. Under the volume band & above the 100.77 low of 8 Sep\n100.77 -  Low of 8 Sep, the summer range low. Below it volume is light ↓ 82–93\n93.53 -  Close of 23 Oct, also that week's close. Top of 82–93, the heaviest since Sep\n\n(AKAM levels of 8 Dec 2026. The entry 113.61, ✕ 102.25 & the first target 124.97 are from\n the trade plan the user sent, entered as given. Its other targets were 136.33 & 147.69. Asked for\n targets that fit the chart, Claude put the 131.08 Jul high in place of 136.33, which is no level on\n it, & 147.71, the 8 May close, in place of 147.69, 2¢ under it. Every other price is a print\n on the daily candles, checked against them & their volume as fetched from Yahoo on 8 Dec, since\n AKAM has no bar file. Normal volume is the median day of the year. Since Sep the most traded\n prices are 104–110.66 & 82–93, & 118–128 is nearly empty.)\n\n(AKAM if-then calls. Not from a commentary. Claude drew them on 8 Dec from the plan, the candles and\n the volume, on daily closes, & they carry no time. The entry call fired on the 8 Dec close.)\nAKAM:\nbias Up 47% from the 77.37 low of 5 Nov & 21% in 6 sessions, RSI 71, closing on the 113.94 close of 25 Sep, the heaviest volume day of the year, w/ its sellers overhead to 128.46. A pullback to 108.84 buys the same targets on a 6% ✕ instead of 10. Daily ▼ 102.25 ends it.\n> 113.61 => 124.97  The entry. Daily ▲ 113.61, made on 8 Dec at 113.62. The first target sits just under the 125–128.46 ceiling. Take half there & move ✕ to 113.61\n> 124.97 => 131.08  ▲ the first target is a close into the 25 Sep selling, & through it the Jul high is next\n> 131.08 => 147.71  Above the Jul high almost nothing traded ↑ the May highs, so a move tends to run to the 8 May close, the third target\n< 102.25 => 93.53  ✕. ▼ 102.25 has lost the summer range & the volume band, & volume is light ↓ 82–93", "Swing plan", group = GRP_PL, tooltip = "One ticker per line, in the same format Scalp Levels uses:\n\n^TICKER: up levels | down levels\n\nThe ^ is optional here — everything in this script is a swing level. Prices are drawn exactly as pasted: never rounded, reordered, clustered or merged with the computed levels, and never dropped because they sit a long way from the rest.")
+planText2 = input.text_area("(Second box, opened 11 Dec 2026 when the first reached 93% of the 40,960 character limit. It is\n read after the first box, so its blocks add to the same tickers & a bias line here wins.)\n\n(Levels & Fibonacci from a trading video recorded Thu 10 Dec 2026 after the close, the day of the\n CPI print, entered as spoken & checked against Yahoo daily candles. Where he read a level off a\n fib printed on his chart, the printed fib goes in & the spoken number is in its note. His fibs\n run from a swing low ↑ the swing high that followed, 0 at the high & 1 at the low, w/\n extensions below it. A close below a level is a breakdown & bearish below it, the next level\n down is the follow through, & turning bullish takes recapturing the lost levels in order.)\n\n(SPY, two fib ladders on his daily chart. The large one runs from the 29 Jul low 729.10 to the\n all time high, 781.86 on his chart & 781.62 on Yahoo. The small one runs from the 5 Nov low\n 732.71 to the 12 Nov high 763.04. Both lows & the 12 Nov high match Yahoo to the cent. Fri\n 11 Dec, the day after, traded 701.80 to 711.43 & closed 705.29. It tested 702.38 & closed back\n above it, & traded through 708.87 & 708.95 but closed under both. No trigger fired.)\nSPY:\nbias Bearish < 702.38 after losing 729.10 & 732.71 last Fri & rejecting 725.55 on 10 Dec. No bounce trusted until it recaptures 702.38, 708.95 & 713.97 in order\n732.71 -  Small fib 1, the 5 Nov low. Lost last Fri w/ 729.10. While both hold as resistance the top is probably in. Spoken 732.7\n729.10 -  Large fib 1, the 29 Jul pivot low. Broke down last Fri, the time to be bearish. Spoken 729\n725.55 -  Small fib 1.236, the bearish follow through level. Held as resistance for days & rejected price 10 Dec after CPI. Spoken 725.5\n713.97 -  Small fib 1.618, the 3rd lost level to recapture. Spoken 714\n708.87 -  Small fib 1.786, a fib at the spoken 709. The large fib 1.382 is 708.95, beside it\n701 -  In play < 702.38\n699 -  Support from 699 ↓ 696.49 fib\n687.63 -  Large fib 1.786. < 696.49 nothing until here. Spoken 687.6\n< 702.38 => 696.49  Small fib 2, held as support 10 Dec. Below it SPY breaks down, 701 in play, support 699–696.5. Spoken 702.38, rounded to 702.4\n< 696.49 => 687.63  Large fib 1.618, the next fib. If 702.4 holds as resistance & 701 & 699 fail, more downside, nothing until 687.6. Spoken 696.5\n> 708.95 => 713.97  Large fib 1.382, spoken 709. Stay > 702.4 & recapture 709 & a relief bounce can start, maybe a short squeeze\n\n(QQQ, one fib ladder on his daily chart, from the 20 Nov low 606.23 to the 3 Dec high 675.47,\n both matching Yahoo to the cent. His 632.6 is the fib 0.618 at 632.68, the 10 Dec close being\n 632.60. Fri 11 Dec traded 631.67 to 645.27 & closed 640.57, back above 632.68 & 634 & 28 cents\n under 640.85.)\nQQQ:\nbias Super bearish, losing multiple levels. Bearish < 632.68 & 640.85, nothing until 621.05. A bounce needs to stay > 632.68, clear 634 & 640.85, then maybe 649.02 or higher\n649.02 -  Fib 0.382, maybe a bounce back up here or higher. Spoken 649\n634 -  To clear after holding > 632.68\n621.05 -  Fib 0.786. Nothing < 632.68 until here. Spoken 621\n< 632.68 => 621.05  Fib 0.618, the last level lost. As long as below it & 640.85, more downside. Spoken 632.6\n> 640.85 => 649.02  Fib 0.5, lost. Stay > 632.6, clear 634 & 640.8 & maybe a bounce back to 649 or higher. Spoken 640.8\n\n(NVDA, spoken, no chart shared. His 134.5 & 113.4 are the 0.786 & 1.236 of the 20 Nov low\n 124.50 to the 23 Nov high 171.50, & 124.5 is that low itself. He says 134.5 was backtested on\n 9 Dec, the high that day 134.39. The 20 DMA was 147.64 on 10 Dec. Fri 11 Dec traded 123.88 to\n 128.92 & closed 127.53, under 124.5 during the day & back above it on the close.)\nNVDA:\nbias Bearish < 134.5, which held as resistance on the 9 Dec backtest. Losing 124.5 → 113.4. Bullish only on recapturing 129, 131, 133 & the critical 134.5 fib\n133 -  A lost level to recapture, the 3rd of 4\n131 -  A lost level to recapture, the 2nd of 4\n129 -  A lost level to recapture, the 1st of 4\n113.4 -  Nothing < 124.5 until here\n< 124.5 => 113.4  Breaking 124.5 is more downside incoming, nothing until 113.4. It can get a lot uglier\n> 134.5 => 20DMA  The critical fib. Recapture it & gaps can fill, & the 20 DMA could be retested as resistance\n\n(IWM, spoken, no chart shared. The words after 265 are garbled in the transcript & are read as\n below 265 the next level is 260. Fri 11 Dec traded 262.33 to 266.39 & closed 263.25, under 265.)\nIWM:\nbias Lots of bearish follow through after losing the 265 fib. Trust a bounce only on recapturing 265 & 266\n266 -  Named w/ 265 as the levels to recapture\n260 -  The next level < 265\n< 265 => 260  The 265 fib was the last level lost. As long as below it, 260 is next\n\n(VIX, spoken, no chart shared. On TradingView the ticker is VIX. Fri 11 Dec traded 22.68–27.95\n & closed 23.25, short of 28.3 & back < 26 & 24.)\nVIX:\nbias Watching for the right shoulder of a head & shoulders. > 26 & clearing 28.3 & 31 rules it out. 26 & 24 failing as support is a bearish VIX, usually a bullish SPY\n31 -  Clear 28.3 & 31 & the head & shoulders is off the table\n28.3 -  Clear it & 31 to rule out the head & shoulders\n26 -  Must stay above it. Clearing 22.8, 24 & 26 shows volatility returning\n24 -  26–24 failing as support is the bearish case, volatility dropping\n22.8 -  The 1st of the 3 levels he watched it clear\n\n(TSLA from the same video, beside the Wicked Stocks levels in the first box. His fib runs from the\n 20 Nov low 344.33 to the 3 Dec high 430.50, so his 344.3 is that low, the fib 1, a cent from the\n Wicked trigger at 344.31. No bias line here, so the Wicked bias stays the one read. The size of\n the bounce he gives is garbled in the transcript. Fri 11 Dec traded 343.60–352.95 & closed\n 349.17, under 344.3 during the day & back above it on the close.)\nTSLA:\n352 -  Broke down the triangle. < 352 TSLA stays in breakdown mode. Bullish again only back above it, a false breakdown & a bounce\n344.3 -  His next critical fib. Losing it is the bearish follow through & could be another 20 plus point move down\n\n(META from the same video, beside the levels in the first box. 648.4 & 648.5 are both said for\n one level, the 11 Nov high being 648.45, so both go in. The 50 DMA was 655.27 & the 200 DMA\n 627.28 on 10 Dec, his about 655 & about 627. The after hours gap down he describes did not\n hold. Fri 11 Dec opened 668.05 & closed 687.34, > 648.5 & 655.)\nMETA:\n655 -  About the 50 DMA. A bounce needs it recaptured as well as 648.5\n648.5 -  Overall bearish below. A bounce needs it recaptured. The same level is said as 648.4\n648.4 -  The breakout. It showed bullish follow through to the next fib, then rejected\n640 -  Losing it tomorrow is more downside incoming\n627 -  About the 200 DMA, in play if 640 & 637 fail\n< 637 => 627  Lose 640 & 637 & more downside, the 200 DMA ~627 back in play\n\n(AMZN from the same video, beside the levels in the first box. 39.5 in the transcript is read\n as 239.5, the only reading near the price. The 200 DMA was 248.41 on 10 Dec, his ~248. Fri\n 11 Dec traded 250.60 to 255.90 & closed 252.39, above 252.3 & short of 248.)\nAMZN:\n257.7 -  Fib. Recapture it, 252.3 & the 50 DMA & a bounce back to the top of his triangle is on\n252.3 -  Fib, a lost level. Trust no bounce unless it is recaptured\n248 -  About the 200 DMA, just shy of a retest. It & 246.8 failing is a lot more downside\n239.5 -  The triangle bottom, where a lost 200 DMA should send it. Below it is breakdown mode\n< 246.8 => 239.5  The fib under the 200 DMA. Lose 248 & 246.8 & a lot more downside is incoming, trust no bounce", "Swing plan, more tickers", group = GRP_PL, tooltip = "A second box in the same format. One Pine string holds at most 40,960 characters and the first box is nearly full, so new tickers go here. It is read after the first box: a ticker with blocks in both gets all of them, and a bias line here wins over one in the first box.")
 planMinTf = input.int(1, "Show pasted levels from this timeframe up (minutes)", minval = 1, group = GRP_PL, tooltip = "1 = every timeframe, which is the default because this script is read intraday as well as on the swing charts.\n\nScalp Levels gates the same paste at 240 (4h) to keep a hundred-point swing ladder off a 5m chart. That gate earned its place against a ^swing plan whose rungs crowded the intraday ladder. A published support-and-resistance list is a different animal: its own labels say session containment and intra-day containment, and the prices far from the open simply sit off-screen on a fast chart rather than cluttering it.\n\nRaise it to 240 to get the old behaviour.")
 planCol   = input.color(#b39ddb, "Plan (^TICKER lines)", group = GRP_PL)
 srMinStars = input.int(0, "Draw list levels of at least this many stars", minval = 0, maxval = 5, group = GRP_PL, tooltip = "A published list runs to twenty-odd prices and most of them are single-star minors. Raise this to keep only the ones the author marked as significant -- on the TSLA list below, 2 leaves the two **** multi-week containments and the *** weekly containment.\n\n0 draws everything, including levels marked with a dash because their source gave no rating. Those carry zero stars, so any setting above 0 hides them.\n\nNothing is edited or removed by this. It only changes what is drawn.")
@@ -92,7 +110,7 @@ labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Sm
 labWrap  = input.int(50, "Wrap labels at (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.")
 labLines = input.int(3, "Lines per label, at most", minval = 1, maxval = 6, group = GRP_DB, tooltip = "A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.")
 
-showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM.\n\nThe dashboard's bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
+showDash = input.bool(true, "Show the dashboard", group = GRP_DB, tooltip = "Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM, VIX.\n\nThe dashboard's bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.")
 dashSize = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
 dashW    = input.int(24, "Trim values to this many characters", minval = 12, maxval = 90, group = GRP_DB, tooltip = "A table in Pine grows to fit its widest cell, and a bias line from a report runs to a couple of sentences, so one row can push the dashboard across half the chart.\n\nNothing is lost to the trim: every value that gets shortened carries the whole text in its tooltip, so hovering the cell shows it in full.")
 keyStars = input.int(3, "Key pivots: levels of at least this many stars", minval = 1, maxval = 5, group = GRP_DB, tooltip = "Which levels get listed on the dashboard's key-pivots row -- the handful worth carrying in your head, rather than everything drawn.")
@@ -137,18 +155,19 @@ isTickerName(string s) =>
                 break
     ok
 
-planTickers(string txt) =>
+planTickers(string a, string b) =>
     array<string> out = array.new<string>()
-    for ln in str.split(txt, "\n")
-        string bare = str.replace_all(ln, "^", "")
-        int    cp   = str.pos(bare, ":")
-        if not na(cp) and cp > 0
-            string tk = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
-            if isTickerName(tk) and not out.includes(tk)
-                out.push(tk)
+    for txt in array.from(a, b)
+        for ln in str.split(txt, "\n")
+            string bare = str.replace_all(ln, "^", "")
+            int    cp   = str.pos(bare, ":")
+            if not na(cp) and cp > 0
+                string tk = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
+                if isTickerName(tk) and not out.includes(tk)
+                    out.push(tk)
     out
 
-var array<string> planTks = planTickers(planText)
+var array<string> planTks = planTickers(planText, planText2)
 var bool covered = planTks.includes(str.upper(syminfo.ticker))
 bool active = covered or not onlyPlan
 // Trendlines are the chart's own, built from its pivots, so they can draw anywhere: on 8 Dec they
@@ -280,6 +299,59 @@ plotshape(brkDn, "Close below the support trendline", shape.triangledown, locati
 alertcondition(brkUp, "Swing: close above the resistance trendline", "Closed above the descending trendline")
 alertcondition(brkDn, "Swing: close below the support trendline", "Closed below the rising trendline")
 
+// ───────────── Fibonacci ─────────────
+// Ported line for line in tools/fib-check.py, which replays it on the candles of 10 Dec 2026 against
+// the trading video it was learned from. Offsets count back from the current bar. Ties keep the
+// more recent bar, as the Python does.
+var array<float> FIB_R = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1.236, 1.382, 1.5, 1.618, 1.786, 2.0)
+
+// The recent leg: the lowest low of the last n bars that a leg of at least minLeg started from, then
+// the highest high since it. A bar making a fresh low today has no leg yet, so it cannot replace the
+// swing low it just broke, and the broken ladder stays up while its extensions are the targets.
+fibRecentLeg(int n, float minLeg) =>
+    int   N   = math.min(n, bar_index + 1)
+    int   lo  = -1
+    float top = na
+    if N > 0
+        for k = 0 to N - 1
+            top := na(top) ? high[k] : math.max(top, high[k])
+            if top - low[k] >= minLeg and (lo < 0 or low[k] < low[lo])
+                lo := k
+    int   hi  = 0
+    float loP = na
+    float hiP = na
+    if lo >= 0
+        for k = 0 to lo
+            if high[k] > high[hi]
+                hi := k
+        loP := low[lo]
+        hiP := high[hi]
+    [loP, lo, hiP, hi]
+
+// The major leg: the highest high of the last n bars, and the lowest low before it in the window.
+fibMajorLeg(int n) =>
+    int N  = math.min(n, bar_index + 1)
+    int hi = 0
+    if N > 0
+        for k = 0 to N - 1
+            if high[k] > high[hi]
+                hi := k
+    int lo = hi
+    for k = hi to N - 1
+        if low[k] < low[lo]
+            lo := k
+    [low[lo], lo, high[hi], hi]
+
+fibRatio(float r) =>
+    str.tostring(r, "#.###")
+
+fibDate(int off) =>
+    str.format_time(time[off], "d MMM yy", syminfo.timezone)
+
+var string fibTxt = ""
+var string fibTip = ""
+var int    fibDrawn = 0
+
 // ───────────── Pasted swing plan ─────────────
 parseSide(string s) =>
     array<float> out = array.new<float>()
@@ -379,107 +451,111 @@ parseWin(string t) =>
 if barstate.isfirst
     string me = str.upper(syminfo.ticker)
     bool inBlock = false
-    for ln in str.split(planText, "\n")
-        bool   handled = false
-        string bare = str.replace_all(ln, "^", "")
-        int    cp   = str.pos(bare, ":")
-        if not na(cp) and cp > 0
-            string tk   = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
-            string body = str.substring(bare, cp + 1)
-            handled := true
-            if hasDigit(body)
-                // the one-line form, TICKER: a, b | c, d
-                inBlock := false
-                if tk == me
-                    string bs = str.replace_all(body, " ", "")
-                    int    bp = str.pos(bs, "|")
-                    array<float> ups = parseSide(na(bp) ? bs : str.substring(bs, 0, bp))
-                    array<float> dns = parseSide(na(bp) ? "" : str.substring(bs, bp + 1))
-                    for v in ups
-                        planUp.push(v)
-                    for v in dns
-                        planDn.push(v)
-            else
-                // a bare "TICKER:" opens a support-and-resistance block
-                inBlock := tk == me
-        // Inside a block: "453.40 *  session containment". Anything that does not parse -- the
-        // "Support and Resistance" heading, blank lines -- is skipped, so the panel can be pasted
-        // whole without tidying it first.
-        if not handled and inBlock
-            string lead = lstrip(ln)
-            int    LL   = str.length(lead)
-            string f1   = LL > 0 ? str.substring(lead, 0, 1) : ""
-            if str.startswith(str.lower(lead), "bias ")
-                biasTxt := str.substring(lead, 5)
-            else if f1 == "<" or f1 == ">"
-                // "< 404.11 => 388.02  close below today and 388.02 is likely by Wednesday"
-                int ap = str.pos(lead, "=>")
-                if not na(ap) and ap > 1
-                    float tp = str.tonumber(str.replace_all(str.substring(lead, 1, ap), " ", ""))
-                    string r2  = lstrip(str.substring(lead, ap + 2))
-                    int    sp2 = str.pos(r2, " ")
-                    string tt  = na(sp2) ? r2 : str.substring(r2, 0, sp2)
-                    float  tg  = isPrice(tt) ? str.tonumber(tt) : na
-                    // A zone such as "780s-810s" is kept in words rather than replaced by a number
-                    // picked from inside it, which would be a level nobody published. It still has
-                    // to contain a digit, so a stray word after "=>" is not taken for a target.
-                    if not na(tp) and (not na(tg) or hasDigit(tt))
-                        rgPx.push(tp)
-                        rgDown.push(f1 == "<")
-                        rgTgt.push(tg)
-                        rgTgtS.push(na(tg) ? tt : "")
-                        string rest = na(sp2) ? "" : lstrip(str.substring(r2, sp2 + 1))
-                        int    w1   = na
-                        int    w2   = na
-                        int    w3   = na
-                        string w4   = ""
-                        if str.startswith(rest, "@")
-                            int    sp3 = str.pos(rest, " ")
-                            string tk3 = na(sp3) ? str.substring(rest, 1) : str.substring(rest, 1, sp3)
-                            rest := na(sp3) ? "" : lstrip(str.substring(rest, sp3 + 1))
-                            [a1, a2, a3, a4] = parseWin(tk3)
-                            w1 := a1
-                            w2 := a2
-                            w3 := a3
-                            w4 := a4
-                        rgTxt.push(rest)
-                        rgArm.push(1.0)
-                        rgTmin.push(w1)
-                        rgTmax.push(w2)
-                        rgTby.push(w3)
-                        rgTlab.push(w4)
-                        rgFire.push(na)
-                        rgHit.push(0.0)
-            else
-                // A level line. The marker is a star rating, or "-" where the source gave none --
-                // an unrated level draws at base weight rather than being assigned a rating here.
-                int sa = str.pos(ln, "*")
-                int sb = str.pos(ln, "-")
-                int sp = na(sa) ? sb : (na(sb) ? sa : math.min(sa, sb))
-                if not na(sp) and sp > 0
-                    float v = str.tonumber(str.replace_all(str.substring(ln, 0, sp), " ", ""))
-                    if not na(v)
-                        // Written so str.substring is reached only when k is in range: past the
-                        // end it is an index error, and Pine is not documented to short-circuit.
-                        int    L  = str.length(ln)
-                        int    k  = sp
-                        string stars = ""
-                        while k < L
-                            if str.substring(ln, k, k + 1) != "*"
-                                break
-                            stars += "*"
-                            k += 1
-                        int st = str.length(stars)
-                        if st == 0
-                            k += 1                      // step over the "-"
-                        while k < L
-                            if str.substring(ln, k, k + 1) != " "
-                                break
-                            k += 1
-                        string lab = k < L ? str.substring(ln, k) : ""
-                        srPx.push(v)
-                        srSt.push(st)
-                        srTag.push(stars + (lab == "" ? "" : (st == 0 ? "" : " ") + lab))
+    // Both boxes, in order. Each starts outside any block, so a block left open at the end of the
+    // first box never swallows the top of the second.
+    for planBox in array.from(planText, planText2)
+        inBlock := false
+        for ln in str.split(planBox, "\n")
+            bool   handled = false
+            string bare = str.replace_all(ln, "^", "")
+            int    cp   = str.pos(bare, ":")
+            if not na(cp) and cp > 0
+                string tk   = str.upper(str.replace_all(str.substring(bare, 0, cp), " ", ""))
+                string body = str.substring(bare, cp + 1)
+                handled := true
+                if hasDigit(body)
+                    // the one-line form, TICKER: a, b | c, d
+                    inBlock := false
+                    if tk == me
+                        string bs = str.replace_all(body, " ", "")
+                        int    bp = str.pos(bs, "|")
+                        array<float> ups = parseSide(na(bp) ? bs : str.substring(bs, 0, bp))
+                        array<float> dns = parseSide(na(bp) ? "" : str.substring(bs, bp + 1))
+                        for v in ups
+                            planUp.push(v)
+                        for v in dns
+                            planDn.push(v)
+                else
+                    // a bare "TICKER:" opens a support-and-resistance block
+                    inBlock := tk == me
+            // Inside a block: "453.40 *  session containment". Anything that does not parse -- the
+            // "Support and Resistance" heading, blank lines -- is skipped, so the panel can be pasted
+            // whole without tidying it first.
+            if not handled and inBlock
+                string lead = lstrip(ln)
+                int    LL   = str.length(lead)
+                string f1   = LL > 0 ? str.substring(lead, 0, 1) : ""
+                if str.startswith(str.lower(lead), "bias ")
+                    biasTxt := str.substring(lead, 5)
+                else if f1 == "<" or f1 == ">"
+                    // "< 404.11 => 388.02  close below today and 388.02 is likely by Wednesday"
+                    int ap = str.pos(lead, "=>")
+                    if not na(ap) and ap > 1
+                        float tp = str.tonumber(str.replace_all(str.substring(lead, 1, ap), " ", ""))
+                        string r2  = lstrip(str.substring(lead, ap + 2))
+                        int    sp2 = str.pos(r2, " ")
+                        string tt  = na(sp2) ? r2 : str.substring(r2, 0, sp2)
+                        float  tg  = isPrice(tt) ? str.tonumber(tt) : na
+                        // A zone such as "780s-810s" is kept in words rather than replaced by a number
+                        // picked from inside it, which would be a level nobody published. It still has
+                        // to contain a digit, so a stray word after "=>" is not taken for a target.
+                        if not na(tp) and (not na(tg) or hasDigit(tt))
+                            rgPx.push(tp)
+                            rgDown.push(f1 == "<")
+                            rgTgt.push(tg)
+                            rgTgtS.push(na(tg) ? tt : "")
+                            string rest = na(sp2) ? "" : lstrip(str.substring(r2, sp2 + 1))
+                            int    w1   = na
+                            int    w2   = na
+                            int    w3   = na
+                            string w4   = ""
+                            if str.startswith(rest, "@")
+                                int    sp3 = str.pos(rest, " ")
+                                string tk3 = na(sp3) ? str.substring(rest, 1) : str.substring(rest, 1, sp3)
+                                rest := na(sp3) ? "" : lstrip(str.substring(rest, sp3 + 1))
+                                [a1, a2, a3, a4] = parseWin(tk3)
+                                w1 := a1
+                                w2 := a2
+                                w3 := a3
+                                w4 := a4
+                            rgTxt.push(rest)
+                            rgArm.push(1.0)
+                            rgTmin.push(w1)
+                            rgTmax.push(w2)
+                            rgTby.push(w3)
+                            rgTlab.push(w4)
+                            rgFire.push(na)
+                            rgHit.push(0.0)
+                else
+                    // A level line. The marker is a star rating, or "-" where the source gave none --
+                    // an unrated level draws at base weight rather than being assigned a rating here.
+                    int sa = str.pos(ln, "*")
+                    int sb = str.pos(ln, "-")
+                    int sp = na(sa) ? sb : (na(sb) ? sa : math.min(sa, sb))
+                    if not na(sp) and sp > 0
+                        float v = str.tonumber(str.replace_all(str.substring(ln, 0, sp), " ", ""))
+                        if not na(v)
+                            // Written so str.substring is reached only when k is in range: past the
+                            // end it is an index error, and Pine is not documented to short-circuit.
+                            int    L  = str.length(ln)
+                            int    k  = sp
+                            string stars = ""
+                            while k < L
+                                if str.substring(ln, k, k + 1) != "*"
+                                    break
+                                stars += "*"
+                                k += 1
+                            int st = str.length(stars)
+                            if st == 0
+                                k += 1                      // step over the "-"
+                            while k < L
+                                if str.substring(ln, k, k + 1) != " "
+                                    break
+                                k += 1
+                            string lab = k < L ? str.substring(ln, k) : ""
+                            srPx.push(v)
+                            srSt.push(st)
+                            srTag.push(stars + (lab == "" ? "" : (st == 0 ? "" : " ") + lab))
 
 float tfMin  = timeframe.in_seconds(timeframe.period) / 60.0
 bool  planOn = tfMin >= planMinTf
@@ -995,6 +1071,96 @@ if barstate.islast
             addTag(v, "  ▼", planCol)
             lvDrawn += 1
 
+    // ── Fibonacci: two ladders from this chart's swings, the nearest levels either side ──
+    fibTxt   := ""
+    fibTip   := ""
+    fibDrawn := 0
+    if showFib and tlOn and not na(atrv) and atrv > 0
+        float minLeg = fibMinAtr * atrv
+        [rLo, rLoO, rHi, rHiO] = fibRecentLeg(fibSwLen, minLeg)
+        [mLo, mLoO, mHi, mHiO] = fibMajorLeg(fibMajLen)
+        bool rOk = not na(rLo) and rHi - rLo >= minLeg
+        bool mOk = not na(mLo) and mHi - mLo >= minLeg
+        // Every level of both ladders, the major one first. A recent level within fibConf ATR of a
+        // major one is the same line, named for both: 1 = major only, 2 = recent only, 3 = both.
+        array<float>  fPx  = array.new<float>()
+        array<string> fNm  = array.new<string>()
+        array<color>  fCl  = array.new<color>()
+        array<int>    fX   = array.new<int>()
+        array<int>    fSrc = array.new<int>()
+        for s = 0 to 1
+            bool ok = s == 0 ? mOk : rOk
+            if ok
+                float lo = s == 0 ? mLo : rLo
+                float hi = s == 0 ? mHi : rHi
+                int   x0 = bar_index - (s == 0 ? mLoO : rLoO)
+                for r in FIB_R
+                    float  p  = hi - r * (hi - lo)
+                    string nm = (s == 0 ? "major " : "recent ") + fibRatio(r)
+                    int    at = -1
+                    if s == 1 and fPx.size() > 0
+                        for j = 0 to fPx.size() - 1
+                            if at < 0 and fSrc.get(j) == 1 and math.abs(fPx.get(j) - p) <= fibConf * atrv
+                                at := j
+                    if at >= 0
+                        fNm.set(at, fNm.get(at) + " = " + nm)
+                        fSrc.set(at, 3)
+                        fX.set(at, math.min(fX.get(at), x0))
+                    else
+                        fPx.push(p)
+                        fNm.push(nm)
+                        fCl.push(s == 0 ? fibMajCol : fibSwCol)
+                        fX.push(x0)
+                        fSrc.push(s + 1)
+        if mOk
+            fibTip += "major " + str.tostring(mLo, format.mintick) + " (" + fibDate(mLoO) + ") → " + str.tostring(mHi, format.mintick) + " (" + fibDate(mHiO) + ")"
+        if rOk
+            fibTip += (fibTip == "" ? "" : "\n") + "recent " + str.tostring(rLo, format.mintick) + " (" + fibDate(rLoO) + ") → " + str.tostring(rHi, format.mintick) + " (" + fibDate(rHiO) + ")"
+        // The nearest levels above and below the close, nearest first.
+        array<int> up = array.new<int>()
+        array<int> dn = array.new<int>()
+        int nf = fPx.size()
+        if nf > 0 and fibNear > 0
+            for pass = 0 to fibNear - 1
+                int   bu = -1
+                int   bd = -1
+                for j = 0 to nf - 1
+                    float p = fPx.get(j)
+                    if p > close and not up.includes(j) and (bu < 0 or p < fPx.get(bu))
+                        bu := j
+                    if p <= close and not dn.includes(j) and (bd < 0 or p > fPx.get(bd))
+                        bd := j
+                if bu >= 0
+                    up.push(bu)
+                if bd >= 0
+                    dn.push(bd)
+        // Lost: the nearest level above the close was closed at or above within fibRecent bars.
+        int lostK = -1
+        if up.size() > 0
+            float p0 = fPx.get(up.get(0))
+            for k = 1 to math.min(fibRecent, bar_index)
+                if lostK < 0 and close[k] >= p0
+                    lostK := k
+        for side = 0 to 1
+            int nSide = side == 0 ? up.size() : dn.size()
+            if nSide > 0
+                for q = 0 to nSide - 1
+                    int    j    = side == 0 ? up.get(q) : dn.get(q)
+                    float  p    = fPx.get(j)
+                    bool   key  = q == 0
+                    string mark = ""
+                    if side == 0
+                        mark := key ? (lostK > 0 ? "▼ breakdown point, lost " + str.tostring(lostK) + "b ago. Bearish below, recapture to turn" : "resistance, recapture ▲") : "recapture next"
+                    else
+                        mark := key ? "support, a close below is follow-through ▼" : "next down"
+                    color c = fCl.get(j)
+                    addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
+                    addTag(p, "  Fib " + fNm.get(j) + "  " + mark, c)
+                    fibDrawn += 1
+        string aTxt = up.size() > 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : "—"
+        string bTxt = dn.size() > 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : "—"
+        fibTxt := not (mOk or rOk) ? "no swing" : lostK > 0 ? "▼ lost " + aTxt + " " + str.tostring(lostK) + "b · next " + bTxt : bTxt + " – " + aTxt
+
     float rowH = na(viewRng) or viewRng <= 0 ? close * 0.004 : viewRng / labRows(labSize)
     emitTags(xr, math.max(rowH, syminfo.mintick))
 
@@ -1006,7 +1172,7 @@ dashPosition(string p) =>
 
 // The dashboard answers one question: where are we, and what happens next either way. The three
 // rows that matter intraday are the two nearest triggers and whichever one last fired.
-var table dash = table.new(position.top_right, 2, 13, bgcolor = color.new(color.black, 25))
+var table dash = table.new(position.top_right, 2, 14, bgcolor = color.new(color.black, 25))
 
 // Values are trimmed to keep the table narrow and carry the full text in the cell tooltip, so
 // nothing is lost -- a report's bias line runs to a couple of sentences and would otherwise
@@ -1017,6 +1183,12 @@ clip(string s) =>
 dRow(table tb, int r, string k, string v, color c) =>
     tb.cell(0, r, k, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left)
     tb.cell(1, r, clip(v), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = str.length(v) > dashW ? v : "")
+
+// The Fibonacci row: where the close sits on the two ladders, with their anchors on hover.
+fibRow(table tb, int r) =>
+    color c = str.startswith(fibTxt, "▼") ? resCol : fibTxt == "" or fibTxt == "no swing" ? color.gray : fibMajCol
+    tb.cell(0, r, "fib", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = fibTip)
+    tb.cell(1, r, clip(fibTxt == "" ? "off" : fibTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = fibTip + (str.length(fibTxt) > dashW ? "\n" + fibTxt : ""))
 
 if showDash and barstate.islast
     table.set_position(dash, dashPosition(dashPos))
@@ -1036,7 +1208,7 @@ if showDash and barstate.islast
     // On a chart outside the plan with its trendlines drawn, the three trendline rows sit under the
     // not-covered line, so what is on the chart is read off the board as it is on a covered one.
     bool tlRows = not active and tlEvery and showTl
-    int  infoR  = active ? 12 : tlRows ? 4 : 1
+    int  infoR  = active ? 13 : tlRows ? 5 : 1
     dash.cell(0, infoR, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
@@ -1049,6 +1221,7 @@ if showDash and barstate.islast
             dRow(dash, 1, "resistance", rTxt, na(rNow) ? color.gray : resCol)
             dRow(dash, 2, "support", sTxt, na(sNow) ? color.gray : supCol)
             dRow(dash, 3, "channel", cTxt, color.white)
+            fibRow(dash, 4)
     else
         // Nearest trigger either side of price.
         float upP = na
@@ -1090,4 +1263,5 @@ if showDash and barstate.islast
         dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
         dRow(dash, 10, "channel", cTxt, color.white)
-        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        fibRow(dash, 12)
