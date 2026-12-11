@@ -108,10 +108,10 @@ wl6 = input.symbol("", "6", group = GRP_DB, inline = "w3")
 // Drawn dotted, in their own colours, and named rather than arrowed - they have no direction.
 //
 // On a fast chart they are drawn ONE ABOVE AND ONE BELOW rather than all six, because six prior
-// boundaries within a few ticks of each other is the pile the line-count rule warns about. The
-// pick is by tier first - day, then week, then month - and the tier is skipped on a side once
-// price has left it behind, so the line above is always the nearest boundary price has not taken
-// out and the line below is the nearest it has. With price inside yesterday's range that is
+// boundaries within a few ticks of each other is the pile the line-count rule warns about.
+// Above price the pick is by tier - day, then week, then month - so the line overhead is the
+// nearest boundary price has not taken out. Below price it is simply the nearest, whatever tier,
+// because that is the first level a pullback meets. With price inside yesterday's range that is
 // exactly PrevD H above and PrevD L below; above yesterday's high it is PrevW H above and
 // PrevD H below, which is the day pair collapsing to whichever half is nearer.
 //
@@ -126,7 +126,7 @@ showPrevW  = input.bool(true, "Previous week high / low", group = GRP_RF, inline
 prevWCol   = input.color(#66bb6a, "", group = GRP_RF, inline = "pw")
 showPrevM  = input.bool(true, "Previous month high / low", group = GRP_RF, inline = "pm")
 prevMCol   = input.color(#ab47bc, "", group = GRP_RF, inline = "pm")
-refCascade = input.bool(true, "On fast charts show only the nearest above and below", group = GRP_RF, tooltip = "Applies at or below the scalp timeframe set in Levels (15m by default), so on 5m and 15m.\n\nInstead of six prior-period lines it draws two: the nearest boundary above price and the nearest below. Day beats week beats month, and a tier drops out on a side once price has moved past it - so the line above is the nearest level price has not taken out, and the line below is the nearest it has.\n\nWith price inside yesterday's range that gives PrevD H above and PrevD L below. Above yesterday's high it gives PrevW H above and PrevD H below: the day pair collapses to the half nearer price, and the week steps up to be the thing overhead.\n\nOff draws every enabled line on every timeframe, which is what slower charts do either way.")
+refCascade = input.bool(true, "On fast charts show only the nearest above and below", group = GRP_RF, tooltip = "Applies at or below the scalp timeframe set in Levels (15m by default), so on 5m and 15m.\n\nInstead of six prior-period lines it draws two: the nearest boundary above price and the nearest below.\n\nAbove price the day comes first, then the week, then the month, and a tier drops out once price has moved past it - so the line overhead is the nearest level price has not yet taken out.\n\nBelow price it is simply the nearest of the six, whatever period it belongs to, because the first level a pullback meets is the one that matters there.\n\nWith price inside yesterday's range that gives PrevD H above and PrevD L below. Above yesterday's high it gives PrevW H above and PrevD H below.\n\nOff draws every enabled line on every timeframe, which is what slower charts do either way.")
 showPreMkt = input.bool(true, "Today's pre-market high / low", group = GRP_RF, inline = "pk")
 preMktCol  = input.color(#42a5f5, "", group = GRP_RF, inline = "pk", tooltip = "The high and low of today's pre-market, 04:00 ET to the open.\n\nRequested from the extended-hours session at 5m rather than read off this chart, so it is exact whatever timeframe you are on and whether or not the chart itself has extended hours switched on. Reading it off the chart would be wrong above 15m: a 1h bar running 09:00-10:00 straddles the open, so the last half hour of pre-market would be missing from the range.")
 
@@ -575,15 +575,20 @@ drawRef(float v, color col, string name, int x1, int x2) =>
         n := 1
     n
 
-// Pick one reference level for a side: lowest tier first (day 1, week 2, month 3), and within a
-// tier the one nearest price. A level on the wrong side of price is not a candidate, which is
-// what makes the tier "drop out" once price has moved past it. Returns an index, or -1.
+// Pick one reference level for a side. A level on the wrong side of price is not a candidate,
+// which is what makes a tier "drop out" once price has moved past it.
+//
+// The two sides ask different questions, so they rank differently.
+//   ABOVE price is what price has NOT taken out, and the owner's rule is that the day comes
+//   first - so it is lowest tier first (day 1, week 2, month 3), nearest within a tier.
+//   BELOW price is what price has ALREADY crossed, and there the first thing a pullback meets
+//   is the only one that matters - so it is simply the nearest, whatever tier it belongs to.
+// Returns an index, or -1 when that side has no candidate.
 refPick(array<float> v, array<int> tier, bool above) =>
     int bi = -1
     for [i, x] in v
         if not na(x) and (above ? x > close : x < close)
-            bool first  = bi == -1
-            bool better = first or tier.get(i) < tier.get(bi) or (tier.get(i) == tier.get(bi) and (above ? x < v.get(bi) : x > v.get(bi)))
+            bool better = bi == -1 or (above ? (tier.get(i) < tier.get(bi) or (tier.get(i) == tier.get(bi) and x < v.get(bi))) : x > v.get(bi))
             if better
                 bi := i
     bi

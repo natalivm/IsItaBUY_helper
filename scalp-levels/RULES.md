@@ -975,31 +975,42 @@ rule is about, and the owner asked for the day pair to take priority, the week t
 the day levels are crossed and the month once the week's are - and, of the day pair itself, for
 the nearest to show unless price sits between them.
 
-Both of those are one rule: **the nearest boundary above price and the nearest below, chosen by
-tier first - day, then week, then month.** A level on the wrong side of price is not a candidate,
-which is what makes a tier drop out once price has moved past it. Active at or below
-`scalpMaxTf` (15m by default), so on 5m and 15m; above that every enabled line draws as before.
-`refCascade` turns it off.
+Both of those are one rule: **the nearest boundary above price and the nearest below.** A level
+on the wrong side of price is not a candidate, which is what makes a tier drop out once price has
+moved past it. Active at or below `scalpMaxTf` (15m by default), so on 5m and 15m; above that
+every enabled line draws as before. `refCascade` turns it off.
 
-Simulated before it went anywhere near a chart, with day 346.00/340.40, week 350.00/335.00,
-month 360.00/330.00:
+**The two sides rank differently, and that asymmetry is deliberate - it was the first version's
+one real mistake.** Above price is what price has *not* taken out, so the owner's priority
+applies: day first, then week, then month, nearest within a tier. Below price is what price has
+*already crossed*, and there the first level a pullback meets is the only one that matters, so it
+is simply the nearest whatever period it belongs to.
 
-| price | above | below |
-|---|---|---|
-| inside yesterday's range | PrevD H | PrevD L |
-| above PrevD H | PrevW H | PrevD H |
-| above PrevD H and PrevW H | PrevM H | PrevD H |
-| above everything | - | PrevD H |
-| below PrevD L | PrevD L | PrevW L |
+The first version used tier-first on both sides. With price at 352 and PrevW H at 350 just under
+it, that drew PrevD H at 346 as the support line and skipped the nearer level - "prioritise
+prev d" applied in a direction it was never about. Corrected on the owner's instruction the same
+hour: *nearest regardless of tier below price*.
 
-Two lines in every case but the last, where nothing is left overhead.
+Simulated both times before anything went near a chart, with day 346.00/340.40, week
+350.00/335.00, month 360.00/330.00:
 
-**One consequence to know about, because it is a choice rather than an accident.** On row three
-price is at 352 with PrevW H at 350 just under it, and the line drawn below is PrevD H at 346 -
-the *nearer* level is skipped because the day tier outranks the week. That is "prioritise prev d"
-applied literally on both sides. If the near support matters more than the tier on the side price
-has already crossed, the fix is to drop the tier test in `refPick` for `above = false`, which is
-one line.
+| price | above | below (now) | below (first version) |
+|---|---|---|---|
+| inside yesterday's range | PrevD H | PrevD L | PrevD L |
+| above PrevD H | PrevW H | PrevD H | PrevD H |
+| above PrevD H and PrevW H | PrevM H | **PrevW H** | PrevD H |
+| above everything | - | **PrevM H** | PrevD H |
+| below PrevD L | PrevD L | PrevW L | PrevW L |
+| below PrevD L and PrevW L | PrevD L | PrevM L | PrevM L |
+| below everything | PrevD L | - | - |
+
+Two lines everywhere except the two rows where price has left every level on one side behind.
+
+**The symmetric edge is left as it is, and knowingly.** On the last row price is under all six,
+so the *above* side is also entirely crossed levels, and tier-first picks PrevD L at 340.40 over
+the nearer PrevM L at 330. That is not the same mistake: it is "prioritise prev d" working as
+asked, with the day level named as the first reference overhead. It is only worth revisiting if
+a day on which price breaks the prior month low ever makes it look wrong on a real chart.
 
 The dashboard's note names the pair it picked (`2 reference (PrevW H / PrevD H)`), so what is on
 the chart can be read without counting lines.
