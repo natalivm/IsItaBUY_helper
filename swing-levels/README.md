@@ -242,7 +242,7 @@ The defaults carry fourteen tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026, and its commentary of Fri 11 Dec | 19 star-rated panel + 6 unrated from the 4 Dec report + 7 unrated from 11 Dec | 12 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
@@ -260,11 +260,12 @@ The defaults carry fourteen tickers:
 The round trip of all fourteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 36,165 characters** with all fourteen tickers (36,592 as the source writes it,
-each line break two characters, and 36,942 UTF-8 bytes), 88% of the 40,960-character string limit
-in TradingView's Pine documentation. It was 39,241 (97%) before the notes were shortened on 8 Dec,
-which freed about 3,100, so there is room for one more ticker the size of AKAM's block (about
-3,000). The replay fails if the paste reaches the limit counted any of the three ways.
+**The default paste is 38,621 characters** with all fourteen tickers (39,075 as the source writes it,
+each line break two characters, and 39,464 UTF-8 bytes), 94% of the 40,960-character string limit
+in TradingView's Pine documentation, 96% in bytes. It was 39,241 (97%) before the notes were
+shortened on 8 Dec, which freed about 3,100; TSLA's 11 Dec block took 2,350 of that back, so there
+is no longer room for another ticker the size of AKAM's block (about 3,000) without retiring
+something first. The replay fails if the paste reaches the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -523,6 +524,12 @@ How each call's words became a tag, so any can be corrected:
 | TSLA < 388.02 → 350.13 | within 1 to 2 weeks | `@1-2w` |
 | TSLA > 432.42 → 453.40 | close above Tue or Wed, 453.40 by Friday | `@3d` |
 | TSLA > 428.79 → 498.83 | within 2 to 3 months | `@2-3m` |
+| TSLA > 362.45 → 378.12 | Monday-Tuesday, from a close on Fri 11 Dec | `@2026-12-15` |
+| TSLA > 362.45 → 398.12 | by the end of next week | `@2026-12-18` |
+| TSLA > 362.45 → 417.83, 433.16 | over the next couple of weeks | `@2w` |
+| TSLA < 344.31 → 321.46 | by the end of next week | `@2026-12-18` |
+| TSLA < 344.31 → 297.83 | within two to three weeks | `@2-3w` |
+| TSLA < 344.31 → 270.88 | within one to two months, by the end of February at the latest | `@2027-02-28` |
 | MSFT < 448.98 → 398.01 | one to three weeks | `@1-3w` |
 | MSFT > 495.90 → 536.96 | within one to three weeks, five at most | `@1-5w` |
 | META > 640.70 → 679.60 | likely next week | `@1w` |
@@ -624,6 +631,15 @@ anything:
 On a fast chart the count overstates the crowding: most of these span 231 to 557 and simply sit
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
+
+**The 11 Dec commentary added 9 more**: seven unrated levels and two triggers, 362.45 above with
+four calls and 344.31 below with three, each drawn once. That makes **34** as entered, 22 at
+`srMinStars` 1 and 9 at `srMinStars` 2. Its closest pair is the 344.31 trigger against 344.84, the
+same weekly speed line read on the daily, 0.53 apart. 417.83, 270.88 and 231.16, which the report
+named again, are listed once, and what it said of them is in the calls and the bias. 297.83 is
+entered as spoken, the Jul low on the candles being 297.38. Both triggers were conditional on the
+close of Fri 11 Dec, which at 349.17 fired neither; they stay armed, so on a later close they
+still fire. The 4 Dec calls are left in place until the user says which to retire.
 
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
 level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse

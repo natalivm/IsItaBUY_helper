@@ -178,7 +178,7 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("25 levels parsed (19 panel + 6 unrated from the report)", len(sr) == 25)
+check("32 levels parsed (19 panel + 6 unrated from the Mon report + 7 from the 11 Dec one)", len(sr) == 32)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -189,8 +189,17 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("6 unrated levels, none given a star rating here",
-      unrated == [557.42, 498.83, 428.79, 352.71, 270.88, 231.16])
+check("13 unrated levels, none given a star rating here",
+      unrated == [557.42, 498.83, 428.79, 352.71, 270.88, 231.16,
+                  433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83])
+# 297.83 is the Jul low as the 11 Dec commentary spoke it. The candles say 297.38, and the rule is
+# that a level the user gave is entered as given, so the spoken number is the one that must survive.
+check("297.83 kept as spoken, not swapped for the candle low 297.38",
+      297.83 in stars and 297.38 not in stars)
+# 417.83, 270.88 and 231.16 were already listed when the 11 Dec report named them again. A second
+# line at the same price draws twice, so each must appear exactly once.
+check("417.83, 270.88 & 231.16 each listed once",
+      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 270.88, 231.16)))
 check("453.40 and 417.83 match the lines drawn on the chart",
       453.40 in stars and 417.83 in stars)
 check("the label on 432.42 survives whole",
@@ -210,15 +219,23 @@ check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
 print("\nif-then rules")
 for tp, dn, tg, note in rules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:58]))
-check("5 rules parsed", len(rules) == 5)
-check("3 down and 2 up", sum(1 for _, d, _, _ in rules if d) == 3)
+check("12 rules parsed", len(rules) == 12)
+check("6 down and 6 up", sum(1 for _, d, _, _ in rules if d) == 6)
 check("every rule's note survives", all(n for _, _, _, n in rules))
 check("404.11 leads to 388.02", (404.11, True, 388.02) in [(a,b,c) for a,b,c,_ in rules])
 check("388.02 leads to 350.13", (388.02, True, 350.13) in [(a,b,c) for a,b,c,_ in rules])
 check("350.13 leads to 270.88", (350.13, True, 270.88) in [(a,b,c) for a,b,c,_ in rules])
 check("432.42 leads to 453.40", (432.42, False, 453.40) in [(a,b,c) for a,b,c,_ in rules])
 check("428.79 leads to 498.83", (428.79, False, 498.83) in [(a,b,c) for a,b,c,_ in rules])
-check("bias captured", bias.startswith("Bearish"))
+for tg in (378.12, 398.12, 417.83, 433.16):
+    check("362.45 above leads to %.2f" % tg, (362.45, False, tg) in [(a,b,c) for a,b,c,_ in rules])
+for tg in (321.46, 297.83, 270.88):
+    check("344.31 below leads to %.2f" % tg, (344.31, True, tg) in [(a,b,c) for a,b,c,_ in rules])
+# The two triggers draw their own dashed lines. Listed as levels too, their notes would be hidden
+# under the trigger, so the 11 Dec block leaves them out.
+check("neither 11 Dec trigger is also listed as a level", 362.45 not in stars and 344.31 not in stars)
+# The last bias line wins, so the 11 Dec block's must be the one read.
+check("bias captured, the 11 Dec one", bias.startswith("Sitting just above support"))
 print("    bias: " + bias)
 
 # --- MSFT, added 6 Dec from the Wicked Market Leaders weekly report ---
@@ -284,9 +301,14 @@ check("no target is lost in the collapse",
       sorted(float(re.sub(r" \(.*?\)", "", x)) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
       == sorted(tg for _, _, tg, _ in mrules))
-# TSLA's five rules have five distinct triggers, so the helper must leave them alone.
+# TSLA's 4 Dec rules have five distinct triggers and the 11 Dec report adds two, 362.45 above with
+# four targets and 344.31 below with three. Twelve rules, seven drawn triggers.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
-check("TSLA's 5 rules still draw as 5 separate triggers", len(tdrawn) == 5)
+check("TSLA's 12 rules draw as 7 triggers", len(tdrawn) == 7)
+check("362.45 lists its four targets, each time said once",
+      trig_targets(rules, 362.45, False) == "378.12 (by 15 Dec) / 398.12 (by 18 Dec) / 417.83 / 433.16 (≤2 wk)")
+check("344.31 lists its three targets",
+      trig_targets(rules, 344.31, True) == "321.46 (by 18 Dec) / 297.83 (2–3 wk) / 270.88 (by 28 Feb)")
 
 # --- META, added 6 Dec from a weekly chart and the commentary read over it ---
 # Like MSFT, no star panel came with it, so every level must come back unrated. Two things are
@@ -623,7 +645,10 @@ check("AKAM: the long's targets rise from the entry and the stop sits under it",
 print("\ntime windows")
 WINDOWS = {
     "TSLA":  {(404.11, True): "1–2 d", (388.02, True): "1–2 wk", (432.42, False): "≤3 d",
-              (428.79, False): "2–3 mo"},
+              (428.79, False): "2–3 mo", (362.45, False, 378.12): "by 15 Dec",
+              (362.45, False, 398.12): "by 18 Dec", (362.45, False, 417.83): "≤2 wk",
+              (362.45, False, 433.16): "≤2 wk", (344.31, True, 321.46): "by 18 Dec",
+              (344.31, True, 297.83): "2–3 wk", (344.31, True, 270.88): "by 28 Feb"},
     "MSFT":  {(448.98, True, 398.01): "1–3 wk", (495.90, False): "1–5 wk"},
     "META":  {(640.70, False): "≤1 wk"},
     "MU":    {(720.69, False): "≤1 wk", (786.26, False): "2–3 wk", (538.38, True): "3–5 wk"},
@@ -653,7 +678,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("38 tags in the plan, each one entered on purpose", ntag == 38)
+check("45 tags in the plan, each one entered on purpose", ntag == 45)
 spcx = parse(plan, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
