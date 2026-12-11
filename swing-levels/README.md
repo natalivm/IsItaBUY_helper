@@ -21,6 +21,7 @@ in source and is obviously wrong on a chart.
 | `tools/check-pine.py`, `tools/preflight-pine.py` | static checks for the Pine source: escapes, indents, loop guards, undefined names. **Run both after every edit** |
 | `RULES.md` | the working rules, above all that a level the user provides is never altered |
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
+| `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
 folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
@@ -215,11 +216,11 @@ across the last 150 bars, buried the candles and the trendlines between 350 and 
 below `Full-width lines from this many stars` (default **2**) now draws as a short tick that ends
 where its label starts, at the right edge. The label, price and note are untouched and sit where
 they always did; only the line across the chart is gone. On TSLA that keeps full lines for the two
-`****` multi-week containments and the `***` weekly containment, which draws as its trigger, and
-makes 13 ticks (the other three minors, 432.42, 404.11 and 388.02, are triggers and always draw
-full). **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
+`****` multi-week containments and the `***` weekly containment, and makes all 16 single-star
+minors ticks. (Until 11 Dec three of them, 432.42, 404.11 and 388.02, were also triggers and drew
+full; those calls are retired.) **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
 it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK and AKAM look exactly
-as before. The dashboard's `drawn` row counts the ticks separately (`N + 13 ticks` on TSLA), and only full
+as before. The dashboard's `drawn` row counts the ticks separately (`N + 16 ticks` on TSLA), and only full
 lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
 **A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
@@ -242,7 +243,7 @@ The defaults carry fourteen tickers:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026, and its commentary of Fri 11 Dec | 19 star-rated panel + 6 unrated from the 4 Dec report + 7 unrated from 11 Dec | 12 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), and its commentary of Fri 11 Dec (the calls) | 19 star-rated panel + 4 unrated from the 4 Dec report + 7 unrated from 11 Dec | 7 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
@@ -260,12 +261,13 @@ The defaults carry fourteen tickers:
 The round trip of all fourteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 38,621 characters** with all fourteen tickers (39,075 as the source writes it,
-each line break two characters, and 39,464 UTF-8 bytes), 94% of the 40,960-character string limit
-in TradingView's Pine documentation, 96% in bytes. It was 39,241 (97%) before the notes were
-shortened on 8 Dec, which freed about 3,100; TSLA's 11 Dec block took 2,350 of that back, so there
-is no longer room for another ticker the size of AKAM's block (about 3,000) without retiring
-something first. The replay fails if the paste reaches the limit counted any of the three ways.
+**The default paste is 38,088 characters** with all fourteen tickers (38,534 as the source writes it,
+each line break two characters, and 38,917 UTF-8 bytes), 93% of the 40,960-character string limit
+in TradingView's Pine documentation, 95% in bytes. It was 39,241 (97%) before the notes were
+shortened on 8 Dec, which freed about 3,100. TSLA's 11 Dec block took about 2,350 of that back and
+the retirement the same day returned about 530, so there is no room for another ticker the size of
+AKAM's block (about 3,000) without retiring something first. The replay fails if the paste reaches
+the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -436,6 +438,10 @@ those is a trigger, and they go in as one line each, inside a ticker block:
     < 404.11 => 388.02  Close below today and 388.02 is likely Tuesday or Wednesday
     > 432.42 => 453.40  1 percent violation threshold. Close above Tue or Wed, 453.40 by Friday
 
+These three, and the other TSLA examples in this section, are from the 4 Dec report. They were
+retired from the paste box on 11 Dec and are kept whole in `docs/tsla_plan_retired_dec11.txt`;
+they stay here because they show the syntax well.
+
 `<` means a close below it fires; `>` means a close above. The text after the target is kept whole
 and becomes the arrow's tooltip, so the reasoning stays attached to the level instead of living in
 a separate document nobody opens mid-session.
@@ -520,10 +526,6 @@ How each call's words became a tag, so any can be corrected:
 
 | call | words | tag |
 |---|---|---|
-| TSLA < 404.11 → 388.02 | Tuesday or Wednesday at the latest | `@1-2d` |
-| TSLA < 388.02 → 350.13 | within 1 to 2 weeks | `@1-2w` |
-| TSLA > 432.42 → 453.40 | close above Tue or Wed, 453.40 by Friday | `@3d` |
-| TSLA > 428.79 → 498.83 | within 2 to 3 months | `@2-3m` |
 | TSLA > 362.45 → 378.12 | Monday-Tuesday, from a close on Fri 11 Dec | `@2026-12-15` |
 | TSLA > 362.45 → 398.12 | by the end of next week | `@2026-12-18` |
 | TSLA > 362.45 → 417.83, 433.16 | over the next couple of weeks | `@2w` |
@@ -615,6 +617,24 @@ its own full reset later the same day; that is Scalp's record and is no longer c
 The 0.65 is 428.14 against 428.79 — two different channel tops, not a duplicate. Everything that
 was genuinely stacked (354 on 354.02, 428 on 428.14, 360 on 359.86, 445 on 445.27) is gone.
 
+**The second retirement, 11 Dec.** Once the 11 Dec commentary was in, eight TSLA lines from the 4 Dec
+report were retired at the user's instruction, archived first in `docs/tsla_plan_retired_dec11.txt`:
+
+| line | why it went |
+|---|---|
+| bias Bearish … hold for the lower 350s | played out, 350.13 traded on 9 Dec; the 11 Dec bias replaces it |
+| < 404.11 → 388.02 | fired on the 7 Dec close of 368.12, the gap having already taken price through 388.02 |
+| < 388.02 → 350.13 | fired on the same close; 350.13 reached 9 Dec |
+| < 350.13 → 270.88 | fired on the 9 Dec close of 349.02; replaced by the close below 344.31, with 270.88 by end of February |
+| > 432.42 → 453.40 | never fired, and its window, the week of 30 Nov, has passed |
+| > 428.79 → 498.83 | never fired, and not repeated on 11 Dec |
+| 428.79, the weekly channel top | now quoted at 433.16 |
+| 352.71, the weekly two-thirds speed line | now quoted at 344.31; a rising line cannot fall 8.40 in a week, so it was redrawn |
+
+The 4 Dec star panel stays, as do 557.42, 498.83, 270.88 and 231.16. 498.83's note still names
+428.79, as the report wrote it. The replay checks the archive parses back into the same two
+levels, five calls and bias, and that none of the eight is still in the box.
+
 ### Two sources on one ticker
 
 With the `^`swing plan retired, TSLA carries the published list, the report's extra levels and the
@@ -632,14 +652,14 @@ On a fast chart the count overstates the crowding: most of these span 231 to 557
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
 
-**The 11 Dec commentary added 9 more**: seven unrated levels and two triggers, 362.45 above with
-four calls and 344.31 below with three, each drawn once. That makes **34** as entered, 22 at
-`srMinStars` 1 and 9 at `srMinStars` 2. Its closest pair is the 344.31 trigger against 344.84, the
-same weekly speed line read on the daily, 0.53 apart. 417.83, 270.88 and 231.16, which the report
-named again, are listed once, and what it said of them is in the calls and the bias. 297.83 is
-entered as spoken, the Jul low on the candles being 297.38. Both triggers were conditional on the
-close of Fri 11 Dec, which at 349.17 fired neither; they stay armed, so on a later close they
-still fire. The 4 Dec calls are left in place until the user says which to retire.
+**Since 11 Dec TSLA draws 32**: the 19-level panel, 4 unrated levels left from the 4 Dec report,
+the commentary's 7 unrated levels, and its two triggers, 362.45 above with four calls and 344.31
+below with three, each drawn once. That is 21 at `srMinStars` 1 and 5 at `srMinStars` 2. The
+closest pair is the 344.31 trigger against 344.84, the same weekly speed line read on the daily,
+0.53 apart. 417.83, 270.88 and 231.16, which the commentary named again, are listed once, and what
+it said of them is in the calls and the bias. 297.83 is entered as spoken, the Jul low on the
+candles being 297.38. Both triggers were conditional on the close of Fri 11 Dec, which at 349.17
+fired neither; they stay armed, so on a later close they still fire.
 
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
 level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
@@ -651,12 +671,12 @@ both are drawn.
 
 ### 428.14 against 428.79
 
-Two numbers 0.65 apart, and they are not a duplicate: **428.14 is the daily rising channel top**
-and **428.79 the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at
-channel lines rather than horizontals, so those three advance as the channels do and the printed
-number is only today's value. 417.83 is a true horizontal. The replay asserts both 428s survive
-with their own ratings, because collapsing them into one is the one mistake that would quietly
-destroy the distinction.
+Two numbers 0.65 apart, and they were not a duplicate: **428.14 is the daily rising channel top**
+and **428.79 was the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing
+at channel lines rather than horizontals, so those three advance as the channels do and the printed
+number is only today's value. 417.83 is a true horizontal. 428.79 was retired on 11 Dec, when the
+commentary quoted the weekly channel top at 433.16; the replay now asserts 428.14 kept its four
+stars and was not taken with it.
 
 ## Breaks
 
@@ -689,8 +709,8 @@ also why `max_bars_back` is set to 500.
 
 Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
 literal, re-implements the token loop, and checks every ticker's prices, star counts, notes and
-if-then calls against what was entered, in order and to the cent. It also checks the retired
-`^TSLA` plan's archive.
+if-then calls against what was entered, in order and to the cent. It also checks both TSLA
+archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec.
 
 The static checks live in `tools/`; run them from this folder:
 

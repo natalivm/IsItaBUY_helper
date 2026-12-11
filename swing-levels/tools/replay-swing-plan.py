@@ -178,7 +178,7 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("32 levels parsed (19 panel + 6 unrated from the Mon report + 7 from the 11 Dec one)", len(sr) == 32)
+check("30 levels parsed (19 panel + 4 unrated from the Mon report + 7 from the 11 Dec one)", len(sr) == 30)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -189,8 +189,8 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("13 unrated levels, none given a star rating here",
-      unrated == [557.42, 498.83, 428.79, 352.71, 270.88, 231.16,
+check("11 unrated levels, none given a star rating here",
+      unrated == [557.42, 498.83, 270.88, 231.16,
                   433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83])
 # 297.83 is the Jul low as the 11 Dec commentary spoke it. The candles say 297.38, and the rule is
 # that a level the user gave is entered as given, so the spoken number is the one that must survive.
@@ -204,10 +204,33 @@ check("453.40 and 417.83 match the lines drawn on the chart",
       453.40 in stars and 417.83 in stars)
 check("the label on 432.42 survives whole",
       any(t.endswith("(1% above 428.14)") for _, _, t in sr))
-# 428.14 is the DAILY channel top and 428.79 the WEEKLY one. They are two different lines that
-# happen to sit 0.65 apart, so the one thing that must never happen is them collapsing into one.
-check("428.14 and 428.79 both present, neither merged into the other",
-      428.14 in stars and 428.79 in stars and stars[428.14] == 4 and stars[428.79] == 0)
+# 428.14 is the DAILY channel top and 428.79 was the WEEKLY one. 428.79 was retired on 11 Dec, when
+# the commentary quoted the weekly channel top at 433.16, and 428.14 must not have gone with it.
+check("428.14 keeps its 4 stars and 428.79 is retired, not merged into it",
+      stars.get(428.14) == 4 and 428.79 not in stars)
+
+# --- the 11 Dec retirement ---
+# The 4 Dec calls and bias, 428.79 and 352.71 left the paste box on 11 Dec. The archive is the record:
+# all 8 lines, verbatim, parseable back into the same 2 levels, 6 calls and bias, none still in the box.
+ARCH2 = DOCS / 'tsla_plan_retired_dec11.txt'
+print("\nTSLA: the 11 Dec retirement")
+check("the 11 Dec archive exists", ARCH2.exists())
+if ARCH2.exists():
+    _arch = open(ARCH2, encoding='utf-8').read()
+    _, _, asr, arules, abias = parse(_arch[_arch.index("\nTSLA:\n") + 1:], "TSLA")
+    print("    archived levels: %s" % ", ".join("%.2f" % v for v, _, _ in asr))
+    for tp, dn, tg, _ in arules:
+        print("    archived call:   %s %.2f => %.2f" % ("<" if dn else ">", tp, tg))
+    check("it holds 428.79 and 352.71, both unrated", [(v, st) for v, st, _ in asr] == [(428.79, 0), (352.71, 0)])
+    check("it holds the 5 calls of 4 Dec, in order",
+          [(a, b, c) for a, b, c, _ in arules] == [(404.11, True, 388.02), (388.02, True, 350.13),
+           (350.13, True, 270.88), (432.42, False, 453.40), (428.79, False, 498.83)])
+    check("it holds the 4 Dec bias", abias.startswith("Bearish. Path of least resistance is down"))
+    _arch_lines = [l for l in _arch.split("\n") if l and not l.startswith(("(", " ", "TSLA:"))]
+    check("8 lines archived, none still in the paste box",
+          len(_arch_lines) == 8 and not any(l in plan for l in _arch_lines))
+check("no 4 Dec call is left in the box", not any(tp in (404.11, 388.02, 350.13, 432.42, 428.79)
+      for tp, _, _, _ in rules))
 
 # --- nothing leaks between tickers ---
 print("\nisolation")
@@ -219,14 +242,9 @@ check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
 print("\nif-then rules")
 for tp, dn, tg, note in rules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:58]))
-check("12 rules parsed", len(rules) == 12)
-check("6 down and 6 up", sum(1 for _, d, _, _ in rules if d) == 6)
+check("7 rules parsed", len(rules) == 7)
+check("3 down and 4 up", sum(1 for _, d, _, _ in rules if d) == 3)
 check("every rule's note survives", all(n for _, _, _, n in rules))
-check("404.11 leads to 388.02", (404.11, True, 388.02) in [(a,b,c) for a,b,c,_ in rules])
-check("388.02 leads to 350.13", (388.02, True, 350.13) in [(a,b,c) for a,b,c,_ in rules])
-check("350.13 leads to 270.88", (350.13, True, 270.88) in [(a,b,c) for a,b,c,_ in rules])
-check("432.42 leads to 453.40", (432.42, False, 453.40) in [(a,b,c) for a,b,c,_ in rules])
-check("428.79 leads to 498.83", (428.79, False, 498.83) in [(a,b,c) for a,b,c,_ in rules])
 for tg in (378.12, 398.12, 417.83, 433.16):
     check("362.45 above leads to %.2f" % tg, (362.45, False, tg) in [(a,b,c) for a,b,c,_ in rules])
 for tg in (321.46, 297.83, 270.88):
@@ -301,10 +319,10 @@ check("no target is lost in the collapse",
       sorted(float(re.sub(r" \(.*?\)", "", x)) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
       == sorted(tg for _, _, tg, _ in mrules))
-# TSLA's 4 Dec rules have five distinct triggers and the 11 Dec report adds two, 362.45 above with
-# four targets and 344.31 below with three. Twelve rules, seven drawn triggers.
+# TSLA's 11 Dec rules hang off two triggers, 362.45 above with four targets and 344.31 below with
+# three. Seven rules, two drawn triggers.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
-check("TSLA's 12 rules draw as 7 triggers", len(tdrawn) == 7)
+check("TSLA's 7 rules draw as 2 triggers", len(tdrawn) == 2)
 check("362.45 lists its four targets, each time said once",
       trig_targets(rules, 362.45, False) == "378.12 (by 15 Dec) / 398.12 (by 18 Dec) / 417.83 / 433.16 (≤2 wk)")
 check("344.31 lists its three targets",
@@ -644,8 +662,7 @@ check("AKAM: the long's targets rise from the entry and the stop sits under it",
 # window must be the one the words say. Calls that name no time carry no tag.
 print("\ntime windows")
 WINDOWS = {
-    "TSLA":  {(404.11, True): "1–2 d", (388.02, True): "1–2 wk", (432.42, False): "≤3 d",
-              (428.79, False): "2–3 mo", (362.45, False, 378.12): "by 15 Dec",
+    "TSLA":  {(362.45, False, 378.12): "by 15 Dec",
               (362.45, False, 398.12): "by 18 Dec", (362.45, False, 417.83): "≤2 wk",
               (362.45, False, 433.16): "≤2 wk", (344.31, True, 321.46): "by 18 Dec",
               (344.31, True, 297.83): "2–3 wk", (344.31, True, 270.88): "by 28 Feb"},
@@ -678,7 +695,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("45 tags in the plan, each one entered on purpose", ntag == 45)
+check("41 tags in the plan, each one entered on purpose", ntag == 41)
 spcx = parse(plan, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -711,12 +728,13 @@ def split_levels(tk):
 tick, full, trig = split_levels("TSLA")
 print("    TSLA full lines: %s\n    TSLA triggers:   %s\n    TSLA ticks:      %s" % (full, trig, tick))
 check("TSLA: the two **** containments keep full lines", 428.14 in full and 417.83 in full)
-check("TSLA: 13 single-star minors become ticks",
-      tick == [453.40, 445.27, 440.22, 435.52, 410.65, 407.46, 397.45, 394.22, 377.58, 372.50,
-               368.27, 359.86, 354.02])
-check("TSLA: the *** weekly containment draws full, as its trigger", 350.13 in trig)
-check("TSLA: the six unrated report levels are not made ticks",
-      all(v in full or v in trig for v in (557.42, 498.83, 428.79, 352.71, 270.88, 231.16)))
+check("TSLA: all 16 single-star minors become ticks, none is a trigger since 11 Dec",
+      tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
+               388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
+check("TSLA: the *** weekly containment draws full", 350.13 in full)
+check("TSLA: the 11 unrated report levels are not made ticks",
+      all(v in full for v in (557.42, 498.83, 270.88, 231.16, 433.16, 398.12, 378.12, 348.23,
+                              344.84, 321.46, 297.83)))
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
 
