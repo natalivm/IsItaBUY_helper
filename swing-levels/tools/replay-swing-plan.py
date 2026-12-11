@@ -592,11 +592,26 @@ check("INTC: the 58.18 discrepancy is still what the notes describe (last close 
 # --- AVGO, added 6 Dec from two weekly charts and the commentary read over them ---
 # Every spoken price is printed. The 251.88 call is put on 357.50, the hold below it that the
 # commentary says underscores it; 357.50 also carries the close above, so two lines at one price.
-arules = ticker_section("AVGO", [404.37, 394.16, 357.50, 289.96, 251.88, 234.11],
-    [(357.50, True, 251.88), (357.50, False, 394.16), (357.50, False, 404.37), (289.96, True, 234.11)],
-    3, "Closed below the channel bottom, now 404.37",
+# The second box adds the trade plan the user sent on 11 Dec: three long entries, each with its
+# targets, the structure it needs and where it fails. Every price it names is entered, a zone by
+# both ends, and its zones stay zones as call targets. Its bias line takes over from the first box's.
+AVGO_PLAN = [412, 410, 402, 400, 399, 397, 392, 388, 385, 382, 380, 376, 372, 370, 369, 367, 361, 359.49,
+             356.64, 355, 352, 335, 328, 326]
+arules = ticker_section("AVGO", [404.37, 394.16, 357.50, 289.96, 251.88, 234.11] + AVGO_PLAN,
+    [(357.50, True, 251.88), (357.50, False, 394.16), (357.50, False, 404.37), (289.96, True, 234.11),
+     (355, False, "359.49-361"), (355, False, "369-372"), (355, False, "376-380"), (370, False, 380),
+     (370, False, "388-392"), (382, False, "388-392"), (382, False, "397-399"), (382, False, "400-402")],
+    6, "Bullish while it builds the structure the plan asks for",
     absent=(328.92, 312.80, 317.18, 26.90, 29.96, 394.404),
     collapse=(357.50, False, "394.16 / 404.37 (≤2 wk)"))
+check("AVGO: the first entry draws once and names its three target zones",
+      trig_targets(arules, 355, False) == "359.49-361 / 369-372 / 376-380")
+check("AVGO: the 370 and 382 entries name theirs",
+      trig_targets(arules, 370, False) == "380 / 388-392" and trig_targets(arules, 382, False) == "388-392 / 397-399 / 400-402")
+check("AVGO: every target of the plan is above its entry, the low end of each zone included",
+      all(float(str(tg).split("-")[0]) > tp for tp, dn, tg, _ in arules if tp in (355, 370, 382)))
+check("AVGO: the plan's bias says where it fails, a daily close under 326",
+      parse(BOXES, "AVGO")[4].endswith("Daily ▼ 326 weakens the bullish setup."))
 _ab = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AVGO_weekly.json'))
 check("AVGO: 289.96 is the low of the week of 30 Mar and 251.88 the high of the week of 16 Dec 2024",
       _ab['l'][_ab['t'].index("2026-03-30")] == 289.96 and _ab['h'][_ab['t'].index("2024-12-16")] == 251.88)
@@ -782,7 +797,10 @@ check("AMZN: the call under 246.8 has not fired", fires("AMZN", 246.8, True) == 
 
 # Each block's comment says how Fri 11 Dec traded. Every one of those numbers is a candle.
 _said = plan2.replace("\n ", " ")
-for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN"):
+check("AVGO: the Nov highs in the comment are the candles', 369.82 on 12 Nov and 369.26 on 19 Nov",
+      (fbar("AVGO", "2026-11-12", "h"), fbar("AVGO", "2026-11-19", "h")) == (369.82, 369.26)
+      and "369.82 on 12 Nov" in plan2 and "369.26 on 19 Nov" in plan2)
+for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN", "AVGO"):
     l, h, c = (fbar(sym, "2026-12-11", k) for k in ("l", "h", "c"))
     pat = r"Fri 11 Dec(?:, the day after,)? traded %.2f(?: to |–)%.2f & closed %.2f" % (l, h, c)
     check("%s: the comment's Fri 11 Dec range and close are the candle's, %.2f to %.2f, closed %.2f" % (sym, l, h, c),

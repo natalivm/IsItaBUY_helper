@@ -406,7 +406,7 @@ The defaults carry nineteen tickers, the last five in the second box:
 | TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
 | PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
-| AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 4 |
+| AVGO | two weekly charts and the commentary read over them, entered 6 Dec 2026; a trade plan the user sent, entered 11 Dec | 30, all unrated: 6 from the charts, 24 from the plan | 12 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
@@ -425,10 +425,11 @@ line break two characters, and 38,917 UTF-8 bytes), 93% of the limit in TradingV
 documentation, 95% in bytes. It was 39,241 (97%) before the notes were shortened on 8 Dec, which
 freed about 3,100; TSLA's 11 Dec block took about 2,350 of that back and the retirement the same day
 returned about 530. So the second box, `Swing plan, more tickers` (`planText2`), was opened on
-11 Dec and **new tickers go there**: it holds 7,726 characters (7,844 UTF-8 bytes, 19%). The Pine
+11 Dec and **new tickers go there**: it holds 10,727 characters (10,963 UTF-8 bytes, 27%). The Pine
 reads the first box and then the second, a block ending where its box does. A ticker can have
 blocks in both and gets all of them; a `bias` line in the second box replaces the first box's,
-which is why the second box's TSLA, META and AMZN blocks carry none. The replay fails if either box
+which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries one on purpose:
+the trade plan of 11 Dec is an update meant to take over from the 6 Dec weekly read. The replay fails if either box
 reaches the limit counted any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
@@ -881,6 +882,30 @@ What Fri 11 Dec did, a day after the video:
 **Every call's clock starts on 30 Nov**, the same `winFrom` as the rest, so a cross before 10 Dec
 shows too: META closed under 637 on 3 Dec, a week before the video named the level, and that arrow
 predates the call.
+
+### The AVGO trade plan of 11 Dec
+
+A trade plan the user sent on 11 Dec, entered as given in the second box beside the 6 Dec weekly
+block, which stays as it was. Every price it names is a level, unrated, and a zone goes in by both
+ends: 359.49–361, 367–369, 369–372, 376–380, 388–392, 397–399, 400–402, 410–412 and 328–326.
+
+- **The calls sit on its three long entries**: above 355 to 359.49–361, then 369–372 and 376–380;
+  above 370, best on a daily close and hold, to 380 and then 388–392; above 382 to 388–392,
+  397–399 and 400–402. Their targets stay zones, written as the plan writes them, the way META's
+  `780s-810s` is. The small resistance at 356.64 and the resistance near 385 are levels, the
+  breaks the plan says the first and third entries have to make.
+- **Its bias takes over from the 6 Dec one**, which read the weekly chart bearish: a close above
+  352, a break through 367–369, a close above 370 and a successful test of 380 keep the structure
+  bullish, the final support is 335 and 328–326, and a daily close under 326 weakens it.
+- **No call for the downside.** The plan gives no target under 326, so that close is a level and
+  part of the bias rather than a call with a made-up objective.
+- **Against the candles**: Fri 11 Dec traded 329.50–353.22 and closed 350.80, 1.20 under 352. If
+  "today" in the plan means Friday, that close missed. 367–369 sits just under the November highs,
+  369.82 on 12 Nov and 369.26 on 19 Nov. No call has fired: AVGO last closed above 355 on
+  12 Nov, at 364.36.
+- **AVGO now draws 31 lines**: 25 levels and 6 trigger lines, plus up to 6 Fibonacci lines,
+  past the 20 at which the dashboard's `drawn` row says crowded. The 6 Dec block's 404.37, 394.16,
+  357.50, 289.96, 251.88 and 234.11 are its own read, and retiring them is the user's call.
 
 ## Breaks
 
