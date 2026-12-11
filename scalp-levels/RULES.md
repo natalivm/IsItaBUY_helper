@@ -765,6 +765,94 @@ pre-market range is the widest and its error the largest, TSLA's error the small
 six points and one of them (AMZN) having no measured range, that is a shape to test on the next
 batch, not a rule.
 
+### The pre-market-width hypothesis, tested the same afternoon on eight ladders
+
+AAPL and PLTR arrived as two more 15m screenshots, which makes **eight real ladders for one
+day** - enough to put a number on the shape the section above only eyeballed. Both read cleanly:
+u identical on both sides to the cent (AAPL 1.16, PLTR 1.38), so the reads are sound.
+
+Sorted by pre-market range width in ATR, which is the quantity the hypothesis says should
+predict the midpoint's error:
+
+| | pm width (ATR) | range-mid err | 09:15 spot err | closer |
+|---|---|---|---|---|
+| AAPL | 0.39 | **0.073 u** | 0.366 | mid |
+| NVDA | 0.44 | 0.809 | 0.206 | spot |
+| TSLA | 0.47 | **0.017** | 0.504 | mid |
+| AMZN | 0.57 | 1.149 | 0.418 | spot |
+| PLTR | 0.57 | 0.551 | 0.344 | spot |
+| SPY | 0.67 | 0.531 | 0.984 | mid |
+| QQQ | 0.71 | 1.486 | 0.562 | spot |
+| META | 1.11 | **2.640** | 0.703 | spot |
+| **median** | | **0.680** | **0.461** | **mid 3 of 8** |
+
+**Spearman +0.667, exact permutation p = 0.0415 one-sided.** Pearson is +0.899, and that is the
+number not to quote: META sits far out on both axes, and dropping it takes Pearson to +0.661 and
+Spearman to +0.500. The effect survives without its leverage point but halves.
+
+**Three reasons this is weaker than the table looks, and all three matter:**
+
+- **It is not out of sample.** The hypothesis was formed from META this morning and is being
+  tested on a sample that contains META. Dropping META is the nearest thing to a holdout
+  available, and it is not one - the other seven were already in view when the idea was written
+  down.
+- **One day, so width is confounded with everything else about the day** - the ticker, the
+  regime, the gap-up after a large down day. The clean test is the same measurement over the
+  32 ladders already on record, where width varies across dates as well as names.
+- **The two best results are at the two narrowest ranges and the worst at the widest**, which is
+  the shape predicted - but AMZN and PLTR sit at the same 0.57 and differ by a factor of two in
+  error, so width is nowhere near sufficient on its own.
+
+**Nothing changed in the generator, and the conditional rule stays unwritten.** "Fall back to
+the spot when the pre-market range exceeds X" has a free parameter in it, and this file records
+two separate episodes - the 6 Dec anchor x ATR sweep and the 0.1703 u/ATR tally - of a number
+chosen on one sample reversing on the next. What today earns is that the hypothesis is worth the
+cost of measuring properly over the eight dates on record. That is the next piece of work, not
+a change.
+
+### u/ATR split by source on 11 Dec, and it is not noise
+
+The four A+ ladders read a median **0.1698** today. The four read off the owner's charts read
+**much lower**:
+
+| ticker | u | u/ATR14 |
+|---|---|---|
+| AMZN | 1.375 | 0.1388 |
+| AAPL | 1.16 | 0.1532 |
+| PLTR | 1.38 | 0.1547 |
+| META | 4.07 | 0.1627 |
+
+All four below the generator's 0.1569 or at it, against all four A+ names above it. **Same day,
+same indicator, same owner's screen.** The file's own finding from 28 ladders is that `u/ATR` is
+a property of the day rather than of the name, with daily medians spanning 15% while ticker
+medians span 3.4% - and eight ladders on one day spanning 0.1388 to 0.1992 does not fit that.
+
+What differs is not the ticker, it is **which four were in the A+ message**. SPY, TSLA, NVDA and
+QQQ are the four the message always carries, so every u/ATR series in this file above is built
+from those four and no others. If the message's names run systematically higher than the rest of
+the board, the 28-ladder median of 0.1591 is a median of the A+ four and not of GOAT's output,
+and `autoUnit` is tuned to the wrong population for the nine tickers it actually generates.
+
+**That is a hypothesis with one day behind it and it is not grounds for moving anything.** It is
+also cheap to check: every archived screenshot read is in `docs/levels_dec*_pre_aplus_archive.txt`
+with its date. Measure the non-A+ reads against their own ATRs and see whether the gap holds on
+other dates before touching the constant.
+
+### Two things the 11 Dec screenshots showed that are not levels
+
+- **`Scalp Lvls` is hidden on every chart in all four screenshots** (the eye-slash in the legend),
+  on META, AMZN, NVDA, AAPL and PLTR alike, while `GOAT Scalps Alpha` is the one drawing. So
+  nothing in this file about what our indicator draws has been seen on the owner's screen today,
+  the reference levels added this morning included. Worth knowing before concluding a feature
+  works or does not.
+- **Something else already draws `PrevD Low`**, labelled in words, on both the AAPL and PLTR
+  charts - and on PLTR an `OR 30 High` beside it. Those are two of the three reference-level
+  families added this morning. **Turning ours on would double them**, which is the line-count
+  rule's exact failure mode: two sources on one ticker. The `Reference levels` group's three
+  toggles are the control for this and they default to on, so the right move on a chart that
+  already carries another tool's prior-day lines is to switch ours off rather than to accept
+  two lines a few cents apart.
+
 ### A feed discrepancy claimed, then withdrawn the same day
 
 **The claim, as it was first written here, was that the owner's chart and Yahoo disagree about
