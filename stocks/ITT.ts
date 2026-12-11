@@ -5,8 +5,8 @@ export const ITT = defineStock({
   name: 'ITT Inc.',
   sector: 'Diversified Industrials',
   themeColor: '#3b82f6',
-  currentPrice: 230.44,
-  updatedOn: '12/10',
+  currentPrice: 221.07,
+  updatedOn: '12/11',
   lastReportTag: 'Q2 2026',
   dataReviewedOn: '2026-10-11',
   fairPriceRange: '$175 - $285',  // stockanalysis.com analyst target range (Sep 30 2026)

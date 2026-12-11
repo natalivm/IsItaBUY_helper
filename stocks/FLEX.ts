@@ -5,8 +5,8 @@ export const FLEX = defineStock({
   name: 'Flex Ltd.',
   sector: 'Electronics Manufacturing Services (EMS)',
   themeColor: '#0072CE',
-  currentPrice: 71.66,
-  updatedOn: '12/10',
+  currentPrice: 66.63,
+  updatedOn: '12/11',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-10-10',
   fairPriceRange: '$142 - $180',  // stockanalysis.com analyst target range (Sep 28 2026)

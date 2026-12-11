@@ -51,63 +51,82 @@ export interface WeeklyFeature {
 export const WEEKLY_FEATURE: WeeklyFeature = {
   weekOf: "2026-12-07",
   weekEnd: "2026-12-11",
-  generatedOn: "2026-12-04",
+  generatedOn: "2026-12-11",
   hot: [
-    {
-      ticker: "TSLA",
-      name: "Tesla, Inc.",
-      pattern: "Descending Channel",
-      timeframe: "weekly",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-12-04",
-      price: 410.65,
-      priceDate: "2026-12-04",
-      target: 520.83,
-      invalidation: 387.53,
-      rsi: 56.6,
-      score: 88.2,
-      why: [
-        "Turning up \u2014 pivot confirmed 9 bars ago",
-        "26.8% from here to the target"
-      ]
-    },
     {
       ticker: "KLAC",
       name: "KLA Corporation",
+      pattern: "Descending Channel",
+      timeframe: "daily",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-11-30",
+      price: 136.25,
+      priceDate: "2026-12-10",
+      target: 169.99,
+      invalidation: 115.34,
+      rsi: 43.2,
+      score: 85.7,
+      why: [
+        "Turning up \u2014 pivot confirmed 13 bars ago",
+        "24.8% from here to the target"
+      ]
+    },
+    {
+      ticker: "LITE",
+      name: "Lumentum Holdings Inc.",
+      pattern: "Falling Wedge",
+      timeframe: "weekly",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-09-14",
+      price: 552.6,
+      priceDate: "2026-12-10",
+      target: 1202.2,
+      invalidation: 415.07,
+      rsi: 44.1,
+      score: 84,
+      why: [
+        "Turning up \u2014 pivot confirmed 13 bars ago",
+        "117.6% from here to the target"
+      ]
+    },
+    {
+      ticker: "DASH",
+      name: "DoorDash, Inc.",
       pattern: "Falling Wedge",
       timeframe: "daily",
       direction: "up",
       stage: "confirmed",
-      stageDate: "2026-09-22",
-      price: 145.65,
-      priceDate: "2026-12-04",
-      target: 214.27,
-      invalidation: 123.06,
-      rsi: 47.6,
+      stageDate: "2026-10-09",
+      price: 166.38,
+      priceDate: "2026-12-10",
+      target: 248.22,
+      invalidation: 140.93,
+      rsi: 44.3,
       score: 84,
       why: [
-        "Turning up \u2014 pivot confirmed 9 bars ago",
-        "47.1% from here to the target"
+        "Turning up \u2014 pivot confirmed 13 bars ago",
+        "49.2% from here to the target"
       ]
     },
     {
-      ticker: "MU",
-      name: "Micron Technology, Inc.",
-      pattern: "Ascending Channel",
+      ticker: "TSLA",
+      name: "Tesla, Inc.",
+      pattern: "Rising Wedge",
       timeframe: "weekly",
-      direction: "up",
+      direction: "down",
       stage: "confirmed",
-      stageDate: "2026-09-21",
-      price: 727.08,
-      priceDate: "2026-12-04",
-      target: 1436.78,
-      invalidation: 663.02,
-      rsi: 47.8,
-      score: 79,
+      stageDate: "2026-07-20",
+      price: 347.87,
+      priceDate: "2026-12-10",
+      target: 292.28,
+      invalidation: 486.4,
+      rsi: 38,
+      score: 65,
       why: [
-        "Turning up \u2014 pivot confirmed 9 bars ago",
-        "97.6% from here to the target"
+        "Turning down \u2014 pivot confirmed 5 bars ago",
+        "Daily RSI 38 backs the downside"
       ]
     },
     {
@@ -118,53 +137,34 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "down",
       stage: "confirmed",
       stageDate: "2026-02-02",
-      price: 450,
-      priceDate: "2026-12-04",
+      price: 441.6,
+      priceDate: "2026-12-10",
       target: 300.46,
       invalidation: 588.56,
-      rsi: 27,
-      score: 99.8,
+      rsi: 32.2,
+      score: 58.6,
       why: [
-        "Turning down \u2014 pivot confirmed 18 bars ago",
-        "Daily RSI 27 backs the downside"
+        "Daily RSI 32 backs the downside",
+        "The stock's own trend is down"
       ]
     },
     {
-      ticker: "ENVA",
-      name: "Enova International",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
+      ticker: "COIN",
+      name: "Coinbase Global, Inc.",
+      pattern: "Descending Channel",
+      timeframe: "daily",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-02-23",
-      price: 165.81,
-      priceDate: "2026-12-04",
-      target: 119.67,
-      invalidation: 304.81,
-      rsi: 45.5,
-      score: 54,
+      stageDate: "2026-11-16",
+      price: 100.59,
+      priceDate: "2026-12-10",
+      target: 63.28,
+      invalidation: 127.13,
+      rsi: 38.8,
+      score: 55.6,
       why: [
-        "The stock's own trend is down",
-        "27.8% from here to the target"
-      ]
-    },
-    {
-      ticker: "GEV",
-      name: "GE Vernova Inc.",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-10-19",
-      price: 785.17,
-      priceDate: "2026-12-04",
-      target: 568.09,
-      invalidation: 1215.02,
-      rsi: 47.4,
-      score: 43.1,
-      why: [
-        "The stock's own trend is down",
-        "27.6% from here to the target"
+        "Daily RSI 39 backs the downside",
+        "The stock's own trend is down"
       ]
     }
   ],
