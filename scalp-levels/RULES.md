@@ -641,3 +641,52 @@ in `docs/levels_dec11_pre_aplus_archive.txt`. The two centres differ by a median
 up to **2.30 u** (META, then AVGO 1.96, GOOGL -1.32); AMD, AAPL, MSFT, NFLX and PLTR are inside
 0.9 u. Almost all of that is the anchor rather than u, which is the anchor change showing up at
 production scale for the first time.
+
+### The 0.165 was in a scheduled task's prompt. Found and fixed 11 Dec.
+
+Three sections above narrow the search for "where the 0.165 is still coming from" and all three
+guess wrong, because all three assume a *session* with a checkout. It is neither.
+
+**`Scalp levels - pre-market refresh`**, a scheduled task on the owner's account:
+`CRON_TZ=America/New_York 20 9 * * 1-5`, created 29 Nov, prompt last edited 2 Dec. Every weekday
+at 09:20 ET it starts a **fresh container with nothing on disk**, reads the artifact, extracts the
+three embedded files, regenerates the `~` lines and republishes. It has no repository, no memory
+and no previous turn. Its entire world is its stored prompt — and step 4 of that prompt said
+`u = 0.165 x ATR14`, anchored on `the 09:15 ET pre-market price`, under a paragraph headed
+*"On the two constants, so they are not 'corrected' back"*.
+
+**So the fresh session was being told every morning not to pick up the project's number.** That
+is why nothing reached it: `check_constants()` guards generators it never runs, the Pine's
+`autoUnit` default reaches a session that reads the indicator rather than a prompt, and a note in
+this file reaches a session that has this file. It had none of the three. The 10 Dec entry above
+says *"a generator or a constant of its own outside this checkout"* — right that it was outside,
+wrong about what it was, and the difference matters because only one of the two is fixable from
+here.
+
+**It also explains the stale A+ blocks.** The task fires at 09:20 and the A+ message publishes at
+09:15, so on a morning when this session has not yet entered the new block the task reads the old
+one and republishes it. That is what happened on 11 Dec and is the mechanism behind the 9 and
+10 Dec collisions too — not a session ignoring the new message, a cron reading the page five
+minutes into a five-minute window.
+
+**Changed, on the owner's instruction, in the task's prompt (the only place it can be changed):**
+
+- `u = 0.1569`, with the four-day collision history and the 28-ladder spread written in, and an
+  instruction to **report rather than act** if it ever thinks the number should move.
+- the anchor is the pre-market **range midpoint**, with the strict `< (9,15)` cutoff and the
+  Yahoo bar-start trap spelled out, and the mechanism (publication at 09:15 Kyiv time, GOAT
+  reading volume clusters) given so it is not re-swept into a clock time.
+- a pre-publish check: if `autoUnit` in the Pine does not read 0.1569, **stop and report**, change
+  neither and publish nothing.
+- a race warning: on a refused publish, re-read the live page and if its A+ block is newer,
+  regenerate against that version. **Never carry a stale A+ block over a fresher one.**
+
+Everything else was left exactly as it was: the hard rule about pasted levels, the 27 Nov date
+guard, the zero offset, the three verification checks and the "do not flag far-out rungs" rule.
+
+**The general lesson, and it is the third time this file has had to learn a version of it.** A
+constant is not under control because every file in the repository agrees about it. The question
+is who *reads* it, and an unattended job reading a prompt is a reader no file-level guard can
+see. Before concluding a number is reconciled, enumerate the things that consume it — here that
+was two generators, one Pine input and one cron prompt, and only the first three were ever
+counted.
