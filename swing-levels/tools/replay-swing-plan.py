@@ -695,7 +695,7 @@ check("AKAM: the long's targets rise from the entry and the stop sits under it",
 # Where he read a level off a fib printed on his chart, the printed fib is entered and the spoken
 # number is in its note (his 709 is the 708.87 and 708.95 printed beside each other, his 632.6 the
 # 632.68). Whole numbers he only spoke (701, 699, 634, 266, 260, the VIX levels) go in as spoken.
-# The candles are tools/fixtures/fib_bars_dec11.json, Yahoo's daily bars to the close of 11 Dec.
+# The candles are tools/fixtures/fib_bars_dec11.json, two years of Yahoo's daily bars to the close of 11 Dec.
 _fspec = importlib.util.spec_from_file_location("fib_check", pathlib.Path(__file__).resolve().parent / "fib-check.py")
 _fc = importlib.util.module_from_spec(_fspec)
 _fspec.loader.exec_module(_fc)
@@ -792,17 +792,27 @@ check("META: the comment's Fri 11 Dec open and close are the candle's, 668.05 an
 
 # --- the Fibonacci layer the Pine draws from each chart's own swings ---
 print("\nFibonacci layer (tools/fib-check.py)")
-check("tools/fib-check.py passes: the layer rebuilds his QQQ, TSLA, NVDA and SPY ladders from the candles",
+check("tools/fib-check.py passes: the layer rebuilds his QQQ, TSLA and NVDA ladders and holds still",
       _fc.run())
 check("the layer has its own switch and is on by default", re.search(r'showFib\s*=\s*input\.bool\(true,', src) is not None)
-for name, val in (("fibSwLen", _fc.SW_LEN), ("fibMajLen", _fc.MJ_LEN), ("fibRecent", _fc.RECENT)):
+for name, val in (("fibRecent", _fc.RECENT),):
     mm = re.search(r'%s\s*=\s*input\.int\((\d+)' % name, src)
     check("the Pine's %s is the %d the port checks" % (name, val), bool(mm) and int(mm.group(1)) == val)
-for name, val in (("fibMinAtr", _fc.MIN_ATR), ("fibConf", _fc.CONF_ATR)):
+for name, val in (("fibRev", _fc.REV_RECENT), ("fibMajRev", _fc.REV_MAJOR), ("fibConf", _fc.CONF_ATR)):
     mm = re.search(r'%s\s*=\s*input\.float\(([\d.]+)' % name, src)
     check("the Pine's %s is the %g the port checks" % (name, val), bool(mm) and float(mm.group(1)) == val)
 _fr = re.search(r'FIB_R\s*=\s*array\.from\(([^)]*)\)', src)
 check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.group(1).split(",")] == [float(r) for r in _fc.RATIOS])
+# The swings are kept in var state, so fibZig has to run on every bar: called at the top level, once
+# per ladder, never inside the last-bar block. It judges closed bars only.
+check("fibZig runs on every bar at the top level, once for each ladder",
+      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT\] = fibZig\(fibRev\)$', src, re.M) is not None
+      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT\] = fibZig\(fibMajRev\)$', src, re.M) is not None
+      and src.count("fibZig(") == 3)
+_zb = src[src.index("fibZig(float rev) =>"):src.index("[zrLo, zrLoB")]
+check("it moves a swing only on a closed bar, with the turn in ATR, and the windows are gone",
+      "if barstate.isconfirmed and not na(atrv)" in _zb and "float zR = rev * atrv" in _zb
+      and "fibSwLen" not in src and "fibMajLen" not in src and "fibMinAtr" not in src)
 
 # --- colours: bull case above, bear case below ---
 # Asked for on 11 Dec: the levels the video calls bearish, under the breakdown, red, and the bullish
@@ -1131,11 +1141,14 @@ check("a heading with a colon is not taken for a ticker",
       plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
 check("trendlines draw on every chart by default, built from its own pivots",
       re.search(r'tlEvery = input\.bool\(true,', src) is not None and "bool tlOn = active or tlEvery" in src)
-# The Fibonacci layer is let through on the same switch as the trendlines: both are built from the
-# chart's own swings, so neither is a level filled in for a ticker the plan covers.
-check("only the trendlines and the Fibonacci layer are let through: pivot tags and computed levels\n"
-      "        still need the plan", src.count("tlOn") == 3)
-for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1), ("if showFib and tlOn and", 1),
+# The trendlines are let through on their own switch. The Fibonacci layer was on that switch too until
+# 11 Dec, when it was asked to stay apart from the trendlines: it now draws on any chart while its own
+# switch is on, whatever the trendline settings say. Both are built from the chart's own swings, so
+# neither is a level filled in for a ticker the plan covers.
+check("only the trendlines are on the trendline switch: pivot tags and computed levels still need\n"
+      "        the plan, and the Fibonacci layer answers to its own", src.count("tlOn") == 2)
+for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1), ("if showFib and not na(atrv)", 1),
+                ("bool fbRows = not active and showFib", 1),
                 ("useAuto   = showLv and active and", 1), ("if not active", 1)):
     check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
 

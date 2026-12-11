@@ -21,9 +21,9 @@ This is enforced in `swing-levels.pine`:
 
 **Two layers are drawn on every chart, pasted levels or not**, because neither is a level filled
 in for a ticker: the **trendlines** (no published list contains one) and, since 11 Dec at the
-user's request, the **Fibonacci layer**, two ladders built from the chart's own swings. Both are
-gated by `tlOn`, both are switched off by their own input (`showTl`, `showFib`), and the Fibonacci
-lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
+user's request, the **Fibonacci layer**, two ladders built from the chart's own swings. Each is
+switched off by its own input (`showTl`, `showFib`). The trendlines are also gated by `tlOn`. The
+Fibonacci layer is not: since 11 Dec it stays apart from the trendline settings. Its lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
 a published level. Neither touches the pasted arrays: no pasted level is moved, hidden, merged or
 re-rated by them. Anything else computed still stands down wherever something is pasted.
 

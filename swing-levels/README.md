@@ -128,15 +128,14 @@ high 430.50 puts the 0.618 at 348.23 to the cent**, the level Wicked Stocks call
 Fibonacci. That also says the Jul low is 297.38, as the candles have it; the 11 Dec commentary
 spoke 297.83, and that is what is entered.
 
-**What the script draws**, in the `Fibonacci` group, on every chart, like the trendlines (RULES.md):
+**What the script draws**, in the `Fibonacci` group, on every chart (RULES.md). It has its own
+switch and answers to nothing in the trendline group: asked on 11 Dec to keep the two apart.
 
-- **The recent ladder** starts at the lowest low of the last `fibSwLen` bars (default **20**) that a
-  leg of at least `fibMinAtr` ATR (default **2**) started from, and ends at the highest high since.
-  The leg rule is what keeps a broken ladder up: a bar making a fresh low today has no leg yet, so it
-  cannot replace the swing low it just broke. NVDA's 20 Nov ladder survives the 11 Dec undercut of
-  124.50 (low 123.88) for that reason, and its extensions are the targets the break aims at.
-- **The major ladder** ends at the highest high of the last `fibMajLen` bars (default **100**) and
-  starts at the lowest low before it in the window. On SPY that is his large ladder.
+- **Swings, not windows (11 Dec).** A high is a swing high once price has come down `fibRev` ATR
+  from it, a low a swing low once price has gone `fibRev` ATR up from it, the ATR being the one on
+  the bar that does it. The **recent ladder** runs from the last swing low to the high after it,
+  with `fibRev` **3**. The **major ladder** is the same rule with `fibMajRev` **5**. While the leg up
+  from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
 - **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
@@ -149,24 +148,81 @@ spoke 297.83, and that is what is entered.
 - **The dashboard's `fib` row** reads `▼ lost 640.85 2b · next 637.13`, or `637.13 – 640.85` when
   nothing was lost lately; the anchors and their dates are on its hover.
 
-`tools/fib-check.py` ports the layer line for line and replays it on the candles of 10 and 11 Dec in
-`tools/fixtures/fib_bars_dec11.json`; the replay runs it and checks the Pine's inputs and ratios
-match the port. At the close of Fri 11 Dec it reads:
+Both sizes rebuild his recent ladders: 3 ATR finds the 20 Nov low under QQQ, TSLA and NVDA, and so
+do 2.5 and 3.5. A fixed percentage cannot do that, since SPY's swing needs 5% and NVDA's 15%. 5 ATR
+runs TSLA's major ladder from the 29 Jul low, which is where the 348.23 above comes from, and 5.5
+gives the same major ladders on all seven charts.
+
+### When a ladder moves
+
+A swing never moves once it is confirmed, so **a ladder changes on two events only**, both judged
+on a closed bar:
+
+1. **A new swing low is confirmed**: price rallies `fibRev` ATR (`fibMajRev` for the major) off the
+   lowest low since the last swing high. A new ladder starts from that low.
+2. **The leg up from the last swing low is still rising and makes a new high.** The 0 moves up to
+   it and the levels move with it. This stops once price falls `fibRev` ATR off the high, which
+   confirms it as the top. Confirming the top changes nothing on the chart.
+
+Nothing else moves a ladder. That includes the bars going by and price breaking under the 1: NVDA's
+20 Nov ladder survives the 11 Dec undercut of 124.50 (low 123.88), because its extensions are where
+that break is aimed. While a bar is still trading the ladder is the last close's, so it cannot jump
+intraday and jump back. Colours and the breakdown read still follow the live price.
+
+**This replaced fixed windows**, which drifted. Before 11 Dec the recent ladder was the lowest low of
+the last 20 bars and the major one the highest high of the last 100 with the lowest low before it.
+SPY, QQQ, NVDA, TSLA and AMZN's major low was 29 Jul, 95 bars back on 11 Dec, so from about 18 Dec
+it would have left the window. The low would then have crept forward a bar a day with no new swing
+behind it, and the levels with it; the recent ladders would have done the same from about 21 Dec.
+`tools/fib-check.py` checks all of this on two years of daily candles for seven charts:
+
+- across the two years every change of ladder is one of the two events: 98 new ladders and 980
+  rises of a leg still going up, and nothing else;
+- twenty more sessions like Fri 11 Dec move no ladder on any chart, where the old window rule
+  moves the major low on all seven;
+- starting the candles a year later, on 1 Dec 2025, gives every chart the same ladders, so it does
+  not matter where a chart's history begins.
+
+What would move each one next, from the close of Fri 11 Dec. Rise prices are at Friday's ATR, so
+they shift a little as it changes, and move down with the low if price makes a lower one first:
+
+| chart | recent ladder | moves when | major ladder | moves when |
+|---|---|---|---|---|
+| SPY | 686.75 (20 Nov) → 741.32 (2 Dec) | a rise to 740.67 starts one from the 701.80 low | 629.28 (30 Mar) → 781.62 (6 Oct) | a rise to 751.54 starts one from 686.75 |
+| QQQ | 606.23 (20 Nov) → 675.47 (3 Dec), still rising | a high above 675.47 lifts it | 661.14 (29 Jul) → 762.86 (6 Oct) | a rise to 694.33 starts one from 606.23 |
+| NVDA | 124.50 (20 Nov) → 171.50 (23 Nov) | a rise to 154.16 starts one from 123.88 | 189.80 (29 Jun) → 243.37 (6 Oct) | a rise to 174.34 starts one from 123.88 |
+| TSLA | 344.33 (20 Nov) → 430.50 (3 Dec) | a rise to 400.41 starts one from 343.60 | 297.38 (29 Jul) → 430.50 (3 Dec), still rising | a high above 430.50 lifts it |
+| IWM | 256.32 (20 Nov) → 278.25 (4 Dec) | a rise to 277.59 starts one from 262.33 | 238.69 (30 Mar) → 305.18 (14 Aug) | a rise to 281.75 starts one from 256.32 |
+| META | 558.68 (20 Nov) → 687.93 (11 Dec), still rising | a high above 687.93 lifts it | 524.49 (30 Jul) → 779.82 (24 Sep) | a rise to 688.19 starts one from 558.68 |
+| AMZN | 235.96 (25 Nov) → 267.00 (2 Dec), still rising | a high above 267.00 lifts it | 225.55 (25 Jun) → 287.20 (3 Aug) | a rise to 272.77 starts one from 229.36 |
+
+META's major ladder is the one about to change: Friday's high of 687.93 came 0.26 short of the
+688.19 that makes 558.68 a major swing low, and it would then run 558.68 → 687.93 like the recent
+one. A swing is judged against the ATR of the day, so a quieter tape can also tip a turn that was
+just short. That is one step to a new fixed ladder, never a slide.
+
+`tools/fib-check.py` ports the layer line for line and replays it on two years of daily candles to
+11 Dec in `tools/fixtures/fib_bars_dec11.json`; the replay runs it and checks the Pine's inputs and
+ratios match the port. At the close of Fri 11 Dec it reads:
 
 | chart | close | nearest above | nearest below |
 |---|---|---|---|
-| SPY | 705.29 | 707.60, recent 0.618, lost 2 bars ago | 702.84, major 1.5 |
+| SPY | 705.29 | 705.45, major 0.5, lost 2 bars ago | 698.43, recent 0.786 |
 | QQQ | 640.57 | 640.85, recent 0.5, lost 2 bars ago | 637.13, major 1.236 |
 | NVDA | 127.53 | 134.56, recent 0.786, lost 5 bars ago | 124.50, recent 1 |
 | TSLA | 349.17 | 363.94, major 0.5 = recent 0.786, lost 3 bars ago | 348.23, major 0.618 |
-| IWM | 263.25 | 264.70, recent 0.618, lost 2 bars ago | 261.01, recent 0.786 |
+| IWM | 263.25 | 264.09, major 0.618, lost 1 bar ago | 261.01, recent 0.786 |
 | META | 687.34 | 687.93, recent 0, the day's high | 682.28, major 0.382 |
 | AMZN | 252.39 | 255.14, recent 0.382, lost 2 bars ago | 251.48, recent 0.5 |
 
-**It is a method, not his chart.** Where he anchored a ladder somewhere the windows do not look,
-the layer draws a different one: by 10 Dec SPY's recent window finds 20 Nov to 2 Dec, not his
-5 Nov to 12 Nov, which is why his SPY levels are in the paste box and the layer's 707.60 is not his
-702.38. His levels are the paste; the layer is what the same rule finds on any chart.
+**It is a method, not his chart.** Neither of his SPY ladders is a single swing on these candles.
+His small one (5 Nov to 12 Nov) sits inside the leg down into 20 Nov, so the recent swing is
+20 Nov to 2 Dec. His large one (29 Jul to 6 Oct) is two legs to any rule: the dip into 29 Jul,
+755.58 to 729.10, was 26.48 points, smaller than the 29.77 of the dip in the middle of the leg up,
+779.37 to 749.60. No swing size counts the first as a turn and not the second, so the major swing
+is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 Jul low, but only
+because SPY's lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
+702.38 and 696.49 included. The layer is what the same rule finds on any chart.
 
 ## Label collisions
 
@@ -230,13 +286,15 @@ It replaced two proxies that both got this wrong:
 
 **The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
 PLTR, INTC, AVGO, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM and VIX as shipped. The trendlines and the
-Fibonacci layer: every chart.** The trendlines, their dotted
+Fibonacci layer: every chart, each on its own switch.** The trendlines, their dotted
 channel and the triangles on closes through them are built from the chart's own pivots and ATR,
 with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
 to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
-computed levels, as asked on 6 Dec. The dashboard says `this chart  XYZ not in the plan:
-trendlines only`, then the resistance, support and channel rows exactly as a covered chart shows
-them, then the ⓘ list. A chart gets the rest the moment a `TICKER:` block for it goes into the
+computed levels, as asked on 6 Dec. The Fibonacci layer draws there too, on `Draw Fibonacci
+levels` alone; since 11 Dec it no longer follows `Trendlines on every chart`. The dashboard says
+`this chart  XYZ not in the plan: trendlines & fib only`, then the resistance, support and channel
+rows exactly as a covered chart shows them, the `fib` row, then the ⓘ list. With one of the two off
+it says `trendlines only` or `fib only` and leaves that one's rows out. A chart gets the rest the moment a `TICKER:` block for it goes into the
 paste box; there is no other list to keep.
 
 `Trendlines on every chart` (in the trendline group, default **on**) is that switch. Off, a chart
@@ -848,9 +906,9 @@ also why `max_bars_back` is set to 500.
 - **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
   which is evidence the checking was worth doing, not evidence that no defects remain.
 - **A pivot is confirmed late, always.** See the first section.
-- **The Fibonacci windows are a starting point too.** 20 and 100 bars were checked on daily
-  candles of seven symbols against one trader's ladders. On a 1h chart 20 bars is three sessions,
-  and the layer will anchor on intraday swings he would not draw.
+- **The Fibonacci swing sizes are a starting point too.** 3 and 5 ATR were checked on two years
+  of daily candles of seven symbols against one trader's ladders. On a 1h chart a 3 ATR turn is an
+  intraday swing he would not draw.
 - **"No valid line" will happen often**, and more often on noisy charts or with the strict wick
   setting. That is the design.
 
