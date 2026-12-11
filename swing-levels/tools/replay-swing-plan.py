@@ -191,8 +191,8 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("32 levels parsed (19 panel + 4 unrated from the Mon report + 7 from the 11 Dec one, then 2 from\n"
-      "        the 10 Dec video in the second box)", len(sr) == 32)
+check("31 levels parsed (19 panel + 4 unrated from the Mon report + 7 from the 11 Dec one, then 352\n"
+      "        from the 10 Dec video in the second box)", len(sr) == 31)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -203,17 +203,26 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("13 unrated levels, none given a star rating here",
+check("12 unrated levels, none given a star rating here",
       unrated == [557.42, 498.83, 270.88, 231.16,
-                  433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83, 352, 344.3])
-# The 10 Dec video's TSLA levels are in the second box. 344.3 is his fib 1, the 20 Nov low 344.33,
-# a cent from the Wicked trigger 344.31: both were said, so both are entered and neither replaces
-# the other. 352 is his triangle breakdown, a whole number as spoken.
+                  433.16, 398.12, 378.12, 348.23, 344.84, 321.46, 297.83, 352])
+# The 10 Dec video's TSLA level is in the second box: 352, his triangle breakdown, a whole number as
+# spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
+# at the user's request, the Wicked trigger 344.31 a cent away marking the same low. The archive is
+# the record and must hold the line verbatim.
 _, _, _tsr2, _tr2, _tb2 = parse(plan2, "TSLA")
-check("the second box gives TSLA 352 and 344.3, as spoken, unrated, with no call and no bias",
-      [(v, st) for v, st, _ in _tsr2] == [(352, 0), (344.3, 0)] and len(_tr2) == 0 and _tb2 == "")
-check("344.3 and the trigger 344.31 are both kept, a cent apart",
-      344.3 in stars and any(tp == 344.31 for tp, _, _, _ in rules))
+check("the second box gives TSLA 352, as spoken, unrated, with no call and no bias",
+      [(v, st) for v, st, _ in _tsr2] == [(352, 0)] and len(_tr2) == 0 and _tb2 == "")
+ARCH3 = DOCS / 'tsla_video_level_removed_dec11.txt'
+check("344.3 is gone from both boxes and the trigger 344.31 stays",
+      344.3 not in stars and any(tp == 344.31 for tp, _, _, _ in rules))
+if ARCH3.exists():
+    _a3 = open(ARCH3, encoding='utf-8').read()
+    _, _, _a3sr, _a3r, _ = parse(_a3[_a3.index("\nTSLA:\n") + 1:], "TSLA")
+    check("the removed 344.3 is archived whole, unrated, with its note",
+          [(v, st) for v, st, _ in _a3sr] == [(344.3, 0)] and "20 plus point move down" in _a3sr[0][2] and not _a3r)
+else:
+    check("the removed 344.3 is archived in docs/tsla_video_level_removed_dec11.txt", False)
 # 297.83 is the Jul low as the 11 Dec commentary spoke it. The candles say 297.38, and the rule is
 # that a level the user gave is entered as given, so the spoken number is the one that must survive.
 check("297.83 kept as spoken, not swapped for the candle low 297.38",
@@ -871,9 +880,9 @@ check("TSLA: all 16 single-star minors become ticks, none is a trigger since 11 
       tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
                388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 13 unrated levels are not made ticks",
+check("TSLA: the 12 unrated levels are not made ticks",
       all(v in full for v in (557.42, 498.83, 270.88, 231.16, 433.16, 398.12, 378.12, 348.23,
-                              344.84, 321.46, 297.83, 352, 344.3)))
+                              344.84, 321.46, 297.83, 352)))
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
            "SPY", "QQQ", "NVDA", "IWM", "VIX"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])

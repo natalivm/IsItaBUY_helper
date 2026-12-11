@@ -24,6 +24,7 @@ in source and is obviously wrong on a chart.
 | `RULES.md` | the working rules, above all that a level the user provides is never altered |
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
+| `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
 folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
@@ -315,7 +316,7 @@ The defaults carry nineteen tickers, the last five in the second box:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), and its commentary of Fri 11 Dec (the calls); the 10 Dec video | 19 star-rated panel + 4 unrated from the 4 Dec report + 7 unrated from 11 Dec + 2 from the video | 7 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), and its commentary of Fri 11 Dec (the calls); the 10 Dec video | 19 star-rated panel + 4 unrated from the 4 Dec report + 7 unrated from 11 Dec + 352 from the video | 7 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026; the 10 Dec video | 12, all unrated: 7 from the chart, 5 from the video | 5 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
@@ -344,7 +345,7 @@ line break two characters, and 38,917 UTF-8 bytes), 93% of the limit in TradingV
 documentation, 95% in bytes. It was 39,241 (97%) before the notes were shortened on 8 Dec, which
 freed about 3,100; TSLA's 11 Dec block took about 2,350 of that back and the retirement the same day
 returned about 530. So the second box, `Swing plan, more tickers` (`planText2`), was opened on
-11 Dec and **new tickers go there**: it holds 7,591 characters (7,706 UTF-8 bytes, 19%). The Pine
+11 Dec and **new tickers go there**: it holds 7,726 characters (7,844 UTF-8 bytes, 19%). The Pine
 reads the first box and then the second, a block ending where its box does. A ticker can have
 blocks in both and gets all of them; a `bias` line in the second box replaces the first box's,
 which is why the second box's TSLA, META and AMZN blocks carry none. The replay fails if either box
@@ -734,13 +735,13 @@ On a fast chart the count overstates the crowding: most of these span 231 to 557
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
 
-**Since 11 Dec TSLA draws 34**: the 19-level panel, 4 unrated levels left from the 4 Dec report,
-the commentary's 7 unrated levels, the 10 Dec video's 352 and 344.3, and the two triggers, 362.45
-above with four calls and 344.31 below with three, each drawn once. That is 21 at `srMinStars` 1
-and 5 at `srMinStars` 2. The closest pair is now the video's 344.3 against the 344.31 trigger, a
-cent apart: the same low read by two sources, his as the fib 1 of the 20 Nov low 344.33, kept
-because both were said. Next is 344.31 against 344.84, the same weekly speed line read on the
-daily, 0.53 apart. The Fibonacci layer adds up to six dotted lines on top. 417.83, 270.88 and 231.16, which the commentary named again, are listed once, and what
+**Since 11 Dec TSLA draws 33**: the 19-level panel, 4 unrated levels left from the 4 Dec report,
+the commentary's 7 unrated levels, the 10 Dec video's 352, and the two triggers, 362.45 above with
+four calls and 344.31 below with three, each drawn once. That is 21 at `srMinStars` 1 and 5 at
+`srMinStars` 2. The video's 344.3, its fib 1 at the 20 Nov low 344.33, was entered too and removed
+the same day on request: it sat a cent from the 344.31 trigger, the same low read by two sources.
+The line is archived in `docs/tsla_video_level_removed_dec11.txt`. The closest pair is again 344.31
+against 344.84, the same weekly speed line read on the daily, 0.53 apart. The Fibonacci layer adds up to six dotted lines on top. 417.83, 270.88 and 231.16, which the commentary named again, are listed once, and what
 it said of them is in the calls and the bias. 297.83 is entered as spoken, the Jul low on the
 candles being 297.38. Both triggers were conditional on the close of Fri 11 Dec, which at 349.17
 fired neither; they stay armed, so on a later close they still fire.
@@ -781,8 +782,8 @@ Friday did to it, checked against the candle by the replay.
   10 Dec) because the average moves every day; META's 655 and 627 and AMZN's 248 are entered as the
   round numbers he said, with the day's 50 and 200 DMA in the comments.
 - **No bias line for TSLA, META or AMZN in the second box**, so the first box's bias stays the one
-  read. TSLA's 344.3 is his fib 1, a cent from the Wicked trigger 344.31; both were said, so both
-  are drawn, and it is the user's call whether one goes.
+  read. TSLA's 344.3, his fib 1, was entered and then removed on request, a cent from the Wicked
+  trigger 344.31 that marks the same low; the line is archived.
 
 What Fri 11 Dec did, a day after the video:
 
@@ -795,7 +796,7 @@ What Fri 11 Dec did, a day after the video:
 | VIX | 23.25 | failed under 28.3 (high 27.95) and closed back under 26 and 24, his bearish-VIX case |
 | META | 687.34 | gapped to 668.05 and closed above 648.5 and 655; the after-hours gap down did not hold |
 | AMZN | 252.39 | at 252.3, still above 248 and 246.8 |
-| TSLA | 349.17 | under 344.3 intraday (343.60), back above it on the close |
+| TSLA | 349.17 | under 344.31 intraday (343.60), back above it on the close |
 
 **Every call's clock starts on 30 Nov**, the same `winFrom` as the rest, so a cross before 10 Dec
 shows too: META closed under 637 on 3 Dec, a week before the video named the level, and that arrow
@@ -836,7 +837,8 @@ also why `max_bars_back` is set to 500.
 Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
 literal, re-implements the token loop, and checks every ticker's prices, star counts, notes and
 if-then calls against what was entered, in order and to the cent. It also checks both TSLA
-archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec. It reads both paste
+archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and the video's
+344.3 removed 11 Dec. It reads both paste
 boxes, checks the second box's levels and comments against the candles in
 `tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py`.
 
