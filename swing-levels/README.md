@@ -1383,8 +1383,10 @@ python3 tools/morning-brief.py --asof 2026-12-10
 python3 tools/morning-brief.py --near 1         # triggers within a whole daily ATR
 ```
 
-A scheduled task runs it on weekday mornings at 07:13 New York time, before the open, in a new
-session each time, and reports what it prints. It changes no file.
+A scheduled task, `Swing Levels morning brief`, runs it Monday to Friday at 08:43 Kyiv time,
+01:43 in New York: the close before is long final and the open is hours off. It runs in a new
+session each time, reports what the tool prints, and changes no file. Monday's brief covers
+Friday's close.
 
 What it cannot know:
 
