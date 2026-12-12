@@ -92,7 +92,8 @@
  - bias Tested the channel bottom ~2 wk ago: replaced. The week closed 420.28.
  - > 382.61 => 514.29 @1-2w: price held above 382.61 and 514.29 was not reached (high 446.50
    since 6 Dec). The 12 Dec commentary did not repeat it; it sees trade inside 387.88-519.56
-   through Jan.
+   through Jan. PUT BACK in the first paste box on 12 Dec, the same day, at the owner's
+   instruction, exactly as it stood. Its line stays below as the record.
  - > 514.29 => 606.00 and 633.46 @3-5w: never fired. Replaced by > 519.56 => 606.00 and 630.67.
  - < 382.61 => 267.07 @3-5w: never fired (low 402.69). Replaced by < 387.88 => 267.07.
 

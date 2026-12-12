@@ -572,7 +572,7 @@ block in the second:
 | PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 13, all unrated: 10 from 6 Dec, 3 from 12 Dec | 7 |
 | INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 7 from 6 Dec, 4 from 12 Dec | 5 |
 | AVGO | Wicked Market Leaders weekly of 12 Dec 2026, which replaced the user's 11 Dec trade plan the same day at the user's request | 6, all unrated | 5 |
-| AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 5 from 6 Dec, 3 from 12 Dec | 3 |
+| AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels and one restored call, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 5 from 6 Dec, 3 from 12 Dec | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
 | SPY | a trading video of Thu 10 Dec 2026 and the daily chart in it, entered 11 Dec | 8, all unrated: 6 fibs as printed, 701 and 699 as spoken | 3 |
@@ -908,11 +908,12 @@ How each call's words became a tag, so any can be corrected:
 | INTC > 60.12 → 102.21 | by the end of Q1, or a couple of months with an expansion of volatility | `@2027-03-31` |
 | AVGO > 390.43 → 495 | the 495 high within two or three months | `@2-3m` |
 | AVGO > 390.43 → 550s | the 550s and climbing over the following three to five months | `@3-5m` |
+| AMD > 382.61 → 514.29 | should test it over the next week or two (the 6 Dec call, restored 12 Dec) | `@1-2w` |
 | AMD > 519.56 → 606.00 / 630.67 | a three to five week target | `@3-5w` |
 
 The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
 `@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags, as
-`docs/market_leaders_calls_retired_dec12.txt` keeps the 30 tags of the 6 Dec calls retired on 12 Dec.
+`docs/market_leaders_calls_retired_dec12.txt` keeps the 30 tags of the 6 Dec calls retired on 12 Dec (one of them, AMD's `@1-2w`, is back in the box).
 MSFT's and AVGO's 550s, META's 790s-800s, the low-180s of SPCX and GOOGL and PLTR's upper-120s are zones in words, so they get the
 time on their label and no box: there is no price to put one on.
 
@@ -1014,8 +1015,11 @@ again in the second (428.40, 398.01, 679.60, 640.70, 720.69, 104.83, 141.87, 181
 of those notes still name the retired calls, as the reports wrote them. Two retired calls have no
 successor, which is worth knowing: GOOGL's > 335.55 → 450s (the 12 Dec commentary calls a close
 above 332.57 a long-term buy signal and names no target) and TSM's < 384.22 → 318.48 (not repeated).
-MU's < 538.38 → 311.49 also has none: the 12 Dec commentary gives MU no sell call. Nor does AMD's
-> 382.61 → 514.29: the 12 Dec commentary sees trade inside 387.88–519.56 through January instead. The replay checks
+MU's < 538.38 → 311.49 also has none: the 12 Dec commentary gives MU no sell call. AMD's
+> 382.61 → 514.29 had none either, the 12 Dec commentary seeing trade inside 387.88–519.56 through
+January instead, and **the user asked for it back the same day**: it is in the first box again,
+exactly as it stood, in an AMD block of its own with no bias line, and its archived line stays as
+the record. The replay checks
 each ticker's levels from both boxes, the new calls and their tags, and that no retired trigger is
 left.
 

@@ -735,12 +735,17 @@ check("AVGO: the archived 289.96 is the low of the week of 30 Mar and 251.88 the
 # 382.61 is garbled four ways in the transcript and printed on the charts. The yellow boxes (379.00,
 # 382.61, 1.0541; 304.92) are the tool's channel readouts and the top-left box (466.00, 441.35, 451.14,
 # -39.29) its last bar. 267.07 is printed; the candles have that week's high a cent higher, at 267.08.
+# The 6 Dec call above 382.61 for 514.29 was retired with the rest on 12 Dec and put back in the
+# first box the same day at the user's request, exactly as it stood.
 mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07] + [630.67, 519.56, 387.88],
-    [(387.88, True, 267.07), (519.56, False, 606.00), (519.56, False, 630.67)],
-    2, "Upward trend framework through Q1",
+    [(382.61, False, 514.29), (387.88, True, 267.07), (519.56, False, 606.00), (519.56, False, 630.67)],
+    3, "Upward trend framework through Q1",
     absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346, 51956, 3878),
     collapse=(519.56, False, "606 / 630.67 (3–5 wk)"))
-check("AMD: none of the retired 6 Dec calls is left", all(tp not in (382.61, 514.29) for tp, _, _, _ in mdrules))
+check("AMD: of the 6 Dec calls only the restored > 382.61 for 514.29 is in, with its tag and note",
+      [(tp, dn, tg) for tp, dn, tg, _ in mdrules if tp in (382.61, 514.29)] == [(382.61, False, 514.29)]
+      and trig_targets(mdrules, 382.61, False) == "514.29 (1–2 wk)"
+      and any(n.startswith("Holding > 382.61, the bullish trend") for _, _, _, n in mdrules))
 _mb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AMD_weekly.json'))
 _mh = max(range(len(_mb['t'])), key=lambda i: _mb['h'][i])
 check("AMD: 606.00 is the low of the week that made the high (the low of the high)",
@@ -924,9 +929,11 @@ check("the Market Leaders archive exists", ARCH7.exists())
 if ARCH7.exists():
     _a7 = open(ARCH7, encoding='utf-8').read()
     _a7_lines = [l for l in _a7.split("\n") if l.startswith(("bias ", "< ", "> "))]
-    check("50 lines archived, ten biases and 40 calls, none still in either box",
+    _a7_back = [l for l in _a7_lines if l in plan.split("\n")]
+    check("50 lines archived, ten biases and 40 calls, and only AMD's restored 514.29 call is in a box",
           len(_a7_lines) == 50 and sum(1 for l in _a7_lines if l.startswith("bias ")) == 10
-          and not any(l in plan for l in _a7_lines))
+          and len(_a7_back) == 1 and _a7_back[0].startswith("> 382.61 => 514.29 @1-2w  ")
+          and _a7_back[0] in plan1.split("\n"))
     _a7_body = _a7[_a7.index("(MSFT if-then calls"):]
     _a7_n = {tk: len(parse(_a7_body, tk)[3]) for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD")}
     check("they parse back into the calls each ticker had", _a7_n == {"MSFT": 4, "META": 4, "MU": 4, "SPCX": 4,
@@ -1105,7 +1112,7 @@ WINDOWS = {
     "PLTR":  {(143.49, True, "upper-120s"): "≤1 wk", (143.49, True, 109.13): "1–2 mo"},
     "INTC":  {(56.94, True, 51.28): "3–5 d", (56.94, True, 41.76): "by 31 Jan", (51.28, True): "3–5 wk",
               (60.12, False, 84.75): "by 31 Jan", (60.12, False, 102.21): "by 31 Mar"},
-    "AMD":   {(519.56, False): "3–5 wk"},
+    "AMD":   {(382.61, False): "1–2 wk", (519.56, False): "3–5 wk"},
     "AVGO":  {(390.43, False, 495): "2–3 mo", (390.43, False, "550s"): "3–5 mo"},
 }
 ntag = 0
@@ -1122,7 +1129,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("34 tags in the plan, each one entered on purpose", ntag == 34)
+check("35 tags in the plan, each one entered on purpose", ntag == 35)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
