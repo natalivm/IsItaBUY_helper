@@ -177,6 +177,11 @@ ups, dns, sr, rules, bias = parse(BOXES, "TSLA")
 # Retired from this script's paste box on 6 Dec. This folder's archive is the record and must hold
 # all 20 prices, in order, to the cent. Nothing here reads scalp-levels/ any more.
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
+# The comments that stood in the two boxes until 12 Dec, when the script went over TradingView's
+# size limit and they moved to a file of their own. What they say of the candles is still checked,
+# read from there.
+NOTES = DOCS / 'plan_notes.txt'
+notes_txt = open(NOTES, encoding='utf-8').read() if NOTES.exists() else ""
 ARCH = DOCS / 'tsla_swing_plan_retired_dec06.txt'
 
 def swing_line(text):
@@ -885,8 +890,11 @@ def sma(sym, day, n):
     return round(sum(b['c'][i-n+1:i+1]) / n, 2)
 
 print("\nthe second box")
-check("it opens with a comment, so no block runs on into it from the first box",
-      plan2.lstrip().startswith("(") and plan2.split("\n")[0].startswith("(Second box"))
+check("neither box carries a comment: they count against the script's size, and stand in docs/plan_notes.txt",
+      NOTES.exists() and not [l for l in plan.split("\n") if l[:1] in ("(", " ")]
+      and "(Second box, opened 11 Dec 2026" in notes_txt and notes_txt.count("[stood after: ") == 57)
+check("a block cannot run on from the first box into the second: the Pine starts each box outside any block",
+      src.count("inBlock := false\n        curFrom := na") == 1)
 
 ticker_section("SPY", [732.71, 729.10, 725.55, 713.97, 708.87, 701, 699, 687.63],
     [(702.38, True, 696.49), (696.49, True, 687.63), (708.95, False, 713.97)],
@@ -950,9 +958,9 @@ check("AMZN: the call under 246.8 has not fired", fires("AMZN", 246.8, True) == 
 # Each block's comment says how Fri 11 Dec traded. Every one of those numbers is a candle.
 check("AVGO: 495 is the 3 Jun high and 289.96 the 30 Mar low, as the comment says",
       (fbar("AVGO", "2026-06-03", "h"), fbar("AVGO", "2026-03-30", "l")) == (495.00, 289.96)
-      and "the 3 Jun high, 495.00 on the candles" in plan2.replace("\n ", " "))
+      and "the 3 Jun high, 495.00 on the candles" in notes_txt.replace("\n ", " "))
 check("AVGO: the week closed 350.80, 2.78 short of 353.58",
-      round(353.58 - fbar("AVGO", "2026-12-11", "c"), 2) == 2.78 and "2.78 short of 353.58" in plan2.replace("\n ", " "))
+      round(353.58 - fbar("AVGO", "2026-12-11", "c"), 2) == 2.78 and "2.78 short of 353.58" in notes_txt.replace("\n ", " "))
 # --- the 6 Dec Market Leaders calls and bias, retired 12 Dec ---
 ARCH7 = DOCS / 'market_leaders_calls_retired_dec12.txt'
 print("\nthe 6 Dec Market Leaders calls, retired 12 Dec")
@@ -969,7 +977,7 @@ if ARCH7.exists():
     _a7_n = {tk: len(parse(_a7_body, tk)[3]) for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD")}
     check("they parse back into the calls each ticker had", _a7_n == {"MSFT": 4, "META": 4, "MU": 4, "SPCX": 4,
           "GOOGL": 4, "AMZN": 3, "TSM": 3, "PLTR": 7, "INTC": 3, "AMD": 4})
-    check("the first box says where they went", "docs/market_leaders_calls_retired_dec12.txt" in plan1.replace("\n ", " "))
+    check("the plan notes say where they went", "docs/market_leaders_calls_retired_dec12.txt" in notes_txt.replace("\n ", " "))
 
 # --- 23 of the 6 Dec Market Leaders levels, retired 12 Dec ---
 # Each was last week's reading of a sloped line or a zone the 12 Dec weekly read again, so the
@@ -1015,10 +1023,10 @@ if ARCH8.exists():
     _amd = [v for v, _, _ in parse(plan1, "AMD")[2]]
     check("AMD's 382.61 and 514.29 stay, under the restored call, and the archive says so",
           382.61 in _amd and 514.29 in _amd and "382.61 and 514.29" in _a8 and "NOT retired" in _a8)
-    check("the first box says where they went", "docs/market_leaders_levels_retired_dec12.txt" in plan1.replace("\n ", " "))
+    check("the plan notes say where they went", "docs/market_leaders_levels_retired_dec12.txt" in notes_txt.replace("\n ", " "))
 
 # AVGO's plan comments are in the archive since 12 Dec; what they say is still checked there.
-_said = (plan2 + "\n" + _a6).replace("\n ", " ")
+_said = (plan2 + "\n" + notes_txt + "\n" + _a6).replace("\n ", " ")
 check("AVGO: the Nov highs in the comment are the candles', 369.82 on 12 Nov and 369.26 on 19 Nov",
       (fbar("AVGO", "2026-11-12", "h"), fbar("AVGO", "2026-11-19", "h")) == (369.82, 369.26)
       and "369.82 on 12 Nov" in _said and "369.26 on 19 Nov" in _said)
@@ -1777,6 +1785,39 @@ check("a level that draws as a trigger keeps its own words, on the trigger's hov
       "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 39
       and level_words("MSFT", 453.14).startswith("Ceiling of the broken support"))
 
+# --- the script's size ---
+# TradingView refuses a script over 100,256 compiled tokens and counts the text in it as well as
+# the code. It shows the count only when the limit is broken: 102,414 on 12 Dec, for a script of
+# 39,711 characters of code with the spaces and comments out and 78,188 characters of text, of
+# which 52,858 were the two paste boxes and 20,582 settings tooltips. Whether tooltips count is
+# not known, so the estimate here takes the code and every string, which reads that script as
+# 117,899. The budget is set well under what that script measured.
+def size_estimate(text):
+    i, n, strs, code = 0, len(text), 0, []
+    while i < n:
+        ch = text[i]
+        if ch in "\"'":
+            j = i + 1
+            while j < n and text[j] != ch:
+                j += 2 if text[j] == "\\" else 1
+            strs += j - i - 1
+            code.append("S")
+            i = j + 1
+        elif text[i:i + 2] == "//":
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        else:
+            code.append(ch)
+            i += 1
+    return len(re.sub(r"\s+", "", "".join(code))), strs
+_sz_code, _sz_text = size_estimate(src)
+print("\nthe script's size")
+print("    code %d characters without spaces or comments, text %d, together %d" % (_sz_code, _sz_text, _sz_code + _sz_text))
+check("code and text together stay under 90,000, the script that broke the limit reading 117,899 here",
+      _sz_code + _sz_text < 90000)
+check("no settings tooltip runs past 120 characters",
+      all(len(t) <= 120 for t in re.findall(r'tooltip\s*=\s*"((?:[^"\\]|\\.)*)"\)$', src, re.M)))
+
 print("\ncoverage")
 def plan_tickers(text):
     out = []
@@ -1798,9 +1839,10 @@ check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLT
               "SPY", "QQQ", "NVDA", "IWM", "VIX", "AVGO"])
 check("the Pine collects the tickers from both boxes", "planTickers(planText, planText2)" in src
       and "for planBox in array.from(planText, planText2)" in src)
-mt = re.search(r'showDash = input\.bool\(.*?as shipped: ([A-Z0-9., !_]+?)\.\\n', src)
-check("the settings note lists the same tickers, in the same order",
-      bool(mt) and [t.strip() for t in mt.group(1).split(",")] == tks)
+# The settings note that listed the tickers went with the other long tooltips on 12 Dec, to get
+# the script back under the size limit. The dashboard's own row lists them from the plan.
+check("no settings note repeats the ticker list, the dashboard reads it from the plan",
+      "as shipped: TSLA" not in src and "planTks" in src)
 check("a heading with a colon is not taken for a ticker",
       plan_tickers("Support and Resistance:\nTSLA:\n1 *  x") == ["TSLA"])
 check("trendlines draw on every chart by default, built from its own pivots",

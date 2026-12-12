@@ -24,6 +24,7 @@ in source and is obviously wrong on a chart.
 | `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
 | `tools/check-pine.py`, `tools/preflight-pine.py` | static checks for the Pine source: escapes, indents, loop guards, undefined names. **Run both after every edit** |
 | `RULES.md` | the working rules, above all that a level the user provides is never altered |
+| `docs/plan_notes.txt` | the notes on where each pasted block came from and how its chart was read. They stood as comments inside the two paste boxes until 12 Dec, when the script went over TradingView's size limit; they are here word for word, each under the line it stood after |
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
@@ -598,8 +599,9 @@ bytes, 28%). The Pine reads the first box and then the second, a block ending wh
 ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
 first box's, which is why the second box's video blocks for TSLA, META and AMZN carry none. The
 Market Leaders blocks of 12 Dec carry theirs, and so does AVGO's: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
-any of the three ways. After the retirements of 12 Dec the first box holds 24,600 characters, 60% of
-the limit, and the second 27,649, 68%.
+any of the three ways. After the retirements of 12 Dec the first box held 24,600 characters, 60% of
+the limit, and the second 27,649, 68%. With the comments out, later the same day, they hold 11,837
+and 19,471 (see The size limit, below).
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -1274,6 +1276,31 @@ The pair search runs only when a new pivot confirms — the one moment the answe
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
 also why `max_bars_back` is set to 500.
+
+## The size limit, 12 Dec
+
+TradingView refused the script on 12 Dec: `Compiled code contains too many tokens: 102414. The
+limit is 100256`. Its compiler counts the text inside a script as well as the code, and the
+script was 39,711 characters of code, with the spaces and comments out, around 78,188 characters
+of text: 52,858 in the two paste boxes and 20,582 in settings tooltips. The user said to delete
+the description text, so three things went:
+
+| what | before | after | where it is now |
+|---|---|---|---|
+| comments in the paste boxes, 57 of them | 20,871 characters | 0 | `docs/plan_notes.txt`, word for word, each under the line it stood after |
+| settings tooltips, 54 | 20,582 characters | 8 short ones, 362 | the sections of this README |
+| the header comment | 72 lines | 6 | this README; comments do not count, it was only shortened |
+
+No level, call, bias or `from` line was touched: every ticker parses to the same levels and calls
+as before, which was checked line for line when the comments were lifted out. The boxes now hold
+only what the script reads, and the rule is in `RULES.md`. The colour inputs that shared a row
+(`inline`) are one to a row, which removes the editor's warning CW10026.
+
+How TradingView counts is not published beyond "the size of the translated script", and it shows
+the count only when the limit is broken. The replay carries an estimate, code characters plus
+text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it and the
+slimmed one 75,927. **The script cannot be compiled from here**, so each build is checked by
+pasting it into TradingView.
 
 ## The review of 12 Dec
 
