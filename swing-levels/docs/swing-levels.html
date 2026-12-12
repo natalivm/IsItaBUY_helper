@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1769 lines</span><span>166.9 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1797 lines</span><span>168.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -971,6 +971,16 @@ trigNotes(float px, bool dn) =&gt;
                 s += (s == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;→ &quot; + tgtWin(i) + &quot;   &quot; + rgTxt.get(i)
     s
 
+<span class="c">// What the list says of the level a trigger sits on, stars and note. That level draws as the</span>
+<span class="c">// trigger, so without this its own words were on the chart nowhere.</span>
+levelWords(float v) =&gt;
+    string s = &quot;&quot;
+    if srPx.size() &gt; 0
+        for i = 0 to srPx.size() - 1
+            if srPx.get(i) == v and srTag.get(i) != &quot;&quot;
+                s += (s == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + srTag.get(i)
+    s
+
 isTrigger(float v) =&gt;
     bool f = false
     if rgPx.size() &gt; 0
@@ -996,7 +1006,7 @@ dPack() =&gt;
     float a = ta.atr(14)
     [close, close[1], close[2], a, a[1], time_close, time_close[1]]
 [dC, dC1, dC2, dA, dA1, dT, dT1] = request.security(syminfo.tickerid, &quot;1D&quot;, dPack(), lookahead = barmerge.lookahead_on)
-[lC, lA, lT] = request.security_lower_tf(syminfo.tickerid, &quot;1D&quot;, [close, ta.atr(14), time_close], ignore_invalid_timeframe = true)
+[lC, lA, lT, lH, lL] = request.security_lower_tf(syminfo.tickerid, &quot;1D&quot;, [close, ta.atr(14), time_close, high, low], ignore_invalid_timeframe = true)
 bool dHigher = timeframe.in_seconds(timeframe.period) &gt; timeframe.in_seconds(&quot;1D&quot;)
 var int   dDone  = na     // the close time of the last day read
 var float dPrevC = na     // over 1D: the close of that day
@@ -1072,14 +1082,27 @@ if rgPx.size() &gt; 0 and dHigher and not na(lC)
                         lastSigB := bar_index
                 dPrevC := lC.get(k)
                 dDone  := tk
-<span class="c">// A target counts as reached once a bar after the day its trigger fired trades through it.</span>
+<span class="c">// A target counts as reached once a day after the day its trigger fired trades through it. A bar</span>
+<span class="c">// that opens exactly at that day&#x27;s close is the next day, as on a market that never shuts. Over 1D</span>
+<span class="c">// the bar that holds the fire holds the days after it too, so the days are read one by one: by</span>
+<span class="c">// the bar alone, a fire on Tuesday and a target reached on Thursday read as hit on the daily and</span>
+<span class="c">// as still open, then missed, on the weekly.</span>
 if rgPx.size() &gt; 0
     for i = 0 to rgPx.size() - 1
         float tg = rgTgt.get(i)
         int   ft = rgFire.get(i)
-        if not na(ft) and time &gt; ft and rgHit.get(i) == 0.0 and not na(tg)
-            if rgDown.get(i) ? low &lt;= tg : high &gt;= tg
-                rgHit.set(i, 1.0)
+        if not na(ft) and rgHit.get(i) == 0.0 and not na(tg)
+            bool td = rgDown.get(i)
+            if dHigher
+                if not na(lT)
+                    int nH = lT.size()
+                    if nH &gt; 0
+                        for k = 0 to nH - 1
+                            if lT.get(k) &gt; ft and (td ? lL.get(k) &lt;= tg : lH.get(k) &gt;= tg)
+                                rgHit.set(i, 1.0)
+            else if time &gt;= ft
+                if td ? low &lt;= tg : high &gt;= tg
+                    rgHit.set(i, 1.0)
 
 <span class="c">// ───────────── Drawing (redrawn on the last bar only) ─────────────</span>
 var array&lt;line&gt;  dLines = array.new&lt;line&gt;()
@@ -1514,7 +1537,8 @@ if barstate.islast
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
                 addTag(tp, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, false), tc)
-                setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, true) + &quot;\n\n&quot; + trigNotes(tp, dn))
+                string lw = levelWords(tp)
+                setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, true) + &quot;\n\n&quot; + trigNotes(tp, dn) + (lw == &quot;&quot; ? &quot;&quot; : &quot;\n\n&quot; + lw))
                 pkPx.push(tp)
                 pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
@@ -1815,7 +1839,10 @@ if showDash and barstate.islast
         if vpShown
             vpRow(dash, vpR)
     else
-<span class="c">        // Nearest trigger either side of price.</span>
+<span class="c">        // The nearest call still waiting either side of price: above the close an up call, which</span>
+<span class="c">        // waits on a close above its price, and below it a down call. Taken by price alone, the</span>
+<span class="c">        // nearest one above could be a down call the close was already under, and the row then</span>
+<span class="c">        // read its price with no target after it (MSFT&#x27;s 453.14 on 12 Dec).</span>
         float upP = na
         float dnP = na
         int   upI = -1
@@ -1823,10 +1850,11 @@ if showDash and barstate.islast
         if rgPx.size() &gt; 0
             for i = 0 to rgPx.size() - 1
                 float tp = rgPx.get(i)
-                if tp &gt; close and (na(upP) or tp &lt; upP)
+                bool  td = rgDown.get(i)
+                if not td and tp &gt;= close and (na(upP) or tp &lt; upP)
                     upP := tp
                     upI := i
-                if tp &lt; close and (na(dnP) or tp &gt; dnP)
+                if td and tp &lt;= close and (na(dnP) or tp &gt; dnP)
                     dnP := tp
                     dnI := i
 
@@ -1868,7 +1896,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1276 lines</span><span>91.6 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1328 lines</span><span>95.5 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2697,8 +2725,10 @@ Each trigger fires once and then stays quiet until a daily close has moved `Re-a
 close this far away` (default **0.75**) daily ATR away, so every chart re-arms on the same day too.
 Without that, closes either side of 404.11 day after day print an arrow each and bury the one that
 mattered. Same idea as the re-arm on Scalp Levels&#x27; rejection warnings. A target counts as reached
-on a bar after the day that fired it; on a weekly chart that is the next week&#x27;s bar, so a target
-reached later in the week that fired shows a week late there.
+on a day after the day that fired it, on every chart. A weekly or monthly chart reads the days
+inside each of its bars for this, the same way it reads their closes, so a fire on Tuesday and a
+target reached on Thursday is `target hit` there too. (Until the review of 12 Dec it read its own
+bars, and that target showed as open, then missed, unless the next week reached it again.)
 
 **Trigger lines are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing
 ladder is noise on a 5m chart. A trigger is a price to watch on any chart — 404.11 and 388.02 are
@@ -2797,8 +2827,8 @@ Fifteen rows, answering where we are and what happens next either way.
 |---|---|
 | structure | up / down / range, from the HH-HL-LH-LL reading |
 | bias | the `bias` line from the paste, verbatim |
-| next up | price, distance, and every target it leads to |
-| next down | the same, below |
+| next up | the nearest up call above the close: its price and every target it leads to |
+| next down | the nearest down call below the close, the same way |
 | last signal | which trigger last fired, and how many bars ago |
 | key pivots | the levels rated at or above `Key pivots: at least this many stars` |
 | swing high / swing low | the most recent confirmed pivots |
@@ -3083,6 +3113,56 @@ on the last bar so the live chart is current. Running it every bar would be the 
 several thousand times the cost. Each candidate&#x27;s validity scan is capped at 400 bars, which is
 also why `max_bars_back` is set to 500.
 
+## The review of 12 Dec
+
+The script was read end to end for bugs and for places where it contradicts itself, and every
+call was replayed against a year of daily closes. Three things were wrong in the code and are
+fixed. Two more are in how the plan is read, and are open because closing them changes the paste.
+
+**Fixed**
+
+| what | what it did | now |
+|---|---|---|
+| `next up` / `next down` | took the nearest trigger by price, whichever way it pointed, then looked up its targets for the row&#x27;s own direction. A down call above the close has none, so MSFT read `453.14 →` with nothing after it, and INTC `56.94 →`, TSM `384.82 →`, META `679.60 →` below, MU `752.30 →` below | the nearest **up** call at or above the close, and the nearest **down** call at or below it. MSFT reads `477.83 → 550s (by 31 Mar)` |
+| target reached | tested the chart&#x27;s own bar, `time &gt; ft`. On a weekly or monthly chart the bar holding the fire was never read, so a target reached later in that week was missed. On a market that never shuts, the day after the fire opens exactly at `ft` and was skipped | read by days over 1D, and `time &gt;= ft` under it |
+| a level under a trigger | a list level at a trigger&#x27;s price draws once, as the trigger, and its own note was then on the chart nowhere. 39 levels, MSFT&#x27;s 453.14 `Ceiling of the broken support…` among them | the level&#x27;s stars and note are on the trigger&#x27;s hover, under the calls |
+
+**Open: every clock starts on 30 Nov**
+
+`Start the clocks from` is one date for the whole plan, and most calls in it are now from 10 and
+12 Dec. A close through a trigger between 30 Nov and the day the call was made starts that call&#x27;s
+clock anyway. As the plan stands on 12 Dec:
+
+| call | made | clock started | what the chart says |
+|---|---|---|---|
+| INTC &lt; 56.94 → 51.28, 3–5 d | 12 Dec | 7 Dec | window 10–12 Dec, already over: `target missed` on the first day after the call |
+| GOOGL &lt; 292.63 → 252.95, 1–2 wk | 12 Dec | 2 Dec | window 9–16 Dec, ten days ahead of the call |
+| GOOGL &gt; 292.63 → 332.57 by 31 Jan | 12 Dec | 30 Nov | open, at a close of 268.85, on a close above that the call still waits for |
+| INTC &gt; 60.12 → 84.75 / 102.21 | 12 Dec | 1 Dec | open, at a close of 54.65, the same way |
+| SPCX &lt; 137.34 → 104.83, 3–5 wk | 12 Dec | 4 Dec | open, though the close has been back above 137.34 since 9 Dec |
+
+Moving the one date to 12 Dec is no cure: IWM&#x27;s close below 265 on 10 Dec was a real fire of a
+call made that day, and it would be lost. The cure is a date per block, a line in the paste such
+as `from 2026-12-12`, with the trigger armed afresh on that day. That adds a line to pasted
+blocks, so it waits for a yes.
+
+**Open: calls already past their trigger**
+
+A trigger fires on a close *through* its price. Four calls are worded as holding above or below a
+price the close is already beyond, so as written they never fire and their clocks never start
+unless price first goes back: AMD &gt; 382.61 → 514.29 (1–2 wk), PLTR &gt; 146.89 → low-200s,
+TSM &lt; 384.82 → 291.48 and AVGO &lt; 353.58 → 289.96. Each still draws as a trigger line with its
+targets. They are as given, so nothing was changed.
+
+**Noted, as given**
+
+- Levels a few cents apart, from two sources or two weeks: MSFT 350.55 and 350.60, AMZN 239.45
+  and 239.5, META 648.4 and 648.5, PLTR 109.02 and 109.13. Each draws its own line.
+- AMD carries the restored 6 Dec call above 382.61 beside the 12 Dec call below 387.88. They are
+  the same rising channel bottom read a week apart, 5.27 apart, and between the two both hold.
+- AVGO 353.58, GOOGL 292.63 and SPCX 137.34 each carry a call both ways, so each draws two
+  trigger lines on one price, one label for each direction.
+
 ## Honest limits
 
 - **Nothing here is fitted.** Scalp Levels&#x27; `u` is a measured multiple of ATR with a published
@@ -3148,7 +3228,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit b078ff6f, 12 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit c5ae2c7a, 12 Dec 2026.</footer>
 </div>
 <script>
 {
