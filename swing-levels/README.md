@@ -314,6 +314,44 @@ line, so on that chart all six draw.
 share lands in a row, the POC is the fullest row, the value area holds at least its share and
 stopped as soon as it did.
 
+### Swing-anchored VWAPs — who is winning since the turn
+
+Added the same day, on request. A calendar VWAP forgets the swing on the first of the month. These
+two start at a swing instead, and each is the average price paid by everyone who has traded since
+it, weighted by volume:
+
+| | | |
+|---|---|---|
+| `AVWAP from high` | pink curve | the average buyer since the last swing high. Under it they are losing, and a rally up to it meets their selling. Reclaiming it is what a recovery has to do |
+| `AVWAP from low` | cyan curve | the average buyer since the last swing low. Above it they are winning, and a pullback to it is where they defend. Losing it says the bounce has failed |
+
+Each is drawn as a curve from its anchor bar to the last bar, then a dotted stub to its label,
+which carries the anchor's date. No bands: the two lines are the levels.
+
+**The anchors are the Fibonacci layer's swings**, the major ones as shipped, a turn of 5 ATR, so
+they hold still until price makes a new swing and never slide. The high is the major ladder's 0.
+The low is the latest one: the confirmed swing low while a leg up runs, and while a leg down is
+still falling its lowest low so far, since the low price is bouncing from is the one whose buyers
+matter. `Anchored at the` switches to the recent swings, 3 ATR, which on a trending chart often
+puts one anchor on the bar price is at; an anchor under 2 bars old is not drawn.
+
+**How it is computed.** A swing is confirmed bars after it happened, so nothing can be summed
+forward from it. The script keeps the running sums of price times volume and of volume for every
+bar, and the VWAP from an anchor is the difference of two entries over the difference of two
+others. It runs on the chart's own bars, typical price `hlc3`, the anchor bar included.
+
+**AVGO on the daily chart at the 11 Dec close.** The anchors are the 495.00 high of 3 Jun and the
+278.00 low of 25 Nov, the leg down from 495 not yet confirmed as over.
+
+| | VWAP | against the plan |
+|---|---|---|
+| from the 3 Jun high, 134 bars | 361.85 | 8 under the 370 breakout. A daily close above 370 has also reclaimed the average buyer since the top |
+| from the 25 Nov low, 12 bars | 324.22 | 1.78 under the 326 ✕ and beside the recent 0.382, 324.49. A close under the plan's stop is also a close under everyone who bought the bounce |
+
+The close, 350.80, is between the two: above the buyers since the low, under the buyers since the
+top. Neither number was fitted to the plan. That the stop and the breakout each have one beside
+them is the plan's levels and the volume agreeing.
+
 ## Label collisions
 
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars
@@ -855,7 +893,7 @@ Fifteen rows, answering where we are and what happens next either way.
 | channel | width, in price and in ATR |
 | fib | the nearest Fibonacci levels either side, `▼ lost` when the one above was lost lately; the anchors on hover |
 | value | the period, and where the close sits against its value area and its VWAP: `month · above value · above VWAP`. Every level of both periods on hover |
-| drawn | the crowding check, flagged past 20, with the Fibonacci lines and the profile's levels counted after a `+` |
+| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the profile's levels and the swing-anchored VWAPs counted after a `+` |
 | ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
@@ -1104,7 +1142,8 @@ also why `max_bars_back` is set to 500.
   daily candles, but only TradingView runs it: the first look at a 1h chart is the real test.
 
 - **The VWAP and the volume profile are not compiled here either.** `ta.vwap` with a band, three
-  `plot` calls and a `fill`, and a second `request.security_lower_tf` for the smaller bars. The
+  `plot` calls and a `fill`, a second `request.security_lower_tf` for the smaller bars, and two
+  `polyline` curves for the swing-anchored VWAPs. The
   arithmetic is checked in Python on Yahoo's bars; what TradingView hands back for the smaller
   bars, how far back it has them, and whether a bar still trading is counted once are only seen
   on a chart. The profile also assumes a bar's volume is spread evenly over its range, which is

@@ -12,6 +12,9 @@ What the layer draws, added on 12 Dec 2026 at the user's request:
   · The same three levels of the period before, which no longer move.
   · One period for both, picked from the chart: a day under 1h, a week from 1h, a month on the
     daily, a quarter from 2 days, a year on the weekly and above.
+  · Two swing-anchored VWAPs, from the last major swing high and the last major swing low, the
+    swings fibZig finds. A swing is confirmed bars after it happened, so the script keeps running
+    sums for every bar and takes the VWAP from an anchor as a difference of two of them.
 
 This checks the arithmetic, on a profile small enough to work by hand and on AVGO's 30 minute bars
 for November and December to the close of 11 Dec, the bars the daily chart's monthly profile is
@@ -84,6 +87,23 @@ def vwap_band(hs, ls, cs, vs, mult=1.0):
     m = spv / sv
     sd = math.sqrt(max(spv2 / sv - m * m, 0.0))
     return m, m + mult * sd, m - mult * sd
+
+
+def running_sums(hs, ls, cs, vs):
+    """avPV and avV: price times volume, and volume, summed to each bar."""
+    pv, v, out_pv, out_v = 0.0, 0.0, [], []
+    for h, l, c, x in zip(hs, ls, cs, vs):
+        pv, v = pv + (h + l + c) / 3 * x, v + x
+        out_pv.append(pv)
+        out_v.append(v)
+    return out_pv, out_v
+
+
+def av_at(spv, sv, a, i):
+    """avAt: the VWAP at bar i of everything traded from bar a on, bar a included."""
+    pv = spv[i] - (spv[a - 1] if a > 0 else 0.0)
+    v = sv[i] - (sv[a - 1] if a > 0 else 0.0)
+    return pv / v if v > 0 else None
 
 
 def period_for(sec, pick='auto'):
@@ -192,6 +212,28 @@ def main():
     spot = 'above value' if close > out['Dec'][1] else 'below value' if close < out['Dec'][2] else 'in value'
     print('     the close %.2f is %s and %s VWAP' % (close, spot, 'above' if close >= m else 'below'))
 
+    print('the swing-anchored VWAPs')
+    spv, sv = running_sums([10, 20, 30], [10, 20, 30], [10, 20, 30], [3, 1, 1])
+    # From bar 0: (30 + 20 + 30) / 5 = 16. From bar 1: (20 + 30) / 2 = 25. From bar 2: 30.
+    check('by hand: from each bar on, the anchor bar included', [av_at(spv, sv, a, 2) for a in (0, 1, 2)] == [16.0, 25.0, 30.0])
+    check('by hand: at the anchor bar it is that bar alone', av_at(spv, sv, 1, 1) == 20.0)
+    D = BARS['AVGO_D']
+    spv, sv = running_sums(D['h'], D['l'], D['c'], D['v'])
+    last = len(D['t']) - 1
+    # The anchors are the major zigzag's, which the replay checks against fib-check: the 495.00 high
+    # of 3 Jun and, the leg down from it not yet confirmed as over, its lowest low, 278.00 on 25 Nov.
+    ih, il = D['t'].index('2026-06-03'), D['t'].index('2026-11-25')
+    check('the fixture has the two swings: 495.00 on 3 Jun and 278.00 on 25 Nov', D['h'][ih] == 495.0 and D['l'][il] == 278.0 and max(D['h'][ih:]) == 495.0 and min(D['l'][ih:]) == 278.0)
+    for tag, a in (('high of 3 Jun', ih), ('low of 25 Nov', il)):
+        got = av_at(spv, sv, a, last)
+        direct = vwap_band(D['h'][a:], D['l'][a:], D['c'][a:], D['v'][a:])[0]
+        print('     AVGO from the %s: %.2f over %d daily bars' % (tag, got, last - a + 1))
+        check('from the %s: the difference of the running sums is the sum from the anchor' % tag, abs(got - direct) < 1e-6)
+        check('from the %s: it sits inside the range traded since' % tag, min(D['l'][a:]) < got < max(D['h'][a:]))
+    hi_v, lo_v = av_at(spv, sv, ih, last), av_at(spv, sv, il, last)
+    check('AVGO at the 11 Dec close: 361.85 from the high, 324.22 from the low', (round(hi_v, 2), round(lo_v, 2)) == (361.85, 324.22), '%.2f, %.2f' % (hi_v, lo_v))
+    check('the close, 350.80, is between them: above the buyers since the low, under the buyers since the top', lo_v < D['c'][last] < hi_v)
+
     print('the script says the same')
     src = [
         ('one period for both', 'ta.vwap(hlc3, vpNew, vwBand > 0 ? vwBand : 1.0)'),
@@ -207,6 +249,12 @@ def main():
         ('the previous period keeps its bars', 'vqH := vcH'),
         ('the line breaks between periods', 'plot(vwOn and not vpNew ? vwMid : na, "VWAP"'),
         ('a level folds into a pasted line', 'qTxt.set(q, qTxt.get(q) + "  · " + nm)'),
+        ('the running sums, written by index', 'avPV.set(bar_index, avP0 + hlc3 * avVv)'),
+        ('the anchored VWAP is a difference of them', 'float pv = avPV.get(i) - (a > 0 ? avPV.get(a - 1) : 0.0)'),
+        ('from the high and from the latest low of the picked swings', 'int   ancB = sw == 0 ? (swMaj ? zmHiB : zrHiB) : (swMaj ? zmLwB : zrLwB)'),
+        ('the latest low is the running one on a leg down', 'zUp ? zLo : zExt, zUp ? zLoB : zExtB, zUp ? zLoT : zExtT]'),
+        ('an anchor under 2 bars old is not drawn', 'bar_index - ancB >= 2'),
+        ('as shipped: on, at the major swings', 'swPick   = input.string(SW_MAJ,'),
         ('as shipped: 50 rows', 'vpRows   = input.int(50,'),
         ('as shipped: 70%', 'vpVaPct  = input.float(70,'),
         ('as shipped: one deviation', 'vwBand   = input.float(1.0,'),

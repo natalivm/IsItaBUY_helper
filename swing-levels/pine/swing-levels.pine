@@ -48,6 +48,13 @@
 //     bar says nothing about where inside its range the volume traded. The chart's own, like the
 //     fibs: a level on a pasted line is named on that line's label instead of drawn beside it.
 //
+//   · Swing-anchored VWAPs (12 Dec, on request) — the VWAP of everything traded since the last
+//     major swing high, and since the last major swing low, the same swings the major Fibonacci
+//     ladder runs between. The first is what the average buyer since the top paid, where a rally
+//     meets sellers getting out even. The second is what the average buyer since the low paid,
+//     where a pullback meets them defending it. A calendar VWAP forgets the swing on the first of
+//     the month; these do not.
+//
 // A trigger fires only on a daily close through it, on every chart, the arrow on the bar that
 // ends the day (12 Dec): an hour that closes through a trigger on a day that closes back fires
 // nothing.
@@ -128,6 +135,12 @@ vpRows   = input.int(50, "Profile rows", minval = 10, maxval = 150, group = GRP_
 vpVaPct  = input.float(70, "Value area, % of the volume", minval = 10, maxval = 95, step = 1, group = GRP_VP, tooltip = "70 is the convention, about one standard deviation of a bell curve. The area grows from the POC one row at a time, taking whichever neighbour holds more volume.")
 vpHist   = input.bool(false, "Draw the profile itself", group = GRP_VP, tooltip = "The current period's volume by price as bars growing right from where the period began, the value area's rows in the value area colour. Off as shipped: the three levels say most of it and the chart already carries a plan.")
 vpHistW  = input.int(30, "Profile width, % of the period", minval = 5, maxval = 100, group = GRP_VP)
+const string SW_MAJ = "Major swings"
+const string SW_REC = "Recent swings"
+showSw   = input.bool(true, "Draw the swing-anchored VWAPs", group = GRP_VP, tooltip = "Two more VWAPs, each started at a swing instead of at the turn of a calendar period: one from the last swing high and one from the last swing low. Each is the average price paid by everyone who has traded since that turn, weighted by volume.\n\nFrom the high: the average buyer since the top. Under it they are losing, and a rally up to it meets their selling. Reclaiming it is what a recovery has to do.\n\nFrom the low: the average buyer since the bottom. Above it they are winning, and a pullback to it is where they defend. Losing it says the bounce has failed.\n\nThe swings are the ones the Fibonacci ladders are built on, so they move only when price makes a new swing. While a leg down is still falling the low is the lowest low so far, and while a leg up is still rising the high is the highest high so far, so each restarts on a new extreme. One that started less than 2 bars ago is not drawn. No bands: the two lines are the levels.")
+swPick   = input.string(SW_MAJ, "Anchored at the", options = [SW_MAJ, SW_REC], group = GRP_VP, tooltip = "Major swings are the turns of at least the Major swing size in the Fibonacci settings, 5 ATR as shipped. Recent swings are the smaller ones, 3 ATR, which on a trending chart often puts one anchor on the bar price is at.")
+swHiCol  = input.color(#ff80ab, "From the high", group = GRP_VP, inline = "sc")
+swLoCol  = input.color(#00e5ff, "From the low", group = GRP_VP, inline = "sc")
 vwCol    = input.color(#ff9800, "VWAP", group = GRP_VP, inline = "vc")
 vaCol    = input.color(#42a5f5, "Value area", group = GRP_VP, inline = "vc")
 pocCol   = input.color(#e040fb, "POC", group = GRP_VP, inline = "vc", tooltip = "The POC is not red, as it is on most volume profiles, because red here already means a level under the close.")
@@ -403,10 +416,13 @@ fibZig(float rev) =>
                 zExtB := bar_index
                 zExtT := time
     bool zUp = zD == 1
-    [zLo, zLoB, zLoT, zUp ? zExt : zHi, zUp ? zExtB : zHiB, zUp ? zExtT : zHiT]
+    // The last three are the latest low: the confirmed one while a leg up runs, and while a leg down
+    // is still falling the lowest low so far. The ladders do not use it. The swing-anchored VWAP
+    // starts from it, since the low price is bouncing from is the one whose buyers matter.
+    [zLo, zLoB, zLoT, zUp ? zExt : zHi, zUp ? zExtB : zHiB, zUp ? zExtT : zHiT, zUp ? zLo : zExt, zUp ? zLoB : zExtB, zUp ? zLoT : zExtT]
 
-[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT] = fibZig(fibRev)
-[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT] = fibZig(fibMajRev)
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev)
 
 fibRatio(float r) =>
     str.tostring(r, "#.###")
@@ -539,6 +555,31 @@ vpCalc(array<float> hs, array<float> ls, array<float> vs, int nRows, float pct, 
                 stp := st
     [poc, vah, val, bot, stp]
 
+// The swing-anchored VWAPs. An anchor is only known after the fact, a swing being confirmed bars
+// after it happened, so nothing can be summed forward from it. Instead the running sums of price
+// times volume and of volume are kept for every bar, one entry a bar, and the VWAP from any bar a
+// to any bar i is the difference of two entries over the difference of two others. Written by
+// index, so a bar still trading overwrites its own entry instead of adding one.
+var array<float> avPV = array.new<float>()
+var array<float> avV  = array.new<float>()
+if showSw
+    float avP0 = bar_index > 0 and avPV.size() >= bar_index ? avPV.get(bar_index - 1) : 0.0
+    float avV0 = bar_index > 0 and avV.size() >= bar_index ? avV.get(bar_index - 1) : 0.0
+    float avVv = nz(volume)
+    if avPV.size() > bar_index
+        avPV.set(bar_index, avP0 + hlc3 * avVv)
+        avV.set(bar_index, avV0 + avVv)
+    else
+        avPV.push(avP0 + hlc3 * avVv)
+        avV.push(avV0 + avVv)
+
+// The VWAP at bar i of everything traded from bar a on, bar a included.
+avAt(int a, int i) =>
+    float pv = avPV.get(i) - (a > 0 ? avPV.get(a - 1) : 0.0)
+    float v  = avV.get(i) - (a > 0 ? avV.get(a - 1) : 0.0)
+    v > 0 ? pv / v : na
+
+var int swDrawn = 0
 var string vpTxt = ""
 var string vpTip = ""
 var int    vpOn  = 0     // profile levels named on a pasted line instead of drawn
@@ -932,6 +973,7 @@ if rgPx.size() > 0
 var array<line>  dLines = array.new<line>()
 var array<label> dLabs  = array.new<label>()
 var array<box>   dBoxes = array.new<box>()
+var array<polyline> dPolys = array.new<polyline>()
 var int   lvDrawn = 0
 var int   lvTicks = 0     // minor list levels drawn as a tick, not counted as crowding
 var float chWidth = na
@@ -1117,6 +1159,9 @@ if barstate.islast
     for bx in dBoxes
         box.delete(bx)
     dBoxes.clear()
+    for pg in dPolys
+        polyline.delete(pg)
+    dPolys.clear()
     lvDrawn := 0
     lvTicks := 0
     chWidth := na
@@ -1524,6 +1569,34 @@ if barstate.islast
             vpTxt := "no volume"
             vpTip := "No volume has been reported for this " + vpWord + ", so there is no VWAP or profile to draw."
 
+    // ── Swing-anchored VWAPs: from the last swing high, and from the last swing low ──
+    swDrawn := 0
+    if showSw and avPV.size() == bar_index + 1
+        bool swMaj = swPick == SW_MAJ
+        for sw = 0 to 1
+            int   ancB = sw == 0 ? (swMaj ? zmHiB : zrHiB) : (swMaj ? zmLwB : zrLwB)
+            int   ancT = sw == 0 ? (swMaj ? zmHiT : zrHiT) : (swMaj ? zmLwT : zrLwT)
+            float ancP = sw == 0 ? (swMaj ? zmHi : zrHi) : (swMaj ? zmLw : zrLw)
+            if not na(ancB) and not na(ancP) and bar_index - ancB >= 2
+                float avNow = avAt(ancB, bar_index)
+                if not na(avNow)
+                    // The curve, a point a bar from the anchor, or from as far back as a drawing reaches.
+                    array<chart.point> pts = array.new<chart.point>()
+                    for i = math.max(ancB, bar_index - 4999) to bar_index
+                        float y = avAt(ancB, i)
+                        if not na(y)
+                            pts.push(chart.point.from_index(i, y))
+                    if pts.size() > 1
+                        color  c  = sw == 0 ? swHiCol : swLoCol
+                        string nm = sw == 0 ? "high" : "low"
+                        dPolys.push(polyline.new(pts, line_color = c, line_width = 2))
+                        addLine(bar_index, avNow, xr, avNow, color.new(c, 40), 1, line.style_dotted)
+                        addTag(avNow, "  AVWAP from " + nm + " " + fibDate(ancT), c)
+                        swDrawn += 1
+                        vpTip += (vpTip == "" ? "" : "\n") + "VWAP since the " + str.tostring(ancP, format.mintick) + " " + nm + " of " + fibDate(ancT) + ", " + str.tostring(avNow, format.mintick) + (close >= avNow ? ", close above" : ", close below")
+        if vpTxt == "" and swDrawn > 0
+            vpTxt := "swing VWAPs"
+
     float rowH = na(viewRng) or viewRng <= 0 ? close * 0.004 : viewRng / labRows(labSize)
     emitTags(xr, math.max(rowH, syminfo.mintick))
 
@@ -1579,7 +1652,7 @@ if showDash and barstate.islast
     // not-covered line, so what is on the chart is read off the board as it is on a covered one.
     bool tlRows = not active and tlEvery and showTl
     bool fbRows = not active and showFib
-    bool vpShown = not active and (showVwap or showVp)
+    bool vpShown = not active and (showVwap or showVp or showSw)
     int  vpR    = (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
     int  infoR  = active ? 14 : vpR + (vpShown ? 1 : 0)
     dash.cell(0, infoR, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
@@ -1640,6 +1713,6 @@ if showDash and barstate.islast
         dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
         dRow(dash, 10, "channel", cTxt, color.white)
-        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (swDrawn > 0 ? " + " + str.tostring(swDrawn) + " AVWAP" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
         fibRow(dash, 12)
         vpRow(dash, 13)

@@ -936,6 +936,22 @@ check("AVGO daily at the 11 Dec close: VAH 340.63, POC 312.82, VAL 300.75, and N
 check("none of the six is within 0.10 daily ATR, 1.93, of a pasted AVGO line, so all six draw",
       all(min(abs(x - p) for p in AVGO_PLAN) > 0.10 * 19.28 for x in _six))
 
+# The swing-anchored VWAPs start at the major zigzag's high and its latest low. On AVGO's daily
+# chart that is the 495.00 of 3 Jun and, the leg down not yet confirmed as over, the 278.00 of 25 Nov.
+check("the swing-anchored VWAPs have their own switch and are on by default", re.search(r'showSw\s*=\s*input\.bool\(true,', src) is not None)
+check("AVGO's anchors are the major zigzag's: the 495.00 high of 3 Jun and the running 278.00 low of 25 Nov",
+      (_avz['hi'], _avd(_avz['hi_i'])) == (495.0, "2026-06-03") and not _avz['up']
+      and (_avz['ext'], _avd(_avz['ext_i'])) == (278.0, "2026-11-25"))
+_sd = _vc.BARS["AVGO_D"]
+check("the volume fixture's daily bars are the fib fixture's, to the cent",
+      all((h, l, c) == (fbar("AVGO", t, "h"), fbar("AVGO", t, "l"), fbar("AVGO", t, "c")) for t, h, l, c in zip(_sd['t'], _sd['h'], _sd['l'], _sd['c'])))
+_sp, _sv = _vc.running_sums(_sd['h'], _sd['l'], _sd['c'], _sd['v'])
+_sw = [round(_vc.av_at(_sp, _sv, _sd['t'].index(d), len(_sd['t']) - 1), 2) for d in ("2026-06-03", "2026-11-25")]
+check("AVGO at the 11 Dec close: 361.85 from the high, 324.22 from the low", _sw == [361.85, 324.22])
+check("the VWAP from the low sits 1.78 under the plan's 326 ✕ and beside the recent 0.382, 324.49",
+      round(326 - _sw[1], 2) == 1.78 and abs(_sw[1] - 324.49) < 0.5)
+check("the VWAP from the high sits under the plan's 370 breakout, 8.15 below it", round(370 - _sw[0], 2) == 8.15)
+
 # --- the Fibonacci layer the Pine draws from each chart's own swings ---
 print("\nFibonacci layer (tools/fib-check.py)")
 check("tools/fib-check.py passes: the layer rebuilds his QQQ, TSLA and NVDA ladders and holds still",
@@ -952,8 +968,8 @@ check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.g
 # The swings are kept in var state, so fibZig has to run on every bar: called at the top level, once
 # per ladder, never inside the last-bar block. It judges closed bars only.
 check("fibZig runs on every bar at the top level, once for each ladder",
-      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT\] = fibZig\(fibRev\)$', src, re.M) is not None
-      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT\] = fibZig\(fibMajRev\)$', src, re.M) is not None
+      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev\)$', src, re.M) is not None
+      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev\)$', src, re.M) is not None
       and src.count("fibZig(") == 3)
 _zb = src[src.index("fibZig(float rev) =>"):src.index("[zrLo, zrLoB")]
 check("it moves a swing only on a closed bar, with the turn in ATR, and the windows are gone",
