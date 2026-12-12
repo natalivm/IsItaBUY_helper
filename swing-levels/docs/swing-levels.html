@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1940 lines</span><span>135.5 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1953 lines</span><span>136.6 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -199,7 +199,7 @@ trigCol   = input.color(#ffb300, &quot;Open windows, bias, last signal&quot;, gr
 
 labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB)
 labNote  = input.int(26, &quot;Notes on the chart up to (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A longer note shows as … and is read on hover.&quot;)
-labGap   = input.float(1.0, &quot;Label spacing ×&quot;, minval = 0.5, maxval = 4, step = 0.25, group = GRP_DB)
+labGap   = input.float(1.0, &quot;Label spacing ×&quot;, minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = &quot;Lower it when the price axis is stretched by hand, which the script cannot see.&quot;)
 labWrap  = input.int(0, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;0 = one line.&quot;)
 labLines = input.int(3, &quot;Lines per label, at most&quot;, minval = 1, maxval = 6, group = GRP_DB)
 
@@ -218,7 +218,11 @@ const int   MAXPIV = 60     // pivots kept per side; older ones fall off the fro
 const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
 
 float atrv = ta.atr(14)
-int   xr   = bar_index + 20
+<span class="c">// Every line ends at xr and its label starts LEAD bars further right, at the bar the labels</span>
+<span class="c">// always stood on. A thin leader joins the two, so a label the stack has moved off its line</span>
+<span class="c">// still points at it.</span>
+const int LEAD = 3
+int   xr   = bar_index + 20 - LEAD
 
 <span class="c">// How much price one row of label text covers, used to keep labels apart. Pine cannot read the</span>
 <span class="c">// pane&#x27;s height or zoom, so this assumes the pane shows about the last 100 bars, which is what a</span>
@@ -233,6 +237,12 @@ int   xr   = bar_index + 20
 <span class="c">// and close levels printed over each other. Reading the zoom makes the script run again whenever</span>
 <span class="c">// the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and</span>
 <span class="c">// `Label spacing` scales either, for a price scale stretched by something other than the bars.</span>
+<span class="c">//</span>
+<span class="c">// A price axis dragged by hand is the case nothing here can see: QQQ&#x27;s 4h with seventy bars in</span>
+<span class="c">// view spans 120 points, the axis was stretched to show 42 of them, and the rows came out 54</span>
+<span class="c">// pixels apart for text 20 tall, so a dozen labels stood up to 100 pixels off their lines</span>
+<span class="c">// (12 Dec). The leaders in emitTags tie each label to its line whatever the axis does, and</span>
+<span class="c">// `Label spacing` goes down to 0.1 to close the stack up: 0.35 for that chart.</span>
 var float visHi = na
 var float visLo = na
 if time &gt;= chart.left_visible_bar_time and time &lt;= chart.right_visible_bar_time
@@ -1401,7 +1411,10 @@ emitTags(int x, float row) =&gt;
                     for r = 0 to n - 1
                         int id = oq.get(k)
                         int h  = wh.get(id)
-                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left, tooltip = qTip.get(id) == &quot;&quot; ? &quot;&quot; : qLead.get(id) + qTip.get(id)))
+<span class="c">                        // From the end of the label&#x27;s own line to the label, flat where it was</span>
+<span class="c">                        // not moved.</span>
+                        dLines.push(line.new(x, qPx.get(id), x + LEAD, y - h * row / 2, color = color.new(qCol.get(id), 40), width = 1))
+                        dLabs.push(label.new(x + LEAD, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left, tooltip = qTip.get(id) == &quot;&quot; ? &quot;&quot; : qLead.get(id) + qTip.get(id)))
                         y -= h * row
                         k += 1
     qPx.clear()
@@ -2039,7 +2052,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1617 lines</span><span>116.1 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1630 lines</span><span>117.0 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2434,6 +2447,19 @@ printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was t
 again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
 stretched by something other than the bars, a line far from price or another indicator, still makes
 rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
+
+**A price axis dragged by hand is the case the script cannot see** (12 Dec). On QQQ&#x27;s 4h chart
+seventy bars were in view, spanning 120 points, and the axis had been stretched to show 42 of
+them. Rows came out 54 pixels apart for text 20 pixels tall, so a dozen labels stood up to 100
+pixels off their lines, every line itself in the right place. Two things answer it:
+
+- **Each label has a leader.** Every line now ends three bars before its label and a thin line in
+  the label&#x27;s colour joins the two, flat where the label was not moved and slanted where the
+  stack moved it. Whatever the axis does, a label points at its own line. The labels stand on the
+  bar they always stood on.
+- **`Label spacing ×` goes down to 0.1**, in steps of 0.05; it stopped at 0.5. The value that
+  closes the stack up is the share of the bars&#x27; range the axis shows: 42 of 120 is 0.35 for that
+  chart. Double-clicking the price axis puts it back on auto, where 1 is right.
 
 ### Stacking
 
@@ -3660,7 +3686,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 71523ca1, 12 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 155fc9fc, 12 Dec 2026.</footer>
 </div>
 <script>
 {
