@@ -392,6 +392,19 @@ again whenever the chart is scrolled or zoomed. Pine cannot read the price scale
 stretched by something other than the bars, a line far from price or another indicator, still makes
 rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
 
+**A price axis dragged by hand is the case the script cannot see** (12 Dec). On QQQ's 4h chart
+seventy bars were in view, spanning 120 points, and the axis had been stretched to show 42 of
+them. Rows came out 54 pixels apart for text 20 pixels tall, so a dozen labels stood up to 100
+pixels off their lines, every line itself in the right place. Two things answer it:
+
+- **Each label has a leader.** Every line now ends three bars before its label and a thin line in
+  the label's colour joins the two, flat where the label was not moved and slanted where the
+  stack moved it. Whatever the axis does, a label points at its own line. The labels stand on the
+  bar they always stood on.
+- **`Label spacing ×` goes down to 0.1**, in steps of 0.05; it stopped at 0.5. The value that
+  closes the stack up is the share of the bars' range the axis shows: 42 of 120 is 0.35 for that
+  chart. Double-clicking the price axis puts it back on auto, where 1 is right.
+
 ### Stacking
 
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars

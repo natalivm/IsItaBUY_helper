@@ -108,7 +108,7 @@ trigCol   = input.color(#ffb300, "Open windows, bias, last signal", group = GRP_
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
 labNote  = input.int(26, "Notes on the chart up to (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A longer note shows as … and is read on hover.")
-labGap   = input.float(1.0, "Label spacing ×", minval = 0.5, maxval = 4, step = 0.25, group = GRP_DB)
+labGap   = input.float(1.0, "Label spacing ×", minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = "Lower it when the price axis is stretched by hand, which the script cannot see.")
 labWrap  = input.int(0, "Wrap labels at (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "0 = one line.")
 labLines = input.int(3, "Lines per label, at most", minval = 1, maxval = 6, group = GRP_DB)
 
@@ -127,7 +127,11 @@ const int   MAXPIV = 60     // pivots kept per side; older ones fall off the fro
 const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
 
 float atrv = ta.atr(14)
-int   xr   = bar_index + 20
+// Every line ends at xr and its label starts LEAD bars further right, at the bar the labels
+// always stood on. A thin leader joins the two, so a label the stack has moved off its line
+// still points at it.
+const int LEAD = 3
+int   xr   = bar_index + 20 - LEAD
 
 // How much price one row of label text covers, used to keep labels apart. Pine cannot read the
 // pane's height or zoom, so this assumes the pane shows about the last 100 bars, which is what a
@@ -142,6 +146,12 @@ int   xr   = bar_index + 20
 // and close levels printed over each other. Reading the zoom makes the script run again whenever
 // the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and
 // `Label spacing` scales either, for a price scale stretched by something other than the bars.
+//
+// A price axis dragged by hand is the case nothing here can see: QQQ's 4h with seventy bars in
+// view spans 120 points, the axis was stretched to show 42 of them, and the rows came out 54
+// pixels apart for text 20 tall, so a dozen labels stood up to 100 pixels off their lines
+// (12 Dec). The leaders in emitTags tie each label to its line whatever the axis does, and
+// `Label spacing` goes down to 0.1 to close the stack up: 0.35 for that chart.
 var float visHi = na
 var float visLo = na
 if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
@@ -1310,7 +1320,10 @@ emitTags(int x, float row) =>
                     for r = 0 to n - 1
                         int id = oq.get(k)
                         int h  = wh.get(id)
-                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left, tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)))
+                        // From the end of the label's own line to the label, flat where it was
+                        // not moved.
+                        dLines.push(line.new(x, qPx.get(id), x + LEAD, y - h * row / 2, color = color.new(qCol.get(id), 40), width = 1))
+                        dLabs.push(label.new(x + LEAD, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left, tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)))
                         y -= h * row
                         k += 1
     qPx.clear()

@@ -1451,6 +1451,22 @@ check("a row of text is measured on the bars in view, the last 100 only where th
       "if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time" in src
       and "float viewRng = (na(visHi) or na(visLo) or visHi <= visLo ? rng100 : visHi - visLo) * labGap" in src)
 check("Label spacing ships at 1", re.search(r'labGap\s*=\s*input\.float\(1\.0,', src) is not None)
+# 12 Dec: QQQ's 4h with the price axis stretched by hand. The bars in view spanned 120 points, the
+# axis showed 42, and the labels stood up to 100 pixels off lines that were themselves right.
+check("Label spacing goes down to 0.1 for a price axis stretched by hand, which Pine cannot read",
+      re.search(r'labGap\s*=\s*input\.float\(1\.0, "Label spacing ×", minval = 0\.1, maxval = 4, step = 0\.05,', src) is not None)
+check("every line ends three bars before its label, which stands where it always did, 20 bars out",
+      "const int LEAD = 3" in src and "int   xr   = bar_index + 20 - LEAD" in src
+      and "dLabs.push(label.new(x + LEAD, y - h * row / 2, wt.get(id), style = label.style_label_left," in src)
+check("a leader joins each label to the end of its own line, at the line's own price",
+      "dLines.push(line.new(x, qPx.get(id), x + LEAD, y - h * row / 2, color = color.new(qCol.get(id), 40), width = 1))" in src
+      and src.index("dLines.push(line.new(x, qPx.get(id), x + LEAD") < src.index("dLabs.push(label.new(x + LEAD"))
+_q = stack([(p_, 1) for p_ in (659.13, 657.21, 651.78, 651.76, 649.04, 649.02, 645.40, 643.90, 643.77, 640.85, 634.00, 632.68)], 119.91 / 38)
+_q2 = stack([(p_, 1) for p_ in (659.13, 657.21, 651.78, 651.76, 649.04, 649.02, 645.40, 643.90, 643.77, 640.85, 634.00, 632.68)], 0.35 * 119.91 / 38)
+print("    QQQ 4h, furthest label from its line: %.2f points at spacing 1, %.2f at 0.35"
+      % (max(abs(y - p_) for p_, y, _ in _q), max(abs(y - p_) for p_, y, _ in _q2)))
+check("the QQQ chart replayed: at spacing 1 a label stands over 5 points off its line, at 0.35 under 1",
+      max(abs(y - p_) for p_, y, _ in _q) > 5 and max(abs(y - p_) for p_, y, _ in _q2) < 1)
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
