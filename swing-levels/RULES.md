@@ -19,13 +19,17 @@ This is enforced in `swing-levels.pine`:
 - `onlyPlan` (default on): a chart whose ticker has no block in the plan draws nothing at all.
 - Pasted prices are never clustered, ranked or merged with the computed ones.
 
-**Two layers are drawn on every chart, pasted levels or not**, because neither is a level filled
-in for a ticker: the **trendlines** (no published list contains one) and, since 11 Dec at the
-user's request, the **Fibonacci layer**, two ladders built from the chart's own swings. Each is
-switched off by its own input (`showTl`, `showFib`). The trendlines are also gated by `tlOn`. The
+**Three layers are drawn on every chart, pasted levels or not**, because none is a level filled
+in for a ticker: the **trendlines** (no published list contains one), since 11 Dec at the
+user's request the **Fibonacci layer**, two ladders built from the chart's own swings, and since
+12 Dec at the user's request the **VWAP and volume profile**, the period's VWAP with its band and
+the POC and value area of this period and the one before. Each is
+switched off by its own input (`showTl`, `showFib`, `showVwap` and `showVp`). The trendlines are also gated by `tlOn`. The
 Fibonacci layer is not: since 11 Dec it stays apart from the trendline settings. Its lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
-a published level. Neither touches the pasted arrays: no pasted level is moved, hidden, merged or
-re-rated by them. Anything else computed still stands down wherever something is pasted.
+a published level. The profile's tags are `VAH`, `POC`, `VAL` and `VWAP`, the finished period's led
+by `PD`, `PW`, `PM`, `PQ` or `PY`, in colours no pasted level takes. None of the three touches the
+pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
+level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
 
 ## Two paste boxes
 

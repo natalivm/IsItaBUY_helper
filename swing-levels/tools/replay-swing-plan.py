@@ -915,6 +915,27 @@ for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN", "AVGO"):
 check("META: the comment's Fri 11 Dec open and close are the candle's, 668.05 and 687.34",
       "Fri 11 Dec opened %.2f & closed %.2f" % (fbar("META", "2026-12-11", "o"), fbar("META", "2026-12-11", "c")) in _said)
 
+# --- the VWAP and volume profile, added 12 Dec on request ---
+print("\nVWAP and volume profile (tools/vp-check.py)")
+_vspec = importlib.util.spec_from_file_location("vp_check", pathlib.Path(__file__).resolve().parent / "vp-check.py")
+_vc = importlib.util.module_from_spec(_vspec)
+_vspec.loader.exec_module(_vc)
+check("tools/vp-check.py passes: the profile and the band hold to their definition", _vc.run())
+check("the VWAP has its own switch and is on by default", re.search(r'showVwap\s*=\s*input\.bool\(true,', src) is not None)
+check("the profile has its own switch and is on by default", re.search(r'showVp\s*=\s*input\.bool\(true,', src) is not None)
+check("the previous period draws dashed", 'vpMark(p, x1, nm, vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)' in src)
+check("the current period draws solid", 'vpMark(p, x0, nm, k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)' in src)
+check("the layer is not gated to the plan's tickers", re.search(r'if showVp and vpFits\n', src) is not None)
+check("it is drawn after the pasted lines and before the labels go out",
+      src.index('array<float> pkPx = array.new<float>()') < src.index('[cPoc, cVah, cVal, cBot, cStp] = vpCalc(') < src.index('emitTags(xr, math.max(rowH, syminfo.mintick))'))
+_dm = _vc.month_of("AVGO", "2026-12"); _nm = _vc.month_of("AVGO", "2026-11")
+_dp = _vc.vp_calc(_dm[0], _dm[1], _dm[3]); _np = _vc.vp_calc(_nm[0], _nm[1], _nm[3])
+_six = [round(x, 2) for x in (_dp[1], _dp[0], _dp[2], _np[1], _np[0], _np[2])]
+check("AVGO daily at the 11 Dec close: VAH 340.63, POC 312.82, VAL 300.75, and November's 356.97, 332.17, 303.71",
+      _six == [340.63, 312.82, 300.75, 356.97, 332.17, 303.71])
+check("none of the six is within 0.10 daily ATR, 1.93, of a pasted AVGO line, so all six draw",
+      all(min(abs(x - p) for p in AVGO_PLAN) > 0.10 * 19.28 for x in _six))
+
 # --- the Fibonacci layer the Pine draws from each chart's own swings ---
 print("\nFibonacci layer (tools/fib-check.py)")
 check("tools/fib-check.py passes: the layer rebuilds his QQQ, TSLA and NVDA ladders and holds still",

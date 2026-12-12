@@ -14,9 +14,10 @@ in source and is obviously wrong on a chart.
 
 | | |
 |---|---|
-| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
+| `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
 | `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
@@ -232,6 +233,86 @@ His small one (5 Nov to 12 Nov) sits inside the leg down into 20 Nov, so the rec
 is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 Jul low, but only
 because SPY's lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
 702.38 and 696.49 included. The layer is what the same rule finds on any chart.
+
+## VWAP and the volume profile — where the period's volume traded
+
+Added 12 Dec at the user's request, from a reference that asked for a VWAP with a single deviation
+band and the value area and POC of the current and the previous session, the previous dashed,
+every line named at its right end. That reference is a one minute gold chart. This is the same
+picture made to work on a swing chart.
+
+**What is drawn**
+
+| | | |
+|---|---|---|
+| `VWAP` | orange, with a shaded band | the volume-weighted average price since the period began, and one standard deviation of price around it, weighted by volume |
+| `POC` | magenta, solid, heavier | the point of control: the price row with the most volume in the period |
+| `VAH`, `VAL` | blue, solid | the top and bottom of the value area, the rows around the POC holding 70% of the period's volume |
+| `PM POC`, `PM VAH`, `PM VAL` | grey, dashed | the same three for the finished period, which no longer move. `PD` day, `PW` week, `PM` month, `PQ` quarter, `PY` year |
+
+Each line starts where its period began and runs to its label at the right edge, in the same
+column as every other label. The POC is not red, as it is on most profiles, because red here
+already means a level under the close.
+
+**How to read it.** Above the VWAP the period's buyers are in profit and tend to defend a pullback
+to it. Below it they are under water and tend to sell a bounce into it. Inside the value area
+price is accepted and rotates between VAL and VAH around the POC. A close outside it that holds is
+the market looking for a new value, and the edge it left is the first test on the way back. A
+finished period's POC that price has not returned to is a level it often does return to.
+
+**One period for both, picked from the chart.** The reference uses the session, which on a daily
+chart is a single bar. `Period` on Auto reads:
+
+| chart | period | the profile is cut from |
+|---|---|---|
+| under 1h | the day | 1 minute bars |
+| 1h up to the daily | the week | 5 minute bars |
+| the daily | the month | 30 minute bars |
+| 2 days up to the weekly | the quarter | 60 minute bars |
+| the weekly and above | the year | daily bars |
+
+Session on intraday charts and the month on the daily is TradingView's own Auto rule for its
+anchored profile. The week on 1h and 4h charts is this script's: a swing is read against the month
+and timed against the week, and a single session says little about either. Any period can be set
+by hand; one no longer than a bar of the chart draws nothing, and the dashboard says so.
+
+**Why smaller bars.** A daily bar says nothing about where inside its range the volume traded, so
+a monthly profile cut from 21 daily bars is mostly an assumption. `request.security_lower_tf`
+hands the script each chart bar's smaller bars, about 250 to 450 of them to a period, and each
+one's volume is spread evenly over the rows its range covers. Where TradingView has no smaller
+bars that far back, or the chart's own bar is the smaller, the chart's bars are used. The VWAP
+runs on the chart's own bars, as TradingView's does.
+
+**The profile.** The period's range is cut into `Profile rows`, 50. The POC is the middle of the
+fullest row. The value area grows from it one row at a time, taking whichever neighbour holds
+more volume, the upper on a tie, until it holds `Value area, %`, 70. A level cannot be finer than
+the range divided by the rows: AVGO's December, 300.75 to 353.22, has rows of 1.05.
+
+**Kept off the pasted levels.** A profile level within the Fibonacci confluence distance of a
+pasted line, 0.10 of a daily ATR, is named on that line's label, `· POC`, and draws no line of its
+own, exactly as a fib does. The VWAP always draws, since it moves.
+
+**The profile itself** is a switch, off as shipped: the current period's rows as bars growing
+right from where the period began, the value area's in blue. The three levels say most of it, and
+the chart already carries a plan.
+
+**AVGO on the daily chart at the 11 Dec close**, from Yahoo's 30 minute bars, so TradingView's
+will differ by a row here and there:
+
+| | VAH | POC | VAL |
+|---|---|---|---|
+| December so far | 340.63 | 312.82 | 300.75 |
+| November, dashed | 356.97 | 332.17 | 303.71 |
+
+December's VWAP is 328.87 on the daily bars, its band 315.59 to 342.16. The close, 350.80, is
+above the month's value and above its VWAP, a stretch over the band's top, which fits the plan's
+own bias not to chase it there. November's POC, 332.17, sits 3 under the plan's 335 pullback buy,
+and the band's top and December's VAH bracket 341. None of the six is within 1.93 of a pasted
+line, so on that chart all six draw.
+
+`tools/vp-check.py` ports the profile and the band and holds them to their definition: every
+share lands in a row, the POC is the fullest row, the value area holds at least its share and
+stopped as soon as it did.
 
 ## Label collisions
 
@@ -759,7 +840,7 @@ label and no box: there is no price to put one on.
 
 ## The dashboard
 
-Fourteen rows, answering where we are and what happens next either way.
+Fifteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
@@ -773,7 +854,8 @@ Fourteen rows, answering where we are and what happens next either way.
 | resistance / support | the trendline's value now and its distance in ATR |
 | channel | width, in price and in ATR |
 | fib | the nearest Fibonacci levels either side, `▼ lost` when the one above was lost lately; the anchors on hover |
-| drawn | the crowding check, flagged past 20, with the Fibonacci lines counted after a `+` |
+| value | the period, and where the close sits against its value area and its VWAP: `month · above value · above VWAP`. Every level of both periods on hover |
+| drawn | the crowding check, flagged past 20, with the Fibonacci lines and the profile's levels counted after a `+` |
 | ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
@@ -1021,6 +1103,13 @@ also why `max_bars_back` is set to 500.
   `request.security_lower_tf` over 1D. Both static checks pass and the replay mirrors the rule on
   daily candles, but only TradingView runs it: the first look at a 1h chart is the real test.
 
+- **The VWAP and the volume profile are not compiled here either.** `ta.vwap` with a band, three
+  `plot` calls and a `fill`, and a second `request.security_lower_tf` for the smaller bars. The
+  arithmetic is checked in Python on Yahoo's bars; what TradingView hands back for the smaller
+  bars, how far back it has them, and whether a bar still trading is counted once are only seen
+  on a chart. The profile also assumes a bar's volume is spread evenly over its range, which is
+  the usual approximation and still one.
+
 ## Verifying a change
 
 Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
@@ -1029,7 +1118,7 @@ if-then calls against what was entered, in order and to the cent. It also checks
 archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and the video's
 344.3 removed 11 Dec. It reads both paste
 boxes, checks the second box's levels and comments against the candles in
-`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py`.
+`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
 
 The static checks live in `tools/`; run them from this folder:
 
