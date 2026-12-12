@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1953 lines</span><span>136.6 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1977 lines</span><span>138.9 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -315,7 +315,7 @@ if not na(ph)
     ph1 := ph
     if showPiv and active
         string tg = na(ph2) ? &quot;H&quot; : ph1 &gt; ph2 ? &quot;HH&quot; : &quot;LH&quot;
-        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == &quot;HH&quot; ? &quot;Higher high: a swing high above the one before it.&quot; : tg == &quot;LH&quot; ? &quot;Lower high: a swing high below the one before it.&quot; : &quot;Swing high&quot;)
 
 if not na(pl)
     plPx.push(pl)
@@ -327,7 +327,7 @@ if not na(pl)
     pl1 := pl
     if showPiv and active
         string tg = na(pl2) ? &quot;L&quot; : pl1 &gt; pl2 ? &quot;HL&quot; : &quot;LL&quot;
-        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == &quot;HL&quot; ? &quot;Higher low: a swing low above the one before it.&quot; : tg == &quot;LL&quot; ? &quot;Lower low: a swing low below the one before it.&quot; : &quot;Swing low&quot;)
 
 <span class="c">// Trend is the two readings agreeing. Anything else is a range, including the common case of</span>
 <span class="c">// higher highs against lower lows — a broadening structure is not an uptrend.</span>
@@ -499,6 +499,16 @@ var int    fibOn    = 0     // Fibonacci levels named on a pasted line instead o
 string vpTf = vpPer == P_D ? &quot;1D&quot; : vpPer == P_W ? &quot;1W&quot; : vpPer == P_M ? &quot;1M&quot; : vpPer == P_Q ? &quot;3M&quot; : vpPer == P_Y ? &quot;12M&quot; : timeframe.in_seconds(timeframe.period) &lt; 3600 ? &quot;1D&quot; : timeframe.in_seconds(timeframe.period) &lt; 86400 ? &quot;1W&quot; : timeframe.in_seconds(timeframe.period) == 86400 ? &quot;1M&quot; : timeframe.in_seconds(timeframe.period) &lt; 604800 ? &quot;3M&quot; : &quot;12M&quot;
 string vpWord = vpTf == &quot;1D&quot; ? &quot;day&quot; : vpTf == &quot;1W&quot; ? &quot;week&quot; : vpTf == &quot;1M&quot; ? &quot;month&quot; : vpTf == &quot;3M&quot; ? &quot;quarter&quot; : &quot;year&quot;
 string vpPrev = vpTf == &quot;1D&quot; ? &quot;PD&quot; : vpTf == &quot;1W&quot; ? &quot;PW&quot; : vpTf == &quot;1M&quot; ? &quot;PM&quot; : vpTf == &quot;3M&quot; ? &quot;PQ&quot; : &quot;PY&quot;
+
+<span class="c">// What the short names stand for, read on hover (12 Dec, on request).</span>
+const string FIB_SAYS = &quot;Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high. major is the larger swing, recent the latest.&quot;
+const string VP_SAYS  = &quot;VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year.&quot;
+const string ATR_SAYS = &quot;ATR: average true range, the size of a typical bar on this chart.&quot;
+
+<span class="c">// k: 0 VAH, 1 POC, 2 VAL. prev: the finished period&#x27;s.</span>
+vpMeans(int k, bool prev) =&gt;
+    string band = str.tostring(vpVaPct) + &quot;% of the volume&quot;
+    (prev ? vpPrev + &quot; &quot; : &quot;&quot;) + (k == 0 ? &quot;VAH: value area high, the top of the prices that held &quot; + band : k == 1 ? &quot;POC: point of control, the price with the most volume&quot; : &quot;VAL: value area low, the bottom of the prices that held &quot; + band) + (prev ? &quot;, previous &quot; : &quot;, this &quot;) + vpWord
 <span class="c">// A period has to be longer than a bar of the chart, or every bar is a period of its own.</span>
 bool   vpFits = timeframe.in_seconds(vpTf) &gt; timeframe.in_seconds(timeframe.period)
 <span class="c">// The bars the profile is built from: about 250 to 450 of them to a period on a stock&#x27;s regular</span>
@@ -1285,10 +1295,12 @@ setTip(string t) =&gt;
 
 <span class="c">// A name folded onto a queued label, a Fibonacci or profile level on a pasted line, is added to its</span>
 <span class="c">// hover text too, so the hover always holds everything the label does.</span>
-foldTag(int q, string nm) =&gt;
+foldTag(int q, string nm, string ex) =&gt;
+<span class="c">    // A label that said it all gets its own words as the hover, so what nm stands for has somewhere to go.</span>
+    if qTip.get(q) == &quot;&quot;
+        qTip.set(q, qTxt.get(q))
     qTxt.set(q, qTxt.get(q) + &quot;  · &quot; + nm)
-    if qTip.get(q) != &quot;&quot;
-        qTip.set(q, qTip.get(q) + &quot;\n· &quot; + nm)
+    qTip.set(q, qTip.get(q) + &quot;\n· &quot; + ex)
 
 <span class="c">// What a label shows of a pasted note: all of it when it is labNote characters or fewer, else … for</span>
 <span class="c">// the hover. The note itself is never cut.</span>
@@ -1425,7 +1437,7 @@ emitTags(int x, float row) =&gt;
 
 <span class="c">// A profile level: named on a pasted line within d of it, like a Fibonacci level, or else drawn</span>
 <span class="c">// from where its period began with its name at the right edge. True when it was folded.</span>
-vpMark(float p, int x0, string nm, color c, int w, string sty, array&lt;float&gt; px, array&lt;int&gt; qi, float d) =&gt;
+vpMark(float p, int x0, string nm, string ex, color c, int w, string sty, array&lt;float&gt; px, array&lt;int&gt; qi, float d) =&gt;
     int on = -1
     if px.size() &gt; 0
         for m = 0 to px.size() - 1
@@ -1434,10 +1446,11 @@ vpMark(float p, int x0, string nm, color c, int w, string sty, array&lt;float&gt
                 on := m
     if on &gt;= 0
         int q = qi.get(on)
-        foldTag(q, nm)
+        foldTag(q, nm, ex)
     else
         addLine(math.max(x0, bar_index - 4999), p, xr, p, c, w, sty)
         addTag(p, &quot;  &quot; + nm, c)
+        setTip(ex)
     on &gt;= 0
 
 if barstate.islast
@@ -1815,12 +1828,12 @@ if barstate.islast
                                 on := m
                     if on &gt;= 0
                         int qi = pkQ.get(on)
-                        foldTag(qi, &quot;Fib &quot; + fNm.get(j))
+                        foldTag(qi, &quot;Fib &quot; + fNm.get(j), &quot;Fib &quot; + fNm.get(j) + &quot;. &quot; + FIB_SAYS)
                         fibOn += 1
                     else
                         addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
                         addTag(p, &quot;  Fib &quot; + fNm.get(j) + (mkS == &quot;&quot; ? &quot;&quot; : &quot;  &quot; + mkS), c)
-                        setTip(&quot;Fib &quot; + fNm.get(j) + &quot;  &quot; + mark)
+                        setTip(&quot;Fib &quot; + fNm.get(j) + &quot;  &quot; + mark + &quot;\n&quot; + FIB_SAYS)
                         fibDrawn += 1
         string aTxt = up.size() &gt; 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : &quot;—&quot;
         string bTxt = dn.size() &gt; 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : &quot;—&quot;
@@ -1843,6 +1856,7 @@ if barstate.islast
 <span class="c">            // The plot stops at the last bar; a dotted stub carries it to its name.</span>
             addLine(bar_index, vwMid, xr, vwMid, color.new(vwCol, 40), 1, line.style_dotted)
             addTag(vwMid, &quot;  VWAP &quot; + vpWord, vwCol)
+            setTip(&quot;VWAP: volume-weighted average price, the average price paid this &quot; + vpWord + &quot;, each trade counted by its size.&quot;)
             side  := close &gt;= vwMid ? &quot;above VWAP&quot; : &quot;below VWAP&quot;
             vpTip := vpWord + &quot; VWAP &quot; + str.tostring(vwMid, format.mintick) + (vwBand &gt; 0 ? &quot;, band &quot; + str.tostring(vwBot, format.mintick) + &quot; – &quot; + str.tostring(vwTop, format.mintick) : &quot;&quot;)
         if showVp
@@ -1865,7 +1879,7 @@ if barstate.islast
                 for k = 0 to 2
                     float  p  = k == 0 ? cVah : k == 1 ? cPoc : cVal
                     string nm = k == 0 ? &quot;VAH&quot; : k == 1 ? &quot;POC&quot; : &quot;VAL&quot;
-                    if vpMark(p, x0, nm, k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)
+                    if vpMark(p, x0, nm, vpMeans(k, false), k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)
                         vpOn += 1
                     else
                         vpDrawn += 1
@@ -1879,7 +1893,7 @@ if barstate.islast
                     for k = 0 to 2
                         float  p  = k == 0 ? qVah : k == 1 ? qPoc : qVal
                         string nm = vpPrev + (k == 0 ? &quot; VAH&quot; : k == 1 ? &quot; POC&quot; : &quot; VAL&quot;)
-                        if vpMark(p, x1, nm, vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)
+                        if vpMark(p, x1, nm, vpMeans(k, true), vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)
                             vpOn += 1
                         else
                             vpDrawn += 1
@@ -1913,7 +1927,7 @@ if barstate.islast
                         dPolys.push(polyline.new(pts, line_color = c, line_width = 2))
                         addLine(bar_index, avNow, xr, avNow, color.new(c, 40), 1, line.style_dotted)
                         addTag(avNow, &quot;  AVWAP from &quot; + nm + &quot; &quot; + fibDate(ancT), c)
-                        setTip(&quot;VWAP since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;: the average price paid by everyone who traded since, weighted by volume. Close &quot; + (close &gt;= avNow ? &quot;above&quot; : &quot;below&quot;) + &quot; it&quot;)
+                        setTip(&quot;AVWAP: anchored VWAP, the average price paid by everyone who traded since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;, weighted by volume. Close &quot; + (close &gt;= avNow ? &quot;above&quot; : &quot;below&quot;) + &quot; it&quot;)
                         swDrawn += 1
                         vpTip += (vpTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;VWAP since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;, &quot; + str.tostring(avNow, format.mintick) + (close &gt;= avNow ? &quot;, close above&quot; : &quot;, close below&quot;)
         if vpTxt == &quot;&quot; and swDrawn &gt; 0
@@ -1938,6 +1952,10 @@ var table dash = table.new(position.top_right, 2, 15, bgcolor = color.new(color.
 clip(string s) =&gt;
     str.length(s) &lt;= dashW ? s : str.substring(s, 0, dashW - 1) + &quot;…&quot;
 
+<span class="c">// What a row&#x27;s short words stand for, on hover over its name.</span>
+dTip(table tb, int r, string t) =&gt;
+    table.cell_set_tooltip(tb, 0, r, t)
+
 dRow(table tb, int r, string k, string v, color c) =&gt;
     tb.cell(0, r, k, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left)
     tb.cell(1, r, clip(v), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = str.length(v) &gt; dashW ? v : &quot;&quot;)
@@ -1945,14 +1963,14 @@ dRow(table tb, int r, string k, string v, color c) =&gt;
 <span class="c">// The Fibonacci row: where the close sits on the two ladders, with their anchors on hover.</span>
 fibRow(table tb, int r) =&gt;
     color c = str.startswith(fibTxt, &quot;▼&quot;) ? bearCol : fibTxt == &quot;&quot; or fibTxt == &quot;no swing&quot; ? color.gray : color.silver
-    tb.cell(0, r, &quot;fib&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = fibTip)
+    tb.cell(0, r, &quot;fib&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = FIB_SAYS + (fibTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot; + fibTip))
     tb.cell(1, r, clip(fibTxt == &quot;&quot; ? &quot;off&quot; : fibTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = fibTip + (str.length(fibTxt) &gt; dashW ? &quot;\n&quot; + fibTxt : &quot;&quot;))
 
 <span class="c">// The value row: which period, where the close sits against its value area and its VWAP, with the</span>
 <span class="c">// numbers of both periods on hover.</span>
 vpRow(table tb, int r) =&gt;
     color c = str.contains(vpTxt, &quot;above value&quot;) ? bullCol : str.contains(vpTxt, &quot;below value&quot;) ? bearCol : vpTxt == &quot;&quot; or vpTxt == &quot;no volume&quot; or vpTxt == &quot;period ≤ a bar&quot; ? color.gray : color.silver
-    tb.cell(0, r, &quot;value&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = vpTip)
+    tb.cell(0, r, &quot;value&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = VP_SAYS + (vpTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot; + vpTip))
     tb.cell(1, r, clip(vpTxt == &quot;&quot; ? &quot;off&quot; : vpTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = vpTip + (str.length(vpTxt) &gt; dashW ? &quot;\n&quot; + vpTxt : &quot;&quot;))
 
 if showDash and barstate.islast
@@ -1990,6 +2008,8 @@ if showDash and barstate.islast
             dRow(dash, 1, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
             dRow(dash, 2, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
             dRow(dash, 3, &quot;channel&quot;, cTxt, color.white)
+            for r = 1 to 3
+                dTip(dash, r, ATR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
         if vpShown
@@ -2032,6 +2052,7 @@ if showDash and barstate.islast
 
         string sigTxt = lastSig == &quot;&quot; ? &quot;none yet&quot; : lastSig + &quot;  &quot; + str.tostring(bar_index - lastSigB) + &quot;b&quot;
         dRow(dash, 4, &quot;last signal&quot;, sigTxt, lastSig == &quot;&quot; ? color.gray : trigCol)
+        dTip(dash, 4, &quot;The last trigger a close crossed. 12b: 12 bars ago.&quot;)
         dRow(dash, 5, &quot;key pivots&quot;, keyTxt == &quot;&quot; ? &quot;—&quot; : keyTxt, keyTxt == &quot;&quot; ? color.gray : color.white)
 
         dRow(dash, 6, &quot;swing high&quot;, na(ph1) ? &quot;—&quot; : str.tostring(ph1, format.mintick), color.white)
@@ -2039,7 +2060,10 @@ if showDash and barstate.islast
         dRow(dash, 8, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
         dRow(dash, 10, &quot;channel&quot;, cTxt, color.white)
+        for r = 8 to 10
+            dTip(dash, r, ATR_SAYS)
         dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (fibDrawn &gt; 0 ? &quot; + &quot; + str.tostring(fibDrawn) + &quot; fib&quot; : &quot;&quot;) + (fibOn &gt; 0 ? &quot; · &quot; + str.tostring(fibOn) + &quot; fib on levels&quot; : &quot;&quot;) + (vpDrawn &gt; 0 ? &quot; + &quot; + str.tostring(vpDrawn) + &quot; value&quot; : &quot;&quot;) + (vpOn &gt; 0 ? &quot; · &quot; + str.tostring(vpOn) + &quot; value on levels&quot; : &quot;&quot;) + (swDrawn &gt; 0 ? &quot; + &quot; + str.tostring(swDrawn) + &quot; AVWAP&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
+        dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on a pasted level&#x27;s label, not drawn twice.&quot;)
         fibRow(dash, 12)
         vpRow(dash, 13)
 </code></pre>
@@ -2052,7 +2076,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1630 lines</span><span>117.0 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1734 lines</span><span>124.5 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2074,6 +2098,7 @@ in source and is obviously wrong on a chart.
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/swing_plan.py` | the Pine&#x27;s reading of the plan, mirrored once: the two boxes, the parser, and what the daily closes do to the calls and the levels. The replay checks it and the morning brief runs it |
 | `tools/morning-brief.py` | the morning brief: what the last daily close did to the plan, on fresh candles from Yahoo. It only reads |
+| `tools/ledger-brief.py` | the same brief for the stocks outside the plan, read off the IsItaBUY ledger as committed on `main`. It only reads, and only through `git show` |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo&#x27;s daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls&#x27; own days on them |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO&#x27;s 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
@@ -2460,6 +2485,29 @@ pixels off their lines, every line itself in the right place. Two things answer 
 - **`Label spacing ×` goes down to 0.1**, in steps of 0.05; it stopped at 0.5. The value that
   closes the stack up is the share of the bars&#x27; range the axis shows: 42 of 120 is 0.35 for that
   chart. Double-clicking the price axis puts it back on auto, where 1 is right.
+
+### What the short names stand for, on hover (12 Dec)
+
+On request: the short names were not remembered from one day to the next. Each now says what it
+is when the pointer rests on it.
+
+| on the chart | hover |
+|---|---|
+| `HH` `LH` `HL` `LL` `H` `L` at a pivot | higher high, lower high, higher low, lower low, each with &quot;a swing high above the one before it&quot; and its like; a first swing is a swing high or low |
+| `VWAP week` | volume-weighted average price, the average price paid this week, each trade counted by its size |
+| `AVWAP from high …` | anchored VWAP, the average price paid by everyone who traded since that swing, weighted by volume, and which side the close is on |
+| `VAH` `POC` `VAL` | value area high and low, the top and bottom of the prices that held the set share of the volume (70% as shipped, read from the setting), and point of control, the price with the most volume |
+| `PW VAH` and its like | the same, said of the previous day, week, month, quarter or year |
+| `Fib major 0.618` | what the line is to the close, as before, then: Fibonacci retracement, 0.618 is 61.8% of the swing given back from its high, major is the larger swing and recent the latest |
+
+A name folded onto a pasted level&#x27;s label (`· POC`, `· Fib recent 0.5`) carries its words onto
+that label&#x27;s hover. A label that showed all of its text had no hover before; it now gets its own
+words as one, so the folded name has somewhere to be explained.
+
+On the dashboard the words are on each row&#x27;s name: `fib` and `value` open with the same
+explanations, the three rows that count in ATR say it is the average true range, the size of a
+typical bar on this chart, `last signal` says `12b` is 12 bars ago, and `drawn` says what each
+count is. A phone has no hover, so none of this replaces anything a label shows.
 
 ### Stacking
 
@@ -3452,10 +3500,9 @@ python3 tools/morning-brief.py --asof 2026-12-10
 python3 tools/morning-brief.py --near 1         # triggers within a whole daily ATR
 ```
 
-A scheduled task, `Swing Levels morning brief`, runs it Monday to Friday at 08:43 Kyiv time,
-01:43 in New York: the close before is long final and the open is hours off. It runs in a new
-session each time, reports what the tool prints, and changes no file. Monday&#x27;s brief covers
-Friday&#x27;s close.
+A scheduled task ran it Monday to Friday at 08:43 Kyiv time from 12 Dec. The same day, on
+request, that task was given the ledger brief below instead, for the stocks not followed so
+closely. This one still runs by hand with the commands above.
 
 What it cannot know:
 
@@ -3467,6 +3514,84 @@ What it cannot know:
 - It runs on market holidays too and then repeats the last close.
 - The in-force list only grows shorter when a target is reached or a window ends: a call with a
   price target and no time stays on it.
+
+## The ledger brief, 12 Dec
+
+On request: the morning brief named the tickers of the plan, which are the ones already watched.
+`tools/ledger-brief.py` says the same kind of thing about the rest: every stock on the IsItaBUY
+pattern ledger (`data/patternWatchlist.ts`) that the plan does not name, 175 of them on 11 Dec
+with 776 setups between them.
+
+| section | what is in it |
+|---|---|
+| Broke at the close | setups whose signal or confirmation is dated that close: the level it closed through, the close, the target and how far it is, the invalidation |
+| Targets reached, failed or come apart | a setup the ledger held the close before and no longer holds, whose target that day&#x27;s candle reached within the ledger&#x27;s own 0.5%; new rows of `completedCalls.json` and `failedCalls.json`; setups newly at risk or back at their line; shown setups that came apart and need a redraw |
+| Back at their entry | the site&#x27;s **Near entry** filter: a shown, confirmed break back within 3% of its line and not past it |
+| Fresh breaks still working | the site&#x27;s **Fresh** filter less that close&#x27;s own: shown breaks confirmed in the ten days before and not given back |
+| Within reach of the next close | pending setups whose next trigger is within half a daily ATR of the close: a forming one against its signal level, a signalled one against its confirm, an either-way one against the nearer side |
+
+A stock gets one line a section and side, with a count of its other setups that say the same.
+Each section shows ten lines and names the tickers of the rest; `--top` changes that. The few
+readings posted or checked by hand come first and are marked. Everything unmarked was drawn by
+the site&#x27;s detector and nobody has looked at it: 740 of the 776 on 11 Dec. A target more than
+40% from the close is called a far target and sorted after the others; the ledger&#x27;s own notes
+have the drawings its height check flags at a median 40.7% of room against 20.6% for the rest,
+and call that a long horizon, not a fault. A weekly setup is said to be judged on a Friday&#x27;s
+close and a monthly one on the month&#x27;s last, which is the ledger&#x27;s rule.
+
+It reads only what is committed, through `git show`: the ledger, the two finished-call files
+and the daily candles at `origin/main`, where the site&#x27;s nightly run commits them, and the
+ledger of the close before from the same history. It fetches nothing from the network and
+writes nothing. The parser is the site&#x27;s own `pattern_watchlist.py`. The two filters and the
+target tolerance are the site&#x27;s constants, and the replay fails if `setupFacets.ts` changes
+them.
+
+```
+python3 tools/ledger-brief.py                # the ledger as it stands on origin/main
+python3 tools/ledger-brief.py --ref HEAD     # another commit&#x27;s ledger
+python3 tools/ledger-brief.py --top 20       # longer lists
+python3 tools/ledger-brief.py --near 1       # triggers within a whole daily ATR
+python3 tools/ledger-brief.py --with-plan    # keep the plan&#x27;s tickers in
+```
+
+For the close of 11 Dec it gave 34 stocks that broke, five targets reached (LQDA, XOP, TWLO,
+CRM, MARA, each checked against that day&#x27;s candle), three breaks failed, eleven back at their
+entry, thirty fresh breaks and 53 stocks within reach. The scheduled task
+`Swing Levels morning brief` runs it Monday to Friday at 08:43 Kyiv time, 01:43 in New York, in
+a new session each time, and reports what the tool prints.
+
+What it cannot know:
+
+- **The levels are the ledger&#x27;s, and nearly all of them are a machine&#x27;s.** The brief repeats
+  them; it does not judge them. A break on a stock nobody has looked at is a place to look, not a
+  call.
+- **It is as fresh as the last nightly commit on `main`.** If that run failed, the brief covers
+  the close before and its heading says which.
+- **A target counts as reached when the setup is gone and the candle touched it.** The site
+  removes a finished setup without always recording why, so this is inferred, from the same test
+  the site applies.
+- It does not know market holidays: &quot;the next close&quot; is the next weekday&#x27;s.
+
+## How often the script runs, 12 Dec
+
+Asked to make sure it does not refresh so often that it slows a chart. What TradingView&#x27;s own
+pages say, read 12 Dec:
+
+- **Every indicator runs on every price update of the open bar**, and there is no setting that
+  makes an indicator run less often; running once a bar is a strategy&#x27;s setting. On the bars
+  before the open one the script runs once each, when it loads.
+- **The drawing cannot be skipped between updates.** Before each update TradingView removes what
+  the script drew on the open bar the update before, so a script that sat one out would show the
+  drawings of the last bar&#x27;s close until the next one. The lines and labels are therefore redrawn
+  on each update, which is what every indicator that draws on the last bar does.
+- **Scrolling or zooming reloads the whole script**, every bar of it. That is TradingView&#x27;s rule
+  for any script that reads which bars are in view, and this one reads them for one thing: the
+  height of a label row (see Stacking). It is the one cause of reloading here that an ordinary
+  indicator does not have. Taking it out means spacing the labels by a fixed number of bars, which
+  fits one zoom and not the others. Not changed; it is the user&#x27;s choice.
+
+What it already does to stay light is under Cost below: the trendline search runs only when a
+pivot confirms, and the daily rules run once a daily close.
 
 ## Breaks
 
@@ -3504,7 +3629,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, and 80,638 with the sloped lines, the test counter and the alerts added. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, and 82,628 with the hover explanations. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -3644,6 +3769,9 @@ them.
   the slopes are the least certain of the retirement: MSFT 448.98 with 451.13, SPCX 139.83, and
   INTC&#x27;s three. A slope from two readings a week apart is also only as good as the two reads; a
   third reading will not sit exactly on it.
+- **The hover explanations are not compiled here either** (12 Dec): a tooltip on the pivot
+  labels, `table.cell_set_tooltip` on five dashboard rows, and one more argument to the two
+  helpers that fold a name onto a label.
 - **On a daily or weekly chart a sloped segment is short**: it starts at the older reading, a
   week back, so it is a bar or five long. The slope shows best on intraday charts.
 
@@ -3657,7 +3785,7 @@ archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and
 boxes, checks the second box&#x27;s levels and comments against the candles in
 `tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
 It also runs `tools/morning-brief.py` on the stored candles and holds the brief to what the
-checks above it establish.
+checks above it establish, and runs each section of `tools/ledger-brief.py` on made-up rows.
 
 The static checks live in `tools/`; run them from this folder:
 
@@ -3686,7 +3814,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 155fc9fc, 12 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 8fb9e80d, 12 Dec 2026.</footer>
 </div>
 <script>
 {
