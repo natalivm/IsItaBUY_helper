@@ -171,6 +171,7 @@ trigCol   = input.color(#ffb300, "Open windows, bias, last signal", group = GRP_
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.")
 labNote  = input.int(26, "Notes on the chart up to (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A pasted note this short or shorter is written on the chart beside its price: * minor, *** wkly containment DP. A longer one shows as … and is read by hovering over the label, word for word, never shortened. A trigger's label lists its targets; the time each gives itself and the calls are on hover.\n\n0 puts every note on hover. 200 writes them all on the chart again, wrapped at the width below.")
+labGap   = input.float(1.0, "Label spacing ×", minval = 0.5, maxval = 4, step = 0.25, group = GRP_DB, tooltip = "How far apart labels at nearby prices are pushed. The script measures the height of a row of text from the bars in view, since it cannot read the price scale. Where something else stretches the scale, a line far from price or another indicator, rows are taller than it measures and labels can still touch: raise this until they clear. 1 as shipped.")
 labWrap  = input.int(0, "Wrap labels at (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.")
 labLines = input.int(3, "Lines per label, at most", minval = 1, maxval = 6, group = GRP_DB, tooltip = "A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.")
 
@@ -198,7 +199,19 @@ int   xr   = bar_index + 20
 // ATR shrinks relative to the pane on slow charts, and the span of the drawn levels includes
 // prices hundreds of points off-screen. TSLA's runs 231 to 557, which made every label within
 // 27 points a "collision" on a 1h chart where a row of text is about 2 points tall.
-float viewRng = ta.highest(high, 100) - ta.lowest(low, 100)
+//
+// Since 12 Dec it reads the bars actually in view instead, from the chart's zoom: KO's daily
+// zoomed out to a year had rows three times taller in price than the last 100 bars made them,
+// and close levels printed over each other. Reading the zoom makes the script run again whenever
+// the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and
+// `Label spacing` scales either, for a price scale stretched by something other than the bars.
+var float visHi = na
+var float visLo = na
+if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
+    visHi := na(visHi) ? high : math.max(visHi, high)
+    visLo := na(visLo) ? low : math.min(visLo, low)
+float rng100  = ta.highest(high, 100) - ta.lowest(low, 100)
+float viewRng = (na(visHi) or na(visLo) or visHi <= visLo ? rng100 : visHi - visLo) * labGap
 
 labRows(string s) =>
     s == "Tiny" ? 48 : s == "Small" ? 38 : s == "Large" ? 22 : 30

@@ -1434,6 +1434,10 @@ print("    %d notes on hover, %d short enough to stay; longest label per chart %
 check("every long note is on its label's hover whole, and its label ends in …; every short one is on the chart", not notlost)
 check("every label fits on one line of 60 characters or so", max(longest) <= 75)
 print("    furthest a label now sits from its line, in rows: " + ", ".join(drift_now))
+check("a row of text is measured on the bars in view, the last 100 only where the zoom is not known",
+      "if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time" in src
+      and "float viewRng = (na(visHi) or na(visLo) or visHi <= visLo ? rng100 : visHi - visLo) * labGap" in src)
+check("Label spacing ships at 1", re.search(r'labGap\s*=\s*input\.float\(1\.0,', src) is not None)
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of

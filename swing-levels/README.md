@@ -378,6 +378,13 @@ one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0
 left is levels that really are that close together, TSLA's 350.13, 348.23, 344.84 and 344.31 among
 them, and they still stack in price order.
 
+**Rows are measured on the bars in view** since the same day. KO's daily, zoomed out to a year,
+printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was taken from the last
+100 bars, a third of what was on screen. The script now reads the chart's zoom, which makes it run
+again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
+stretched by something other than the bars, a line far from price or another indicator, still makes
+rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
+
 ### Stacking
 
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars
