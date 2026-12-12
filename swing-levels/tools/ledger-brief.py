@@ -487,7 +487,7 @@ def build(ref="origin/main", top=10, near=0.5, with_plan=False):
     left_out = sorted(r["ticker"] for r in every if not keep(r["ticker"]))
 
     out = [f"# Ledger brief: the close of {long_day(day)}", ""]
-    out.append(f"{len(rows)} stocks on the IsItaBUY ledger outside the Swing plan, {n_setups} setups between them, "
+    out.append(f"{len(rows)} stocks on the IsItaBUY ledger{'' if with_plan else ' outside the Swing plan'}, {n_setups} setups between them, "
                f"{n_hand} posted by hand and the rest drawn by the site's detector.")
     b_lines, b_tks = broke_at_close(rows, day)
     f_lines, f_tks, hidden = finished(rows, before, day, ref, was_ref, cache, keep)
