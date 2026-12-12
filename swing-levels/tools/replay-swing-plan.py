@@ -291,14 +291,18 @@ print("    bias: " + bias)
 # No star-rated panel was published with it, so every level must come back unrated (0 stars).
 # A level silently given a rating here would be an invented one, which is the same class of
 # failure as dropping a price.
+# On 12 Dec the 6 Dec calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt)
+# and the 12 Dec weekly's four levels, four calls and bias went into the second box. The nine
+# 6 Dec levels stay, and 428.40 and 398.01 are not entered twice.
 print("\nMSFT: level block")
 mups, mdns, msr, mrules, mbias = parse(BOXES, "MSFT")
 for v, st, tag in msr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MSFT_WANT = [536.96, 495.90, 451.13, 448.98, 428.40, 398.01, 350.55, 349.67, 344.79]
-check("9 levels parsed", len(msr) == 9)
-check("all nine prices present, in the order published",
+MSFT_WANT = [536.96, 495.90, 451.13, 448.98, 428.40, 398.01, 350.55, 349.67, 344.79] + [477.83, 453.14, 450.58, 350.60]
+check("13 levels parsed, 9 from 6 Dec and 4 from 12 Dec", len(msr) == 13)
+check("all 13 prices present, each box in the order published",
       [v for v, _, _ in msr] == MSFT_WANT)
+check("no price entered twice", len(set(MSFT_WANT)) == len(MSFT_WANT))
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in msr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in msr))
@@ -308,14 +312,15 @@ check("no ^MSFT one-line form leaked in", mups == [] and mdns == [])
 print("\nMSFT: if-then rules")
 for tp, dn, tg, note in mrules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
-check("4 rules parsed", len(mrules) == 4)
+check("4 rules parsed, all from 12 Dec", len(mrules) == 4)
 check("3 down and 1 up", sum(1 for _, d, _, _ in mrules if d) == 3)
 check("every rule's note survives", all(n for _, _, _, n in mrules))
-for a, b, c in ((448.98, True, 428.40), (448.98, True, 398.01),
-                (448.98, True, 350.55), (495.90, False, 536.96)):
+for a, b, c in ((453.14, True, 350.60), (428.40, True, 398.01),
+                (428.40, True, 350.60), (477.83, False, "550s")):
     check("%s %s leads to %s" % ("<" if b else ">", a, c),
           (a, b, c) in [(x, y, z) for x, y, z, _ in mrules])
-check("bias captured", mbias.startswith("Bottom picking"))
+check("none of the retired 6 Dec calls is left", all(tp not in (448.98, 495.90) for tp, _, _, _ in mrules))
+check("bias captured, the 12 Dec one", mbias.startswith("Broke meaningful support"))
 print("    bias: " + mbias)
 
 # --- the trigger dedupe, replayed from the Pine helpers ---
@@ -341,15 +346,15 @@ print("\ntrigger dedupe")
 drawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(mrules) if first_trig(mrules, i)]
 for tp, dn in drawn:
     print("    %s %-7s =>  %s" % ("<" if dn else ">", tp, trig_targets(mrules, tp, dn)))
-check("4 MSFT rules collapse to 2 drawn triggers", len(drawn) == 2)
-check("448.98 draws once, not three times",
-      sum(1 for tp, _ in drawn if tp == 448.98) == 1)
-check("its arrow lists all three targets, the time only on the one that gives one",
-      trig_targets(mrules, 448.98, True) == "428.4 / 398.01 (1–3 wk) / 350.55")
+check("4 MSFT rules collapse to 3 drawn triggers", len(drawn) == 3)
+check("428.40 draws once, not twice",
+      sum(1 for tp, _ in drawn if tp == 428.40) == 1)
+check("its arrow lists both targets, each with its own time",
+      trig_targets(mrules, 428.40, True) == "398.01 (1–2 wk) / 350.6 (by 31 Mar)")
 check("no target is lost in the collapse",
-      sorted(float(re.sub(r" \(.*?\)", "", x)) for tp, dn in drawn
+      sorted(re.sub(r" \(.*?\)", "", x) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
-      == sorted(tg for _, _, tg, _ in mrules))
+      == sorted(tg if isinstance(tg, str) else "%g" % tg for _, _, tg, _ in mrules))
 # TSLA's 11 Dec rules hang off two triggers, 362.45 above with four targets and 344.31 below with
 # three. Seven rules, two drawn triggers.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
@@ -370,9 +375,9 @@ for v, st, tag in esr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 # The second box adds the 10 Dec video's five, after the first box's seven. 648.5 and 648.4 were
 # both said for one level, the 11 Nov high 648.45, so both are entered.
-META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327] + [655, 648.5, 648.4, 640, 627]
-check("12 levels parsed, 7 from the weekly chart of 6 Dec and 5 from the 10 Dec video", len(esr) == 12)
-check("every price present, each box highest first", [v for v, _, _ in esr] == META_WANT)
+META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327] + [655, 648.5, 648.4, 640, 627] + [805.45, 796.25, 691.52]
+check("15 levels parsed, 7 from 6 Dec, 5 from the 10 Dec video and 3 from 12 Dec", len(esr) == 15)
+check("every price present, each block highest first", [v for v, _, _ in esr] == META_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in esr))
@@ -384,22 +389,22 @@ check("no ^META one-line form leaked in", eups == [] and edns == [])
 print("\nMETA: if-then rules")
 for tp, dn, tg, note in erules:
     print("    %s %-7s =>  %-9s  %s" % ("<" if dn else ">", tp, tg, note[:54]))
-check("5 rules parsed, the fifth from the 10 Dec video", len(erules) == 5)
-check("3 down and 2 up", sum(1 for _, d, _, _ in erules if d) == 3)
+check("3 rules parsed, 1 from the 10 Dec video and 2 from 12 Dec", len(erules) == 3)
+check("1 down and 2 up", sum(1 for _, d, _, _ in erules if d) == 1)
 check("every rule's note survives", all(n for _, _, _, n in erules))
-for a, b, c in ((509.77, True, 384.33), (509.77, True, 358.61),
-                (640.70, False, 679.60), (679.60, False, "780s-810s"), (637, True, 627)):
+for a, b, c in ((637, True, 627), (679.60, False, 805.45), (691.52, False, "790s-800s")):
     check("%s %s leads to %s" % ("<" if b else ">", a, c),
           (a, b, c) in [(x, y, z) for x, y, z, _ in erules])
 check("the zone target is kept as the words, not a number",
-      [tg for _, _, tg, _ in erules if isinstance(tg, str)] == ["780s-810s"])
-check("bias captured, the 6 Dec one: the second box gives META none", ebias.startswith("Congestive"))
+      [tg for _, _, tg, _ in erules if isinstance(tg, str)] == ["790s-800s"])
+check("none of the retired 6 Dec calls is left",
+      all(tp not in (509.77, 640.70) for tp, _, _, _ in erules)
+      and "780s-810s" not in [tg for _, _, tg, _ in erules])
+check("bias captured, the 12 Dec one from the second box", ebias.startswith("Closed last week above the low of the high"))
 print("    bias: " + ebias)
 edrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(erules) if first_trig(erules, i)]
-check("5 META rules collapse to 4 drawn triggers", len(edrawn) == 4)
-check("509.77 draws once and names both targets",
-      trig_targets(erules, 509.77, True) == "384.33 / 358.61")
-check("679.60 is labelled with the zone", trig_targets(erules, 679.60, False) == "780s-810s")
+check("3 META rules draw as 3 triggers", len(edrawn) == 3)
+check("679.60 names 805.45 by the end of Jan", trig_targets(erules, 679.60, False) == "805.45 (by 31 Jan)")
 
 # --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
 # Unrated like MSFT and META. 487.89, the charting tool's cursor readout in the yellow box, must NOT
@@ -409,9 +414,9 @@ print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(BOXES, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49]
-check("9 levels parsed", len(usr) == 9)
-check("all nine prices present, highest first", [v for v, _, _ in usr] == MU_WANT)
+MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88]
+check("12 levels parsed, 9 from 6 Dec and 3 from 12 Dec", len(usr) == 12)
+check("all 12 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
@@ -426,17 +431,13 @@ check("no ^MU one-line form leaked in", uups == [] and udns == [])
 print("\nMU: if-then rules")
 for tp, dn, tg, note in urules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
-check("4 rules parsed", len(urules) == 4)
-check("2 down and 2 up", sum(1 for _, d, _, _ in urules if d) == 2)
+check("1 rule parsed, the 12 Dec call", len(urules) == 1)
 check("every rule's note survives", all(n for _, _, _, n in urules))
-for a, b, c in ((720.69, False, 786.26), (786.26, False, 996.38),
-                (691.75, True, 538.38), (538.38, True, 311.49)):
-    check("%s %s leads to %s" % ("<" if b else ">", a, c),
-          (a, b, c) in [(x, y, z) for x, y, z, _ in urules])
-check("bias captured", ubias.startswith("Tested channel support"))
+check("> 752.30 leads to 992.50", [(x, y, z) for x, y, z, _ in urules] == [(752.30, False, 992.50)])
+check("bias captured, the 12 Dec one", ubias.startswith("Tested channel support, 527.88 the base"))
 print("    bias: " + ubias)
 udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
-check("4 MU rules draw as 4 triggers, none sharing a price", len(udrawn) == 4)
+check("the MU rule draws as 1 trigger", len(udrawn) == 1)
 
 # --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
 # The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.
@@ -447,9 +448,9 @@ print("\nSPCX: level block")
 xups, xdns, xsr, xrules, xbias = parse(BOXES, "SPCX")
 for v, st, tag in xsr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11]
-check("9 levels parsed", len(xsr) == 9)
-check("all nine prices present, highest first", [v for v, _, _ in xsr] == SPCX_WANT)
+SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11] + [151.54, 137.34]
+check("11 levels parsed, 9 from 6 Dec and 2 from 12 Dec", len(xsr) == 11)
+check("all 11 prices present, each block highest first", [v for v, _, _ in xsr] == SPCX_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in xsr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in xsr))
@@ -464,19 +465,18 @@ check("no ^SPCX one-line form leaked in", xups == [] and xdns == [])
 print("\nSPCX: if-then rules")
 for tp, dn, tg, note in xrules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
-check("4 rules parsed", len(xrules) == 4)
-check("3 down and 1 up", sum(1 for _, d, _, _ in xrules if d) == 3)
+check("3 rules parsed, all from 12 Dec", len(xrules) == 3)
+check("1 down and 2 up", sum(1 for _, d, _, _ in xrules if d) == 1)
 check("every rule's note survives", all(n for _, _, _, n in xrules))
-for a, b, c in ((165.15, True, 104.83), (139.83, True, 104.83),
-                (139.83, True, 98.11), (141.87, False, 180.97)):
+for a, b, c in ((137.34, False, "low-180s"), (151.54, False, "low-180s"), (137.34, True, 104.83)):
     check("%s %s leads to %s" % ("<" if b else ">", a, c),
           (a, b, c) in [(x, y, z) for x, y, z, _ in xrules])
-check("bias captured", xbias.startswith("Sell signal since the week of Oct 26"))
+check("bias captured, the 12 Dec one", xbias.startswith("Buy signal last week"))
 print("    bias: " + xbias)
 xdrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(xrules) if first_trig(xrules, i)]
-check("4 SPCX rules collapse to 3 drawn triggers", len(xdrawn) == 3)
-check("139.83 draws once and names both ends of the target area",
-      trig_targets(xrules, 139.83, True) == "104.83 / 98.11 (3–5 wk)")
+check("3 SPCX rules draw as 3 triggers, 137.34 once each way", len(xdrawn) == 3)
+check("137.34 up names the low 180s by the end of Jan",
+      trig_targets(xrules, 137.34, False) == "low-180s (by 31 Jan)")
 
 def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collapse=None):
     print("\n%s: level block" % tk)
@@ -516,11 +516,20 @@ def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collaps
 # (286.36, 287.61) is the tool's channel readout and the top-left box (294.42, 283.34, 285.39, 6.32)
 # its data for the last bar: neither is a level. 295.14 carries a call each way, and the call above
 # 335.55 names a zone in words.
-grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70],
-    [(295.14, True, 252.48), (295.14, False, 335.55), (252.48, True, 181.70), (335.55, False, "450s")],
-    4, "Sell signal since the week of Oct 19",
+# On 12 Dec its calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt) and the
+# 12 Dec weekly's four levels, three calls and bias went into the second box. 252.95 is that week's
+# reading of the former channel top the first box has at 252.48: both stay. 207.05 is the Feb 2025
+# high in Yahoo's candles. The transcript's 360s for the week's price is the 260s (close 268.85).
+grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70] + [332.57, 292.63, 252.95, 207.05],
+    [(292.63, True, 252.95), (292.63, False, 332.57), (252.95, True, "low-180s")],
+    3, "The sell signal played out in Oct",
     absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355))
-check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isinstance(tg, str)] == ["450s"])
+check("GOOGL: none of the retired 6 Dec calls is left, the 450s included",
+      all(tp not in (295.14, 252.48, 335.55) for tp, _, _, _ in grules)
+      and [tg for _, _, tg, _ in grules if isinstance(tg, str)] == ["low-180s"])
+check("GOOGL: 292.63 draws once each way",
+      trig_targets(grules, 292.63, True) == "252.95 (1–2 wk)"
+      and trig_targets(grules, 292.63, False) == "332.57 (by 31 Jan)")
 
 # --- AMZN, added 6 Dec from two weekly charts and the commentary read over them ---
 # 274.48 is the all-time high weekly close the commentary names without a number; public/bars/
@@ -528,19 +537,29 @@ check("the 450s zone is kept as the word", [tg for _, _, tg, _ in grules if isin
 # are 211.84 and 308.41, both printed on the charts.
 # The second box adds the 10 Dec video's four and its call under the 200 DMA. Its "39.5" is read
 # as 239.5, the only reading near the price; 248 is his about-the-200-DMA, which Yahoo puts at 248.41.
-ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29] + [257.7, 252.3, 248, 239.5],
-    [(238.79, True, 211.84), (238.79, True, 198.29), (281.94, False, 308.41), (246.8, True, 239.5)],
-    3, "Tested the channel bottom ~2 wk ago",
-    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841, 39.5, 248.41, 256.41), collapse=(238.79, True, "211.84 / 198.29"))
+# On 12 Dec its calls and bias were retired and the 12 Dec weekly's seven levels, five calls and
+# bias went into the second box, after the video's. The transcript's "271 ten" is 271.10.
+arules = ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29] + [257.7, 252.3, 248, 239.5]
+    + [309.10, 291.88, 283.59, 271.10, 239.45, 212.41, 199.43],
+    [(246.8, True, 239.5), (271.10, False, 283.59), (271.10, False, 291.88), (291.88, False, 309.10),
+     (239.45, True, 212.41), (239.45, True, 199.43)],
+    4, "Consolidating",
+    absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841, 39.5, 248.41, 256.41), collapse=(239.45, True, "212.41 / 199.43 (2–3 mo)"))
+check("AMZN: none of the retired 6 Dec calls is left", all(tp not in (238.79, 281.94) for tp, _, _, _ in arules))
+check("AMZN: 271.10 draws once and names both channel tops", trig_targets(arules, 271.10, False) == "283.59 / 291.88")
 
 # --- TSM, added 6 Dec from two weekly charts and the commentary read over them ---
 # The transcript reads 384.22 and 385.46 as "3D422" and "3D546"; the charts print both. 191.44 is
 # printed and not discussed. The yellow box (384.24) is the tool's channel readout and the top-left box
 # (363.93, 356.34, 358.41, -17.64) its data for the last bar. No TSM candle file is here to check against.
-trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44],
-    [(384.22, True, 318.48), (384.22, True, 290.82), (385.46, False, 456.96)],
-    2, "Sellable resistance at the 384.22 channel bottom",
-    absent=(384.24, 363.93, 356.34, 358.41, 17.64), collapse=(384.22, True, "318.48 (1–2 wk) / 290.82 (3–5 wk)"))
+# On 12 Dec its calls and bias were retired and the 12 Dec weekly's four levels, three calls and
+# bias went into the second box. 385.46 is already in the first box and is not entered twice. The
+# transcript's 8482, 8546 and 29148 are 384.82, 385.46 and 291.48.
+trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44] + [453.57, 384.82, 291.48, 192.10],
+    [(384.82, True, 291.48), (291.48, True, 192.10), (385.46, False, 453.57)],
+    3, "Meaningful sell signal a month ago",
+    absent=(384.24, 363.93, 356.34, 358.41, 17.64, 8482, 8546, 29148))
+check("TSM: none of the retired 6 Dec calls is left", all(tp != 384.22 for tp, _, _, _ in trules))
 
 # --- PLTR, added 6 Dec from two weekly charts and the commentary read over them ---
 # The mid to upper 120s is the printed 126.23-128.87; 63.40-66.12 is printed and not discussed. 127.94 is
@@ -1032,14 +1051,14 @@ WINDOWS = {
               (362.45, False, 398.12): "by 18 Dec", (362.45, False, 417.83): "≤2 wk",
               (362.45, False, 433.16): "≤2 wk", (344.31, True, 321.46): "by 18 Dec",
               (344.31, True, 297.83): "2–3 wk", (344.31, True, 270.88): "by 28 Feb"},
-    "MSFT":  {(448.98, True, 398.01): "1–3 wk", (495.90, False): "1–5 wk"},
-    "META":  {(640.70, False): "≤1 wk"},
-    "MU":    {(720.69, False): "≤1 wk", (786.26, False): "2–3 wk", (538.38, True): "3–5 wk"},
-    "SPCX":  {(139.83, True): "3–5 wk", (141.87, False): "by 31 Jan"},
-    "GOOGL": {(295.14, True): "2–5 wk", (295.14, False): "2–3 wk", (252.48, True): "2–3 mo",
-              (335.55, False): "2–5 mo"},
-    "AMZN":  {(281.94, False): "3–5 wk"},
-    "TSM":   {(384.22, True, 318.48): "1–2 wk", (384.22, True, 290.82): "3–5 wk", (385.46, False): "1–2 mo"},
+    "MSFT":  {(453.14, True): "by 31 Mar", (428.40, True, 398.01): "1–2 wk",
+              (428.40, True, 350.60): "by 31 Mar", (477.83, False): "by 31 Mar"},
+    "META":  {(679.60, False): "by 31 Jan", (691.52, False): "2–3 mo"},
+    "MU":    {(752.30, False): "by 31 Jan"},
+    "SPCX":  {(137.34, False): "by 31 Jan", (137.34, True): "3–5 wk"},
+    "GOOGL": {(292.63, True): "1–2 wk", (292.63, False): "by 31 Jan", (252.95, True): "2–3 mo"},
+    "AMZN":  {(239.45, True): "2–3 mo"},
+    "TSM":   {(291.48, True): "2–3 mo", (385.46, False): "3–8 wk"},
     "PLTR":  {(147.94, False): "1–2 mo", (184.45, False, 207.52): "by 31 Dec", (184.45, False, 209.58): "by 31 Dec",
               (184.45, False, "low-200s"): "2–3 wk", (147.94, True, 128.87): "2–3 wk",
               (147.94, True, 126.23): "2–3 wk", (147.94, True, 109.02): "≤2 mo"},
@@ -1060,7 +1079,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("37 tags in the plan, each one entered on purpose", ntag == 37)
+check("36 tags in the plan, each one entered on purpose", ntag == 36)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])

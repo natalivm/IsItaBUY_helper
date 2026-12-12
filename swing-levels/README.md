@@ -27,6 +27,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
+| `docs/market_leaders_calls_retired_dec12.txt` | the 6 Dec calls and bias of MSFT, META, MU, SPCX, GOOGL, AMZN and TSM, retired 12 Dec when the Market Leaders weekly of 12 Dec replaced them: all 33 lines and their headers verbatim, with why each went |
 | `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
@@ -782,7 +783,8 @@ line, then a stack — ran each marker into the next until none could be read. T
 would have fired — it is the report's own sentence placed where its condition came true, not a
 prediction and not an entry.
 
-**One price, several calls.** MSFT's report hangs three separate calls off a close below 448.98
+**One price, several calls.** (The calls in this paragraph and the next were retired on 12 Dec; the
+mechanism is unchanged, and MSFT's 428.40 now carries two calls the same way.) MSFT's report hangs three separate calls off a close below 448.98
 — 428.40 on a Monday close, then 398.01 and 350.55 on a weekly close, one to three weeks out.
 Drawn literally that is three identical lines and three stacked arrows at one price. Instead the
 trigger draws **once** and names every target it leads to (`448.98 ▼ → 428.40 / 398.01 / 350.55`),
@@ -879,22 +881,21 @@ How each call's words became a tag, so any can be corrected:
 | TSLA < 344.31 → 321.46 | by the end of next week | `@2026-12-18` |
 | TSLA < 344.31 → 297.83 | within two to three weeks | `@2-3w` |
 | TSLA < 344.31 → 270.88 | within one to two months, by the end of February at the latest | `@2027-02-28` |
-| MSFT < 448.98 → 398.01 | one to three weeks | `@1-3w` |
-| MSFT > 495.90 → 536.96 | within one to three weeks, five at most | `@1-5w` |
-| META > 640.70 → 679.60 | likely next week | `@1w` |
-| MU > 720.69 → 786.26 | in reach this week | `@1w` |
-| MU > 786.26 → 996.38 | within two to three weeks, by the end of December | `@2-3w` |
-| MU < 538.38 → 311.49 | a three to five week sell signal | `@3-5w` |
-| SPCX < 139.83 → 104.83 / 98.11 | over the next three to five weeks | `@3-5w` |
-| SPCX > 141.87 → 180.97 | by the end of January or sooner | `@2027-01-31` |
-| GOOGL < 295.14 → 252.48 | a two to three, three to five week swing trade | `@2-5w` |
-| GOOGL > 295.14 → 335.55 | within two to three weeks | `@2-3w` |
-| GOOGL < 252.48 → 181.70 | another two to three months | `@2-3m` |
-| GOOGL > 335.55 → 450s | two to three, three to five months out | `@2-5m` |
-| AMZN > 281.94 → 308.41 | a three to five week signal | `@3-5w` |
-| TSM < 384.22 → 318.48 | in play over the next week or two | `@1-2w` |
-| TSM < 384.22 → 290.82 | over the next three to five weeks, by the end of January at the latest | `@3-5w` |
-| TSM > 385.46 → 456.96 | three to five weeks, may spill into January; call it one to two months or sooner | `@1-2m` |
+| MSFT < 453.14 → 350.60 | the two to three month objective, by the end of Q1 | `@2027-03-31` |
+| MSFT < 428.40 → 398.01 | likely within another week or two | `@1-2w` |
+| MSFT < 428.40 → 350.60 | stair-stepping lower, by the end of Q1 | `@2027-03-31` |
+| MSFT > 477.83 → 550s | into January, February, March | `@2027-03-31` |
+| META > 679.60 → 805.45 | could tap by the end of January, three to five weeks | `@2027-01-31` |
+| META > 691.52 → 790s-800s | the low 800s over two to three months | `@2-3m` |
+| MU > 752.30 → 992.50 | within three to five weeks, by the end of January | `@2027-01-31` |
+| SPCX > 137.34 → low-180s | by the end of January, over three to five weeks, seven at most | `@2027-01-31` |
+| SPCX < 137.34 → 104.83 | within about three to five weeks | `@3-5w` |
+| GOOGL < 292.63 → 252.95 | a one to two week target | `@1-2w` |
+| GOOGL > 292.63 → 332.57 | within two to three weeks, three to five at most, by the end of January or sooner | `@2027-01-31` |
+| GOOGL < 252.95 → low-180s | within another two to three months, as Q2 begins | `@2-3m` |
+| AMZN < 239.45 → 212.41 / 199.43 | could be three to five weeks; call it a two to three month objective | `@2-3m` |
+| TSM < 291.48 → 192.10 | another two to three month sell signal | `@2-3m` |
+| TSM > 385.46 → 453.57 | within three to five weeks, a couple of months at most | `@3-8w` |
 | PLTR > 147.94 → low 200s | over the next month or two | `@1-2m` |
 | PLTR > 184.45 → 207.52 / 209.58 | by the end of December or sooner | `@2026-12-31` |
 | PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
@@ -906,8 +907,10 @@ How each call's words became a tag, so any can be corrected:
 | AMD < 382.61 → 267.07 | more price erosion within three to five weeks | `@3-5w` |
 
 The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
-`@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags. GOOGL's 450s is a zone in words, so it gets the time on its
-label and no box: there is no price to put one on.
+`@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags, as
+`docs/market_leaders_calls_retired_dec12.txt` keeps the 17 tags of the 6 Dec calls retired on 12 Dec.
+MSFT's 550s, META's 790s-800s and the low-180s of SPCX and GOOGL are zones in words, so they get the
+time on their label and no box: there is no price to put one on.
 
 ## The dashboard
 
@@ -981,6 +984,31 @@ report were retired at the user's instruction, archived first in `docs/tsla_plan
 The 4 Dec star panel stays, as do 557.42, 498.83, 270.88 and 231.16. 498.83's note still names
 428.79, as the report wrote it. The replay checks the archive parses back into the same two
 levels, five calls and bias, and that none of the eight is still in the box.
+
+**The fourth retirement, the Market Leaders calls, 12 Dec.** Once the Market Leaders weekly of
+12 Dec was in, the 6 Dec calls and bias of seven tickers were retired at the user's instruction, 33
+lines with the comment that headed each, archived first, verbatim, in
+`docs/market_leaders_calls_retired_dec12.txt`, which gives the reason for each line against the
+candles of the week of 7 Dec. In short:
+
+| ticker | what the 6 Dec calls did | what replaced them |
+|---|---|---|
+| MSFT | < 448.98 fired on 10 Dec and on the weekly close of 439.91, 428.40 not reached; > 495.90 never fired | short below 453.14 for 350.60 by end of Q1, < 428.40 → 398.01, > 477.83 → 550s |
+| META | > 640.70 → 679.60 played out on 11 Dec; > 679.60 fired that close; < 509.77 never fired | > 679.60 → 805.45 by end of Jan, > 691.52 → 790s-800s |
+| MU | > 720.69 → 786.26's week passed short of it (high 776.73); the rest never fired on a weekly close | > 752.30 → 992.50 by end of Jan |
+| SPCX | > 141.87 fired on the 11 Dec close of 144.76; the < 139.83 targets were not reached | > 137.34 and > 151.54 → low-180s, < 137.34 → 104.83 |
+| GOOGL | < 295.14 fired before 6 Dec, 252.48 not reached; the rest never fired | < 292.63 → 252.95, > 292.63 → 332.57, < 252.95 → low-180s |
+| AMZN | none fired | > 271.10 → 283.59 / 291.88, > 291.88 → 309.10, < 239.45 → 212.41 / 199.43 |
+| TSM | below 384.22 all week, 318.48 not reached; > 385.46 never fired | < 384.82 → 291.48, < 291.48 → 192.10, > 385.46 → 453.57 |
+
+Every 6 Dec level stays in the first box, notes unchanged, and a price already there is not entered
+again in the second (428.40, 398.01, 679.60, 640.70, 720.69, 104.83, 141.87, 181.70, 385.46). Some
+of those notes still name the retired calls, as the reports wrote them. Two retired calls have no
+successor, which is worth knowing: GOOGL's > 335.55 → 450s (the 12 Dec commentary calls a close
+above 332.57 a long-term buy signal and names no target) and TSM's < 384.22 → 318.48 (not repeated).
+MU's < 538.38 → 311.49 also has none: the 12 Dec commentary gives MU no sell call. The replay checks
+each ticker's levels from both boxes, the new calls and their tags, and that no retired trigger is
+left.
 
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
