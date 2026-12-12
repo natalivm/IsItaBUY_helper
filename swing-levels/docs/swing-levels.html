@@ -2039,7 +2039,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1615 lines</span><span>116.0 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1617 lines</span><span>116.1 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -3426,8 +3426,10 @@ python3 tools/morning-brief.py --asof 2026-12-10
 python3 tools/morning-brief.py --near 1         # triggers within a whole daily ATR
 ```
 
-A scheduled task runs it on weekday mornings at 07:13 New York time, before the open, in a new
-session each time, and reports what it prints. It changes no file.
+A scheduled task, `Swing Levels morning brief`, runs it Monday to Friday at 08:43 Kyiv time,
+01:43 in New York: the close before is long final and the open is hours off. It runs in a new
+session each time, reports what the tool prints, and changes no file. Monday&#x27;s brief covers
+Friday&#x27;s close.
 
 What it cannot know:
 
