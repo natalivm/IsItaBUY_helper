@@ -1,0 +1,69 @@
+(MSFT, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, from the Wicked Market Leaders weekly of
+ 6 Dec 2026 - 23 of their levels, each one a sloped line or a zone that the weekly of 12 Dec read
+ again a week on.
+
+ RETIRED FROM swing-levels.pine ON 12 Dec 2026, at the owner's instruction, after a review of the
+ setups found the chart drawing the same line twice, last week's reading beside this week's, a few
+ cents or a few dollars apart, the older one's note often naming a call retired the same day. The
+ 12 Dec reading of each is in the second paste box and is named beside it here. Every other 6 Dec
+ level stays in the first box. The pairing is read from the notes and the direction each line
+ slopes, not stated by the commentary; the least certain are MSFT's 448.98 and 451.13, SPCX's
+ 139.83 and INTC's three, which the 12 Dec block's own comment calls likely.
+
+ AMD's 382.61 and 514.29 pair with 387.88 and 519.56 the same way and were NOT retired: the 6 Dec
+ call above 382.61 for 514.29, put back on 12 Dec at the owner's request, stands on them.
+
+ Two readings a week apart also give each line's slope, the second column below, in case the
+ script is ever taught to draw a sloped line from two readings.
+
+ Each line is exactly as it stood in the first box, in the order it stood there.)
+
+(MSFT. 451.13 is read as 453.14 on 12 Dec, +2.01 a week, 448.98 is read as 450.58 on 12 Dec, +1.60 a week, 350.55 is read as 350.60 on 12 Dec, +0.05 a week.)
+MSFT:
+451.13 -  Former channel top, sitting right on top of 448.98
+448.98 -  Rising channel bottom. Last week met the objective here
+350.55 -  Horizontal channel bottom that could contain selling through all of 2027
+
+(MU. 996.38 is read as 992.50 on 12 Dec, -3.88 a week.)
+MU:
+996.38 -  Descending channel top. Expected within 1–2 mo of the channel support test
+
+(SPCX. 139.83 is read as 137.34 on 12 Dec, -2.49 a week.)
+SPCX:
+139.83 -  Descending channel top, coming down. With 141.87 a zone to respect for containing wkly buying pressures
+
+(GOOGL. 335.55 is read as 332.57 on 12 Dec, -2.98 a week, 295.14 is read as 292.63 on 12 Dec, -2.51 a week, 252.48 is read as 252.95 on 12 Dec, +0.47 a week.)
+GOOGL:
+335.55 -  Descending channel top. A significant pivot into later Q1. A wkly settlement above is a significant buy signal
+295.14 -  Former channel bottom that held last week's highs. Near-term resistance to sell while price cannot close above it
+252.48 -  Former three-year rising channel top. Can absorb selling through Dec & Q1, a level to buy aggressively. Could be a long-term low
+
+(AMZN. 308.41 is read as 309.10 on 12 Dec, +0.69 a week, 281.94 is read as 283.59 on 12 Dec, +1.65 a week, 238.79 is read as 239.45 on 12 Dec, +0.66 a week, 211.84 is read as 212.41 on 12 Dec, +0.57 a week, 198.29 is read as 199.43 on 12 Dec, +1.14 a week.)
+AMZN:
+308.41 -  Four-year channel top, the low 300 region. Where Amazon could top out through Q1 & into later 2027
+281.94 -  Top of the mid 270s to low 280s near-term resistance. Can absorb buying into Jan
+238.79 -  A wkly close below means longer-term support in 198.29–211.84. Until then, stay long
+211.84 -  Top of the four-year channel support band. Can contain selling through all of 2027
+198.29 -  Bottom of the four-year channel support band. The four-year bull trend holds above it
+
+(TSM. 456.96 is read as 453.57 on 12 Dec, -3.39 a week, 384.22 is read as 384.82 on 12 Dec, +0.60 a week, 290.82 is read as 291.48 on 12 Dec, +0.66 a week, 191.44 is read as 192.10 on 12 Dec, +0.66 a week.)
+TSM:
+456.96 -  Descending channel top. The objective of a close this week > 385.46, 1–2 mo or sooner. Can absorb buying on a mthly basis
+384.22 -  Channel bottom. With 385.46, sellable resistance, the area below which 318.48 & 290.82 are in play
+290.82 -  Former three-year channel top. An objective over the next 3–5 wk, by the end of Jan at the latest. Can absorb selling through Q1, & price can round up nicely from there
+191.44 -  Long-term channel bottom. Drawn on the chart, not discussed in the commentary
+
+(PLTR. 147.94 is read as 146.89 on 12 Dec, -1.05 a week, 109.02 is read as 109.13 on 12 Dec, +0.11 a week.)
+PLTR:
+147.94 -  The structure. A close above a few months ago was a buy signal, the close below three weeks ago its rejection, & the close back above ~2 wk ago the rejection of a rejection
+109.02 -  Rising channel bottom. Likely within ~2 mo of ▼ 147.94
+
+(INTC. 104.37 is read as 102.21 on 12 Dec, -2.16 a week, 60.90 is read as 60.12 on 12 Dec, -0.78 a week, 58.18 is read as 56.94 on 12 Dec, -1.24 a week.)
+INTC:
+104.37 -  Descending channel top. The realistic 2–3 mo target of ▲ 60.90, where price could tap out on a mthly basis & fall away again
+60.90 -  Channel top. A close above is the go-long strategy into the first quarter. Holding below keeps 41.76 in reach
+58.18 -  Former channel bottom, spoken as 5818. Pushed through last week w/o a close above it. On neither chart
+
+(AMD. 633.46 is read as 630.67 on 12 Dec, -2.79 a week.)
+AMD:
+633.46 -  Descending channel top. With 606.00, an area that may contain buying through Jan before a fall away. A close above over the next month or so would be significantly bullish for Q1, not expected w/o ▲ 514.29

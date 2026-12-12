@@ -32,6 +32,26 @@ pasted level takes. None of the three touches the
 pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
 level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
 
+## A block's own day
+
+A line `from 2026-12-12` on its own, above a block's calls, says when those calls were made
+(12 Dec, on request). Their clocks start no earlier than the first session on or after that day,
+and a call the close is already through that session is in force from its close. The line is the
+only thing added to a pasted block for this; levels, notes, calls and bias stay as given. A new
+block of calls gets one, dated the day the calls were made.
+
+## A line read twice
+
+A line `was 451.13 on 2026-12-06` directly under a level says what the same line read the time
+before (12 Dec, on request), and the level then draws as the line through both readings. It is
+the only thing added to a pasted block for this, and it only counts in a block that has a `from`
+line. The price given is never changed: the script works out a price for any other day and says
+so wherever it shows one. A level that is also a trigger stays flat at the call's price.
+
+When a new reading of the line comes in, the level takes the new price and note as given, the
+reading it replaces becomes its `was` line, and the older `was` reading goes to an archive first.
+Which older level a new one pairs with is a judgement: where it is not plain, ask.
+
 ## Two paste boxes
 
 One Pine string holds at most 40,960 characters and the first box reached 93% on 11 Dec, so a
@@ -41,6 +61,24 @@ them; **a `bias` line in the second box replaces the first box's**, so a ticker'
 carries no bias line unless it is meant to take over. The replay, the shortener and the size check
 read both boxes.
 
+## The script's size
+
+TradingView refuses a script whose compiled form is over **100,256 tokens**, and it counts the
+text inside the script as well as the code: every character of the two paste boxes, and long
+strings anywhere else. On 12 Dec the script reached 102,414 and stopped compiling. The user said
+to delete the description text, so:
+
+- **The paste boxes hold only what the script reads**: ticker headers, levels with their notes,
+  calls, bias lines and `from` lines. The comments that stood there are in `docs/plan_notes.txt`,
+  word for word, and new ones go there.
+- **Settings tooltips are one short line or nothing.** The explanation of a setting is in the
+  README.
+- **The replay estimates the size** from the code and the text and fails before the limit is
+  near. The estimate is rough, since TradingView only shows the count when the limit is broken,
+  so treat a failure as a reason to trim, and tell the user the size when it grows.
+- **The script cannot be compiled from here.** The user pastes it into TradingView and reports
+  what the editor says. Say so plainly whenever a change has not been through that.
+
 ## Entering a transcript or a chart
 
 - **Enter what was said or printed, exactly.** A spoken whole number goes in as that number
@@ -49,19 +87,19 @@ read both boxes.
 - **Everything the commentary names goes in**, chart or no chart (settled 6 Dec).
 - **A garbled number is read from context only when the context settles it.** "3355" is 335.55
   when 335.55 is also said in full, and "30841" is 308.41 when the chart prints 308.41. Say which
-  numbers were read this way in the block's comment.
+  numbers were read this way in the block's note in `docs/plan_notes.txt`.
 - **Readout boxes are not levels.** The H / L / delta box at the top left of a chart, a yellow
   cursor or channel readout, the last-price tag on the axis: none of these is entered.
 - **Where the transcript says one level two ways**, enter both and say in the note which one fits
   (SPCX's 139.83 and 149.83). The user decides which to delete.
 - **Check against `public/bars/`** when a level should be a candle print, an all-time high or a
-  weekly close. Say in the comment when it matches. `public/bars/` on this branch stops on 4 Dec;
+  weekly close. Say in the plan notes when it matches. `public/bars/` on this branch stops on 4 Dec;
   for later candles fetch them from Yahoo and keep what the check needs as a fixture in
   `tools/fixtures/`, as `fib_bars_dec11.json` does.
 - **A level read off a fib printed on the chart goes in as printed**, the spoken rounding in its
   note (SPY's 708.95, spoken 709). A number only spoken goes in as spoken.
-- **Comment lines carry no colon, no `"` and no `\`.** A colon would make the line a ticker. A
-  comment line that starts with a number must not contain `*` or `-` either, or it parses as a level.
+- **No comments in the paste boxes** (12 Dec). Where a block came from, how its chart was read
+  and what was left out goes in `docs/plan_notes.txt`, under the ticker. See The script's size.
 
 ## Verifying a change
 
