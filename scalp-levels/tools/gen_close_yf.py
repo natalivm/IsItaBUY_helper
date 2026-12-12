@@ -1,10 +1,31 @@
 # Ladders anchored on the last COMPLETED daily close, taken from Yahoo rather than the repo
 # (whose price commit can lag). Used when no pre-market print exists yet. No +0.42u offset:
 # that was measured against a pre-market anchor, not a close.
-import json, sys, urllib.request
+import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
 H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
 UNIT,GAP,T1U,T1D,T3U,T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
+
+def check_constants():
+    """Same three-way check gen_pm.py makes: this file, the other generator, and the
+    indicator's `autoUnit`. See the note there for what a silent split cost."""
+    here=__file__.rsplit('/',1)[0]
+    try: src=open(here+'/gen_pm.py',encoding='utf-8').read()
+    except OSError: src=''
+    m=re.search(r'UNIT,GAP,T1U,T1D,T3U,T3D\s*=\s*([-\d.,\s]+)',src)
+    if m:
+        theirs=tuple(float(x) for x in m.group(1).split(','))
+        if theirs!=(UNIT,GAP,T1U,T1D,T3U,T3D):
+            raise SystemExit("constants differ from gen_pm.py: %s here, %s there. "
+                             "Change both or neither."%((UNIT,GAP,T1U,T1D,T3U,T3D),theirs))
+    try: pine=open(here+'/../pine/scalp-levels.pine',encoding='utf-8').read()
+    except OSError: return
+    m=re.search(r'autoUnit\s*=\s*input\.float\(\s*([\d.]+)',pine)
+    if m and abs(float(m.group(1))-UNIT)>1e-9:
+        raise SystemExit("u/ATR differs from the indicator: autoUnit %s in pine/scalp-levels.pine, "
+                         "UNIT %s here - %.1f%% apart in u, so the two draw different ladders for "
+                         "the same ticker. Change both or neither."
+                         %(m.group(1),UNIT,100*abs(float(m.group(1))/UNIT-1)))
 
 def daily(sym):
     u=("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=3mo&interval=1d"%sym)
@@ -26,6 +47,9 @@ def atr14(bars,n=14):
     for x in tr[n:]: a=(a*(n-1)+x)/n
     return a
 
+check_constants()
+print('last completed close anchor, no offset: u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
+      %(UNIT,GAP,T1U,T1D,T3U,T3D), file=sys.stderr)
 for t in sys.argv[1:]:
     b=daily(t); a=atr14(b); d,_,_,c = b[-1]
     u=UNIT*a; bt,st=c+GAP/2*u, c-GAP/2*u

@@ -1,0 +1,112 @@
+Full archive of scalp-levels.pine levelsText, taken Thu 10 Dec 2026 at 14:12 ET, immediately
+before the A+ Scalp Setups message for Thur Dec 10 was entered.
+Every price below is verbatim as it stood. Restorable by pasting the block back into the
+Pasted levels box, or by reinstating the string literal in pine/scalp-levels.pine.
+
+What this A+ message replaced, and what it did not:
+  REPLACED - the A+ setups of Wed 9 Dec for SPY, TSLA, NVDA and QQQ, 64 prices, below.
+  REPLACED - the nine computed ladders of Wed 9 Dec, 72 prices, below. The new set is the
+             first generated since autoUnit and both generators were put on one number
+             (0.1569); the nine below were built with 0.165 by a concurrent session.
+  KEPT - MU's published GOAT ladder of Sat 6 Dec. It is the one set working today: MU
+         720.87, up 7.5% on the day, between its 715.98 and 726.80 rungs.
+  KEPT - the +AMD and +GOOGL sets of Thu 4 Dec. Both now sit entirely above price
+         (AMD 412.85 vs lowest 418.76, GOOGL 271.98 vs lowest 280.68). Published levels,
+         not plans, so no rule retires them; flagged for the owner, not removed.
+  NOTHING RETIRED - no intraday trade plan was in the box, the GIRLS ARMY plan for Tue 8 Dec
+         having been retired on 9 Dec into docs/levels_dec09_pre_aplus_archive.txt.
+==============================================================================
+A+ Scalp Setups - Wed Dec 9
+
+SPY
+❌ Rejection 724.50 🔻 722.08, 719.71, 718.00
+🔻 Breakdown 720.12 🔻 718.00, 715.97, 702.28
+🔼 Breakout 723.86 🔼 729.86, 731.89, 736.15
+🔄 Bounce 722.08 🔼 725.06, 727.43, 729.86
+Bias (before 10:00) Lean Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+TSLA
+❌ Rejection 366.54 🔻 361.62, 357.88, 351.97
+🔻 Breakdown 355.27 🔻 351.97, 348.76, 342.53
+🔼 Breakout 361.62 🔼 366.54, 369.75, 376.79
+🔄 Bounce 360.50 🔼 367.20, 370.94, 382.70
+Bias (before 10:00) Lean Bullish — watch for bounce first
+(after 10:00) Lean Bullish — watch for reversal possible if support breaks
+
+NVDA
+❌ Rejection 133.80 🔻 130.62, 128.42, 126.54
+🔻 Breakdown 131.65 🔻 129.98, 128.09, 126.20 ⚠️ counter-trend
+🔼 Breakout 133.72 🔼 137.30, 139.19, 146.56
+🔄 Bounce 132.11 🔼 137.30, 139.24, 141.18
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+QQQ
+❌ Rejection 649.69 🔻 646.63, 644.00, 641.37
+🔻 Breakdown 642.89 🔻 617.80, 614.85, 610.30
+🔼 Breakout 648.72 🔼 652.18, 655.13, 663.82
+🔄 Bounce 646.63 🔼 650.59, 654.03, 657.94
+Bias (before 10:00) Lean Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+(The GIRLS ARMY SPY plan for Tue 8 Dec was retired here, without asking, under the rule that
+ a new A+ message drops a previous day's intraday plan. It was current yesterday only because
+ it was posted the same day as that message. Its thirty prices are in
+ docs/levels_dec09_pre_aplus_archive.txt and go back by pasting the one +line.
+ SPY is down to the 8 lines of its A+ ladder, from 38 yesterday.)
+
+(Nine computed, Wed 9 Dec, refreshed before the open: each anchored on that ticker's 09:15 ET
+ pre-market price with no offset, so the anchor is the ladder centre. u = 0.165 x ATR14 (Wilder)
+ as of the Tue 8 Dec close, the two triggers 2.33 u apart, T1/T2/T3 at 1.14, 2.14 and 3.95 u
+ past the upper trigger and 1.51, 2.51 and 5.69 u past the lower. Every line carries ~, so each
+ draws gray with the uncertainty band and the dashboard reads computed. These replace this
+ morning's earlier set of nine, which used u = 0.1569 x ATR14.
+ MSFT moved most, -2.6% overnight; PLTR -0.9%; nothing else past 0.5%.)
+~AMD: 426.58, 433.92, 440.35, 452.00 | 411.58, 401.86, 395.43, 374.96
+~AAPL: 354.73, 356.12, 357.34, 359.56 | 351.89, 350.04, 348.82, 344.94
+~AMZN: 261.21, 262.91, 264.39, 267.08 | 257.75, 255.51, 254.02, 249.30
+~AVGO: 316.27, 319.66, 322.63, 328.02 | 309.33, 304.84, 301.87, 292.41
+~GOOGL: 286.98, 288.96, 290.70, 293.84 | 282.94, 280.32, 278.58, 273.06
+~META: 663.71, 668.35, 672.41, 679.77 | 654.24, 648.10, 644.04, 631.11
+~MSFT: 467.46, 470.38, 472.94, 477.58 | 461.48, 457.61, 455.05, 446.90
+~NFLX: 59.78, 60.13, 60.45, 61.02 | 59.04, 58.57, 58.26, 57.26
+~PLTR: 184.38, 186.03, 187.48, 190.10 | 181.02, 178.83, 177.39, 172.79
+
+(MU read off the GOAT indicator on Sat 6 Dec. Three sessions old and still the best thing on
+ MU: at 670.80 pre-market today price sits between its two triggers, 1.55 u under 685.71 and
+ 2.64 u over 645.33, so the ladder still brackets price. Left as read.)
+MU: 685.71, 715.98, 726.80, 760.01 | 645.33, 635.72, 624.91, 607.43
+
+(AMD and GOOGL read off the GOAT indicator on Thu 4 Dec, partial ladders, on +lines beside
+ their computed ones. Five sessions old now, and AMD has walked out from under its set: at
+ about 419 pre-market today every AMD price on that line is above price, the lowest of them
+ 418.76 by a hair. GOOGL still brackets, 284.9 inside 280.68 to 288.26. Left as read - these
+ are published levels, not plans, so no rule retires them. Worth a look.)
++AMD: 441.11, 462.21, 470.76 | 428.29, 418.76
++GOOGL: 280.68, 282.59, 284.32, 288.26 |
+==============================================================================
+Also replaced: a second set of nine computed ladders for Thu 10 Dec, published to the artifact
+at 14:22 ET by a concurrent session, which did not have today's A+ message. Same 09:15 ET
+anchor as the set now in the box, but built with u = 0.165 x ATR14 rather than the 0.1569 that
+autoUnit and both generators were put on yesterday. That session's copy of the indicator does
+carry autoUnit 0.1569 - the number it generates with comes from somewhere outside this
+checkout. Its prices, verbatim:
+------------------------------------------------------------------------------
+(Nine computed, Thu 10 Dec, refreshed before the open: each anchored on that ticker's 09:15 ET
+ pre-market price with no offset, so the anchor is the ladder centre. u = 0.165 x ATR14 (Wilder)
+ as of the Wed 9 Dec close, the two triggers 2.33 u apart, T1/T2/T3 at 1.14, 2.14 and 3.95 u
+ past the upper trigger and 1.51, 2.51 and 5.69 u past the lower. Every line carries ~, so each
+ draws gray with the uncertainty band and the dashboard reads computed.
+ AMD moved most, -2.6% overnight; nothing else past 1.4%.)
+~AMD: 433.85, 440.99, 447.24, 458.56 | 419.28, 409.83, 403.58, 383.69
+~AAPL: 349.56, 350.93, 352.13, 354.31 | 346.76, 344.94, 343.74, 339.92
+~AMZN: 255.81, 257.47, 258.93, 261.57 | 252.41, 250.21, 248.75, 244.11
+~AVGO: 322.87, 326.17, 329.07, 334.31 | 316.12, 311.75, 308.85, 299.64
+~GOOGL: 281.55, 283.48, 285.18, 288.24 | 277.61, 275.05, 273.36, 267.97
+~META: 660.36, 664.97, 669.02, 676.35 | 650.92, 644.81, 640.76, 627.89
+~MSFT: 456.18, 459.20, 461.86, 466.67 | 449.98, 445.97, 443.32, 434.87
+~NFLX: 59.73, 60.08, 60.39, 60.95 | 59.01, 58.54, 58.23, 57.25
+~PLTR: 187.57, 189.20, 190.64, 193.23 | 184.23, 182.06, 180.63, 176.07
+------------------------------------------------------------------------------
+Its A+ block was still Wed Dec 9's, archived above and in docs/levels_dec10_pre_aplus_archive.txt.

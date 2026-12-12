@@ -1,0 +1,106 @@
+Full archive of scalp-levels.pine levelsText, taken Wed 9 Dec 2026 at 09:17 ET, immediately
+before the A+ Scalp Setups message for Wed Dec 9 was entered.
+Every price below is verbatim as it stood. Restorable by pasting the block back into the
+Pasted levels box, or by reinstating the string literal in pine/scalp-levels.pine.
+
+RETIRED TODAY, under the rule that a new A+ message drops a PREVIOUS day's intraday plan:
+the GIRLS ARMY SPY scalp plan for Tue 8 Dec. It was current yesterday because it was posted
+the same day as that A+ message; today it is a previous day's document. Its thirty prices:
++SPY: 721.66, 721.90, 722.01, 722.59, 722.94, 723.24, 724.48, 725.64, 726.70, 727.10, 727.70, 728.50, 728.90, 730.40, 730.75 | 721, 720.73, 719.97, 719.60, 719.17, 718.60, 718, 715, 713.4, 712.7, 710, 708, 707.4, 703.65, 702.3
+
+ALSO REPLACED - the A+ setups of Tue 8 Dec for SPY, TSLA, NVDA and QQQ, 64 prices, below.
+REFRESHED - the nine computed ladders, re-anchored on today's 09:15 ET pre-market.
+KEPT - MU's published GOAT ladder of Sat 6 Dec and the +AMD and +GOOGL sets of Thu 4 Dec.
+       Published levels are not plans, so this rule does not reach them.
+==============================================================================
+A+ Scalp Setups - Tues Dec 8
+
+SPY
+❌ Rejection 730.03 🔻 725.63, 723.37, 721.09
+🔻 Breakdown 722.17 🔻 720.21, 718.27, 702.28
+🔼 Breakout 725.63 🔼 729.86, 731.80, 737.36 ⚠️ counter-trend
+🔄 Bounce 722.48 🔼 725.32, 727.58, 732.78
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+TSLA
+❌ Rejection 368.78 🔻 362.70, 360.21, 357.72
+🔻 Breakdown 359.98 🔻 357.72, 355.11, 351.32
+🔼 Breakout 362.70 🔼 366.50, 369.11, 375.62 ⚠️ counter-trend
+🔄 Bounce 360.50 🔼 366.50, 369.54, 375.62
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for rips to be likely sold
+
+NVDA
+❌ Rejection 138.34 🔻 134.85, 133.20, 131.56
+🔻 Breakdown 131.16 🔻 129.39, 127.58, 122.10
+🔼 Breakout 134.85 🔼 137.30, 139.11, 141.99 ⚠️ counter-trend
+🔄 Bounce 131.56 🔼 134.59, 136.71, 140.00
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 654.26 🔻 650.66, 647.61, 644.13
+🔻 Breakdown 645.80 🔻 642.15, 639.34, 614.05
+🔼 Breakout 650.66 🔼 653.92, 656.73, 664.43 ⚠️ counter-trend
+🔄 Bounce 646.25 🔼 650.21, 653.49, 657.94
+Bias (before 10:00) Bearish — watch for breakdown first
+(after 10:00) Bearish — watch for trend continuation likely
+
+(SPY intraday scalp plan for Tue 8 Dec, posted in chat by GIRLS ARMY. It was posted the same
+ day as the A+ message above, so both are current: it stays, on a +line, drawn dashed. Where
+ the two overlap the A+ setups win, and the plan adds the rest.
+ Fifteen levels a side, exactly as posted, one-decimal prices included. The source wrote
+ 710. 708 in its lower list; that is read as two levels, 710 and 708.
+ It carries its own warning: FOMC on 8-9 Dec, watch VIX around 21, expect chop and false moves.
+ COUNT: SPY now draws 38 lines on a 5m chart - 8 from the A+ setups and 30 from this plan -
+ against the ~20 this file says to stop at. Six of the upper levels sit inside 1.6 points of
+ each other. Flagged, not trimmed; the owner decides what comes off.
+ SPY had a computed ladder yesterday at the owner's request, and it is gone today because a
+ ticker carrying setups never draws one. Deleting SPY's four blocks above brings it back.)
++SPY: 721.66, 721.90, 722.01, 722.59, 722.94, 723.24, 724.48, 725.64, 726.70, 727.10, 727.70, 728.50, 728.90, 730.40, 730.75 | 721, 720.73, 719.97, 719.60, 719.17, 718.60, 718, 715, 713.4, 712.7, 710, 708, 707.4, 703.65, 702.3
+
+(Nine computed, Tue 8 Dec, from tools/gen_pm.py: each anchored on that ticker's 09:15 ET
+ pre-market price with no offset, so the anchor is the ladder centre, u = 0.1569 x ATR14 as of
+ the Mon 7 Dec close, the two triggers 2.33 u apart, rungs 1.14 and 3.95 u above and 1.51 and
+ 5.69 u below. Every line carries ~, so each draws gray with the uncertainty band and the
+ dashboard reads computed. These replace Monday's, which are archived whole in
+ docs/levels_dec08_pre_aplus_archive.txt.
+ META moved most, +1.95% overnight; AMD +1.38%; nothing else past 0.8%.)
+~AMD: 442.02, 449.27, 455.64, 467.16 | 427.19, 417.59, 411.22, 390.99
+~AAPL: 350.27, 351.60, 352.77, 354.89 | 347.53, 345.77, 344.59, 340.87
+~AMZN: 258.18, 259.83, 261.28, 263.90 | 254.82, 252.63, 251.19, 246.59
+~AVGO: 314.79, 318.14, 321.07, 326.37 | 307.97, 303.54, 300.61, 291.29
+~GOOGL: 291.78, 293.72, 295.42, 298.50 | 287.82, 285.25, 283.55, 278.14
+~META: 667.89, 672.39, 676.33, 683.47 | 658.70, 652.74, 648.80, 636.25
+~MSFT: 461.66, 464.39, 466.78, 471.11 | 456.08, 452.47, 450.08, 442.47
+~NFLX: 59.17, 59.51, 59.81, 60.35 | 58.47, 58.02, 57.72, 56.77
+~PLTR: 180.09, 181.65, 183.02, 185.49 | 176.91, 174.84, 173.48, 169.13
+
+(MU read off the GOAT indicator on Sat 6 Dec, the full ladder both sides, so it is published
+ levels and MU draws no computed ladder. Two sessions old now and MU has moved since; it is
+ left exactly as read, and whether it still earns the chart is the owner's call.)
+MU: 685.71, 715.98, 726.80, 760.01 | 645.33, 635.72, 624.91, 607.43
+
+(AMD and GOOGL read off the GOAT indicator on Thu 4 Dec, partial ladders - AMD 3 and 2, GOOGL
+ 4 and none - so each sits on a +line beside its computed ladder rather than instead of it.
+ Four sessions old. Both tickers have moved a long way since: AMD traded 451 that day, 428 at
+ Monday's close and 434 pre-market today, and GOOGL 285 to 290. Left as read; same call.)
++AMD: 441.11, 462.21, 470.76 | 428.29, 418.76
++GOOGL: 280.68, 282.59, 284.32, 288.26 |
+
+==============================================================================
+The LIVE artifact at the moment this was written was not the block above. A concurrent
+session republished on Tue 8 Dec at 09:22 ET, two minutes after this session's version 90,
+replacing the nine computed ladders with its own - generated with u = 0.165 x ATR14 rather
+than the 0.1569 tools/gen_close_yf.py and tools/gen_pm.py use. Everything else in it was
+identical. Those nine ladders are superseded by today's and are archived here:
+~AMD: 441.78, 449.40, 456.10, 468.21 | 426.18, 416.08, 409.39, 388.11
+~AAPL: 350.32, 351.72, 352.95, 355.18 | 347.44, 345.58, 344.35, 340.43
+~AMZN: 258.40, 260.13, 261.65, 264.40 | 254.86, 252.56, 251.04, 246.21
+~AVGO: 315.09, 318.61, 321.69, 327.27 | 307.91, 303.25, 300.17, 290.37
+~GOOGL: 291.88, 293.92, 295.71, 298.95 | 287.72, 285.02, 283.23, 277.54
+~META: 668.68, 673.40, 677.55, 685.05 | 659.02, 652.77, 648.62, 635.44
+~MSFT: 461.39, 464.25, 466.77, 471.32 | 455.53, 451.73, 449.22, 441.22
+~NFLX: 59.19, 59.54, 59.86, 60.43 | 58.45, 57.98, 57.67, 56.67
+~PLTR: 180.17, 181.81, 183.25, 185.85 | 176.83, 174.66, 173.22, 168.65
