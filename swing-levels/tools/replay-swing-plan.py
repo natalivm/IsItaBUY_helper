@@ -1157,7 +1157,7 @@ check("the cross is between two daily closes, never the chart's own",
       and "close[1] >= tp" not in src and "close[1] <= tp" not in src)
 check("the daily closes come from the daily chart, and from its days on a weekly or monthly one",
       'request.security(syminfo.tickerid, "1D", dPack(), lookahead = barmerge.lookahead_on)' in src
-      and 'request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close], ignore_invalid_timeframe = true)' in src)
+      and 'request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close, high, low], ignore_invalid_timeframe = true)' in src)
 check("nothing fires on a bar still open, and a day is read once",
       "if rgPx.size() > 0 and barstate.isconfirmed" in _fd and "time_close >= dT and (na(dDone) or dT > dDone)" in _fd
       and "dT1 > dDone and bar_index > 0" in _fd and "(na(dDone) or tk > dDone)" in _fd)
@@ -1167,8 +1167,14 @@ check("re-arming waits for a daily close hintRearm daily ATR away",
       "math.abs(c - tp) > a * hintRearm" in _fd and "atrv * hintRearm" not in src)
 check("fireDay is the only place a trigger fires, called from three places",
       src.count("fireDay(") == 4 and src.count("label.new(bx,") == 1)
-check("a target counts only on a bar after the day that fired it",
-      "if not na(ft) and time > ft and rgHit.get(i) == 0.0 and not na(tg)" in src)
+# Found in the review of 12 Dec. The test was time > ft on the chart's own bar. Over 1D the bar
+# holding the fire holds the days after it too and was never read, so a target reached later in
+# the fire's own week read as hit on the daily and as open, then missed, on the weekly. And on a
+# market that never shuts the day after the fire opens exactly at ft, so that day was skipped.
+check("a target counts only on a day after the day that fired it, read by days over 1D",
+      "if not na(ft) and rgHit.get(i) == 0.0 and not na(tg)" in src
+      and "if lT.get(k) > ft and (td ? lL.get(k) <= tg : lH.get(k) >= tg)" in src
+      and "else if time >= ft" in src and "time > ft" not in src)
 
 def day_fires(sym, tp, dn, since="2026-11-30", rearm=0.75):
     """fireDay over the fixture's daily closes: a cross fires while armed, then a close rearm daily
@@ -1445,7 +1451,7 @@ check("the hover holds the whole note, the window words and the stars",
       'setTip((ww == "" ? "" : ww + "  ") + srTag.get(i))' in src and "if sn != srNote.get(i)" in src)
 check("a trigger's label lists its targets without times; the times and the calls are on hover",
       'trigTargets(tp, dn, false), tc)' in src
-      and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn))' in src)
+      and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
 check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
 check("a folded fib or profile name goes on the hover too", 'qTip.set(q, qTip.get(q) + "\\n· " + nm)' in src
       and src.count("foldTag(") == 3)
@@ -1513,6 +1519,46 @@ check("Label spacing ships at 1", re.search(r'labGap\s*=\s*input\.float\(1\.0,',
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
 # constant string and cannot read the box, so it is checked here against the box instead: add a
 # ticker to the plan without adding it there and this fails.
+# --- the review of 12 Dec: what it found and fixed ---
+print("\nthe review of 12 Dec")
+def next_rows(tk, close, by_side=True):
+    """The dashboard's next up and next down rows: (price, targets) or None. by_side False is the
+    reading before the review, the nearest trigger by price alone, whichever way it points."""
+    _, _, _, rr, _ = parse(BOXES, tk)
+    up = [tp for tp, dn, _, _ in rr if (tp >= close and not dn) if by_side] if by_side else [tp for tp, _, _, _ in rr if tp > close]
+    dw = [tp for tp, dn, _, _ in rr if (tp <= close and dn) if by_side] if by_side else [tp for tp, _, _, _ in rr if tp < close]
+    u = (min(up), trig_targets(rr, min(up), False)) if up else None
+    d = (max(dw), trig_targets(rr, max(dw), True)) if dw else None
+    return u, d
+_blank_old, _blank_new = [], []
+for _tk in TICKERS:
+    if _tk in FB:
+        _c = FB[_tk]['c'][-1]
+        for _how, _bag in ((False, _blank_old), (True, _blank_new)):
+            for _row in next_rows(_tk, _c, _how):
+                if _row is not None and _row[1] == "":
+                    _bag.append("%s %g" % (_tk, _row[0]))
+print("    rows that read a price and no target before the review: " + ", ".join(_blank_old))
+check("next up lists only up calls and next down only down calls, so no row is a price with no target",
+      "if not td and tp >= close and (na(upP) or tp < upP)" in src
+      and "if td and tp <= close and (na(dnP) or tp > dnP)" in src and not _blank_new)
+check("before that, MSFT's next up read 453.14 with nothing after it; it now reads 477.83 for the 550s",
+      next_rows("MSFT", 439.91, False)[0] == (453.14, "")
+      and next_rows("MSFT", 439.91)[0] == (477.83, "550s (by 31 Mar)")
+      and next_rows("MSFT", 439.91)[1] == (428.40, "398.01 (1–2 wk) / 350.6 (by 31 Mar)"))
+check("INTC's next up was 56.94 with no target and is now 60.12; TSM's was 384.82 and is now 385.46",
+      next_rows("INTC", 54.65, False)[0] == (56.94, "") and next_rows("INTC", 54.65)[0][0] == 60.12
+      and next_rows("TSM", 330.97, False)[0] == (384.82, "") and next_rows("TSM", 330.97)[0][0] == 385.46)
+def level_words(tk, v):
+    """levelWords in the Pine: stars and note of every list level at the price."""
+    _, _, lv, _, _ = parse(BOXES, tk)
+    return "\n".join(("*" * st) + ((" " if st else "") + lab if lab else "") for p, st, lab in lv if p == v and (st or lab))
+_hid = [(tk, v) for tk in TICKERS for v in sorted({tp for tp, _, _, _ in parse(BOXES, tk)[3]}) if level_words(tk, v)]
+print("    %d levels draw as a trigger and had their own note nowhere on the chart" % len(_hid))
+check("a level that draws as a trigger keeps its own words, on the trigger's hover",
+      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 39
+      and level_words("MSFT", 453.14).startswith("Ceiling of the broken support"))
+
 print("\ncoverage")
 def plan_tickers(text):
     out = []

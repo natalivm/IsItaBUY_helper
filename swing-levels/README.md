@@ -825,8 +825,10 @@ Each trigger fires once and then stays quiet until a daily close has moved `Re-a
 close this far away` (default **0.75**) daily ATR away, so every chart re-arms on the same day too.
 Without that, closes either side of 404.11 day after day print an arrow each and bury the one that
 mattered. Same idea as the re-arm on Scalp Levels' rejection warnings. A target counts as reached
-on a bar after the day that fired it; on a weekly chart that is the next week's bar, so a target
-reached later in the week that fired shows a week late there.
+on a day after the day that fired it, on every chart. A weekly or monthly chart reads the days
+inside each of its bars for this, the same way it reads their closes, so a fire on Tuesday and a
+target reached on Thursday is `target hit` there too. (Until the review of 12 Dec it read its own
+bars, and that target showed as open, then missed, unless the next week reached it again.)
 
 **Trigger lines are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing
 ladder is noise on a 5m chart. A trigger is a price to watch on any chart — 404.11 and 388.02 are
@@ -925,8 +927,8 @@ Fifteen rows, answering where we are and what happens next either way.
 |---|---|
 | structure | up / down / range, from the HH-HL-LH-LL reading |
 | bias | the `bias` line from the paste, verbatim |
-| next up | price, distance, and every target it leads to |
-| next down | the same, below |
+| next up | the nearest up call above the close: its price and every target it leads to |
+| next down | the nearest down call below the close, the same way |
 | last signal | which trigger last fired, and how many bars ago |
 | key pivots | the levels rated at or above `Key pivots: at least this many stars` |
 | swing high / swing low | the most recent confirmed pivots |
@@ -1210,6 +1212,56 @@ The pair search runs only when a new pivot confirms — the one moment the answe
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
 also why `max_bars_back` is set to 500.
+
+## The review of 12 Dec
+
+The script was read end to end for bugs and for places where it contradicts itself, and every
+call was replayed against a year of daily closes. Three things were wrong in the code and are
+fixed. Two more are in how the plan is read, and are open because closing them changes the paste.
+
+**Fixed**
+
+| what | what it did | now |
+|---|---|---|
+| `next up` / `next down` | took the nearest trigger by price, whichever way it pointed, then looked up its targets for the row's own direction. A down call above the close has none, so MSFT read `453.14 →` with nothing after it, and INTC `56.94 →`, TSM `384.82 →`, META `679.60 →` below, MU `752.30 →` below | the nearest **up** call at or above the close, and the nearest **down** call at or below it. MSFT reads `477.83 → 550s (by 31 Mar)` |
+| target reached | tested the chart's own bar, `time > ft`. On a weekly or monthly chart the bar holding the fire was never read, so a target reached later in that week was missed. On a market that never shuts, the day after the fire opens exactly at `ft` and was skipped | read by days over 1D, and `time >= ft` under it |
+| a level under a trigger | a list level at a trigger's price draws once, as the trigger, and its own note was then on the chart nowhere. 39 levels, MSFT's 453.14 `Ceiling of the broken support…` among them | the level's stars and note are on the trigger's hover, under the calls |
+
+**Open: every clock starts on 30 Nov**
+
+`Start the clocks from` is one date for the whole plan, and most calls in it are now from 10 and
+12 Dec. A close through a trigger between 30 Nov and the day the call was made starts that call's
+clock anyway. As the plan stands on 12 Dec:
+
+| call | made | clock started | what the chart says |
+|---|---|---|---|
+| INTC < 56.94 → 51.28, 3–5 d | 12 Dec | 7 Dec | window 10–12 Dec, already over: `target missed` on the first day after the call |
+| GOOGL < 292.63 → 252.95, 1–2 wk | 12 Dec | 2 Dec | window 9–16 Dec, ten days ahead of the call |
+| GOOGL > 292.63 → 332.57 by 31 Jan | 12 Dec | 30 Nov | open, at a close of 268.85, on a close above that the call still waits for |
+| INTC > 60.12 → 84.75 / 102.21 | 12 Dec | 1 Dec | open, at a close of 54.65, the same way |
+| SPCX < 137.34 → 104.83, 3–5 wk | 12 Dec | 4 Dec | open, though the close has been back above 137.34 since 9 Dec |
+
+Moving the one date to 12 Dec is no cure: IWM's close below 265 on 10 Dec was a real fire of a
+call made that day, and it would be lost. The cure is a date per block, a line in the paste such
+as `from 2026-12-12`, with the trigger armed afresh on that day. That adds a line to pasted
+blocks, so it waits for a yes.
+
+**Open: calls already past their trigger**
+
+A trigger fires on a close *through* its price. Four calls are worded as holding above or below a
+price the close is already beyond, so as written they never fire and their clocks never start
+unless price first goes back: AMD > 382.61 → 514.29 (1–2 wk), PLTR > 146.89 → low-200s,
+TSM < 384.82 → 291.48 and AVGO < 353.58 → 289.96. Each still draws as a trigger line with its
+targets. They are as given, so nothing was changed.
+
+**Noted, as given**
+
+- Levels a few cents apart, from two sources or two weeks: MSFT 350.55 and 350.60, AMZN 239.45
+  and 239.5, META 648.4 and 648.5, PLTR 109.02 and 109.13. Each draws its own line.
+- AMD carries the restored 6 Dec call above 382.61 beside the 12 Dec call below 387.88. They are
+  the same rising channel bottom read a week apart, 5.27 apart, and between the two both hold.
+- AVGO 353.58, GOOGL 292.63 and SPCX 137.34 each carry a call both ways, so each draws two
+  trigger lines on one price, one label for each direction.
 
 ## Honest limits
 

@@ -880,6 +880,16 @@ trigNotes(float px, bool dn) =>
                 s += (s == "" ? "" : "\n") + "→ " + tgtWin(i) + "   " + rgTxt.get(i)
     s
 
+// What the list says of the level a trigger sits on, stars and note. That level draws as the
+// trigger, so without this its own words were on the chart nowhere.
+levelWords(float v) =>
+    string s = ""
+    if srPx.size() > 0
+        for i = 0 to srPx.size() - 1
+            if srPx.get(i) == v and srTag.get(i) != ""
+                s += (s == "" ? "" : "\n") + srTag.get(i)
+    s
+
 isTrigger(float v) =>
     bool f = false
     if rgPx.size() > 0
@@ -905,7 +915,7 @@ dPack() =>
     float a = ta.atr(14)
     [close, close[1], close[2], a, a[1], time_close, time_close[1]]
 [dC, dC1, dC2, dA, dA1, dT, dT1] = request.security(syminfo.tickerid, "1D", dPack(), lookahead = barmerge.lookahead_on)
-[lC, lA, lT] = request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close], ignore_invalid_timeframe = true)
+[lC, lA, lT, lH, lL] = request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close, high, low], ignore_invalid_timeframe = true)
 bool dHigher = timeframe.in_seconds(timeframe.period) > timeframe.in_seconds("1D")
 var int   dDone  = na     // the close time of the last day read
 var float dPrevC = na     // over 1D: the close of that day
@@ -981,14 +991,27 @@ if rgPx.size() > 0 and dHigher and not na(lC)
                         lastSigB := bar_index
                 dPrevC := lC.get(k)
                 dDone  := tk
-// A target counts as reached once a bar after the day its trigger fired trades through it.
+// A target counts as reached once a day after the day its trigger fired trades through it. A bar
+// that opens exactly at that day's close is the next day, as on a market that never shuts. Over 1D
+// the bar that holds the fire holds the days after it too, so the days are read one by one: by
+// the bar alone, a fire on Tuesday and a target reached on Thursday read as hit on the daily and
+// as still open, then missed, on the weekly.
 if rgPx.size() > 0
     for i = 0 to rgPx.size() - 1
         float tg = rgTgt.get(i)
         int   ft = rgFire.get(i)
-        if not na(ft) and time > ft and rgHit.get(i) == 0.0 and not na(tg)
-            if rgDown.get(i) ? low <= tg : high >= tg
-                rgHit.set(i, 1.0)
+        if not na(ft) and rgHit.get(i) == 0.0 and not na(tg)
+            bool td = rgDown.get(i)
+            if dHigher
+                if not na(lT)
+                    int nH = lT.size()
+                    if nH > 0
+                        for k = 0 to nH - 1
+                            if lT.get(k) > ft and (td ? lL.get(k) <= tg : lH.get(k) >= tg)
+                                rgHit.set(i, 1.0)
+            else if time >= ft
+                if td ? low <= tg : high >= tg
+                    rgHit.set(i, 1.0)
 
 // ───────────── Drawing (redrawn on the last bar only) ─────────────
 var array<line>  dLines = array.new<line>()
@@ -1423,7 +1446,8 @@ if barstate.islast
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
                 addTag(tp, "  " + (ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn, false), tc)
-                setTip((ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn, true) + "\n\n" + trigNotes(tp, dn))
+                string lw = levelWords(tp)
+                setTip((ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn, true) + "\n\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\n\n" + lw))
                 pkPx.push(tp)
                 pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
@@ -1724,7 +1748,10 @@ if showDash and barstate.islast
         if vpShown
             vpRow(dash, vpR)
     else
-        // Nearest trigger either side of price.
+        // The nearest call still waiting either side of price: above the close an up call, which
+        // waits on a close above its price, and below it a down call. Taken by price alone, the
+        // nearest one above could be a down call the close was already under, and the row then
+        // read its price with no target after it (MSFT's 453.14 on 12 Dec).
         float upP = na
         float dnP = na
         int   upI = -1
@@ -1732,10 +1759,11 @@ if showDash and barstate.islast
         if rgPx.size() > 0
             for i = 0 to rgPx.size() - 1
                 float tp = rgPx.get(i)
-                if tp > close and (na(upP) or tp < upP)
+                bool  td = rgDown.get(i)
+                if not td and tp >= close and (na(upP) or tp < upP)
                     upP := tp
                     upI := i
-                if tp < close and (na(dnP) or tp > dnP)
+                if td and tp <= close and (na(dnP) or tp > dnP)
                     dnP := tp
                     dnI := i
 
