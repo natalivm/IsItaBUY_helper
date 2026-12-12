@@ -5,8 +5,8 @@ export const ASTS = defineStock({
   name: 'AST SpaceMobile',
   sector: 'Space Technology',
   themeColor: '#38bdf8',
-  currentPrice: 24.93,
-  updatedOn: '12/11',
+  currentPrice: 23.91,
+  updatedOn: '12/12',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
   fairPriceRange: '$39 - $108',  // stockanalysis.com analyst target range (Nov 10 2026)

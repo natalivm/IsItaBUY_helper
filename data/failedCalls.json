@@ -324,6 +324,30 @@
     "lastPrice": 705.43
   },
   {
+    "ticker": "CACI",
+    "pattern": "Rising Wedge",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 461.73,
+    "invalidation": 680.94,
+    "target": 241.37,
+    "lastPrice": 722.9
+  },
+  {
+    "ticker": "CAKE",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 103.33,
+    "invalidation": 99.61,
+    "target": 121.42,
+    "lastPrice": 97.73
+  },
+  {
     "ticker": "CCJ",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -1114,6 +1138,18 @@
     "invalidation": 64.31,
     "target": 49.21,
     "lastPrice": 57.24
+  },
+  {
+    "ticker": "OXY",
+    "pattern": "Descending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 59.55,
+    "invalidation": 51.0,
+    "target": 88.29,
+    "lastPrice": 50.11
   },
   {
     "ticker": "PAAS",
