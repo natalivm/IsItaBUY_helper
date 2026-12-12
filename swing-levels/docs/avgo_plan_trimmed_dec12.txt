@@ -1,0 +1,64 @@
+(AVGO, the trade plan the user sent on 11 Dec 2026, as it stood in the second paste box
+ until 12 Dec. 24 unrated levels, 8 if-then calls and a bias.
+
+ TRIMMED IN swing-levels.pine ON 12 Dec 2026, at the user's request (too many levels on AVGO,
+ remove half of them, make a logical plan for a swing trader according to fib).
+
+ What changed
+ - 12 of the 24 levels were dropped. Kept, at the prices given, are 412, 410, 400, 392, 388,
+   380, 370, 367, 355, 335, 328 and 326. Dropped, each line verbatim below, are
+   402, 399, 397, 385, 382, 376, 372, 369, 361, 359.49, 356.64, 352.
+ - The 8 calls and the bias were replaced by a swing plan Claude drew off the fib layer's
+   ladders at the 11 Dec close. The notes on the 12 kept levels were rewritten for that plan.
+   The plan's own entries, > 355, > 370 and > 382, and its targets are all in the block below.
+ - The comment was replaced. The new one gives the fibs and the swing structure.
+
+ SCOPE, changed in swing-levels.pine only. No price the user gave has been lost from the
+ project; this file is the record of what left the chart.
+
+ Every line below is exactly as it stood, comments included, restorable by pasting it back into
+ the second paste box in place of the 12 Dec block.)
+
+(AVGO trade plan sent by the user on 11 Dec 2026, entered as given. A zone goes in by both
+ ends, & every level carries a dash, meaning unrated. The plan names three long entries,
+ at > 355, > 370 & > 382, & the calls sit on those, w/ the small resistance at 356.64 & the
+ resistance near 385 in the way of the first & third. It names no downside target, so the
+ daily ▼ 326 that weakens the setup is a level & part of the bias, not a call. It replaced
+ the 6 Dec wkly levels, calls & bias, retired from the first box the same day at the user's
+ request & archived whole in docs/avgo_weekly_retired_dec11.txt. The Nov highs were 369.82
+ on 12 Nov & 369.26 on 19 Nov, just over 367–369.
+ Fri 11 Dec traded 329.50–353.22 & closed 350.80.)
+AVGO:
+bias Bullish while it builds the structure the plan asks for, ▲ 352, a break through 367–369, ▲ 370 & a successful test of 380. Final support 335 & 328–326. Daily ▼ 326 weakens the bullish setup.
+412 -  Top of the highest resistance zone for now, 410–412
+410 -  The highest resistance zone currently, 410–412
+402 -  Top of 400–402, where a strong breakout could extend
+400 -  A strong breakout > 382 & 385 could extend toward 400–402
+399 -  Top of 397–399
+397 -  397–399, the second target once buyers push through 385
+392 -  Top of 388–392
+388 -  388–392, the larger target zone if it stays > 370, & the first target through 385
+385 -  Some resistance near it. Buyers pushing through it → 388–392 & 397–399
+382 -  A third potential entry above it
+380 -  The next target if it stays > 370, & top of 376–380. A successful test of 380 keeps the uptrend going
+376 -  376–380, the bigger target after 369–372 if momentum stays strong
+372 -  Top of 369–372
+370 -  Another entry, especially on a daily close & hold above it. ▲ 370 is part of the bullish structure
+369 -  369–372, the bigger targets of the move > 355. Also the top of 367–369
+367 -  367–369, which the bullish structure needs broken
+361 -  Top of 359.49–361
+359.49 -  359.49–361, the next upside targets once > 356.64
+356.64 -  A small resistance area just above the 355 entry. A break above it → 359.49–361
+355 -  A more confirmed long entry above it, if AVGO keeps moving higher
+352 -  ▲ 352 today keeps the bullish structure intact
+335 -  A final support zone for the bullish outlook
+328 -  Top of 328–326, the last support zone for the bullish outlook
+326 -  No daily close under it for the bullish trend to stay valid. A close under it weakens the setup
+> 355 => 359.49-361  Entry, a more confirmed long. Small resistance ~356.64 is in the way, & through it 359.49–361
+> 355 => 369-372  If momentum stays strong, the bigger targets of the move
+> 355 => 376-380  And then 376–380
+> 370 => 380  Another entry, especially on a daily close & hold > 370. Staying above it, 380 is next
+> 370 => 388-392  The larger target zone if it stays > 370
+> 382 => 388-392  A third entry. Some resistance near 385, & if buyers push through it 388–392 is next
+> 382 => 397-399  And then 397–399
+> 382 => 400-402  A strong breakout could extend here. The highest resistance zone is 410–412 for now
