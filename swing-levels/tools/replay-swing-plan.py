@@ -589,38 +589,42 @@ check("INTC: last week traded through 60.90 and closed back below it",
 check("INTC: the 58.18 discrepancy is still what the notes describe (last close 58.51)",
       _ib['c'][_iw] == 58.51)
 
-# --- AVGO: the trade plan the user sent on 11 Dec, trimmed to 12 levels on 12 Dec ---
-# The user asked for half the levels gone and a logical swing plan by the fibs. The 12 kept are the
-# plan's own prices, unchanged; the 12 dropped, the plan's 8 calls, its bias and its comment are in
-# docs/avgo_plan_trimmed_dec12.txt (checked below). The calls and bias are Claude's, off the fib
+# --- AVGO: the trade plan the user sent on 11 Dec, trimmed to 7 levels on 12 Dec ---
+# The user asked for half the levels gone and a logical swing plan by the fibs, then for the levels
+# close to each other gone too, so each zone keeps one line. The 7 kept are the plan's own prices,
+# unchanged; the 17 dropped, the plan's 8 calls, its bias and its comment are in
+# docs/avgo_plan_trimmed_dec12.txt with the 12-level first trim (checked below). The calls and bias are Claude's, off the fib
 # layer's ladders at the 11 Dec close, so no computed fib price may appear as a level or a target.
 AVGO_PLAN11 = [412, 410, 402, 400, 399, 397, 392, 388, 385, 382, 380, 376, 372, 370, 369, 367, 361, 359.49,
                356.64, 355, 352, 335, 328, 326]
-AVGO_PLAN = [412, 410, 400, 392, 388, 380, 370, 367, 355, 335, 328, 326]
+AVGO_TRIM1 = [412, 410, 400, 392, 388, 380, 370, 367, 355, 335, 328, 326]
+AVGO_PLAN = [410, 400, 392, 380, 370, 335, 326]
 AVGO_DROPPED = tuple(v for v in AVGO_PLAN11 if v not in AVGO_PLAN)
 AVGO_FIBS = (353.22, 335.47, 324.49, 315.61, 306.73, 294.10, 278.00, 495.00, 416.67, 392.48, 368.29, 333.84, 289.96)
 AVGO_OLD = (404.37, 394.16, 357.50, 289.96, 251.88, 234.11)
 arules = ticker_section("AVGO", AVGO_PLAN,
-    [(335, False, 355), (335, False, 367), (355, False, 367), (370, False, 380), (370, False, 388),
-     (392, False, 400), (392, False, 410), (326, True, "300s")],
-    5, "Bounced from 278.00 through the major 0.786",
+    [(335, False, 370), (370, False, 380), (370, False, 392), (392, False, 400), (392, False, 410),
+     (326, True, "300s")],
+    4, "Bounced from 278.00 through the major 0.786",
     absent=AVGO_OLD + AVGO_DROPPED + AVGO_FIBS + (328.92, 312.80, 317.18, 26.90, 29.96, 394.404, 374.42),
-    collapse=(335, False, "355 / 367"))
-check("AVGO: 12 of the plan's 24 levels kept, every one at the price the plan gave",
-      len(AVGO_PLAN) == 12 and len(AVGO_DROPPED) == 12 and all(v in AVGO_PLAN11 for v in AVGO_PLAN))
+    collapse=(335, False, "370"))
+check("AVGO: 7 of the plan's 24 levels kept, every one at the price the plan gave",
+      len(AVGO_PLAN) == 7 and len(AVGO_DROPPED) == 17 and all(v in AVGO_PLAN11 for v in AVGO_PLAN))
+check("AVGO: no two of its lines closer than 8, a zone keeping one",
+      min(a - b for a, b in zip(AVGO_PLAN, AVGO_PLAN[1:])) >= 8)
 check("AVGO: every trigger and every numeric target sits on a kept level",
       all(tp in AVGO_PLAN for tp, _, _, _ in arules)
       and all(tg in AVGO_PLAN for _, _, tg, _ in arules if not isinstance(tg, str)))
 check("AVGO: the breakout and the continuation name theirs, and the ✕ names a zone in words",
-      trig_targets(arules, 370, False) == "380 / 388" and trig_targets(arules, 392, False) == "400 / 410"
-      and trig_targets(arules, 355, False) == "367" and trig_targets(arules, 326, True) == "300s")
+      trig_targets(arules, 370, False) == "380 / 392" and trig_targets(arules, 392, False) == "400 / 410"
+      and trig_targets(arules, 326, True) == "300s")
 check("AVGO: every long target is above its trigger and the ✕ is the only short",
       all(tg > tp for tp, dn, tg, _ in arules if not dn) and [tp for tp, dn, _, _ in arules if dn] == [326])
-check("AVGO: the risk multiples the notes give are the arithmetic, 2.2R, 3.6R and 2.7R",
-      round((355 - 335) / (335 - 326), 1) == 2.2 and round((367 - 335) / (335 - 326), 1) == 3.6
-      and round((410 - 370) / (370 - 355), 1) == 2.7
-      and "355 is 2.2R" in plan2 and "3.6R" in plan2 and "it is 2.7R" in plan2
-      and "12 up for 20 of risk to 335" in plan2 and "~9 of risk" in plan2)
+check("AVGO: the risk multiples the notes give are the arithmetic, 3.9R, 1.3R and 2.4R",
+      round((370 - 335) / (335 - 326), 1) == 3.9 and round((392 - 370) / (370 - 353.22), 1) == 1.3
+      and round((410 - 370) / (370 - 353.22), 1) == 2.4 and round(370 - 353.22) == 17
+      and "370 is 3.9R" in plan2 and "1.3R" in plan2 and "it is 2.4R" in plan2
+      and "~9 of risk" in plan2 and "~17 of risk" in plan2)
 check("AVGO: the bias says where the long plan ends, a daily close under 326",
       parse(BOXES, "AVGO")[4].endswith("Daily ▼ 326 ends the long plan."))
 check("AVGO: the first box has no AVGO block left, so the plan is all the chart reads",
@@ -632,7 +636,8 @@ print("\nAVGO: the 11 Dec plan as entered, trimmed 12 Dec")
 check("the AVGO trim archive exists", ARCH5.exists())
 if ARCH5.exists():
     _a5 = open(ARCH5, encoding='utf-8').read()
-    _v5 = _a5[_a5.index("(AVGO trade plan sent by the user"):]
+    _v5 = _a5[_a5.index("(AVGO trade plan sent by the user"):_a5.index("(THE FIRST TRIM")]
+    _t5 = _a5[_a5.index("(THE FIRST TRIM"):]
     _, _, a5sr, a5rules, a5bias = parse(_v5, "AVGO")
     check("it holds all 24 levels, unrated, in order", [(v, st) for v, st, _ in a5sr] == [(v, 0) for v in AVGO_PLAN11])
     check("it holds the plan's 8 calls, in order",
@@ -643,9 +648,18 @@ if ARCH5.exists():
           and a5bias.endswith("Daily ▼ 326 weakens the bullish setup."))
     _a5_lines = [l for l in _v5.split("\n") if l and not l.startswith(("(", " ", "AVGO:"))]
     _a5_gone = [l for l in _a5_lines if not re.match(r"\d", l) or float(l.split()[0]) in AVGO_DROPPED]
-    check("33 lines archived, and the 12 dropped levels, 8 calls and bias are in neither box",
-          len(_a5_lines) == 33 and len(_a5_gone) == 21 and not any(l in plan for l in _a5_gone))
-    check("its header names the 12 dropped, in order", ", ".join("%g" % v for v in AVGO_DROPPED) in _a5)
+    check("33 lines archived, and the 17 dropped levels, 8 calls and bias are in neither box",
+          len(_a5_lines) == 33 and len(_a5_gone) == 26 and not any(l in plan for l in _a5_gone))
+    check("its header names the 12 dropped at the first trim, in order",
+          ", ".join("%g" % v for v in AVGO_PLAN11 if v not in AVGO_TRIM1) in _a5)
+    _, _, t5sr, t5rules, t5bias = parse(_t5, "AVGO")
+    check("the first trim is archived too, its 12 levels and 8 calls, every price one of the plan's",
+          [v for v, _, _ in t5sr] == AVGO_TRIM1 and len(t5rules) == 8 and all(v in AVGO_PLAN11 for v in AVGO_TRIM1)
+          and t5bias.startswith("Bounced from 278.00"))
+    _t5_lines = [l for l in _t5.split("\n") if re.match(r"\d", l) and float(l.split()[0]) not in AVGO_PLAN]
+    check("its 5 levels dropped the second time, 412, 388, 367, 355 and 328, are in neither box",
+          [float(l.split()[0]) for l in _t5_lines] == [412, 388, 367, 355, 328] and not any(l in plan for l in _t5_lines)
+          and not any(tp == 355 for tp, _, _, _ in arules))
     check("the old comment went with them", "(AVGO trade plan sent by the user" not in plan
           and "(AVGO trade plan sent by the user" in _a5)
 
@@ -887,11 +901,11 @@ check("AVGO: the swings in the comment are candles, highs 432.73, 380.84, 369.82
        fbar("AVGO", "2026-11-25", "l"), fbar("AVGO", "2026-12-07", "l")) == (432.73, 380.84, 369.82, 278.00, 300.75)
       and "432.73 on 10 Aug, 380.84 on 6 Oct & 369.82 on 12 Nov" in _said
       and "a higher low at 300.75 on 7 Dec" in _said)
-check("AVGO: Fri 11 Dec's low of 329.50 held above 328, and the close is 16 short of 367",
-      fbar("AVGO", "2026-12-11", "l") == 329.50 > 328 and round(367 - fbar("AVGO", "2026-12-11", "c")) == 16)
+check("AVGO: the close is 19 short of 370",
+      round(370 - fbar("AVGO", "2026-12-11", "c")) == 19 and "19 short of 370" in _said)
 check("AVGO: the ▲ 335 fired 1 Dec and 11 Dec, the ▼ 326 on 4 Dec, and nothing else has",
       fires("AVGO", 335, False) == ["2026-12-01", "2026-12-11"] and fires("AVGO", 326, True) == ["2026-12-04"]
-      and all(fires("AVGO", tp, False) == [] for tp in (355, 370, 392))
+      and all(fires("AVGO", tp, False) == [] for tp in (370, 392))
       and "▲ 335 fired on 1 Dec & was stopped by the ▼ 326 on 4 Dec, & fired again on 11 Dec" in _said)
 for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "AMZN", "AVGO"):
     l, h, c = (fbar(sym, "2026-12-11", k) for k in ("l", "h", "c"))

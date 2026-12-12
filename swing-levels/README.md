@@ -26,7 +26,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
-| `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed to 12 levels on 12 Dec: all 33 lines and its comment verbatim |
+| `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
 folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
@@ -408,7 +408,7 @@ The defaults carry nineteen tickers, the last five in the second box:
 | TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
 | PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
 | INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
-| AVGO | a trade plan the user sent, entered 11 Dec 2026, trimmed on request on 12 Dec to half its levels; the calls are Claude's, off the fib ladders | 12, all unrated: the plan's own prices | 8 |
+| AVGO | a trade plan the user sent, entered 11 Dec 2026, trimmed on request on 12 Dec to one line per zone; the calls are Claude's, off the fib ladders | 7, all unrated: the plan's own prices | 6 |
 | AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
@@ -428,8 +428,8 @@ documentation, 88% in bytes. It was 39,241 (97%) before the notes were shortened
 freed about 3,100; TSLA's 11 Dec block took about 2,350 of that back and the retirement the same day
 returned about 530, leaving it at 38,088 (93%). So the second box, `Swing plan, more tickers`
 (`planText2`), was opened on 11 Dec and **new tickers go there**. Retiring AVGO's 6 Dec read later
-that day returned another 2,825 to the first box. The second holds 11,861 characters (12,082 UTF-8
-bytes, 29%). The Pine reads the first box and then the second, a block ending where its box does. A
+that day returned another 2,825 to the first box. The second holds 11,462 characters (11,662 UTF-8
+bytes, 28%). The Pine reads the first box and then the second, a block ending where its box does. A
 ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
 first box's, which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries
 one: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
@@ -823,8 +823,12 @@ them gone and a logical swing plan by the fibs. That is a trim, not a retirement
 its 8 calls, its bias and its comment, went to `docs/avgo_plan_trimmed_dec12.txt` first, verbatim,
 33 lines in all. The kept levels' notes were rewritten for the new plan. Dropped: 402, 399, 397,
 385, 382, 376, 372, 369, 361, 359.49, 356.64 and 352, the inside ends of zones and the entries the
-fib plan does not use. The replay checks the archive parses back into all 24 levels, the 8 calls
-and the bias, and that none of the 21 lines that left is still in a box.
+fib plan does not use. The same day the user found the 12 still crowded, the lines a few points
+apart unnecessary, so each zone now keeps one line: 412, 388, 367, 355 and 328 went too, and the
+355 call with them, the first trim appended to the same archive first. 7 levels are left, no two
+closer than 8. The replay checks the archive parses back into all 24 levels, the 8 calls and the
+bias, and the first trim into its 12 levels and 8 calls, and that none of the lines that left is
+still in a box.
 
 ### Two sources on one ticker
 
@@ -914,12 +918,12 @@ predates the call.
 
 A trade plan the user sent on 11 Dec, entered as given in the second box; it replaced the 6 Dec
 weekly read (see Retiring a plan). On 12 Dec the user asked for half its 24 levels gone and a
-logical plan for a swing trader according to the fibs. The 12 kept are the plan's own prices,
-unchanged: its entries 355 and 370, its final support 335, its ✕ 326, its targets 380, 388–392,
-400 and 410–412, and the bottom of 367–369 and the top of 328–326. The calls and bias are now
-Claude's, read off the fib layer's two ladders at the 11 Dec close (ATR 19.28). No fib price was
-added as a level: the dotted fib lines draw them, and a computed number may only fill a ticker
-with nothing pasted.
+logical plan for a swing trader according to the fibs, and then for the levels close to each other
+gone as well. Seven are left, the plan's own prices unchanged and one line per zone: its entry 370,
+its final support 335, its ✕ 326 and its targets 380, 392 (388–392), 400 (400–402) and 410
+(410–412). The calls and bias are Claude's, read off the fib layer's two ladders on the daily chart
+at the 11 Dec close (ATR 19.28). No fib price was added as a level: the dotted fib lines draw them,
+and a computed number may only fill a ticker with nothing pasted.
 
 | ladder | swing | fibs the plan uses |
 |---|---|---|
@@ -927,20 +931,20 @@ with nothing pasted.
 | major (5 ATR) | 289.96 on 30 Mar → 495.00 on 3 Jun, the decline from it at 278.00 | 0.786 333.84, 0.618 368.29, 0.5 392.48, 0.382 416.67 |
 
 The plan's levels land on them: **335** on the recent 0.236 and the major 0.786 together, **326**
-just over the recent 0.382, **367–370** around the major 0.618 and the November double top
-(369.82 on 12 Nov, 369.26 on 19 Nov), **392** on the major 0.5 and **410–412** under the major
-0.382. The swings say the rest: lower highs at 432.73, 380.84 and 369.82, a lower low at 278.00
-and a higher low at 300.75 on 7 Dec, so a close over 369.82 is the first higher high.
+just over the recent 0.382, **370** over the major 0.618 and the November double top (369.82 on
+12 Nov, 369.26 on 19 Nov), **392** on the major 0.5 and **410** under the major 0.382. The swings
+say the rest: lower highs at 432.73, 380.84 and 369.82, a lower low at 278.00 and a higher low at
+300.75 on 7 Dec, so a close over 369.82 is the first higher high. A shorter chart runs its ladders
+off its own swings, so its fibs are not these.
 
 | call | what it is | risk |
 |---|---|---|
-| ▲ 335 → 355 / 367 | the pullback buy: a daily close back over 335 after a dip under it. Take profit into 367–369 | ✕ a close under 326, about 9: 355 is 2.2R, 367 3.6R |
-| ▲ 355 → 367 | the leg past its 353.22 high. Hold, don't chase | 12 up for 20 back to 335 |
-| ▲ 370 → 380 / 388 | the breakout: back over the major 0.618 and the first higher high | ✕ a close back under 355 |
-| ▲ 392 → 400 / 410 | over the major 0.5, to 400–402 and 410–412 | 410 is 2.7R from the 370 entry |
+| ▲ 335 → 370 | the pullback buy: a daily close back over 335 after a dip under it. Take profit into 367–370 | ✕ a close under 326, about 9: 370 is 3.9R |
+| ▲ 370 → 380 / 392 | the breakout: back over the major 0.618 and the first higher high | ✕ a close back under 353.22, the high of the leg, about 17: 392 is 1.3R |
+| ▲ 392 → 400 / 410 | over the major 0.5, to 400–402 and 410–412 | 410 is 2.4R from the 370 entry |
 | ▼ 326 → 300s | ✕ for the long plan: the recent 0.618 and 0.786, with the 300.75 higher low between | |
 
-- **Don't chase 350.80.** Friday closed 16 under 367, where the 0.618 and the double top sit, with
+- **Don't chase 350.80.** Friday closed 19 under 370, where the 0.618 and the double top sit, with
   25 of risk to 326. The edge is at 335 on a pullback or over 370 on a breakout, not in between.
 - **The ▲ 335 has fired twice**: on 1 Dec, stopped by the ▼ 326 on the 4 Dec close, and on
   11 Dec, the close from 322.66 to 350.80. It re-arms on the first later close more than 0.75 ATR,
@@ -948,13 +952,12 @@ and a higher low at 300.75 on 7 Dec, so a close over 369.82 is the first higher 
   it again; that is the entry it is there for.
 - **The fibs will move.** A new high of the leg lifts the recent ladder, so the pullback buy then
   sits higher on the dotted lines than 335. A rise to about 374 (278.00 + 5 ATR) confirms 278.00
-  as a major low and redraws the major ladder from it, so 392.48 and 416.67 leave the chart; 388–392
-  and 410–412 stay, as the plan's own zones. The notes quote the 11 Dec values and say so.
+  as a major low and redraws the major ladder from it, so 392.48 and 416.67 leave the chart; 392
+  and 410 stay, as the plan's own levels. The notes quote the 11 Dec values and say so.
 - **The ✕ target is words.** Under 326 the plan names nothing, so `300s` names the area the recent
   fibs and the 7 Dec low point to, without putting a computed price on the chart.
-- **AVGO draws 12 lines**: 7 levels and 5 triggers, each trigger on a kept level, plus up to 6
-  Fibonacci lines, 18, under the 20 at which the dashboard's `drawn` row says crowded. It was 24
-  with the full plan and 31 with the 6 Dec read.
+- **AVGO draws 7 lines**: 3 levels and 4 triggers, each trigger on a kept level, plus the
+  Fibonacci lines. It was 12 at the first trim, 24 with the full plan and 31 with the 6 Dec read.
 
 ## Breaks
 
