@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1718 lines</span><span>156.3 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1756 lines</span><span>159.2 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -145,6 +145,11 @@
 <span class="c">//     meets sellers getting out even. The second is what the average buyer since the low paid,</span>
 <span class="c">//     where a pullback meets them defending it. A calendar VWAP forgets the swing on the first of</span>
 <span class="c">//     the month; these do not.</span>
+<span class="c">//</span>
+<span class="c">// The labels at the right edge are one line each (12 Dec, on request): the price, the stars, and</span>
+<span class="c">// a note only if it is short. A longer note shows as … and is read on hover, word for word, with a</span>
+<span class="c">// trigger&#x27;s calls and the time each gives itself. Wrapped notes ran three lines tall and pushed the</span>
+<span class="c">// labels under them away from their own lines.</span>
 <span class="c">//</span>
 <span class="c">// A trigger fires only on a daily close through it, on every chart, the arrow on the bar that</span>
 <span class="c">// ends the day (12 Dec): an hour that closes through a trigger on a day that closes back fires</span>
@@ -256,7 +261,8 @@ hintRearm = input.float(0.75, &quot;Re-arm a trigger after a daily close this fa
 trigCol   = input.color(#ffb300, &quot;Open windows, bias, last signal&quot;, group = GRP_HT, tooltip = &quot;Trigger lines take the level colours since 11 Dec, red under the close and green at or above it. This colour is for a time window still open, and for the bias and last-signal rows of the dashboard.&quot;)
 
 labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB, tooltip = &quot;Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.&quot;)
-labWrap  = input.int(50, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.&quot;)
+labNote  = input.int(26, &quot;Notes on the chart up to (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A pasted note this short or shorter is written on the chart beside its price: * minor, *** wkly containment DP. A longer one shows as … and is read by hovering over the label, word for word, never shortened. A trigger&#x27;s label lists its targets; the time each gives itself and the calls are on hover.\n\n0 puts every note on hover. 200 writes them all on the chart again, wrapped at the width below.&quot;)
+labWrap  = input.int(0, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.&quot;)
 labLines = input.int(3, &quot;Lines per label, at most&quot;, minval = 1, maxval = 6, group = GRP_DB, tooltip = &quot;A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.&quot;)
 
 showDash = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB, tooltip = &quot;Stocks this indicator covers, as shipped: TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM, VIX, AVGO.\n\nThe dashboard&#x27;s bottom row, marked with an i in a circle, reads the same list live from the Swing plan box, so a ticker added there shows up on it straight away. Any other chart stays blank while Only draw on tickers in the plan is on.&quot;)
@@ -694,6 +700,7 @@ var array&lt;float&gt; planDn = array.new&lt;float&gt;()
 var array&lt;float&gt;  srPx  = array.new&lt;float&gt;()
 var array&lt;int&gt;    srSt  = array.new&lt;int&gt;()
 var array&lt;string&gt; srTag = array.new&lt;string&gt;()
+var array&lt;string&gt; srNote = array.new&lt;string&gt;()    // the note alone, without the stars
 
 <span class="c">// The report&#x27;s own if-then calls: a trigger price, which side of it counts, and what it says to</span>
 <span class="c">// expect. Parsed from &quot;&lt; 404.11 =&gt; 388.02  note&quot; lines. A target can also be a zone in words,</span>
@@ -880,6 +887,7 @@ if barstate.isfirst
                             srPx.push(v)
                             srSt.push(st)
                             srTag.push(stars + (lab == &quot;&quot; ? &quot;&quot; : (st == 0 ? &quot;&quot; : &quot; &quot;) + lab))
+                            srNote.push(lab)
 
 float tfMin  = timeframe.in_seconds(timeframe.period) / 60.0
 bool  planOn = tfMin &gt;= planMinTf
@@ -909,7 +917,7 @@ tgtWin(int i) =&gt;
 <span class="c">// &quot;428.40 / 398.01 (1–3 wk) / 350.55&quot; -- every target of the trigger at this price and direction,</span>
 <span class="c">// in plan order. A time is said once, after the last of a run of targets that share it, so the</span>
 <span class="c">// 147.94 close below reads &quot;128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)&quot; rather than repeating 2–3 wk.</span>
-trigTargets(float px, bool dn) =&gt;
+trigTargets(float px, bool dn, bool withTime) =&gt;
     array&lt;int&gt; at = array.new&lt;int&gt;()
     if rgPx.size() &gt; 0
         for i = 0 to rgPx.size() - 1
@@ -926,7 +934,7 @@ trigTargets(float px, bool dn) =&gt;
             string nxt  = rgTlab.get(at.get(math.min(k + 1, n - 1)))
             bool   last = k == n - 1
             s += (s == &quot;&quot; ? &quot;&quot; : &quot; / &quot;) + tgtStr(i)
-            if lab != &quot;&quot; and (last or nxt != lab)
+            if withTime and lab != &quot;&quot; and (last or nxt != lab)
                 s += &quot; (&quot; + lab + &quot;)&quot;
     s
 
@@ -1000,7 +1008,7 @@ fireDay(float c, float p, float a, int t, int bx) =&gt;
                         if rgPx.get(j) == tp and rgDown.get(j) == dn
                             rgFire.set(j, t)
                             rgHit.set(j, 0.0)
-                string txt = (dn ? &quot;▼ &quot; : &quot;▲ &quot;) + str.tostring(tp, format.mintick) + &quot;  →  &quot; + trigTargets(tp, dn)
+                string txt = (dn ? &quot;▼ &quot; : &quot;▲ &quot;) + str.tostring(tp, format.mintick) + &quot;  →  &quot; + trigTargets(tp, dn, true)
                 sig := txt
 <span class="c">                // Only the arrow goes on the chart, against the candle the way a plotshape sits; the</span>
 <span class="c">                // trigger, its targets and each call&#x27;s own sentence are on hover. Any text on the bar</span>
@@ -1088,6 +1096,7 @@ var array&lt;float&gt;  qPx  = array.new&lt;float&gt;()
 var array&lt;color&gt;  qCol = array.new&lt;color&gt;()
 var array&lt;string&gt; qLead = array.new&lt;string&gt;()   // the price and the gap after it
 var array&lt;string&gt; qTxt  = array.new&lt;string&gt;()   // the words after that
+var array&lt;string&gt; qTip  = array.new&lt;string&gt;()   // the whole text, on hover; &quot;&quot; when the label says it all
 
 <span class="c">// The price is written here rather than by each caller, so every label leads with its number and</span>
 <span class="c">// that number is always the price of its own line. That is what lets a label nudged off its line</span>
@@ -1098,6 +1107,23 @@ addTag(float y, string suffix, color c) =&gt;
     qCol.push(c)
     qLead.push(str.tostring(y, format.mintick) + str.substring(suffix, 0, str.length(suffix) - str.length(body)))
     qTxt.push(body)
+    qTip.push(&quot;&quot;)
+
+<span class="c">// The whole text of the label just queued, read on hover. Set where the label shows less than all of it.</span>
+setTip(string t) =&gt;
+    qTip.set(qTip.size() - 1, t)
+
+<span class="c">// A name folded onto a queued label, a Fibonacci or profile level on a pasted line, is added to its</span>
+<span class="c">// hover text too, so the hover always holds everything the label does.</span>
+foldTag(int q, string nm) =&gt;
+    qTxt.set(q, qTxt.get(q) + &quot;  · &quot; + nm)
+    if qTip.get(q) != &quot;&quot;
+        qTip.set(q, qTip.get(q) + &quot;\n· &quot; + nm)
+
+<span class="c">// What a label shows of a pasted note: all of it when it is labNote characters or fewer, else … for</span>
+<span class="c">// the hover. The note itself is never cut.</span>
+shortNote(string n) =&gt;
+    n == &quot;&quot; ? &quot;&quot; : labNote &gt; 0 and str.length(n) &lt;= labNote ? n : &quot;…&quot;
 
 <span class="c">// Breaks words into lines of at most w characters, at the spaces. A word longer than w gets a line</span>
 <span class="c">// to itself rather than being cut. Splitting on one space keeps a double space as an empty word,</span>
@@ -1215,13 +1241,14 @@ emitTags(int x, float row) =&gt;
                     for r = 0 to n - 1
                         int id = oq.get(k)
                         int h  = wh.get(id)
-                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left))
+                        dLabs.push(label.new(x, y - h * row / 2, wt.get(id), style = label.style_label_left, color = NO_BG, textcolor = qCol.get(id), size = txtSize(labSize), textalign = text.align_left, tooltip = qTip.get(id) == &quot;&quot; ? &quot;&quot; : qLead.get(id) + qTip.get(id)))
                         y -= h * row
                         k += 1
     qPx.clear()
     qCol.clear()
     qLead.clear()
     qTxt.clear()
+    qTip.clear()
 
 <span class="c">// A profile level: named on a pasted line within d of it, like a Fibonacci level, or else drawn</span>
 <span class="c">// from where its period began with its name at the right edge. True when it was folded.</span>
@@ -1234,7 +1261,7 @@ vpMark(float p, int x0, string nm, color c, int w, string sty, array&lt;float&gt
                 on := m
     if on &gt;= 0
         int q = qi.get(on)
-        qTxt.set(q, qTxt.get(q) + &quot;  · &quot; + nm)
+        foldTag(q, nm)
     else
         addLine(math.max(x0, bar_index - 4999), p, xr, p, c, w, sty)
         addTag(p, &quot;  &quot; + nm, c)
@@ -1450,7 +1477,12 @@ if barstate.islast
                 bool  minor = srSt.get(i) &gt; 0 and srSt.get(i) &lt; srFullStars
                 addLine(minor ? xr - 8 : planX, v, xr, v, color.new(c, tr), w, line.style_solid)
                 string ww    = winWords(wPx, wTxt, wTold, v)
-                addTag(v, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + srTag.get(i), c)
+                string sn    = shortNote(srNote.get(i))
+                int    stN   = srSt.get(i)
+                string stS   = str.substring(srTag.get(i), 0, stN)
+                addTag(v, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + stS + (sn == &quot;&quot; ? &quot;&quot; : (stN == 0 ? &quot;&quot; : &quot; &quot;) + sn), c)
+                if sn != srNote.get(i)
+                    setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + srTag.get(i))
                 pkPx.push(v)
                 pkQ.push(qPx.size() - 1)
                 if minor
@@ -1468,7 +1500,8 @@ if barstate.islast
                 color tc = levCol(tp)
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
-                addTag(tp, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn), tc)
+                addTag(tp, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, false), tc)
+                setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, true) + &quot;\n\n&quot; + trigNotes(tp, dn))
                 pkPx.push(tp)
                 pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
@@ -1570,10 +1603,13 @@ if barstate.islast
                     float  p    = fPx.get(j)
                     bool   key  = q == 0
                     string mark = &quot;&quot;
+                    string mkS  = &quot;&quot;
                     if side == 0
                         mark := key ? (lostK &gt; 0 ? &quot;▼ breakdown point, lost &quot; + str.tostring(lostK) + &quot;b ago. Bearish below, recapture to turn&quot; : &quot;resistance, recapture ▲&quot;) : &quot;recapture next&quot;
+                        mkS  := key ? (lostK &gt; 0 ? &quot;▼ lost &quot; + str.tostring(lostK) + &quot;b ago&quot; : &quot;resistance&quot;) : &quot;&quot;
                     else
                         mark := key ? &quot;support, a close below is follow-through ▼&quot; : &quot;next down&quot;
+                        mkS  := key ? &quot;support&quot; : &quot;&quot;
                     color c = levCol(p)
 <span class="c">                    // On a pasted line, within fibConf daily ATR of it, the fib is named on that</span>
 <span class="c">                    // line&#x27;s label and draws nothing of its own (12 Dec, on request: AVGO&#x27;s 355</span>
@@ -1586,11 +1622,12 @@ if barstate.islast
                                 on := m
                     if on &gt;= 0
                         int qi = pkQ.get(on)
-                        qTxt.set(qi, qTxt.get(qi) + &quot;  · Fib &quot; + fNm.get(j))
+                        foldTag(qi, &quot;Fib &quot; + fNm.get(j))
                         fibOn += 1
                     else
                         addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
-                        addTag(p, &quot;  Fib &quot; + fNm.get(j) + &quot;  &quot; + mark, c)
+                        addTag(p, &quot;  Fib &quot; + fNm.get(j) + (mkS == &quot;&quot; ? &quot;&quot; : &quot;  &quot; + mkS), c)
+                        setTip(&quot;Fib &quot; + fNm.get(j) + &quot;  &quot; + mark)
                         fibDrawn += 1
         string aTxt = up.size() &gt; 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : &quot;—&quot;
         string bTxt = dn.size() &gt; 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : &quot;—&quot;
@@ -1683,6 +1720,7 @@ if barstate.islast
                         dPolys.push(polyline.new(pts, line_color = c, line_width = 2))
                         addLine(bar_index, avNow, xr, avNow, color.new(c, 40), 1, line.style_dotted)
                         addTag(avNow, &quot;  AVWAP from &quot; + nm + &quot; &quot; + fibDate(ancT), c)
+                        setTip(&quot;VWAP since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;: the average price paid by everyone who traded since, weighted by volume. Close &quot; + (close &gt;= avNow ? &quot;above&quot; : &quot;below&quot;) + &quot; it&quot;)
                         swDrawn += 1
                         vpTip += (vpTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;VWAP since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;, &quot; + str.tostring(avNow, format.mintick) + (close &gt;= avNow ? &quot;, close above&quot; : &quot;, close below&quot;)
         if vpTxt == &quot;&quot; and swDrawn &gt; 0
@@ -1790,8 +1828,8 @@ if showDash and barstate.islast
         dRow(dash, 0, &quot;structure&quot;, trendS, tCol)
         dRow(dash, 1, &quot;bias&quot;, biasTxt == &quot;&quot; ? &quot;—&quot; : biasTxt, biasTxt == &quot;&quot; ? color.gray : trigCol)
 
-        string upTxt = upI &lt; 0 ? &quot;—&quot; : str.tostring(upP, format.mintick) + &quot; → &quot; + trigTargets(upP, false)
-        string dnTxt = dnI &lt; 0 ? &quot;—&quot; : str.tostring(dnP, format.mintick) + &quot; → &quot; + trigTargets(dnP, true)
+        string upTxt = upI &lt; 0 ? &quot;—&quot; : str.tostring(upP, format.mintick) + &quot; → &quot; + trigTargets(upP, false, true)
+        string dnTxt = dnI &lt; 0 ? &quot;—&quot; : str.tostring(dnP, format.mintick) + &quot; → &quot; + trigTargets(dnP, true, true)
         dRow(dash, 2, &quot;next up&quot;, upTxt, upI &lt; 0 ? color.gray : supCol)
         dRow(dash, 3, &quot;next down&quot;, dnTxt, dnI &lt; 0 ? color.gray : resCol)
 
@@ -1817,7 +1855,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1186 lines</span><span>83.5 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1212 lines</span><span>85.1 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2174,6 +2212,32 @@ top. Neither number was fitted to the plan. That the stop and the breakout each 
 them is the plan&#x27;s levels and the volume agreeing.
 
 ## Label collisions
+
+### Short labels, the long notes on hover (12 Dec)
+
+On request: the long notes did not fit, wrapped two and three lines tall, and pushed the labels
+under them off their own lines. Every label is now one line:
+
+| on the chart | on hover |
+|---|---|
+| `350.13  *** wkly containment DP`, a note of 26 characters or fewer, whole | nothing, the label says it all |
+| `352.00  …`, a longer note | the note, word for word, with its stars and window |
+| `362.45  ▲ → 378.12 / 398.12 / 417.83 / 433.16`, a trigger&#x27;s targets | the time each target gives itself, then every call&#x27;s own sentence |
+| `Fib recent 0.236  support`, a fib&#x27;s role in a word | the sentence: support, a close below is follow-through ▼ |
+| `AVWAP from low 11 Dec 26` | its anchor price and which side of it the close is |
+
+A note is never cut: it is either on the chart whole or on hover whole. `Notes on the chart up to`
+sets the 26; 0 puts every note on hover, 200 brings them all back. `Wrap labels at` now ships at 0,
+one line each; set it to 50 for the old wrapping. A fib or profile level folded onto a pasted line
+adds its name to both the label and the hover.
+
+Of the 126 pasted levels with a note, 102 are on hover and 24 stay on the chart. The longest label
+is 45 characters. The furthest a label sits from its own line, in rows of text, wrapped against
+one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0.7, AMZN 1.4 → 0.4. What is
+left is levels that really are that close together, TSLA&#x27;s 350.13, 348.23, 344.84 and 344.31 among
+them, and they still stack in price order.
+
+### Stacking
 
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars
 past the last candle, and every label leads with its line&#x27;s price: `431.66  R` rather than
@@ -3007,7 +3071,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit cbc23614, 12 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit bd4cb324, 12 Dec 2026.</footer>
 </div>
 <script>
 {
