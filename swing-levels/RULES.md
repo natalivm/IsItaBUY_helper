@@ -32,6 +32,14 @@ pasted level takes. None of the three touches the
 pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
 level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
 
+## A block's own day
+
+A line `from 2026-12-12` on its own, above a block's calls, says when those calls were made
+(12 Dec, on request). Their clocks start no earlier than the first session on or after that day,
+and a call the close is already through that session is in force from its close. The line is the
+only thing added to a pasted block for this; levels, notes, calls and bias stay as given. A new
+block of calls gets one, dated the day the calls were made.
+
 ## Two paste boxes
 
 One Pine string holds at most 40,960 characters and the first box reached 93% on 11 Dec, so a

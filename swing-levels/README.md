@@ -17,6 +17,7 @@ in source and is obviously wrong on a chart.
 | `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
+| `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the eight tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD); the replay runs the calls' own days on them |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
@@ -873,7 +874,30 @@ the empty side of the chart it read as one more trendline; the arrow on that bar
 `Start the clocks from` (default **30 Nov 2026**, the week these calls were made) stops a close
 through the same price *before* anyone made the call from opening a window: that would grade the
 author on a call they never made. Its arrow still shows. Move the date forward when the plan is
-replaced with a new week of calls. A mistyped tag opens no window rather than a guessed one, and
+replaced with a new week of calls.
+
+**A block can give its calls their own day** (12 Dec, on request), because one date cannot be
+right for calls made a week apart. A line of its own above the calls says when they were made:
+
+    AMD:
+    from 2026-12-12
+    > 519.56 => 606.00 @3-5w  ...
+
+It covers every call after it in that block, and a block without one answers to
+`Start the clocks from` alone. Three things follow, all on **the first session on or after that
+day**. Days the market is shut never count: a call dated Sat 12 Dec starts on Mon 14 Dec.
+
+- A close through the trigger before the call's day still draws its arrow and starts no clock.
+- The trigger is ready again that session, whatever it did before. PLTR closed above 184.45 on
+  9 Dec and went quiet; the 12 Dec call on 184.45 fires on the next close above it all the same.
+- A call whose trigger the close is **already through**, the session before and that session
+  both, is **in force as made**: the *holding above 382.61* kind. Nothing crosses, so there is no
+  arrow, and its clock starts at that session's close. Without this a trigger fires only on a close
+  *through* its price, and such a call never fired unless price first went back.
+
+A trigger's label reads `▼ in force → 291.48` while its call is running and the close is still
+through the trigger, whether it began on a cross or in force. A chart whose history begins after
+the call's day cannot tell how the call stood then, and starts nothing for it. A mistyped tag opens no window rather than a guessed one, and
 the replay checks that every tag parses to the time its call's words give.
 
 How each call's words became a tag, so any can be corrected:
@@ -1146,9 +1170,10 @@ What Fri 11 Dec did, a day after the video:
 | AMZN | 252.39 | at 252.3, still above 248 and 246.8 |
 | TSLA | 349.17 | under 344.31 intraday (343.60), back above it on the close |
 
-**Every call's clock starts on 30 Nov**, the same `winFrom` as the rest, so a cross before 10 Dec
-shows too: META closed under 637 on 3 Dec, a week before the video named the level, and that arrow
-predates the call.
+**Every call of the video answers to 10 Dec**, by a `from 2026-12-10` line in its block (12 Dec;
+until then it was 30 Nov, the same `winFrom` as the rest). A cross before 10 Dec still shows:
+META closed under 637 on 3 Dec, a week before the video named the level. That arrow predates the
+call and starts no clock. IWM's close below 265 on 10 Dec itself is a fire.
 
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
 
@@ -1217,7 +1242,8 @@ also why `max_bars_back` is set to 500.
 
 The script was read end to end for bugs and for places where it contradicts itself, and every
 call was replayed against a year of daily closes. Three things were wrong in the code and are
-fixed. Two more are in how the plan is read, and are open because closing them changes the paste.
+fixed. Two more were in how the plan is read; closing them added lines to the paste, so they waited
+for a yes, which came the same day.
 
 **Fixed**
 
@@ -1227,32 +1253,45 @@ fixed. Two more are in how the plan is read, and are open because closing them c
 | target reached | tested the chart's own bar, `time > ft`. On a weekly or monthly chart the bar holding the fire was never read, so a target reached later in that week was missed. On a market that never shuts, the day after the fire opens exactly at `ft` and was skipped | read by days over 1D, and `time >= ft` under it |
 | a level under a trigger | a list level at a trigger's price draws once, as the trigger, and its own note was then on the chart nowhere. 39 levels, MSFT's 453.14 `Ceiling of the broken support…` among them | the level's stars and note are on the trigger's hover, under the calls |
 
-**Open: every clock starts on 30 Nov**
+**Every clock started on 30 Nov** (fixed the same day, on request)
 
-`Start the clocks from` is one date for the whole plan, and most calls in it are now from 10 and
-12 Dec. A close through a trigger between 30 Nov and the day the call was made starts that call's
-clock anyway. As the plan stands on 12 Dec:
+`Start the clocks from` was one date for the whole plan, and most calls in it are from 10 and
+12 Dec. A close through a trigger between 30 Nov and the day the call was made started that
+call's clock anyway:
 
-| call | made | clock started | what the chart says |
-|---|---|---|---|
-| INTC < 56.94 → 51.28, 3–5 d | 12 Dec | 7 Dec | window 10–12 Dec, already over: `target missed` on the first day after the call |
-| GOOGL < 292.63 → 252.95, 1–2 wk | 12 Dec | 2 Dec | window 9–16 Dec, ten days ahead of the call |
-| GOOGL > 292.63 → 332.57 by 31 Jan | 12 Dec | 30 Nov | open, at a close of 268.85, on a close above that the call still waits for |
-| INTC > 60.12 → 84.75 / 102.21 | 12 Dec | 1 Dec | open, at a close of 54.65, the same way |
-| SPCX < 137.34 → 104.83, 3–5 wk | 12 Dec | 4 Dec | open, though the close has been back above 137.34 since 9 Dec |
+| call | made | clock had started | what the chart said | now |
+|---|---|---|---|---|
+| INTC < 56.94 → 51.28, 3–5 d | 12 Dec | 7 Dec | window 10–12 Dec, already over: `target missed` on the first day after the call | in force from the close of Mon 14 Dec if it closes under 56.94, window 17–19 Dec |
+| GOOGL < 292.63 → 252.95, 1–2 wk | 12 Dec | 2 Dec | window 9–16 Dec, ten days ahead of the call | in force from 14 Dec the same way, window 21–28 Dec |
+| GOOGL > 292.63 → 332.57 by 31 Jan | 12 Dec | 30 Nov | open, at a close of 268.85, on a close above that the call still waits for | waits for that close |
+| INTC > 60.12 → 84.75 / 102.21 | 12 Dec | 1 Dec | open, at a close of 54.65, the same way | waits |
+| SPCX < 137.34 → 104.83, 3–5 wk | 12 Dec | 4 Dec | open, though the close has been back above 137.34 since 9 Dec | waits |
 
-Moving the one date to 12 Dec is no cure: IWM's close below 265 on 10 Dec was a real fire of a
-call made that day, and it would be lost. The cure is a date per block, a line in the paste such
-as `from 2026-12-12`, with the trigger armed afresh on that day. That adds a line to pasted
-blocks, so it waits for a yes.
+Moving the one date to 12 Dec was no cure: IWM's close below 265 on 10 Dec was a real fire of a
+call made that day. Each dated block now carries a `from` line instead: `from 2026-12-12` in the
+eleven Market Leaders blocks of 12 Dec, `from 2026-12-10` in the six blocks of the 10 Dec video
+that hold a call (SPY, QQQ, NVDA, IWM, META, AMZN), and `from 2026-12-06` in the block of AMD's
+restored call. Eighteen lines were added to the paste and nothing else in it changed. TSLA's
+calls of 11 Dec and the SNDK and AKAM calls of 8 Dec have no line and answer to 30 Nov as before.
+The market is shut on Sat 12 and Sun 13 Dec, so nothing dated 12 Dec starts before the close of
+Mon 14 Dec. See *Time windows* for the rule.
 
-**Open: calls already past their trigger**
+**Calls already past their trigger** (fixed the same day, on request)
 
 A trigger fires on a close *through* its price. Four calls are worded as holding above or below a
-price the close is already beyond, so as written they never fire and their clocks never start
-unless price first goes back: AMD > 382.61 → 514.29 (1–2 wk), PLTR > 146.89 → low-200s,
-TSM < 384.82 → 291.48 and AVGO < 353.58 → 289.96. Each still draws as a trigger line with its
-targets. They are as given, so nothing was changed.
+price the close is already beyond, so as written they never fired and their clocks never started
+unless price first went back. With a day of their own they are in force as made:
+
+| call | in force from | what it shows |
+|---|---|---|
+| AMD > 382.61 → 514.29, 1–2 wk | the close of Mon 7 Dec, the first session after 6 Dec | `▲ in force`, window 14–21 Dec |
+| PLTR > 146.89 → low-200s | the close of Mon 14 Dec, if it closes above 146.89 | `▲ in force`; a target in words has no box |
+| TSM < 384.82 → 291.48 | 14 Dec, if it closes below 384.82 | `▼ in force`; no time was given, so no box |
+| AVGO < 353.58 → 289.96 | 14 Dec, if it closes below 353.58 | `▼ in force`, beside the `▲` on the same price, which waits |
+
+The same rule puts every other 12 Dec call that the close is already through in force on
+14 Dec: MSFT < 453.14, META > 679.60, MU > 752.30, SPCX > 137.34 and INTC < 56.94, the ones the
+commentary spoke of as already under way.
 
 **Noted, as given**
 

@@ -75,7 +75,7 @@ class Rules(list):
     .wins so the tuples every check below unpacks keep their shape."""
     def __init__(self):
         super().__init__()
-        self.wins, self.tags = [], []
+        self.wins, self.tags, self.froms = [], [], []
 
 def parse(text, ticker):
     """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules.
@@ -85,6 +85,7 @@ def parse(text, ticker):
     bias = ""
     for box in ((text,) if isinstance(text, str) else text):
         in_block = False
+        cur_from = None
         for ln in box.split("\n"):
             handled = False
             bare = ln.replace("^", "")
@@ -102,11 +103,17 @@ def parse(text, ticker):
                         dns += parse_side("" if bp < 0 else bs[bp+1:])
                 else:
                     in_block = (tk == me)
+                    cur_from = None
             if not handled and in_block:
                 lead = ln.lstrip(" ")
                 f1 = lead[:1]
                 if lead.lower().startswith("bias "):
                     bias = lead[5:]
+                elif lead.lower().startswith("from "):
+                    # parseDay in the Pine: a line that is nothing but the date
+                    fd = lead[5:].lstrip(" ")
+                    if re.fullmatch(r"\d{4}-\d\d-\d\d", fd):
+                        cur_from = fd
                 elif f1 in "<>":
                     ap = lead.find("=>")
                     if ap > 1:
@@ -135,6 +142,7 @@ def parse(text, ticker):
                         rules.append((tp, f1 == "<", tg, rest))
                         rules.wins.append(win)
                         rules.tags.append(tag)
+                        rules.froms.append(cur_from)
                 else:
                     sa, sb = ln.find("*"), ln.find("-")
                     sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
@@ -1144,7 +1152,7 @@ check("clocks start from 30 Nov 2026, the week these calls were made",
       bool(pine_w) and pine_w.group(1).startswith("30 Nov 2026"))
 check("a fire is clocked from the day's close, the same time on every chart",
       "[close, close[1], close[2], a, a[1], time_close, time_close[1]]" in src
-      and "rgFire.set(j, t)" in src and src.count("rgFire.set(") == 1)
+      and "rgFire.set(j, t)" in src and "rgFire.set(i, t)" in src and src.count("rgFire.set(") == 2)
 
 # --- triggers fire on daily closes only (12 Dec, on request) ---
 # A 1h chart drew an arrow for an hour that closed through 344.31 on a day that closed back above
@@ -1519,6 +1527,113 @@ check("Label spacing ships at 1", re.search(r'labGap\s*=\s*input\.float\(1\.0,',
 # ticker characters only. The note under the (i) of "Show the dashboard" in the settings is a
 # constant string and cannot read the box, so it is checked here against the box instead: add a
 # ticker to the plan without adding it there and this fails.
+# --- a day of its own for each block's calls, and calls in force as made (12 Dec, on request) ---
+print("\na block's calls start on the day they were made")
+_LD = _json.load(open(pathlib.Path(__file__).resolve().parent / "fixtures" / "leaders_daily_dec11.json"))
+DB = dict(FB)
+DB.update(_LD)
+def run_calls(tk, extra=(), win_from="2026-11-30", rearm=0.75):
+    """fireDay in the Pine over tk's daily closes, plus any (day, close) in extra after them. One
+    dict per call: fire, the day its clock started or None; held, True where it started in force
+    and not on a cross; arrows, the days it crossed while armed; armed, how its trigger stands."""
+    _, _, _, rr, _ = parse(BOXES, tk)
+    b = DB[tk]
+    days = list(b['t']) + [d for d, _ in extra]
+    cl = list(b['c']) + [c for _, c in extra]
+    at = _fc.atr14(b)
+    at = at + [at[-1]] * len(extra)
+    n = len(rr)
+    arm, fire, held = [True] * n, [None] * n, [False] * n
+    new = [0 if f is None else 1 for f in rr.froms]
+    arrows = [[] for _ in range(n)]
+    same = lambda i, j: rr[j][0] == rr[i][0] and rr[j][1] == rr[i][1]
+    for k in range(1, len(days)):
+        t, c, p, a = days[k], cl[k], cl[k-1], at[k]
+        for i in range(n):
+            if new[i] > 0:
+                if t < rr.froms[i]:
+                    new[i] = 2
+                else:
+                    was, new[i] = new[i], 0
+                    if was == 2:
+                        tp, dn = rr[i][0], rr[i][1]
+                        h = (p < tp and c < tp) if dn else (p > tp and c > tp)
+                        for j in range(n):
+                            if same(i, j):
+                                arm[j] = not h
+                        if h and t >= win_from:
+                            fire[i], held[i] = t, True
+        for i in range(n):
+            tp, dn = rr[i][0], rr[i][1]
+            cross = (c < tp <= p) if dn else (c > tp >= p)
+            if arm[i] and cross and first_trig(rr, i):
+                arm[i] = False
+                arrows[i].append(t)
+                if t >= win_from:
+                    for j in range(n):
+                        if same(i, j) and (rr.froms[j] is None or t >= rr.froms[j]):
+                            fire[j], held[j] = t, False
+            elif not arm[i] and a is not None and abs(c - tp) > a * rearm:
+                arm[i] = True
+    return [dict(tp=rr[i][0], dn=rr[i][1], tg=rr[i][2], frm=rr.froms[i], fire=fire[i], held=held[i],
+                 arrows=[d for d in arrows[i] if d >= win_from], armed=arm[[j for j in range(n) if same(i, j)][0]]) for i in range(n)]
+def call(tk, tp, dn, tg=None, extra=()):
+    return [r for r in run_calls(tk, extra) if r['tp'] == tp and r['dn'] == dn and (tg is None or r['tg'] == tg)][0]
+
+_fr = {tk: sorted({f for f in parse(BOXES, tk)[3].froms if f}) for tk in TICKERS}
+check("seventeen blocks in the second box carry a from line, six for the 10 Dec video and eleven for 12 Dec",
+      plan2.count("\nfrom 2026-12-10\n") == 6 and plan2.count("\nfrom 2026-12-12\n") == 11
+      and plan1.count("\nfrom 2026-12-06\n") == 1 and plan.count("\nfrom 2026-") == 18)
+check("every 12 Dec call answers to 12 Dec and every call of the video to 10 Dec",
+      all("2026-12-12" in _fr[tk] for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"))
+      and all("2026-12-10" in _fr[tk] for tk in ("SPY", "QQQ", "NVDA", "IWM", "META", "AMZN"))
+      and _fr["AMD"] == ["2026-12-06", "2026-12-12"] and _fr["TSLA"] == [] and _fr["SNDK"] == [] and _fr["AKAM"] == [])
+check("the Pine reads the line, keeps the day with each call and starts no clock before it",
+      'else if str.startswith(str.lower(lead), "from ")' in src and "rgFrom.push(curFrom)" in src
+      and "and (na(rgFrom.get(j)) or t >= rgFrom.get(j))" in src
+      and src.count("curFrom := na") == 2)
+check("a comment that wraps onto a line starting with from sets nothing",
+      parse("X:\nfrom 2026-12-12\n from the 20 Nov low\n> 5 => 6 @1w  n", "X")[3].froms == ["2026-12-12"]
+      and parse("X:\nfrom the 20 Nov low\n> 5 => 6 @1w  n", "X")[3].froms == [None])
+# Before: every clock started on 30 Nov, so closes of the week before the call counted.
+_i = call("INTC", 56.94, True, 51.28)
+check("INTC's 56.94 for 51.28 in 3–5 d: the close of 7 Dec still draws its arrow and starts no clock",
+      _i['arrows'] == ["2026-12-07"] and _i['fire'] is None and _i['frm'] == "2026-12-12")
+check("as of Fri 11 Dec no call of 12 Dec is running: the market is shut on the 12th and 13th",
+      all(r['fire'] is None for tk in TICKERS if tk in DB for r in run_calls(tk) if r['frm'] == "2026-12-12"))
+# What Mon 14 Dec does, if it closes where Friday did.
+def mon(tk):
+    return (("2026-12-14", DB[tk]['c'][-1]),)
+_im = call("INTC", 56.94, True, 51.28, mon("INTC"))
+check("on Mon 14 Dec, the first session after, INTC's call is in force from that close with no arrow",
+      _im['fire'] == "2026-12-14" and _im['held'] and _im['arrows'] == ["2026-12-07"])
+check("GOOGL: the close below 292.63 is in force from 14 Dec, the close above it still waits",
+      call("GOOGL", 292.63, True, extra=mon("GOOGL"))['fire'] == "2026-12-14"
+      and call("GOOGL", 292.63, False, extra=mon("GOOGL"))['fire'] is None
+      and call("GOOGL", 292.63, False)['arrows'] == ["2026-11-30"])
+check("INTC above 60.12 and SPCX below 137.34 wait too, their closes of 1 and 4 Dec starting nothing",
+      call("INTC", 60.12, False, 84.75, mon("INTC"))['fire'] is None
+      and call("SPCX", 137.34, True, extra=mon("SPCX"))['fire'] is None
+      and call("SPCX", 137.34, True)['arrows'] == ["2026-12-04"])
+check("the calls worded as holding are in force: TSM < 384.82, PLTR > 146.89, AVGO < 353.58",
+      all(call(tk, tp, dn, extra=mon(tk))['held'] for tk, tp, dn in
+          (("TSM", 384.82, True), ("PLTR", 146.89, False), ("AVGO", 353.58, True))))
+check("a trigger that went quiet before the call is ready again on the call's day: PLTR's 184.45",
+      call("PLTR", 184.45, False)['arrows'] == ["2026-12-09"] and not call("PLTR", 184.45, False)['armed']
+      and call("PLTR", 184.45, False, extra=mon("PLTR"))['armed']
+      and call("PLTR", 184.45, False, extra=(("2026-12-14", 186.0),))['fire'] == "2026-12-14")
+_a = call("AMD", 382.61, False)
+check("AMD's restored call, from 6 Dec: in force from the close of Mon 7 Dec, so 1–2 wk is 14–21 Dec",
+      _a['frm'] == "2026-12-06" and _a['fire'] == "2026-12-07" and _a['held'] and _a['arrows'] == [])
+check("IWM's close below 265 on 10 Dec, the day of the video, still fires",
+      call("IWM", 265, True)['fire'] == "2026-12-10" and not call("IWM", 265, True)['held'])
+_m = call("META", 637, True)
+check("META's close under 637 on 3 Dec, a week before the video, draws its arrow and starts nothing",
+      _m['arrows'] == ["2026-12-03"] and _m['fire'] is None)
+check("a trigger's label says in force while its call runs and the close is still through it",
+      'bool held = not na(rgFire.get(i)) and (dn ? close < tp : close > tp)' in src
+      and '(held ? " in force" : "") + " → " + trigTargets(tp, dn, false), tc)' in src)
+
 # --- the review of 12 Dec: what it found and fixed ---
 print("\nthe review of 12 Dec")
 def next_rows(tk, close, by_side=True):
