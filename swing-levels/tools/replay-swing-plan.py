@@ -281,13 +281,19 @@ check("no other ticker picks anything up (%s)" % ", ".join(leaks) if leaks else
 print("\nif-then rules")
 for tp, dn, tg, note in rules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:58]))
-check("7 rules parsed", len(rules) == 7)
-check("3 down and 4 up", sum(1 for _, d, _, _ in rules if d) == 3)
+check("9 rules parsed", len(rules) == 9)
+check("3 down and 6 up", sum(1 for _, d, _, _ in rules if d) == 3)
 check("every rule's note survives", all(n for _, _, _, n in rules))
 for tg in (378.12, 398.12, 417.83, 433.16):
     check("362.45 above leads to %.2f" % tg, (362.45, False, tg) in [(a,b,c) for a,b,c,_ in rules])
 for tg in (321.46, 297.83, 270.88):
     check("344.31 below leads to %.2f" % tg, (344.31, True, tg) in [(a,b,c) for a,b,c,_ in rules])
+# Added in the setup review of 12 Dec. The commentary's "until then, if we do not close below
+# 344.31 ... still a go-long strategy into the 410s to up to the 430s" for three to five week swing
+# traders is a call worded as holding above a price. It could not run before calls in force existed.
+for tg in (417.83, 433.16):
+    check("holding above 344.31 leads to %.2f, the go long strategy" % tg,
+          (344.31, False, tg) in [(a,b,c) for a,b,c,_ in rules])
 # The two triggers draw their own dashed lines. Listed as levels too, their notes would be hidden
 # under the trigger, so the 11 Dec block leaves them out.
 check("neither 11 Dec trigger is also listed as a level", 362.45 not in stars and 344.31 not in stars)
@@ -363,10 +369,10 @@ check("no target is lost in the collapse",
       sorted(re.sub(r" \(.*?\)", "", x) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
       == sorted(tg if isinstance(tg, str) else "%g" % tg for _, _, tg, _ in mrules))
-# TSLA's 11 Dec rules hang off two triggers, 362.45 above with four targets and 344.31 below with
-# three. Seven rules, two drawn triggers.
+# TSLA's 11 Dec rules hang off three triggers, 362.45 above with four targets, 344.31 below with
+# three and 344.31 above, the holding call, with two. Nine rules, three drawn triggers.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
-check("TSLA's 7 rules draw as 2 triggers", len(tdrawn) == 2)
+check("TSLA's 9 rules draw as 3 triggers", len(tdrawn) == 3)
 check("362.45 lists its four targets, each time said once",
       trig_targets(rules, 362.45, False) == "378.12 (by 15 Dec) / 398.12 (by 18 Dec) / 417.83 / 433.16 (≤2 wk)")
 check("344.31 lists its three targets",
@@ -412,7 +418,9 @@ check("bias captured, the 12 Dec one from the second box", ebias.startswith("Clo
 print("    bias: " + ebias)
 edrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(erules) if first_trig(erules, i)]
 check("3 META rules draw as 3 triggers", len(edrawn) == 3)
-check("679.60 names 805.45 by the end of Jan", trig_targets(erules, 679.60, False) == "805.45 (by 31 Jan)")
+# The tag was by 31 Jan until the setup review of 12 Dec. The commentary's call is two to three
+# months, said twice, and the end of January is what could happen, so the tag follows the call.
+check("679.60 names 805.45 in 2–3 mo, the time the commentary gives twice", trig_targets(erules, 679.60, False) == "805.45 (2–3 mo)")
 
 # --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
 # Unrated like MSFT and META. 487.89, the charting tool's cursor readout in the yellow box, must NOT
@@ -550,8 +558,8 @@ check("GOOGL: 292.63 draws once each way",
 arules = ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29] + [257.7, 252.3, 248, 239.5]
     + [309.10, 291.88, 283.59, 271.10, 239.45, 212.41, 199.43],
     [(246.8, True, 239.5), (271.10, False, 283.59), (271.10, False, 291.88), (291.88, False, 309.10),
-     (239.45, True, 212.41), (239.45, True, 199.43)],
-    4, "Consolidating",
+     (239.45, True, 212.41), (239.45, True, 199.43), (239.45, False, 309.10)],
+    5, "Consolidating",
     absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841, 39.5, 248.41, 256.41), collapse=(239.45, True, "212.41 / 199.43 (2–3 mo)"))
 check("AMZN: none of the retired 6 Dec calls is left", all(tp not in (238.79, 281.94) for tp, _, _, _ in arules))
 check("AMZN: 271.10 draws once and names both channel tops", trig_targets(arules, 271.10, False) == "283.59 / 291.88")
@@ -796,7 +804,7 @@ SNDK_VOL = (106.48, 78.25, 67.02)
 snrules = ticker_section("SNDK", [126.99, 121.02, 110.28, 106.48, 101.04, 100.44, 99.25, 91.10, 88.22, 78.25, 67.02],
     [(101.04, False, 110.28), (110.28, False, 121.02), (121.02, False, 126.99), (99.25, True, 88.22),
      (88.22, True, 78.25), (78.25, True, 67.02)],
-    6, "Back under the 99.25–101.04 pivot zone",
+    6, "Under the 99.25–101.04 pivot zone",
     absent=(77.0, 78.0, 77.95, 66.62, 126.38, 121.00, 100.50, 88.28, 72.0, 81.0))
 _, _, _snl, _, _ = parse(BOXES, "SNDK")
 check("SNDK: the three volume levels, and only they, say they were added from the volume",
@@ -824,7 +832,7 @@ check("SNDK: 78.25 is the 20 Nov low, the candle price at the volume point of co
 AKAM_PLAN = (124.97, 113.61, 102.25)
 akrules = ticker_section("AKAM", [147.71, 131.08, 128.46, 124.97, 113.61, 108.84, 104.07, 102.25, 100.77, 93.53],
     [(113.61, False, 124.97), (124.97, False, 131.08), (131.08, False, 147.71), (102.25, True, 93.53)],
-    4, "Up 47% from the 77.37 low",
+    4, "The entry fired on the 8 Dec close",
     absent=(136.33, 147.69, 103.95, 110.66, 113.62, 113.94, 125.23, 77.37))
 _, _, _akl, _, _ = parse(BOXES, "AKAM")
 check("AKAM: the plan's three prices, and only they, say they are from the plan",
@@ -1108,14 +1116,15 @@ WINDOWS = {
     "TSLA":  {(362.45, False, 378.12): "by 15 Dec",
               (362.45, False, 398.12): "by 18 Dec", (362.45, False, 417.83): "≤2 wk",
               (362.45, False, 433.16): "≤2 wk", (344.31, True, 321.46): "by 18 Dec",
-              (344.31, True, 297.83): "2–3 wk", (344.31, True, 270.88): "by 28 Feb"},
+              (344.31, True, 297.83): "2–3 wk", (344.31, True, 270.88): "by 28 Feb",
+              (344.31, False, 417.83): "3–5 wk", (344.31, False, 433.16): "3–5 wk"},
     "MSFT":  {(453.14, True): "by 31 Mar", (428.40, True, 398.01): "1–2 wk",
               (428.40, True, 350.60): "by 31 Mar", (477.83, False): "by 31 Mar"},
-    "META":  {(679.60, False): "by 31 Jan", (691.52, False): "2–3 mo"},
+    "META":  {(679.60, False): "2–3 mo", (691.52, False): "2–3 mo"},
     "MU":    {(752.30, False): "by 31 Jan"},
     "SPCX":  {(137.34, False): "by 31 Jan", (137.34, True): "3–5 wk"},
     "GOOGL": {(292.63, True): "1–2 wk", (292.63, False): "by 31 Jan", (252.95, True): "2–3 mo"},
-    "AMZN":  {(239.45, True): "2–3 mo"},
+    "AMZN":  {(239.45, True): "2–3 mo", (239.45, False): "3–5 mo"},
     "TSM":   {(291.48, True): "2–3 mo", (385.46, False): "3–8 wk"},
     "PLTR":  {(143.49, True, "upper-120s"): "≤1 wk", (143.49, True, 109.13): "1–2 mo"},
     "INTC":  {(56.94, True, 51.28): "3–5 d", (56.94, True, 41.76): "by 31 Jan", (51.28, True): "3–5 wk",
@@ -1137,7 +1146,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("35 tags in the plan, each one entered on purpose", ntag == 35)
+check("38 tags in the plan, each one entered on purpose", ntag == 38)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -1583,11 +1592,14 @@ def call(tk, tp, dn, tg=None, extra=()):
 _fr = {tk: sorted({f for f in parse(BOXES, tk)[3].froms if f}) for tk in TICKERS}
 check("seventeen blocks in the second box carry a from line, six for the 10 Dec video and eleven for 12 Dec",
       plan2.count("\nfrom 2026-12-10\n") == 6 and plan2.count("\nfrom 2026-12-12\n") == 11
-      and plan1.count("\nfrom 2026-12-06\n") == 1 and plan.count("\nfrom 2026-") == 18)
+      and plan1.count("\nfrom 2026-12-06\n") == 1 and plan1.count("\nfrom 2026-12-11\n") == 1
+      and plan1.count("\nfrom 2026-12-08\n") == 2 and plan.count("\nfrom 2026-") == 21)
 check("every 12 Dec call answers to 12 Dec and every call of the video to 10 Dec",
       all("2026-12-12" in _fr[tk] for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"))
       and all("2026-12-10" in _fr[tk] for tk in ("SPY", "QQQ", "NVDA", "IWM", "META", "AMZN"))
-      and _fr["AMD"] == ["2026-12-06", "2026-12-12"] and _fr["TSLA"] == [] and _fr["SNDK"] == [] and _fr["AKAM"] == [])
+      and _fr["AMD"] == ["2026-12-06", "2026-12-12"] and _fr["TSLA"] == ["2026-12-11"]
+      and _fr["SNDK"] == ["2026-12-08"] and _fr["AKAM"] == ["2026-12-08"]
+      and all(f for tk in TICKERS for f in parse(BOXES, tk)[3].froms))
 check("the Pine reads the line, keeps the day with each call and starts no clock before it",
       'else if str.startswith(str.lower(lead), "from ")' in src and "rgFrom.push(curFrom)" in src
       and "and (na(rgFrom.get(j)) or t >= rgFrom.get(j))" in src
@@ -1631,8 +1643,38 @@ _m = call("META", 637, True)
 check("META's close under 637 on 3 Dec, a week before the video, draws its arrow and starts nothing",
       _m['arrows'] == ["2026-12-03"] and _m['fire'] is None)
 check("a trigger's label says in force while its call runs and the close is still through it",
-      'bool held = not na(rgFire.get(i)) and (dn ? close < tp : close > tp)' in src
+      'bool held = trigRuns(tp, dn) and (dn ? close < tp : close > tp)' in src
+      and "not na(rgFire.get(i)) and (na(rgTgt.get(i)) or rgHit.get(i) == 0.0)" in src
       and '(held ? " in force" : "") + " → " + trigTargets(tp, dn, false), tc)' in src)
+
+# --- the setup review of 12 Dec: every block against its transcript and the candles ---
+print("\nthe setup review of 12 Dec")
+def lbar(sym, day, k):
+    return DB[sym][k][DB[sym]['t'].index(day)]
+_th = call("TSLA", 344.31, False, 417.83)
+check("TSLA's holding call above 344.31 is in force from the close of 11 Dec, the day it was made, so 3–5 wk is 1–15 Jan",
+      _th['frm'] == "2026-12-11" and _th['fire'] == "2026-12-11" and _th['held'] and _th['arrows'] == []
+      and call("TSLA", 344.31, True)['fire'] is None and call("TSLA", 362.45, False)['fire'] is None)
+check("AMZN's holding call above 239.45 for 309.10 is in force on Mon 14 Dec if it closes where Friday did",
+      call("AMZN", 239.45, False, extra=mon("AMZN"))['held'] and call("AMZN", 239.45, True, extra=mon("AMZN"))['fire'] is None)
+check("META's 805.45 call carries the two to three months the commentary gives, in its note too",
+      "> 679.60 => 805.45 @2-3m  Long above is the play. 805.45 is in play over 2–3 mo" in plan2)
+# SNDK and AKAM were drawn by Claude on 8 Dec and their words had gone stale by the 11th.
+_s99, _s88 = call("SNDK", 99.25, True), call("SNDK", 88.22, True)
+check("SNDK: 88.22 was lost on closes, 85.43 on 10 Dec and 85.59 on 11 Dec, low 82.62, as the bias now says",
+      (lbar("SNDK", "2026-12-10", "c"), lbar("SNDK", "2026-12-11", "c"), lbar("SNDK", "2026-12-11", "l")) == (85.43, 85.59, 82.62)
+      and "85.43 on 10 Dec & 85.59 on 11 Dec, low 82.62" in plan1 and "88.22 held on closes" not in plan1)
+check("SNDK: the call under 88.22 fired on 10 Dec; the one under 99.25 was in force on 8 Dec and reached 88.22 on the 9th",
+      _s88['fire'] == "2026-12-10" and not _s88['held'] and _s99['fire'] == "2026-12-08" and _s99['held']
+      and lbar("SNDK", "2026-12-09", "l") <= 88.22)
+_ak = call("AKAM", 113.61, False, 124.97)
+check("AKAM: the entry fired on the 8 Dec close, 113.62, and price closed back under it on 10 Dec, as the bias now says",
+      _ak['fire'] == "2026-12-08" and not _ak['held'] and _ak['armed']
+      and (lbar("AKAM", "2026-12-08", "c"), lbar("AKAM", "2026-12-09", "c"), lbar("AKAM", "2026-12-10", "c"),
+           lbar("AKAM", "2026-12-11", "c"), lbar("AKAM", "2026-12-11", "l")) == (113.62, 113.80, 107.94, 109.33, 107.12)
+      and "closing 107.94 on 10 Dec & 109.33 on 11 Dec, low 107.12" in plan1 and "RSI 71" not in plan1)
+check("in force is said only while a target is still ahead",
+      "trigRuns(float px, bool dn) =>" in src)
 
 # --- the review of 12 Dec: what it found and fixed ---
 print("\nthe review of 12 Dec")
