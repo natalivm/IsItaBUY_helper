@@ -354,6 +354,32 @@ them is the plan's levels and the volume agreeing.
 
 ## Label collisions
 
+### Short labels, the long notes on hover (12 Dec)
+
+On request: the long notes did not fit, wrapped two and three lines tall, and pushed the labels
+under them off their own lines. Every label is now one line:
+
+| on the chart | on hover |
+|---|---|
+| `350.13  *** wkly containment DP`, a note of 26 characters or fewer, whole | nothing, the label says it all |
+| `352.00  …`, a longer note | the note, word for word, with its stars and window |
+| `362.45  ▲ → 378.12 / 398.12 / 417.83 / 433.16`, a trigger's targets | the time each target gives itself, then every call's own sentence |
+| `Fib recent 0.236  support`, a fib's role in a word | the sentence: support, a close below is follow-through ▼ |
+| `AVWAP from low 11 Dec 26` | its anchor price and which side of it the close is |
+
+A note is never cut: it is either on the chart whole or on hover whole. `Notes on the chart up to`
+sets the 26; 0 puts every note on hover, 200 brings them all back. `Wrap labels at` now ships at 0,
+one line each; set it to 50 for the old wrapping. A fib or profile level folded onto a pasted line
+adds its name to both the label and the hover.
+
+Of the 126 pasted levels with a note, 102 are on hover and 24 stay on the chart. The longest label
+is 45 characters. The furthest a label sits from its own line, in rows of text, wrapped against
+one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0.7, AMZN 1.4 → 0.4. What is
+left is levels that really are that close together, TSLA's 350.13, 348.23, 344.84 and 344.31 among
+them, and they still stack in price order.
+
+### Stacking
+
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars
 past the last candle, and every label leads with its line's price: `431.66  R` rather than
 `R 431.66`, `415  ▲` rather than `▲ 415`. The prices therefore line up down the right edge. The

@@ -1127,7 +1127,7 @@ check("TSLA on daily closes: neither 362.45 nor 344.31 has fired, though 11 Dec 
 print("\na fib on a pasted line")
 check("a fib within fibConf daily ATR of a pasted line or trigger goes on its label and draws nothing",
       "float foldD = fibConf * (na(dAtrL) ? atrv : dAtrL)" in src
-      and 'qTxt.set(qi, qTxt.get(qi) + "  · Fib " + fNm.get(j))' in src
+      and 'foldTag(qi, "Fib " + fNm.get(j))' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
       and src.count("pkPx.push(") == 4 and src.count("pkQ.push(qPx.size() - 1)") == 4)
 def fib_view(sym, pasted):
     """The Pine's fib block on the daily chart at the last close: both ladders, a recent level within
@@ -1220,8 +1220,11 @@ for w in ('"target hit"', '"target missed"', '"target"'):
 print("\nlong labels wrap")
 mw = re.search(r'labWrap\s*=\s*input\.int\((\d+)', src)
 ml = re.search(r'labLines\s*=\s*input\.int\((\d+)', src)
-WRAP, LINES = (int(mw.group(1)) if mw else None), (int(ml.group(1)) if ml else None)
-check("labels wrap at 50 characters, three lines at most", (WRAP, LINES) == (50, 3))
+WRAP_SHIPPED, LINES = (int(mw.group(1)) if mw else None), (int(ml.group(1)) if ml else None)
+check("labels are one line as shipped since 12 Dec (labWrap 0), three lines at most when wrapping is on",
+      (WRAP_SHIPPED, LINES) == (0, 3))
+# The wrapping is still there for anyone who turns it on; its mechanics are checked at 50.
+WRAP = 50
 
 def wrap_words(ws, w):
     out, cur = [], ""
@@ -1357,6 +1360,80 @@ check("a note too long for three lines gets longer lines, not a fourth", n == 3 
 check("a stack never prints a label over the next one, at three row heights", not overlap)
 check("with every label on one line the stack places them exactly as before", same)
 print("    furthest a label sits from its line, in rows (one line each → wrapped): " + ", ".join(moved))
+
+# --- short labels, the long notes on hover (12 Dec) ---
+# On request: the long notes did not fit and pushed the labels under them off their own lines. A
+# label now shows the price, the stars and the note only when it is labNote characters or fewer;
+# a longer note shows as … and is read on hover, word for word. A trigger lists its target prices;
+# the time each gives itself and the calls are on hover.
+print("\nshort labels, long notes on hover")
+mn = re.search(r'labNote\s*=\s*input\.int\((\d+)', src)
+NOTE = int(mn.group(1)) if mn else None
+check("notes of 26 characters or fewer stay on the chart", NOTE == 26)
+check("shortNote: the whole note, or … for the hover, never a cut note",
+      'n == "" ? "" : labNote > 0 and str.length(n) <= labNote ? n : "…"' in src)
+check("the hover holds the whole note, the window words and the stars",
+      'setTip((ww == "" ? "" : ww + "  ") + srTag.get(i))' in src and "if sn != srNote.get(i)" in src)
+check("a trigger's label lists its targets without times; the times and the calls are on hover",
+      'trigTargets(tp, dn, false), tc)' in src
+      and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn))' in src)
+check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
+check("a folded fib or profile name goes on the hover too", 'qTip.set(q, qTip.get(q) + "\\n· " + nm)' in src
+      and src.count("foldTag(") == 3)
+
+def short_note(n):
+    return "" if n == "" else n if len(n) <= NOTE else "…"
+
+def chart_labels_short(tk):
+    """(price, label, hover) for every label the plan draws on tk, as the Pine now writes them."""
+    _, _, lv, rr, _ = parse(BOXES, tk)
+    trig = {tp for tp, _, _, _ in rr}
+    out = []
+    for v, st, lab in lv:
+        if v not in trig:
+            sn = short_note(lab)
+            body = ("*" * st) + (((" " if st else "") + sn) if sn else "")
+            full = ("*" * st) + ((" " if st else "") + lab if lab else "")
+            out.append((v, "%.2f  %s" % (v, body), full if sn != lab else ""))
+    seen = set()
+    for tp, dn, _, _ in rr:
+        if (tp, dn) not in seen:
+            seen.add((tp, dn))
+            bare = " / ".join(re.sub(r" \(.*?\)", "", x) for x in trig_targets(rr, tp, dn).split(" / "))
+            out.append((tp, "%.2f  %s → %s" % (tp, "▼" if dn else "▲", bare),
+                        ("▼" if dn else "▲") + " → " + trig_targets(rr, tp, dn)))
+    return out
+
+hidden, kept, notlost, longest, drift_now = 0, 0, [], [], []
+for tk in TICKERS:
+    labs = chart_labels_short(tk)
+    _, _, lv, rr, _ = parse(BOXES, tk)
+    trig = {tp for tp, _, _, _ in rr}
+    for v, st, lab in lv:
+        if v in trig or not lab:
+            continue
+        txt, tip = [(t, h) for p, t, h in labs if p == v][0]
+        if len(lab) > NOTE:
+            hidden += 1
+            if not (txt.endswith("…") and lab in tip):
+                notlost.append("%s %s" % (tk, v))
+        else:
+            kept += 1
+            if not (txt.endswith(lab) and tip == ""):
+                notlost.append("%s %s" % (tk, v))
+    longest.append(max(len(t) for _, t, _ in labs))
+    med = sorted(v for v, _, _ in labs)[len(labs) // 2]
+    row = med * 0.012
+    placed = stack([(v, 1) for v, _, _ in labs], row)
+    drift_now.append("%s %.1f" % (tk, max(abs(y - v) / row for v, y, _ in placed)))
+    if tk == "TSLA":
+        print("    TSLA, as the labels now read (hover text after |):")
+        for v, t, h in sorted(labs, key=lambda r: -r[0]):
+            print("      %-62s| %s" % (t, (h.split("\n")[0][:70] + ("…" if len(h) > 70 else "")) if h else ""))
+print("    %d notes on hover, %d short enough to stay; longest label per chart %d characters" % (hidden, kept, max(longest)))
+check("every long note is on its label's hover whole, and its label ends in …; every short one is on the chart", not notlost)
+check("every label fits on one line of 60 characters or so", max(longest) <= 75)
+print("    furthest a label now sits from its line, in rows: " + ", ".join(drift_now))
 
 # --- which charts the plan covers: the dashboard's top row and the onlyPlan switch ---
 # planTickers() in the Pine, mirrored: every TICKER: in order of first appearance, short names of
