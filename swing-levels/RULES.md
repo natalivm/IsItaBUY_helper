@@ -1,0 +1,96 @@
+# Swing Levels: working rules
+
+These are Swing's own rules, copied from `scalp-levels/RULES.md` when the two were split on 6 Dec
+2026 and kept here so that nothing in this folder depends on that one. Where they differ, this
+file is the one that applies to `pine/swing-levels.pine`.
+
+## Hard rule: never alter the levels the user provides
+
+Levels the user pastes, or gives in a transcript or on a chart, are **data, not drafts**.
+
+- Never edit, round, recompute, reorder or drop a level the user gave.
+- Never remove a ticker's block because it looks stale. Say it looks stale and let the user decide.
+- Computed levels may only ever fill in a ticker that has **nothing** pasted for it.
+- If a change to the pasted block seems warranted, ask first. Do not do it and report it afterwards.
+
+This is enforced in `swing-levels.pine`:
+- `useAuto = showLv and active and levelMode == M_FALLBACK and not hasPasted`: computed levels
+  only where nothing is pasted.
+- `onlyPlan` (default on): a chart whose ticker has no block in the plan draws nothing at all.
+- Pasted prices are never clustered, ranked or merged with the computed ones.
+
+**Three layers are drawn on every chart, pasted levels or not**, because none is a level filled
+in for a ticker: the **trendlines** (no published list contains one), since 11 Dec at the
+user's request the **Fibonacci layer**, two ladders built from the chart's own swings, and since
+12 Dec at the user's request the **VWAP and volume profile**, the period's VWAP with its band,
+the POC and value area of this period and the one before, and the two swing-anchored VWAPs. Each is
+switched off by its own input (`showTl`, `showFib`, `showVwap`, `showVp` and `showSw`). The trendlines are also gated by `tlOn`. The
+Fibonacci layer is not: since 11 Dec it stays apart from the trendline settings. Its lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
+a published level. The profile's tags are `VAH`, `POC`, `VAL` and `VWAP`, the finished period's led
+by `PD`, `PW`, `PM`, `PQ` or `PY`, and the swing-anchored ones start `AVWAP from`, in colours no
+pasted level takes. None of the three touches the
+pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
+level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
+
+## Two paste boxes
+
+One Pine string holds at most 40,960 characters and the first box reached 93% on 11 Dec, so a
+second box, `planText2`, was opened. **New tickers go in the second box.** The Pine reads the first
+box, then the second, and a block ends where its box ends. A ticker with blocks in both gets all of
+them; **a `bias` line in the second box replaces the first box's**, so a ticker's second-box block
+carries no bias line unless it is meant to take over. The replay, the shortener and the size check
+read both boxes.
+
+## Entering a transcript or a chart
+
+- **Enter what was said or printed, exactly.** A spoken whole number goes in as that number
+  (META's `327`), and a number recalled loosely goes in as said, with a note saying it is not
+  exact (MU's `725`, "725 and change").
+- **Everything the commentary names goes in**, chart or no chart (settled 6 Dec).
+- **A garbled number is read from context only when the context settles it.** "3355" is 335.55
+  when 335.55 is also said in full, and "30841" is 308.41 when the chart prints 308.41. Say which
+  numbers were read this way in the block's comment.
+- **Readout boxes are not levels.** The H / L / delta box at the top left of a chart, a yellow
+  cursor or channel readout, the last-price tag on the axis: none of these is entered.
+- **Where the transcript says one level two ways**, enter both and say in the note which one fits
+  (SPCX's 139.83 and 149.83). The user decides which to delete.
+- **Check against `public/bars/`** when a level should be a candle print, an all-time high or a
+  weekly close. Say in the comment when it matches. `public/bars/` on this branch stops on 4 Dec;
+  for later candles fetch them from Yahoo and keep what the check needs as a fixture in
+  `tools/fixtures/`, as `fib_bars_dec11.json` does.
+- **A level read off a fib printed on the chart goes in as printed**, the spoken rounding in its
+  note (SPY's 708.95, spoken 709). A number only spoken goes in as spoken.
+- **Comment lines carry no colon, no `"` and no `\`.** A colon would make the line a ticker. A
+  comment line that starts with a number must not contain `*` or `-` either, or it parses as a level.
+
+## Verifying a change
+
+From this folder, after every edit to the script:
+
+    python3 tools/replay-swing-plan.py
+    python3 tools/check-pine.py pine/swing-levels.pine
+    python3 tools/preflight-pine.py pine/swing-levels.pine
+
+Then commit, run `python3 tools/build_swing_page.py`, commit the page and republish it. The page
+footer names the last commit that touched the script, so build it **after** committing the script.
+
+## Don't flag far-out levels
+
+A level a long way from the rest of its block is deliberate: a long-term channel bottom, a
+six-month objective. Enter it as given and say nothing. Only raise a level when something is
+genuinely wrong: a trigger and target on the wrong side of each other, a duplicated or missing
+ticker, a number off by an order of magnitude, or anything that fails the parse.
+
+## This container is ephemeral
+
+The published page is the durable copy: the script and the README are embedded in it byte for
+byte and can be extracted back out. Republish after every edit.
+
+## Watch the line count
+
+The dashboard's `drawn` row is the cheap check. Past about 20 on a fast chart, say so.
+
+## Work on its own branch
+
+Swing work goes on its own branch, not on one the Scalp Levels session pushes to (6 Dec), so a
+pull request carries Swing changes only.

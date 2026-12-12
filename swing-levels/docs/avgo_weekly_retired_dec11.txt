@@ -1,0 +1,51 @@
+(AVGO, from two wkly charts & the commentary read over them, entered 6 Dec 2026. Six unrated
+ levels, four if-then calls and a bias.
+
+ RETIRED FROM swing-levels.pine ON 11 Dec 2026, at the owner's instruction, after the AVGO trade
+ plan the user sent on 11 Dec replaced them. That plan is in the second paste box.
+
+ Why each went, checked against Yahoo's daily candles
+ - the bias, bearish from the wkly chart. Replaced by the plan's bullish bias, which was already
+   the one read, since a bias line in the second box wins.
+ - < 357.50 => 251.88 and > 357.50 => 394.16 / 404.37. Never fired. AVGO last closed at or above
+   357.50 on 12 Nov (364.36), and since 30 Nov, when the clocks start, it traded 300.75 to 353.22.
+   The plan's 355 entry and 356.64 resistance now mark that area.
+ - < 289.96 => 234.11. Never fired. The lowest close since 30 Nov is 310.22.
+ - 404.37 and 394.16 were sloped lines read in the week of 30 Nov, so they have moved since.
+   357.50, 289.96, 251.88 and 234.11 are horizontals, no longer part of the read being traded.
+
+ SCOPE, removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ Every line below is exactly as it stood, comments included, restorable by pasting it back into
+ the first paste box. A bias line in the second box wins, so the plan's bias stays the one read
+ unless its line is taken out.)
+
+(Broadcom wkly, ticker AVGO, entered 6 Dec 2026 from two wkly charts & the commentary read over
+ them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+AVGO:
+404.37 -  Rising channel bottom, closed below in mid-Sep. With 394.16, the area ▲ 357.50 reaches within a week, two at the most
+394.16 -  Newly formed descending channel top. If tested in the coming weeks can absorb buying well into the first quarter, & price can fall away again
+357.50 -  Wkly resistance that can be sold. Holding below underscores 251.88 in reach, w/ a fall back through the rest of Dec
+289.96 -  The low area, tested quite a bit over the last month & a half. A close below → 234.11 within 2–3 wk
+251.88 -  Top of 234.11–251.88. In reach over the coming month or two. A zone to buy, covering shorts, & to go long well into the first quarter
+234.11 -  Descending four-month channel bottom. The objective of ▼ 289.96, within 2–3 wk
+
+(On the first chart 404.37 is an arrow at the rising channel bottom, 234.11 an arrow at the descending
+ four-month channel bottom, & 289.96 & 251.88 are horizontals. On the second, 394.16 is an arrow at
+ the descending channel top & 357.50 an arrow at the newer descending line inside it, so the sloped
+ ones move w/ their lines & the printed number is this week's value. In the candle data 289.96 is
+ the low of the week of 30 Mar & 251.88 the high of the week of 16 Dec 2024. The transcript garbles
+ the prices w/o decimals & says 29.96 once for 289.96. Its 394.404 area is the 394.16–404.37
+ area. The box at the top left of both charts is the tool's data for the last bar.)
+
+(AVGO if-then calls, in the commentary's words. The commentary ties 251.88 to the settlement below the
+ channel bottom months ago, underscored by a hold < 357.50, so the call sits on 357.50, the level it
+ says to sell. ▲ 357.50 → both ends of 394.16–404.37, & a close below
+ the 289.96 low area to 234.11.)
+AVGO:
+bias Closed below the channel bottom, now 404.37, in mid-Sep, & that settlement still keeps 251.88 in reach over the coming month or two. The 357.50 wkly resistance can be sold, w/ a fall back through the rest of Dec. 234.11–251.88 can be bought, covering shorts, & is an area to go long well into the first quarter.
+< 357.50 => 251.88 @1-2m  The ▼ the channel bottom a few months ago still keeps 251.88 in reach over the coming month or two, underscored by a hold < 357.50
+> 357.50 => 394.16 @2w  ▲ 357.50 for the significant 394.16–404.37, likely within another week, two at the most, where price can top out well into Q1
+> 357.50 => 404.37 @2w  The top of that area, the channel bottom closed below in mid-Sep
+< 289.96 => 234.11 @2-3w  ▼ the low area, tested quite a bit over the last month & a half, & finally anticipate the descending four-month channel bottom at 234.11 within 2–3 wk

@@ -14,17 +14,26 @@ in source and is obviously wrong on a chart.
 
 | | |
 |---|---|
-| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the pasted plan in `planText`, trade hints and the dashboard |
-| `tools/replay-swing-plan.py` | parser replay for `planText`. **Run after every edit to it** |
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
+| `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
+| `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
+| `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
+| `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
 | `tools/swing-algo.py`, `tools/swing-render.py` | the pivot, cluster and trendline logic ported to Python, and an SVG of what it draws |
+| `tools/check-pine.py`, `tools/preflight-pine.py` | static checks for the Pine source: escapes, indents, loop guards, undefined names. **Run both after every edit** |
+| `RULES.md` | the working rules, above all that a level the user provides is never altered |
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
+| `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
+| `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
+| `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
+| `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
-Split out of `scalp-levels/` on 6 Dec 2026. Like that folder, nothing here is part of the IsItaBUY
-site build: `tsconfig.json` and `eslint.config.js` exclude both. Two things stay shared with Scalp
-Levels and live there: the static checks in `../scalp-levels/tools/` (see *Verifying a change*),
-and the working rules in `../scalp-levels/RULES.md`, above all that a level the user provides is
-never altered.
+Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
+folder reads, runs or links to `scalp-levels/` any more. The static checks were copied into
+`tools/` and the working rules into `RULES.md`, so a change to Scalp Levels cannot break a check
+here and the reverse. Like that folder, nothing here is part of the IsItaBUY site build:
+`tsconfig.json` and `eslint.config.js` exclude both.
 
 ## Pivots — the one setting that matters
 
@@ -93,7 +102,290 @@ on file means by "daily and weekly descending channel".
 history instead, TSLA's channel was offset by a selloff that happened long before the line existed
 and came out wider than the chart panel.
 
+## Fibonacci levels — the breakdown point
+
+Added 11 Dec on request, from a trading video recorded after the close of Thu 10 Dec 2026 that
+reads SPY, QQQ, NVDA, IWM, TSLA, META and AMZN off Fibonacci ladders. His ladders were rebuilt from
+Yahoo's daily candles before a line of Pine was written, and the method is his:
+
+- **A ladder runs from a swing low up to the swing high that followed it.** 0 sits at the high and
+  1 at the low, the retracements 0.236, 0.382, 0.5, 0.618 and 0.786 between them, and the
+  extensions 1.236, 1.382, 1.5, 1.618, 1.786 and 2 below the low. The extensions are where a
+  breakdown is expected to run.
+- **The breakdown point is the level price has just closed below.** Bearish below it, and it
+  should hold as resistance on a backtest. The next level down is the follow-through. Turning
+  bullish takes recapturing the lost levels in order, not just one of them.
+- **Two ladders on one chart, and where they agree is where he leans**: SPY's 708.87 on one ladder
+  beside 708.95 on the other, which he speaks as one number, 709.
+
+| chart | his ladder | on the candles | what it prints |
+|---|---|---|---|
+| QQQ | 20 Nov low → 3 Dec high | 606.23 → 675.47, both to the cent | 649.02, 640.85, 632.68, 621.05; 632.68 lost on the 10 Dec close of 632.60, his "632.6" |
+| SPY, small | 5 Nov low → 12 Nov high | 732.71 → 763.04, both to the cent | 725.55, 713.97, 708.87, 702.38 at 1.236, 1.618, 1.786, 2 |
+| SPY, large | 29 Jul low → the all-time high | 729.10 to the cent; Yahoo's high is 781.62, his chart's 781.86 | 708.95, 702.72, 696.49, 687.63 from 781.86 |
+| NVDA | 20 Nov low → 23 Nov high | 124.50 → 171.50 | 134.56 at 0.786 (his 134.5), 113.41 at 1.236 (his 113.4) |
+| TSLA | 20 Nov low → 3 Dec high | 344.33 → 430.50 | 344.33 at 1, his critical 344.3 |
+
+One finding came out of the candles rather than the video: **TSLA's 29 Jul low 297.38 to the 3 Dec
+high 430.50 puts the 0.618 at 348.23 to the cent**, the level Wicked Stocks calls the 5/8
+Fibonacci. That also says the Jul low is 297.38, as the candles have it; the 11 Dec commentary
+spoke 297.83, and that is what is entered.
+
+**What the script draws**, in the `Fibonacci` group, on every chart (RULES.md). It has its own
+switch and answers to nothing in the trendline group: asked on 11 Dec to keep the two apart.
+
+- **Swings, not windows (11 Dec).** A high is a swing high once price has come down `fibRev` ATR
+  from it, a low a swing low once price has gone `fibRev` ATR up from it, the ATR being the one on
+  the bar that does it. The **recent ladder** runs from the last swing low to the high after it,
+  with `fibRev` **3**. The **major ladder** is the same rule with `fibMajRev` **5**. While the leg up
+  from the last swing low is still rising, the ladder's 0 is the highest high so far.
+- **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
+  named for both (`Fib major 0.5 = recent 0.786`).
+- **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
+  `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
+  the pasted line's label gets `· Fib major 0.618` added. AVGO's 355 trigger with the 353.22 fib a
+  point and a half under it read as two levels saying one thing. The daily ATR keeps the fold the
+  same on every chart. On AVGO's daily chart at the 11 Dec close four of the six nearest fibs land
+  on the plan's lines (368.29 on 370, 392.48 on 392, 333.84 on 335, 324.49 on 326) and only 353.22
+  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`.
+- **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
+  ladder's low to the right edge, red under the close and green at or above it like every level
+  (see the colours below); the tag says which ladder. The nearest
+  above is the **breakdown point** (`▼ breakdown point, lost 2b ago. Bearish below, recapture to
+  turn`) when a close at or above it came within `fibRecent` bars (default **10**), and plain
+  resistance otherwise; the ones above it are `recapture next`. The nearest below is `support, a
+  close below is follow-through ▼` and the rest `next down`. The two nearest are drawn heavier.
+- **The dashboard's `fib` row** reads `▼ lost 640.85 2b · next 637.13`, or `637.13 – 640.85` when
+  nothing was lost lately; the anchors and their dates are on its hover.
+
+Both sizes rebuild his recent ladders: 3 ATR finds the 20 Nov low under QQQ, TSLA and NVDA, and so
+do 2.5 and 3.5. A fixed percentage cannot do that, since SPY's swing needs 5% and NVDA's 15%. 5 ATR
+runs TSLA's major ladder from the 29 Jul low, which is where the 348.23 above comes from, and 5.5
+gives the same major ladders on all seven charts.
+
+### When a ladder moves
+
+A swing never moves once it is confirmed, so **a ladder changes on two events only**, both judged
+on a closed bar:
+
+1. **A new swing low is confirmed**: price rallies `fibRev` ATR (`fibMajRev` for the major) off the
+   lowest low since the last swing high. A new ladder starts from that low.
+2. **The leg up from the last swing low is still rising and makes a new high.** The 0 moves up to
+   it and the levels move with it. This stops once price falls `fibRev` ATR off the high, which
+   confirms it as the top. Confirming the top changes nothing on the chart.
+
+Nothing else moves a ladder. That includes the bars going by and price breaking under the 1: NVDA's
+20 Nov ladder survives the 11 Dec undercut of 124.50 (low 123.88), because its extensions are where
+that break is aimed. While a bar is still trading the ladder is the last close's, so it cannot jump
+intraday and jump back. Colours and the breakdown read still follow the live price.
+
+**This replaced fixed windows**, which drifted. Before 11 Dec the recent ladder was the lowest low of
+the last 20 bars and the major one the highest high of the last 100 with the lowest low before it.
+SPY, QQQ, NVDA, TSLA and AMZN's major low was 29 Jul, 95 bars back on 11 Dec, so from about 18 Dec
+it would have left the window. The low would then have crept forward a bar a day with no new swing
+behind it, and the levels with it; the recent ladders would have done the same from about 21 Dec.
+`tools/fib-check.py` checks all of this on two years of daily candles for seven charts:
+
+- across the two years every change of ladder is one of the two events: 98 new ladders and 980
+  rises of a leg still going up, and nothing else;
+- twenty more sessions like Fri 11 Dec move no ladder on any chart, where the old window rule
+  moves the major low on all seven;
+- starting the candles a year later, on 1 Dec 2025, gives every chart the same ladders, so it does
+  not matter where a chart's history begins.
+
+What would move each one next, from the close of Fri 11 Dec. Rise prices are at Friday's ATR, so
+they shift a little as it changes, and move down with the low if price makes a lower one first:
+
+| chart | recent ladder | moves when | major ladder | moves when |
+|---|---|---|---|---|
+| SPY | 686.75 (20 Nov) → 741.32 (2 Dec) | a rise to 740.67 starts one from the 701.80 low | 629.28 (30 Mar) → 781.62 (6 Oct) | a rise to 751.54 starts one from 686.75 |
+| QQQ | 606.23 (20 Nov) → 675.47 (3 Dec), still rising | a high above 675.47 lifts it | 661.14 (29 Jul) → 762.86 (6 Oct) | a rise to 694.33 starts one from 606.23 |
+| NVDA | 124.50 (20 Nov) → 171.50 (23 Nov) | a rise to 154.16 starts one from 123.88 | 189.80 (29 Jun) → 243.37 (6 Oct) | a rise to 174.34 starts one from 123.88 |
+| TSLA | 344.33 (20 Nov) → 430.50 (3 Dec) | a rise to 400.41 starts one from 343.60 | 297.38 (29 Jul) → 430.50 (3 Dec), still rising | a high above 430.50 lifts it |
+| IWM | 256.32 (20 Nov) → 278.25 (4 Dec) | a rise to 277.59 starts one from 262.33 | 238.69 (30 Mar) → 305.18 (14 Aug) | a rise to 281.75 starts one from 256.32 |
+| META | 558.68 (20 Nov) → 687.93 (11 Dec), still rising | a high above 687.93 lifts it | 524.49 (30 Jul) → 779.82 (24 Sep) | a rise to 688.19 starts one from 558.68 |
+| AMZN | 235.96 (25 Nov) → 267.00 (2 Dec), still rising | a high above 267.00 lifts it | 225.55 (25 Jun) → 287.20 (3 Aug) | a rise to 272.77 starts one from 229.36 |
+
+META's major ladder is the one about to change: Friday's high of 687.93 came 0.26 short of the
+688.19 that makes 558.68 a major swing low, and it would then run 558.68 → 687.93 like the recent
+one. A swing is judged against the ATR of the day, so a quieter tape can also tip a turn that was
+just short. That is one step to a new fixed ladder, never a slide.
+
+`tools/fib-check.py` ports the layer line for line and replays it on two years of daily candles to
+11 Dec in `tools/fixtures/fib_bars_dec11.json`; the replay runs it and checks the Pine's inputs and
+ratios match the port. At the close of Fri 11 Dec it reads:
+
+| chart | close | nearest above | nearest below |
+|---|---|---|---|
+| SPY | 705.29 | 705.45, major 0.5, lost 2 bars ago | 698.43, recent 0.786 |
+| QQQ | 640.57 | 640.85, recent 0.5, lost 2 bars ago | 637.13, major 1.236 |
+| NVDA | 127.53 | 134.56, recent 0.786, lost 5 bars ago | 124.50, recent 1 |
+| TSLA | 349.17 | 363.94, major 0.5 = recent 0.786, lost 3 bars ago | 348.23, major 0.618 |
+| IWM | 263.25 | 264.09, major 0.618, lost 1 bar ago | 261.01, recent 0.786 |
+| META | 687.34 | 687.93, recent 0, the day's high | 682.28, major 0.382 |
+| AMZN | 252.39 | 255.14, recent 0.382, lost 2 bars ago | 251.48, recent 0.5 |
+
+**It is a method, not his chart.** Neither of his SPY ladders is a single swing on these candles.
+His small one (5 Nov to 12 Nov) sits inside the leg down into 20 Nov, so the recent swing is
+20 Nov to 2 Dec. His large one (29 Jul to 6 Oct) is two legs to any rule: the dip into 29 Jul,
+755.58 to 729.10, was 26.48 points, smaller than the 29.77 of the dip in the middle of the leg up,
+779.37 to 749.60. No swing size counts the first as a turn and not the second, so the major swing
+is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 Jul low, but only
+because SPY's lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
+702.38 and 696.49 included. The layer is what the same rule finds on any chart.
+
+## VWAP and the volume profile — where the period's volume traded
+
+Added 12 Dec at the user's request, from a reference that asked for a VWAP with a single deviation
+band and the value area and POC of the current and the previous session, the previous dashed,
+every line named at its right end. That reference is a one minute gold chart. This is the same
+picture made to work on a swing chart.
+
+**What is drawn**
+
+| | | |
+|---|---|---|
+| `VWAP` | orange, with a shaded band | the volume-weighted average price since the period began, and one standard deviation of price around it, weighted by volume |
+| `POC` | magenta, solid, heavier | the point of control: the price row with the most volume in the period |
+| `VAH`, `VAL` | blue, solid | the top and bottom of the value area, the rows around the POC holding 70% of the period's volume |
+| `PM POC`, `PM VAH`, `PM VAL` | grey, dashed | the same three for the finished period, which no longer move. `PD` day, `PW` week, `PM` month, `PQ` quarter, `PY` year |
+
+Each line starts where its period began and runs to its label at the right edge, in the same
+column as every other label. The POC is not red, as it is on most profiles, because red here
+already means a level under the close.
+
+**How to read it.** Above the VWAP the period's buyers are in profit and tend to defend a pullback
+to it. Below it they are under water and tend to sell a bounce into it. Inside the value area
+price is accepted and rotates between VAL and VAH around the POC. A close outside it that holds is
+the market looking for a new value, and the edge it left is the first test on the way back. A
+finished period's POC that price has not returned to is a level it often does return to.
+
+**One period for both, picked from the chart.** The reference uses the session, which on a daily
+chart is a single bar. `Period` on Auto reads:
+
+| chart | period | the profile is cut from |
+|---|---|---|
+| under 1h | the day | 1 minute bars |
+| 1h up to the daily | the week | 5 minute bars |
+| the daily | the month | 30 minute bars |
+| 2 days up to the weekly | the quarter | 60 minute bars |
+| the weekly and above | the year | daily bars |
+
+Session on intraday charts and the month on the daily is TradingView's own Auto rule for its
+anchored profile. The week on 1h and 4h charts is this script's: a swing is read against the month
+and timed against the week, and a single session says little about either. Any period can be set
+by hand; one no longer than a bar of the chart draws nothing, and the dashboard says so.
+
+**Why smaller bars.** A daily bar says nothing about where inside its range the volume traded, so
+a monthly profile cut from 21 daily bars is mostly an assumption. `request.security_lower_tf`
+hands the script each chart bar's smaller bars, about 250 to 450 of them to a period, and each
+one's volume is spread evenly over the rows its range covers. Where TradingView has no smaller
+bars that far back, or the chart's own bar is the smaller, the chart's bars are used. The VWAP
+runs on the chart's own bars, as TradingView's does.
+
+**The profile.** The period's range is cut into `Profile rows`, 50. The POC is the middle of the
+fullest row. The value area grows from it one row at a time, taking whichever neighbour holds
+more volume, the upper on a tie, until it holds `Value area, %`, 70. A level cannot be finer than
+the range divided by the rows: AVGO's December, 300.75 to 353.22, has rows of 1.05.
+
+**Kept off the pasted levels.** A profile level within the Fibonacci confluence distance of a
+pasted line, 0.10 of a daily ATR, is named on that line's label, `· POC`, and draws no line of its
+own, exactly as a fib does. The VWAP always draws, since it moves.
+
+**The profile itself** is a switch, off as shipped: the current period's rows as bars growing
+right from where the period began, the value area's in blue. The three levels say most of it, and
+the chart already carries a plan.
+
+**AVGO on the daily chart at the 11 Dec close**, from Yahoo's 30 minute bars, so TradingView's
+will differ by a row here and there:
+
+| | VAH | POC | VAL |
+|---|---|---|---|
+| December so far | 340.63 | 312.82 | 300.75 |
+| November, dashed | 356.97 | 332.17 | 303.71 |
+
+December's VWAP is 328.87 on the daily bars, its band 315.59 to 342.16. The close, 350.80, is
+above the month's value and above its VWAP, a stretch over the band's top, which fits the plan's
+own bias not to chase it there. November's POC, 332.17, sits 3 under the plan's 335 pullback buy,
+and the band's top and December's VAH bracket 341. None of the six is within 1.93 of a pasted
+line, so on that chart all six draw.
+
+`tools/vp-check.py` ports the profile and the band and holds them to their definition: every
+share lands in a row, the POC is the fullest row, the value area holds at least its share and
+stopped as soon as it did.
+
+### Swing-anchored VWAPs — who is winning since the turn
+
+Added the same day, on request. A calendar VWAP forgets the swing on the first of the month. These
+two start at a swing instead, and each is the average price paid by everyone who has traded since
+it, weighted by volume:
+
+| | | |
+|---|---|---|
+| `AVWAP from high` | pink curve | the average buyer since the last swing high. Under it they are losing, and a rally up to it meets their selling. Reclaiming it is what a recovery has to do |
+| `AVWAP from low` | cyan curve | the average buyer since the last swing low. Above it they are winning, and a pullback to it is where they defend. Losing it says the bounce has failed |
+
+Each is drawn as a curve from its anchor bar to the last bar, then a dotted stub to its label,
+which carries the anchor's date. No bands: the two lines are the levels.
+
+**The anchors are the Fibonacci layer's swings**, the major ones as shipped, a turn of 5 ATR, so
+they hold still until price makes a new swing and never slide. The high is the major ladder's 0.
+The low is the latest one: the confirmed swing low while a leg up runs, and while a leg down is
+still falling its lowest low so far, since the low price is bouncing from is the one whose buyers
+matter. `Anchored at the` switches to the recent swings, 3 ATR, which on a trending chart often
+puts one anchor on the bar price is at; an anchor under 2 bars old is not drawn.
+
+**How it is computed.** A swing is confirmed bars after it happened, so nothing can be summed
+forward from it. The script keeps the running sums of price times volume and of volume for every
+bar, and the VWAP from an anchor is the difference of two entries over the difference of two
+others. It runs on the chart's own bars, typical price `hlc3`, the anchor bar included.
+
+**AVGO on the daily chart at the 11 Dec close.** The anchors are the 495.00 high of 3 Jun and the
+278.00 low of 25 Nov, the leg down from 495 not yet confirmed as over.
+
+| | VWAP | against the plan |
+|---|---|---|
+| from the 3 Jun high, 134 bars | 361.85 | 8 under the 370 breakout. A daily close above 370 has also reclaimed the average buyer since the top |
+| from the 25 Nov low, 12 bars | 324.22 | 1.78 under the 326 ✕ and beside the recent 0.382, 324.49. A close under the plan's stop is also a close under everyone who bought the bounce |
+
+The close, 350.80, is between the two: above the buyers since the low, under the buyers since the
+top. Neither number was fitted to the plan. That the stop and the breakout each have one beside
+them is the plan's levels and the volume agreeing.
+
 ## Label collisions
+
+### Short labels, the long notes on hover (12 Dec)
+
+On request: the long notes did not fit, wrapped two and three lines tall, and pushed the labels
+under them off their own lines. Every label is now one line:
+
+| on the chart | on hover |
+|---|---|
+| `350.13  *** wkly containment DP`, a note of 26 characters or fewer, whole | nothing, the label says it all |
+| `352.00  …`, a longer note | the note, word for word, with its stars and window |
+| `362.45  ▲ → 378.12 / 398.12 / 417.83 / 433.16`, a trigger's targets | the time each target gives itself, then every call's own sentence |
+| `Fib recent 0.236  support`, a fib's role in a word | the sentence: support, a close below is follow-through ▼ |
+| `AVWAP from low 11 Dec 26` | its anchor price and which side of it the close is |
+
+A note is never cut: it is either on the chart whole or on hover whole. `Notes on the chart up to`
+sets the 26; 0 puts every note on hover, 200 brings them all back. `Wrap labels at` now ships at 0,
+one line each; set it to 50 for the old wrapping. A fib or profile level folded onto a pasted line
+adds its name to both the label and the hover.
+
+Of the 126 pasted levels with a note, 102 are on hover and 24 stay on the chart. The longest label
+is 45 characters. The furthest a label sits from its own line, in rows of text, wrapped against
+one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0.7, AMZN 1.4 → 0.4. What is
+left is levels that really are that close together, TSLA's 350.13, 348.23, 344.84 and 344.31 among
+them, and they still stack in price order.
+
+**Rows are measured on the bars in view** since the same day. KO's daily, zoomed out to a year,
+printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was taken from the last
+100 bars, a third of what was on screen. The script now reads the chart's zoom, which makes it run
+again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
+stretched by something other than the bars, a line far from price or another indicator, still makes
+rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
+
+### Stacking
 
 **Every price label sits in one column, number first.** They all start on the same bar, 20 bars
 past the last candle, and every label leads with its line's price: `431.66  R` rather than
@@ -108,6 +400,33 @@ stack reads top to bottom in the same order as its lines, and each label stays w
 of its own line. On TSLA's 1h chart that moves six of 27 labels, each by under a point. On the
 daily, the 14 levels between 394 and 448 have about 13 rows of room, so they become one evenly
 spaced stack, and the furthest any label moves is 428.14, drawn at 422.75.
+
+**Long labels wrap onto two or three lines.** A note on one line ran most of the way across the
+chart. Now a label longer than `Wrap labels at` (default **50** characters) breaks at the spaces
+between words, with the price leading the first line and the lines under it indented to start
+beneath the words:
+
+```
+104.83  The August low, the all-time low of the
+             short-lived stock. The objective, and the
+             top of the 98.11 to 104.83 area
+```
+
+A note that would need more than `Lines per label, at most` (default **3**) is given longer lines
+instead, so no word is ever dropped to keep a label short; the longest note in the plan (234
+characters) reads on three lines of about 80. Labels of 50 characters or fewer, which is every
+trigger label and the S, R and × tags, stay on one line. Set the width to 0 to put everything back
+on one line. Pine cannot measure text, so the indent counts a digit as two spaces and anything
+else as one, which is close to the chart font's proportions without being exact.
+
+The stack gives each label as many rows as it has lines, so a three-line label pushes the next one
+three rows down rather than one, and places the stack so labels sit as close to their own prices
+as the room allows (the least-squares fit, which for one-line labels is exactly the old centring
+on their average). The replay checks that the wrapping loses no word on any of the 110 labels the
+plan draws, that no stack prints a label over the next, and that with every label on one line the
+positions match the old stacking exactly. Wrapping does cost some distance on crowded charts: at a
+row of 1.2% of price the furthest label from its line goes from 0.7 rows to 2.3 on MU and from
+0.6 to 1.6 on MSFT, and stays put on TSLA, whose notes are mostly short.
 
 **The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
 22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
@@ -126,18 +445,31 @@ It replaced two proxies that both got this wrong:
 
 ## Which charts it draws on
 
-**Only the tickers in the plan: TSLA, MSFT, META, MU, SPCX, GOOGL and AMZN as shipped.** On any other chart the
-script draws nothing — no pivot tags, trendlines, computed levels or break markers — and the
-dashboard says so in two rows: `this chart  XYZ not in the plan`, and the ⓘ list under it. A chart joins the
-moment a `TICKER:` block for it goes into the paste box; there is no other list to keep.
+**The whole board: only the tickers in the plan, TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM,
+PLTR, INTC, AMD, SNDK, AKAM, SPY, QQQ, NVDA, IWM, VIX and AVGO as shipped. The trendlines and the
+Fibonacci layer: every chart, each on its own switch.** The trendlines, their dotted
+channel and the triangles on closes through them are built from the chart's own pivots and ATR,
+with nothing tuned to a ticker and nothing pasted, so they draw on any stock the script is added
+to (asked for on 8 Dec). On a chart outside the plan that is all it draws: no pivot tags and no
+computed levels, as asked on 6 Dec. The Fibonacci layer draws there too, on `Draw Fibonacci
+levels` alone; since 11 Dec it no longer follows `Trendlines on every chart`. The dashboard says
+`this chart  XYZ not in the plan: trendlines & fib only`, then the resistance, support and channel
+rows exactly as a covered chart shows them, the `fib` row, then the ⓘ list. With one of the two off
+it says `trendlines only` or `fib only` and leaves that one's rows out. A chart gets the rest the moment a `TICKER:` block for it goes into the
+paste box; there is no other list to keep.
+
+`Trendlines on every chart` (in the trendline group, default **on**) is that switch. Off, a chart
+outside the plan stays blank, as it did from 6 to 8 Dec, and the dashboard shows only the
+not-covered line and the ⓘ list.
 
 The ⓘ row reads that list from the box with the same rule the parser uses (`planTickers()`), so the
 dashboard and what gets drawn cannot disagree. The list is the visible text rather than only a
 hover, because a phone cannot hover. A heading that happens to carry a colon is not a ticker: a
 name has to be at most 12 characters of letters, digits and `._!`.
 
-`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch. Off, every
-chart gets the computed swing structure, which is how the script behaved before 6 Dec.
+`Only draw on tickers in the plan` (in the plan group, default **on**) is the switch for the rest.
+Off, every chart gets the whole computed swing structure, which is how the script behaved before
+6 Dec.
 
 The note under the ⓘ of `Show the dashboard` in the settings lists the same tickers, but an input's
 tooltip has to be a constant, so it cannot read the box. **Add a ticker to the plan and add it
@@ -167,9 +499,42 @@ a colon is what opens a block.
 
 **Strength is the star count, and it is drawn.** Width runs 1 to 3 and transparency fades with it,
 so a `****` multi-week containment reads as the heavier line it is and a `*` minor does not
-pretend to be one. Side follows price — above is resistance, below is support — because that is
-what makes a level one or the other. `Draw list levels of at least this many stars` thins a
-twenty-odd price list down to the ones the author marked as significant without removing anything.
+pretend to be one. `Draw list levels of at least this many stars` thins a twenty-odd price list
+down to the ones the author marked as significant without removing anything.
+
+**Colour is the side of the close: the bear case red, the bull case green** (11 Dec, on request,
+on every chart). The video of 10 Dec reads a chart from its breakdown point: under it is bearish,
+the levels a breakdown runs to; over it is what a bounce has to recapture before it turns bullish.
+So a pasted level under the close draws **red** and one at or above it **green**, and the same
+`levCol()` colours the triggers and the Fibonacci lines, so a fib and a pasted level at one price
+never disagree. The breakdown point is then the first green level over a run of red. At the close
+of Fri 11 Dec:
+
+| | close | green, the bull case | red, the bear case |
+|---|---|---|---|
+| SPY | 705.29 | 708.87, ▲708.95, 713.97, 725.55, 729.10, 732.71 | ▼702.38, 701, 699, ▼696.49, 687.63 |
+| QQQ | 640.57 | ▲640.85, 649.02 | 634, ▼632.68, 621.05 |
+| NVDA | 127.53 | 129, 131, 133, ▲134.5 | ▼124.5, 113.4 |
+| IWM | 263.25 | ▼265 (lost 10 Dec), 266 | 260 |
+| VIX | 23.25 | 24, 26, 28.3, 31 | 22.8 |
+
+Until 11 Dec the colours meant the opposite, red resistance above and green support below.
+`Level colours` in the plan group (`Resistance above, support below`) restores that, and
+`Bullish` / `Bearish` set the two colours. Trigger lines took the level colours too: the trigger
+colour, amber, is left for a time window still open and the dashboard's bias and last-signal rows.
+The trendlines keep their own resistance and support colours.
+
+**Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
+across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
+below `Full-width lines from this many stars` (default **2**) now draws as a short tick that ends
+where its label starts, at the right edge. The label, price and note are untouched and sit where
+they always did; only the line across the chart is gone. On TSLA that keeps full lines for the two
+`****` multi-week containments and the `***` weekly containment, and makes all 16 single-star
+minors ticks. (Until 11 Dec three of them, 432.42, 404.11 and 388.02, were also triggers and drew
+full; those calls are retired.) **Unrated levels keep their full lines.** A dash means the source gave no grade, so treating
+it as minor would be inventing one, and it is why MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO, AMD, SNDK and AKAM look exactly
+as before. The dashboard's `drawn` row counts the ticks separately (`N + 16 ticks` on TSLA), and only full
+lines count towards `crowded`. Set it to 1 for every list level as a full line.
 
 **A `^TICKER: up | down` line** in the format Scalp Levels uses. The `^` is optional here.
 
@@ -179,7 +544,8 @@ candidates, and they go through none of the ranking or distance filters above.
 
 **Computed levels stand down wherever something is pasted for that ticker** — the same rule as
 `useAuto` in Scalp Levels, so a number the script worked out is never mixed in among published
-ones. Trendlines are exempt, since no published list contains one.
+ones. Trendlines are exempt, since no published list contains one, and so is the Fibonacci layer
+(11 Dec, on request): dotted, tagged `Fib`, and never mixed into the pasted arrays.
 
 **An unrated level is not a one-star level.** Where a source publishes prices without a star
 panel, they go in with a `-` marker and come back with zero stars, drawn at base weight. Inventing
@@ -187,23 +553,69 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry seven tickers:
+The defaults carry nineteen tickers, the last five in the second box:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 | 19 star-rated panel + 6 unrated from the report | 5 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), and its commentary of Fri 11 Dec (the calls); the 10 Dec video | 19 star-rated panel + 4 unrated from the 4 Dec report + 7 unrated from 11 Dec + 352 from the video | 7 |
 | MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
-| META | weekly chart and the commentary read over it, entered 6 Dec 2026 | 7, all unrated — no star panel came with it | 4 |
+| META | weekly chart and the commentary read over it, entered 6 Dec 2026; the 10 Dec video | 12, all unrated: 7 from the chart, 5 from the video | 5 |
 | MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
 | SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
 | GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
-| AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
+| AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026; the 10 Dec video | 11, all unrated: 7 from the charts, 4 from the video | 4 |
+| TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
+| PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
+| INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
+| AVGO | a trade plan the user sent, entered 11 Dec 2026, trimmed on request on 12 Dec to one line per zone; the calls are Claude's, off the fib ladders | 7, all unrated: the plan's own prices | 6 |
+| AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
+| AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
+| SPY | a trading video of Thu 10 Dec 2026 and the daily chart in it, entered 11 Dec | 8, all unrated: 6 fibs as printed, 701 and 699 as spoken | 3 |
+| QQQ | the same video and its daily chart | 3, all unrated: 2 fibs as printed, 634 as spoken | 2 |
+| NVDA | the same video, spoken, no chart | 4, all unrated | 2 |
+| IWM | the same video, spoken, no chart | 2, all unrated | 1 |
+| VIX | the same video, spoken, no chart | 5, all unrated | 0 |
 
-The round trip of all seven is checked by `tools/replay-swing-plan.py`, down to the star counts
+The round trip of all nineteen is checked by `tools/replay-swing-plan.py`, down to the star counts
 and the note text.
 
-**The default paste is 16,716 characters** with all seven tickers, about two fifths of the 40,960-character
-string limit in TradingView's Pine documentation.
+**Two paste boxes, because one Pine string holds at most 40,960 characters.** The first,
+`planText`, is 35,263 characters with its thirteen tickers (35,680 as the source writes it, each
+line break two characters, and 36,031 UTF-8 bytes), 86% of the limit in TradingView's Pine
+documentation, 88% in bytes. It was 39,241 (97%) before the notes were shortened on 8 Dec, which
+freed about 3,100; TSLA's 11 Dec block took about 2,350 of that back and the retirement the same day
+returned about 530, leaving it at 38,088 (93%). So the second box, `Swing plan, more tickers`
+(`planText2`), was opened on 11 Dec and **new tickers go there**. Retiring AVGO's 6 Dec read later
+that day returned another 2,825 to the first box. The second holds 11,462 characters (11,662 UTF-8
+bytes, 28%). The Pine reads the first box and then the second, a block ending where its box does. A
+ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
+first box's, which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries
+one: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
+any of the three ways.
+
+**Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
+labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
+(dry run, or `--apply` to write it into the Pine), over both boxes. It refuses to write if any line would lose or
+change a price, marker or call, and the replay fails while any note is still in longhand, so a new
+ticker's block is entered as given and then shortened by the tool:
+
+| symbol | means |
+|---|---|
+| `▲ 141.87` / `▼ 238.79` | a close above / below it; `Daily ▲`, `wkly ▼`, `mthly ▲` name the timeframe of the close |
+| `> 495.90` / `< 538.38` | trading above / below it, not a close |
+| `99.25–101.04`, `3–5 wk`, `1–2 mo` | a range of prices or of time |
+| `→` | leads to, from one price to another |
+| `↑ 127` / `↓ 82–93` | up to / down to it |
+| `✕` | the stop |
+| `~2 wk`, `6¢`, `47%`, `5.5×` | about, cents, percent, times |
+| `wk`, `mo`, `wkly`, `mthly`, `avg`, `ATH`, `HH/HL`, `w/`, `w/o`, `&` | the words they stand for |
+
+A price range is already a band, so "the 82–93 band" (or zone, or area) is written `82–93`, except
+in an aside after a comma. "The next stop" as a destination stays in words.
+`▲` and `▼` stand only before a price or "the", so a close that names no level stays in words. A
+number word right after a comparison stays a word ("the close below three weeks ago"), and a
+comment line that would then begin with a digit, `<`, `>`, `▲`, `▼`, `↑`, `↓` or `✕` keeps its original wording.
 
 **Everything the commentary names is entered, chart or no chart.** META's 327 is spoken as
 long-term support where the market can be bought, with no decimals and no matching print on the
@@ -249,6 +661,100 @@ settlement price"; the chart prints it and `public/bars/AMZN_weekly.json` agrees
 211.84 and 308.41, both printed. The readout boxes at the top left of every chart are the tool's
 data for the last bar, and GOOGL's yellow box is its channel readout; none of them is entered.
 
+**TSM is Taiwan Semiconductor's US listing.** The transcript garbles its first two numbers as "3D422"
+and "3D546"; the charts print them as 384.22 (an arrow at the rising channel's bottom) and 385.46 (a
+horizontal, the high of the low), the sellable resistance zone. 318.48 is the low settlement three weeks
+ago, 290.82 an arrow at the former three-year channel top, and 456.96 an arrow at the descending channel
+top. 191.44, the long-term channel bottom, is printed and not discussed. The yellow box reading 384.24
+is the tool's channel readout and is not entered. There is no `public/bars/TSM_*.json`, so these are
+the charts' prints, not checked against candles. The two calls below 384.22 give different times, so the
+line reads `384.22 ▼ → 318.48 (1–2 wk) / 290.82 (3–5 wk)`.
+
+**PLTR's horizontals all match its weekly candles to the cent**: 207.52 the high of the week of 3 Nov
+2025, 184.45 the low of the week of 12 Oct (the low of the high), 167.13 the high of the week of 16 Nov
+(the high of the low), 128.87 and 126.23 a high in June and a low in February (the commentary's "mid to
+upper 120s"), and 66.12 and 63.40 the April and January 2025 lows, printed and not discussed. 147.94 is
+an arrow at the descending channel top on one chart and a horizontal on the other; 109.02 an arrow at the
+rising channel bottom. Two things are entered as said and flagged:
+
+- **209.58** is called "the high settlement price on the weekly chart". In the candles it is the
+  *high* of the week of 5 Oct; the highest weekly close is 209.05. The price is the one printed and
+  spoken, so it stays.
+- **127.94** is said once: 109.02 "within a couple of months of closing back below 127.94". It is on
+  neither chart, 147.94 is said everywhere else, and the same sentence sets up both downside targets
+  ("not only the mid to upper 120s … but ultimately 109.02") from the close below 147.94. It was
+  entered as said at first, then **read as a slip on 6 Dec, on request**: the call moved to 147.94 and
+  the 127.94 line was deleted. The call's note still says it was said as 127.94.
+
+The close above 184.45 carries three calls (207.52 and 209.58 by the end of December, and the low 200s
+within two to three weeks), so its line reads `184.45 ▲ → 207.52 / 209.58 (by 31 Dec) / low-200s
+(2–3 wk)`, and the close below 147.94 reads `128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)`. The low 200s is a zone in words, kept as `low-200s`.
+
+**INTC's 84.75 comes from the chart, not the transcript.** The transcript reads "847838 subside
+Fibonacci"; the weekly chart prints `84.75 = 3/8`, so the level is 84.75, the 3/8 upside Fibonacci.
+The monthly chart adds 71.69 (the long-term rising channel top) and 41.76 (the former descending
+channel top); both charts print 139.57, the A-B+A 26-year wave count, which is not discussed. Two
+spoken numbers stay unsettled and are entered as said:
+
+- **"1690"**, the channel top that is the aggressive up pivot through December and well into
+  January, could be the monthly 71.69 or the weekly 60.90. Both are entered, so nothing is lost.
+- **"5818"**, the former channel bottom pushed through last week without a close above it, is
+  entered as 58.18. It is on neither chart, and the candles close last week at 58.51, above it.
+  Last week did trade through 60.90 and close back below it, which fits the sentence better.
+
+**AVGO's prints match the spoken prices once the decimals go back in.** 289.96 is the low of the
+week of 30 Mar and 251.88 the high of the week of 16 Dec 2024. The commentary ties 251.88 to "the
+settlement below this area a few months ago", underscored by a hold below 357.50; the call is put on
+357.50, the level it says to sell, which also carries the close above for the 394.16 to 404.37 area
+within a week, two at the most. This read was retired on 11 Dec, when the user's trade plan
+replaced it; it is archived whole (see Retiring a plan).
+
+**AMD's 382.61 is garbled four ways** (38261, 3D 261, 3261, 38.261) and printed on two charts as the
+rising channel bottom. 606.00 is the low of the week of the high (5 Oct), "the low of the high". 267.07
+is printed half under a yellow readout box; the candles have that week's high (27 Oct 2025) a cent
+higher, at 267.08, and the printed number is what is entered. The close above 633.46 "over the next
+month or so" is significantly bullish for Q1 but names no target, so it lives in the 633.46 note and
+the bias rather than as a call.
+
+**SNDK is the first block whose calls are not an author's.** The user sent the eight levels on a
+daily chart of 4 Dec with no commentary and asked for a strategy, so the five calls and the bias are
+Claude's, drawn on 8 Dec from those levels, the daily candles and their volume, and the block says
+so. They are written on daily closes and carry no time, since no one named one. The levels are
+entered as given and every one checks against the candles: 126.99 is the close of 29 Jul to the cent,
+121.02 and 100.44 are the high and low of 5 Nov within six cents, 101.04 sits between the closes of
+16 Nov and 3 Dec, and the 7 Dec low of 88.28 held six cents above 88.22. (It has held on closes
+since, not intraday: 8 Dec traded down to 86.01 and 9 Dec to 87.79, and both closed back above, so
+the call to 88.22 counts as reached on 8 Dec and the call below it has not fired.) The volume, fetched from
+Yahoo for this because the bar files did not keep it then (the price job on `main` writes it as `v`
+from the 8 Dec run on), agrees with the levels: 29 Jul and 5 Nov were
+volume spikes (1.9 and 3.3 times the 50-day average), since 1 Oct the most traded price is 100 to
+101 and the next most 88 to 94, and 121 to 127 is nearly empty. The calls follow from that: the
+99.25 to 101.04 zone is the pivot (above 101.04 to 110.28, then 121.02, then through the empty pocket
+to 126.99; below 99.25 to 88.22), and below 88.22 the next heavy volume is the February base, 72 to
+81. **Three levels were then added from the volume, on request**, and each note opens "From the
+volume, added 8 Dec": 106.48, the 4 Dec high where the break stopped (1.7 times average volume);
+78.25, the point of control of the last twelve months' volume, which is also the 20 Nov low to the
+cent; and 67.02, the 25 Nov low, sitting on the 30 Jan low of 66.62 made on the heaviest volume of the
+year. The call below 88.22 now names 78.25 rather than the zone, and a close below 78.25 names 67.02.
+This is the one block where computed levels sit beside pasted ones, and only because the user asked;
+the replay checks that the three, and only they, carry the note.
+
+**AKAM came as a trade plan, not a chart.** The user sent a long entry at 113.61 with a stop at
+102.25 and targets at 10, 20 and 30 percent (124.97, 136.33, 147.69), asked whether it agreed with
+the volume and the candles, and then for the chart with targets that fit. AKAM is not in the ledger,
+so its candles and volume were fetched from Yahoo on 8 Dec for this, and the replay cannot check
+them against `public/bars/`; every print was checked by hand that day. The entry, the stop and the
+first target go in as given and their notes say "from the plan". 124.97 sits just under the summer
+ceiling (125.23 to 128.46, the top of 25 Sep, the heaviest volume day of the year), so it stays.
+136.33 is no level on the chart, so the second target is the 131.08 July high, and above that
+almost nothing traded up to the May highs, so the third is 147.71, the close of the 8 May earnings
+gap, two cents over the plan's 147.69. The stop agrees with the volume: the profile of the last
+three months puts one at 103.95, the bottom of the 104 to 110.66 band, and 102.25 is just under it.
+The plan's weakness is the entry, after a 47% run from the 5 Nov low with RSI at 71, so the block
+adds 108.84 (the low of 8 Dec and of 26 Jun) as a better one, inside that band. The four calls are
+Claude's, on daily closes, with no time: the entry to 124.97, then 131.08, then 147.71, and the stop
+to 93.53, the top of the 82 to 93 band below.
+
 ## Trade hints — the report's own if-then calls
 
 A daily report is mostly conditional: *close below this and expect that by Wednesday*. Each of
@@ -258,13 +764,17 @@ those is a trigger, and they go in as one line each, inside a ticker block:
     < 404.11 => 388.02  Close below today and 388.02 is likely Tuesday or Wednesday
     > 432.42 => 453.40  1 percent violation threshold. Close above Tue or Wed, 453.40 by Friday
 
+These three, and the other TSLA examples in this section, are from the 4 Dec report. They were
+retired from the paste box on 11 Dec and are kept whole in `docs/tsla_plan_retired_dec11.txt`;
+they stay here because they show the syntax well.
+
 `<` means a close below it fires; `>` means a close above. The text after the target is kept whole
 and becomes the arrow's tooltip, so the reasoning stays attached to the level instead of living in
 a separate document nobody opens mid-session.
 
 **On the chart**, triggers draw dashed and heavier than anything else, labelled with their
-consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
-with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
+consequence (`404.11 ▼ → 388.02`). When a **day** closes through one, an arrow goes on the bar
+that ends that day, with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
 `plotshape` does; hover it for `▼ 139.83 → 104.83 / 98.11` and each call's own sentence under that.
 On a 15m chart price crosses a weekly trigger again and again, and any text on the bar — first one
 line, then a stack — ran each marker into the next until none could be read. The dashboard's
@@ -288,19 +798,120 @@ call would lose it. Either is worse than a label in words. A word target must co
 stray word after `=>` is still rejected rather than taken for a target. The zone draws no line of
 its own and never fires anything: only the trigger price does.
 
-Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
-Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
-buries the one that mattered. Same idea as the re-arm on Scalp Levels' rejection warnings.
+**Only a daily close fires a trigger, on every chart (12 Dec, on request).** A call says *close
+below 344.31* and means the day's close. Fired on the chart's own bars, a 1h chart drew an arrow
+for an hour that closed under 344.31 on a day, 11 Dec, that traded 343.60 and closed 349.17 above
+it. Now every chart reads the same daily closes, from the daily chart, and fires on the same days:
 
-**Triggers are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing ladder
-is noise on a 5m chart. The triggers are the day-trading layer — 404.11 and 388.02 are inside a
-single day's range — so they draw everywhere. Where a trigger sits at exactly the same price as a
+| chart | where the day's close is read | where the arrow goes |
+|---|---|---|
+| under 1D | the bar that ends the day, once it has closed | on that bar |
+| under 1D, the day ending between bars (a half day, a gap) | the first bar after it | back on the day's last bar |
+| 1D | the bar, once it has closed | on that bar |
+| over 1D | each day inside the bar, as it closes | on the bar holding the day |
+
+Nothing fires on a bar still open, so a live 5m chart shows no arrow until the last bar of the
+session closes, and a live daily bar none until the close. The time windows start at the day's
+close on every chart, so a window reads the same on the 1h and the weekly. On an intraday chart
+the day's close is the daily bar's as the last bar of the session closes; the official closing
+print can land a few cents from it, which only matters for a close within cents of a trigger.
+
+Each trigger fires once and then stays quiet until a daily close has moved `Re-arm after a daily
+close this far away` (default **0.75**) daily ATR away, so every chart re-arms on the same day too.
+Without that, closes either side of 404.11 day after day print an arrow each and bury the one that
+mattered. Same idea as the re-arm on Scalp Levels' rejection warnings. A target counts as reached
+on a bar after the day that fired it; on a weekly chart that is the next week's bar, so a target
+reached later in the week that fired shows a week late there.
+
+**Trigger lines are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing
+ladder is noise on a 5m chart. A trigger is a price to watch on any chart — 404.11 and 388.02 are
+inside a single day's range — so the lines draw everywhere; only the arrows wait for the day. Where a trigger sits at exactly the same price as a
 level in a pasted list, only the trigger draws: it carries strictly more information, and two
 lines at one price is just a thicker line.
 
+### Time windows — when a call says it should play out
+
+Most calls give themselves a time: *388.02 is likely Tuesday or Wednesday*, *a three to five week
+sell signal*, *the low 180s by the end of January or sooner*. That goes in as a tag straight after
+the target:
+
+    < 388.02 => 350.13 @1-2w  Close below over 3 to 5 days and 350.13 is expected within 1 to 2 weeks
+    > 141.87 => 180.97 @2027-01-31  Close above 141.87 ... by the end of January or sooner
+
+| tag | means | shown as |
+|---|---|---|
+| `@1-2d` | one to two days after the close that fires it | `1–2 d` |
+| `@2-3w` | two to three weeks | `2–3 wk` |
+| `@2-3m` | two to three months (a month is 30.44 days) | `2–3 mo` |
+| `@1w` | within a week: a single number is an upper bound | `≤1 wk` |
+| `@2027-01-31` | by that date | `by 31 Jan` |
+
+The time shows beside the target wherever the target does: the trigger's label, the arrow's
+tooltip, the dashboard (`104.83 / 98.11 (3–5 wk)`). Where calls at one trigger give different times,
+each time is said once after the run of targets that share it: `428.40 / 398.01 (1–3 wk) / 350.55`,
+`128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)`. Once the trigger **fires**, a
+shaded box goes on the target price across the window: the trigger colour while it is open,
+**green** when price trades through the target, **gray** if the window closes first. Windows are
+calendar time, counted from the **close** of the firing bar (a weekly close is Friday, not Monday's
+open).
+
+The box carries no text. Its words go on the label at the target's price, right after the price:
+`104.83  target (3–5 wk)  The August low…`, then `target hit` or `target missed`. A target that is
+also a trigger carries them on the trigger's label (`388.02  target (1–2 d)  ▼ → 350.13 (1–2 wk)`),
+and one with no row of its own gets a row saying only that. The box used to carry `104.83  3–5 wk`
+itself, and sat out in the future exactly where the long notes run: on SPCX's 1h the 104.83 note
+printed straight through it. A dotted line also ran from the bar that fired to the box, and across
+the empty side of the chart it read as one more trendline; the arrow on that bar already marks it.
+
+`Start the clocks from` (default **30 Nov 2026**, the week these calls were made) stops a close
+through the same price *before* anyone made the call from opening a window: that would grade the
+author on a call they never made. Its arrow still shows. Move the date forward when the plan is
+replaced with a new week of calls. A mistyped tag opens no window rather than a guessed one, and
+the replay checks that every tag parses to the time its call's words give.
+
+How each call's words became a tag, so any can be corrected:
+
+| call | words | tag |
+|---|---|---|
+| TSLA > 362.45 → 378.12 | Monday-Tuesday, from a close on Fri 11 Dec | `@2026-12-15` |
+| TSLA > 362.45 → 398.12 | by the end of next week | `@2026-12-18` |
+| TSLA > 362.45 → 417.83, 433.16 | over the next couple of weeks | `@2w` |
+| TSLA < 344.31 → 321.46 | by the end of next week | `@2026-12-18` |
+| TSLA < 344.31 → 297.83 | within two to three weeks | `@2-3w` |
+| TSLA < 344.31 → 270.88 | within one to two months, by the end of February at the latest | `@2027-02-28` |
+| MSFT < 448.98 → 398.01 | one to three weeks | `@1-3w` |
+| MSFT > 495.90 → 536.96 | within one to three weeks, five at most | `@1-5w` |
+| META > 640.70 → 679.60 | likely next week | `@1w` |
+| MU > 720.69 → 786.26 | in reach this week | `@1w` |
+| MU > 786.26 → 996.38 | within two to three weeks, by the end of December | `@2-3w` |
+| MU < 538.38 → 311.49 | a three to five week sell signal | `@3-5w` |
+| SPCX < 139.83 → 104.83 / 98.11 | over the next three to five weeks | `@3-5w` |
+| SPCX > 141.87 → 180.97 | by the end of January or sooner | `@2027-01-31` |
+| GOOGL < 295.14 → 252.48 | a two to three, three to five week swing trade | `@2-5w` |
+| GOOGL > 295.14 → 335.55 | within two to three weeks | `@2-3w` |
+| GOOGL < 252.48 → 181.70 | another two to three months | `@2-3m` |
+| GOOGL > 335.55 → 450s | two to three, three to five months out | `@2-5m` |
+| AMZN > 281.94 → 308.41 | a three to five week signal | `@3-5w` |
+| TSM < 384.22 → 318.48 | in play over the next week or two | `@1-2w` |
+| TSM < 384.22 → 290.82 | over the next three to five weeks, by the end of January at the latest | `@3-5w` |
+| TSM > 385.46 → 456.96 | three to five weeks, may spill into January; call it one to two months or sooner | `@1-2m` |
+| PLTR > 147.94 → low 200s | over the next month or two | `@1-2m` |
+| PLTR > 184.45 → 207.52 / 209.58 | by the end of December or sooner | `@2026-12-31` |
+| PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
+| PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
+| PLTR < 147.94 → 109.02 | within a couple of months (said as 127.94, read as a slip) | `@2m` |
+| INTC > 60.90 → 84.75 / 104.37 | three to five weeks would need more volatility; call it two to three months or sooner | `@2-3m` |
+| AMD > 382.61 → 514.29 | should test it over the next week or two | `@1-2w` |
+| AMD > 514.29 → 606.00 / 633.46 | the low 600s within about three to five weeks | `@3-5w` |
+| AMD < 382.61 → 267.07 | more price erosion within three to five weeks | `@3-5w` |
+
+The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
+`@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags. GOOGL's 450s is a zone in words, so it gets the time on its
+label and no box: there is no price to put one on.
+
 ## The dashboard
 
-Thirteen rows, answering where we are and what happens next either way.
+Fifteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
@@ -313,7 +924,9 @@ Thirteen rows, answering where we are and what happens next either way.
 | swing high / swing low | the most recent confirmed pivots |
 | resistance / support | the trendline's value now and its distance in ATR |
 | channel | width, in price and in ATR |
-| drawn | the crowding check, flagged past 20 |
+| fib | the nearest Fibonacci levels either side, `▼ lost` when the one above was lost lately; the anchors on hover |
+| value | the period, and where the close sits against its value area and its VWAP: `month · above value · above VWAP`. Every level of both periods on hover |
+| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the profile's levels and the swing-anchored VWAPs counted after a `+` |
 | ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
@@ -341,8 +954,7 @@ The order is: **archive first, then remove, then say exactly what went.** All 20
 the archive holds all 20 to the cent, so the retirement cannot quietly lose a price.
 
 Scope was deliberately narrow: removed from **this script only**. Scalp Levels kept its copy until
-its own full reset later the same day, and that reset's archive holds the same 20 prices. Where
-`scalp-levels/` sits beside this folder, the replay checks the two copies agree.
+its own full reset later the same day; that is Scalp's record and is no longer checked from here.
 
 | | before | after |
 |---|---|---|
@@ -351,6 +963,53 @@ its own full reset later the same day, and that reset's archive holds the same 2
 
 The 0.65 is 428.14 against 428.79 — two different channel tops, not a duplicate. Everything that
 was genuinely stacked (354 on 354.02, 428 on 428.14, 360 on 359.86, 445 on 445.27) is gone.
+
+**The second retirement, 11 Dec.** Once the 11 Dec commentary was in, eight TSLA lines from the 4 Dec
+report were retired at the user's instruction, archived first in `docs/tsla_plan_retired_dec11.txt`:
+
+| line | why it went |
+|---|---|
+| bias Bearish … hold for the lower 350s | played out, 350.13 traded on 9 Dec; the 11 Dec bias replaces it |
+| < 404.11 → 388.02 | fired on the 7 Dec close of 368.12, the gap having already taken price through 388.02 |
+| < 388.02 → 350.13 | fired on the same close; 350.13 reached 9 Dec |
+| < 350.13 → 270.88 | fired on the 9 Dec close of 349.02; replaced by the close below 344.31, with 270.88 by end of February |
+| > 432.42 → 453.40 | never fired, and its window, the week of 30 Nov, has passed |
+| > 428.79 → 498.83 | never fired, and not repeated on 11 Dec |
+| 428.79, the weekly channel top | now quoted at 433.16 |
+| 352.71, the weekly two-thirds speed line | now quoted at 344.31; a rising line cannot fall 8.40 in a week, so it was redrawn |
+
+The 4 Dec star panel stays, as do 557.42, 498.83, 270.88 and 231.16. 498.83's note still names
+428.79, as the report wrote it. The replay checks the archive parses back into the same two
+levels, five calls and bias, and that none of the eight is still in the box.
+
+**The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
+read was retired at the user's instruction: six levels, four calls, the bias and the three comments
+that went with them, archived first, verbatim, in `docs/avgo_weekly_retired_dec11.txt`.
+
+| line | why it went |
+|---|---|
+| bias, the weekly chart read bearish | replaced by the plan's bullish bias, already the one read since a second-box bias wins |
+| < 357.50 → 251.88, > 357.50 → 394.16 / 404.37 | never fired: AVGO last closed at or above 357.50 on 12 Nov, and since 30 Nov it traded 300.75–353.22. The plan's 355 entry and 356.64 resistance now mark that area |
+| < 289.96 → 234.11 | never fired; the lowest close since 30 Nov is 310.22 |
+| 404.37, 394.16 | sloped lines read in the week of 30 Nov, so they have moved since |
+| 357.50, 289.96, 251.88, 234.11 | horizontals no longer part of the read being traded |
+
+AVGO now has no block in the first box, so it is listed last among the tickers, after VIX. The
+replay checks the archive parses back into the same six levels, four calls with their tags and the
+bias, and that none of its lines or comments is left in either box.
+
+**AVGO trimmed, 12 Dec.** The user found the 11 Dec plan's 24 levels too many and asked for half of
+them gone and a logical swing plan by the fibs. That is a trim, not a retirement: the plan stays,
+12 of its own prices stay at the prices it gave, and the rest of the block, the 12 dropped levels,
+its 8 calls, its bias and its comment, went to `docs/avgo_plan_trimmed_dec12.txt` first, verbatim,
+33 lines in all. The kept levels' notes were rewritten for the new plan. Dropped: 402, 399, 397,
+385, 382, 376, 372, 369, 361, 359.49, 356.64 and 352, the inside ends of zones and the entries the
+fib plan does not use. The same day the user found the 12 still crowded, the lines a few points
+apart unnecessary, so each zone now keeps one line: 412, 388, 367, 355 and 328 went too, and the
+355 call with them, the first trim appended to the same archive first. 7 levels are left, no two
+closer than 8. The replay checks the archive parses back into all 24 levels, the 8 calls and the
+bias, and the first trim into its 12 levels and 8 calls, and that none of the lines that left is
+still in a box.
 
 ### Two sources on one ticker
 
@@ -369,6 +1028,17 @@ On a fast chart the count overstates the crowding: most of these span 231 to 557
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
 
+**Since 11 Dec TSLA draws 33**: the 19-level panel, 4 unrated levels left from the 4 Dec report,
+the commentary's 7 unrated levels, the 10 Dec video's 352, and the two triggers, 362.45 above with
+four calls and 344.31 below with three, each drawn once. That is 21 at `srMinStars` 1 and 5 at
+`srMinStars` 2. The video's 344.3, its fib 1 at the 20 Nov low 344.33, was entered too and removed
+the same day on request: it sat a cent from the 344.31 trigger, the same low read by two sources.
+The line is archived in `docs/tsla_video_level_removed_dec11.txt`. The closest pair is again 344.31
+against 344.84, the same weekly speed line read on the daily, 0.53 apart. The Fibonacci layer adds up to six dotted lines on top. 417.83, 270.88 and 231.16, which the commentary named again, are listed once, and what
+it said of them is in the calls and the bias. 297.83 is entered as spoken, the Jul low on the
+candles being 297.38. Both triggers were conditional on the close of Fri 11 Dec, which at 349.17
+fired neither; they stay armed, so on a later close they still fire.
+
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
 level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
 into one line. META adds **6** the same way: six levels, three of them (509.77, 640.70, 679.60) drawn
@@ -379,12 +1049,96 @@ both are drawn.
 
 ### 428.14 against 428.79
 
-Two numbers 0.65 apart, and they are not a duplicate: **428.14 is the daily rising channel top**
-and **428.79 the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing at
-channel lines rather than horizontals, so those three advance as the channels do and the printed
-number is only today's value. 417.83 is a true horizontal. The replay asserts both 428s survive
-with their own ratings, because collapsing them into one is the one mistake that would quietly
-destroy the distinction.
+Two numbers 0.65 apart, and they were not a duplicate: **428.14 is the daily rising channel top**
+and **428.79 was the weekly one**. On the daily chart 428.14, 388.02 and 350.13 are arrows pointing
+at channel lines rather than horizontals, so those three advance as the channels do and the printed
+number is only today's value. 417.83 is a true horizontal. 428.79 was retired on 11 Dec, when the
+commentary quoted the weekly channel top at 433.16; the replay now asserts 428.14 kept its four
+stars and was not taken with it.
+
+### The 10 Dec video: SPY, QQQ, NVDA, IWM and VIX, and more for TSLA, META and AMZN
+
+Entered 11 Dec, after that day's close, in the second paste box. Every block's comment says what
+Friday did to it, checked against the candle by the replay.
+
+- **Printed fibs go in as printed, spoken ones as spoken.** SPY's and QQQ's levels were read off
+  ladders on the charts he showed, so 713.97, 708.87, 708.95, 696.49, 687.63, 649.02, 640.85,
+  632.68 and 621.05 go in as printed and the number he spoke (714, 709, 696.5, 687.6, 649, 640.8,
+  632.6, 621) is in each note. His 709 is two prints 8 cents apart, the small ladder's 1.786 and the
+  large one's 1.382, and both are entered. NVDA, IWM and VIX had no chart, so 134.5, 124.5, 113.4,
+  265, 260 and the VIX levels go in as said.
+- **Read from context, and said so in the notes**: AMZN's "39.5" is 239.5, the only reading near the
+  price; IWM's words after 265 are garbled and read as "below 265 the next level is 260". TSLA's
+  size of bounce is garbled and no number is entered for it.
+- **Said two ways**: META's 648.4 and 648.5, both for the 11 Nov high of 648.45, both entered.
+- **A moving average is a word, not a price.** NVDA's call above 134.5 targets `20DMA` (147.64 on
+  10 Dec) because the average moves every day; META's 655 and 627 and AMZN's 248 are entered as the
+  round numbers he said, with the day's 50 and 200 DMA in the comments.
+- **No bias line for TSLA, META or AMZN in the second box**, so the first box's bias stays the one
+  read. TSLA's 344.3, his fib 1, was entered and then removed on request, a cent from the Wicked
+  trigger 344.31 that marks the same low; the line is archived.
+
+What Fri 11 Dec did, a day after the video:
+
+| | close | against his levels |
+|---|---|---|
+| SPY | 705.29 | tested 702.38 and closed above it; traded through 708.87 and 708.95 and closed under both. No call fired |
+| QQQ | 640.57 | the close below 632.68 fired on 10 Dec; Friday closed back above 632.68 and 634, 28 cents under 640.85 |
+| NVDA | 127.53 | under 124.5 intraday (123.88), back above it on the close, so the call did not fire |
+| IWM | 263.25 | the close below 265 fired on 10 Dec; Friday traded to 266.39 and closed under 265 again |
+| VIX | 23.25 | failed under 28.3 (high 27.95) and closed back under 26 and 24, his bearish-VIX case |
+| META | 687.34 | gapped to 668.05 and closed above 648.5 and 655; the after-hours gap down did not hold |
+| AMZN | 252.39 | at 252.3, still above 248 and 246.8 |
+| TSLA | 349.17 | under 344.31 intraday (343.60), back above it on the close |
+
+**Every call's clock starts on 30 Nov**, the same `winFrom` as the rest, so a cross before 10 Dec
+shows too: META closed under 637 on 3 Dec, a week before the video named the level, and that arrow
+predates the call.
+
+### AVGO: the 11 Dec trade plan, as a fib swing plan since 12 Dec
+
+A trade plan the user sent on 11 Dec, entered as given in the second box; it replaced the 6 Dec
+weekly read (see Retiring a plan). On 12 Dec the user asked for half its 24 levels gone and a
+logical plan for a swing trader according to the fibs, and then for the levels close to each other
+gone as well. Seven are left, the plan's own prices unchanged and one line per zone: its entry 370,
+its final support 335, its ✕ 326 and its targets 380, 392 (388–392), 400 (400–402) and 410
+(410–412). The calls and bias are Claude's, read off the fib layer's two ladders on the daily chart
+at the 11 Dec close (ATR 19.28). No fib price was added as a level: the dotted fib lines draw them,
+and a computed number may only fill a ticker with nothing pasted.
+
+| ladder | swing | fibs the plan uses |
+|---|---|---|
+| recent (3 ATR) | 278.00 on 25 Nov → 353.22 on 11 Dec, still rising | 0.236 335.47, 0.382 324.49, 0.618 306.73, 0.786 294.10 |
+| major (5 ATR) | 289.96 on 30 Mar → 495.00 on 3 Jun, the decline from it at 278.00 | 0.786 333.84, 0.618 368.29, 0.5 392.48, 0.382 416.67 |
+
+The plan's levels land on them: **335** on the recent 0.236 and the major 0.786 together, **326**
+just over the recent 0.382, **370** over the major 0.618 and the November double top (369.82 on
+12 Nov, 369.26 on 19 Nov), **392** on the major 0.5 and **410** under the major 0.382. The swings
+say the rest: lower highs at 432.73, 380.84 and 369.82, a lower low at 278.00 and a higher low at
+300.75 on 7 Dec, so a close over 369.82 is the first higher high. A shorter chart runs its ladders
+off its own swings, so its fibs are not these.
+
+| call | what it is | risk |
+|---|---|---|
+| ▲ 335 → 370 | the pullback buy: a daily close back over 335 after a dip under it. Take profit into 367–370 | ✕ a close under 326, about 9: 370 is 3.9R |
+| ▲ 370 → 380 / 392 | the breakout: back over the major 0.618 and the first higher high | ✕ a close back under 353.22, the high of the leg, about 17: 392 is 1.3R |
+| ▲ 392 → 400 / 410 | over the major 0.5, to 400–402 and 410–412 | 410 is 2.4R from the 370 entry |
+| ▼ 326 → 300s | ✕ for the long plan: the recent 0.618 and 0.786, with the 300.75 higher low between | |
+
+- **Don't chase 350.80.** Friday closed 19 under 370, where the 0.618 and the double top sit, with
+  25 of risk to 326. The edge is at 335 on a pullback or over 370 on a breakout, not in between.
+- **The ▲ 335 has fired twice**: on 1 Dec, stopped by the ▼ 326 on the 4 Dec close, and on
+  11 Dec, the close from 322.66 to 350.80. It re-arms on the first later close more than 0.75 ATR,
+  about 14.5, from 335, so over about 349.5, and the next dip that closes back over 335 then fires
+  it again; that is the entry it is there for.
+- **The fibs will move.** A new high of the leg lifts the recent ladder, so the pullback buy then
+  sits higher on the dotted lines than 335. A rise to about 374 (278.00 + 5 ATR) confirms 278.00
+  as a major low and redraws the major ladder from it, so 392.48 and 416.67 leave the chart; 392
+  and 410 stay, as the plan's own levels. The notes quote the 11 Dec values and say so.
+- **The ✕ target is words.** Under 326 the plan names nothing, so `300s` names the area the recent
+  fibs and the 7 Dec low point to, without putting a computed price on the chart.
+- **AVGO draws 7 lines**: 3 levels and 4 triggers, each trigger on a kept level, plus the
+  Fibonacci lines. It was 12 at the first trim, 24 with the full plan and 31 with the 6 Dec read.
 
 ## Breaks
 
@@ -410,26 +1164,43 @@ also why `max_bars_back` is set to 500.
 - **Four symbols is not a sample.** TSLA, MU, SPY and QQQ on daily bars found two real defects,
   which is evidence the checking was worth doing, not evidence that no defects remain.
 - **A pivot is confirmed late, always.** See the first section.
+- **The Fibonacci swing sizes are a starting point too.** 3 and 5 ATR were checked on two years
+  of daily candles of seven symbols against one trader's ladders. On a 1h chart a 3 ATR turn is an
+  intraday swing he would not draw.
 - **"No valid line" will happen often**, and more often on noisy charts or with the strict wick
   setting. That is the design.
+- **The daily close on an intraday chart is not compiled here.** The daily-close firing (12 Dec)
+  rests on `request.security` with `lookahead_on`, read only on the bar that ends the day, and
+  `request.security_lower_tf` over 1D. Both static checks pass and the replay mirrors the rule on
+  daily candles, but only TradingView runs it: the first look at a 1h chart is the real test.
+
+- **The VWAP and the volume profile are not compiled here either.** `ta.vwap` with a band, three
+  `plot` calls and a `fill`, a second `request.security_lower_tf` for the smaller bars, and two
+  `polyline` curves for the swing-anchored VWAPs. The
+  arithmetic is checked in Python on Yahoo's bars; what TradingView hands back for the smaller
+  bars, how far back it has them, and whether a bar still trading is counted once are only seen
+  on a chart. The profile also assumes a bar's volume is spread evenly over its range, which is
+  the usual approximation and still one.
 
 ## Verifying a change
 
 Run `python3 tools/replay-swing-plan.py` after touching `planText`. It unescapes the Pine string
 literal, re-implements the token loop, and checks every ticker's prices, star counts, notes and
-if-then calls against what was entered, in order and to the cent. It also checks the retired
-`^TSLA` plan's archive.
+if-then calls against what was entered, in order and to the cent. It also checks both TSLA
+archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and the video's
+344.3 removed 11 Dec. It reads both paste
+boxes, checks the second box's levels and comments against the candles in
+`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
 
-The static checks are shared with Scalp Levels and live in its folder. Give them this script's
-path:
+The static checks live in `tools/`; run them from this folder:
 
-    python3 ../scalp-levels/tools/check-pine.py pine/swing-levels.pine
-    python3 ../scalp-levels/tools/preflight-pine.py pine/swing-levels.pine
+    python3 tools/check-pine.py pine/swing-levels.pine
+    python3 tools/preflight-pine.py pine/swing-levels.pine
 
 `check-pine.py` covers the mistakes this project has actually made, each one a wasted round trip
 to the TradingView editor: unknown escapes, continuation lines indented on the 4-grid, unbalanced
-brackets, a non-const `table.new` position, a `table.cell` past the row count, and
-`for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
+brackets, a non-const `table.new` position, a `table.cell` past the row count, a Pine keyword
+used as a name (`int by = na` was refused with CE10150), and `for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
 walks out through the enclosing scopes, since the guard is usually at the top of the function
 rather than on the line above. `preflight-pine.py` finds undefined names and names used before
 they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
