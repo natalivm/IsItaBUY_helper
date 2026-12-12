@@ -306,15 +306,17 @@ print("    bias: " + bias)
 # A level silently given a rating here would be an invented one, which is the same class of
 # failure as dropping a price.
 # On 12 Dec the 6 Dec calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt)
-# and the 12 Dec weekly's four levels, four calls and bias went into the second box. The nine
-# 6 Dec levels stay, and 428.40 and 398.01 are not entered twice.
+# and the 12 Dec weekly's four levels, four calls and bias went into the second box. 428.40 and
+# 398.01 are not entered twice. Three of the nine 6 Dec levels, 451.13, 448.98 and 350.55, were
+# retired the same day as last week's readings of 453.14, 450.58 and 350.60
+# (docs/market_leaders_levels_retired_dec12.txt, checked further down).
 print("\nMSFT: level block")
 mups, mdns, msr, mrules, mbias = parse(BOXES, "MSFT")
 for v, st, tag in msr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MSFT_WANT = [536.96, 495.90, 451.13, 448.98, 428.40, 398.01, 350.55, 349.67, 344.79] + [477.83, 453.14, 450.58, 350.60]
-check("13 levels parsed, 9 from 6 Dec and 4 from 12 Dec", len(msr) == 13)
-check("all 13 prices present, each box in the order published",
+MSFT_WANT = [536.96, 495.90, 428.40, 398.01, 349.67, 344.79] + [477.83, 453.14, 450.58, 350.60]
+check("10 levels parsed, 6 from 6 Dec and 4 from 12 Dec", len(msr) == 10)
+check("all 10 prices present, each box in the order published",
       [v for v, _, _ in msr] == MSFT_WANT)
 check("no price entered twice", len(set(MSFT_WANT)) == len(MSFT_WANT))
 check("every price has 2 decimals preserved",
@@ -338,7 +340,7 @@ check("bias captured, the 12 Dec one", mbias.startswith("Broke meaningful suppor
 print("    bias: " + mbias)
 
 # --- the trigger dedupe, replayed from the Pine helpers ---
-# isFirstTrig / trigTargets exist because MSFT's 448.98 carries three calls on three horizons.
+# isFirstTrig / trigTargets exist because MSFT's 448.98 carried three calls on three horizons.
 # Drawn naively that is three arrows stacked on one price; the helpers draw one and list the
 # targets. What must hold is that the collapse loses nothing -- every target still named.
 def first_trig(rules, i):
@@ -430,9 +432,10 @@ print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(BOXES, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-MU_WANT = [1255.00, 996.38, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88]
-check("12 levels parsed, 9 from 6 Dec and 3 from 12 Dec", len(usr) == 12)
-check("all 12 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
+# 996.38 was retired on 12 Dec as last week's reading of 992.50.
+MU_WANT = [1255.00, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88]
+check("11 levels parsed, 8 from 6 Dec and 3 from 12 Dec", len(usr) == 11)
+check("all 11 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
@@ -457,21 +460,22 @@ check("the MU rule draws as 1 trigger", len(udrawn) == 1)
 
 # --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
 # The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.
-# It gives the descending channel top twice, as 139.83 and then 149.83: both are entered as said.
+# It gives the descending channel top twice, as 139.83 and then 149.83: both were entered as said.
+# 139.83 was retired on 12 Dec as last week's reading of 137.34; 149.83 stays, its note unchanged.
 # The H/L/delta box at the top left of the chart is the tool's readout for the last bar: not levels.
 # Checked against public/bars/: 141.87 is the week of 23 Nov high, 185.00 the week of 15 Jun close.
 print("\nSPCX: level block")
 xups, xdns, xsr, xrules, xbias = parse(BOXES, "SPCX")
 for v, st, tag in xsr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 139.83, 104.83, 98.11] + [151.54, 137.34]
-check("11 levels parsed, 9 from 6 Dec and 2 from 12 Dec", len(xsr) == 11)
-check("all 11 prices present, each block highest first", [v for v, _, _ in xsr] == SPCX_WANT)
+SPCX_WANT = [225.64, 185.00, 180.97, 165.15, 149.83, 141.87, 104.83, 98.11] + [151.54, 137.34]
+check("10 levels parsed, 8 from 6 Dec and 2 from 12 Dec", len(xsr) == 10)
+check("all 10 prices present, each block highest first", [v for v, _, _ in xsr] == SPCX_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in xsr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in xsr))
 check("every level kept its label", all(tag for _, _, tag in xsr))
-check("both spoken channel tops are in, 149.83 noted as the second telling",
+check("149.83 is in, still noted as the second telling of the channel top",
       [v for v, _, tag in xsr if v == 149.83 and "139.83" in tag] == [149.83])
 check("the chart's data readout (137.68, 130.69, 132.01, 6.73) was not entered",
       all(x not in (137.68, 130.69, 132.01, 6.73) for v, _, _ in xsr for x in (v,))
@@ -533,10 +537,11 @@ def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collaps
 # its data for the last bar: neither is a level. 295.14 carries a call each way, and the call above
 # 335.55 names a zone in words.
 # On 12 Dec its calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt) and the
-# 12 Dec weekly's four levels, three calls and bias went into the second box. 252.95 is that week's
-# reading of the former channel top the first box has at 252.48: both stay. 207.05 is the Feb 2025
+# 12 Dec weekly's four levels, three calls and bias went into the second box. 332.57, 292.63 and
+# 252.95 are that week's readings of the lines the first box had at 335.55, 295.14 and 252.48, and
+# those three older readings were retired the same day. 207.05 is the Feb 2025
 # high in Yahoo's candles. The transcript's 360s for the week's price is the 260s (close 268.85).
-grules = ticker_section("GOOGL", [363.23, 335.55, 295.14, 252.48, 181.70] + [332.57, 292.63, 252.95, 207.05],
+grules = ticker_section("GOOGL", [363.23, 181.70] + [332.57, 292.63, 252.95, 207.05],
     [(292.63, True, 252.95), (292.63, False, 332.57), (252.95, True, "low-180s")],
     3, "The sell signal played out in Oct",
     absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355))
@@ -554,8 +559,10 @@ check("GOOGL: 292.63 draws once each way",
 # The second box adds the 10 Dec video's four and its call under the 200 DMA. Its "39.5" is read
 # as 239.5, the only reading near the price; 248 is his about-the-200-DMA, which Yahoo puts at 248.41.
 # On 12 Dec its calls and bias were retired and the 12 Dec weekly's seven levels, five calls and
-# bias went into the second box, after the video's. The transcript's "271 ten" is 271.10.
-arules = ticker_section("AMZN", [308.41, 307.04, 281.94, 274.48, 238.79, 211.84, 198.29] + [257.7, 252.3, 248, 239.5]
+# bias went into the second box, after the video's. The transcript's "271 ten" is 271.10. Five of
+# the 6 Dec levels, 308.41, 281.94, 238.79, 211.84 and 198.29, were retired the same day as last
+# week's readings of 309.10, 283.59, 239.45, 212.41 and 199.43.
+arules = ticker_section("AMZN", [307.04, 274.48] + [257.7, 252.3, 248, 239.5]
     + [309.10, 291.88, 283.59, 271.10, 239.45, 212.41, 199.43],
     [(246.8, True, 239.5), (271.10, False, 283.59), (271.10, False, 291.88), (291.88, False, 309.10),
      (239.45, True, 212.41), (239.45, True, 199.43), (239.45, False, 309.10)],
@@ -570,8 +577,10 @@ check("AMZN: 271.10 draws once and names both channel tops", trig_targets(arules
 # (363.93, 356.34, 358.41, -17.64) its data for the last bar. No TSM candle file is here to check against.
 # On 12 Dec its calls and bias were retired and the 12 Dec weekly's four levels, three calls and
 # bias went into the second box. 385.46 is already in the first box and is not entered twice. The
-# transcript's 8482, 8546 and 29148 are 384.82, 385.46 and 291.48.
-trules = ticker_section("TSM", [456.96, 385.46, 384.22, 318.48, 290.82, 191.44] + [453.57, 384.82, 291.48, 192.10],
+# transcript's 8482, 8546 and 29148 are 384.82, 385.46 and 291.48. Four of the 6 Dec levels, 456.96,
+# 384.22, 290.82 and 191.44, were retired the same day as last week's readings of 453.57, 384.82,
+# 291.48 and 192.10.
+trules = ticker_section("TSM", [385.46, 318.48] + [453.57, 384.82, 291.48, 192.10],
     [(384.82, True, 291.48), (291.48, True, 192.10), (385.46, False, 453.57)],
     3, "Meaningful sell signal a month ago",
     absent=(384.24, 363.93, 356.34, 358.41, 17.64, 8482, 8546, 29148))
@@ -585,8 +594,9 @@ check("TSM: none of the retired 6 Dec calls is left", all(tp != 384.22 for tp, _
 # On 12 Dec its calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt), with the
 # comment on the 127.94 slip that went with them, and the 12 Dec weekly's three levels, seven calls and
 # bias went into the second box. 146.89 and 109.13 are the same channel lines as 147.94 and 109.02 a
-# week on: both readings stay. 143.49 is the close of the week of 16 Nov.
-prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 126.23, 109.02, 66.12, 63.40]
+# week on, and those two older readings were retired the same day. 143.49 is the close of the week
+# of 16 Nov.
+prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 128.87, 126.23, 66.12, 63.40]
     + [146.89, 143.49, 109.13],
     [(146.89, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (167.13, True, 146.89),
      (167.13, True, 143.49), (143.49, True, "upper-120s"), (143.49, True, 109.13)],
@@ -606,7 +616,7 @@ check("PLTR: each horizontal is the week's high or low the charts say it is",
       (_bar("2026-10-05", "h"), _bar("2025-11-03", "h"), _bar("2026-10-12", "l"), _bar("2026-11-16", "h"),
        _bar("2026-06-22", "h"), _bar("2026-02-09", "l"), _bar("2025-04-07", "l"), _bar("2025-01-13", "l"))
       == (209.58, 207.52, 184.45, 167.13, 128.87, 126.23, 66.12, 63.40))
-check("PLTR: closed below 147.94 three weeks ago and back above it the week after",
+check("PLTR: closed below 147.94, now retired, three weeks ago and back above it the week after",
       _bar("2026-11-16", "c") < 147.94 < _bar("2026-11-23", "c"))
 check("PLTR: 143.49, the low settlement price, is the close of the week of 16 Nov", _bar("2026-11-16", "c") == 143.49)
 
@@ -616,7 +626,10 @@ check("PLTR: 143.49, the low settlement price, is the close of the week of 16 No
 # ("5818") and on neither chart. The top-left box (60.19, 57.68, 58.51, -4.55) is the tool's last bar.
 # On 12 Dec its calls and bias were retired and the 12 Dec weekly's four levels, five calls and bias
 # went into the second box. Its 4176, 5128, 6012 and "8 84475" are 41.76, 51.28, 60.12 and 84.75.
-irules = ticker_section("INTC", [139.57, 104.37, 84.75, 71.69, 60.90, 58.18, 41.76] + [102.21, 60.12, 56.94, 51.28],
+# Three of the 6 Dec levels, 104.37, 60.90 and 58.18, were retired the same day as last week's
+# readings of 102.21, 60.12 and 56.94. The candle checks on 60.90 and 58.18 below stay, since the
+# first box's comment still tells that story.
+irules = ticker_section("INTC", [139.57, 84.75, 71.69, 41.76] + [102.21, 60.12, 56.94, 51.28],
     [(56.94, True, 51.28), (56.94, True, 41.76), (51.28, True, 41.76), (60.12, False, 84.75), (60.12, False, 102.21)],
     3, "A very quiet stock now",
     absent=(84.78, 60.19, 57.68, 58.51, 4.55, 1690, 847838, 10437, 4176, 5818, 5128, 6012, 84475),
@@ -752,8 +765,10 @@ check("AVGO: the archived 289.96 is the low of the week of 30 Mar and 251.88 the
 # 382.61, 1.0541; 304.92) are the tool's channel readouts and the top-left box (466.00, 441.35, 451.14,
 # -39.29) its last bar. 267.07 is printed; the candles have that week's high a cent higher, at 267.08.
 # The 6 Dec call above 382.61 for 514.29 was retired with the rest on 12 Dec and put back in the
-# first box the same day at the user's request, exactly as it stood.
-mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07] + [630.67, 519.56, 387.88],
+# first box the same day at the user's request, exactly as it stood. 633.46 was retired on 12 Dec
+# as last week's reading of 630.67. 382.61 and 514.29 pair with 387.88 and 519.56 the same way and
+# stay, because the restored call stands on them.
+mdrules = ticker_section("AMD", [606.00, 514.29, 382.61, 267.07] + [630.67, 519.56, 387.88],
     [(382.61, False, 514.29), (387.88, True, 267.07), (519.56, False, 606.00), (519.56, False, 630.67)],
     3, "Upward trend framework through Q1",
     absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346, 51956, 3878),
@@ -955,6 +970,52 @@ if ARCH7.exists():
     check("they parse back into the calls each ticker had", _a7_n == {"MSFT": 4, "META": 4, "MU": 4, "SPCX": 4,
           "GOOGL": 4, "AMZN": 3, "TSM": 3, "PLTR": 7, "INTC": 3, "AMD": 4})
     check("the first box says where they went", "docs/market_leaders_calls_retired_dec12.txt" in plan1.replace("\n ", " "))
+
+# --- 23 of the 6 Dec Market Leaders levels, retired 12 Dec ---
+# Each was last week's reading of a sloped line or a zone the 12 Dec weekly read again, so the
+# chart drew one line twice a few cents or dollars apart. The user said to retire the older
+# reading. Archive first, then remove: every line must be in the archive exactly as it stood,
+# gone from both boxes, and the 12 Dec reading that took its place must be in the second box.
+ARCH8 = DOCS / 'market_leaders_levels_retired_dec12.txt'
+RETIRED_PAIRS = {
+    "MSFT": [(451.13, 453.14), (448.98, 450.58), (350.55, 350.60)],
+    "MU": [(996.38, 992.50)],
+    "SPCX": [(139.83, 137.34)],
+    "GOOGL": [(335.55, 332.57), (295.14, 292.63), (252.48, 252.95)],
+    "AMZN": [(308.41, 309.10), (281.94, 283.59), (238.79, 239.45), (211.84, 212.41), (198.29, 199.43)],
+    "TSM": [(456.96, 453.57), (384.22, 384.82), (290.82, 291.48), (191.44, 192.10)],
+    "PLTR": [(147.94, 146.89), (109.02, 109.13)],
+    "INTC": [(104.37, 102.21), (60.90, 60.12), (58.18, 56.94)],
+    "AMD": [(633.46, 630.67)],
+}
+print("\n23 of the 6 Dec Market Leaders levels, retired 12 Dec")
+check("the levels archive exists", ARCH8.exists())
+if ARCH8.exists():
+    _a8 = open(ARCH8, encoding='utf-8').read()
+    _a8_body = _a8[_a8.index("(MSFT. "):]
+    _a8_lv = {tk: parse(_a8_body, tk)[2] for tk in RETIRED_PAIRS}
+    _a8_lines = [l for l in _a8_body.split("\n") if l[:1].isdigit()]
+    check("23 lines archived across nine tickers, every one unrated and with its note",
+          len(_a8_lines) == 23 and sum(len(v) for v in _a8_lv.values()) == 23
+          and all(st == 0 and tag for v in _a8_lv.values() for _, st, tag in v))
+    check("each ticker's archived prices are the ones retired, in the order they stood",
+          all([v for v, _, _ in _a8_lv[tk]] == [o for o, _ in prs] for tk, prs in RETIRED_PAIRS.items()))
+    check("not one archived line is left in either box",
+          not [l for l in _a8_lines if l in plan.split("\n")]
+          and all(o not in [v for v, _, _ in parse(BOXES, tk)[2]] for tk, prs in RETIRED_PAIRS.items() for o, _ in prs))
+    check("the 12 Dec reading of each is a level in the second box",
+          all(n in [v for v, _, _ in parse(plan2, tk)[2]] for tk, prs in RETIRED_PAIRS.items() for _, n in prs))
+    check("no retired price is a trigger or a target of a call still in a box",
+          all(o not in (tp, tg) for tk, prs in RETIRED_PAIRS.items() for o, _ in prs
+              for tp, _, tg, _ in parse(BOXES, tk)[3]))
+    _a8_wide = max((abs(n - o) / o, tk, o, n) for tk, prs in RETIRED_PAIRS.items() for o, n in prs)
+    print("    widest pair: %s %.2f and %.2f, %.2f%% apart" % (_a8_wide[1], _a8_wide[2], _a8_wide[3], _a8_wide[0] * 100))
+    check("no pair is more than 2.5 percent apart, the widest INTC's 58.18 and 56.94",
+          _a8_wide[0] < 0.025 and _a8_wide[1:] == ("INTC", 58.18, 56.94))
+    _amd = [v for v, _, _ in parse(plan1, "AMD")[2]]
+    check("AMD's 382.61 and 514.29 stay, under the restored call, and the archive says so",
+          382.61 in _amd and 514.29 in _amd and "382.61 and 514.29" in _a8 and "NOT retired" in _a8)
+    check("the first box says where they went", "docs/market_leaders_levels_retired_dec12.txt" in plan1.replace("\n ", " "))
 
 # AVGO's plan comments are in the archive since 12 Dec; what they say is still checked there.
 _said = (plan2 + "\n" + _a6).replace("\n ", " ")
