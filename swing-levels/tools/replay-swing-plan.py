@@ -1036,8 +1036,97 @@ for bad in ("3-5x", "5-3w", "w", "0w", "2027-13-x1"):
 pine_w = re.search(r'winFrom\s*=\s*input\.time\(timestamp\("([^"]+)"\)', src)
 check("clocks start from 30 Nov 2026, the week these calls were made",
       bool(pine_w) and pine_w.group(1).startswith("30 Nov 2026"))
-check("a fire is clocked from the bar's close, not its open",
-      "int fc = na(time_close) ? time : time_close" in src and "rgFire.set(j, fc)" in src)
+check("a fire is clocked from the day's close, the same time on every chart",
+      "[close, close[1], close[2], a, a[1], time_close, time_close[1]]" in src
+      and "rgFire.set(j, t)" in src and src.count("rgFire.set(") == 1)
+
+# --- triggers fire on daily closes only (12 Dec, on request) ---
+# A 1h chart drew an arrow for an hour that closed through 344.31 on a day that closed back above
+# it. Every chart now reads the same daily closes: under 1D on the bar that ends the day (or the
+# bar after, for a half day), over 1D from the days inside each bar, and only on a closed bar.
+print("\ntriggers fire on daily closes")
+_fd = src[src.index("fireDay(float c, float p, float a, int t, int bx) =>"):src.index("// A target counts as reached once")]
+check("the cross is between two daily closes, never the chart's own",
+      "bool  cross = dn ? (c < tp and p >= tp) : (c > tp and p <= tp)" in _fd
+      and "close[1] >= tp" not in src and "close[1] <= tp" not in src)
+check("the daily closes come from the daily chart, and from its days on a weekly or monthly one",
+      'request.security(syminfo.tickerid, "1D", dPack(), lookahead = barmerge.lookahead_on)' in src
+      and 'request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close], ignore_invalid_timeframe = true)' in src)
+check("nothing fires on a bar still open, and a day is read once",
+      "if rgPx.size() > 0 and barstate.isconfirmed" in _fd and "time_close >= dT and (na(dDone) or dT > dDone)" in _fd
+      and "dT1 > dDone and bar_index > 0" in _fd and "(na(dDone) or tk > dDone)" in _fd)
+check("a day that ended between bars puts its arrow on its own last bar",
+      "fireDay(dC1, dC2, dA1, dT1, bar_index - 1)" in _fd)
+check("re-arming waits for a daily close hintRearm daily ATR away",
+      "math.abs(c - tp) > a * hintRearm" in _fd and "atrv * hintRearm" not in src)
+check("fireDay is the only place a trigger fires, called from three places",
+      src.count("fireDay(") == 4 and src.count("label.new(bx,") == 1)
+check("a target counts only on a bar after the day that fired it",
+      "if not na(ft) and time > ft and rgHit.get(i) == 0.0 and not na(tg)" in src)
+
+def day_fires(sym, tp, dn, since="2026-11-30", rearm=0.75):
+    """fireDay over the fixture's daily closes: a cross fires while armed, then a close rearm daily
+    ATR away arms it again. The dates on or after since."""
+    b = FB[sym]
+    at = _fc.atr14(b)
+    armed, out = True, []
+    for i in range(1, len(b['t'])):
+        q, c = b['c'][i-1], b['c'][i]
+        cross = (c < tp <= q) if dn else (c > tp >= q)
+        if armed and cross:
+            armed = False
+            if b['t'][i] >= since:
+                out.append(b['t'][i])
+        elif not armed and at[i] is not None and abs(c - tp) > at[i] * rearm:
+            armed = True
+    return out
+check("AVGO on daily closes: the ▲ 335 fires 1 Dec and 11 Dec, the ▼ 326 on 4 Dec",
+      day_fires("AVGO", 335, False) == ["2026-12-01", "2026-12-11"] and day_fires("AVGO", 326, True) == ["2026-12-04"])
+check("TSLA on daily closes: neither 362.45 nor 344.31 has fired, though 11 Dec traded under 344.31",
+      day_fires("TSLA", 362.45, False) == [] and day_fires("TSLA", 344.31, True) == []
+      and fbar("TSLA", "2026-12-11", "l") < 344.31 < fbar("TSLA", "2026-12-11", "c"))
+
+# --- a fib on a pasted line is named on its label, not drawn beside it (12 Dec, on request) ---
+print("\na fib on a pasted line")
+check("a fib within fibConf daily ATR of a pasted line or trigger goes on its label and draws nothing",
+      "float foldD = fibConf * (na(dAtrL) ? atrv : dAtrL)" in src
+      and 'qTxt.set(qi, qTxt.get(qi) + "  · Fib " + fNm.get(j))' in src
+      and src.count("pkPx.push(") == 4 and src.count("pkQ.push(qPx.size() - 1)") == 4)
+def fib_view(sym, pasted):
+    """The Pine's fib block on the daily chart at the last close: both ladders, a recent level within
+    fibConf ATR of a major one merged into it, the fibNear nearest either side, and each of those
+    folded into the nearest pasted price within fibConf daily ATR. Returns (drawn, folded)."""
+    b = FB[sym]
+    i = len(b['c']) - 1
+    atr = _fc.atr14(b)[i]
+    conf = _fc.CONF_ATR * atr
+    px = []
+    for s_, lg in ((0, _fc.major_leg(b, i)), (1, _fc.recent_leg(b, i))):
+        if lg is None:
+            continue
+        for r, v in _fc.ladder(lg[0], lg[2]):
+            hit = [k for k, (q, src_) in enumerate(px) if s_ == 1 and src_ == 1 and abs(q - v) <= conf]
+            if hit:
+                px[hit[0]] = (px[hit[0]][0], 3)
+            else:
+                px.append((v, s_ + 1))
+    c = b['c'][i]
+    up = sorted([v for v, _ in px if v > c])[:3]
+    dn = sorted([v for v, _ in px if v <= c], reverse=True)[:3]
+    drawn, folded = [], {}
+    for v in up + dn:
+        near = [q for q in pasted if abs(q - v) <= conf]
+        if near:
+            folded[round(v, 2)] = min(near, key=lambda q: abs(q - v))
+        else:
+            drawn.append(round(v, 2))
+    return drawn, folded
+_avd2, _avf2 = fib_view("AVGO", AVGO_PLAN)
+print("    AVGO daily: fibs drawn %s, named on pasted lines %s" % (_avd2, _avf2))
+check("AVGO daily: four of the six nearest fibs land on the plan's lines, 370, 392, 335 and 326",
+      _avf2 == {368.29: 370, 392.48: 392, 333.84: 335, 324.49: 326})
+check("AVGO daily: so only the 353.22 high of the leg and the recent 0.5, 315.61, draw as fibs",
+      _avd2 == [353.22, 315.61])
 
 # --- ticks for the minor list levels ---
 # The draw loop in the Pine, mirrored: a list level that is also a trigger draws as the trigger; a

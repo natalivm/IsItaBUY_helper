@@ -35,7 +35,12 @@
 //     below is the breakdown point. A swing is a turn of 3 ATR (recent) or 5 ATR (major) and never
 //     moves once confirmed, so a ladder holds still until price makes a new swing (11 Dec). The
 //     chart's own, never merged into a pasted list, and kept apart from the trendlines: they have
-//     their own switch and draw whatever the trendline settings say.
+//     their own switch and draw whatever the trendline settings say. A fib on a pasted line is
+//     named on that line's label instead of drawn beside it (12 Dec).
+//
+// A trigger fires only on a daily close through it, on every chart, the arrow on the bar that
+// ends the day (12 Dec): an hour that closes through a trigger on a day that closes back fires
+// nothing.
 //
 // Pasted levels, triggers and Fibonacci lines share one colour rule (11 Dec): under the close is
 // the bear case, red, where a breakdown runs; at or above it is the bull case, green, what a bounce
@@ -92,7 +97,7 @@ supCol  = input.color(#26a69a, "Support", group = GRP_TL, inline = "tc")
 showFib   = input.bool(true, "Draw Fibonacci levels", group = GRP_FB, tooltip = "Two ladders from this chart's own swings, each drawn from a swing low up to the swing high that followed it: 0 at the high, 1 at the low, the retracements 0.236 to 0.786 between them and the extensions 1.236 to 2 below the low. That is how the trading video of 10 Dec 2026 draws them, and tools/fib-check.py replays it on that day's candles.\n\nWhen a ladder moves: on two events only, both judged on a closed bar. Price confirms a new swing low by rallying the set number of ATR off it, which starts a new ladder from that low. Or the leg up from the last swing low is still rising and makes a new high, which lifts the 0 and the levels with it. Nothing else moves it: not the bars going by, not price breaking under the 1 (the extensions are where that break is aimed), not the top being confirmed. Between those events the levels stay put to the cent, and on a bar still trading they show the last close's ladder.\n\nThe nearest level above the close that price has just closed below is the breakdown point: bearish below it, and it should hold as resistance. The nearest level below is the follow-through. Turning bullish takes recapturing the lost levels in order.\n\nThese are computed, so they draw beside a pasted list, dotted and tagged Fib, and are never merged into it. They draw on every chart, in the plan or not, whatever the trendline settings say: this switch is the one that turns them off. They take the pasted levels' colours, set under Level colours in the plan group. The defaults are for the daily chart.")
 fibRev    = input.float(3.0, "Recent swing: a turn of at least × ATR", minval = 0.5, step = 0.5, group = GRP_FB, tooltip = "A high counts as a swing high once price has come down this many ATR from it, and a low as a swing low once price has gone this many ATR up from it, the ATR being the one on the bar that does it. The recent ladder runs from the last swing low to the high after it.\n\n3 on the daily chart rebuilds his QQQ, TSLA and NVDA ladders of 10 Dec, all from the 20 Nov low, and so do 2.5 and 3.5. A fixed percentage cannot: SPY's swing needs 5% and NVDA's 15%, which is why the turn is measured in ATR.")
 fibMajRev = input.float(5.0, "Major swing: a turn of at least × ATR", minval = 1, step = 0.5, group = GRP_FB, tooltip = "The same rule with a bigger turn, for the ladder of the larger move. 5 on the daily chart runs TSLA's from the 29 Jul low to the 3 Dec high, whose 0.618 is the 348.23 his Wicked Stocks note calls the 5/8 Fibonacci, and 5.5 gives the same ladders on every chart checked.\n\nHis large SPY ladder, from the 29 Jul low to the 6 Oct high, is not one swing at any size: the dip into 29 Jul was smaller than one in the middle of the leg up. It is in the paste box instead.")
-fibConf   = input.float(0.10, "Confluence: two levels within × ATR", minval = 0, step = 0.05, group = GRP_FB, tooltip = "Where a level of one ladder sits this close to a level of the other, they draw as one line named for both. That is where he puts his weight: SPY's 702.38 against 702.72 and 708.87 against 708.95.")
+fibConf   = input.float(0.10, "Confluence: two levels within × ATR", minval = 0, step = 0.05, group = GRP_FB, tooltip = "Where a level of one ladder sits this close to a level of the other, they draw as one line named for both. That is where he puts his weight: SPY's 702.38 against 702.72 and 708.87 against 708.95.\n\nThe same distance, in the daily ATR so every chart agrees, folds a Fibonacci level into a pasted level or trigger beside it: the pasted line draws, its label names the fib, and the fib draws no line of its own. Two lines a point or two apart said one thing twice.")
 fibNear   = input.int(3, "Levels either side of price", minval = 1, maxval = 13, group = GRP_FB, tooltip = "Only the nearest levels above and below the close are drawn. Two full ladders are 26 lines.")
 fibRecent = input.int(10, "Lost within this many bars is a breakdown", minval = 1, maxval = 100, group = GRP_FB, tooltip = "The nearest level above the close is called the breakdown point when price closed at or above it within this many bars. Lost longer ago than that it is just resistance.")
 
@@ -107,11 +112,11 @@ srMinStars = input.int(0, "Draw list levels of at least this many stars", minval
 srFullStars = input.int(2, "Full-width lines from this many stars", minval = 1, maxval = 6, group = GRP_PL, tooltip = "A list level rated below this draws as a short tick beside its label at the right edge instead of a line across the chart. The label, its price and its note are unchanged and stay where they are. On the TSLA list, 2 keeps full lines for the two **** multi-week containments and the *** weekly containment, and turns the single-star minors into ticks.\n\nLevels marked with a dash, because their source gave no rating, keep full lines: no grade was given, so none is assumed. Triggers always draw full width.\n\n1 draws every list level as a full line, as before.")
 onlyPlan  = input.bool(true, "Only draw on tickers in the plan", group = GRP_PL, tooltip = "On a chart whose ticker has no block in the Swing plan box, draw no pivot tags or computed levels, and say on the dashboard that the chart is not covered. Its trendlines still draw while Trendlines on every chart is on, and its Fibonacci levels while Draw Fibonacci levels is. Add a TICKER: block to the box to cover it.\n\nOff, every chart gets the whole computed swing structure, the way this script behaved before 6 Dec.")
 
-showHint  = input.bool(true, "Mark a close through a trigger", group = GRP_HT, tooltip = "A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar that closes through one.\n\nThe arrow is drawn on the bar that did it, so on history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report's own sentence, placed where its condition came true.")
+showHint  = input.bool(true, "Mark a close through a trigger", group = GRP_HT, tooltip = "A report usually reads as if-then: close below this and expect that by Wednesday. Each of those is a trigger, and this puts an arrow with its consequence on the bar where a daily close went through one.\n\nOnly a day's close fires a trigger, on every chart. On a 1h or 5m chart the arrow waits for the last bar of the day and goes on it, so an hour that closes through a trigger and a day that closes back above it draws nothing. On a weekly or monthly chart it goes on the bar holding that day. On history it marks where the call would have fired. It is not a prediction and it is not an entry -- it is the report's own sentence, placed where its condition came true.")
 showTrig  = input.bool(true, "Draw the trigger levels", group = GRP_HT, tooltip = "Triggers draw dashed and heavier than the rest, with their consequence on the label. Where a trigger sits at exactly the same price as a level in a pasted list, only the trigger is drawn -- it carries strictly more information, and two lines at one price is just a thicker line.")
 showWin   = input.bool(true, "Draw the time windows", group = GRP_HT, tooltip = "A call often says when it should play out: within two to three weeks, by the end of January. Tag it in the plan after the target, @2-3w for weeks, @1-2d for days, @2-3m for months, @1w for within a week, or @2027-01-31 for a date.\n\nOnce its trigger fires, a shaded box goes on the target price across that window. It turns green when price reaches the target and gray if the window ends first. The label at the target's price says it too, target (3-5 wk), then target hit or target missed. The window also shows beside the target on the trigger labels and the dashboard.")
 winFrom   = input.time(timestamp("30 Nov 2026 00:00 -0500"), "Start the clocks from", group = GRP_HT, tooltip = "A window opens only for a trigger that fires on or after this date, which is the week the calls in the plan were made. A close through the same price before then happened before anybody made the call, so it starts no clock and draws no box. Its arrow still shows.\n\nMove this forward when the plan is replaced with a new week of calls.")
-hintRearm = input.float(0.75, "Re-arm a trigger after price moves away by × ATR", minval = 0, step = 0.25, group = GRP_HT, tooltip = "Each trigger fires once, then stays quiet until price has moved this far from it. Without this, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels' rejection warnings.")
+hintRearm = input.float(0.75, "Re-arm a trigger after a daily close this far away, × daily ATR", minval = 0, step = 0.25, group = GRP_HT, tooltip = "Each trigger fires once, then stays quiet until a daily close has moved this far from it, in the daily ATR, so every chart re-arms on the same day. Without this, closes either side of 404.11 day after day print an arrow each and the useful one is lost among them.\n\nSame idea as the re-arm on Scalp Levels' rejection warnings.")
 trigCol   = input.color(#ffb300, "Open windows, bias, last signal", group = GRP_HT, tooltip = "Trigger lines take the level colours since 11 Dec, red under the close and green at or above it. This colour is for a time window still open, and for the bias and last-signal rows of the dashboard.")
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB, tooltip = "Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.")
@@ -380,6 +385,7 @@ fibDate(int t) =>
 var string fibTxt = ""
 var string fibTip = ""
 var int    fibDrawn = 0
+var int    fibOn    = 0     // Fibonacci levels named on a pasted line instead of drawn
 
 // ───────────── Pasted swing plan ─────────────
 parseSide(string s) =>
@@ -663,48 +669,105 @@ isTrigger(float v) =>
                 f := true
     f
 
-// A trigger fires on the bar that closes through it, then goes quiet until price has moved away
-// again. Evaluated on every bar, so history shows where each call would have fired. The fire is
-// tracked whether or not the arrow is shown, because the time windows and the dashboard read it.
-if rgPx.size() > 0 and not na(atrv)
-    for i = 0 to rgPx.size() - 1
-        float tp    = rgPx.get(i)
-        bool  dn    = rgDown.get(i)
-        bool  armed = rgArm.get(i) == 1.0
-        bool  cross = dn ? (close < tp and close[1] >= tp) : (close > tp and close[1] <= tp)
-        if armed and cross and isFirstTrig(i)
-            rgArm.set(i, 0.0)
-            // Every call hanging off this trigger starts its clock at this bar's close: a weekly
-            // close is Friday, and counting from Monday's open would start the window four days early.
-            // A fire before winFrom predates the call, so it starts nothing.
-            int fc = na(time_close) ? time : time_close
-            if fc >= winFrom
-                for j = 0 to rgPx.size() - 1
-                    if rgPx.get(j) == tp and rgDown.get(j) == dn
-                        rgFire.set(j, fc)
-                        rgHit.set(j, 0.0)
-            string arrow = dn ? "▼ " : "▲ "
-            string txt   = arrow + str.tostring(tp, format.mintick) + "  →  " + trigTargets(tp, dn)
-            lastSig  := txt
-            lastSigB := bar_index
-            // Only the arrow goes on the chart, against the candle the way a plotshape sits; the
-            // trigger, its targets and each call's own sentence are on hover. On a fast chart price
-            // crosses a weekly trigger again and again, and any text on the bar ran each marker
-            // into the next until none could be read. The dashboard's last-signal row keeps the text.
-            if showHint
-                label.new(bar_index, dn ? low : high, dn ? "▼" : "▲",
-                     yloc      = dn ? yloc.belowbar : yloc.abovebar,
-                     style     = dn ? label.style_label_up : label.style_label_down,
-                     color     = NO_BG,
-                     textcolor = dn ? resCol : supCol,
-                     size      = txtSize(labSize),
-                     tooltip   = txt + "\n\n" + trigNotes(tp, dn))
-        else if not armed and math.abs(close - tp) > atrv * hintRearm
-            rgArm.set(i, 1.0)
-    // A target counts as reached once a bar after its trigger fired trades through it.
+// A trigger fires on a daily close through it, on every chart (12 Dec, on request): a call says
+// close below 344.31 and means the day's close. Fired on the chart's own bars, a 1h chart drew an
+// arrow for an hour that closed under 344.31 on a day that closed above it. So every chart reads
+// the same stream of daily closes and fires on the same days. A chart under 1D reads them on the
+// bar that ends the day, or on the bar after it where the day ended between bars, a half day or a
+// gap, and the arrow goes on the day's last bar either way. A chart over 1D reads the days inside
+// each of its bars and puts the arrow on the bar holding the day. After a fire a trigger goes
+// quiet until a daily close has moved hintRearm daily ATR away. The fire is tracked whether or not
+// the arrow is shown, because the time windows and the dashboard read it.
+//
+// lookahead_on hands the day still in progress to every bar of it. Only the bar that ends the day
+// reads that day's own values; every other read is of days already closed, so nothing here sees
+// a price before it happened, on history or live.
+dPack() =>
+    float a = ta.atr(14)
+    [close, close[1], close[2], a, a[1], time_close, time_close[1]]
+[dC, dC1, dC2, dA, dA1, dT, dT1] = request.security(syminfo.tickerid, "1D", dPack(), lookahead = barmerge.lookahead_on)
+[lC, lA, lT] = request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close], ignore_invalid_timeframe = true)
+bool dHigher = timeframe.in_seconds(timeframe.period) > timeframe.in_seconds("1D")
+var int   dDone  = na     // the close time of the last day read
+var float dPrevC = na     // over 1D: the close of that day
+
+// One daily close c, after the close p before it, on a day of ATR a that closed at time t. Fires
+// the triggers it crosses, re-arms those it has left far enough behind, and puts each arrow on
+// chart bar bx. Returns what the last fire said, "" for none.
+fireDay(float c, float p, float a, int t, int bx) =>
+    string sig = ""
+    if rgPx.size() > 0
+        for i = 0 to rgPx.size() - 1
+            float tp    = rgPx.get(i)
+            bool  dn    = rgDown.get(i)
+            bool  armed = rgArm.get(i) == 1.0
+            bool  cross = dn ? (c < tp and p >= tp) : (c > tp and p <= tp)
+            if armed and cross and isFirstTrig(i)
+                rgArm.set(i, 0.0)
+                // Every call hanging off this trigger starts its clock at the day's close. A fire
+                // before winFrom predates the call, so it starts nothing.
+                if t >= winFrom
+                    for j = 0 to rgPx.size() - 1
+                        if rgPx.get(j) == tp and rgDown.get(j) == dn
+                            rgFire.set(j, t)
+                            rgHit.set(j, 0.0)
+                string txt = (dn ? "▼ " : "▲ ") + str.tostring(tp, format.mintick) + "  →  " + trigTargets(tp, dn)
+                sig := txt
+                // Only the arrow goes on the chart, against the candle the way a plotshape sits; the
+                // trigger, its targets and each call's own sentence are on hover. Any text on the bar
+                // ran each marker into the next until none could be read. The dashboard's last-signal
+                // row keeps the text.
+                if showHint
+                    label.new(bx, c, dn ? "▼" : "▲",
+                         yloc      = dn ? yloc.belowbar : yloc.abovebar,
+                         style     = dn ? label.style_label_up : label.style_label_down,
+                         color     = NO_BG,
+                         textcolor = dn ? resCol : supCol,
+                         size      = txtSize(labSize),
+                         tooltip   = txt + "\n\n" + trigNotes(tp, dn))
+            else if not armed and not na(a) and math.abs(c - tp) > a * hintRearm
+                rgArm.set(i, 1.0)
+    sig
+
+if rgPx.size() > 0 and barstate.isconfirmed
+    if not dHigher
+        // The chart starts mid-history: days before its first bar are not read, so no arrow lands
+        // on a bar that is not that day's.
+        if na(dDone) and not na(dT1)
+            dDone := dT1
+        if not na(dT1) and not na(dC2) and dT1 > dDone and bar_index > 0
+            string s1 = fireDay(dC1, dC2, dA1, dT1, bar_index - 1)
+            dDone := dT1
+            if s1 != ""
+                lastSig  := s1
+                lastSigB := bar_index - 1
+        if not na(dT) and not na(dC1) and time_close >= dT and (na(dDone) or dT > dDone)
+            string s0 = fireDay(dC, dC1, dA, dT, bar_index)
+            dDone := dT
+            if s0 != ""
+                lastSig  := s0
+                lastSigB := bar_index
+// Over 1D a bar still open holds the days of it already closed, and those are read as they close.
+if rgPx.size() > 0 and dHigher and not na(lC)
+    int nD = lC.size()
+    if nD > 0
+        for k = 0 to nD - 1
+            int  tk  = lT.get(k)
+            bool fin = barstate.isconfirmed or k < nD - 1 or (not na(tk) and tk <= timenow)
+            if fin and not na(tk) and (na(dDone) or tk > dDone)
+                if not na(dPrevC)
+                    string sk = fireDay(lC.get(k), dPrevC, lA.get(k), tk, bar_index)
+                    if sk != ""
+                        lastSig  := sk
+                        lastSigB := bar_index
+                dPrevC := lC.get(k)
+                dDone  := tk
+// A target counts as reached once a bar after the day its trigger fired trades through it.
+if rgPx.size() > 0
     for i = 0 to rgPx.size() - 1
         float tg = rgTgt.get(i)
-        if not na(rgFire.get(i)) and rgHit.get(i) == 0.0 and not na(tg)
+        int   ft = rgFire.get(i)
+        if not na(ft) and time > ft and rgHit.get(i) == 0.0 and not na(tg)
             if rgDown.get(i) ? low <= tg : high >= tg
                 rgHit.set(i, 1.0)
 
@@ -1063,6 +1126,10 @@ if barstate.islast
     // A level rated below srFullStars is a tick, not a line: a run of sixteen single-star minors
     // drawn across the chart buried the candles and the trendlines on TSLA's daily. The tick ends
     // where its label starts, so the price still reads off the right edge exactly as before.
+    // Every pasted line's price and the index of its label, so a Fibonacci level on top of one
+    // can be named on that label instead of drawing a second line beside it.
+    array<float> pkPx = array.new<float>()
+    array<int>   pkQ  = array.new<int>()
     if planOn and srPx.size() > 0
         for i = 0 to srPx.size() - 1
             if srSt.get(i) >= srMinStars and not (showTrig and isTrigger(srPx.get(i)))
@@ -1074,6 +1141,8 @@ if barstate.islast
                 addLine(minor ? xr - 8 : planX, v, xr, v, color.new(c, tr), w, line.style_solid)
                 string ww    = winWords(wPx, wTxt, wTold, v)
                 addTag(v, "  " + (ww == "" ? "" : ww + "  ") + srTag.get(i), c)
+                pkPx.push(v)
+                pkQ.push(qPx.size() - 1)
                 if minor
                     lvTicks += 1
                 else
@@ -1090,6 +1159,8 @@ if barstate.islast
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
                 addTag(tp, "  " + (ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn), tc)
+                pkPx.push(tp)
+                pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
 
     // A target with no row of its own to carry its window (not in the list, or filtered out of
@@ -1103,16 +1174,23 @@ if barstate.islast
         for v in planUp
             addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
             addTag(v, "  ▲", planCol)
+            pkPx.push(v)
+            pkQ.push(qPx.size() - 1)
             lvDrawn += 1
         for v in planDn
             addLine(planX, v, xr, v, planCol, 1, line.style_dashed)
             addTag(v, "  ▼", planCol)
+            pkPx.push(v)
+            pkQ.push(qPx.size() - 1)
             lvDrawn += 1
 
     // ── Fibonacci: two ladders from this chart's swings, the nearest levels either side ──
+    float dAtrL = dHigher ? (not na(lA) and lA.size() > 0 ? lA.last() : na) : dA
+    float foldD = fibConf * (na(dAtrL) ? atrv : dAtrL)
     fibTxt   := ""
     fibTip   := ""
     fibDrawn := 0
+    fibOn    := 0
     if showFib and not na(atrv) and atrv > 0
         bool rOk = not na(zrLo)
         bool mOk = not na(zmLo)
@@ -1187,9 +1265,23 @@ if barstate.islast
                     else
                         mark := key ? "support, a close below is follow-through ▼" : "next down"
                     color c = levCol(p)
-                    addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
-                    addTag(p, "  Fib " + fNm.get(j) + "  " + mark, c)
-                    fibDrawn += 1
+                    // On a pasted line, within fibConf daily ATR of it, the fib is named on that
+                    // line's label and draws nothing of its own (12 Dec, on request: AVGO's 355
+                    // trigger and the 353.22 fib under it read as two levels saying one thing).
+                    int on = -1
+                    if pkPx.size() > 0
+                        for m = 0 to pkPx.size() - 1
+                            float dm = math.abs(pkPx.get(m) - p)
+                            if dm <= foldD and (on < 0 or dm < math.abs(pkPx.get(on) - p))
+                                on := m
+                    if on >= 0
+                        int qi = pkQ.get(on)
+                        qTxt.set(qi, qTxt.get(qi) + "  · Fib " + fNm.get(j))
+                        fibOn += 1
+                    else
+                        addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
+                        addTag(p, "  Fib " + fNm.get(j) + "  " + mark, c)
+                        fibDrawn += 1
         string aTxt = up.size() > 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : "—"
         string bTxt = dn.size() > 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : "—"
         fibTxt := not (mOk or rOk) ? "no swing" : lostK > 0 ? "▼ lost " + aTxt + " " + str.tostring(lostK) + "b · next " + bTxt : bTxt + " – " + aTxt
@@ -1299,5 +1391,5 @@ if showDash and barstate.islast
         dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
         dRow(dash, 10, "channel", cTxt, color.white)
-        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
         fibRow(dash, 12)

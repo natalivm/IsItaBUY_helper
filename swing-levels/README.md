@@ -140,6 +140,13 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
+- **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
+  `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
+  the pasted line's label gets `· Fib major 0.618` added. AVGO's 355 trigger with the 353.22 fib a
+  point and a half under it read as two levels saying one thing. The daily ATR keeps the fold the
+  same on every chart. On AVGO's daily chart at the 11 Dec close four of the six nearest fibs land
+  on the plan's lines (368.29 on 370, 392.48 on 392, 333.84 on 335, 324.49 on 326) and only 353.22
+  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`.
 - **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
   ladder's low to the right edge, red under the close and green at or above it like every level
   (see the colours below); the tag says which ladder. The nearest
@@ -614,8 +621,8 @@ and becomes the arrow's tooltip, so the reasoning stays attached to the level in
 a separate document nobody opens mid-session.
 
 **On the chart**, triggers draw dashed and heavier than anything else, labelled with their
-consequence (`404.11 ▼ → 388.02`). When a bar closes through one, an arrow goes on *that bar*
-with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
+consequence (`404.11 ▼ → 388.02`). When a **day** closes through one, an arrow goes on the bar
+that ends that day, with what it means on hover. The marker is **only the arrow**, sitting against the candle the way a
 `plotshape` does; hover it for `▼ 139.83 → 104.83 / 98.11` and each call's own sentence under that.
 On a 15m chart price crosses a weekly trigger again and again, and any text on the bar — first one
 line, then a stack — ran each marker into the next until none could be read. The dashboard's
@@ -639,13 +646,34 @@ call would lose it. Either is worse than a label in words. A word target must co
 stray word after `=>` is still rejected rather than taken for a target. The zone draws no line of
 its own and never fires anything: only the trigger price does.
 
-Each trigger fires once and then stays quiet until price has moved `Re-arm after × ATR` away.
-Without that, price oscillating around 404.11 on a 5m chart prints an arrow every few bars and
-buries the one that mattered. Same idea as the re-arm on Scalp Levels' rejection warnings.
+**Only a daily close fires a trigger, on every chart (12 Dec, on request).** A call says *close
+below 344.31* and means the day's close. Fired on the chart's own bars, a 1h chart drew an arrow
+for an hour that closed under 344.31 on a day, 11 Dec, that traded 343.60 and closed 349.17 above
+it. Now every chart reads the same daily closes, from the daily chart, and fires on the same days:
 
-**Triggers are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing ladder
-is noise on a 5m chart. The triggers are the day-trading layer — 404.11 and 388.02 are inside a
-single day's range — so they draw everywhere. Where a trigger sits at exactly the same price as a
+| chart | where the day's close is read | where the arrow goes |
+|---|---|---|
+| under 1D | the bar that ends the day, once it has closed | on that bar |
+| under 1D, the day ending between bars (a half day, a gap) | the first bar after it | back on the day's last bar |
+| 1D | the bar, once it has closed | on that bar |
+| over 1D | each day inside the bar, as it closes | on the bar holding the day |
+
+Nothing fires on a bar still open, so a live 5m chart shows no arrow until the last bar of the
+session closes, and a live daily bar none until the close. The time windows start at the day's
+close on every chart, so a window reads the same on the 1h and the weekly. On an intraday chart
+the day's close is the daily bar's as the last bar of the session closes; the official closing
+print can land a few cents from it, which only matters for a close within cents of a trigger.
+
+Each trigger fires once and then stays quiet until a daily close has moved `Re-arm after a daily
+close this far away` (default **0.75**) daily ATR away, so every chart re-arms on the same day too.
+Without that, closes either side of 404.11 day after day print an arrow each and bury the one that
+mattered. Same idea as the re-arm on Scalp Levels' rejection warnings. A target counts as reached
+on a bar after the day that fired it; on a weekly chart that is the next week's bar, so a target
+reached later in the week that fired shows a week late there.
+
+**Trigger lines are not timeframe-gated.** The pasted lists are, at 4h and up, because a swing
+ladder is noise on a 5m chart. A trigger is a price to watch on any chart — 404.11 and 388.02 are
+inside a single day's range — so the lines draw everywhere; only the arrows wait for the day. Where a trigger sits at exactly the same price as a
 level in a pasted list, only the trigger draws: it carries strictly more information, and two
 lines at one price is just a thicker line.
 
@@ -988,6 +1016,10 @@ also why `max_bars_back` is set to 500.
   intraday swing he would not draw.
 - **"No valid line" will happen often**, and more often on noisy charts or with the strict wick
   setting. That is the design.
+- **The daily close on an intraday chart is not compiled here.** The daily-close firing (12 Dec)
+  rests on `request.security` with `lookahead_on`, read only on the bar that ends the day, and
+  `request.security_lower_tf` over 1D. Both static checks pass and the replay mirrors the rule on
+  daily candles, but only TradingView runs it: the first look at a 1h chart is the real test.
 
 ## Verifying a change
 
