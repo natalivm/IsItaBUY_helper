@@ -8,196 +8,14 @@ tolerate.
 """
 import re, sys, pathlib
 
-PINE = pathlib.Path(__file__).resolve().parent.parent / 'pine'
-src = open(PINE / 'swing-levels.pine', encoding='utf-8').read()
-
-def read_box(name):
-    """A paste box's default as the source writes it and as the Pine string holds it. "planText"
-    cannot match "planText2": the 2 stands where the pattern wants a space or the =."""
-    m = re.search(r'%s\s*=\s*input\.text_area\("((?:[^"\\]|\\.)*)"' % name, src)
-    assert m, "could not find the %s default" % name
-    # Non-ASCII notes (arrows, dashes) are escaped first so unicode_escape reads them as characters,
-    # not as the UTF-8 bytes it would otherwise take for Latin-1.
-    return m.group(1), m.group(1).encode('latin-1', 'backslashreplace').decode('unicode_escape')
-
-# Two boxes since 11 Dec: the first was nearly at the 40,960-character limit of one Pine string.
-# The Pine reads them one after the other, a block ending where its box does, so parse() takes both.
-RAW1, plan1 = read_box("planText")
-RAW2, plan2 = read_box("planText2")
-BOXES = (plan1, plan2)
-plan = plan1 + "\n" + plan2          # for searching the text; parsing goes through BOXES
-
-DIGITS = set("0123456789")
-
-def parse_side(s):
-    out = []
-    for tok in s.split(","):
-        try:
-            out.append(float(tok.strip()))
-        except ValueError:
-            pass
-    return out
-
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-UNIT_MS = {"d": 86400000, "w": 604800000, "m": 2629800000}
-
-def num(x):
-    """str.tonumber, for the shapes a tag can hold: None where the Pine would get na."""
-    try:
-        return float(x)
-    except ValueError:
-        return None
-
-def parse_win(t):
-    """parseWin in the Pine: "2-3w" -> (lo ms, hi ms, None, "2–3 wk"), "1w" -> (0, hi, None, "≤1 wk"),
-    "2027-01-31" -> (None, None, (2027, 1, 31), "by 31 Jan"). Anything else is no window at all."""
-    L = len(t)
-    if L == 10 and t[4] == "-" and t[7] == "-":
-        y, m, d = num(t[0:4]), num(t[5:7]), num(t[8:10])
-        if None not in (y, m, d):
-            return None, None, (int(y), int(m), int(d)), "by %d %s" % (int(d), MONTHS[int(m) - 1])
-        return None, None, None, ""
-    if L >= 2:
-        u, body = t[-1], t[:-1]
-        un = {"d": " d", "w": " wk"}.get(u, " mo")
-        dp = body.find("-")
-        a = 0.0 if dp < 0 else num(body[:dp])
-        b = num(body if dp < 0 else body[dp+1:])
-        ms = UNIT_MS.get(u)
-        if ms and a is not None and b is not None and b > 0 and b >= a:
-            f = lambda v: ("%.1f" % v).rstrip("0").rstrip(".")
-            lab = ("≤" + f(b) if dp < 0 else f(a) + "–" + f(b)) + un
-            return int(a * ms), int(b * ms), None, lab
-    return None, None, None, ""
-
+# The parser and the daily rules live in tools/swing_plan.py since 12 Dec, so the morning brief
+# reads the plan with the same code these checks run.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import swing_plan as _swp
+from swing_plan import (PINE, src, read_box, RAW1, plan1, RAW2, plan2, BOXES, plan, DIGITS, parse_side,
+                        MONTHS, UNIT_MS, num, parse_win, roll_day, lv_at, Rules, Levels, parse,
+                        first_trig, plan_tickers)
 import datetime as _dt
-def roll_day(d):
-    """rollDay in the Pine: a reading dated on a Saturday or a Sunday holds from the Monday after."""
-    x = _dt.date.fromisoformat(d)
-    return x + _dt.timedelta(days={5: 2, 6: 1}.get(x.weekday(), 0))
-
-def lv_at(sr, i, day):
-    """lvAt in the Pine: what level i reads on a day. One reading is that price. Two are the line
-    through both, a seventh of a week's move for each day from the day the newer one holds on."""
-    v = sr[i][0]
-    if sr.was[i]:
-        w, wd = sr.was[i]
-        a2, a1 = roll_day(sr.froms[i]), roll_day(wd)
-        day = _dt.date.fromisoformat(day) if isinstance(day, str) else day
-        v += (v - w) * (day - a2).days / (a2 - a1).days
-    return v
-
-class Rules(list):
-    """The parsed calls, as (trigger, down, target, note), with each one's window alongside in
-    .wins so the tuples every check below unpacks keep their shape."""
-    def __init__(self):
-        super().__init__()
-        self.wins, self.tags, self.froms = [], [], []
-
-class Levels(list):
-    """The parsed levels, as (price, stars, note), with what a was line and the block's from line
-    say of each alongside: .was holds (older price, its date) or None, .froms the block's date."""
-    def __init__(self):
-        super().__init__()
-        self.was, self.froms = [], []
-
-def parse(text, ticker):
-    """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules.
-    text is one box or the tuple of boxes; a block never runs on from one box into the next."""
-    me = ticker.upper()
-    ups, dns, sr, rules = [], [], Levels(), Rules()
-    bias = ""
-    for box in ((text,) if isinstance(text, str) else text):
-        in_block = False
-        cur_from = None
-        lv_just = None
-        for ln in box.split("\n"):
-            handled = False
-            was_for, lv_just = lv_just, None
-            bare = ln.replace("^", "")
-            cp = bare.find(":")
-            if cp > 0:
-                tk = bare[:cp].replace(" ", "").upper()
-                body = bare[cp+1:]
-                handled = True
-                if any(c in DIGITS for c in body):
-                    in_block = False
-                    if tk == me:
-                        bs = body.replace(" ", "")
-                        bp = bs.find("|")
-                        ups += parse_side(bs if bp < 0 else bs[:bp])
-                        dns += parse_side("" if bp < 0 else bs[bp+1:])
-                else:
-                    in_block = (tk == me)
-                    cur_from = None
-            if not handled and in_block:
-                lead = ln.lstrip(" ")
-                f1 = lead[:1]
-                if lead.lower().startswith("bias "):
-                    bias = lead[5:]
-                elif lead.lower().startswith("from "):
-                    # parseDay in the Pine: a line that is nothing but the date
-                    fd = lead[5:].lstrip(" ")
-                    if re.fullmatch(r"\d{4}-\d\d-\d\d", fd):
-                        cur_from = fd
-                elif lead.lower().startswith("was "):
-                    # directly under a level of a dated block: its reading the time before
-                    wp = lead.split(" ")
-                    if len(wp) >= 3 and was_for is not None and sr.froms[was_for]:
-                        if re.fullmatch(r"[0-9.]*[0-9][0-9.]*", wp[1]) and re.fullmatch(r"\d{4}-\d\d-\d\d", wp[-1]):
-                            if roll_day(wp[-1]) < roll_day(sr.froms[was_for]):
-                                sr.was[was_for] = (float(wp[1]), wp[-1])
-                elif f1 in "<>":
-                    ap = lead.find("=>")
-                    if ap > 1:
-                        try:
-                            tp = float(lead[1:ap].replace(" ", ""))
-                        except ValueError:
-                            continue
-                        r2 = lead[ap+2:].lstrip(" ")
-                        sp2 = r2.find(" ")
-                        tt = r2 if sp2 < 0 else r2[:sp2]
-                        # isPrice in the Pine: only digits and points make a price. Anything else
-                        # holding a digit is a zone in words ("780s-810s"), kept as written.
-                        has = any(c in DIGITS for c in tt)
-                        if has and all(c in "0123456789." for c in tt):
-                            tg = float(tt)
-                        elif has:
-                            tg = tt
-                        else:
-                            continue
-                        rest, win, tag = "" if sp2 < 0 else r2[sp2+1:].lstrip(" "), parse_win(""), ""
-                        if rest.startswith("@"):
-                            sp3 = rest.find(" ")
-                            tag = rest[1:] if sp3 < 0 else rest[1:sp3]
-                            rest = "" if sp3 < 0 else rest[sp3+1:].lstrip(" ")
-                            win = parse_win(tag)
-                        rules.append((tp, f1 == "<", tg, rest))
-                        rules.wins.append(win)
-                        rules.tags.append(tag)
-                        rules.froms.append(cur_from)
-                else:
-                    sa, sb = ln.find("*"), ln.find("-")
-                    sp = sb if sa < 0 else (sa if sb < 0 else min(sa, sb))
-                    if sp > 0:
-                        try:
-                            v = float(ln[:sp].replace(" ", ""))
-                        except ValueError:
-                            continue
-                        k, L, stars = sp, len(ln), ""
-                        while k < L and ln[k] == "*":
-                            stars += "*"; k += 1
-                        st = len(stars)
-                        if st == 0:
-                            k += 1
-                        while k < L and ln[k] == " ":
-                            k += 1
-                        lab = ln[k:] if k < L else ""
-                        sr.append((v, st, lab))
-                        sr.was.append(None)
-                        sr.froms.append(cur_from)
-                        lv_just = len(sr) - 1
-    return ups, dns, sr, rules, bias
 
 
 ok = True
@@ -384,9 +202,6 @@ print("    bias: " + mbias)
 # isFirstTrig / trigTargets exist because MSFT's 448.98 carried three calls on three horizons.
 # Drawn naively that is three arrows stacked on one price; the helpers draw one and list the
 # targets. What must hold is that the collapse loses nothing -- every target still named.
-def first_trig(rules, i):
-    return not any(rules[j][0] == rules[i][0] and rules[j][1] == rules[i][1]
-                   for j in range(i))
 def trig_targets(rules, px, dn):
     """trigTargets in the Pine: every target at the trigger in plan order, with a time said once
     after the last of a run of targets that share it."""
@@ -1648,50 +1463,8 @@ _LD = _json.load(open(pathlib.Path(__file__).resolve().parent / "fixtures" / "le
 DB = dict(FB)
 DB.update(_LD)
 def run_calls(tk, extra=(), win_from="2026-11-30", rearm=0.75):
-    """fireDay in the Pine over tk's daily closes, plus any (day, close) in extra after them. One
-    dict per call: fire, the day its clock started or None; held, True where it started in force
-    and not on a cross; arrows, the days it crossed while armed; armed, how its trigger stands."""
-    _, _, _, rr, _ = parse(BOXES, tk)
-    b = DB[tk]
-    days = list(b['t']) + [d for d, _ in extra]
-    cl = list(b['c']) + [c for _, c in extra]
-    at = _fc.atr14(b)
-    at = at + [at[-1]] * len(extra)
-    n = len(rr)
-    arm, fire, held = [True] * n, [None] * n, [False] * n
-    new = [0 if f is None else 1 for f in rr.froms]
-    arrows = [[] for _ in range(n)]
-    same = lambda i, j: rr[j][0] == rr[i][0] and rr[j][1] == rr[i][1]
-    for k in range(1, len(days)):
-        t, c, p, a = days[k], cl[k], cl[k-1], at[k]
-        for i in range(n):
-            if new[i] > 0:
-                if t < rr.froms[i]:
-                    new[i] = 2
-                else:
-                    was, new[i] = new[i], 0
-                    if was == 2:
-                        tp, dn = rr[i][0], rr[i][1]
-                        h = (p < tp and c < tp) if dn else (p > tp and c > tp)
-                        for j in range(n):
-                            if same(i, j):
-                                arm[j] = not h
-                        if h and t >= win_from:
-                            fire[i], held[i] = t, True
-        for i in range(n):
-            tp, dn = rr[i][0], rr[i][1]
-            cross = (c < tp <= p) if dn else (c > tp >= p)
-            if arm[i] and cross and first_trig(rr, i):
-                arm[i] = False
-                arrows[i].append(t)
-                if t >= win_from:
-                    for j in range(n):
-                        if same(i, j) and (rr.froms[j] is None or t >= rr.froms[j]):
-                            fire[j], held[j] = t, False
-            elif not arm[i] and a is not None and abs(c - tp) > a * rearm:
-                arm[i] = True
-    return [dict(tp=rr[i][0], dn=rr[i][1], tg=rr[i][2], frm=rr.froms[i], fire=fire[i], held=held[i],
-                 arrows=[d for d in arrows[i] if d >= win_from], armed=arm[[j for j in range(n) if same(i, j)][0]]) for i in range(n)]
+    """swing_plan.run_calls, fireDay in the Pine, over tk's daily closes in the fixtures."""
+    return _swp.run_calls(parse(BOXES, tk)[3], DB[tk], extra, win_from, rearm)
 def call(tk, tp, dn, tg=None, extra=()):
     return [r for r in run_calls(tk, extra) if r['tp'] == tp and r['dn'] == dn and (tg is None or r['tg'] == tg)][0]
 
@@ -1884,25 +1657,8 @@ check("a trigger stays where the call put it: only levels that are not triggers 
 # below, and its own close says whether the level held.
 print("\nthe days each level was tested")
 def count_tests(tk, reach=0.10, win_from="2026-11-30"):
-    lv, b = _lv[tk], DB[tk]
-    at = _fc.atr14(b)
-    out = {}
-    for i in range(len(lv)):
-        st = dict(held=0, lost=0, last=None, ok=None, since=None)
-        frm = lv.froms[i] or win_from
-        for k in range(1, len(b['t'])):
-            t, c, p, h, l, a = b['t'][k], b['c'][k], b['c'][k-1], b['h'][k], b['l'][k], at[k]
-            if a is None or t < frm:
-                continue
-            st['since'] = st['since'] or t
-            v = lv_at(lv, i, t)
-            dn, up = p > v and l <= v + a * reach, p < v and h >= v - a * reach
-            if dn or up:
-                okk = c >= v if dn else c <= v
-                st['held' if okk else 'lost'] += 1
-                st['last'], st['ok'] = t, okk
-        out[lv[i][0]] = st
-    return out
+    """swing_plan.count_tests, testDay in the Pine, over tk's daily candles in the fixtures."""
+    return _swp.count_tests(_lv[tk], DB[tk], reach, win_from)
 _tt = {tk: count_tests(tk) for tk in TICKERS}
 for px in (428.14, 417.83, 350.13):
     print("    TSLA %.2f: held %d, closed through %d, last %s" % (px, _tt["TSLA"][px]['held'], _tt["TSLA"][px]['lost'], _tt["TSLA"][px]['last']))
@@ -1974,17 +1730,6 @@ check("no settings tooltip runs past 120 characters",
       all(len(t) <= 120 for t in re.findall(r'tooltip\s*=\s*"((?:[^"\\]|\\.)*)"\)$', src, re.M)))
 
 print("\ncoverage")
-def plan_tickers(text):
-    out = []
-    for ln in text.split("\n"):
-        bare = ln.replace("^", "")
-        cp = bare.find(":")
-        if cp > 0:
-            tk = bare[:cp].replace(" ", "").upper()
-            if 0 < len(tk) <= 12 and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._!" for c in tk) \
-                    and tk not in out:
-                out.append(tk)
-    return out
 tks = plan_tickers(plan)
 print("    plan covers: " + ", ".join(tks))
 # planTickers(planText, planText2) in the Pine reads the first box, then the second.
@@ -2012,6 +1757,67 @@ for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1), ("i
                 ("bool fbRows = not active and showFib", 1),
                 ("useAuto   = showLv and active and", 1), ("if not active", 1)):
     check("gate present: %s (x%d)" % (gate, n), src.count(gate) == n)
+
+# --- the morning brief (12 Dec, on request): what the last daily close did to the plan ---
+print("\nthe morning brief")
+_bspec = importlib.util.spec_from_file_location("morning_brief", pathlib.Path(__file__).resolve().parent / "morning-brief.py")
+_mb = importlib.util.module_from_spec(_bspec)
+_bspec.loader.exec_module(_mb)
+_bf = _mb.build(_mb.fixtures())
+def _sec(txt, title):
+    """The lines of one section of a brief."""
+    out, on = [], False
+    for ln in txt.split("\n"):
+        if ln.startswith("## "):
+            on = ln.startswith("## " + title)
+        elif on and ln.startswith("- "):
+            out.append(ln[2:])
+    return out
+check("the brief reads the plan with the code these checks run, and the script's own settings",
+      _mb.sp is _swp and _mb.script_defaults() == ("2026-11-30", 0.75))
+check("its candles are the fixtures' own, and its ATR is the Fibonacci check's",
+      _mb.fixtures() == DB and all(_swp.atr14(DB[tk]) == _fc.atr14(DB[tk]) for tk in DB))
+check("it is headed with the last finished session: the close of Fri 11 Dec 2026",
+      _bf.startswith("# Swing Levels brief: the close of Fri 11 Dec 2026\n"))
+check("fired on 11 Dec: TSLA's calls above 344.31, in force from that close, their block being dated that day",
+      [x[:36] for x in _sec(_bf, "Fired") if "in force from this close" in x]
+      == ["**TSLA** ▲ close above 344.31, in fo"] * 2
+      and all(r['fire'] == "2026-12-11" and r['held'] for r in run_calls("TSLA") if (r['tp'], r['dn']) == (344.31, False)))
+check("a cross before its call's day is said, and said to start no clock: META 679.60 and MU 752.30 on 11 Dec",
+      sorted(x.split(",")[0] for x in _sec(_bf, "Fired") if "starts no clock: the call is dated 12 Dec" in x)
+      == ["**META** ▲ close above 679.60", "**MU** ▲ close above 752.30"])
+check("in force: AMD's 382.61 for 514.29 since 7 Dec with its window, 14 to 21 Dec, as the replay has it",
+      "**AMD** ▲ 382.61 → 514.29 (1–2 wk, 14 Dec to 21 Dec). Since 7 Dec. Close 420.28, 94.01 to go (22.4%)" in _sec(_bf, "In force"))
+check("in force and the close back through the trigger is said: AKAM's 113.61 and QQQ's 632.68",
+      sorted(x[:8] for x in _sec(_bf, "In force") if "Close is back" in x) == ["**AKAM**", "**QQQ** "])
+_nx = _sec(_bf, "Start at the next close")
+check("eleven calls of 12 Dec start at Monday's close if it holds, the ones the replay finds in force on 14 Dec",
+      len(_nx) == 11 and all(any(x.startswith(w) for x in _nx) for w in
+          ("**INTC** ▼ 56.94 → 51.28 (3–5 d)", "**GOOGL** ▼ 292.63 → 252.95", "**TSM** ▼ 384.82", "**PLTR** ▲ 146.89", "**AVGO** ▼ 353.58"))
+      and not any("292.63" in x and "▲" in x for x in _nx))
+check("within reach is half a daily ATR unless asked, nearest first, and a quiet trigger is called quiet",
+      [x.split(" is ")[0] for x in _sec(_bf, "Within reach")][:2] == ["**QQQ** ▲ close above 640.85", "**AVGO** ▲ close above 353.58"]
+      and len(_sec(_bf, "Within reach")) == 8 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 20
+      and sum("Quiet since it last crossed" in x for x in _sec(_bf, "Within reach")) == 1)
+_b9, _b10 = _mb.build(_mb.fixtures(), asof="2026-12-09"), _mb.build(_mb.fixtures(), asof="2026-12-10")
+check("as of 9 Dec it reports SNDK's 88.22 reached that day, and the replay's own call agrees",
+      _sec(_b9, "Targets") == ["**SNDK** 88.22 reached: low 87.79. From ▼ close below 99.25, in force since 8 Dec"]
+      and call("SNDK", 99.25, True)['hit'] == "2026-12-09")
+check("as of 10 Dec it reports the fires of that close: SNDK 88.22, QQQ 632.68, IWM 265",
+      [x.split(",")[0] for x in _sec(_b10, "Fired") if "starts no clock" not in x]
+      == ["**SNDK** ▼ close below 88.22", "**QQQ** ▼ close below 632.68", "**IWM** ▼ close below 265.00"])
+_wk = dict(fire="2026-12-07", win=parse_win("1-2w"))
+_wd = dict(fire="2026-12-07", win=parse_win("3-5d"))
+_wb = dict(fire="2026-12-07", win=parse_win("2026-12-18"))
+check("a window is over on the first session that opens after it: 1–2 wk from 7 Dec on 22 Dec, 3–5 d on 14 Dec",
+      (_mb.over(_wk, "2026-12-21"), _mb.over(_wk, "2026-12-22")) == (False, True)
+      and (_mb.over(_wd, "2026-12-11"), _mb.over(_wd, "2026-12-14")) == (False, True)
+      and (_mb.over(_wb, "2026-12-18"), _mb.over(_wb, "2026-12-21")) == (False, True)
+      and _mb.window(dict(fire=None, win=parse_win("1w"))) is None)
+check("VIX, with levels and no calls, has nothing to report, and every other ticker is somewhere in the brief",
+      "Nothing to report: VIX." in _bf and all("**%s**" % tk in _bf for tk in TICKERS if tk != "VIX"))
+check("the brief only reads: it opens no file for writing and runs nothing",
+      not re.search(r"open\([^)]*['\"][wa]b?['\"]|subprocess|os\.system|\.write\((?!build)", open(_bspec.origin, encoding='utf-8').read().replace("sys.stdout.write(build", "")))
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

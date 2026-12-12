@@ -16,6 +16,8 @@ in source and is obviously wrong on a chart.
 |---|---|
 | `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
+| `tools/swing_plan.py` | the Pine's reading of the plan, mirrored once: the two boxes, the parser, and what the daily closes do to the calls and the levels. The replay checks it and the morning brief runs it |
+| `tools/morning-brief.py` | the morning brief: what the last daily close did to the plan, on fresh candles from Yahoo. It only reads |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
@@ -1350,6 +1352,51 @@ alert set, on whatever timeframe that chart was on when the alert was made. Noth
 trigger firing; that was idea 1 on the list and was not asked for. The two trendline alerts are
 as they were.
 
+## The morning brief, 12 Dec
+
+On request, `tools/morning-brief.py` says each trading morning what the last daily close did to
+the plan. It takes every ticker in the two paste boxes, reads a year of Yahoo's daily candles
+for each, leaves out a session still trading, and reports five things as of the last finished
+session:
+
+| section | what is in it |
+|---|---|
+| Fired at the close | calls whose trigger was crossed on that close, with the call's own note; calls that came into force on it; and a cross that started no clock because its call is dated later |
+| Targets reached or out of time | a target traded through that day, with the day's low or high; a window whose time ended that day without its target |
+| In force | every call whose clock is running and whose target is still ahead: trigger, target, window dates, how far the close is from the target, and whether the close has gone back through the trigger |
+| Start at the next close | calls of a block dated after the last candle whose trigger the close is already through: they are in force from the next close if that holds |
+| Within reach of the next close | triggers the close has not crossed that sit within half a daily ATR of it, nearest first, and whether a trigger is quiet after its last cross |
+
+It reads the plan and applies the rules with `tools/swing_plan.py`, the same code the replay
+checks against the Pine, so the brief cannot read a call another way than the checks do. The
+parser, the fire rule and the test count moved there from the replay on 12 Dec; the replay's
+output was identical before and after the move. On the stored candles to 11 Dec the brief
+gives what the replay had already established: AMD's 382.61 for 514.29 in force since 7 Dec with
+its window 14 to 21 Dec, SNDK's 88.22 reached on 9 Dec, the fires of 10 Dec, and the eleven
+calls of 12 Dec that start at Monday's close if it holds. Run live from Yahoo on 12 Dec it gave
+the same brief as the stored candles, line for line.
+
+```
+python3 tools/morning-brief.py                  # fresh candles from Yahoo
+python3 tools/morning-brief.py --fixtures       # the stored candles, to 11 Dec
+python3 tools/morning-brief.py --asof 2026-12-10
+python3 tools/morning-brief.py --near 1         # triggers within a whole daily ATR
+```
+
+A scheduled task runs it on weekday mornings at 07:13 New York time, before the open, in a new
+session each time, and reports what it prints. It changes no file.
+
+What it cannot know:
+
+- **It reads Yahoo, the chart reads TradingView.** The two can differ by a cent, and a close
+  that near a trigger can fire on one and not the other. The chart is what counts.
+- **It follows the script as committed**: the plan in the two boxes and the settings as shipped
+  (clocks from 30 Nov, re-arm at 0.75 ATR). A box or a setting changed by hand in TradingView is
+  not seen.
+- It runs on market holidays too and then repeats the last close.
+- The in-force list only grows shorter when a target is reached or a window ends: a call with a
+  price target and no time stays on it.
+
 ## Breaks
 
 A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
@@ -1538,6 +1585,8 @@ archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and
 344.3 removed 11 Dec. It reads both paste
 boxes, checks the second box's levels and comments against the candles in
 `tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
+It also runs `tools/morning-brief.py` on the stored candles and holds the brief to what the
+checks above it establish.
 
 The static checks live in `tools/`; run them from this folder:
 
