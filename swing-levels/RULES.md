@@ -40,6 +40,18 @@ and a call the close is already through that session is in force from its close.
 only thing added to a pasted block for this; levels, notes, calls and bias stay as given. A new
 block of calls gets one, dated the day the calls were made.
 
+## A line read twice
+
+A line `was 451.13 on 2026-12-06` directly under a level says what the same line read the time
+before (12 Dec, on request), and the level then draws as the line through both readings. It is
+the only thing added to a pasted block for this, and it only counts in a block that has a `from`
+line. The price given is never changed: the script works out a price for any other day and says
+so wherever it shows one. A level that is also a trigger stays flat at the call's price.
+
+When a new reading of the line comes in, the level takes the new price and note as given, the
+reading it replaces becomes its `was` line, and the older `was` reading goes to an archive first.
+Which older level a new one pairs with is a judgement: where it is not plain, ask.
+
 ## Two paste boxes
 
 One Pine string holds at most 40,960 characters and the first box reached 93% on 11 Dec, so a

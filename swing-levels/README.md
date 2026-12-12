@@ -1263,6 +1263,93 @@ off its own swings, so its fibs are not these.
 - **AVGO drew 7 lines** while the plan stood: 3 levels and 4 triggers, each trigger on a kept level, plus the
   Fibonacci lines. It was 12 at the first trim, 24 with the full plan and 31 with the 6 Dec read.
 
+## A line read twice draws sloped, 12 Dec
+
+A channel bottom or a trend line is not flat, and the weekly reads show it: the same line is
+given at one price one week and at another the next. Until 12 Dec the newer reading replaced the
+older and the level drew flat. On request it now draws as the line through both.
+
+The only thing added to a pasted block is a `was` line directly under the level:
+
+```
+  992.50 *  ...the note as given...
+  was 996.38 on 2026-12-06
+```
+
+It says what the same line read the time before. The 23 levels retired on 12 Dec are the 23 that
+carry one; the pairings are the ones listed under the sixth retirement, and the retired lines
+are still word for word in `docs/market_leaders_levels_retired_dec12.txt`.
+
+How a day's price is worked out:
+
+- A reading made on a day the market is shut holds from the Monday after: the 12 Dec reads from
+  Mon 14 Dec, the 6 Dec reads from Mon 7 Dec.
+- On its own day each reading is exactly the price given. Any other day is the newer price plus
+  a seventh of the week's difference for each calendar day from it, stepped once a day, so a
+  Monday takes the weekend's three days at once. MU's 992.50, was 996.38: 994.16 on Fri 11 Dec,
+  992.50 on Mon 14 Dec, 990.28 on Fri 18 Dec, 988.62 on Mon 21 Dec.
+- **Only the two readings are given. Every other day's price is worked out**, and the hover says
+  so in those words. The price given is never changed in the script.
+
+On the chart the line runs sloped from the older reading's day to the last bar, then flat to its
+label. The label leads with the price on the last day the chart shows and what the line moves in
+a week, `↗ 2.01/wk` or `↘ 3.88/wk`.
+
+Three things stay at the stated price on purpose:
+
+- **A level that is also a trigger is not sloped.** The call says "a close above 992.50", so the
+  trigger line, the fire test and the target test all use 992.50. Its hover carries the two
+  readings.
+- Targets and time windows.
+- The dashboard's list of key levels.
+
+`Slope a line that has two readings` in the settings turns it off, and every level draws flat at
+the newer reading as before.
+
+Next week's reading replaces the level and the current one becomes its `was` line; the older
+reading goes to an archive first, as any retirement does.
+
+## The days each level was tested, 12 Dec
+
+On request each pasted level counts its tests. On every daily close, from the day its block was
+made (its `from` line), or from 30 Nov where the block has none:
+
+- a day whose low came within 0.10 of the daily ATR of the level, after a close above it, tested
+  it from above; a day whose high came that near after a close below it, from below;
+- the day's own close decides it: back on the side it came from is **held**, through the level is
+  **closed through**. A day is one test however long it stayed there.
+
+The label carries `held 3/5`, three of five tests held, and the hover the days: "Tested on 5
+days since 30 Nov: held 3, closed through 2. Last on 4 Dec, closed through." A sloped line is
+tested at its price on that day. Checked on Yahoo's daily candles to 11 Dec:
+
+| level | held | closed through | last |
+|---|---|---|---|
+| TSLA 428.14 | 2 | 0 | 3 Dec |
+| TSLA 417.83 | 3 | 2 | 4 Dec |
+| TSLA 350.13 | 3 | 1 | 11 Dec |
+| SNDK 88.22 | 6 | 2 | the close through on 10 Dec the setup review found by hand |
+| SPY 708.87, from 10 Dec | 1 | 1 | |
+
+`held` counts a hold as support and a hold as resistance alike: TSLA's 350.13 held from above on
+8 Dec, was closed through on the 9th, and held from below on the 10th and 11th. The hover's
+last line says which way the last one went, the count does not. The 12 Dec blocks show nothing
+yet, their first session being 14 Dec. The settings can turn the count off or change the 0.10.
+
+## Alerts on a call's two ends, 12 Dec
+
+On request the script raises an alert on the bar a call's target is reached, and on the first
+bar after its time window has ended without it. One alert a bar names every call it is true
+of. AMD's call above 382.61 would read `AMD: 514.29 (1–2 wk) reached, from ▲ 382.61`, or
+`AMD: 514.29 (1–2 wk) not reached in its time, from ▲ 382.61`. A target reached only after its
+window says `reached, after its time`.
+
+The script cannot create the alert; that is done once per chart in TradingView: Alert, Condition
+`Swing Levels`, then `Any alert() function call`. It fires only while the chart's symbol has an
+alert set, on whatever timeframe that chart was on when the alert was made. Nothing alerts on a
+trigger firing; that was idea 1 on the list and was not asked for. The two trendline alerts are
+as they were.
+
 ## Breaks
 
 A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
@@ -1298,8 +1385,8 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
-text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it and the
-slimmed one 75,927. **The script cannot be compiled from here**, so each build is checked by
+text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
+slimmed one 75,927, and 80,638 with the sloped lines, the test counter and the alerts added. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -1432,6 +1519,15 @@ them.
   bars, how far back it has them, and whether a bar still trading is counted once are only seen
   on a chart. The profile also assumes a bar's volume is spread evenly over its range, which is
   the usual approximation and still one.
+
+- **The sloped lines, the test counter and the target alerts are not compiled here either**
+  (12 Dec). The arithmetic is mirrored in the replay on Yahoo's daily candles; what TradingView
+  draws, and when an alert actually arrives, is only seen there. Three of the 23 pairings behind
+  the slopes are the least certain of the retirement: MSFT 448.98 with 451.13, SPCX 139.83, and
+  INTC's three. A slope from two readings a week apart is also only as good as the two reads; a
+  third reading will not sit exactly on it.
+- **On a daily or weekly chart a sloped segment is short**: it starts at the older reading, a
+  week back, so it is a bar or five long. The slope shows best on intraday charts.
 
 ## Verifying a change
 

@@ -70,6 +70,23 @@ def parse_win(t):
             return int(a * ms), int(b * ms), None, lab
     return None, None, None, ""
 
+import datetime as _dt
+def roll_day(d):
+    """rollDay in the Pine: a reading dated on a Saturday or a Sunday holds from the Monday after."""
+    x = _dt.date.fromisoformat(d)
+    return x + _dt.timedelta(days={5: 2, 6: 1}.get(x.weekday(), 0))
+
+def lv_at(sr, i, day):
+    """lvAt in the Pine: what level i reads on a day. One reading is that price. Two are the line
+    through both, a seventh of a week's move for each day from the day the newer one holds on."""
+    v = sr[i][0]
+    if sr.was[i]:
+        w, wd = sr.was[i]
+        a2, a1 = roll_day(sr.froms[i]), roll_day(wd)
+        day = _dt.date.fromisoformat(day) if isinstance(day, str) else day
+        v += (v - w) * (day - a2).days / (a2 - a1).days
+    return v
+
 class Rules(list):
     """The parsed calls, as (trigger, down, target, note), with each one's window alongside in
     .wins so the tuples every check below unpacks keep their shape."""
@@ -77,17 +94,26 @@ class Rules(list):
         super().__init__()
         self.wins, self.tags, self.froms = [], [], []
 
+class Levels(list):
+    """The parsed levels, as (price, stars, note), with what a was line and the block's from line
+    say of each alongside: .was holds (older price, its date) or None, .froms the block's date."""
+    def __init__(self):
+        super().__init__()
+        self.was, self.froms = [], []
+
 def parse(text, ticker):
     """Mirrors the Pine loop: ^TICKER: a|b lines, TICKER: blocks of levels, bias and if-then rules.
     text is one box or the tuple of boxes; a block never runs on from one box into the next."""
     me = ticker.upper()
-    ups, dns, sr, rules = [], [], [], Rules()
+    ups, dns, sr, rules = [], [], Levels(), Rules()
     bias = ""
     for box in ((text,) if isinstance(text, str) else text):
         in_block = False
         cur_from = None
+        lv_just = None
         for ln in box.split("\n"):
             handled = False
+            was_for, lv_just = lv_just, None
             bare = ln.replace("^", "")
             cp = bare.find(":")
             if cp > 0:
@@ -114,6 +140,13 @@ def parse(text, ticker):
                     fd = lead[5:].lstrip(" ")
                     if re.fullmatch(r"\d{4}-\d\d-\d\d", fd):
                         cur_from = fd
+                elif lead.lower().startswith("was "):
+                    # directly under a level of a dated block: its reading the time before
+                    wp = lead.split(" ")
+                    if len(wp) >= 3 and was_for is not None and sr.froms[was_for]:
+                        if re.fullmatch(r"[0-9.]*[0-9][0-9.]*", wp[1]) and re.fullmatch(r"\d{4}-\d\d-\d\d", wp[-1]):
+                            if roll_day(wp[-1]) < roll_day(sr.froms[was_for]):
+                                sr.was[was_for] = (float(wp[1]), wp[-1])
                 elif f1 in "<>":
                     ap = lead.find("=>")
                     if ap > 1:
@@ -161,6 +194,9 @@ def parse(text, ticker):
                             k += 1
                         lab = ln[k:] if k < L else ""
                         sr.append((v, st, lab))
+                        sr.was.append(None)
+                        sr.froms.append(cur_from)
+                        lv_just = len(sr) - 1
     return ups, dns, sr, rules, bias
 
 
@@ -1229,7 +1265,7 @@ pine_w = re.search(r'winFrom\s*=\s*input\.time\(timestamp\("([^"]+)"\)', src)
 check("clocks start from 30 Nov 2026, the week these calls were made",
       bool(pine_w) and pine_w.group(1).startswith("30 Nov 2026"))
 check("a fire is clocked from the day's close, the same time on every chart",
-      "[close, close[1], close[2], a, a[1], time_close, time_close[1]]" in src
+      "[close, close[1], close[2], a, a[1], time_close, time_close[1], high, high[1], low, low[1]]" in src
       and "rgFire.set(j, t)" in src and "rgFire.set(i, t)" in src and src.count("rgFire.set(") == 2)
 
 # --- triggers fire on daily closes only (12 Dec, on request) ---
@@ -1245,7 +1281,7 @@ check("the daily closes come from the daily chart, and from its days on a weekly
       'request.security(syminfo.tickerid, "1D", dPack(), lookahead = barmerge.lookahead_on)' in src
       and 'request.security_lower_tf(syminfo.tickerid, "1D", [close, ta.atr(14), time_close, high, low], ignore_invalid_timeframe = true)' in src)
 check("nothing fires on a bar still open, and a day is read once",
-      "if rgPx.size() > 0 and barstate.isconfirmed" in _fd and "time_close >= dT and (na(dDone) or dT > dDone)" in _fd
+      "bool anyPlan = rgPx.size() > 0 or srPx.size() > 0\nif anyPlan and barstate.isconfirmed" in _fd and "time_close >= dT and (na(dDone) or dT > dDone)" in _fd
       and "dT1 > dDone and bar_index > 0" in _fd and "(na(dDone) or tk > dDone)" in _fd)
 check("a day that ended between bars puts its arrow on its own last bar",
       "fireDay(dC1, dC2, dA1, dT1, bar_index - 1)" in _fd)
@@ -1534,7 +1570,8 @@ check("notes of 26 characters or fewer stay on the chart", NOTE == 26)
 check("shortNote: the whole note, or … for the hover, never a cut note",
       'n == "" ? "" : labNote > 0 and str.length(n) <= labNote ? n : "…"' in src)
 check("the hover holds the whole note, the window words and the stars",
-      'setTip((ww == "" ? "" : ww + "  ") + srTag.get(i))' in src and "if sn != srNote.get(i)" in src)
+      'setTip((ww == "" ? "" : ww + "  ") + srTag.get(i) + (fx == "" ? "" : "\\n" + fx))' in src
+      and 'if sn != srNote.get(i) or fx != ""' in src)
 check("a trigger's label lists its targets without times; the times and the calls are on hover",
       'trigTargets(tp, dn, false), tc)' in src
       and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
@@ -1784,6 +1821,124 @@ print("    %d levels draw as a trigger and had their own note nowhere on the cha
 check("a level that draws as a trigger keeps its own words, on the trigger's hover",
       "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 39
       and level_words("MSFT", 453.14).startswith("Ceiling of the broken support"))
+
+# --- a line read twice draws sloped (12 Dec, on request) ---
+# The 23 readings retired on 12 Dec were last week's readings of lines the 12 Dec weekly read again.
+# Each now stands under its newer reading as a was line, and the Pine draws the level as the line
+# through both. What must hold: the price given is what the line reads on the day it holds on, the
+# older price on its own day, and a level with one reading never moves.
+print("\na line read twice draws sloped")
+_lv = {tk: parse(BOXES, tk)[2] for tk in TICKERS}
+_was = sorted((tk, lv.was[i][0], lv[i][0]) for tk, lv in _lv.items() for i in range(len(lv)) if lv.was[i])
+check("23 levels carry a was line, and they are the 23 pairs retired the same day",
+      len(_was) == 23 and _was == sorted((tk, o, n) for tk, prs in RETIRED_PAIRS.items() for o, n in prs)
+      and plan2.count("\nwas ") == 23 and plan1.count("\nwas ") == 0)
+check("each stands in a block dated 12 Dec and dates its older reading 6 Dec",
+      all(lv.froms[i] == "2026-12-12" and lv.was[i][1] == "2026-12-06"
+          for lv in _lv.values() for i in range(len(lv)) if lv.was[i]))
+check("a reading made at a weekend holds from the Monday after: 12 Dec from 14 Dec, 6 Dec from 7 Dec",
+      str(roll_day("2026-12-12")) == "2026-12-14" and str(roll_day("2026-12-06")) == "2026-12-07"
+      and str(roll_day("2026-12-10")) == "2026-12-10")
+def _line(tk, px):
+    lv = _lv[tk]
+    return lv, [v for v, _, _ in lv].index(px)
+_ok_new = _ok_old = _ok_next = True
+for tk, o, n in _was:
+    lv, i = _line(tk, n)
+    _ok_new = _ok_new and lv_at(lv, i, "2026-12-14") == n
+    _ok_old = _ok_old and abs(lv_at(lv, i, "2026-12-07") - o) < 1e-9
+    _ok_next = _ok_next and abs(lv_at(lv, i, "2026-12-21") - (n + (n - o))) < 1e-9
+check("on Mon 14 Dec each reads the price given, to the cent, and on Mon 7 Dec the older one", _ok_new and _ok_old)
+check("a week on, Mon 21 Dec, each has moved by the week's difference again", _ok_next)
+_mu, _mi = _line("MU", 992.50)
+print("    MU 992.50, was 996.38: Fri 11 Dec %.2f, Mon 14 Dec %.2f, Fri 18 Dec %.2f, Mon 21 Dec %.2f"
+      % tuple(lv_at(_mu, _mi, d) for d in ("2026-12-11", "2026-12-14", "2026-12-18", "2026-12-21")))
+check("between and after, a seventh of the week's move a day: MU's 992.50 reads 990.28 on Fri 18 Dec",
+      round(lv_at(_mu, _mi, "2026-12-18"), 2) == 990.28 and round(lv_at(_mu, _mi, "2026-12-11"), 2) == 994.16)
+check("a level with one reading never moves, whatever the day",
+      all(lv_at(lv, i, d) == lv[i][0] for lv in _lv.values() for i in range(len(lv)) if not lv.was[i]
+          for d in ("2026-11-30", "2026-12-14", "2027-03-31")))
+check("AMD's 387.88 and 519.56 carry no was line: 382.61 and 514.29 still stand as levels under the restored call",
+      not [1 for tk, o, n in _was if n in (387.88, 519.56)])
+check("a was line that is not directly under a level of a dated block sets nothing",
+      parse("X:\nfrom 2026-12-12\nbias b\nwas 9 on 2026-12-06\n10 -  a", "X")[2].was == [None]
+      and parse("X:\n10 -  a\nwas 9 on 2026-12-06", "X")[2].was == [None]
+      and parse("X:\nfrom 2026-12-12\n10 -  a\nwas 9 on 2026-12-06", "X")[2].was == [(9.0, "2026-12-06")]
+      and parse("X:\nfrom 2026-12-12\n10 -  a\nwas 9 on 2026-12-19", "X")[2].was == [None])
+check("a was line is not taken for a level or a ticker", all(len(lv) == len(lv.was) for lv in _lv.values())
+      and not [v for lv in _lv.values() for v, _, _ in lv if v == 2026])
+check("the Pine reads the line, steps the level a day at a time and never touches the price given",
+      'else if str.startswith(str.lower(lead), "was ")' in src and "srWas.set(wasFor, wv)" in src
+      and "v += (v - w) * math.round((dayStart(t) - a2) / 86400000.0) / math.round((a2 - srWasT.get(i)) / 86400000.0)" in src
+      and "srPx.set(" not in src and "float v     = lvAt(i, tNow)" in src and "int   tNow  = na(time_close) ? time : math.min(timenow, time_close - 1)" in src)
+check("a sloped line runs from its older reading to today, then flat to its label",
+      "dLines.push(line.new(x0, lvAt(i, x0), time, lvAt(i, time), xloc = xloc.bar_time" in src and "if time > x0" in src
+      and "addLine(slp ? bar_index : minor ? xr - 8 : planX, v, xr, v" in src)
+check("a trigger stays where the call put it: only levels that are not triggers are drawn sloped",
+      "if srSt.get(i) >= srMinStars and not (showTrig and isTrigger(srPx.get(i)))" in src
+      and "addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)" in src)
+
+# --- the days each level was tested (12 Dec, on request) ---
+# testDay in the Pine, mirrored over the stored daily candles. A day that came within 0.10 of its
+# ATR of a level tested it, from above where the close before was above, from below where it was
+# below, and its own close says whether the level held.
+print("\nthe days each level was tested")
+def count_tests(tk, reach=0.10, win_from="2026-11-30"):
+    lv, b = _lv[tk], DB[tk]
+    at = _fc.atr14(b)
+    out = {}
+    for i in range(len(lv)):
+        st = dict(held=0, lost=0, last=None, ok=None, since=None)
+        frm = lv.froms[i] or win_from
+        for k in range(1, len(b['t'])):
+            t, c, p, h, l, a = b['t'][k], b['c'][k], b['c'][k-1], b['h'][k], b['l'][k], at[k]
+            if a is None or t < frm:
+                continue
+            st['since'] = st['since'] or t
+            v = lv_at(lv, i, t)
+            dn, up = p > v and l <= v + a * reach, p < v and h >= v - a * reach
+            if dn or up:
+                okk = c >= v if dn else c <= v
+                st['held' if okk else 'lost'] += 1
+                st['last'], st['ok'] = t, okk
+        out[lv[i][0]] = st
+    return out
+_tt = {tk: count_tests(tk) for tk in TICKERS}
+for px in (428.14, 417.83, 350.13):
+    print("    TSLA %.2f: held %d, closed through %d, last %s" % (px, _tt["TSLA"][px]['held'], _tt["TSLA"][px]['lost'], _tt["TSLA"][px]['last']))
+check("TSLA 417.83 since 30 Nov: tested on five days, held three, closed through two, last on 4 Dec",
+      (_tt["TSLA"][417.83]['held'], _tt["TSLA"][417.83]['lost'], _tt["TSLA"][417.83]['last'], _tt["TSLA"][417.83]['ok'])
+      == (3, 2, "2026-12-04", False))
+check("TSLA 350.13: held on 8 Dec, closed through on 9 Dec, held from below on 10 and 11 Dec",
+      (_tt["TSLA"][350.13]['held'], _tt["TSLA"][350.13]['lost'], _tt["TSLA"][350.13]['last'], _tt["TSLA"][350.13]['ok'])
+      == (3, 1, "2026-12-11", True))
+check("SNDK 88.22: the close through it on 10 Dec that the setup review found by hand is counted",
+      (_tt["SNDK"][88.22]['held'], _tt["SNDK"][88.22]['lost']) == (6, 2))
+check("a level of a dated block is counted from its block's day: SPY's from 10 Dec, two days",
+      _tt["SPY"][708.87]['since'] == "2026-12-10" and (_tt["SPY"][708.87]['held'], _tt["SPY"][708.87]['lost']) == (1, 1))
+check("the 12 Dec blocks have no day to count yet, the candles ending 11 Dec",
+      all(st['held'] + st['lost'] == 0 and st['since'] is None for tk in ("MSFT", "MU", "GOOGL")
+          for px, st in _tt[tk].items() if _lv[tk].froms[[v for v, _, _ in _lv[tk]].index(px)] == "2026-12-12"))
+check("a level never touched is never counted: TSLA's 557.42",
+      (_tt["TSLA"][557.42]['held'], _tt["TSLA"][557.42]['lost']) == (0, 0))
+check("the Pine counts on the same daily closes the triggers read, levels with no calls included",
+      "testDay(dC1, dC2, dH1, dL1, dA1, dT1)" in src and "testDay(dC, dC1, dH, dL, dA, dT)" in src
+      and "testDay(lC.get(k), dPrevC, lH.get(k), lL.get(k), lA.get(k), tk)" in src
+      and "if anyPlan and dHigher and not na(lC)" in src)
+check("a test is within testReach of the day's ATR, and the day's close decides it",
+      "bool  dn = p > v and l <= v + a * testReach" in src and "bool  up = p < v and h >= v - a * testReach" in src
+      and "bool ok = dn ? c >= v : c <= v" in src and "float v  = lvAt(i, t - 1)" in src)
+check("the count is on the label and the days on its hover, a trigger's hover included",
+      '"held " + str.tostring(srHeld.get(i)) + "/" + str.tostring(nT)' in src and "string fx = lvFacts(i)" in src)
+
+# --- alerts on a target reached or a window ended (12 Dec, on request) ---
+print("\nalerts")
+check("one alert a bar names every call whose target was reached or whose time ran out on it",
+      "alert(aMsg, alert.freq_once_per_bar)" in src and len(re.findall(r"(?<![A-Za-z.])alert\(\w", src)) == 1
+      and 'string what = rgHit.get(i) == 1.0 ? (past ? " reached, after its time" : " reached") : late ? " not reached in its time" : ""' in src)
+check("time runs out on the first bar after the window's end, once",
+      "bool   late = not na(t1) and time > t1 and not na(tPrev) and tPrev <= t1" in src and "int    tPrev = time[1]" in src)
+check("the two trendline alerts are as they were", src.count("alertcondition(") == 2)
 
 # --- the script's size ---
 # TradingView refuses a script over 100,256 compiled tokens and counts the text in it as well as
