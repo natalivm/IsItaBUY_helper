@@ -928,8 +928,8 @@ _vspec.loader.exec_module(_vc)
 check("tools/vp-check.py passes: the profile and the band hold to their definition", _vc.run())
 check("the VWAP has its own switch and is on by default", re.search(r'showVwap\s*=\s*input\.bool\(true,', src) is not None)
 check("the profile has its own switch and is on by default", re.search(r'showVp\s*=\s*input\.bool\(true,', src) is not None)
-check("the previous period draws dashed", 'vpMark(p, x1, nm, vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)' in src)
-check("the current period draws solid", 'vpMark(p, x0, nm, k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)' in src)
+check("the previous period draws dashed", 'vpMark(p, x1, nm, vpMeans(k, true), vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)' in src)
+check("the current period draws solid", 'vpMark(p, x0, nm, vpMeans(k, false), k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)' in src)
 check("the layer is not gated to the plan's tickers", re.search(r'if showVp and vpFits\n', src) is not None)
 check("it is drawn after the pasted lines and before the labels go out",
       src.index('array<float> pkPx = array.new<float>()') < src.index('[cPoc, cVah, cVal, cBot, cStp] = vpCalc(') < src.index('emitTags(xr, math.max(rowH, syminfo.mintick))'))
@@ -1139,7 +1139,7 @@ check("TSLA on daily closes: neither 362.45 nor 344.31 has fired, though 11 Dec 
 print("\na fib on a pasted line")
 check("a fib within fibConf daily ATR of a pasted line or trigger goes on its label and draws nothing",
       "float foldD = fibConf * (na(dAtrL) ? atrv : dAtrL)" in src
-      and 'foldTag(qi, "Fib " + fNm.get(j))' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
+      and 'foldTag(qi, "Fib " + fNm.get(j), "Fib " + fNm.get(j) + ". " + FIB_SAYS)' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
       and src.count("pkPx.push(") == 4 and src.count("pkQ.push(qPx.size() - 1)") == 4)
 def fib_view(sym, pasted):
     """The Pine's fib block on the daily chart at the last close: both ladders, a recent level within
@@ -1391,8 +1391,9 @@ check("a trigger's label lists its targets without times; the times and the call
       'trigTargets(tp, dn, false), tc)' in src
       and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
 check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
-check("a folded fib or profile name goes on the hover too", 'qTip.set(q, qTip.get(q) + "\\n· " + nm)' in src
-      and src.count("foldTag(") == 3)
+check("a folded fib or profile name goes on the hover too, with what it stands for, even where the label said it all",
+      'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 3
+      and re.search(r'foldTag\(int q, string nm, string ex\) =>\n(?:    //[^\n]*\n)*    if qTip\.get\(q\) == ""\n        qTip\.set\(q, qTxt\.get\(q\)\)\n    qTxt\.set\(', src) is not None)
 
 def short_note(n):
     return "" if n == "" else n if len(n) <= NOTE else "…"
@@ -1834,6 +1835,113 @@ check("VIX, with levels and no calls, has nothing to report, and every other tic
       "Nothing to report: VIX." in _bf and all("**%s**" % tk in _bf for tk in TICKERS if tk != "VIX"))
 check("the brief only reads: it opens no file for writing and runs nothing",
       not re.search(r"open\([^)]*['\"][wa]b?['\"]|subprocess|os\.system|\.write\((?!build)", open(_bspec.origin, encoding='utf-8').read().replace("sys.stdout.write(build", "")))
+
+# --- the ledger brief (12 Dec, on request): the same brief for the stocks outside the plan ---
+print("\nthe ledger brief")
+_lspec = importlib.util.spec_from_file_location("ledger_brief", pathlib.Path(__file__).resolve().parent / "ledger-brief.py")
+_lb = importlib.util.module_from_spec(_lspec)
+_lspec.loader.exec_module(_lb)
+def _row(tk, price, *setups, checked=None):
+    """A ledger row as read_ledger gives it, for a made-up stock."""
+    return dict(ticker=tk, name=tk + " Inc.", price=price, priceDate="2026-12-11", rsi=50, trend="flat",
+                checked=checked, setups=[dict(dict(slot="main", machine=True, pattern="Ascending Channel",
+                timeframe="daily"), **s) for s in setups])
+_FRI = "2026-12-11"
+check("the ledger's close is the priceDate most of its rows carry, in either kind of quote",
+      _lb.majority_day("priceDate: '2026-12-11',\n priceDate: \"2026-12-11\",\n priceDate: '2026-11-30',") == _FRI
+      and _lb.majority_day("no dates here") is None)
+check("a weekly setup is judged on a Friday and a monthly one on the month's last weekday, a daily one every day",
+      (_lb.judged_at("weekly", _dt.date(2026, 12, 14)), _lb.judged_at("weekly", _dt.date(2026, 12, 18))) == (False, True)
+      and (_lb.judged_at("monthly", _dt.date(2026, 12, 30)), _lb.judged_at("monthly", _dt.date(2026, 12, 31))) == (False, True)
+      and _lb.judged_at("daily", _dt.date(2026, 12, 14)) and _lb.next_session(_FRI) == _dt.date(2026, 12, 14))
+_bar = dict(t=[_FRI], h=[99.6], l=[95.0], c=[99.0])
+check("a candle within the ledger's 0.5% of a target has reached it, and a setup not yet confirmed needs the close past its confirm",
+      _lb.TARGET_TOL == 0.005
+      and re.search(r"^TARGET_TOL = 0\.005\b", open(pathlib.Path(__file__).resolve().parent.parent.parent / "pattern_watchlist.py", encoding="utf-8").read(), re.M) is not None
+      and _lb.touched(dict(direction="up", stage="confirmed", target=100.0), _bar, _FRI)
+      and not _lb.touched(dict(direction="up", stage="confirmed", target=100.2), _bar, _FRI)
+      and _lb.touched(dict(direction="down", stage="retest", target=94.6), _bar, _FRI)
+      and not _lb.touched(dict(direction="up", stage="signal", target=100.0, confirm=99.5), _bar, _FRI)
+      and _lb.touched(dict(direction="up", stage="signal", target=100.0, confirm=98.5), _bar, _FRI)
+      and not _lb.touched(dict(direction="up", stage="confirmed", target=100.0), _bar, "2026-12-10"))
+_rows = [
+    _row("AAA", 50.0, dict(direction="up", stage="confirmed", stageDate=_FRI, confirm=49.0, target=60.0, invalidation=45.0),
+                      dict(direction="up", stage="signal", stageDate=_FRI, signal=49.5, confirm=50.5, target=58.0, slot="stored")),
+    _row("BBB", 20.0, dict(direction="down", stage="signal", stageDate=_FRI, signal=20.5, confirm=19.5, target=15.0, invalidation=23.0, machine=False)),
+    _row("CCC", 10.0, dict(direction="down", stage="confirmed", stageDate=_FRI, confirm=10.5, target=4.0, invalidation=12.0)),
+    _row("DDD", 30.0, dict(direction="up", stage="confirmed", stageDate="2026-12-08", confirm=29.0, target=36.0, invalidation=29.4),
+                      dict(direction="down", stage="confirmed", stageDate=_FRI, confirm=31.0, target=25.0, dormant=True)),
+    _row("EEE", 30.0, dict(direction="up", stage="confirmed", stageDate="2026-12-08", confirm=31.0, target=36.0, invalidation=31.0)),
+]
+_bl, _bt = _lb.broke_at_close(_rows, _FRI)
+check("broke at the close: only a signal or a confirmation dated that close, a hand-posted one first, a far target last, one line a stock and side",
+      _bt == ["BBB", "AAA", "CCC"] and "**Posted by hand**" in _bl[0] and "signal on a close below 20.50, confirms on a close below 19.50" in _bl[0]
+      and "confirmed on a close above 49.00, close 50.00 → 60.00, 10.00 to go (20.0%)" in _bl[1] and "1 more of its setups broke the same way" in _bl[1]
+      and "Far target, a long-horizon drawing." in _bl[2] and _lb.FAR == 0.40)
+_el, _et = _lb.at_entry(_rows)
+check("back at their entry is the site's Near entry: a shown confirmed break within 3% of its line, and not one past it",
+      _lb.NEAR_ENTRY_BAND == 0.03 and _et == ["DDD"] and "close 30.00 is 2.0% above its line at 29.40" in _el[0]
+      and re.search(r"NEAR_ENTRY_BAND = 0\.03;", open(pathlib.Path(__file__).resolve().parent.parent.parent / "setupFacets.ts", encoding="utf-8").read()))
+_fl, _ft = _lb.fresh(_rows, _FRI)
+check("fresh breaks are the ones confirmed in the ten days before the close and not given back: DDD, not EEE under its confirm, not that close's own",
+      _lb.FRESH_DAYS == 10 and _ft == ["DDD"] and "confirmed 8 Dec on a close above 29.00" in _fl[0]
+      and re.search(r"FRESH_DAYS = 10;", open(pathlib.Path(__file__).resolve().parent.parent.parent / "setupFacets.ts", encoding="utf-8").read()))
+_flat = dict(t=["2026-11-%02d" % d for d in range(1, 31)] + [_FRI], h=[11.0] * 31, l=[9.0] * 31, c=[10.0] * 31)
+_cache = dict(FFF=_flat, GGG=_flat, HHH=_flat, III=None)
+_pend = [
+    _row("FFF", 10.0, dict(direction="up", stage="forming", signal=10.6, target=13.0)),
+    _row("GGG", 10.0, dict(direction="down", stage="signal", signal=10.2, confirm=10.1, target=8.0, timeframe="weekly")),
+    _row("HHH", 10.0, dict(direction="both", stage="forming", breakUp=12.0, breakDown=9.5, goalUp=14.0, goalDown=8.0)),
+    _row("III", 10.0, dict(direction="up", stage="forming", signal=10.1, target=13.0)),
+]
+_wl, _wt = _lb.within_reach(_pend, _FRI, "x", _cache, 0.5)
+check("within reach: a forming setup against its signal, a signal against its confirm, an either-way one against the nearer side, in daily ATR",
+      _wt == ["HHH", "FFF", "GGG"] and "breaks down on a close below 9.50, 0.50 away (0.25 ATR). Close 10.00 → 8.00" in _wl[0]
+      and "signals on a close above 10.60, 0.60 away (0.30 ATR)" in _wl[1]
+      and "close is already below 10.10, so it confirms at the next close if that holds" in _wl[2]
+      and "Weekly: judged on a Friday's close." in _wl[2] and "Weekly" not in _wl[1]
+      and _lb.within_reach(_pend, _FRI, "x", _cache, 0.2)[1] == ["GGG"])
+check("a section shows its first lines and names the tickers of the rest, and an empty one says Nothing",
+      _lb.capped(["- a", "- b", "- c"], ["A", "B", "C"], 2) == ["- a", "- b", "- and 1 more: C"]
+      and _lb.capped([], [], 5) == ["- Nothing."])
+check("a finished call is new where the file of the close before did not hold that row",
+      _lb.new_rows('[{"ticker":"A","target":1},{"ticker":"B","target":2}]', '[{"target":1,"ticker":"A"}]') == [dict(ticker="B", target=2)]
+      and _lb.new_rows(None, None) == [])
+_lsrc = open(_lspec.origin, encoding="utf-8").read()
+check("the ledger brief only reads: every command it runs is git show, log or rev-parse, and it opens no file for writing",
+      set(re.findall(r'subprocess\.run\(\["git", "-C", ROOT, "([a-z-]+)"', _lsrc)) == {"show", "log", "rev-parse"}
+      and _lsrc.count("subprocess.run(") == 3 and not re.search(r"open\(|os\.system|urllib|requests", _lsrc))
+check("it leaves the Swing plan's tickers to the other brief, by the plan's own list",
+      "sp.plan_tickers(sp.plan)" in _lsrc and {"NVDA", "TSLA", "QQQ"} <= {t.upper() for t in plan_tickers(plan)})
+
+# --- what the short names stand for, on hover (12 Dec, on request) ---
+print("\nshort names explained on hover")
+def _pine_str(name):
+    m = re.search(r'const string %s\s*= "([^"]*)"' % name, src)
+    return m.group(1) if m else ""
+check("the swing tags say what they are: HH, LH, HL, LL, and a plain swing high or low",
+      all(w in src for w in ('tg == "HH" ? "Higher high: a swing high above the one before it."',
+                             'tg == "LH" ? "Lower high: a swing high below the one before it." : "Swing high"',
+                             'tg == "HL" ? "Higher low: a swing low above the one before it."',
+                             'tg == "LL" ? "Lower low: a swing low below the one before it." : "Swing low"')))
+check("VAH, POC and VAL are spelled out with the share of volume set in the inputs, and PW and its like as the previous period",
+      'string band = str.tostring(vpVaPct) + "% of the volume"' in src
+      and all(w in src for w in ('"VAH: value area high, the top of the prices that held "', '"POC: point of control, the price with the most volume"',
+                                 '"VAL: value area low, the bottom of the prices that held "', '(prev ? ", previous " : ", this ") + vpWord', '(prev ? vpPrev + " " : "")'))
+      and re.search(r'addTag\(p, "  " \+ nm, c\)\n        setTip\(ex\)', src) is not None)
+check("VWAP and AVWAP are spelled out on their own labels",
+      'setTip("VWAP: volume-weighted average price, the average price paid this " + vpWord' in src
+      and 'setTip("AVWAP: anchored VWAP, the average price paid by everyone who traded since the "' in src)
+check("a Fibonacci label says what the number is, drawn or folded onto a pasted line",
+      _pine_str("FIB_SAYS").startswith("Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high.")
+      and 'setTip("Fib " + fNm.get(j) + "  " + mark + "\\n" + FIB_SAYS)' in src)
+check("the dashboard's fib, value, ATR, last-signal and drawn rows explain themselves on their names",
+      'tooltip = FIB_SAYS + (fibTip == "" ? "" : "\\n" + fibTip)' in src and 'tooltip = VP_SAYS + (vpTip == "" ? "" : "\\n" + vpTip)' in src
+      and all(w in _pine_str("VP_SAYS") for w in ("VWAP:", "AVWAP:", "VAH, VAL:", "POC:", "PD, PW, PM, PQ, PY:"))
+      and _pine_str("ATR_SAYS").startswith("ATR: average true range") and src.count("dTip(dash, r, ATR_SAYS)") == 2
+      and 'table.cell_set_tooltip(tb, 0, r, t)' in src and src.count("dTip(dash, ") == 4)
+check("every explanation is one line of at most 300 characters",
+      all(0 < len(_pine_str(n)) <= 300 for n in ("FIB_SAYS", "VP_SAYS", "ATR_SAYS")))
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

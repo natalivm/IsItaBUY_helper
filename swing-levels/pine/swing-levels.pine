@@ -224,7 +224,7 @@ if not na(ph)
     ph1 := ph
     if showPiv and active
         string tg = na(ph2) ? "H" : ph1 > ph2 ? "HH" : "LH"
-        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+        label.new(bar_index - pivLen, ph, tg, style = label.style_label_down, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == "HH" ? "Higher high: a swing high above the one before it." : tg == "LH" ? "Lower high: a swing high below the one before it." : "Swing high")
 
 if not na(pl)
     plPx.push(pl)
@@ -236,7 +236,7 @@ if not na(pl)
     pl1 := pl
     if showPiv and active
         string tg = na(pl2) ? "L" : pl1 > pl2 ? "HL" : "LL"
-        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize))
+        label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == "HL" ? "Higher low: a swing low above the one before it." : tg == "LL" ? "Lower low: a swing low below the one before it." : "Swing low")
 
 // Trend is the two readings agreeing. Anything else is a range, including the common case of
 // higher highs against lower lows — a broadening structure is not an uptrend.
@@ -408,6 +408,16 @@ var int    fibOn    = 0     // Fibonacci levels named on a pasted line instead o
 string vpTf = vpPer == P_D ? "1D" : vpPer == P_W ? "1W" : vpPer == P_M ? "1M" : vpPer == P_Q ? "3M" : vpPer == P_Y ? "12M" : timeframe.in_seconds(timeframe.period) < 3600 ? "1D" : timeframe.in_seconds(timeframe.period) < 86400 ? "1W" : timeframe.in_seconds(timeframe.period) == 86400 ? "1M" : timeframe.in_seconds(timeframe.period) < 604800 ? "3M" : "12M"
 string vpWord = vpTf == "1D" ? "day" : vpTf == "1W" ? "week" : vpTf == "1M" ? "month" : vpTf == "3M" ? "quarter" : "year"
 string vpPrev = vpTf == "1D" ? "PD" : vpTf == "1W" ? "PW" : vpTf == "1M" ? "PM" : vpTf == "3M" ? "PQ" : "PY"
+
+// What the short names stand for, read on hover (12 Dec, on request).
+const string FIB_SAYS = "Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high. major is the larger swing, recent the latest."
+const string VP_SAYS  = "VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year."
+const string ATR_SAYS = "ATR: average true range, the size of a typical bar on this chart."
+
+// k: 0 VAH, 1 POC, 2 VAL. prev: the finished period's.
+vpMeans(int k, bool prev) =>
+    string band = str.tostring(vpVaPct) + "% of the volume"
+    (prev ? vpPrev + " " : "") + (k == 0 ? "VAH: value area high, the top of the prices that held " + band : k == 1 ? "POC: point of control, the price with the most volume" : "VAL: value area low, the bottom of the prices that held " + band) + (prev ? ", previous " : ", this ") + vpWord
 // A period has to be longer than a bar of the chart, or every bar is a period of its own.
 bool   vpFits = timeframe.in_seconds(vpTf) > timeframe.in_seconds(timeframe.period)
 // The bars the profile is built from: about 250 to 450 of them to a period on a stock's regular
@@ -1194,10 +1204,12 @@ setTip(string t) =>
 
 // A name folded onto a queued label, a Fibonacci or profile level on a pasted line, is added to its
 // hover text too, so the hover always holds everything the label does.
-foldTag(int q, string nm) =>
+foldTag(int q, string nm, string ex) =>
+    // A label that said it all gets its own words as the hover, so what nm stands for has somewhere to go.
+    if qTip.get(q) == ""
+        qTip.set(q, qTxt.get(q))
     qTxt.set(q, qTxt.get(q) + "  · " + nm)
-    if qTip.get(q) != ""
-        qTip.set(q, qTip.get(q) + "\n· " + nm)
+    qTip.set(q, qTip.get(q) + "\n· " + ex)
 
 // What a label shows of a pasted note: all of it when it is labNote characters or fewer, else … for
 // the hover. The note itself is never cut.
@@ -1334,7 +1346,7 @@ emitTags(int x, float row) =>
 
 // A profile level: named on a pasted line within d of it, like a Fibonacci level, or else drawn
 // from where its period began with its name at the right edge. True when it was folded.
-vpMark(float p, int x0, string nm, color c, int w, string sty, array<float> px, array<int> qi, float d) =>
+vpMark(float p, int x0, string nm, string ex, color c, int w, string sty, array<float> px, array<int> qi, float d) =>
     int on = -1
     if px.size() > 0
         for m = 0 to px.size() - 1
@@ -1343,10 +1355,11 @@ vpMark(float p, int x0, string nm, color c, int w, string sty, array<float> px, 
                 on := m
     if on >= 0
         int q = qi.get(on)
-        foldTag(q, nm)
+        foldTag(q, nm, ex)
     else
         addLine(math.max(x0, bar_index - 4999), p, xr, p, c, w, sty)
         addTag(p, "  " + nm, c)
+        setTip(ex)
     on >= 0
 
 if barstate.islast
@@ -1724,12 +1737,12 @@ if barstate.islast
                                 on := m
                     if on >= 0
                         int qi = pkQ.get(on)
-                        foldTag(qi, "Fib " + fNm.get(j))
+                        foldTag(qi, "Fib " + fNm.get(j), "Fib " + fNm.get(j) + ". " + FIB_SAYS)
                         fibOn += 1
                     else
                         addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)
                         addTag(p, "  Fib " + fNm.get(j) + (mkS == "" ? "" : "  " + mkS), c)
-                        setTip("Fib " + fNm.get(j) + "  " + mark)
+                        setTip("Fib " + fNm.get(j) + "  " + mark + "\n" + FIB_SAYS)
                         fibDrawn += 1
         string aTxt = up.size() > 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : "—"
         string bTxt = dn.size() > 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : "—"
@@ -1752,6 +1765,7 @@ if barstate.islast
             // The plot stops at the last bar; a dotted stub carries it to its name.
             addLine(bar_index, vwMid, xr, vwMid, color.new(vwCol, 40), 1, line.style_dotted)
             addTag(vwMid, "  VWAP " + vpWord, vwCol)
+            setTip("VWAP: volume-weighted average price, the average price paid this " + vpWord + ", each trade counted by its size.")
             side  := close >= vwMid ? "above VWAP" : "below VWAP"
             vpTip := vpWord + " VWAP " + str.tostring(vwMid, format.mintick) + (vwBand > 0 ? ", band " + str.tostring(vwBot, format.mintick) + " – " + str.tostring(vwTop, format.mintick) : "")
         if showVp
@@ -1774,7 +1788,7 @@ if barstate.islast
                 for k = 0 to 2
                     float  p  = k == 0 ? cVah : k == 1 ? cPoc : cVal
                     string nm = k == 0 ? "VAH" : k == 1 ? "POC" : "VAL"
-                    if vpMark(p, x0, nm, k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)
+                    if vpMark(p, x0, nm, vpMeans(k, false), k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)
                         vpOn += 1
                     else
                         vpDrawn += 1
@@ -1788,7 +1802,7 @@ if barstate.islast
                     for k = 0 to 2
                         float  p  = k == 0 ? qVah : k == 1 ? qPoc : qVal
                         string nm = vpPrev + (k == 0 ? " VAH" : k == 1 ? " POC" : " VAL")
-                        if vpMark(p, x1, nm, vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)
+                        if vpMark(p, x1, nm, vpMeans(k, true), vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)
                             vpOn += 1
                         else
                             vpDrawn += 1
@@ -1822,7 +1836,7 @@ if barstate.islast
                         dPolys.push(polyline.new(pts, line_color = c, line_width = 2))
                         addLine(bar_index, avNow, xr, avNow, color.new(c, 40), 1, line.style_dotted)
                         addTag(avNow, "  AVWAP from " + nm + " " + fibDate(ancT), c)
-                        setTip("VWAP since the " + str.tostring(ancP, format.mintick) + " " + nm + " of " + fibDate(ancT) + ": the average price paid by everyone who traded since, weighted by volume. Close " + (close >= avNow ? "above" : "below") + " it")
+                        setTip("AVWAP: anchored VWAP, the average price paid by everyone who traded since the " + str.tostring(ancP, format.mintick) + " " + nm + " of " + fibDate(ancT) + ", weighted by volume. Close " + (close >= avNow ? "above" : "below") + " it")
                         swDrawn += 1
                         vpTip += (vpTip == "" ? "" : "\n") + "VWAP since the " + str.tostring(ancP, format.mintick) + " " + nm + " of " + fibDate(ancT) + ", " + str.tostring(avNow, format.mintick) + (close >= avNow ? ", close above" : ", close below")
         if vpTxt == "" and swDrawn > 0
@@ -1847,6 +1861,10 @@ var table dash = table.new(position.top_right, 2, 15, bgcolor = color.new(color.
 clip(string s) =>
     str.length(s) <= dashW ? s : str.substring(s, 0, dashW - 1) + "…"
 
+// What a row's short words stand for, on hover over its name.
+dTip(table tb, int r, string t) =>
+    table.cell_set_tooltip(tb, 0, r, t)
+
 dRow(table tb, int r, string k, string v, color c) =>
     tb.cell(0, r, k, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left)
     tb.cell(1, r, clip(v), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = str.length(v) > dashW ? v : "")
@@ -1854,14 +1872,14 @@ dRow(table tb, int r, string k, string v, color c) =>
 // The Fibonacci row: where the close sits on the two ladders, with their anchors on hover.
 fibRow(table tb, int r) =>
     color c = str.startswith(fibTxt, "▼") ? bearCol : fibTxt == "" or fibTxt == "no swing" ? color.gray : color.silver
-    tb.cell(0, r, "fib", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = fibTip)
+    tb.cell(0, r, "fib", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = FIB_SAYS + (fibTip == "" ? "" : "\n" + fibTip))
     tb.cell(1, r, clip(fibTxt == "" ? "off" : fibTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = fibTip + (str.length(fibTxt) > dashW ? "\n" + fibTxt : ""))
 
 // The value row: which period, where the close sits against its value area and its VWAP, with the
 // numbers of both periods on hover.
 vpRow(table tb, int r) =>
     color c = str.contains(vpTxt, "above value") ? bullCol : str.contains(vpTxt, "below value") ? bearCol : vpTxt == "" or vpTxt == "no volume" or vpTxt == "period ≤ a bar" ? color.gray : color.silver
-    tb.cell(0, r, "value", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = vpTip)
+    tb.cell(0, r, "value", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = VP_SAYS + (vpTip == "" ? "" : "\n" + vpTip))
     tb.cell(1, r, clip(vpTxt == "" ? "off" : vpTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = vpTip + (str.length(vpTxt) > dashW ? "\n" + vpTxt : ""))
 
 if showDash and barstate.islast
@@ -1899,6 +1917,8 @@ if showDash and barstate.islast
             dRow(dash, 1, "resistance", rTxt, na(rNow) ? color.gray : resCol)
             dRow(dash, 2, "support", sTxt, na(sNow) ? color.gray : supCol)
             dRow(dash, 3, "channel", cTxt, color.white)
+            for r = 1 to 3
+                dTip(dash, r, ATR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
         if vpShown
@@ -1941,6 +1961,7 @@ if showDash and barstate.islast
 
         string sigTxt = lastSig == "" ? "none yet" : lastSig + "  " + str.tostring(bar_index - lastSigB) + "b"
         dRow(dash, 4, "last signal", sigTxt, lastSig == "" ? color.gray : trigCol)
+        dTip(dash, 4, "The last trigger a close crossed. 12b: 12 bars ago.")
         dRow(dash, 5, "key pivots", keyTxt == "" ? "—" : keyTxt, keyTxt == "" ? color.gray : color.white)
 
         dRow(dash, 6, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
@@ -1948,6 +1969,9 @@ if showDash and barstate.islast
         dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
         dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
         dRow(dash, 10, "channel", cTxt, color.white)
+        for r = 8 to 10
+            dTip(dash, r, ATR_SAYS)
         dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (swDrawn > 0 ? " + " + str.tostring(swDrawn) + " AVWAP" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dTip(dash, 11, "Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on a pasted level's label, not drawn twice.")
         fibRow(dash, 12)
         vpRow(dash, 13)

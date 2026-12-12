@@ -18,6 +18,7 @@ in source and is obviously wrong on a chart.
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/swing_plan.py` | the Pine's reading of the plan, mirrored once: the two boxes, the parser, and what the daily closes do to the calls and the levels. The replay checks it and the morning brief runs it |
 | `tools/morning-brief.py` | the morning brief: what the last daily close did to the plan, on fresh candles from Yahoo. It only reads |
+| `tools/ledger-brief.py` | the same brief for the stocks outside the plan, read off the IsItaBUY ledger as committed on `main`. It only reads, and only through `git show` |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
@@ -404,6 +405,29 @@ pixels off their lines, every line itself in the right place. Two things answer 
 - **`Label spacing ×` goes down to 0.1**, in steps of 0.05; it stopped at 0.5. The value that
   closes the stack up is the share of the bars' range the axis shows: 42 of 120 is 0.35 for that
   chart. Double-clicking the price axis puts it back on auto, where 1 is right.
+
+### What the short names stand for, on hover (12 Dec)
+
+On request: the short names were not remembered from one day to the next. Each now says what it
+is when the pointer rests on it.
+
+| on the chart | hover |
+|---|---|
+| `HH` `LH` `HL` `LL` `H` `L` at a pivot | higher high, lower high, higher low, lower low, each with "a swing high above the one before it" and its like; a first swing is a swing high or low |
+| `VWAP week` | volume-weighted average price, the average price paid this week, each trade counted by its size |
+| `AVWAP from high …` | anchored VWAP, the average price paid by everyone who traded since that swing, weighted by volume, and which side the close is on |
+| `VAH` `POC` `VAL` | value area high and low, the top and bottom of the prices that held the set share of the volume (70% as shipped, read from the setting), and point of control, the price with the most volume |
+| `PW VAH` and its like | the same, said of the previous day, week, month, quarter or year |
+| `Fib major 0.618` | what the line is to the close, as before, then: Fibonacci retracement, 0.618 is 61.8% of the swing given back from its high, major is the larger swing and recent the latest |
+
+A name folded onto a pasted level's label (`· POC`, `· Fib recent 0.5`) carries its words onto
+that label's hover. A label that showed all of its text had no hover before; it now gets its own
+words as one, so the folded name has somewhere to be explained.
+
+On the dashboard the words are on each row's name: `fib` and `value` open with the same
+explanations, the three rows that count in ATR say it is the average true range, the size of a
+typical bar on this chart, `last signal` says `12b` is 12 bars ago, and `drawn` says what each
+count is. A phone has no hover, so none of this replaces anything a label shows.
 
 ### Stacking
 
@@ -1396,10 +1420,9 @@ python3 tools/morning-brief.py --asof 2026-12-10
 python3 tools/morning-brief.py --near 1         # triggers within a whole daily ATR
 ```
 
-A scheduled task, `Swing Levels morning brief`, runs it Monday to Friday at 08:43 Kyiv time,
-01:43 in New York: the close before is long final and the open is hours off. It runs in a new
-session each time, reports what the tool prints, and changes no file. Monday's brief covers
-Friday's close.
+A scheduled task ran it Monday to Friday at 08:43 Kyiv time from 12 Dec. The same day, on
+request, that task was given the ledger brief below instead, for the stocks not followed so
+closely. This one still runs by hand with the commands above.
 
 What it cannot know:
 
@@ -1411,6 +1434,84 @@ What it cannot know:
 - It runs on market holidays too and then repeats the last close.
 - The in-force list only grows shorter when a target is reached or a window ends: a call with a
   price target and no time stays on it.
+
+## The ledger brief, 12 Dec
+
+On request: the morning brief named the tickers of the plan, which are the ones already watched.
+`tools/ledger-brief.py` says the same kind of thing about the rest: every stock on the IsItaBUY
+pattern ledger (`data/patternWatchlist.ts`) that the plan does not name, 175 of them on 11 Dec
+with 776 setups between them.
+
+| section | what is in it |
+|---|---|
+| Broke at the close | setups whose signal or confirmation is dated that close: the level it closed through, the close, the target and how far it is, the invalidation |
+| Targets reached, failed or come apart | a setup the ledger held the close before and no longer holds, whose target that day's candle reached within the ledger's own 0.5%; new rows of `completedCalls.json` and `failedCalls.json`; setups newly at risk or back at their line; shown setups that came apart and need a redraw |
+| Back at their entry | the site's **Near entry** filter: a shown, confirmed break back within 3% of its line and not past it |
+| Fresh breaks still working | the site's **Fresh** filter less that close's own: shown breaks confirmed in the ten days before and not given back |
+| Within reach of the next close | pending setups whose next trigger is within half a daily ATR of the close: a forming one against its signal level, a signalled one against its confirm, an either-way one against the nearer side |
+
+A stock gets one line a section and side, with a count of its other setups that say the same.
+Each section shows ten lines and names the tickers of the rest; `--top` changes that. The few
+readings posted or checked by hand come first and are marked. Everything unmarked was drawn by
+the site's detector and nobody has looked at it: 740 of the 776 on 11 Dec. A target more than
+40% from the close is called a far target and sorted after the others; the ledger's own notes
+have the drawings its height check flags at a median 40.7% of room against 20.6% for the rest,
+and call that a long horizon, not a fault. A weekly setup is said to be judged on a Friday's
+close and a monthly one on the month's last, which is the ledger's rule.
+
+It reads only what is committed, through `git show`: the ledger, the two finished-call files
+and the daily candles at `origin/main`, where the site's nightly run commits them, and the
+ledger of the close before from the same history. It fetches nothing from the network and
+writes nothing. The parser is the site's own `pattern_watchlist.py`. The two filters and the
+target tolerance are the site's constants, and the replay fails if `setupFacets.ts` changes
+them.
+
+```
+python3 tools/ledger-brief.py                # the ledger as it stands on origin/main
+python3 tools/ledger-brief.py --ref HEAD     # another commit's ledger
+python3 tools/ledger-brief.py --top 20       # longer lists
+python3 tools/ledger-brief.py --near 1       # triggers within a whole daily ATR
+python3 tools/ledger-brief.py --with-plan    # keep the plan's tickers in
+```
+
+For the close of 11 Dec it gave 34 stocks that broke, five targets reached (LQDA, XOP, TWLO,
+CRM, MARA, each checked against that day's candle), three breaks failed, eleven back at their
+entry, thirty fresh breaks and 53 stocks within reach. The scheduled task
+`Swing Levels morning brief` runs it Monday to Friday at 08:43 Kyiv time, 01:43 in New York, in
+a new session each time, and reports what the tool prints.
+
+What it cannot know:
+
+- **The levels are the ledger's, and nearly all of them are a machine's.** The brief repeats
+  them; it does not judge them. A break on a stock nobody has looked at is a place to look, not a
+  call.
+- **It is as fresh as the last nightly commit on `main`.** If that run failed, the brief covers
+  the close before and its heading says which.
+- **A target counts as reached when the setup is gone and the candle touched it.** The site
+  removes a finished setup without always recording why, so this is inferred, from the same test
+  the site applies.
+- It does not know market holidays: "the next close" is the next weekday's.
+
+## How often the script runs, 12 Dec
+
+Asked to make sure it does not refresh so often that it slows a chart. What TradingView's own
+pages say, read 12 Dec:
+
+- **Every indicator runs on every price update of the open bar**, and there is no setting that
+  makes an indicator run less often; running once a bar is a strategy's setting. On the bars
+  before the open one the script runs once each, when it loads.
+- **The drawing cannot be skipped between updates.** Before each update TradingView removes what
+  the script drew on the open bar the update before, so a script that sat one out would show the
+  drawings of the last bar's close until the next one. The lines and labels are therefore redrawn
+  on each update, which is what every indicator that draws on the last bar does.
+- **Scrolling or zooming reloads the whole script**, every bar of it. That is TradingView's rule
+  for any script that reads which bars are in view, and this one reads them for one thing: the
+  height of a label row (see Stacking). It is the one cause of reloading here that an ordinary
+  indicator does not have. Taking it out means spacing the labels by a fixed number of bars, which
+  fits one zoom and not the others. Not changed; it is the user's choice.
+
+What it already does to stay light is under Cost below: the trendline search runs only when a
+pivot confirms, and the daily rules run once a daily close.
 
 ## Breaks
 
@@ -1448,7 +1549,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, and 80,638 with the sloped lines, the test counter and the alerts added. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, and 82,628 with the hover explanations. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -1588,6 +1689,9 @@ them.
   the slopes are the least certain of the retirement: MSFT 448.98 with 451.13, SPCX 139.83, and
   INTC's three. A slope from two readings a week apart is also only as good as the two reads; a
   third reading will not sit exactly on it.
+- **The hover explanations are not compiled here either** (12 Dec): a tooltip on the pivot
+  labels, `table.cell_set_tooltip` on five dashboard rows, and one more argument to the two
+  helpers that fold a name onto a label.
 - **On a daily or weekly chart a sloped segment is short**: it starts at the older reading, a
   week back, so it is a bar or five long. The slope shows best on intraday charts.
 
@@ -1601,7 +1705,7 @@ archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and
 boxes, checks the second box's levels and comments against the candles in
 `tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
 It also runs `tools/morning-brief.py` on the stored candles and holds the brief to what the
-checks above it establish.
+checks above it establish, and runs each section of `tools/ledger-brief.py` on made-up rows.
 
 The static checks live in `tools/`; run them from this folder:
 
