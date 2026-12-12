@@ -1,9 +1,11 @@
-(MSFT, META, MU, SPCX, GOOGL, AMZN and TSM, from the Wicked Market Leaders weekly of 6 Dec 2026 - their if-then
+(MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, from the Wicked Market Leaders weekly of
+ 6 Dec 2026 - their if-then
  calls and their bias lines, with the comment that headed each.
 
  RETIRED FROM swing-levels.pine ON 12 Dec 2026, at the owner's instruction, after the Market
  Leaders weekly of 12 Dec replaced them. Every 6 Dec level stays in the first paste box: MSFT's
- 9, META's 7, MU's 9, SPCX's 9, GOOGL's 5, AMZN's 7 and TSM's 6, notes unchanged. The 12 Dec levels, calls and bias are in the
+ 9, META's 7, MU's 9, SPCX's 9, GOOGL's 5, AMZN's 7, TSM's 6, PLTR's 10, INTC's 7 and AMD's 5, notes
+ unchanged. The 12 Dec levels, calls and bias are in the
  second box.
 
  Why each went, checked against Yahoo's daily candles for the week of 7 Dec:
@@ -68,15 +70,41 @@
  - < 384.22 => 290.82 @3-5w: replaced by < 384.82 => 291.48.
  - > 385.46 => 456.96 @1-2m: never fired (the week's high was 347.65). Replaced by
    > 385.46 => 453.57 in 3-5 weeks, a couple of months at most.
+ PLTR
+ - bias Held inside 167.13-184.45: replaced. The week closed 179.83.
+ - > 147.94 => low-200s @1-2m: fired the week of 23 Nov (close 172.17); the low 200s were not
+   reached (high 192.22 on 10 Dec). Replaced by > 146.89 => low-200s, the same channel top as the
+   12 Dec commentary reads it.
+ - > 184.45 => 207.52 and 209.58 @2026-12-31, > 184.45 => low-200s @2-3w: weekly-close calls.
+   The 9 Dec daily close of 188.41 was above 184.45, but the week closed 179.83, below it, and
+   207.52 was not reached. Replaced by > 184.45 => 207.52 and 209.58, a few weeks out.
+ - < 147.94 => 128.87, 126.23 and 109.02: never fired (the low since 6 Dec is 173.11). Replaced
+   by < 167.13 => 146.89 and 143.49, and < 143.49 => upper-120s and 109.13.
+ - The comment on the 127.94 slip went with them, as it described the 109.02 call.
+ INTC
+ - bias Pushed through the former channel bottom last week: replaced. The week closed 54.65.
+ - > 60.90 => 84.75 and 104.37 @2-3m: daily closes of 62.54 and 63.06 on 1 and 3 Dec were above
+   60.90, before 6 Dec, but the week closed 58.51 below it and neither target was reached.
+   Replaced by > 60.12 => 84.75 by the end of Jan and 102.21 by the end of Q1.
+ - < 60.90 => 41.76: every close since 4 Dec is below 60.90; 41.76 was not reached (low 52.90).
+   Replaced by < 56.94 => 51.28 and 41.76, and < 51.28 => 41.76.
+ AMD
+ - bias Tested the channel bottom ~2 wk ago: replaced. The week closed 420.28.
+ - > 382.61 => 514.29 @1-2w: price held above 382.61 and 514.29 was not reached (high 446.50
+   since 6 Dec). The 12 Dec commentary did not repeat it; it sees trade inside 387.88-519.56
+   through Jan.
+ - > 514.29 => 606.00 and 633.46 @3-5w: never fired. Replaced by > 519.56 => 606.00 and 630.67.
+ - < 382.61 => 267.07 @3-5w: never fired (low 402.69). Replaced by < 387.88 => 267.07.
 
  Some 6 Dec level notes still name these calls (MSFT 495.90 and 536.96, META 679.60 and 640.70,
  MU 786.26, SPCX 180.97 and 141.87, GOOGL 295.14 and 335.55, AMZN 238.79,
- TSM 456.96, 385.46, 318.48 and 290.82), as the reports wrote them.
+ TSM 456.96, 385.46, 318.48 and 290.82, PLTR 207.52, 184.45, 128.87 and 109.02,
+ INTC 104.37, 84.75, 60.90 and 41.76, AMD 633.46, 606.00, 514.29 and 267.07), as the reports wrote them.
 
  SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
  is the record of the removal.
 
- All 33 lines, exactly as they stood, restorable by pasting the seven blocks below back into the
+ All 50 lines, exactly as they stood, restorable by pasting the ten blocks below back into the
  first paste box. The last bias line in a ticker wins and the second box is read after the first,
  so a restored bias is overridden by the 12 Dec one unless that is taken out.)
 (MSFT if-then calls, in the report's words. Three share the 448.98 trigger on different horizons,
@@ -142,3 +170,38 @@ bias Sellable resistance at the 384.22 channel bottom to the 385.46 high of the 
 < 384.22 => 318.48 @1-2w  Below the 384.22–385.46 sellable resistance, 318.48, the low settlement price from 3 wk ago, is in play over the next week or two
 < 384.22 => 290.82 @3-5w  Over the next 3–5 wk, by the end of Jan at the latest, 290.82 remains an objective
 > 385.46 => 456.96 @1-2m  Close this week above for a nice buy signal. 3–5 wk, perhaps spilling into Jan w/ volatility. Call it 1–2 mo or sooner. Settled above it would mark a significant rally into later Q1
+
+(The commentary once says 109.02 is likely within ~2 mo of ▼ 127.94. That
+ number is on neither chart, 147.94 is said everywhere else, & the same sentence sets up both targets
+ from the ▼ 147.94, so 127.94 is read as a slip & the call sits on 147.94. Changed on 6 Dec
+ on request. The level was entered first as said & is no longer drawn.)
+
+(PLTR if-then calls, in the commentary's words. Three share the 184.45 trigger & three the close below
+ the 147.94 structure, each drawing as one line naming every target. The low 200s is a zone in words
+ & is entered as those words.)
+PLTR:
+bias Held inside 167.13–184.45 over the last few weeks & could keep trading inside it. Closed back > 147.94 ~2 wk ago, the rejection of a rejection, so a push into the low 200s over the next month or two. A floor of support here, & ▼ 147.94 is not seen as a likelihood.
+> 147.94 => low-200s @1-2m  Having closed back > 147.94, price can push back into the low 200s over the next month or two
+> 184.45 => 207.52 @2026-12-31  Close this week > 184.45 & 207.52–209.58 is anticipated by the end of Dec or sooner
+> 184.45 => 209.58 @2026-12-31  The top of that area, the high settlement price on the wkly chart, which may contain mthly buying pressures
+> 184.45 => low-200s @2-3w  The low 200 target that comes w/ the ▲ 147.94, within 2–3 wk of closing this week > 184.45
+< 147.94 => 128.87 @2-3w  Close below & the mid to upper 120s is a 2–3 wk target. Not seen as a likelihood
+< 147.94 => 126.23 @2-3w  The bottom of the mid to upper 120s area
+< 147.94 => 109.02 @2m  Ultimately 109.02 is likely within ~2 mo of ▼ 147.94. Said here as 127.94, read as a slip
+
+(INTC if-then calls, in the commentary's words. Two share the ▲ 60.90 & give the same two to
+ three months, so they draw as one line naming both with the time once.)
+INTC:
+bias Pushed through the former channel bottom last week w/o closing above it. A channel top is the aggressive up pivot through Dec & well into Jan w/ reduced volatility. ▲ 60.90 is the go-long strategy into the first quarter, for 84.75 & 104.37 in 2–3 mo or sooner. Until then, holding < 60.90 keeps 41.76 in reach.
+> 60.90 => 84.75 @2-3m  ▲ 60.90, the go-long strategy into the first quarter. 3–5 wk would require an expansion of volatility, so call it 2–3 mo or sooner. The 3/8 upside Fibonacci
+> 60.90 => 104.37 @2-3m  The realistic 2–3 mo target, where price could tap out on a mthly basis & fall away again
+< 60.90 => 41.76  Until then, holding < 60.90 keeps the former channel top at 41.76 in reach. It can contain selling through all of 2027 perhaps
+
+(AMD if-then calls, in the commentary's words. 382.61 carries a call each way. The ▲ 514.29
+ names the low 600s & the area ↑ 633.46 channel top, so it draws as one line naming both.)
+AMD:
+bias Tested the channel bottom ~2 wk ago. The 382.61 channel bottom defines the trend, which remains bullish, w/ the HH/HL framework intact above it, & can be bought through Q1. 514.29 should be tested over the next week or two & may contain Dec highs, w/ trade inside this band possible for 3–5 wk or ~2 mo. ▼ 382.61 ends the longer-term trend strategy into later 2027.
+> 382.61 => 514.29 @1-2w  Holding > 382.61, the bullish trend, 514.29 should be tested over the next week or two, where Dec highs may be contained
+> 514.29 => 606.00 @3-5w  ▲ the 514.29 formation this week & the low 600s are expected within ~3–5 wk
+> 514.29 => 633.46 @3-5w  The top of that area, the descending channel top, which may contain buying through Jan before a fall away
+< 382.61 => 267.07 @3-5w  ▼ 382.61 for more price erosion within 3–5 wk to the 267.07 area, which may contain mthly selling pressures. Off the longer-term trend strategy

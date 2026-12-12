@@ -27,7 +27,8 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
-| `docs/market_leaders_calls_retired_dec12.txt` | the 6 Dec calls and bias of MSFT, META, MU, SPCX, GOOGL, AMZN and TSM, retired 12 Dec when the Market Leaders weekly of 12 Dec replaced them: all 33 lines and their headers verbatim, with why each went |
+| `docs/market_leaders_calls_retired_dec12.txt` | the 6 Dec calls and bias of MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, retired 12 Dec when the Market Leaders weekly of 12 Dec replaced them: all 50 lines and their headers verbatim, with why each went |
+| `docs/avgo_plan_retired_dec12.txt` | AVGO's trade plan as it stood after its trims, replaced 12 Dec at the user's request by the Market Leaders weekly of 12 Dec: its 7 levels, 6 calls, bias and 3 comments verbatim |
 | `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
@@ -204,8 +205,8 @@ they shift a little as it changes, and move down with the low if price makes a l
 | NVDA | 124.50 (20 Nov) → 171.50 (23 Nov) | a rise to 154.16 starts one from 123.88 | 189.80 (29 Jun) → 243.37 (6 Oct) | a rise to 174.34 starts one from 123.88 |
 | TSLA | 344.33 (20 Nov) → 430.50 (3 Dec) | a rise to 400.41 starts one from 343.60 | 297.38 (29 Jul) → 430.50 (3 Dec), still rising | a high above 430.50 lifts it |
 | IWM | 256.32 (20 Nov) → 278.25 (4 Dec) | a rise to 277.59 starts one from 262.33 | 238.69 (30 Mar) → 305.18 (14 Aug) | a rise to 281.75 starts one from 256.32 |
-| META | 558.68 (20 Nov) → 687.93 (11 Dec), still rising | a high above 687.93 lifts it | 524.49 (30 Jul) → 779.82 (24 Sep) | a rise to 688.19 starts one from 558.68 |
-| AMZN | 235.96 (25 Nov) → 267.00 (2 Dec), still rising | a high above 267.00 lifts it | 225.55 (25 Jun) → 287.20 (3 Aug) | a rise to 272.77 starts one from 229.36 |
+| META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 15, all unrated: 7 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
+| AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 18, all unrated: 7 from 6 Dec, 4 from the video, 7 from 12 Dec | 6 |
 
 META's major ladder is the one about to change: Friday's high of 687.93 came 0.26 short of the
 688.19 that makes 558.68 a major swing low, and it would then run 558.68 → 687.93 like the recent
@@ -554,22 +555,24 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry nineteen tickers, the last five in the second box:
+The defaults carry nineteen tickers. SPY, QQQ, NVDA, IWM, VIX and AVGO are in the second box only,
+and since 12 Dec the Market Leaders tickers have their 6 Dec levels in the first and their 12 Dec
+block in the second:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), and its commentary of Fri 11 Dec (the calls); the 10 Dec video | 19 star-rated panel + 4 unrated from the 4 Dec report + 7 unrated from 11 Dec + 352 from the video | 7 |
-| MSFT | Wicked Market Leaders weekly, entered 6 Dec 2026 | 9, all unrated — no star panel was published | 4 |
+| MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 13, all unrated: 9 from 6 Dec, 4 from 12 Dec | 4 |
 | META | weekly chart and the commentary read over it, entered 6 Dec 2026; the 10 Dec video | 12, all unrated: 7 from the chart, 5 from the video | 5 |
-| MU | weekly chart and the commentary read over it, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
-| SPCX | weekly chart and the commentary read over it, plus a second chart that was not shared, entered 6 Dec 2026 | 9, all unrated — no star panel came with it | 4 |
-| GOOGL | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 12, all unrated: 9 from 6 Dec, 3 from 12 Dec | 1 |
+| SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 9 from 6 Dec, 2 from 12 Dec | 3 |
+| GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 9, all unrated: 5 from 6 Dec, 4 from 12 Dec | 3 |
 | AMZN | two weekly charts and the commentary read over them, entered 6 Dec 2026; the 10 Dec video | 11, all unrated: 7 from the charts, 4 from the video | 4 |
-| TSM | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 6, all unrated — no star panel came with them | 3 |
-| PLTR | two weekly charts and the commentary read over them, entered 6 Dec 2026 | 10, all unrated — no star panel came with them | 7 |
-| INTC | a monthly and a weekly chart and the commentary read over them, entered 6 Dec 2026 | 7, all unrated — no star panel came with them | 3 |
-| AVGO | a trade plan the user sent, entered 11 Dec 2026, trimmed on request on 12 Dec to one line per zone; the calls are Claude's, off the fib ladders | 7, all unrated: the plan's own prices | 6 |
-| AMD | three weekly charts and the commentary read over them, entered 6 Dec 2026 | 5, all unrated — no star panel came with them | 4 |
+| TSM | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 3 |
+| PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 13, all unrated: 10 from 6 Dec, 3 from 12 Dec | 7 |
+| INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 7 from 6 Dec, 4 from 12 Dec | 5 |
+| AVGO | Wicked Market Leaders weekly of 12 Dec 2026, which replaced the user's 11 Dec trade plan the same day at the user's request | 6, all unrated | 5 |
+| AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 5 from 6 Dec, 3 from 12 Dec | 3 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
 | SPY | a trading video of Thu 10 Dec 2026 and the daily chart in it, entered 11 Dec | 8, all unrated: 6 fibs as printed, 701 and 699 as spoken | 3 |
@@ -591,8 +594,8 @@ returned about 530, leaving it at 38,088 (93%). So the second box, `Swing plan, 
 that day returned another 2,825 to the first box. The second holds 11,462 characters (11,662 UTF-8
 bytes, 28%). The Pine reads the first box and then the second, a block ending where its box does. A
 ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
-first box's, which is why the second box's TSLA, META and AMZN blocks carry none. AVGO's carries
-one: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
+first box's, which is why the second box's video blocks for TSLA, META and AMZN carry none. The
+Market Leaders blocks of 12 Dec carry theirs, and so does AVGO's: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
 any of the three ways.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
@@ -896,20 +899,21 @@ How each call's words became a tag, so any can be corrected:
 | AMZN < 239.45 → 212.41 / 199.43 | could be three to five weeks; call it a two to three month objective | `@2-3m` |
 | TSM < 291.48 → 192.10 | another two to three month sell signal | `@2-3m` |
 | TSM > 385.46 → 453.57 | within three to five weeks, a couple of months at most | `@3-8w` |
-| PLTR > 147.94 → low 200s | over the next month or two | `@1-2m` |
-| PLTR > 184.45 → 207.52 / 209.58 | by the end of December or sooner | `@2026-12-31` |
-| PLTR > 184.45 → low 200s | within two to three weeks of closing this week above 184.45 | `@2-3w` |
-| PLTR < 147.94 → 128.87 / 126.23 | a two to three week target | `@2-3w` |
-| PLTR < 147.94 → 109.02 | within a couple of months (said as 127.94, read as a slip) | `@2m` |
-| INTC > 60.90 → 84.75 / 104.37 | three to five weeks would need more volatility; call it two to three months or sooner | `@2-3m` |
-| AMD > 382.61 → 514.29 | should test it over the next week or two | `@1-2w` |
-| AMD > 514.29 → 606.00 / 633.46 | the low 600s within about three to five weeks | `@3-5w` |
-| AMD < 382.61 → 267.07 | more price erosion within three to five weeks | `@3-5w` |
+| PLTR < 143.49 → upper-120s | quickly, like within a week | `@1w` |
+| PLTR < 143.49 → 109.13 | within a month or two | `@1-2m` |
+| INTC < 56.94 → 51.28 | for three to five day swing traders | `@3-5d` |
+| INTC < 56.94 → 41.76 | holding below keeps it in reach by the end of January | `@2027-01-31` |
+| INTC < 51.28 → 41.76 | a three to five week target with present volatility | `@3-5w` |
+| INTC > 60.12 → 84.75 | by the end of January | `@2027-01-31` |
+| INTC > 60.12 → 102.21 | by the end of Q1, or a couple of months with an expansion of volatility | `@2027-03-31` |
+| AVGO > 390.43 → 495 | the 495 high within two or three months | `@2-3m` |
+| AVGO > 390.43 → 550s | the 550s and climbing over the following three to five months | `@3-5m` |
+| AMD > 519.56 → 606.00 / 630.67 | a three to five week target | `@3-5w` |
 
 The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
 `@2-3w`) went with its retirement on 11 Dec; the archive keeps their tags, as
-`docs/market_leaders_calls_retired_dec12.txt` keeps the 17 tags of the 6 Dec calls retired on 12 Dec.
-MSFT's 550s, META's 790s-800s and the low-180s of SPCX and GOOGL are zones in words, so they get the
+`docs/market_leaders_calls_retired_dec12.txt` keeps the 30 tags of the 6 Dec calls retired on 12 Dec.
+MSFT's and AVGO's 550s, META's 790s-800s, the low-180s of SPCX and GOOGL and PLTR's upper-120s are zones in words, so they get the
 time on their label and no box: there is no price to put one on.
 
 ## The dashboard
@@ -986,7 +990,7 @@ The 4 Dec star panel stays, as do 557.42, 498.83, 270.88 and 231.16. 498.83's no
 levels, five calls and bias, and that none of the eight is still in the box.
 
 **The fourth retirement, the Market Leaders calls, 12 Dec.** Once the Market Leaders weekly of
-12 Dec was in, the 6 Dec calls and bias of seven tickers were retired at the user's instruction, 33
+12 Dec was in, the 6 Dec calls and bias of ten tickers were retired at the user's instruction, 50
 lines with the comment that headed each, archived first, verbatim, in
 `docs/market_leaders_calls_retired_dec12.txt`, which gives the reason for each line against the
 candles of the week of 7 Dec. In short:
@@ -1000,15 +1004,32 @@ candles of the week of 7 Dec. In short:
 | GOOGL | < 295.14 fired before 6 Dec, 252.48 not reached; the rest never fired | < 292.63 → 252.95, > 292.63 → 332.57, < 252.95 → low-180s |
 | AMZN | none fired | > 271.10 → 283.59 / 291.88, > 291.88 → 309.10, < 239.45 → 212.41 / 199.43 |
 | TSM | below 384.22 all week, 318.48 not reached; > 385.46 never fired | < 384.82 → 291.48, < 291.48 → 192.10, > 385.46 → 453.57 |
+| PLTR | > 147.94 fired the week of 23 Nov, low 200s not reached; > 184.45 closed above on 9 Dec but not on the week; < 147.94 never fired | > 146.89 → low-200s, > 184.45 → 207.52 / 209.58, < 167.13 → 146.89 / 143.49, < 143.49 → upper-120s / 109.13 |
+| INTC | > 60.90 closed above on 1 and 3 Dec, not on the week, targets not reached; < 60.90 → 41.76 not reached | < 56.94 → 51.28 / 41.76, < 51.28 → 41.76, > 60.12 → 84.75 / 102.21 |
+| AMD | none fired since 6 Dec; 514.29 not reached | < 387.88 → 267.07, > 519.56 → 606.00 / 630.67 |
 
 Every 6 Dec level stays in the first box, notes unchanged, and a price already there is not entered
-again in the second (428.40, 398.01, 679.60, 640.70, 720.69, 104.83, 141.87, 181.70, 385.46). Some
+again in the second (428.40, 398.01, 679.60, 640.70, 720.69, 104.83, 141.87, 181.70, 385.46, 167.13,
+184.45, 207.52, 209.58, 84.75, 41.76, 606.00, 267.07). Some
 of those notes still name the retired calls, as the reports wrote them. Two retired calls have no
 successor, which is worth knowing: GOOGL's > 335.55 → 450s (the 12 Dec commentary calls a close
 above 332.57 a long-term buy signal and names no target) and TSM's < 384.22 → 318.48 (not repeated).
-MU's < 538.38 → 311.49 also has none: the 12 Dec commentary gives MU no sell call. The replay checks
+MU's < 538.38 → 311.49 also has none: the 12 Dec commentary gives MU no sell call. Nor does AMD's
+> 382.61 → 514.29: the 12 Dec commentary sees trade inside 387.88–519.56 through January instead. The replay checks
 each ticker's levels from both boxes, the new calls and their tags, and that no retired trigger is
 left.
+
+**The fifth retirement, AVGO's trade plan, 12 Dec.** With the Market Leaders weekly of 12 Dec in,
+the user asked for AVGO to be replaced with that plan. The trade plan as it stood after its two
+trims, its 7 levels (410, 400, 392, 380, 370, 335 and 326), its 6 calls, its bias and its three
+comments, went to `docs/avgo_plan_retired_dec12.txt` first, verbatim, and left the second box. At
+the 11 Dec close its ▲ 335 had fired on 1 Dec and again on 11 Dec, the ▼ 326 on 4 Dec, and nothing
+else; 370 was not reached (high 353.22). AVGO's block is now the commentary's: 495, 407.55, 390.43,
+353.58, 289.96 and 228.87, five calls and its bias. 495 and 289.96, the 3 Jun high and the 30 Mar
+low, are spoken prices again, so they are levels; they are also the major fib ladder's ends, which
+the fib layer still draws. The replay checks the archive parses back into the 7 levels, 6 calls and
+bias, that the risk multiples its notes quote are the arithmetic, and that none of its 14 lines or
+its comments is left in a box.
 
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
@@ -1123,7 +1144,11 @@ What Fri 11 Dec did, a day after the video:
 shows too: META closed under 637 on 3 Dec, a week before the video named the level, and that arrow
 predates the call.
 
-### AVGO: the 11 Dec trade plan, as a fib swing plan since 12 Dec
+### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
+
+**Replaced the same day** by the Market Leaders weekly of 12 Dec at the user's request (see the
+fifth retirement under Retiring a plan); the plan below is archived whole in
+`docs/avgo_plan_retired_dec12.txt` and is kept here as the record of how it was built.
 
 A trade plan the user sent on 11 Dec, entered as given in the second box; it replaced the 6 Dec
 weekly read (see Retiring a plan). On 12 Dec the user asked for half its 24 levels gone and a
@@ -1165,7 +1190,7 @@ off its own swings, so its fibs are not these.
   and 410 stay, as the plan's own levels. The notes quote the 11 Dec values and say so.
 - **The ✕ target is words.** Under 326 the plan names nothing, so `300s` names the area the recent
   fibs and the 7 Dec low point to, without putting a computed price on the chart.
-- **AVGO draws 7 lines**: 3 levels and 4 triggers, each trigger on a kept level, plus the
+- **AVGO drew 7 lines** while the plan stood: 3 levels and 4 triggers, each trigger on a kept level, plus the
   Fibonacci lines. It was 12 at the first trim, 24 with the full plan and 31 with the 6 Dec read.
 
 ## Breaks

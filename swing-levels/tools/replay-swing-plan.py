@@ -566,19 +566,22 @@ check("TSM: none of the retired 6 Dec calls is left", all(tp != 384.22 for tp, _
 # said once ("closing back below 127.94") and is on neither chart: entered as said, flagged. The candles
 # agree with every horizontal: 209.58 the high of the week of 5 Oct (the highest weekly CLOSE is 209.05),
 # 207.52 the high of 3 Nov 2025, 184.45 the low of 12 Oct, 167.13 the high of 16 Nov.
-prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 126.23, 109.02, 66.12, 63.40],
-    [(147.94, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (184.45, False, "low-200s"),
-     (147.94, True, 128.87), (147.94, True, 126.23), (147.94, True, 109.02)],
-    3, "Held inside 167.13–184.45",
+# On 12 Dec its calls and bias were retired (docs/market_leaders_calls_retired_dec12.txt), with the
+# comment on the 127.94 slip that went with them, and the 12 Dec weekly's three levels, seven calls and
+# bias went into the second box. 146.89 and 109.13 are the same channel lines as 147.94 and 109.02 a
+# week on: both readings stay. 143.49 is the close of the week of 16 Nov.
+prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 147.94, 128.87, 126.23, 109.02, 66.12, 63.40]
+    + [146.89, 143.49, 109.13],
+    [(146.89, False, "low-200s"), (184.45, False, 207.52), (184.45, False, 209.58), (167.13, True, 146.89),
+     (167.13, True, 143.49), (143.49, True, "upper-120s"), (143.49, True, 109.13)],
+    4, "Not sure what it wants to do",
     absent=(184.39, 176.82, 177.92, 3.85, 209.05, 127.94),
-    collapse=(184.45, False, "207.52 / 209.58 (by 31 Dec) / low-200s (2–3 wk)"))
-# 127.94 was said once and read as a slip for 147.94 on 6 Dec, on request: the same sentence sets up
-# both downside targets from the close below 147.94. The trigger note keeps the record.
-check("PLTR: the close below 147.94 names the 120s area and 109.02, each time said once",
-      trig_targets(prules, 147.94, True) == "128.87 / 126.23 (2–3 wk) / 109.02 (≤2 mo)")
-check("PLTR: the 109.02 call's note records the slip it was moved for",
-      any(tg == 109.02 and "127.94" in n for _, _, tg, n in prules))
-check("PLTR: the low 200s is kept as the words", sum(1 for _, _, tg, _ in prules if tg == "low-200s") == 2)
+    collapse=(184.45, False, "207.52 / 209.58"))
+check("PLTR: the close below 143.49 names the upper 120s within a week and 109.13 in 1–2 mo",
+      trig_targets(prules, 143.49, True) == "upper-120s (≤1 wk) / 109.13 (1–2 mo)")
+check("PLTR: the close below 167.13 names both ends of the low to mid 140s",
+      trig_targets(prules, 167.13, True) == "146.89 / 143.49")
+check("PLTR: none of the retired 6 Dec calls is left", all(tp not in (147.94,) for tp, _, _, _ in prules))
 import json as _json
 _pb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'PLTR_weekly.json'))
 def _bar(day, k):
@@ -589,16 +592,22 @@ check("PLTR: each horizontal is the week's high or low the charts say it is",
       == (209.58, 207.52, 184.45, 167.13, 128.87, 126.23, 66.12, 63.40))
 check("PLTR: closed below 147.94 three weeks ago and back above it the week after",
       _bar("2026-11-16", "c") < 147.94 < _bar("2026-11-23", "c"))
+check("PLTR: 143.49, the low settlement price, is the close of the week of 16 Nov", _bar("2026-11-16", "c") == 143.49)
 
 # --- INTC, added 6 Dec from a monthly and a weekly chart and the commentary read over them ---
 # The weekly chart prints "84.75 = 3/8", which settles the transcript's 847838: 84.75, not 84.78.
 # 139.57 (the A-B+A wave count) and 71.69 are printed and not discussed by number. 58.18 is spoken
 # ("5818") and on neither chart. The top-left box (60.19, 57.68, 58.51, -4.55) is the tool's last bar.
-irules = ticker_section("INTC", [139.57, 104.37, 84.75, 71.69, 60.90, 58.18, 41.76],
-    [(60.90, False, 84.75), (60.90, False, 104.37), (60.90, True, 41.76)],
-    2, "Pushed through the former channel bottom last week",
-    absent=(84.78, 60.19, 57.68, 58.51, 4.55, 1690, 847838, 10437, 4176, 5818),
-    collapse=(60.90, False, "84.75 / 104.37 (2–3 mo)"))
+# On 12 Dec its calls and bias were retired and the 12 Dec weekly's four levels, five calls and bias
+# went into the second box. Its 4176, 5128, 6012 and "8 84475" are 41.76, 51.28, 60.12 and 84.75.
+irules = ticker_section("INTC", [139.57, 104.37, 84.75, 71.69, 60.90, 58.18, 41.76] + [102.21, 60.12, 56.94, 51.28],
+    [(56.94, True, 51.28), (56.94, True, 41.76), (51.28, True, 41.76), (60.12, False, 84.75), (60.12, False, 102.21)],
+    3, "A very quiet stock now",
+    absent=(84.78, 60.19, 57.68, 58.51, 4.55, 1690, 847838, 10437, 4176, 5818, 5128, 6012, 84475),
+    collapse=(56.94, True, "51.28 (3–5 d) / 41.76 (by 31 Jan)"))
+check("INTC: none of the retired 6 Dec calls is left", all(tp != 60.90 for tp, _, _, _ in irules))
+check("INTC: the close above 60.12 names 84.75 by the end of Jan and 102.21 by the end of Q1",
+      trig_targets(irules, 60.12, False) == "84.75 (by 31 Jan) / 102.21 (by 31 Mar)")
 _ib = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'INTC_weekly.json'))
 _iw = _ib['t'].index("2026-11-30")
 check("INTC: last week traded through 60.90 and closed back below it",
@@ -607,13 +616,14 @@ check("INTC: last week traded through 60.90 and closed back below it",
 # candles close it at 58.51. The number is entered as said and its note says it is on neither chart.
 check("INTC: the 58.18 discrepancy is still what the notes describe (last close 58.51)",
       _ib['c'][_iw] == 58.51)
+check("INTC: 51.28 is also the close of the week of 16 Nov", _ib['c'][_ib['t'].index("2026-11-16")] == 51.28)
 
-# --- AVGO: the trade plan the user sent on 11 Dec, trimmed to 7 levels on 12 Dec ---
-# The user asked for half the levels gone and a logical swing plan by the fibs, then for the levels
-# close to each other gone too, so each zone keeps one line. The 7 kept are the plan's own prices,
-# unchanged; the 17 dropped, the plan's 8 calls, its bias and its comment are in
-# docs/avgo_plan_trimmed_dec12.txt with the 12-level first trim (checked below). The calls and bias are Claude's, off the fib
-# layer's ladders at the 11 Dec close, so no computed fib price may appear as a level or a target.
+# --- AVGO: the Market Leaders weekly of 12 Dec, which replaced the trade plan the same day ---
+# The user sent the trade plan on 11 Dec; it was trimmed to 7 levels on 12 Dec with calls and bias
+# redrawn off the fib layer, then replaced the same day, at the user's request, by the 12 Dec
+# commentary. The plan as it stood is in docs/avgo_plan_retired_dec12.txt (checked below). 495 and
+# 289.96 are spoken again, so they are levels now; every other price of the plan, its trims and the
+# fib ladders must be in neither box.
 AVGO_PLAN11 = [412, 410, 402, 400, 399, 397, 392, 388, 385, 382, 380, 376, 372, 370, 369, 367, 361, 359.49,
                356.64, 355, 352, 335, 328, 326]
 AVGO_TRIM1 = [412, 410, 400, 392, 388, 380, 370, 367, 355, 335, 328, 326]
@@ -621,33 +631,43 @@ AVGO_PLAN = [410, 400, 392, 380, 370, 335, 326]
 AVGO_DROPPED = tuple(v for v in AVGO_PLAN11 if v not in AVGO_PLAN)
 AVGO_FIBS = (353.22, 335.47, 324.49, 315.61, 306.73, 294.10, 278.00, 495.00, 416.67, 392.48, 368.29, 333.84, 289.96)
 AVGO_OLD = (404.37, 394.16, 357.50, 289.96, 251.88, 234.11)
-arules = ticker_section("AVGO", AVGO_PLAN,
-    [(335, False, 370), (370, False, 380), (370, False, 392), (392, False, 400), (392, False, 410),
-     (326, True, "300s")],
-    4, "Bounced from 278.00 through the major 0.786",
-    absent=AVGO_OLD + AVGO_DROPPED + AVGO_FIBS + (328.92, 312.80, 317.18, 26.90, 29.96, 394.404, 374.42),
-    collapse=(335, False, "370"))
-check("AVGO: 7 of the plan's 24 levels kept, every one at the price the plan gave",
-      len(AVGO_PLAN) == 7 and len(AVGO_DROPPED) == 17 and all(v in AVGO_PLAN11 for v in AVGO_PLAN))
-check("AVGO: no two of its lines closer than 8, a zone keeping one",
-      min(a - b for a, b in zip(AVGO_PLAN, AVGO_PLAN[1:])) >= 8)
-check("AVGO: every trigger and every numeric target sits on a kept level",
-      all(tp in AVGO_PLAN for tp, _, _, _ in arules)
-      and all(tg in AVGO_PLAN for _, _, tg, _ in arules if not isinstance(tg, str)))
-check("AVGO: the breakout and the continuation name theirs, and the ✕ names a zone in words",
-      trig_targets(arules, 370, False) == "380 / 392" and trig_targets(arules, 392, False) == "400 / 410"
-      and trig_targets(arules, 326, True) == "300s")
-check("AVGO: every long target is above its trigger and the ✕ is the only short",
-      all(tg > tp for tp, dn, tg, _ in arules if not dn) and [tp for tp, dn, _, _ in arules if dn] == [326])
-check("AVGO: the risk multiples the notes give are the arithmetic, 3.9R, 1.3R and 2.4R",
-      round((370 - 335) / (335 - 326), 1) == 3.9 and round((392 - 370) / (370 - 353.22), 1) == 1.3
-      and round((410 - 370) / (370 - 353.22), 1) == 2.4 and round(370 - 353.22) == 17
-      and "370 is 3.9R" in plan2 and "1.3R" in plan2 and "it is 2.4R" in plan2
-      and "~9 of risk" in plan2 and "~17 of risk" in plan2)
-check("AVGO: the bias says where the long plan ends, a daily close under 326",
-      parse(BOXES, "AVGO")[4].endswith("Daily ▼ 326 ends the long plan."))
-check("AVGO: the first box has no AVGO block left, so the plan is all the chart reads",
+AVGO_ML = [495, 407.55, 390.43, 353.58, 289.96, 228.87]
+arules = ticker_section("AVGO", AVGO_ML,
+    [(353.58, False, 390.43), (390.43, False, 495), (390.43, False, "550s"), (353.58, True, 289.96),
+     (289.96, True, 228.87)],
+    4, "Consolidating since Sep, when it settled below the rising channel bottom",
+    absent=tuple(v for v in AVGO_OLD + tuple(AVGO_PLAN11) + AVGO_FIBS if v not in AVGO_ML)
+           + (328.92, 312.80, 317.18, 26.90, 29.96, 394.404, 374.42),
+    collapse=(390.43, False, "495 (2–3 mo) / 550s (3–5 mo)"))
+check("AVGO: 353.58 carries a call each way, 390.43 up and 289.96 down",
+      trig_targets(arules, 353.58, False) == "390.43" and trig_targets(arules, 353.58, True) == "289.96")
+check("AVGO: the first box has no AVGO block left",
       parse(plan1, "AVGO")[2:4] == ([], []) and "\nAVGO:\n" not in plan1)
+
+# --- the AVGO trade plan as it stood, replaced 12 Dec ---
+ARCH6 = DOCS / 'avgo_plan_retired_dec12.txt'
+print("\nAVGO: the trade plan, replaced 12 Dec")
+check("the AVGO plan archive exists", ARCH6.exists())
+_a6 = open(ARCH6, encoding='utf-8').read() if ARCH6.exists() else ""
+if ARCH6.exists():
+    _v6 = _a6[_a6.index("(AVGO, the trade plan the user sent on 11 Dec 2026, trimmed"):]
+    _, _, a6sr, a6rules, a6bias = parse(_v6, "AVGO")
+    check("it holds the plan's 7 levels, unrated, in order", [(v, st) for v, st, _ in a6sr] == [(v, 0) for v in AVGO_PLAN])
+    check("it holds the plan's 6 calls, in order",
+          [(a, b, c) for a, b, c, _ in a6rules] == [(335, False, 370), (370, False, 380), (370, False, 392),
+           (392, False, 400), (392, False, 410), (326, True, "300s")])
+    check("it holds the plan's bias", a6bias.startswith("Bounced from 278.00 through the major 0.786")
+          and a6bias.endswith("Daily ▼ 326 ends the long plan."))
+    check("the risk multiples its notes give are the arithmetic, 3.9R, 1.3R and 2.4R",
+          round((370 - 335) / (335 - 326), 1) == 3.9 and round((392 - 370) / (370 - 353.22), 1) == 1.3
+          and round((410 - 370) / (370 - 353.22), 1) == 2.4 and round(370 - 353.22) == 17
+          and "370 is 3.9R" in _v6 and "1.3R" in _v6 and "it is 2.4R" in _v6
+          and "~9 of risk" in _v6 and "~17 of risk" in _v6)
+    _a6_lines = [l for l in _v6.split("\n") if l and not l.startswith(("(", " ", "AVGO:"))]
+    check("14 lines archived, none still in either box",
+          len(_a6_lines) == 14 and not any(l in plan for l in _a6_lines))
+    check("its three comments went with them", "(AVGO, the trade plan the user sent" not in plan
+          and "(The fibs as the fib layer drew them" not in plan and "(The swing structure." not in plan)
 
 # --- the 11 Dec AVGO plan as it stood, trimmed 12 Dec ---
 ARCH5 = DOCS / 'avgo_plan_trimmed_dec12.txt'
@@ -715,11 +735,12 @@ check("AVGO: the archived 289.96 is the low of the week of 30 Mar and 251.88 the
 # 382.61 is garbled four ways in the transcript and printed on the charts. The yellow boxes (379.00,
 # 382.61, 1.0541; 304.92) are the tool's channel readouts and the top-left box (466.00, 441.35, 451.14,
 # -39.29) its last bar. 267.07 is printed; the candles have that week's high a cent higher, at 267.08.
-mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07],
-    [(382.61, False, 514.29), (514.29, False, 606.00), (514.29, False, 633.46), (382.61, True, 267.07)],
-    3, "Tested the channel bottom ~2 wk ago",
-    absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346),
-    collapse=(514.29, False, "606 / 633.46 (3–5 wk)"))
+mdrules = ticker_section("AMD", [633.46, 606.00, 514.29, 382.61, 267.07] + [630.67, 519.56, 387.88],
+    [(387.88, True, 267.07), (519.56, False, 606.00), (519.56, False, 630.67)],
+    2, "Upward trend framework through Q1",
+    absent=(379.00, 1.0541, 304.92, 466.00, 441.35, 451.14, 39.29, 267.08, 38261, 3261, 38.261, 51429, 63346, 51956, 3878),
+    collapse=(519.56, False, "606 / 630.67 (3–5 wk)"))
+check("AMD: none of the retired 6 Dec calls is left", all(tp not in (382.61, 514.29) for tp, _, _, _ in mdrules))
 _mb = _json.load(open(pathlib.Path(__file__).resolve().parent.parent.parent / 'public' / 'bars' / 'AMD_weekly.json'))
 _mh = max(range(len(_mb['t'])), key=lambda i: _mb['h'][i])
 check("AMD: 606.00 is the low of the week that made the high (the low of the high)",
@@ -891,10 +912,32 @@ check("META: the close below 637 shows a fire on 3 Dec, before the call was made
 check("AMZN: the call under 246.8 has not fired", fires("AMZN", 246.8, True) == [])
 
 # Each block's comment says how Fri 11 Dec traded. Every one of those numbers is a candle.
-_said = plan2.replace("\n ", " ")
+check("AVGO: 495 is the 3 Jun high and 289.96 the 30 Mar low, as the comment says",
+      (fbar("AVGO", "2026-06-03", "h"), fbar("AVGO", "2026-03-30", "l")) == (495.00, 289.96)
+      and "the 3 Jun high, 495.00 on the candles" in plan2.replace("\n ", " "))
+check("AVGO: the week closed 350.80, 2.78 short of 353.58",
+      round(353.58 - fbar("AVGO", "2026-12-11", "c"), 2) == 2.78 and "2.78 short of 353.58" in plan2.replace("\n ", " "))
+# --- the 6 Dec Market Leaders calls and bias, retired 12 Dec ---
+ARCH7 = DOCS / 'market_leaders_calls_retired_dec12.txt'
+print("\nthe 6 Dec Market Leaders calls, retired 12 Dec")
+check("the Market Leaders archive exists", ARCH7.exists())
+if ARCH7.exists():
+    _a7 = open(ARCH7, encoding='utf-8').read()
+    _a7_lines = [l for l in _a7.split("\n") if l.startswith(("bias ", "< ", "> "))]
+    check("50 lines archived, ten biases and 40 calls, none still in either box",
+          len(_a7_lines) == 50 and sum(1 for l in _a7_lines if l.startswith("bias ")) == 10
+          and not any(l in plan for l in _a7_lines))
+    _a7_body = _a7[_a7.index("(MSFT if-then calls"):]
+    _a7_n = {tk: len(parse(_a7_body, tk)[3]) for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD")}
+    check("they parse back into the calls each ticker had", _a7_n == {"MSFT": 4, "META": 4, "MU": 4, "SPCX": 4,
+          "GOOGL": 4, "AMZN": 3, "TSM": 3, "PLTR": 7, "INTC": 3, "AMD": 4})
+    check("the first box says where they went", "docs/market_leaders_calls_retired_dec12.txt" in plan1.replace("\n ", " "))
+
+# AVGO's plan comments are in the archive since 12 Dec; what they say is still checked there.
+_said = (plan2 + "\n" + _a6).replace("\n ", " ")
 check("AVGO: the Nov highs in the comment are the candles', 369.82 on 12 Nov and 369.26 on 19 Nov",
       (fbar("AVGO", "2026-11-12", "h"), fbar("AVGO", "2026-11-19", "h")) == (369.82, 369.26)
-      and "369.82 on 12 Nov" in plan2.replace("\n ", " ") and "369.26 on 19 Nov" in plan2.replace("\n ", " "))
+      and "369.82 on 12 Nov" in _said and "369.26 on 19 Nov" in _said)
 # AVGO's 12 Dec plan is read off the fib layer, so every fib it quotes is what the layer drew at
 # the 11 Dec close, every swing it names is a candle, and the fires it reports are the closes'.
 _avb = FB["AVGO"]
@@ -1059,11 +1102,11 @@ WINDOWS = {
     "GOOGL": {(292.63, True): "1–2 wk", (292.63, False): "by 31 Jan", (252.95, True): "2–3 mo"},
     "AMZN":  {(239.45, True): "2–3 mo"},
     "TSM":   {(291.48, True): "2–3 mo", (385.46, False): "3–8 wk"},
-    "PLTR":  {(147.94, False): "1–2 mo", (184.45, False, 207.52): "by 31 Dec", (184.45, False, 209.58): "by 31 Dec",
-              (184.45, False, "low-200s"): "2–3 wk", (147.94, True, 128.87): "2–3 wk",
-              (147.94, True, 126.23): "2–3 wk", (147.94, True, 109.02): "≤2 mo"},
-    "INTC":  {(60.90, False): "2–3 mo"},
-    "AMD":   {(382.61, False): "1–2 wk", (514.29, False): "3–5 wk", (382.61, True): "3–5 wk"},
+    "PLTR":  {(143.49, True, "upper-120s"): "≤1 wk", (143.49, True, 109.13): "1–2 mo"},
+    "INTC":  {(56.94, True, 51.28): "3–5 d", (56.94, True, 41.76): "by 31 Jan", (51.28, True): "3–5 wk",
+              (60.12, False, 84.75): "by 31 Jan", (60.12, False, 102.21): "by 31 Mar"},
+    "AMD":   {(519.56, False): "3–5 wk"},
+    "AVGO":  {(390.43, False, 495): "2–3 mo", (390.43, False, "550s"): "3–5 mo"},
 }
 ntag = 0
 for tk, want in WINDOWS.items():
@@ -1079,7 +1122,7 @@ for tk, want in WINDOWS.items():
             k[:2] == key2 and len(k) == 3 for k in want) else want.get(key3, "")
         check("%s %s %s => %s: %s" % (tk, "<" if dn else ">", tp, tg, exp or "no time named"),
               win[3] == exp)
-check("36 tags in the plan, each one entered on purpose", ntag == 36)
+check("34 tags in the plan, each one entered on purpose", ntag == 34)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
