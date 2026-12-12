@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1756 lines</span><span>159.2 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1769 lines</span><span>160.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels — swing structure, horizontal levels built from the chart&#x27;s own pivots, and</span>
@@ -262,6 +262,7 @@ trigCol   = input.color(#ffb300, &quot;Open windows, bias, last signal&quot;, gr
 
 labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB, tooltip = &quot;Applies to the price labels at the right edge, the pivot tags and the trigger arrows. Raising it is the quickest way to make the chart readable on a big screen; the dashboard has its own setting below.\n\nThe price labels sit in one column with the number first. Where two would overlap they stack, each taking as many rows as it has lines, and the row height follows this size.&quot;)
 labNote  = input.int(26, &quot;Notes on the chart up to (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A pasted note this short or shorter is written on the chart beside its price: * minor, *** wkly containment DP. A longer one shows as … and is read by hovering over the label, word for word, never shortened. A trigger&#x27;s label lists its targets; the time each gives itself and the calls are on hover.\n\n0 puts every note on hover. 200 writes them all on the chart again, wrapped at the width below.&quot;)
+labGap   = input.float(1.0, &quot;Label spacing ×&quot;, minval = 0.5, maxval = 4, step = 0.25, group = GRP_DB, tooltip = &quot;How far apart labels at nearby prices are pushed. The script measures the height of a row of text from the bars in view, since it cannot read the price scale. Where something else stretches the scale, a line far from price or another indicator, rows are taller than it measures and labels can still touch: raise this until they clear. 1 as shipped.&quot;)
 labWrap  = input.int(0, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A label longer than this breaks onto more lines at the spaces between words. The price stays at the start of the first line and the lines under it start beneath the words. 0 keeps every label on one line.&quot;)
 labLines = input.int(3, &quot;Lines per label, at most&quot;, minval = 1, maxval = 6, group = GRP_DB, tooltip = &quot;A note that would need more lines than this at the width above is given longer lines instead, so every word stays on the chart and no label grows taller than this.&quot;)
 
@@ -289,7 +290,19 @@ int   xr   = bar_index + 20
 <span class="c">// ATR shrinks relative to the pane on slow charts, and the span of the drawn levels includes</span>
 <span class="c">// prices hundreds of points off-screen. TSLA&#x27;s runs 231 to 557, which made every label within</span>
 <span class="c">// 27 points a &quot;collision&quot; on a 1h chart where a row of text is about 2 points tall.</span>
-float viewRng = ta.highest(high, 100) - ta.lowest(low, 100)
+<span class="c">//</span>
+<span class="c">// Since 12 Dec it reads the bars actually in view instead, from the chart&#x27;s zoom: KO&#x27;s daily</span>
+<span class="c">// zoomed out to a year had rows three times taller in price than the last 100 bars made them,</span>
+<span class="c">// and close levels printed over each other. Reading the zoom makes the script run again whenever</span>
+<span class="c">// the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and</span>
+<span class="c">// `Label spacing` scales either, for a price scale stretched by something other than the bars.</span>
+var float visHi = na
+var float visLo = na
+if time &gt;= chart.left_visible_bar_time and time &lt;= chart.right_visible_bar_time
+    visHi := na(visHi) ? high : math.max(visHi, high)
+    visLo := na(visLo) ? low : math.min(visLo, low)
+float rng100  = ta.highest(high, 100) - ta.lowest(low, 100)
+float viewRng = (na(visHi) or na(visLo) or visHi &lt;= visLo ? rng100 : visHi - visLo) * labGap
 
 labRows(string s) =&gt;
     s == &quot;Tiny&quot; ? 48 : s == &quot;Small&quot; ? 38 : s == &quot;Large&quot; ? 22 : 30
@@ -1855,7 +1868,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>1212 lines</span><span>85.1 KB</span></p>
+    <p class="meta"><span>README.md</span><span>1219 lines</span><span>85.6 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2236,6 +2249,13 @@ is 45 characters. The furthest a label sits from its own line, in rows of text, 
 one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0.7, AMZN 1.4 → 0.4. What is
 left is levels that really are that close together, TSLA&#x27;s 350.13, 348.23, 344.84 and 344.31 among
 them, and they still stack in price order.
+
+**Rows are measured on the bars in view** since the same day. KO&#x27;s daily, zoomed out to a year,
+printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was taken from the last
+100 bars, a third of what was on screen. The script now reads the chart&#x27;s zoom, which makes it run
+again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
+stretched by something other than the bars, a line far from price or another indicator, still makes
+rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
 
 ### Stacking
 
@@ -3071,7 +3091,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit bd4cb324, 12 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 748b8d31, 12 Dec 2026.</footer>
 </div>
 <script>
 {
