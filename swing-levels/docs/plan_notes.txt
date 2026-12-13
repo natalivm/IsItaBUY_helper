@@ -246,7 +246,13 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  **** & this file reads it as a true horizontal on his chart, so 420.17 is entered flat beside it.
  His call above 345.34 quotes 417.83–433.16 & says to call it 420 & change, so it targets 420.17.
  The 269.49 call also needs the wk to settle < 346.78, which a daily close cannot test, so that is
- in its note. 376.79 is a trigger as well as a target & draws as the trigger.)
+ in its note. 376.79 is a trigger as well as a target & draws as the trigger.
+
+ The same day, at the owner's word, four older levels went too, each within 1.33 of a line this
+ block gives for the same thing: 398.12 & 378.12, his 11 Dec fibs from 345.75, now 397.30 &
+ 376.79 from 343.60; 297.83, the Jul low as spoken on 11 Dec, now 297.38; & 231.16 of 4 Dec,
+ now 231.35. All 4 are archived whole in docs/tsla_levels_retired_dec13.txt. 420.17 stays
+ flat, as above, at the owner's word.)
 
 ==================== Second box, planText2 ====================
 

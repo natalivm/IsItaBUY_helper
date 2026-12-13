@@ -1,0 +1,35 @@
+(TSLA, four levels from the Wicked Stocks reports of Fri 4 Dec 2026 (231.16) and Fri 11 Dec
+ 2026 (398.12, 378.12 and 297.83).
+
+ RETIRED FROM swing-levels.pine ON 13 Dec 2026, at the owner's instruction, after the 14 Dec
+ commentary went in as the TSLA block dated 2026-12-14. Each sat within 1.33 of a level that
+ block gives for the same thing, so the chart drew two lines where the reports mean one, and the
+ notes of the three from 11 Dec named triggers retired the same day
+ (docs/tsla_plan_retired_dec13.txt). Every other TSLA level stays in the box: the 4 Dec star
+ panel, 557.42 and 498.83, and of the 11 Dec levels 433.16 and 348.23.
+
+ Why each went:
+ - 398.12: the 0.618 of Thu 10 Dec's low 345.75 to the 3 Dec high 430.50, 398.13. Fri 11 Dec's
+   lower low, 343.60, moved it to 397.30, the 14 Dec block's 5/8 Fibonacci, 0.82 below. Its note
+   names the daily close above 362.45, retired.
+ - 378.12: the 0.382 of the same leg. From 343.60 it is 376.80, the 14 Dec block's 3/8 Fibonacci
+   376.79 and its trigger, 1.33 below. Its note names the same retired call.
+ - 297.83: the Jul low as the 11 Dec commentary spoke it. The candle low of 29 Jul is 297.38,
+   which the 14 Dec commentary spoke and which stands in its block, 0.45 below. Its note names
+   the daily close below 344.31, retired.
+ - 231.16: the 4 Dec report's level converging next spring. The 14 Dec commentary gives the
+   horizontal channel bottom at 231.35, the 230s, his clarified objective by spring, 0.19 above.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 4 lines, exactly as they stood, each under the header of the block it stood in, restorable
+ by pasting the blocks below back into the first paste box. Each would draw beside the 14 Dec
+ level that replaced it.)
+TSLA:
+231.16 -  Converging next spring, end of Q1 into early Q2
+
+TSLA:
+398.12 -  In reach by the end of next week after a daily ▲ 362.45
+378.12 -  Likely Mon–Tue after a daily ▲ 362.45
+297.83 -  The Jul low, within 2–3 wk after a daily ▼ 344.31

@@ -58,8 +58,8 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("36 levels parsed (19 panel + 3 unrated from the Mon report + 5 left of the 11 Dec one + 8 from\n"
-      "        the 14 Dec one, then 352 from the 10 Dec video in the second box)", len(sr) == 36)
+check("32 levels parsed (19 panel + 2 unrated from the Mon report + 2 left of the 11 Dec one + 8 from\n"
+      "        the 14 Dec one, then 352 from the 10 Dec video in the second box)", len(sr) == 32)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -70,9 +70,9 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("17 unrated levels, none given a star rating here",
-      unrated == [557.42, 498.83, 231.16,
-                  433.16, 398.12, 378.12, 348.23, 297.83,
+check("13 unrated levels, none given a star rating here",
+      unrated == [557.42, 498.83,
+                  433.16, 348.23,
                   420.17, 397.30, 346.78, 345.34, 321.71, 297.38, 269.49, 231.35, 352])
 # The 10 Dec video's TSLA level is in the second box: 352, his triangle breakdown, a whole number as
 # spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
@@ -92,15 +92,17 @@ if ARCH3.exists():
           [(v, st) for v, st, _ in _a3sr] == [(344.3, 0)] and "20 plus point move down" in _a3sr[0][2] and not _a3r)
 else:
     check("the removed 344.3 is archived in docs/tsla_video_level_removed_dec11.txt", False)
-# 297.83 is the Jul low as the 11 Dec commentary spoke it, 297.38 as the 14 Dec one did, which is
-# also the candle low. A level the user gave is entered as given, so neither is swapped for the other.
-check("297.83 kept as spoken on 11 Dec and 297.38 as spoken on 14 Dec, neither swapped for the other",
-      297.83 in stars and 297.38 in stars)
-# 417.83, 231.16, 433.16 and 348.23 were already listed when a later report named them again. A second
-# line at the same price draws twice, so each must appear exactly once. 270.88 is not listed at all:
-# on 14 Dec it became the was line of 269.49, the same channel bottom read a week later.
-check("417.83, 231.16, 433.16 & 348.23 each listed once, and 270.88 not at all",
-      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 231.16, 433.16, 348.23))
+# 297.83 was the Jul low as the 11 Dec commentary spoke it, 297.38 as the 14 Dec one did, which is
+# also the candle low. Neither was swapped for the other: 297.83 stood at the price given until the
+# owner retired it on 13 Dec, with 378.12, 398.12 and 231.16, each a cent to a dollar and a third
+# from a 14 Dec level for the same thing (docs/tsla_levels_retired_dec13.txt, checked further down).
+check("297.38 stands as spoken on 14 Dec, and 297.83, spoken on 11 Dec, is retired, not rewritten",
+      297.38 in stars and 297.83 not in stars)
+# 417.83, 433.16 and 348.23 were already listed when a later report named them again. A second line at
+# the same price draws twice, so each must appear exactly once. 270.88 is not listed at all: on 14 Dec
+# it became the was line of 269.49, the same channel bottom read a week later.
+check("417.83, 433.16 & 348.23 each listed once, and 270.88 not at all",
+      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 433.16, 348.23))
       and 270.88 not in stars)
 check("453.40 and 417.83 match the lines drawn on the chart",
       453.40 in stars and 417.83 in stars)
@@ -166,6 +168,27 @@ if ARCH4.exists():
           len(_arch4_lines) == 13 and not any(l in plan for l in _arch4_lines)
           and "\nfrom 2026-12-11\n" not in plan)
 check("no 11 Dec call is left in the box", not any(tp in (362.45, 344.31) for tp, _, _, _ in rules))
+# The same day, at the owner's word, four older levels that sat beside a 14 Dec one for the same
+# thing: 398.12 and 378.12, his fibs before Friday's lower low, 297.83, the Jul low as spoken on
+# 11 Dec, and 231.16, the 4 Dec convergence the 14 Dec report puts at 231.35. Archived first, verbatim.
+ARCH5 = DOCS / 'tsla_levels_retired_dec13.txt'
+check("the archive of the four levels exists", ARCH5.exists())
+if ARCH5.exists():
+    _arch5 = open(ARCH5, encoding='utf-8').read()
+    _, _, a5sr, a5rules, a5bias = parse(_arch5[_arch5.index("\nTSLA:\n") + 1:], "TSLA")
+    print("    archived levels: %s" % ", ".join("%.2f" % v for v, _, _ in a5sr))
+    check("it holds 231.16, 398.12, 378.12 and 297.83, unrated, in the order they stood, with their notes",
+          [(v, st) for v, st, _ in a5sr] == [(231.16, 0), (398.12, 0), (378.12, 0), (297.83, 0)]
+          and all(t for _, _, t in a5sr) and not a5rules and a5bias == "")
+    _arch5_lines = [l for l in _arch5[_arch5.index("\nTSLA:\n") + 1:].split("\n") if l and l != "TSLA:"]
+    check("4 lines archived, none still in the paste box", len(_arch5_lines) == 4
+          and not any(l in plan for l in _arch5_lines))
+    # 376.79 is a trigger of the 14 Dec block, not a listed level, so the drawn prices are both.
+    _drawn14 = set(stars) | {tp for tp, _, _, _ in rules}
+    check("each sits within 1.33 of the 14 Dec line that replaced it: 231.35, 397.30, 376.79, 297.38",
+          all(p in _drawn14 and abs(p - v) <= 1.33 for v, p in
+              ((231.16, 231.35), (398.12, 397.30), (378.12, 376.79), (297.83, 297.38))))
+check("none of the four is left in the box", not any(v in stars for v in (231.16, 398.12, 378.12, 297.83)))
 # The three lines read again on 14 Dec are drawn at the new reading, sloped from the old one: the price
 # given is never changed, and the replaced reading is its was line. 270.88's is dated 7 Dec, the
 # Monday of the weekly bar he read it on (plan_notes.txt).
@@ -1263,8 +1286,8 @@ check("TSLA: all 16 single-star minors become ticks, none is a trigger",
       tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
                388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 16 unrated levels off a trigger are not made ticks",
-      all(v in full for v in (557.42, 498.83, 231.16, 433.16, 398.12, 378.12, 348.23, 297.83,
+check("TSLA: the 12 unrated levels off a trigger are not made ticks",
+      all(v in full for v in (557.42, 498.83, 433.16, 348.23,
                               420.17, 397.30, 346.78, 321.71, 297.38, 269.49, 231.35, 352)))
 check("TSLA: 345.34, a level on a trigger, draws as the trigger", 345.34 in trig and 345.34 not in full)
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
