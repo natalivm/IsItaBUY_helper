@@ -418,9 +418,26 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
 
  This script's own ladder runs the other way, from the 25 Nov low 548.13 up to the 10 Dec high
  776.73, measured down from the high. 722.78, 689.40 & 662.43. Its 0 is his trigger, its 0.236
- lands among 720.69, 725 & 726.97 & its 0.5 2.57 < 665, so neither draws a line of its
+ lands between 720.69 & 726.97 & its 0.5 2.57 < 665, so neither draws a line of its
  own. It draws no ladder of a fall.
 
  726.97 sat 0.11 < 727.08, the 4 Dec close in the first box, & 782.69 3.57 < 786.26. At the
  owner's word both older lines were retired the same day, archived whole in
  docs/mu_levels_retired_dec13.txt.)
+
+
+[META, MU, AMZN & TSLA, four levels retired 13 Dec]
+(At the owner's word, after a check of the stocks that had bounced off their late Nov lows for
+ the same fault as MU's 727.08 & 786.26, four more older levels went, each within 3.70 of a newer
+ line for the same thing, so the chart drew two where the reports mean one.
+
+ META 640.70 of 6 Dec, first box, "▲ this week & 679.60 is likely next week". Mon 7 Dec closed
+ 650.60 & 679.60 was reached Fri 11 Dec, high 687.93. The 10 Dec video's 640 is 0.70 under it.
+ MU 725 of 6 Dec, first box, the channel top from memory, 725 & change. The video's 726.97 is
+ 1.97 over it. AMZN 239.5, the 10 Dec video's triangle bottom, second box, 0.05 over 239.45,
+ the 12 Dec channel bottom. The video's call < 246.8 for 239.5 stays, so its target still draws.
+ TSLA 352, the 10 Dec video's breakdown line, second box, 0.94 under the 14 Dec trigger 352.94,
+ Fri 11 Dec's high as spoken. It was the only line of its block, so the block's TSLA header went w/ it.
+
+ All 4 are archived whole in docs/levels_retired_dec13.txt. Notes above that name them are left
+ as written, being what the reports said when they were entered.)

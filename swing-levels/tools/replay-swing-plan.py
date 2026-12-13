@@ -58,8 +58,8 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("32 levels parsed (19 panel + 2 unrated from the Mon report + 2 left of the 11 Dec one + 8 from\n"
-      "        the 14 Dec one, then 352 from the 10 Dec video in the second box)", len(sr) == 32)
+check("31 levels parsed (19 panel + 2 unrated from the Mon report + 2 left of the 11 Dec one + 8 from\n"
+      "        the 14 Dec one), 352 from the 10 Dec video retired 13 Dec", len(sr) == 31)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -70,17 +70,19 @@ check("428.14 and 417.83 carry 4 stars", stars.get(428.14) == 4 and stars.get(41
 check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
-check("13 unrated levels, none given a star rating here",
+check("12 unrated levels, none given a star rating here",
       unrated == [557.42, 498.83,
                   433.16, 348.23,
-                  420.17, 397.30, 346.78, 345.34, 321.71, 297.38, 269.49, 231.35, 352])
-# The 10 Dec video's TSLA level is in the second box: 352, his triangle breakdown, a whole number as
-# spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
-# at the user's request, the Wicked trigger 344.31 a cent away marking the same low. The archive is
-# the record and must hold the line verbatim.
+                  420.17, 397.30, 346.78, 345.34, 321.71, 297.38, 269.49, 231.35])
+# The 10 Dec video's TSLA level stood in the second box: 352, his triangle breakdown, a whole number
+# as spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
+# at the user's request, the Wicked trigger 344.31 a cent away marking the same low. 352 went on 13 Dec
+# at the owner's request, 0.94 under the 14 Dec trigger 352.94, and its block with it, being the only
+# line of it (docs/levels_retired_dec13.txt, checked with the MU levels). The archives are the record
+# and must hold the lines verbatim.
 _, _, _tsr2, _tr2, _tb2 = parse(plan2, "TSLA")
-check("the second box gives TSLA 352, as spoken, unrated, with no call and no bias",
-      [(v, st) for v, st, _ in _tsr2] == [(352, 0)] and len(_tr2) == 0 and _tb2 == "")
+check("the second box gives TSLA nothing now: no level, no call, no bias, no header",
+      _tsr2 == [] and len(_tr2) == 0 and _tb2 == "" and "\nTSLA:\n" not in "\n" + plan2)
 ARCH3 = DOCS / 'tsla_video_level_removed_dec11.txt'
 # The trigger 344.31 beside it went on 13 Dec with the rest of the 11 Dec calls, checked further down.
 check("344.3 is gone from both boxes, and so is 344.31, retired with the 11 Dec calls",
@@ -331,8 +333,10 @@ for v, st, tag in esr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 # The second box adds the 10 Dec video's five, after the first box's seven. 648.5 and 648.4 were
 # both said for one level, the 11 Nov high 648.45, so both are entered.
-META_WANT = [679.60, 640.70, 543.58, 509.77, 384.33, 358.61, 327] + [655, 648.5, 648.4, 640, 627] + [805.45, 796.25, 691.52]
-check("15 levels parsed, 7 from 6 Dec, 5 from the 10 Dec video and 3 from 12 Dec", len(esr) == 15)
+# 640.70 of 6 Dec, "this week", was retired on 13 Dec at the owner's request, 0.70 over the video's
+# 640 (docs/levels_retired_dec13.txt, checked with the MU levels).
+META_WANT = [679.60, 543.58, 509.77, 384.33, 358.61, 327] + [655, 648.5, 648.4, 640, 627] + [805.45, 796.25, 691.52]
+check("14 levels parsed, 6 from 6 Dec, 5 from the 10 Dec video and 3 from 12 Dec", len(esr) == 14)
 check("every price present, each block highest first", [v for v, _, _ in esr] == META_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in esr))
@@ -367,7 +371,7 @@ check("679.60 names 805.45 in 2–3 mo, the time the commentary gives twice", tr
 # --- MU, added 6 Dec from a weekly chart and the commentary read over it ---
 # Unrated like MSFT and META. 487.89, the charting tool's cursor readout in the yellow box, must NOT
 # appear: it is not in the commentary. 727.08 (last week's close) and 725 (the channel top, "725 and
-# change", recalled from memory) are spoken, so they are entered exactly as said.
+# change", recalled from memory) were spoken, so they were entered exactly as said; both are retired.
 print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(BOXES, "MU")
 for v, st, tag in usr:
@@ -377,9 +381,10 @@ for v, st, tag in usr:
 MU_VIDEO = [856.80, 845.83, 827.54, 807.84, 799.70, 782.69, 776.73, 726.97, 705, 665]
 # 786.26 and 727.08 of 6 Dec were retired on 13 Dec at the owner's request, each within 3.57 of a
 # line of the video's (docs/mu_levels_retired_dec13.txt, checked below).
-MU_WANT = [1255.00, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_VIDEO
-check("19 levels parsed, 6 from 6 Dec, 3 from 12 Dec and 10 from the video", len(usr) == 19)
-check("all 19 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
+# 725 went the same day, 1.97 under the video's 726.97 (docs/levels_retired_dec13.txt, below).
+MU_WANT = [1255.00, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_VIDEO
+check("18 levels parsed, 5 from 6 Dec, 3 from 12 Dec and 10 from the video", len(usr) == 18)
+check("all 18 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
@@ -387,8 +392,8 @@ check("every level kept its label", all(tag for _, _, tag in usr))
 check("487.89 (cursor readout, not in the commentary) was not entered",
       all(round(v) != 488 for v, _, _ in usr)
       and all(round(x) != 488 for tp, _, tg, _ in urules for x in (tp, tg)))
-check("725 entered as said, its note saying it is from memory and not exact",
-      [st for v, st, tag in usr if v == 725 and "725 & change" in tag] == [0])
+check("725, entered as said from memory, is retired, not rounded to the 726.97 beside it",
+      not any(v == 725 for v, _, _ in usr) and any(v == 726.97 for v, _, _ in usr))
 check("no ^MU one-line form leaked in", uups == [] and udns == [])
 
 print("\nMU: if-then rules")
@@ -450,6 +455,32 @@ check("neither is left, and each sat within 3.57 of the video line that replaced
       not any(v in (786.26, 727.08) for v, _, _ in usr)
       and round(786.26 - 782.69, 2) == 3.57 and round(727.08 - 726.97, 2) == 0.11
       and all(any(v == p for v, _, _ in usr) for p in (782.69, 726.97)))
+# Four more went the same day, at the owner's request after a check of the stocks that had bounced:
+# META 640.70 and MU 725 from the first box, AMZN 239.5 and TSLA 352 from the 10 Dec video in the
+# second. Each sat within 3.70 of a newer line for the same thing.
+ARCH9 = DOCS / 'levels_retired_dec13.txt'
+check("the archive of the four levels retired after the bounce check exists", ARCH9.exists())
+if ARCH9.exists():
+    _arch9 = open(ARCH9, encoding='utf-8').read()
+    _a9_body = _arch9[_arch9.index("\nMETA:\n") + 1:]
+    _a9 = {tk: parse(_a9_body, tk) for tk in ("META", "MU", "AMZN", "TSLA")}
+    check("it holds META 640.70, MU 725, AMZN 239.5 and TSLA 352, each unrated with its note, no call, no bias",
+          all([(v, st) for v, st, _ in _a9[tk][2]] == [(px, 0)] and all(t for _, _, t in _a9[tk][2])
+              and not _a9[tk][3] and _a9[tk][4] == ""
+              for tk, px in (("META", 640.70), ("MU", 725), ("AMZN", 239.5), ("TSLA", 352))))
+    _a9_lines = [l for l in _a9_body.split("\n") if l and not l.endswith(":")]
+    check("4 lines archived, none still in the paste boxes", len(_a9_lines) == 4
+          and not any(l in plan for l in _a9_lines))
+_a9_now = {tk: [v for v, _, _ in parse(BOXES, tk)[2]] for tk in ("META", "MU", "AMZN", "TSLA")}
+check("none is left, and each sat within 3.70 of the newer line beside it: 640, 726.97, 239.45, 352.94",
+      640.70 not in _a9_now["META"] and 725 not in _a9_now["MU"]
+      and 239.5 not in _a9_now["AMZN"] and 352 not in _a9_now["TSLA"]
+      and 640 in _a9_now["META"] and 726.97 in _a9_now["MU"] and 239.45 in _a9_now["AMZN"]
+      and any(tp == 352.94 for tp, _, _, _ in parse(BOXES, "TSLA")[3])
+      and [round(a - b, 2) for a, b in ((640.70, 640), (726.97, 725), (239.5, 239.45), (352.94, 352))]
+          == [0.70, 1.97, 0.05, 0.94])
+check("AMZN's call below 246.8 still names 239.5, so its target still draws",
+      (246.8, True, 239.5) in [(tp, dn, tg) for tp, dn, tg, _ in parse(BOXES, "AMZN")[3]])
 
 # --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
 # The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.
@@ -554,8 +585,10 @@ check("GOOGL: 292.63 draws once each way",
 # On 12 Dec its calls and bias were retired and the 12 Dec weekly's seven levels, five calls and
 # bias went into the second box, after the video's. The transcript's "271 ten" is 271.10. Five of
 # the 6 Dec levels, 308.41, 281.94, 238.79, 211.84 and 198.29, were retired the same day as last
-# week's readings of 309.10, 283.59, 239.45, 212.41 and 199.43.
-arules = ticker_section("AMZN", [307.04, 274.48] + [257.7, 252.3, 248, 239.5]
+# week's readings of 309.10, 283.59, 239.45, 212.41 and 199.43. The video's 239.5 went on 13 Dec at the
+# owner's request, 0.05 over 239.45 (docs/levels_retired_dec13.txt); its call below 246.8 for 239.5
+# stays, so the target still draws.
+arules = ticker_section("AMZN", [307.04, 274.48] + [257.7, 252.3, 248]
     + [309.10, 291.88, 283.59, 271.10, 239.45, 212.41, 199.43],
     [(246.8, True, 239.5), (271.10, False, 283.59), (271.10, False, 291.88), (291.88, False, 309.10),
      (239.45, True, 212.41), (239.45, True, 199.43), (239.45, False, 309.10)],
@@ -933,8 +966,9 @@ check("IWM: the close below 265 fired on 10 Dec at 264.13, and 11 Dec closed und
 
 ticker_section("VIX", [31, 28.3, 26, 24, 22.8], [], 0, "Watching for the right shoulder")
 
-# The video's TSLA, META and AMZN levels went into the second box too. TSLA's are checked with the
-# rest of TSLA above, META's and AMZN's in their sections; what is left is the candles they cite.
+# The video's TSLA, META and AMZN levels went into the second box too. TSLA's 352 and AMZN's 239.5 were
+# retired on 13 Dec, checked with the MU levels; META's and AMZN's others are checked in their sections.
+# What is left is the candles they cite.
 check("META: 648.45 is the 11 Nov high, said as both 648.4 and 648.5", fbar("META", "2026-11-11", "h") == 648.45)
 check("META: the 50 DMA was 655.27 on 10 Dec, his about 655", sma("META", "2026-12-10", 50) == 655.27)
 # winFrom is 30 Nov for every call, so a cross before 10 Dec shows too. META closed under 637 on
@@ -1339,9 +1373,9 @@ check("TSLA: all 16 single-star minors become ticks, none is a trigger",
       tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
                388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 12 unrated levels off a trigger are not made ticks",
+check("TSLA: the 11 unrated levels off a trigger are not made ticks",
       all(v in full for v in (557.42, 498.83, 433.16, 348.23,
-                              420.17, 397.30, 346.78, 321.71, 297.38, 269.49, 231.35, 352)))
+                              420.17, 397.30, 346.78, 321.71, 297.38, 269.49, 231.35)))
 check("TSLA: 345.34, a level on a trigger, draws as the trigger", 345.34 in trig and 345.34 not in full)
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
            "SPY", "QQQ", "NVDA", "IWM", "VIX"):

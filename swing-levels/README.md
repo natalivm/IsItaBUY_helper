@@ -32,6 +32,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 | `docs/mu_levels_retired_dec13.txt` | MU's 786.26 and 727.08 of 6 Dec, retired 13 Dec at the owner's request, each beside a line of the weekend video's: both lines verbatim |
+| `docs/levels_retired_dec13.txt` | META's 640.70 and MU's 725 of 6 Dec and the 10 Dec video's AMZN 239.5 and TSLA 352, retired 13 Dec at the owner's request after a check of the stocks that had bounced, each within 3.70 of a newer line for the same thing: the 4 lines verbatim, under their headers |
 | `docs/tsla_levels_retired_dec13.txt` | TSLA's 231.16 of 4 Dec and 398.12, 378.12 and 297.83 of 11 Dec, retired 13 Dec at the owner's request, each beside a 14 Dec line for the same thing: the 4 lines verbatim |
 | `docs/tsla_plan_retired_dec13.txt` | TSLA's 11 Dec bias and nine calls, and 270.88, 344.84 and 321.46, retired 13 Dec when the 14 Dec commentary replaced them: all 13 lines and the block's date line verbatim, with why each went |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
@@ -607,13 +608,13 @@ block in the second:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and of Mon 14 Dec (levels, calls and bias, entered 13 Dec); the 10 Dec video | 19 star-rated panel + 2 unrated from the 4 Dec report + 2 unrated from 11 Dec + 8 unrated from 14 Dec + 352 from the video | 9 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and of Mon 14 Dec (levels, calls and bias, entered 13 Dec) | 19 star-rated panel + 2 unrated from the 4 Dec report + 2 unrated from 11 Dec + 8 unrated from 14 Dec | 9 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
-| META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 15, all unrated: 7 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box) | 19, all unrated: 6 from 6 Dec, 3 from 12 Dec, 10 from the video | 8 |
+| META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 14, all unrated: 6 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box) | 18, all unrated: 5 from 6 Dec, 3 from 12 Dec, 10 from the video | 8 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 8 from 6 Dec, 2 from 12 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
-| AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 13, all unrated: 2 from 6 Dec, 4 from the video, 7 from 12 Dec | 7 |
+| AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 12, all unrated: 2 from 6 Dec, 3 from the video, 7 from 12 Dec | 7 |
 | TSM | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
 | PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 8 from 6 Dec, 3 from 12 Dec | 7 |
 | INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 4 from 6 Dec, 4 from 12 Dec | 5 |
@@ -676,8 +677,9 @@ possible mis-hearing and added on 6 Dec on request.
 
 **MU carried two spoken numbers that are not on its chart.** 727.08 was last week's close (retired
 13 Dec, with 786.26, for the weekend video's 726.97 and 782.69), and 725 is
-the channel top as the commentary recalls it from memory: "725 and change". It is entered as `725`,
-the number said, and its note says it is not exact, so the true line sits a little above it. The
+the channel top as the commentary recalls it from memory: "725 and change". It was entered as `725`,
+the number said, its note saying it is not exact, and retired later on 13 Dec, 1.97 under the
+video's 726.97 (`docs/levels_retired_dec13.txt`). The
 yellow box reading 487.89 is the one number left out: it is the charting tool's cursor readout on
 the channel line, never spoken and not a published level, and the replay asserts it stays out.
 
@@ -1199,6 +1201,24 @@ of their lines is left in either box, that the three new levels carry the readin
 and that no line in either box carries a colon: a colon anywhere makes the line a ticker's header,
 and one in a note, "376.79: the 420s", cut this block to four calls while it was being entered.
 
+**The eighth retirement, four levels beside newer ones, 13 Dec.** After MU's 727.08 and 786.26 went
+for the weekend video's lines, the owner asked which other stocks that had already bounced carried
+the same fault: an older line within a few dollars of a newer one for the same thing, so the chart
+drew two where the reports mean one. Four were found and, asked first, the owner said to remove all
+four. They went to `docs/levels_retired_dec13.txt` first, verbatim, each under its block's header:
+
+| retired | box | beside | apart | why |
+|---|---|---|---|---|
+| META 640.70 (6 Dec) | first | 640, the 10 Dec video | 0.70 | "▲ this week & 679.60 is likely next week": Mon 7 Dec closed 650.60 and 679.60 was reached on Fri 11 Dec |
+| MU 725 (6 Dec) | first | 726.97, the weekend video | 1.97 | the channel top from memory, "725 and change", not exact |
+| AMZN 239.5 (10 Dec video) | second | 239.45, the 12 Dec channel bottom and trigger | 0.05 | the video's call below 246.8 for 239.5 stays, so the target still draws |
+| TSLA 352 (10 Dec video) | second | 352.94, the 14 Dec trigger | 0.94 | the only line of its block, so the block's `TSLA:` header went with it |
+
+The replay checks that the archive parses back into the four levels, unrated with their notes and
+no call or bias, that none of its lines is left in either box, that each newer line is still there
+at the distance given, and that AMZN's call to 239.5 still stands. Notes in `docs/plan_notes.txt`
+that name the four are left as written.
+
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
 that went with them, archived first, verbatim, in `docs/avgo_weekly_retired_dec11.txt`.
@@ -1245,9 +1265,9 @@ On a fast chart the count overstates the crowding: most of these span 231 to 557
 off-screen. What matters is how many land near the open, and after the retirement nothing is
 stacked.
 
-**Since 13 Dec TSLA draws 35**: the 19-level panel, 2 unrated levels left from the 4 Dec report,
+**Since 13 Dec TSLA draws 34**: the 19-level panel, 2 unrated levels left from the 4 Dec report,
 2 left of the 11 Dec commentary's 7, the 14 Dec commentary's 8 less 345.34, which draws as its
-trigger, the 10 Dec video's 352, and four triggers: 352.94 above with three calls, 376.79 above
+trigger, and four triggers: 352.94 above with three calls, 376.79 above
 with one, and 345.34 above with two and below with three. That is 23 at `srMinStars` 1 and 7 at
 `srMinStars` 2. The video's 344.3, its fib 1 at the 20 Nov low 344.33, was entered too and removed
 on 11 Dec on request; the line is archived in `docs/tsla_video_level_removed_dec11.txt`. The
@@ -1255,7 +1275,7 @@ Fibonacci layer adds up to six dotted lines on top. 417.83, 433.16 and 348.23, w
 report named again, are listed once. The closest pair is 397.30 against the panel's 397.45, a
 single-star minor drawn as a tick, then 433.16 against 432.42 and 376.79 against 377.58. The four
 older levels that sat beside a 14 Dec one, 378.12, 398.12, 297.83 and 231.16, were retired the same
-day (the seventh retirement). None of the four triggers fired on Fri 11 Dec: it
+day (the seventh retirement), and so was the 10 Dec video's 352, 0.94 under 352.94 (the eighth). None of the four triggers fired on Fri 11 Dec: it
 traded through 345.34 and 352.94, 343.60 to 352.95, and closed between them at 349.17.
 
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
@@ -1656,7 +1676,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video and 84,126 after two of MU's 6 Dec levels were retired. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired and 83,720 after the eighth retirement. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -1717,8 +1737,8 @@ commentary spoke of as already under way.
 
 **Noted, as given**
 
-- Levels a few cents apart, from two sources: AMZN 239.45 and 239.5, META 648.4 and 648.5. Each
-  draws its own line. The two pairs a week apart that stood here, MSFT 350.55 and 350.60 and PLTR
+- Levels a few cents apart, from two sources: META 648.4 and 648.5. Each draws its own line. AMZN
+  239.45 and 239.5 stood here too; 239.5 went on 13 Dec (the eighth retirement), its call staying. The two pairs a week apart that stood here, MSFT 350.55 and 350.60 and PLTR
   109.02 and 109.13, lost their older reading the same day (the sixth retirement).
 - AMD carries the restored 6 Dec call above 382.61 beside the 12 Dec call below 387.88. They are
   the same rising channel bottom read a week apart, 5.27 apart, and between the two both hold.
