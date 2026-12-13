@@ -375,9 +375,11 @@ for v, st, tag in usr:
 # 996.38 was retired on 12 Dec as last week's reading of 992.50. The third block is a trading video
 # of the weekend of 12 Dec, entered 13 Dec at the user's request, as printed on his chart.
 MU_VIDEO = [856.80, 845.83, 827.54, 807.84, 799.70, 782.69, 776.73, 726.97, 705, 665]
-MU_WANT = [1255.00, 786.26, 727.08, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_VIDEO
-check("21 levels parsed, 8 from 6 Dec, 3 from 12 Dec and 10 from the video", len(usr) == 21)
-check("all 21 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
+# 786.26 and 727.08 of 6 Dec were retired on 13 Dec at the owner's request, each within 3.57 of a
+# line of the video's (docs/mu_levels_retired_dec13.txt, checked below).
+MU_WANT = [1255.00, 725, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_VIDEO
+check("19 levels parsed, 6 from 6 Dec, 3 from 12 Dec and 10 from the video", len(usr) == 19)
+check("all 19 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
 check("not one level was given a star rating", all(st == 0 for _, st, _ in usr))
@@ -433,6 +435,21 @@ check("726.97 is entered as printed, its note giving the spoken 727.17",
       any(v == 726.97 and "spoken 727.17" in t for v, _, t in usr))
 check("782.69, called a fib, is 0.41 off his printed 0.5 at 782.28, so it goes in at the line he drew",
       any(v == 782.69 and "spoken 782.70" in t for v, _, t in usr))
+ARCH6 = DOCS / 'mu_levels_retired_dec13.txt'
+check("the archive of MU's two 6 Dec levels exists", ARCH6.exists())
+if ARCH6.exists():
+    _arch6 = open(ARCH6, encoding='utf-8').read()
+    _, _, a6sr, a6rules, a6bias = parse(_arch6[_arch6.index("\nMU:\n") + 1:], "MU")
+    check("it holds 786.26 and 727.08, unrated, in the order they stood, with their notes",
+          [(v, st) for v, st, _ in a6sr] == [(786.26, 0), (727.08, 0)] and all(t for _, _, t in a6sr)
+          and not a6rules and a6bias == "")
+    _arch6_lines = [l for l in _arch6[_arch6.index("\nMU:\n") + 1:].split("\n") if l and l != "MU:"]
+    check("2 lines archived, none still in the paste box", len(_arch6_lines) == 2
+          and not any(l in plan for l in _arch6_lines))
+check("neither is left, and each sat within 3.57 of the video line that replaced it, 782.69 and 726.97",
+      not any(v in (786.26, 727.08) for v, _, _ in usr)
+      and round(786.26 - 782.69, 2) == 3.57 and round(727.08 - 726.97, 2) == 0.11
+      and all(any(v == p for v, _, _ in usr) for p in (782.69, 726.97)))
 
 # --- SPCX (SpaceX), from its weekly chart and the commentary read over it, added 6 Dec ---
 # The commentary moves on to a second chart that was not shared; its numbers are entered as spoken.

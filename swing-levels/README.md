@@ -31,6 +31,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
+| `docs/mu_levels_retired_dec13.txt` | MU's 786.26 and 727.08 of 6 Dec, retired 13 Dec at the owner's request, each beside a line of the weekend video's: both lines verbatim |
 | `docs/tsla_levels_retired_dec13.txt` | TSLA's 231.16 of 4 Dec and 398.12, 378.12 and 297.83 of 11 Dec, retired 13 Dec at the owner's request, each beside a 14 Dec line for the same thing: the 4 lines verbatim |
 | `docs/tsla_plan_retired_dec13.txt` | TSLA's 11 Dec bias and nine calls, and 270.88, 344.84 and 321.46, retired 13 Dec when the 14 Dec commentary replaced them: all 13 lines and the block's date line verbatim, with why each went |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
@@ -609,7 +610,7 @@ block in the second:
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and of Mon 14 Dec (levels, calls and bias, entered 13 Dec); the 10 Dec video | 19 star-rated panel + 2 unrated from the 4 Dec report + 2 unrated from 11 Dec + 8 unrated from 14 Dec + 352 from the video | 9 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 15, all unrated: 7 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box) | 21, all unrated: 8 from 6 Dec, 3 from 12 Dec, 10 from the video | 8 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box) | 19, all unrated: 6 from 6 Dec, 3 from 12 Dec, 10 from the video | 8 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 8 from 6 Dec, 2 from 12 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
 | AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 13, all unrated: 2 from 6 Dec, 4 from the video, 7 from 12 Dec | 7 |
@@ -673,7 +674,8 @@ long-term support where the market can be bought, with no decimals and no matchi
 chart, so it goes in as `327`, a whole number, exactly as said. It was first held back as a
 possible mis-hearing and added on 6 Dec on request.
 
-**MU carries two spoken numbers that are not on its chart.** 727.08 is last week's close, and 725 is
+**MU carried two spoken numbers that are not on its chart.** 727.08 was last week's close (retired
+13 Dec, with 786.26, for the weekend video's 726.97 and 782.69), and 725 is
 the channel top as the commentary recalls it from memory: "725 and change". It is entered as `725`,
 the number said, and its note says it is not exact, so the true line sits a little above it. The
 yellow box reading 487.89 is the one number left out: it is the charting tool's cursor readout on
@@ -1352,8 +1354,10 @@ it, 776.73 on 10 Dec, measured down from the high, so 722.78, 689.40 and 662.43.
 trigger, and its 0.236 and 0.5 land on pasted lines, so neither draws a line of its own. It draws no
 ladder of a fall, which is what his is.
 
-Two of his lines sit on older ones that stay as given: 726.97 is 0.11 under 727.08, the 4 Dec close
-in the first box, and 782.69 is 3.57 under 786.26. The replay checks every price and call, the
+Two of his lines sat on older ones: 726.97 was 0.11 under 727.08, the 4 Dec close in the first box,
+and 782.69 3.57 under 786.26, "in reach" in a week that topped at 776.73 and naming the retired
+996.38. Asked first, the owner said to remove both, and they went to
+`docs/mu_levels_retired_dec13.txt` first, verbatim. The replay checks every price and call, the
 candle matches above and his fib's arithmetic.
 
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
@@ -1652,7 +1656,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block and 84,313 with MU's video. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video and 84,126 after two of MU's 6 Dec levels were retired. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

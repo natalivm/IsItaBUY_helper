@@ -418,8 +418,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
 
  This script's own ladder runs the other way, from the 25 Nov low 548.13 up to the 10 Dec high
  776.73, measured down from the high. 722.78, 689.40 & 662.43. Its 0 is his trigger, its 0.236
- lands among 720.69, 725, 726.97 & 727.08 & its 0.5 2.57 < 665, so neither draws a line of its
+ lands among 720.69, 725 & 726.97 & its 0.5 2.57 < 665, so neither draws a line of its
  own. It draws no ladder of a fall.
 
- 726.97 sits 0.11 < 727.08, last week's close in the first box, & 782.69 3.57 < 786.26. Both
- older lines stay as given.)
+ 726.97 sat 0.11 < 727.08, the 4 Dec close in the first box, & 782.69 3.57 < 786.26. At the
+ owner's word both older lines were retired the same day, archived whole in
+ docs/mu_levels_retired_dec13.txt.)
