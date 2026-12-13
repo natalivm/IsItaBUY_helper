@@ -609,7 +609,7 @@ block in the second:
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and of Mon 14 Dec (levels, calls and bias, entered 13 Dec); the 10 Dec video | 19 star-rated panel + 2 unrated from the 4 Dec report + 2 unrated from 11 Dec + 8 unrated from 14 Dec + 352 from the video | 9 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 15, all unrated: 7 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 8 from 6 Dec, 3 from 12 Dec | 1 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box) | 21, all unrated: 8 from 6 Dec, 3 from 12 Dec, 10 from the video | 8 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 8 from 6 Dec, 2 from 12 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
 | AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 13, all unrated: 2 from 6 Dec, 4 from the video, 7 from 12 Dec | 7 |
@@ -1313,6 +1313,49 @@ until then it was 30 Nov, the same `winFrom` as the rest). A cross before 10 Dec
 META closed under 637 on 3 Dec, a week before the video named the level. That arrow predates the
 call and starts no clock. IWM's close below 265 on 10 Dec itself is a fire.
 
+### MU from a trading video, 13 Dec
+
+On request, a trading video's MU plan for the week of 14 Dec, from its transcript and a screenshot
+of his daily chart, went into the second box as a block dated 2026-12-13, after the Market Leaders
+block. It was recorded over the weekend, after Friday's close; either weekend day holds from Mon
+14 Dec. It is not the Wicked Stocks series and carries no bias line, so the 12 Dec bias stays the
+one read. Prices are entered as his chart prints them, the spoken number in the note:
+
+- **Up:** a close above 776.73, his key trigger, for 782.69, 799.70 ("call it 800"), 807.84 (the
+  order block's center, a gap fill) and 827.54 (its top); a close above 827.54 for 845.83. He warns
+  that the first break of 776.73 may only wick a few dollars above.
+- **Down:** a close below 726.97, his fib support, for 705 and 665.
+- 856.80 is drawn on his chart and not spoken. No call names a time: MU reports on Thursday.
+
+Against Yahoo's daily candles:
+
+| his line | on the candles |
+|---|---|
+| 776.73, rejected 3 Dec and 10 Dec | the 10 Dec high to the cent; 3 Dec topped at 774.80 |
+| 705, the next daily candle down | the 10 Dec low to the cent |
+| 799.70, the near-doji's wick raised on the 1h | the 12 Nov high to the cent |
+| 782.69, which he calls a fib | the 13 Nov open to the cent, the near-doji (782.69 to 778.31, wick 796.18) |
+| 827.54, back to the highs | 4 cents under the 11 Nov high, 827.58 |
+| 845.83, the 3 Nov lows | 58 cents over the 3 Nov low, 845.25 |
+| 807.84, the order block's center | no daily price; the gap runs from the 12 Nov high 799.70 to the 11 Nov close 811.30 |
+| 665, the lows | near the 9 Dec low 664.01 and the 8 Dec close 665.15 |
+
+**How he drew his fib.** It retraces the October–November fall, measured up from its low: 0 at
+547.93 and 1 at 1016.63, which puts 0.236 at 658.54, 0.382 at 726.97, 0.5 at 782.28, 0.618 at 837.59
+and 0.786 at 916.33, the prices his chart prints. On Yahoo the low is 548.13 (25 Nov) and his 1 is
+the 9 Oct low, 1017.00, the top of the 12 Oct gap down, not the swing high of 1108.72 on 25 Sep. He
+spoke 727.17, which is the same 0.382 measured from 548.13. The line he calls a fib at 782.69 is 0.41
+over his printed 0.5.
+
+This script's own ladder is built the other way: from the swing low, 548.13, up to the high after
+it, 776.73 on 10 Dec, measured down from the high, so 722.78, 689.40 and 662.43. Its 0 is his
+trigger, and its 0.236 and 0.5 land on pasted lines, so neither draws a line of its own. It draws no
+ladder of a fall, which is what his is.
+
+Two of his lines sit on older ones that stay as given: 726.97 is 0.11 under 727.08, the 4 Dec close
+in the first box, and 782.69 is 3.57 under 786.26. The replay checks every price and call, the
+candle matches above and his fib's arithmetic.
+
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
 
 **Replaced the same day** by the Market Leaders weekly of 12 Dec at the user's request (see the
@@ -1462,7 +1505,7 @@ session:
 | Targets reached or out of time | a target traded through that day, with the day's low or high; a window whose time ended that day without its target |
 | In force | every call whose clock is running and whose target is still ahead: trigger, target, window dates, how far the close is from the target, and whether the close has gone back through the trigger |
 | Start at the next close | calls of a block dated after the last candle whose trigger the close is already through: they are in force from the next close if that holds |
-| Within reach of the next close | triggers the close has not crossed that sit within half a daily ATR of it, nearest first, and whether a trigger is quiet after its last cross |
+| Within reach of the next close | triggers the close has not crossed that sit within half a daily ATR of it, nearest first, and whether a trigger is quiet after its last cross. A call dated after the last candle is never quiet: the Pine arms it again on its first session, whatever its trigger did before (fixed 13 Dec, when MU's 726.97, crossed on 10 Dec, read as quiet) |
 
 It reads the plan and applies the rules with `tools/swing_plan.py`, the same code the replay
 checks against the Pine, so the brief cannot read a call another way than the checks do. The
@@ -1609,7 +1652,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations and 82,985 with TSLA's 14 Dec block. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block and 84,313 with MU's video. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

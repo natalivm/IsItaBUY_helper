@@ -392,3 +392,34 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  633.46 was retired on 12 Dec, & 382.61 & 514.29 stay, the restored call standing on them. The
  first box already holds 606.00 & 267.07, the high area of Oct 2025, a double top. The transcript runs 519.56 together as 51956 & 387.88 as 3878.)
 
+
+[MU, the video block dated 2026-12-13, entered 13 Dec]
+(MU from a trading video recorded over the weekend of 12 Dec, after Fri's close, from the
+ transcript & a screenshot of his daily chart the user pasted on 13 Dec, so it is dated that
+ day. It is not the Wicked Stocks series. Prices are entered as his chart prints them, the
+ spoken number in the note where it differs. It carries no bias line, like the 10 Dec video's
+ blocks, so the Market Leaders bias of 12 Dec stays the one read. His read of momentum. Daily
+ RSI pushing through 50, leaning bullish, accelerating > 60. MACD < 0 but pointing up. MU
+ reports Thu, & he won't hold options overnight into it.
+
+ Checked against Yahoo's daily candles. 776.73 is the 10 Dec high & 705 its low, to the cent,
+ & 3 Dec, the other rejection, topped at 774.80. 799.70 is the 12 Nov high & 782.69 the 13 Nov
+ open, to the cent. 13 Nov is his near-doji, 782.69 to 778.31 w/ a wick to 796.18, his 795 &
+ 796. 827.54 is 4 cents < the 11 Nov high 827.58, & 845.83 is 58 cents > the 3 Nov low 845.25.
+ 807.84, the order block's center, is no daily price. The daily gap there runs from the 12 Nov
+ high 799.70 to the 11 Nov close 811.30. 665 is near the 9 Dec low 664.01 & the 8 Dec close
+ 665.15. 856.80 is drawn on his chart & not spoken.
+
+ His fib retraces the Oct–Nov fall, measured up from its low. 0 at 547.93, 1 at 1016.63, so
+ 0.236 658.54, 0.382 726.97, 0.5 782.28, 0.618 837.59 & 0.786 916.33, as printed. On Yahoo the
+ low is 548.13, 25 Nov, & the 1 is the 9 Oct low 1017.00, the top of the 12 Oct gap down, not
+ the swing high, 1108.72 on 25 Sep. His spoken 727.17 is the same 0.382 from 548.13, 20 cents
+ up. 782.69, which he calls a fib, is the 13 Nov open, 0.41 > his printed 0.5.
+
+ This script's own ladder runs the other way, from the 25 Nov low 548.13 up to the 10 Dec high
+ 776.73, measured down from the high. 722.78, 689.40 & 662.43. Its 0 is his trigger, its 0.236
+ lands among 720.69, 725, 726.97 & 727.08 & its 0.5 2.57 < 665, so neither draws a line of its
+ own. It draws no ladder of a fall.
+
+ 726.97 sits 0.11 < 727.08, last week's close in the first box, & 782.69 3.57 < 786.26. Both
+ older lines stay as given.)

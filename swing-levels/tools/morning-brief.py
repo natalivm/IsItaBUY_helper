@@ -179,7 +179,9 @@ def brief_for(tk, b, win_from, rearm, near):
                 continue
             d = abs(c - tp)
             if d <= near * atr:
-                quiet = "" if k['armed'] else ". Quiet since it last crossed: it fires again only after a close %.2g ATR away" % rearm
+                # A call whose day is still ahead is armed again on that day whatever its trigger did
+                # before (the Pine puts it aside), so only a call already running can be quiet.
+                quiet = "" if k['armed'] or k['pending'] else ". Quiet since it last crossed: it fires again only after a close %.2g ATR away" % rearm
                 seen.append((d / atr, "**%s** %s is %.2f away (%.2f ATR). Close %.2f → %s%s"
                              % (tk, arrow(k), d, d / atr, c, targets(calls, tp, dn), quiet)))
         out['near'] = seen
