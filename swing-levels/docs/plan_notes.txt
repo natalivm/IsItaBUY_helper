@@ -459,5 +459,7 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  333.84 fold onto 353, 370, 392 & 334, so none draws a line of its own.
 
  Nine of the prices are the 11 Dec plan's again, 402, 399, 392, 388, 385, 380, 376, 372 & 370,
- given anew. 353 sits 0.58 < the 12 Dec block's 353.58, & 388–392 & 407–414 hold its 390.43 &
- 407.55.)
+ given anew. 353 sat 0.58 < the 12 Dec block's 353.58, & 388–392 & 407–414 held its 390.43 &
+ 407.55. At the owner's word the whole 12 Dec block went the same day, archived whole in
+ docs/avgo_weekly_retired_dec14.txt, so this is AVGO's only block. Notes above that name its
+ prices are left as written.)
