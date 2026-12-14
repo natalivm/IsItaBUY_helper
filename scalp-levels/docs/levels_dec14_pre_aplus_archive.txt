@@ -1,0 +1,75 @@
+Archive taken Mon 14 Dec 2026, 09:25 ET, immediately before the A+ Scalp Setups message for
+Mon 14 Dec was entered. This is the box exactly as it stood after Friday's work.
+
+WHAT WAS REMOVED FROM THE BOX
+
+1. The A+ block for Fri 11 Dec - all four ladders, 32 prices. Superseded by Monday's message
+   under the daily cycle. Verbatim:
+
+A+ Scalp Setups - Fri Dec 11
+
+SPY
+❌ Rejection 707.74 🔻 704.58, 702.28, 700.26
+🔻 Breakdown 697.83 🔻 695.45, 693.22, 686.75
+🔼 Breakout 704.58 🔼 706.84, 709.07, 712.39 ⚠️ counter-trend
+🔄 Bounce 702.76 🔼 706.69, 709.29, 712.39
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+TSLA
+❌ Rejection 349.90 🔻 343.82, 339.90, 333.09
+🔻 Breakdown 339.33 🔻 332.60, 328.68, 322.52
+🔼 Breakout 349.77 🔼 353.49, 356.85, 361.98 ⚠️ counter-trend
+🔄 Bounce 340.00 🔼 346.12, 350.04, 357.00
+Bias (before 10:00) Bearish — watch for bounce first
+(after 10:00) Bearish — watch for trend continuation likely
+
+NVDA
+❌ Rejection 132.14 🔻 127.78, 125.60, 123.00
+🔻 Breakdown 125.51 🔻 124.87, 123.00, 119.71
+🔼 Breakout 127.78 🔼 129.55, 131.42, 135.23 ⚠️ counter-trend
+🔄 Bounce 125.53 🔼 129.55, 131.73, 135.23
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+QQQ
+❌ Rejection 644.87 🔻 637.86, 634.54, 630.37
+🔻 Breakdown 633.35 🔻 626.20, 623.20, 614.56
+🔼 Breakout 637.86 🔼 641.69, 644.70, 655.39 ⚠️ counter-trend
+🔄 Bounce 624.72 🔼 633.35, 636.86, 641.69
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+2. The five computed ladders for Fri 11 Dec, replaced by Monday's set from tools/gen_pm.py.
+   These were the FIRST production set built on the pre-market range midpoint, and the
+   11 Dec entry in RULES.md measures them against the real ladders read later that day.
+
+~AMD: 413.52, 420.36, 426.37, 437.23 | 399.53, 390.47, 384.46, 365.37
+~AVGO: 325.48, 328.77, 331.66, 336.89 | 318.75, 314.39, 311.50, 302.32
+~GOOGL: 270.95, 272.81, 274.44, 277.39 | 267.16, 264.70, 263.07, 257.88
+~MSFT: 442.02, 444.99, 447.59, 452.30 | 435.95, 432.02, 429.42, 421.14
+~NFLX: 59.81, 60.14, 60.44, 60.98 | 59.11, 58.67, 58.37, 57.42
+
+WHAT WAS KEPT, AND WHY
+
+Nothing published was dropped. META, AMZN, AAPL and PLTR (read off the owner's charts on
+Fri 11 Dec), MU (read Sat 6 Dec) and the +AMD / +GOOGL partials (read Thu 4 Dec) are all
+levels the owner gave, so the hard rule keeps them until the owner replaces them. They
+carry updated staleness notes in the new box instead.
+
+Where price sat at 09:21 ET this morning, against each carried set:
+
+  META   684.68   set 640.74-664.82   ENTIRELY BELOW PRICE - the whole ladder has been left
+                                      behind, by 19.86 over the top rung (4.9 u at u=4.07)
+  MU     767.12   set 607.43-760.01   above the top rung by 7.11
+  AMZN   252.85   set 245.31-257.84   inside
+  AAPL   339.79   set 337.54-348.15   inside, near the lowest rung entered
+  PLTR   179.65   set 172.34-187.02   inside
+  +AMD   420.74   set 418.76-470.76   inside, 1.98 above the lowest rung
+  +GOOGL 269.80   set 280.68-288.26   entirely above price, 10.88 under the lowest rung
+
+MEASUREMENTS TAKEN BEFORE THE SWAP
+
+The Fri 11 Dec A+ ladders, u read as T2 - T1 on each side against Wilder ATR14 as of the
+Thu 10 Dec close, are already recorded in RULES.md: median u/ATR 0.1698, and the TSLA side
+split of 14.3% that was the fourth instance of T2 = T1 + 1u breaking.

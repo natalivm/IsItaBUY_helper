@@ -1020,3 +1020,113 @@ the chart can be read without counting lines.
 those are static checks. `ticker.new` with `session.extended`, and a stateful accumulator function
 called inside `request.security`, are both new to this file - paste it in once and confirm it
 compiles before relying on the lines.
+
+### Mon 14 Dec: the fifth collision, and the first clean one
+
+The scheduled task published at 09:22 ET, four minutes before this session tried to. Same
+shape as the four before it - its A+ block was still **Friday's**, because it fires at 09:20
+and the message publishes at 09:15, so on a morning when this session has not yet entered the
+new block the cron reads the old one and republishes it.
+
+**What is new is the other half: its five computed ladders are identical to this session's,
+all forty prices, to the cent.** AMD, AVGO, GOOGL, MSFT and NFLX, same anchor, same `u`.
+That is the 11 Dec prompt fix confirmed from the outside - `u = 0.1569` and the pre-market
+range midpoint reached the unattended job, and the two generators now agree without either
+being able to see the other.
+
+So the thread that ran from 9 to 11 Dec - *"where is the 0.165 still coming from"* - is closed
+by evidence rather than by inference. Three sections of this file narrowed it to the wrong
+places (another session, a generator outside the checkout, a constant of its own) before the
+answer turned out to be a cron prompt. **The confirmation that it is fixed is two independent
+runs landing on the same forty numbers, not a file saying the right thing.**
+
+The merge kept today's A+ block over the cron's older one, per the race rule written into its
+own prompt: *never carry a stale A+ block over a fresher one.* Its five were taken as they
+stand, since they are the same numbers anyway.
+
+### u/ATR, the tenth date - and the corpus median moved again
+
+| | n | median | range |
+|---|---|---|---|
+| every core A+ ladder on record, 1-14 Dec | **80** | **0.1646** | 0.1275 - 0.1992 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1591 |
+| Wed 2 Dec | 0.1704 | | QQQ | 0.1638 |
+| Thu 3 Dec | 0.1575 | | TSLA | 0.1658 |
+| Fri 4 Dec | 0.1493 | | NVDA | 0.1660 |
+| Mon 7 Dec | 0.1503 | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+| Thu 10 Dec | 0.1784 | | | |
+| Fri 11 Dec | 0.1698 | | | |
+| **Mon 14 Dec** | **0.1604** | | | |
+
+Today's four are exact on both sides - SPY 1.99, TSLA 3.14, NVDA 1.69, QQQ 2.73, every one
+giving the same `u` up and down to the cent, so `T2 = T1 + 1u` holds on all four after
+breaking on TSLA by 14.3% on Friday.
+
+**The day-versus-ticker finding holds and strengthens.** Daily medians span **19.5%** across
+ten sessions; ticker medians span **4.3%** across four names over the same ten. `u/ATR` is a
+property of the day.
+
+**The condition has now been met four sessions running, and this is the fourth time the file
+has declined to act on it.** 9, 10, 11 and 14 Dec read 0.1656, 0.1784, 0.1698 and 0.1604 -
+every one above the 0.1591 the 28-ladder measurement settled on, and above the generator's
+0.1569. The 6 Dec section set "three dates running" as the trigger; it is past that.
+
+**The reason for still not moving is not the usual caution, it is this:** the corpus median
+itself moved. It was 0.1496 in October, 0.1591 over 1-9 Dec, and 0.1646 over 1-14 Dec - up
+3.5% from adding three sessions to a sample that was already the largest on record. A target
+that drifts that much as data arrives is not a constant being measured more precisely; it is
+the regime drift this file has recorded three times, now visible in the summary statistic
+itself. Chasing it is exactly the 0.1703 episode, and 0.1569 against 0.1646 is 4.7%, well
+inside a daily spread of 19.5%.
+
+**But four sessions is enough that it is the owner's call rather than this file's.** Moving it
+means `tools/gen_pm.py`, `tools/gen_close_yf.py`, `autoUnit` in the Pine and the scheduled
+task's stored prompt - four readers, which is the count the 11 Dec entry had to learn the hard
+way. Flagged, not done.
+
+**The method reproduces every figure this file already records.** All seven dates from the
+9 Dec measurement come back to the digit, 7 Dec included - and that one only after a parse bug
+was fixed. The extractor took a 4000-character window from the **first** `A+ Scalp Setups` in
+a file, and SPY's 7 Dec block sits at line 105 of its archive, below a note that mentions the
+phrase earlier. It read n=78 and 0.1534 for that date against the recorded 0.1503. Same family
+as the `(after 10:00)` truncation on 9 Dec: **check the n before reading the number**, and
+scan for every block rather than the first.
+
+### TSLA's trigger gap is 1.13 u, and that is not worth raising
+
+Today's TSLA ladder puts its two triggers 3.55 apart on a `u` of 3.14 - **1.13 u**, against a
+generator constant of 2.33. Checked before saying anything, across all 55 core A+ ladders on
+record: it is the **5th narrowest**, the distribution runs **0.78 to 3.96 with a median of
+1.98**, and TSLA itself has printed 0.78 (7 Dec) and 1.04 (8 Dec). NVDA's 1.58 today is equally
+ordinary against its own 1.10-3.96.
+
+Entered as given and nothing said, per the rule. Recorded only because the rule bans flagging
+the merely unusual and the way to obey it is to **measure how unusual before deciding** - the
+same move the 11 Dec QQQ inversion check made. The check is the point, not the result.
+
+### META is the first carried read that price has completely left behind
+
+META's published ladder, read off the owner's chart on Fri 11 Dec, is 640.74-679.71. META
+opened this morning at **684.68** - 19.86 clear of the highest rung, **4.9 u** at that ladder's
+own `u` of 4.07. Nothing in the set is near price.
+
+It stays. The hard rule is explicit that a stale line is said and not removed, and five
+sessions of MU and eight of the +AMD / +GOOGL partials are the precedent.
+
+**What is worth noticing is the second-order cost, which no entry here had hit before.** A
+pasted ladder suppresses the computed one - `useAuto = levelMode == M_FALLBACK and not
+hasManual` - so META draws eight levels that are all behind price **and no gray fallback fills
+in near it**, where a ticker with nothing pasted would get one. On AMZN, AAPL and PLTR, one
+session old and price inside all three, this costs nothing. On META it means the chart is worse
+off than if the read had never been taken.
+
+That is the rule working as designed and it is still a real gap. **The fix is not a code
+change - it is a fresh read off the chart**, which is the owner's to take; a computed ladder
+for META would be a worse answer than the stale real one for every ticker where price has
+not run away, and no rule can tell those apart without looking. Flagged on the dashboard by
+the `ladder state` row and in the box's own note.
