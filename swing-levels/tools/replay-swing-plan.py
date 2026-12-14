@@ -678,7 +678,11 @@ check("INTC: 51.28 is also the close of the week of 16 Nov", _ib['c'][_ib['t'].i
 # redrawn off the fib layer, then replaced the same day, at the user's request, by the 12 Dec
 # commentary. The plan as it stood is in docs/avgo_plan_retired_dec12.txt (checked below). 495 and
 # 289.96 are spoken again, so they are levels now; every other price of the plan, its trims and the
-# fib ladders must be in neither box.
+# fib ladders must be in neither box, unless the user gives it again.
+# On 14 Dec the user sent an update, entered as a block dated that day after the 12 Dec one, its
+# zones by both ends and its zone targets in words, as given. Nine of its prices are the 11 Dec
+# plan's again (402, 399, 392, 388, 385, 380, 376, 372, 370), given anew, so they are levels again.
+# Its bias is the last in the ticker, so it is the one read; the 12 Dec block stays, calls and all.
 AVGO_PLAN11 = [412, 410, 402, 400, 399, 397, 392, 388, 385, 382, 380, 376, 372, 370, 369, 367, 361, 359.49,
                356.64, 355, 352, 335, 328, 326]
 AVGO_TRIM1 = [412, 410, 400, 392, 388, 380, 370, 367, 355, 335, 328, 326]
@@ -687,13 +691,33 @@ AVGO_DROPPED = tuple(v for v in AVGO_PLAN11 if v not in AVGO_PLAN)
 AVGO_FIBS = (353.22, 335.47, 324.49, 315.61, 306.73, 294.10, 278.00, 495.00, 416.67, 392.48, 368.29, 333.84, 289.96)
 AVGO_OLD = (404.37, 394.16, 357.50, 289.96, 251.88, 234.11)
 AVGO_ML = [495, 407.55, 390.43, 353.58, 289.96, 228.87]
-arules = ticker_section("AVGO", AVGO_ML,
+AVGO_14 = [414, 407, 402, 399, 392, 388, 385, 380, 376, 375, 372, 370, 353, 350, 346, 343, 337, 334, 332, 329]
+arules = ticker_section("AVGO", AVGO_ML + AVGO_14,
     [(353.58, False, 390.43), (390.43, False, 495), (390.43, False, "550s"), (353.58, True, 289.96),
-     (289.96, True, 228.87)],
-    4, "Consolidating since Sep, when it settled below the rising channel bottom",
-    absent=tuple(v for v in AVGO_OLD + tuple(AVGO_PLAN11) + AVGO_FIBS if v not in AVGO_ML)
+     (289.96, True, 228.87),
+     (370, False, 380), (370, False, "388-392"), (370, False, "399-402"), (370, False, "407-414"),
+     (353, True, "346-343"), (353, True, "337-334"), (353, True, "329-332")],
+    6, "Buying today to hold a few days is a bit risky & early",
+    absent=tuple(v for v in AVGO_OLD + tuple(AVGO_PLAN11) + AVGO_FIBS if v not in AVGO_ML + AVGO_14)
            + (328.92, 312.80, 317.18, 26.90, 29.96, 394.404, 374.42),
     collapse=(390.43, False, "495 (2–3 mo) / 550s (3–5 mo)"))
+_av = parse(BOXES, "AVGO")
+check("AVGO: the 12 Dec block keeps its 6 levels and 5 calls, dated 12 Dec, and the 14 Dec block adds\n"
+      "        20 levels and 7 calls dated 14 Dec, as given, highest first",
+      [v for (v, _, _), f in zip(_av[2], _av[2].froms) if f == "2026-12-12"] == AVGO_ML
+      and [v for (v, _, _), f in zip(_av[2], _av[2].froms) if f == "2026-12-14"] == AVGO_14
+      and _av[3].froms == ["2026-12-12"] * 5 + ["2026-12-14"] * 7)
+check("AVGO: every zone goes in by both ends, and a zone target stays in words in the order given",
+      all(a in AVGO_14 and b in AVGO_14 for a, b in ((414, 407), (402, 399), (392, 388), (385, 380), (376, 375),
+          (346, 343), (337, 334), (332, 329)))
+      and [tg for _, _, tg, _ in _av[3] if isinstance(tg, str)] == ["550s", "388-392", "399-402", "407-414",
+          "346-343", "337-334", "329-332"])
+check("AVGO: 370 draws once and names its four targets, 353 once and its three",
+      trig_targets(arules, 370, False) == "380 / 388-392 / 399-402 / 407-414"
+      and trig_targets(arules, 353, True) == "346-343 / 337-334 / 329-332")
+check("AVGO: the 14 Dec bias is the one read, the 12 Dec one still in the box",
+      _av[4].startswith("Buying today to hold a few days") and "\nbias Consolidating since Sep" in "\n" + plan2)
+# Its candles and fibs are checked with the fib layer, further down.
 check("AVGO: 353.58 carries a call each way, 390.43 up and 289.96 down",
       trig_targets(arules, 353.58, False) == "390.43" and trig_targets(arules, 353.58, True) == "289.96")
 check("AVGO: the first box has no AVGO block left",
@@ -1351,6 +1375,27 @@ check("AVGO daily: four of the six nearest fibs land on the plan's lines, 370, 3
       _avf2 == {368.29: 370, 392.48: 392, 333.84: 335, 324.49: 326})
 check("AVGO daily: so only the 353.22 high of the leg and the recent 0.5, 315.61, draw as fibs",
       _avd2 == [353.22, 315.61])
+# The 14 Dec update against Yahoo's daily candles to the close of Fri 11 Dec, 329.50–353.22, close 350.80.
+_abar = lambda d, k: fbar("AVGO", d, k)
+check("AVGO 14 Dec: 353 is 0.22 under Fri's high, 353.22, & 329–332 holds Fri's low, 329.50",
+      round(_abar("2026-12-11", "h") - 353, 2) == 0.22 and _abar("2026-12-11", "h") == 353.22 and _abar("2026-12-11", "l") == 329.50 and _abar("2026-12-11", "c") == 350.80
+      and 329 < _abar("2026-12-11", "l") < 332)
+check("AVGO 14 Dec: 370 is just over the Nov double top, 369.82 on 12 Nov, 375–376 holds the 6 & 7 Oct closes\n"
+      "        375.81 & 376.51, & 380 sits under the 6 Oct high, 380.84",
+      _abar("2026-11-12", "h") == 369.82 and (_abar("2026-10-06", "c"), _abar("2026-10-07", "c")) == (375.81, 376.51)
+      and _abar("2026-10-06", "h") == 380.84)
+check("AVGO 14 Dec: 346–343 holds the 3 & 10 Dec highs, 345.67 & 345.70, & 337–334 the 3 & 2 Dec lows, 337.81 & 334.93",
+      (_abar("2026-12-03", "h"), _abar("2026-12-10", "h")) == (345.67, 345.70)
+      and (_abar("2026-12-03", "l"), _abar("2026-12-02", "l")) == (337.81, 334.93)
+      and 343 < 345.67 < 346 and 334 < 334.93 < 337.81)
+_av14 = parse(BOXES, "AVGO")
+_avq = sorted({v for v, _, _ in _av14[2]} | {tp for tp, _, _, _ in _av14[3]}
+              | {tg for _, _, tg, _ in _av14[3] if not isinstance(tg, str)})
+_avd3, _avf3 = fib_view("AVGO", _avq)
+print("    AVGO daily, both blocks: fibs drawn %s, named on pasted lines %s" % (_avd3, _avf3))
+check("AVGO daily, both blocks: four of the six nearest fibs land on pasted lines, the leg's high 353.22 on\n"
+      "        353, the major 0.618 on 370, the 0.5 on 392 & the 0.786, the recent 0.236 merged in, on 334",
+      _avf3 == {353.22: 353, 368.29: 370, 392.48: 392, 333.84: 334} and _avd3 == [324.49, 315.61])
 
 # --- ticks for the minor list levels ---
 # The draw loop in the Pine, mirrored: a list level that is also a trigger draws as the trigger; a
@@ -1662,13 +1707,13 @@ def call(tk, tp, dn, tg=None, extra=()):
     return [r for r in run_calls(tk, extra) if r['tp'] == tp and r['dn'] == dn and (tg is None or r['tg'] == tg)][0]
 
 _fr = {tk: sorted({f for f in parse(BOXES, tk)[3].froms if f}) for tk in TICKERS}
-check("eighteen blocks in the second box carry a from line, six for the 10 Dec video, eleven for 12 Dec\n"
-      "        and MU's video for 13 Dec",
+check("nineteen blocks in the second box carry a from line, six for the 10 Dec video, eleven for 12 Dec,\n"
+      "        MU's video for 13 Dec and AVGO's update for 14 Dec",
       plan2.count("\nfrom 2026-12-10\n") == 6 and plan2.count("\nfrom 2026-12-12\n") == 11
-      and plan2.count("\nfrom 2026-12-13\n") == 1
+      and plan2.count("\nfrom 2026-12-13\n") == 1 and plan2.count("\nAVGO:\nfrom 2026-12-14\n") == 1
       and plan1.count("\nfrom 2026-12-06\n") == 1 and plan1.count("\nfrom 2026-12-14\n") == 1
       and "\nfrom 2026-12-11\n" not in plan
-      and plan1.count("\nfrom 2026-12-08\n") == 2 and plan.count("\nfrom 2026-") == 22)
+      and plan1.count("\nfrom 2026-12-08\n") == 2 and plan.count("\nfrom 2026-") == 23)
 check("every 12 Dec call answers to 12 Dec and every call of the video to 10 Dec",
       all("2026-12-12" in _fr[tk] for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD"))
       and all("2026-12-10" in _fr[tk] for tk in ("SPY", "QQQ", "NVDA", "IWM", "META", "AMZN"))
@@ -1793,7 +1838,7 @@ def level_words(tk, v):
 _hid = [(tk, v) for tk in TICKERS for v in sorted({tp for tp, _, _, _ in parse(BOXES, tk)[3]}) if level_words(tk, v)]
 print("    %d levels draw as a trigger and had their own note nowhere on the chart" % len(_hid))
 check("a level that draws as a trigger keeps its own words, on the trigger's hover",
-      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 43
+      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 45
       and level_words("MSFT", 453.14).startswith("Ceiling of the broken support")
       and level_words("TSLA", 345.34).startswith("Rising two thirds speed line"))
 
@@ -2017,18 +2062,20 @@ check("in force: AMD's 382.61 for 514.29 since 7 Dec with its window, 14 to 21 D
 check("in force and the close back through the trigger is said: AKAM's 113.61 and QQQ's 632.68",
       sorted(x[:8] for x in _sec(_bf, "In force") if "Close is back" in x) == ["**AKAM**", "**QQQ** "])
 _nx = _sec(_bf, "Start at the next close")
-check("thirteen calls start at Monday's close if it holds, eleven of 12 Dec and TSLA's two above 345.34 of\n"
-      "        14 Dec, the ones the replay finds in force on 14 Dec",
-      len(_nx) == 13 and all(any(x.startswith(w) for x in _nx) for w in
+check("sixteen calls start at Monday's close if it holds, eleven of 12 Dec, TSLA's two above 345.34 of\n"
+      "        14 Dec and AVGO's three below 353 of 14 Dec, the ones the replay finds in force on 14 Dec",
+      len(_nx) == 16 and all(any(x.startswith(w) for x in _nx) for w in
           ("**INTC** ▼ 56.94 → 51.28 (3–5 d)", "**GOOGL** ▼ 292.63 → 252.95", "**TSM** ▼ 384.82", "**PLTR** ▲ 146.89", "**AVGO** ▼ 353.58",
-           "**TSLA** ▲ 345.34 → 420.17 (3–5 wk)", "**TSLA** ▲ 345.34 → 433.16 (3–5 wk)"))
+           "**TSLA** ▲ 345.34 → 420.17 (3–5 wk)", "**TSLA** ▲ 345.34 → 433.16 (3–5 wk)",
+           "**AVGO** ▼ 353.00 → 346-343", "**AVGO** ▼ 353.00 → 337-334", "**AVGO** ▼ 353.00 → 329-332"))
       and not any("292.63" in x and "▲" in x for x in _nx) and not any("TSLA" in x and "▼" in x for x in _nx))
 # 8 until 13 Dec. TSLA's 14 Dec triggers sit either side of Friday's close, 352.94 above and 345.34
 # below, each 0.20 ATR away; the 11 Dec ones were 362.45 and 344.31. MU's video adds 776.73 above and
-# 726.97 below, 0.32 and 0.48 ATR away.
+# 726.97 below, 0.32 and 0.48 ATR away. AVGO's 14 Dec update adds 370 above at 1.00 ATR, so only at
+# near=1.0, and 353 below, which Friday's close is already under.
 check("within reach is half a daily ATR unless asked, nearest first, and a quiet trigger is called quiet",
       [x.split(" is ")[0] for x in _sec(_bf, "Within reach")][:2] == ["**QQQ** ▲ close above 640.85", "**AVGO** ▲ close above 353.58"]
-      and len(_sec(_bf, "Within reach")) == 11 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 22
+      and len(_sec(_bf, "Within reach")) == 11 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 23
       and sum("Quiet since it last crossed" in x for x in _sec(_bf, "Within reach")) == 1)
 # Found entering MU's video on 13 Dec. Its < 726.97 was crossed by the 10 Dec close, before the call
 # was made, so the replay holds it disarmed until the call's day. The Pine puts that aside on the

@@ -618,7 +618,7 @@ block in the second:
 | TSM | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
 | PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 8 from 6 Dec, 3 from 12 Dec | 7 |
 | INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 4 from 6 Dec, 4 from 12 Dec | 5 |
-| AVGO | Wicked Market Leaders weekly of 12 Dec 2026, which replaced the user's 11 Dec trade plan the same day at the user's request | 6, all unrated | 5 |
+| AVGO | Wicked Market Leaders weekly of 12 Dec 2026, which replaced the user's 11 Dec trade plan the same day at the user's request; the user's update of 14 Dec 2026 (levels, calls and bias, second box, after it) | 26, all unrated: 6 from 12 Dec, 20 from 14 Dec | 12 |
 | AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels and one restored call, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 7, all unrated: 4 from 6 Dec, 3 from 12 Dec | 4 |
 | SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
@@ -1380,6 +1380,39 @@ and 782.69 3.57 under 786.26, "in reach" in a week that topped at 776.73 and nam
 `docs/mu_levels_retired_dec13.txt` first, verbatim. The replay checks every price and call, the
 candle matches above and his fib's arithmetic.
 
+### AVGO, the user's update of 14 Dec
+
+The user sent an AVGO update on Mon 14 Dec. It went into the second box as a block dated
+2026-12-14, after the Market Leaders block of 12 Dec, entered as given: each zone by both ends,
+every level unrated, a zone target kept in words in the order written. Its bias is the last
+AVGO bias, so it is the one read. The 12 Dec block, its bias and its five calls stay in the box.
+
+- **Down:** a daily close below 353 for 346–343, 337–334 and even 329–332, with 350 a major floor
+  in between. The swing long bought on 14 Dec to hold a few days works only on a close above 353,
+  and names no target, so it is a level and part of the bias, not a call.
+- **Up:** past 370 for call options, the ideal buy-in 372, a small speed bump at 375–376, then 380
+  (the first small goal, in 380–385), 388–392, 399–402 and 407–414. Below 370 on 15 Dec, his
+  "tomorrow", it is scalps only, which is in the 370 note.
+
+Against Yahoo's daily candles to Fri 11 Dec (329.50–353.22, close 350.80):
+
+| his line | on the candles |
+|---|---|
+| 353, finish the day above it | 0.22 under Fri's high, 353.22, the top of the leg from the 25 Nov low |
+| 370, push past it | just over the Nov double top, 369.82 on 12 Nov, and the major fib 0.618 at 368.29 |
+| 375–376, the speed bump | the 6 and 7 Oct closes, 375.81 and 376.51 |
+| 380, the first goal | under the 6 Oct high, 380.84 |
+| 346–343 | the 3 and 10 Dec highs, 345.67 and 345.70 |
+| 337–334 | the 3 Dec low 337.81 and the 2 Dec low 334.93, with the major 0.786 at 333.84 |
+| 329–332 | holds Fri's low, 329.50 |
+
+The fib layer folds four of its six nearest fibs onto these lines, 353.22 on 353, 368.29 on 370,
+392.48 on 392 and 333.84 on 334, so they draw no line of their own. Nine of the prices are the 11
+Dec plan's again (402, 399, 392, 388, 385, 380, 376, 372 and 370). The replay had held them out
+of both boxes since that plan was retired; given anew, they are levels again, and the rest of that
+plan's prices stay out. Three lines sit near the 12 Dec block's: 353 is 0.58 under 353.58, which
+carries a call each way, and 388–392 and 407–414 hold 390.43 and 407.55.
+
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
 
 **Replaced the same day** by the Market Leaders weekly of 12 Dec at the user's request (see the
@@ -1676,7 +1709,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired and 83,720 after the eighth retirement. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement and 85,718 with AVGO's 14 Dec update. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

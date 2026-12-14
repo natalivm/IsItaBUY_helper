@@ -441,3 +441,23 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
 
  All 4 are archived whole in docs/levels_retired_dec13.txt. Notes above that name them are left
  as written, being what the reports said when they were entered.)
+
+
+[AVGO, the update dated 2026-12-14, entered 14 Dec]
+(AVGO update the user sent Mon 14 Dec 2026, entered as given after the Market Leaders block of
+ 12 Dec, which stays. A zone goes in by both ends, every level carries a dash, meaning unrated, &
+ a zone target is kept in words in the order written. Its bias is the last AVGO bias, so it is
+ the one read. The swing long bought 14 Dec to hold a few days works only on a daily close > 353
+ & names no target, so it is a level & part of the bias, not a call. "Tomorrow" is Tue 15 Dec.
+
+ Checked against Yahoo's daily candles to Fri 11 Dec, which traded 329.50–353.22 & closed 350.80.
+ 353 is 0.22 < Fri's high 353.22, the top of the leg from the 25 Nov low 278.00. 370 is just >
+ the Nov double top, 369.82 on 12 Nov, & the major fib 0.618 at 368.29. 375–376 holds the 6 & 7
+ Oct closes 375.81 & 376.51, & 380 is < the 6 Oct high 380.84. 346–343 holds the 3 & 10 Dec
+ highs 345.67 & 345.70, & 337–334 the 3 Dec low 337.81 & the 2 Dec low 334.93, w/ the major
+ 0.786 at 333.84. 329–332 holds Fri's low 329.50. The fib layer's 353.22, 368.29, 392.48 &
+ 333.84 fold onto 353, 370, 392 & 334, so none draws a line of its own.
+
+ Nine of the prices are the 11 Dec plan's again, 402, 399, 392, 388, 385, 380, 376, 372 & 370,
+ given anew. 353 sits 0.58 < the 12 Dec block's 353.58, & 388–392 & 407–414 hold its 390.43 &
+ 407.55.)
