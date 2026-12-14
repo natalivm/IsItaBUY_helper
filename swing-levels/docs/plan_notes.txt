@@ -463,3 +463,20 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  407.55. At the owner's word the whole 12 Dec block went the same day, archived whole in
  docs/avgo_weekly_retired_dec14.txt, so this is AVGO's only block. Notes above that name its
  prices are left as written.)
+
+
+[MU, the trading plan dated 2026-12-14, entered 14 Dec]
+(MU trading plan the user sent Mon 14 Dec 2026, entered as given after the video block of 13 Dec.
+ A zone goes in by both ends, every level carries a dash, meaning unrated, & a zone target is kept
+ in words in the order written. Its bias is the last MU bias, so it is the one read. The calls key
+ off the ideal entry, 772, w/ the aggressive 770 in its note. The bears take control < 751–750, so
+ the put call keys off 750, its bottom & the top of the 750–749 entry. No ✕ price is given.
+
+ Checked against Yahoo's daily candles to Fri 11 Dec, which traded 719.56–764.42 & closed 756.75,
+ between 750 & 772 & inside 758–745. 776–778 holds the 10 Dec high 776.73, 751–750 sits on the
+ 13 Nov low 750.25, 743 & 738 are the 4 Dec & 1 Dec highs 743.43 & 738.30, & 721–719 holds Fri's
+ low 719.56 & the 23 Nov high 720.69.
+
+ Beside older MU lines. 776–778 holds the video's 776.73 & 798–800 its 799.70. 784 is 1.31 > its
+ 782.69, 810–811 2.16 > its 807.84 & 822–827 0.54 < its 827.54. 751 is 1.30 < the 12 Dec
+ 752.30, & 721–719 holds the 6 Dec 720.69.)
