@@ -477,6 +477,8 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  13 Nov low 750.25, 743 & 738 are the 4 Dec & 1 Dec highs 743.43 & 738.30, & 721–719 holds Fri's
  low 719.56 & the 23 Nov high 720.69.
 
- Beside older MU lines. 776–778 holds the video's 776.73 & 798–800 its 799.70. 784 is 1.31 > its
- 782.69, 810–811 2.16 > its 807.84 & 822–827 0.54 < its 827.54. 751 is 1.30 < the 12 Dec
- 752.30, & 721–719 holds the 6 Dec 720.69.)
+ Beside older MU lines. 776–778 held the video's 776.73 & 798–800 its 799.70. 784 was 1.31 > its
+ 782.69, 810–811 2.16 > its 807.84 & 822–827 0.54 < its 827.54. At the owner's word the whole
+ video block of 13 Dec went the same day, archived whole in docs/mu_video_retired_dec14.txt, so
+ this plan follows the 12 Dec block. Its notes above are left as written. 751 is 1.30 < the 12
+ Dec 752.30, & 721–719 holds the 6 Dec 720.69.)

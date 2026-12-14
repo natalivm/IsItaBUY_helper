@@ -32,6 +32,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
 | `docs/mu_levels_retired_dec13.txt` | MU's 786.26 and 727.08 of 6 Dec, retired 13 Dec at the owner's request, each beside a line of the weekend video's: both lines verbatim |
+| `docs/mu_video_retired_dec14.txt` | MU's trading-video block of 13 Dec, retired 14 Dec at the owner's request once the user's 14 Dec plan was in: its date line, 10 levels and 7 calls verbatim, with where each call stood |
 | `docs/avgo_weekly_retired_dec14.txt` | AVGO's Market Leaders block of 12 Dec, retired 14 Dec at the owner's request once the user's 14 Dec update was in: its date line, bias, 6 levels and 5 calls verbatim, with where each call stood |
 | `docs/levels_retired_dec13.txt` | META's 640.70 and MU's 725 of 6 Dec and the 10 Dec video's AMZN 239.5 and TSLA 352, retired 13 Dec at the owner's request after a check of the stocks that had bounced, each within 3.70 of a newer line for the same thing: the 4 lines verbatim, under their headers |
 | `docs/tsla_levels_retired_dec13.txt` | TSLA's 231.16 of 4 Dec and 398.12, 378.12 and 297.83 of 11 Dec, retired 13 Dec at the owner's request, each beside a 14 Dec line for the same thing: the 4 lines verbatim |
@@ -612,7 +613,7 @@ block in the second:
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and of Mon 14 Dec (levels, calls and bias, entered 13 Dec) | 19 star-rated panel + 2 unrated from the 4 Dec report + 2 unrated from 11 Dec + 8 unrated from 14 Dec | 9 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 14, all unrated: 6 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); a trading video of the weekend of 12 Dec (levels and calls, second box); the user's trading plan of 14 Dec (levels, calls and bias, second box) | 46, all unrated: 5 from 6 Dec, 3 from 12 Dec, 10 from the video, 28 from 14 Dec | 20 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the user's trading plan of 14 Dec (levels, calls and bias, second box), after which the trading video of the weekend of 12 Dec was retired the same day at the user's request | 36, all unrated: 5 from 6 Dec, 3 from 12 Dec, 28 from 14 Dec | 13 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 8 from 6 Dec, 2 from 12 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
 | AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 12, all unrated: 2 from 6 Dec, 3 from the video, 7 from 12 Dec | 7 |
@@ -1229,6 +1230,18 @@ have stood in force from Mon 14 Dec's close if that held under it. The replay ch
 parses back whole, that none of its lines or prices is left in AVGO, and that the update's bias,
 already the one read, is the only AVGO bias left.
 
+**The tenth retirement, MU's trading-video block, 14 Dec.** With the user's MU plan of 14 Dec in
+the second box after it, six of the video's ten lines sat on or near the plan's: 776.73 inside
+776–778, 799.70 inside 798–800, 782.69 1.31 under 784, 807.84 2.16 under 810–811 and 827.54 0.54
+over 822–827. Asked first, the owner said to remove the whole 13 Dec video block. Its date line, 10
+levels (856.80, 845.83, 827.54, 807.84, 799.70, 782.69, 776.73, 726.97, 705 and 665) and 7 calls
+went to `docs/mu_video_retired_dec14.txt` first, verbatim; it had no bias. At the 11 Dec close none
+of its calls had fired since its day: Fri's high was 764.42, under 776.73, and its < 726.97 was
+crossed by the 10 Dec close, before the call was made. The 6 Dec 727.08 and 786.26 it replaced on
+13 Dec stay retired. The replay checks the archive parses back whole and that none of its lines or
+prices is left in MU. Its check that a call made after its trigger last crossed is not called quiet
+now runs on the plan's < 734, crossed 4 and 10 Dec, the same shape.
+
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
 that went with them, archived first, verbatim, in `docs/avgo_weekly_retired_dec11.txt`.
@@ -1347,6 +1360,10 @@ call and starts no clock. IWM's close below 265 on 10 Dec itself is a fire.
 
 ### MU from a trading video, 13 Dec
 
+**Retired whole on 14 Dec** at the user's request, once the user's MU plan of 14 Dec was in after
+it (the tenth retirement, under Retiring a plan); the block is archived verbatim in
+`docs/mu_video_retired_dec14.txt`. What follows is how it was entered and read.
+
 On request, a trading video's MU plan for the week of 14 Dec, from its transcript and a screenshot
 of his daily chart, went into the second box as a block dated 2026-12-13, after the Market Leaders
 block. It was recorded over the weekend, after Friday's close; either weekend day holds from Mon
@@ -1414,9 +1431,10 @@ high 776.73, 751–750 sits on the 13 Nov low 750.25, 743 and 738 are the 4 Dec 
 the dollar, and 721–719 holds Friday's low 719.56. Friday closed between the two triggers, inside
 758–745, so 750 is 0.11 ATR away and 772 0.24.
 
-Several lines sit on older MU lines: 776–778 holds the video's trigger 776.73 and 798–800 its
-799.70; 784 is 1.31 over its 782.69, 810–811 2.16 over its 807.84 and 822–827 0.54 under its
-827.54; 751 is 1.30 under the 12 Dec trigger 752.30; and 721–719 holds the 6 Dec 720.69.
+Several lines sat on the video's: 776–778 held its trigger 776.73 and 798–800 its 799.70; 784 was
+1.31 over its 782.69, 810–811 2.16 over its 807.84 and 822–827 0.54 under its 827.54. Asked, the
+owner said to remove the whole video block, the tenth retirement. Two older lines are still beside
+this plan's: 751 is 1.30 under the 12 Dec trigger 752.30, and 721–719 holds the 6 Dec 720.69.
 
 ### AVGO, the user's update of 14 Dec
 
@@ -1748,7 +1766,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired and 86,359 with MU's 14 Dec plan. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan and 85,031 after MU's video block was retired. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

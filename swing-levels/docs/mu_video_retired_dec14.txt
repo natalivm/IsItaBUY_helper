@@ -1,0 +1,46 @@
+(MU, the trading video recorded over the weekend of 12 Dec 2026, as it stood in the second paste
+ box: its date line, 10 levels and 7 calls. It carried no bias line.
+
+ RETIRED FROM swing-levels.pine ON 14 Dec 2026, at the owner's instruction (remove the whole 13 dec
+ video block), once the user's MU trading plan of 14 Dec was in the second box after it, w/ lines
+ on or near six of its ten.
+
+ Where each call stood at the close of Fri 11 Dec, 719.56-764.42, close 756.75, the last close on
+ Yahoo's daily candles here:
+ - > 776.73 => 782.69, 799.70, 807.84 and 827.54: not fired. Fri's high was 764.42.
+ - > 827.54 => 845.83: not fired.
+ - < 726.97 => 705 and 665: the 10 Dec close of 709.77 was under 726.97, before the call was
+   made, & Fri closed back above it. Not fired since the call's day.
+
+ Beside the 14 Dec plan: 776.73 inside its 776-778, 799.70 inside its 798-800, 782.69 1.31 under
+ its 784, 807.84 2.16 under its 810-811 & 827.54 0.54 over its 822-827. 856.80, 845.83, 726.97,
+ 705 & 665 have nothing in that plan beside them. 726.97 & 782.69 had replaced the 6 Dec 727.08
+ & 786.26 on 13 Dec (docs/mu_levels_retired_dec13.txt); those stay retired.
+
+ How he drew his fib & how each line matches the candles is in docs/plan_notes.txt & the README,
+ left as written.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 19 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the second paste box after MU's 12 Dec block.)
+MU:
+from 2026-12-13
+856.80 -  Drawn on his chart, not discussed in the video
+845.83 -  The 3 Nov lows. Room ↑ to here once 827 clears
+827.54 -  Top of the order block overhead, back to the 11 Nov highs. Spoken 827
+807.84 -  Dead center of the order block & a gap fill. Spoken 808
+799.70 -  Wick of the 13 Nov near-doji, spoken 795 & raised to 799 on the 1h. Call it 800, round-number resistance
+782.69 -  A fib level every time he draws the lines, spoken 782.70
+776.73 -  The key trigger. Rejected 3 Dec & 10 Dec, a third tap could break it. Resistance until taken out
+726.97 -  Fib 0.382 from an impulse move, spoken 727.17. Support for now
+705 -  The next daily candle down if 727 is lost
+665 -  The lows below that
+> 776.73 => 782.69  The first trigger, be ready this wk. It can push through & just wick a few dollars above, so don't get overly bullish on the first break
+> 776.73 => 799.70  The 13 Nov candle & its wick have to be broken & overcome too. A candle is a candle, even the wick
+> 776.73 => 807.84  A gap fill to 808, the middle of the order block
+> 776.73 => 827.54  The top of the order block, back to the highs
+> 827.54 => 845.83  Clear 827 & there's room to 845
+< 726.97 => 705  Hold 727, support for now. Lose it & 705 is the next daily candle down
+< 726.97 => 665  Then the lows at 665

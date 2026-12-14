@@ -376,19 +376,26 @@ print("\nMU: level block")
 uups, udns, usr, urules, ubias = parse(BOXES, "MU")
 for v, st, tag in usr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-# 996.38 was retired on 12 Dec as last week's reading of 992.50. The third block is a trading video
-# of the weekend of 12 Dec, entered 13 Dec at the user's request, as printed on his chart.
+# 996.38 was retired on 12 Dec as last week's reading of 992.50. A third block, a trading video of
+# the weekend of 12 Dec, entered 13 Dec at the user's request as printed on his chart, was retired
+# whole on 14 Dec at the owner's request once the user's plan of 14 Dec was in after it. Its lines
+# are checked in the archive, docs/mu_video_retired_dec14.txt, below.
 MU_VIDEO = [856.80, 845.83, 827.54, 807.84, 799.70, 782.69, 776.73, 726.97, 705, 665]
+ARCH11 = DOCS / 'mu_video_retired_dec14.txt'
+_a11 = open(ARCH11, encoding='utf-8').read() if ARCH11.exists() else ""
+_a11_body = _a11[_a11.index("\nMU:\n") + 1:] if ARCH11.exists() else ""
+_, _, vsr, vrules, vbias = parse(_a11_body, "MU")
 # 786.26 and 727.08 of 6 Dec were retired on 13 Dec at the owner's request, each within 3.57 of a
 # line of the video's (docs/mu_levels_retired_dec13.txt, checked below).
 # 725 went the same day, 1.97 under the video's 726.97 (docs/levels_retired_dec13.txt, below).
 # The user's MU trading plan of 14 Dec went into the second box after the video block, entered as
 # given: each zone by both ends, a zone target in words in the order written, every level unrated.
+# The video block went the same day, so the plan follows the 12 Dec block.
 MU_14 = [832, 827, 822, 811, 810, 800, 798, 795, 791, 789, 787, 784, 778, 776, 772, 770, 758, 751, 750,
          749, 745, 743, 738, 735, 734, 721, 719, 711]
-MU_WANT = [1255.00, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_VIDEO + MU_14
-check("46 levels parsed, 5 from 6 Dec, 3 from 12 Dec, 10 from the video and 28 from 14 Dec", len(usr) == 46)
-check("all 46 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT
+MU_WANT = [1255.00, 720.69, 691.75, 538.38, 311.49] + [992.50, 752.30, 527.88] + MU_14
+check("36 levels parsed, 5 from 6 Dec, 3 from 12 Dec and 28 from 14 Dec", len(usr) == 36)
+check("all 36 prices present, each block highest first", [v for v, _, _ in usr] == MU_WANT
       and [f for f in usr.froms][-28:] == ["2026-12-14"] * 28)
 check("every price has 2 decimals preserved",
       all(abs(v * 100 - round(v * 100)) < 1e-9 for v, _, _ in usr))
@@ -397,43 +404,52 @@ check("every level kept its label", all(tag for _, _, tag in usr))
 check("487.89 (cursor readout, not in the commentary) was not entered",
       all(round(v) != 488 for v, _, _ in usr)
       and all(round(x) != 488 for tp, _, tg, _ in urules for x in (tp, tg) if not isinstance(x, str)))
-check("725, entered as said from memory, is retired, not rounded to the 726.97 beside it",
-      not any(v == 725 for v, _, _ in usr) and any(v == 726.97 for v, _, _ in usr))
+check("725, entered as said from memory, is retired, not rounded to the video's 726.97, itself retired since",
+      not any(v in (725, 726.97) for v, _, _ in usr) and any(v == 726.97 for v, _, _ in vsr))
 check("no ^MU one-line form leaked in", uups == [] and udns == [])
 
 print("\nMU: if-then rules")
 for tp, dn, tg, note in urules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:56]))
-check("20 rules parsed, the 12 Dec call, the video's 7 and the 14 Dec plan's 12", len(urules) == 20)
+check("13 rules parsed, the 12 Dec call and the 14 Dec plan's 12", len(urules) == 13)
 check("every rule's note survives", all(n for _, _, _, n in urules))
 MU14_CALLS = [(772, False, "776-778"), (772, False, 784), (772, False, "787-789"), (772, False, "791-795"),
               (772, False, "798-800"), (772, False, "810-811"), (772, False, "822-827"), (772, False, 832),
               (750, True, "743-738"), (750, True, "734-735"), (734, True, "721-719"), (734, True, 711)]
-check("> 752.30 leads to 992.50, then 776.73 to 782.69, 799.70, 807.84 & 827.54, 827.54 to 845.83,\n"
-      "        < 726.97 to 705 & 665, then the 14 Dec plan's > 772 to eight targets, < 750 to two, < 734 to two",
-      [(x, y, z) for x, y, z, _ in urules] == [(752.30, False, 992.50),
-          (776.73, False, 782.69), (776.73, False, 799.70), (776.73, False, 807.84), (776.73, False, 827.54),
-          (827.54, False, 845.83), (726.97, True, 705), (726.97, True, 665)] + MU14_CALLS)
-check("the video's calls answer to 13 Dec and name no time, the 12 Dec call to 12 Dec, the plan's to 14 Dec",
-      urules.froms == ["2026-12-12"] + ["2026-12-13"] * 7 + ["2026-12-14"] * 12
-      and [w[3] for w in urules.wins][1:] == [""] * 19)
-# The video block carries no bias line, like the 10 Dec video's blocks. The 14 Dec plan does, the
-# last in the ticker, so it is the one read; the Market Leaders one of 12 Dec stays in the box.
+check("> 752.30 leads to 992.50, then the 14 Dec plan's > 772 to eight targets, < 750 to two, < 734 to two",
+      [(x, y, z) for x, y, z, _ in urules] == [(752.30, False, 992.50)] + MU14_CALLS)
+check("the 12 Dec call answers to 12 Dec, the plan's to 14 Dec and name no time",
+      urules.froms == ["2026-12-12"] + ["2026-12-14"] * 12
+      and [w[3] for w in urules.wins][1:] == [""] * 12)
+# The 14 Dec plan carries a bias, the last in the ticker, so it is the one read; the Market Leaders
+# one of 12 Dec stays in the box.
 check("bias captured, the 14 Dec plan's, the 12 Dec one still in the box",
       ubias.startswith("Calls ~772, the ideal entry, or 770, aggressive & higher risk")
       and "\nbias Tested channel support, 527.88 the base" in "\n" + plan2)
 print("    bias: " + ubias)
 udrawn = [(tp, dn) for i, (tp, dn, _, _) in enumerate(urules) if first_trig(urules, i)]
-check("the MU rules draw as 7 triggers: 752.30, 776.73, 827.54 and 772 above, 726.97, 750 and 734 below",
-      udrawn == [(752.30, False), (776.73, False), (827.54, False), (726.97, True),
-                 (772, False), (750, True), (734, True)])
+check("the MU rules draw as 4 triggers: 752.30 and 772 above, 750 and 734 below",
+      udrawn == [(752.30, False), (772, False), (750, True), (734, True)])
 check("772 lists its eight targets, 750 its two and 734 its two, zones in words as written",
       trig_targets(urules, 772, False) == "776-778 / 784 / 787-789 / 791-795 / 798-800 / 810-811 / 822-827 / 832"
       and trig_targets(urules, 750, True) == "743-738 / 734-735" and trig_targets(urules, 734, True) == "721-719 / 711")
 check("every zone of the 14 Dec plan goes in by both ends",
       all(a in MU_14 and b in MU_14 for a, b in ((827, 822), (811, 810), (800, 798), (795, 791), (789, 787),
           (778, 776), (758, 745), (751, 750), (750, 749), (743, 738), (735, 734), (721, 719))))
-check("776.73 lists its four targets", trig_targets(urules, 776.73, False) == "782.69 / 799.7 / 807.84 / 827.54")
+# The retired video block, as archived.
+check("the archive of MU's 13 Dec video block exists", ARCH11.exists())
+check("it holds the video's 10 levels, unrated, in order, its 7 calls, no bias, all dated 13 Dec",
+      [(v, st) for v, st, _ in vsr] == [(v, 0) for v in MU_VIDEO] and all(t for _, _, t in vsr)
+      and [(x, y, z) for x, y, z, _ in vrules] == [
+          (776.73, False, 782.69), (776.73, False, 799.70), (776.73, False, 807.84), (776.73, False, 827.54),
+          (827.54, False, 845.83), (726.97, True, 705), (726.97, True, 665)]
+      and vbias == "" and set(vsr.froms) == {"2026-12-13"} and vrules.froms == ["2026-12-13"] * 7)
+check("in the archive 776.73 still lists its four targets", trig_targets(vrules, 776.73, False) == "782.69 / 799.7 / 807.84 / 827.54")
+_a11_lines = [l for l in _a11_body.split("\n") if l and l not in ("MU:", "from 2026-12-13")]
+check("17 lines archived, none still in either box, and none of the video's prices left in MU",
+      len(_a11_lines) == 17 and not any(l in plan for l in _a11_lines)
+      and not any(v in MU_VIDEO for v, _, _ in usr) and not any(x in MU_VIDEO for tp, _, tg, _ in urules for x in (tp, tg))
+      and "\nMU:\nfrom 2026-12-13\n" not in plan)
 # The video's lines against Yahoo's daily candles. Five are candle prices, three of them to the cent.
 _mub = _json.load(open(pathlib.Path(__file__).resolve().parent / "fixtures" / "leaders_daily_dec11.json"))["MU"]
 _mc = lambda day, k: _mub[k][_mub['t'].index(day)]
@@ -464,10 +480,10 @@ check("his fib, 547.93 to 1016.63, prints 658.54, 726.97, 782.28, 837.59 and 916
 check("from Yahoo's low 548.13 the same 0.382 is 727.17, the price he spoke, and the low is 25 Nov's",
       _fl(548.13, 548.13 + (1016.63 - 547.93), 0.382) == 727.17 and _mc("2026-11-25", "l") == 548.13
       and _mc("2026-10-09", "l") == 1017.00)
-check("726.97 is entered as printed, its note giving the spoken 727.17",
-      any(v == 726.97 and "spoken 727.17" in t for v, _, t in usr))
-check("782.69, called a fib, is 0.41 off his printed 0.5 at 782.28, so it goes in at the line he drew",
-      any(v == 782.69 and "spoken 782.70" in t for v, _, t in usr))
+check("726.97 was entered as printed, its note giving the spoken 727.17",
+      any(v == 726.97 and "spoken 727.17" in t for v, _, t in vsr))
+check("782.69, called a fib, is 0.41 off his printed 0.5 at 782.28, so it went in at the line he drew",
+      any(v == 782.69 and "spoken 782.70" in t for v, _, t in vsr))
 ARCH6 = DOCS / 'mu_levels_retired_dec13.txt'
 check("the archive of MU's two 6 Dec levels exists", ARCH6.exists())
 if ARCH6.exists():
@@ -479,10 +495,12 @@ if ARCH6.exists():
     _arch6_lines = [l for l in _arch6[_arch6.index("\nMU:\n") + 1:].split("\n") if l and l != "MU:"]
     check("2 lines archived, none still in the paste box", len(_arch6_lines) == 2
           and not any(l in plan for l in _arch6_lines))
-check("neither is left, and each sat within 3.57 of the video line that replaced it, 782.69 and 726.97",
+check("neither is left, and each sat within 3.57 of the video line that replaced it, 782.69 and 726.97,\n"
+      "        which went with the video block on 14 Dec",
       not any(v in (786.26, 727.08) for v, _, _ in usr)
       and round(786.26 - 782.69, 2) == 3.57 and round(727.08 - 726.97, 2) == 0.11
-      and all(any(v == p for v, _, _ in usr) for p in (782.69, 726.97)))
+      and all(any(v == p for v, _, _ in vsr) for p in (782.69, 726.97))
+      and not any(v in (782.69, 726.97) for v, _, _ in usr))
 # Four more went the same day, at the owner's request after a check of the stocks that had bounced:
 # META 640.70 and MU 725 from the first box, AMZN 239.5 and TSLA 352 from the 10 Dec video in the
 # second. Each sat within 3.70 of a newer line for the same thing.
@@ -500,10 +518,11 @@ if ARCH9.exists():
     check("4 lines archived, none still in the paste boxes", len(_a9_lines) == 4
           and not any(l in plan for l in _a9_lines))
 _a9_now = {tk: [v for v, _, _ in parse(BOXES, tk)[2]] for tk in ("META", "MU", "AMZN", "TSLA")}
+# MU's 726.97 went with the video block on 14 Dec, so it is checked in that archive.
 check("none is left, and each sat within 3.70 of the newer line beside it: 640, 726.97, 239.45, 352.94",
       640.70 not in _a9_now["META"] and 725 not in _a9_now["MU"]
       and 239.5 not in _a9_now["AMZN"] and 352 not in _a9_now["TSLA"]
-      and 640 in _a9_now["META"] and 726.97 in _a9_now["MU"] and 239.45 in _a9_now["AMZN"]
+      and 640 in _a9_now["META"] and any(v == 726.97 for v, _, _ in vsr) and 239.45 in _a9_now["AMZN"]
       and any(tp == 352.94 for tp, _, _, _ in parse(BOXES, "TSLA")[3])
       and [round(a - b, 2) for a, b in ((640.70, 640), (726.97, 725), (239.5, 239.45), (352.94, 352))]
           == [0.70, 1.97, 0.05, 0.94])
@@ -1754,19 +1773,19 @@ def call(tk, tp, dn, tg=None, extra=()):
     return [r for r in run_calls(tk, extra) if r['tp'] == tp and r['dn'] == dn and (tg is None or r['tg'] == tg)][0]
 
 _fr = {tk: sorted({f for f in parse(BOXES, tk)[3].froms if f}) for tk in TICKERS}
-check("nineteen blocks in the second box carry a from line, six for the 10 Dec video, ten for 12 Dec,\n"
-      "        MU's video for 13 Dec and AVGO's update and MU's plan for 14 Dec",
+check("eighteen blocks in the second box carry a from line, six for the 10 Dec video, ten for 12 Dec,\n"
+      "        and AVGO's update and MU's plan for 14 Dec, MU's video for 13 Dec gone",
       plan2.count("\nfrom 2026-12-10\n") == 6 and plan2.count("\nfrom 2026-12-12\n") == 10
-      and plan2.count("\nfrom 2026-12-13\n") == 1 and plan2.count("\nAVGO:\nfrom 2026-12-14\n") == 1 and plan2.count("\nMU:\nfrom 2026-12-14\n") == 1
+      and "\nfrom 2026-12-13\n" not in plan and plan2.count("\nAVGO:\nfrom 2026-12-14\n") == 1 and plan2.count("\nMU:\nfrom 2026-12-14\n") == 1
       and plan1.count("\nfrom 2026-12-06\n") == 1 and plan1.count("\nfrom 2026-12-14\n") == 1
       and "\nfrom 2026-12-11\n" not in plan
-      and plan1.count("\nfrom 2026-12-08\n") == 2 and plan.count("\nfrom 2026-") == 23)
+      and plan1.count("\nfrom 2026-12-08\n") == 2 and plan.count("\nfrom 2026-") == 22)
 check("every 12 Dec call answers to 12 Dec and every call of the video to 10 Dec",
       all("2026-12-12" in _fr[tk] for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD"))
       and _fr["AVGO"] == ["2026-12-14"]
       and all("2026-12-10" in _fr[tk] for tk in ("SPY", "QQQ", "NVDA", "IWM", "META", "AMZN"))
       and _fr["AMD"] == ["2026-12-06", "2026-12-12"] and _fr["TSLA"] == ["2026-12-14"]
-      and _fr["SNDK"] == ["2026-12-08"] and _fr["AKAM"] == ["2026-12-08"] and _fr["MU"] == ["2026-12-12", "2026-12-13", "2026-12-14"]
+      and _fr["SNDK"] == ["2026-12-08"] and _fr["AKAM"] == ["2026-12-08"] and _fr["MU"] == ["2026-12-12", "2026-12-14"]
       and all(f for tk in TICKERS for f in parse(BOXES, tk)[3].froms))
 check("the Pine reads the line, keeps the day with each call and starts no clock before it",
       'else if str.startswith(str.lower(lead), "from ")' in src and "rgFrom.push(curFrom)" in src
@@ -1887,7 +1906,7 @@ def level_words(tk, v):
 _hid = [(tk, v) for tk in TICKERS for v in sorted({tp for tp, _, _, _ in parse(BOXES, tk)[3]}) if level_words(tk, v)]
 print("    %d levels draw as a trigger and had their own note nowhere on the chart" % len(_hid))
 check("a level that draws as a trigger keeps its own words, on the trigger's hover",
-      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 45
+      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 42
       and level_words("MSFT", 453.14).startswith("Ceiling of the broken support")
       and level_words("TSLA", 345.34).startswith("Rising two thirds speed line"))
 
@@ -2124,22 +2143,24 @@ check("fifteen calls start at Monday's close if it holds, ten of 12 Dec, TSLA's 
 # 726.97 below, 0.32 and 0.48 ATR away. AVGO's 14 Dec update adds 370 above at 1.00 ATR, so only at
 # near=1.0, and 353 below, which Friday's close is already under. Its 12 Dec block's 353.58 above, 0.14
 # ATR away, went with that block on 14 Dec. MU's plan of 14 Dec adds three, 750 below at 0.11 ATR,
-# 772 above at 0.24 and 734 below at 0.36, so there are 13 within half an ATR and 25 within one.
+# 772 above at 0.24 and 734 below at 0.36, so there were 13 within half an ATR and 25 within one, until
+# MU's video block went the same day with 776.73 and 726.97: 11 and 23.
 check("within reach is half a daily ATR unless asked, nearest first, and a quiet trigger is called quiet",
       [x.split(" is ")[0] for x in _sec(_bf, "Within reach")][:2] == ["**QQQ** ▲ close above 640.85", "**MU** ▼ close below 750.00"]
-      and len(_sec(_bf, "Within reach")) == 13 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 25
+      and len(_sec(_bf, "Within reach")) == 11 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 23
       and sum("Quiet since it last crossed" in x for x in _sec(_bf, "Within reach")) == 1)
 # Found entering MU's video on 13 Dec. Its < 726.97 was crossed by the 10 Dec close, before the call
 # was made, so the replay holds it disarmed until the call's day. The Pine puts that aside on the
-# call's first session and arms it again, so a close under 726.97 on Mon 14 Dec fires it. The brief
-# called it quiet, needing a close 0.75 ATR away first, which the chart would not have done.
-_mu7 = call("MU", 726.97, True, 705)
-_mu7m = call("MU", 726.97, True, 705, (("2026-12-14", 720.00),))
-check("a call dated after its trigger last crossed is not called quiet: MU's ▼ 726.97, crossed 10 Dec,\n"
+# call's first session and arms it again, so a close under it on Mon 14 Dec fires it. The brief
+# called it quiet, needing a close 0.75 ATR away first, which the chart would not have done. The
+# video block went on 14 Dec; MU's < 734 of that day has the same shape, crossed 4 and 10 Dec.
+_mu7 = call("MU", 734, True, "721-719")
+_mu7m = call("MU", 734, True, "721-719", (("2026-12-14", 720.00),))
+check("a call dated after its trigger last crossed is not called quiet: MU's ▼ 734, crossed 10 Dec,\n"
       "        is armed again on Monday and a close under it then fires",
-      _mu7['pending'] and not _mu7['armed'] and _mu7['arrows'] == ["2026-12-02", "2026-12-10"]
+      _mu7['pending'] and not _mu7['armed'] and _mu7['arrows'] == ["2026-12-04", "2026-12-10"]
       and _mu7m['fire'] == "2026-12-14" and not _mu7m['held']
-      and [x for x in _sec(_bf, "Within reach") if x.startswith("**MU** ▼ close below 726.97")]
+      and [x for x in _sec(_bf, "Within reach") if x.startswith("**MU** ▼ close below 734.00")]
       and not any("Quiet" in x for x in _sec(_bf, "Within reach") if x.startswith("**MU**")))
 _b9, _b10 = _mb.build(_mb.fixtures(), asof="2026-12-09"), _mb.build(_mb.fixtures(), asof="2026-12-10")
 check("as of 9 Dec it reports SNDK's 88.22 reached that day, and the replay's own call agrees",
