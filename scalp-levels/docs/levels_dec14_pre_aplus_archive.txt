@@ -73,3 +73,51 @@ MEASUREMENTS TAKEN BEFORE THE SWAP
 The Fri 11 Dec A+ ladders, u read as T2 - T1 on each side against Wilder ATR14 as of the
 Thu 10 Dec close, are already recorded in RULES.md: median u/ATR 0.1698, and the TSLA side
 split of 14.3% that was the fourth instance of T2 = T1 + 1u breaking.
+
+================================================================================
+APPENDED later on Mon 14 Dec, ~10:05 ET: META and AAPL re-read off the owner's
+15m charts, replacing the Fri 11 Dec reads for both.
+
+SUPERSEDED - Fri 11 Dec reads, verbatim:
+
+META: 664.82, 668.60, 672.67, 679.71 | 657.00, 653.05, 648.98, 640.74
+AAPL: 342.95, 344.08, 345.24, 348.15 | 339.74, 338.70, 337.54
+
+META was re-read because price had left that whole set behind - 684.68 against a
+highest rung of 664.82, 4.9 u clear. AAPL's set was above price too (339.79 against
+a lowest readable rung of 337.54, with its four up levels all overhead).
+
+REPLACED BY - Mon 14 Dec reads, now in the live box:
+
+META: 689.73, 697.90, 701.98, 711.00 | 681.48, 677.37, 673.28, 663.09
+AAPL: 340.79, 341.82, 342.88, 346.12 | 338.59, 334.30, 333.24
+
+READ CHECKS
+
+  META   u 4.08 up / 4.09 down, 0.24% split        u/ATR14 0.1571
+         triggers 689.73 and 681.48, 8.25 apart = 2.02 u, centre 685.605
+         rungs from the trigger, in u: up 2.00 / 3.00 / 5.21, down 1.01 / 2.01 / 4.50
+         against 11 Dec: u 4.070 -> 4.085 (+0.4%), centre +24.69 = +6.05 u
+
+  AAPL   u 1.06 up / 1.06 down, 0.00% split        u/ATR14 0.1445
+         triggers 340.79 and 338.59, 2.20 apart = 2.08 u, centre 339.690
+         rungs from the trigger, in u: up 0.97 / 1.97 / 5.03, down 4.05 / 5.05
+         against 11 Dec: u 1.160 -> 1.060 (-8.6%), centre -1.66 = -1.56 u
+
+  AAPL is SEVEN levels, not eight, for the second read running. Its lowest rung on
+  the down side sits below the chart's visible range; with the two readable rungs at
+  4.05 u and 5.05 u under the trigger, the missing one is further still. Not invented.
+
+WHAT THE COMPUTED LADDERS WOULD HAVE BEEN (not entered - both tickers are pasted)
+
+  ~META: 690.53, 695.18, 699.26, 706.64 | 681.02, 674.86, 670.78, 657.81
+         centre 685.775 against the real 685.605 -> 0.042 u
+         u 4.08 against the real 4.085 -> 0.1% out
+         09:15 spot 685.10 -> 0.124 u, so the range midpoint beat it
+         pre-market range 682.15-689.40 = 7.25 = 0.279 ATR
+
+  ~AAPL: 341.05, 342.36, 343.51, 345.60 | 338.37, 336.63, 335.48, 331.82
+         centre 339.710 against the real 339.690 -> 0.019 u
+         u 1.15 against the real 1.06 -> 8.5% high
+         09:15 spot 339.83 -> 0.132 u, so the range midpoint beat it
+         pre-market range 338.84-340.58 = 1.74 = 0.237 ATR

@@ -1130,3 +1130,83 @@ change - it is a fresh read off the chart**, which is the owner's to take; a com
 for META would be a worse answer than the stale real one for every ticker where price has
 not run away, and no rule can tell those apart without looking. Flagged on the dashboard by
 the `ladder state` row and in the box's own note.
+
+### META and AAPL re-read on 14 Dec - the range-midpoint anchor's best day on record
+
+META's Friday ladder had been left 4.9 u behind price, so the owner sent a fresh 15m chart;
+AAPL arrived with it. Both read cleanly - META 4.08 up against 4.09 down (0.24% split), AAPL
+1.06 and 1.06 to the cent - which is the check that each was read correctly off the screen.
+
+| | u | u/ATR | gap | centre, vs 11 Dec |
+|---|---|---|---|---|
+| META | 4.085 | 0.1571 | 2.02 u | +24.69 = **+6.05 u** in one session |
+| AAPL | 1.060 | 0.1445 | 2.08 u | -1.66 = -1.56 u |
+
+**META's centre moved 6 u in a session**, which is what "the ladder was left behind" looks like
+measured rather than described, and it is the argument for re-reading rather than waiting.
+
+**The anchor result is the finding, and it is large.** Scoring all six of today's real ladders -
+the A+ four plus these two - against what `tools/gen_pm.py` anchored on this morning:
+
+| | source | pm width | range-mid | 09:15 spot | closer |
+|---|---|---|---|---|---|
+| NVDA | A+ | 0.19 ATR | **0.003 u** | 0.328 u | mid |
+| AAPL | chart | 0.24 | **0.019** | 0.132 | mid |
+| META | chart | 0.28 | **0.040** | 0.124 | mid |
+| QQQ | A+ | 0.31 | **0.022** | 0.168 | mid |
+| SPY | A+ | 0.33 | **0.000** | 0.181 | mid |
+| TSLA | A+ | 0.42 | 0.817 | 0.024 | spot |
+| **median** | | | **0.020 u** | **0.150 u** | **mid 5 of 6** |
+
+Against long-run figures of 0.241 u and 0.528 u, this is an order of magnitude better than the
+anchor's own average, on five of six names.
+
+**SPY reads exactly 0.000 u and that is a coincidence, not a bug.** This file's own rule is that
+a scheme scoring exactly zero is a bug, so it was checked: the pre-market midpoint is
+(706.08 + 710.38)/2 = 708.23 from Yahoo 5m bars, and the ladder centre is (710.56 + 705.90)/2 =
+708.23 from the A+ message. Two independent sources agreeing to the cent. With six ladders and
+typical errors of a few hundredths of a u, one landing on the cent is unremarkable.
+
+**The pre-market-width hypothesis survives its first out-of-sample day.** It was written on
+11 Dec from META and explicitly flagged as not out of sample. Today is:
+
+| | widths | range-mid median error |
+|---|---|---|
+| Fri 11 Dec, 8 ladders | 0.39 - 1.11 ATR | 0.680 u |
+| **Mon 14 Dec, 6 ladders** | **0.19 - 0.42 ATR** | **0.020 u** |
+
+A narrow-range morning and the anchor is near-exact; a wide-range morning and it is poor. The
+extremes fit on both days - today's widest (TSLA, 0.42) is the only loss and today's narrowest
+(NVDA, 0.19) is the best, exactly as 11 Dec had META widest and worst.
+
+**Three reasons it still does not go in the generator:**
+
+- **Within today the ordering is noise.** Spearman over the six is **+0.371**, against +0.667 on
+  11 Dec's eight. The four names between 0.24 and 0.33 ATR do not order by error at all. What is
+  carrying the result is the comparison *between* days, which is n = 2.
+- **Width is confounded with the day.** Today was quiet - META closed the morning at -0.02% and
+  AAPL at -0.00% - and a quiet morning produces both a narrow pre-market range and a centre that
+  has not moved. Nothing here separates the two.
+- **The rule still has a free parameter** ("fall back to the spot above X ATR"), and this file
+  records the 6 Dec sweep and the 0.1703 tally as two cases of a number chosen on one sample
+  reversing on the next.
+
+The proper test remains the one 11 Dec named: run it over the 32 ladders already on record,
+where width varies across dates as well as names. Today raises the prior; it does not finish it.
+
+**Two tally items, neither a finding:**
+
+- **The rung multiples are wildly asymmetric again**, which is what volume clusters look like
+  when something tries to read them as a ladder. META's rungs sit 2.00 / 3.00 / 5.21 u above its
+  trigger and 1.01 / 2.01 / 4.50 below; AAPL's 0.97 / 1.97 / 5.03 above and 4.05 / 5.05 below,
+  against generator constants of 1.14 / 2.14 / 3.95 and 1.51 / 2.51 / 5.69. `T2 = T1 + 1u` holds
+  on both sides of both ladders, which is the one relationship that keeps surviving.
+- **Chart reads came in under the A+ four for a second day running** - META 0.1571 and AAPL
+  0.1445 against today's A+ median of 0.1604. That is the same direction as 11 Dec, and the
+  opposite of the 29-reading measurement that settled the question over six dates (five of six
+  the other way, CI crossing zero). Two days is not a reason to reopen it; it is a reason to
+  keep counting.
+
+**AAPL is seven levels for the second read running.** Its lowest rung on the down side is below
+the chart's visible range, and with the two readable ones already 4.05 u and 5.05 u under the
+trigger, the missing one is further still. Not invented, same as 11 Dec.
