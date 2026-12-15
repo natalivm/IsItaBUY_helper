@@ -1,0 +1,81 @@
+Archive taken Tue 15 Dec 2026, 09:26 ET, immediately before the A+ Scalp Setups message for
+Tue 15 Dec was entered. This is the box exactly as it stood after Monday's work.
+
+WHAT WAS REMOVED FROM THE BOX
+
+1. The A+ block for Mon 14 Dec - all four ladders, 32 prices. Superseded by Tuesday's message
+   under the daily cycle. Verbatim, with the note that stood beside it:
+
+A+ Scalp Setups - Mon Dec 14
+
+SPY
+❌ Rejection 711.38 🔻 707.84, 705.52, 702.28
+🔻 Breakdown 705.90 🔻 702.28, 700.29, 698.19
+🔼 Breakout 710.56 🔼 715.63, 717.62, 721.47
+🔄 Bounce 706.22 🔼 710.18, 712.51, 718.55
+Bias (before 10:00) Neutral — watch for whipsaw first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+TSLA
+❌ Rejection 363.98 🔻 356.65, 352.98, 345.88
+🔻 Breakdown 353.10 🔻 349.92, 346.78, 340.00 ⚠️ counter-trend
+🔼 Breakout 356.65 🔼 359.74, 362.88, 373.09
+🔄 Bounce 353.10 🔼 358.44, 362.11, 373.09
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Neutral — watch for two-way trade environment
+
+NVDA
+❌ Rejection 130.38 🔻 129.19, 127.35, 125.50
+🔻 Breakdown 126.52 🔻 124.60, 122.91, 115.79
+🔼 Breakout 129.19 🔼 132.89, 134.58, 142.90
+🔄 Bounce 127.18 🔼 130.30, 132.28, 135.26
+Bias (before 10:00) Neutral — watch for bounce first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+QQQ
+❌ Rejection 645.22 🔻 642.41, 640.13, 636.94
+🔻 Breakdown 638.51 🔻 633.76, 631.03, 623.87 ⚠️ counter-trend
+🔼 Breakout 644.67 🔼 648.87, 651.60, 659.95
+🔄 Bounce 640.19 🔼 644.23, 647.42, 652.13
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Mon 14 Dec, and
+ they replace Friday's, archived in docs/levels_dec14_pre_aplus_archive.txt. Entered exactly
+ as published. At 09:21 ET all four sat between their two triggers with neither side in
+ play: SPY 707.51, TSLA 354.82, NVDA 127.10, QQQ 641.67. Each gives the same u on both sides
+ to the cent - SPY 1.99, TSLA 3.14, NVDA 1.69, QQQ 2.73 - so T2 = T1 + 1u holds on all four
+ today, after the 14.3% TSLA split on Friday.)
+
+2. The five computed ladders for Mon 14 Dec, anchored on that morning's pre-market range
+   midpoint with u = 0.1569 x ATR14 as of the Fri 11 Dec close. Replaced by today's, built
+   the same way off this morning's pre-market. Verbatim:
+
+(Five computed, Mon 14 Dec, from tools/gen_pm.py. Anchored on the pre-market RANGE MIDPOINT
+ over every 5m bar before 09:15 ET, with no offset, so the anchor is the ladder centre.
+ u = 0.1569 x ATR14 as of the Fri 11 Dec close; the two triggers 2.33 u apart; rungs 1.14
+ and 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws gray with
+ the uncertainty band and the dashboard reads computed. These five are the only tickers on
+ the board with nothing pasted for them - every other name below carries levels the owner
+ gave, and a computed ladder never fills in behind those.
+ The scheduled pre-market refresh published its own five at 09:22 ET and all forty
+ prices match these to the cent - the first time the two have agreed since 0.1569 and
+ the range midpoint went into its stored prompt on 11 Dec. Its A+ block was still
+ Friday's, because it fires at 09:20 and the message publishes at 09:15, so this merge
+ keeps today's block over its older one and takes the five as they stand.)
+~AMD: 425.43, 432.06, 437.88, 448.40 | 411.89, 403.10, 397.29, 378.80
+~AVGO: 353.89, 357.34, 360.36, 365.83 | 346.85, 342.29, 339.26, 329.65
+~GOOGL: 272.53, 274.38, 276.01, 278.94 | 268.75, 266.30, 264.67, 259.51
+~MSFT: 443.36, 446.22, 448.72, 453.24 | 437.54, 433.76, 431.26, 423.30
+~NFLX: 62.70, 63.07, 63.39, 63.96 | 61.96, 61.48, 61.16, 60.14
+
+WHAT WAS NOT REMOVED
+
+- META and AAPL, published, read off the owner's 15m charts on Mon 14 Dec. One session old.
+- AMZN and PLTR, published, read Fri 11 Dec.
+- MU, published, read Sat 6 Dec.
+- +AMD and +GOOGL, published partial ladders read Thu 4 Dec, on + lines.
+- ^TSLA, the eleven-level swing line from the Wicked Stocks transcript of Tue 15 Dec. A swing
+  plan is multi-day by design and is not retired by the daily cycle.
+
+No intraday trade plan was in the box, so the retirement rule had nothing to drop today.

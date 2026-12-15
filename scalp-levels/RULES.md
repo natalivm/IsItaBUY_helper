@@ -1302,3 +1302,110 @@ Two things worth keeping:
 The reason TSLA in particular: eleven swing levels on 4h and up, plus up to eight reference lines,
 is about nineteen on one chart - and the 11 Dec screenshots show another tool already drawing
 `PrevD High` and `OR 15 High` on the owner's charts. Both halves of the line-count rule at once.
+
+### Tue 15 Dec: the eleventh date answered the question the tenth flagged
+
+The 14 Dec entry ended with `autoUnit` flagged to the owner rather than moved: 9, 10, 11 and
+14 Dec had all read above both the 0.1591 the 28-ladder measurement settled on and the
+generator's 0.1569, which is four sessions running past the "three dates" trigger the 6 Dec
+section set. **Today reads 0.1348 — the lowest daily median of the eleven dates on record,
+14% UNDER the generator's number.** Had the streak been acted on, the change would have been
+one session old and pointing the wrong way.
+
+| | n | median | range |
+|---|---|---|---|
+| every core A+ ladder, 1-15 Dec | **88** | **0.1602** | 0.1275 - 0.1992 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1549 |
+| Wed 2 Dec | 0.1704 | | QQQ | 0.1602 |
+| Thu 3 Dec | 0.1575 | | TSLA | 0.1625 |
+| Fri 4 Dec | 0.1493 | | NVDA | 0.1646 |
+| Mon 7 Dec | 0.1503 | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+| Thu 10 Dec | 0.1784 | | | |
+| Fri 11 Dec | 0.1698 | | | |
+| Mon 14 Dec | 0.1604 | | | |
+| **Tue 15 Dec** | **0.1348** | | | |
+
+No one ladder carries today's reading - NVDA 0.1296, SPY 0.1331, QQQ 0.1362, TSLA 0.1494 -
+and all four give the same `u` on both sides bar TSLA's 0.35% split, so this is not a bad
+read of one ladder.
+
+**The corpus median is the sharper evidence, because it moved again and in the other
+direction.** It was 0.1591 over 1-9 Dec, 0.1646 over 1-14 Dec, and **0.1602 over 1-15 Dec**:
+up 3.5% from adding three sessions, then down 2.7% from adding one. The 14 Dec entry declined
+to move the constant on the grounds that *"a target that drifts that much as data arrives is
+not a constant being measured more precisely"*, and one more date has now demonstrated it
+rather than argued it. 0.1569 against 0.1602 is 2.1%, inside a daily spread that today runs
+0.1348 to 0.1784 - **32% across eleven dates, against 6.3% across the four tickers.** The
+day-versus-ticker finding is now five times over.
+
+**So the flag is withdrawn rather than escalated.** Nothing is changed, and the reason is no
+longer "four sessions is not enough" - it is that the fifth session went the other way by
+more than the four went this way.
+
+### The anchor and the width hypothesis, third day
+
+Scored against what `tools/gen_pm.py` anchored on this morning:
+
+| | pm width | range-mid | 09:15 spot |
+|---|---|---|---|
+| NVDA | 0.15 ATR | **0.024 u** | 0.205 u |
+| SPY | 0.31 | **0.078** | 0.324 |
+| QQQ | 0.49 | 0.882 | 0.226 |
+| TSLA | 0.61 | **0.510** | 1.147 |
+| **median** | | **0.294** | **0.275** |
+
+**Closer on 3 of 4 and it loses the median anyway**, because QQQ's 0.882 is worse than any
+spot error. Both columns sit either side of their long-run figures (0.241 and 0.528), so
+this is an ordinary morning rather than a good or a bad one.
+
+Within the day the width ordering is **Spearman +0.80 on n = 4**, which is one swap away from
+perfect and worth nothing on its own. Between days is where the hypothesis keeps earning
+attention, and it now has three points:
+
+| | ladders | median pm width | median range-mid error |
+|---|---|---|---|
+| Mon 14 Dec | 6 | 0.295 ATR | 0.020 u |
+| **Tue 15 Dec** | **4** | **0.40** | **0.294** |
+| Fri 11 Dec | 8 | 0.57 | 0.680 |
+
+Monotone on three days, on the median width as well as the widest. **It still does not go in
+the generator**: three days is three points, the rule has a free parameter in it ("fall back
+to the spot above X ATR"), and this file records two separate cases of a number chosen on one
+sample reversing on the next. The proper test is the one 11 Dec named and nobody has run -
+all 32 ladders on record, where width varies across dates as well as names.
+
+### What else today's entry touched, and what it did not
+
+- **TSLA's trigger gap is 3.35 u**, against SPY 2.50, NVDA 1.54 and QQQ 2.14. Checked against
+  the 55-ladder distribution recorded on 14 Dec (0.78 to 3.96, median 1.98) before saying
+  anything: it is high and ordinary. Entered as given, nothing raised - and recorded only
+  because the rule bans flagging the merely unusual and the way to obey it is to measure.
+- **No intraday trade plan was in the box**, so the retirement rule had nothing to drop. The
+  `^TSLA` swing line stays, a swing plan being multi-day by design.
+- **Three pasted ladders now sit a whisker outside price**: AAPL 332.00 against a lowest rung
+  of 333.24, AMZN 258.12 against a highest of 257.84, MU 760.29 against 760.01. All three are
+  within a fifth of their own `u` of the edge, which is price at the boundary rather than a
+  set left behind - nothing like META's 4.9 u on 14 Dec. Said, not touched.
+
+### The sixth collision, and the second clean one
+
+The scheduled task published at 09:22 ET, four minutes before this session tried to, and the
+publish was refused with its version handed back to merge - which is the protocol working.
+Same shape as the five before it: **its A+ block was still Monday's**, because it fires at
+09:20 and the message publishes at 09:15, so on a morning when this session has not yet
+entered the new block the cron reads the old one and republishes it.
+
+**Its five computed ladders are identical to this session's, all forty prices, to the cent** -
+AMD, AVGO, GOOGL, MSFT, NFLX, same anchor, same `u`. That is the second session running, after
+14 Dec, and it is the 11 Dec prompt fix confirmed from outside twice rather than once. Two
+unattended runs with no sight of each other landing on the same forty numbers is the evidence;
+a file saying the right thing is not.
+
+The merge kept today's A+ block over the cron's older one, per the race rule written into its
+own prompt: *never carry a stale A+ block over a fresher one.* Its five were taken as they
+stand, being the same numbers.
