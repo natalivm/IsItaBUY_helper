@@ -1280,7 +1280,8 @@ check("the VWAP has its own switch and is on by default", re.search(r'showVwap\s
 check("the profile has its own switch and is on by default", re.search(r'showVp\s*=\s*input\.bool\(true,', src) is not None)
 check("the previous period draws dashed", 'vpMark(p, x1, nm, vpMeans(k, true), vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)' in src)
 check("the current period draws solid", 'vpMark(p, x0, nm, vpMeans(k, false), k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)' in src)
-check("the layer is not gated to the plan's tickers", re.search(r'if showVp and vpFits\n', src) is not None)
+check("the layer is not gated to the plan's tickers, only to the bars it draws from",
+      re.search(r'if showVp and vpFits and time >= vpFrom\n', src) is not None)
 check("it is drawn after the pasted lines and before the labels go out",
       src.index('array<float> pkPx = array.new<float>()') < src.index('[cPoc, cVah, cVal, cBot, cStp] = vpCalc(') < src.index('emitTags(xr, math.max(rowH, syminfo.mintick))'))
 _dm = _vc.month_of("AVGO", "2026-12"); _nm = _vc.month_of("AVGO", "2026-11")
@@ -1835,9 +1836,12 @@ check("every long note is on its label's hover whole, and its label ends in …;
 check("every label fits on one line of 60 characters or so, MU's 772 with its eight targets the longest at 81",
       max(longest) <= 81)
 print("    furthest a label now sits from its line, in rows: " + ", ".join(drift_now))
-check("a row of text is measured on the bars in view, the last 100 only where the zoom is not known",
-      "if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time" in src
-      and "float viewRng = (na(visHi) or na(visLo) or visHi <= visLo ? rng100 : visHi - visLo) * labGap" in src)
+# 12 Dec to 15 Dec a row was measured on the bars in view. Reading the zoom made the whole script
+# run again on every scroll and zoom, so on 15 Dec it went, on request, back to the last 100 bars.
+check("a row of text is measured on the last 100 bars, scaled by Label spacing",
+      "float viewRng = (ta.highest(high, 100) - ta.lowest(low, 100)) * labGap" in src)
+check("nothing reads which bars are in view, so scrolling or zooming does not run the script again",
+      "chart.left_visible_bar_time" not in src and "chart.right_visible_bar_time" not in src)
 check("Label spacing ships at 1", re.search(r'labGap\s*=\s*input\.float\(1\.0,', src) is not None)
 # 12 Dec: QQQ's 4h with the price axis stretched by hand. The bars in view spanned 120 points, the
 # axis showed 42, and the labels stood up to 100 pixels off lines that were themselves right.

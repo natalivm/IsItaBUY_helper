@@ -234,6 +234,38 @@ def main():
     check('AVGO at the 11 Dec close: 361.85 from the high, 324.22 from the low', (round(hi_v, 2), round(lo_v, 2)) == (361.85, 324.22), '%.2f, %.2f' % (hi_v, lo_v))
     check('the close, 350.80, is between them: above the buyers since the low, under the buyers since the top', lo_v < D['c'][last] < hi_v)
 
+    print('the bars are kept only from before the previous period began')
+    # vpFrom = last_bar_time - (3 periods + 14 days). Only the current period and the one before it
+    # are drawn, so the cut has to fall before the previous period's first bar on every day the
+    # chart can end on. Checked on every calendar day from 2000 to 2030 against the calendar start
+    # of the previous period, which no first bar comes before, with the shortest length a period
+    # could be given: TradingView reads a month as 2628003 seconds, a 28-day month is used here.
+    # The day before is taken as 7 days back, the longest US exchanges have shut since 1933 being
+    # the four sessions after 11 Sep 2001, and a week as starting a day early, for charts whose
+    # week opens on Sunday.
+    import datetime as _dt
+    SHORT = {'1D': 1, '1W': 7, '1M': 28, '3M': 89, '12M': 365}
+    def prev_start(d, per):
+        if per == '1D':
+            return d - _dt.timedelta(days=7)
+        if per == '1W':
+            return d - _dt.timedelta(days=d.weekday() + 7 + 1)
+        m = {'1M': 1, '3M': 3, '12M': 12}[per]
+        k = (d.year * 12 + d.month - 1) // m * m - m
+        return _dt.date(k // 12, k % 12 + 1, 1)
+    bad = []
+    d, end = _dt.date(2000, 1, 1), _dt.date(2030, 12, 31)
+    while d <= end:
+        for per, days in SHORT.items():
+            cut = d - _dt.timedelta(days=3 * days + 14)
+            if cut >= prev_start(d, per):
+                bad.append('%s %s' % (per, d))
+        d += _dt.timedelta(days=1)
+    check('on every day from 2000 to 2030 and every period, the cut is before the previous period began', not bad, ', '.join(bad[:3]))
+    cut_avgo = _dt.date(2026, 12, 11) - _dt.timedelta(seconds=3 * 2628003 + 14 * 86400)
+    check("AVGO's daily chart at 11 Dec keeps its 30 minute bars from %s on, before November began" % cut_avgo.strftime('%d %b').lstrip('0'),
+          cut_avgo < _dt.date(2026, 11, 1))
+
     print('the script says the same')
     src = [
         ('one period for both', 'ta.vwap(hlc3, vpNew, vwBand > 0 ? vwBand : 1.0)'),
@@ -247,6 +279,8 @@ def main():
         ('the value area at the row edges', 'vah := lo0 + (up + 1) * st'),
         ('the fuller neighbour, up on a tie', 'if vu >= vd'),
         ('the previous period keeps its bars', 'vqH := vcH'),
+        ('the bars are kept from three periods and two weeks back', 'int vpFrom = last_bar_time - (3 * timeframe.in_seconds(vpTf) + 14 * 86400) * 1000'),
+        ('and only from there', 'if showVp and vpFits and time >= vpFrom'),
         ('the line breaks between periods', 'plot(vwOn and not vpNew ? vwMid : na, "VWAP"'),
         ('a level folds into a pasted line', 'qTxt.set(q, qTxt.get(q) + "  · " + nm)'),
         ('the running sums, written by index', 'avPV.set(bar_index, avP0 + hlc3 * avVv)'),

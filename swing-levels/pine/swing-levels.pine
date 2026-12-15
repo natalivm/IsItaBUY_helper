@@ -108,7 +108,7 @@ trigCol   = input.color(#ffb300, "Open windows, bias, last signal", group = GRP_
 
 labSize  = input.string("Small", "Chart label text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_DB)
 labNote  = input.int(26, "Notes on the chart up to (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "A longer note shows as … and is read on hover.")
-labGap   = input.float(1.0, "Label spacing ×", minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = "Lower it when the price axis is stretched by hand, which the script cannot see.")
+labGap   = input.float(1.0, "Label spacing ×", minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = "Raise it when zoomed far out and labels overlap. Lower it when the price axis is stretched by hand.")
 labWrap  = input.int(0, "Wrap labels at (characters)", minval = 0, maxval = 200, group = GRP_DB, tooltip = "0 = one line.")
 labLines = input.int(3, "Lines per label, at most", minval = 1, maxval = 6, group = GRP_DB)
 
@@ -141,24 +141,18 @@ int   xr   = bar_index + 20 - LEAD
 // prices hundreds of points off-screen. TSLA's runs 231 to 557, which made every label within
 // 27 points a "collision" on a 1h chart where a row of text is about 2 points tall.
 //
-// Since 12 Dec it reads the bars actually in view instead, from the chart's zoom: KO's daily
-// zoomed out to a year had rows three times taller in price than the last 100 bars made them,
-// and close levels printed over each other. Reading the zoom makes the script run again whenever
-// the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and
-// `Label spacing` scales either, for a price scale stretched by something other than the bars.
+// From 12 to 15 Dec it read the bars in view instead, from the chart's zoom. That made the whole
+// script run again, every bar of it, whenever the chart was scrolled or zoomed, and on 15 Dec it
+// was taken out on request. Zoomed far out the rows come out short and close levels can print over
+// each other, as KO's daily did over a year, where a row needed three times the height:
+// `Label spacing` up to 4 makes the rows taller by hand.
 //
 // A price axis dragged by hand is the case nothing here can see: QQQ's 4h with seventy bars in
 // view spans 120 points, the axis was stretched to show 42 of them, and the rows came out 54
 // pixels apart for text 20 tall, so a dozen labels stood up to 100 pixels off their lines
 // (12 Dec). The leaders in emitTags tie each label to its line whatever the axis does, and
 // `Label spacing` goes down to 0.1 to close the stack up: 0.35 for that chart.
-var float visHi = na
-var float visLo = na
-if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
-    visHi := na(visHi) ? high : math.max(visHi, high)
-    visLo := na(visLo) ? low : math.min(visLo, low)
-float rng100  = ta.highest(high, 100) - ta.lowest(low, 100)
-float viewRng = (na(visHi) or na(visLo) or visHi <= visLo ? rng100 : visHi - visLo) * labGap
+float viewRng = (ta.highest(high, 100) - ta.lowest(low, 100)) * labGap
 
 labRows(string s) =>
     s == "Tiny" ? 48 : s == "Small" ? 38 : s == "Large" ? 22 : 30
@@ -436,6 +430,11 @@ fill(vwP2, vwP3, color = color.new(vwCol, 90), title = "VWAP band")
 
 // The small bars of the period so far and of the one before it, kept whole. A period's range is
 // not known until it ends, so the rows are cut on the last bar instead of as the bars arrive.
+// Only the last two periods are ever drawn, so the bars are kept from three periods and two weeks
+// before the chart's last bar on (15 Dec, on request). That is always before the previous period
+// began, whatever weekends and holidays lie between, so both periods are whole as before. Older
+// bars were gathered and thrown away a period later.
+int vpFrom = last_bar_time - (3 * timeframe.in_seconds(vpTf) + 14 * 86400) * 1000
 [vpLH, vpLL, vpLV] = request.security_lower_tf(syminfo.tickerid, vpLtf, [high, low, volume], ignore_invalid_timeframe = true)
 var array<float> vcH = array.new<float>()
 var array<float> vcL = array.new<float>()
@@ -446,7 +445,7 @@ var array<float> vqV = array.new<float>()
 var int vcB = na     // the bar the current period began on
 var int vcT = na
 var int vqB = na     // and the one before it
-if showVp and vpFits
+if showVp and vpFits and time >= vpFrom
     if vpNew or na(vcB)
         if not na(vcB)
             vqH := vcH

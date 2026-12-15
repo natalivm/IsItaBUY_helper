@@ -301,6 +301,15 @@ one's volume is spread evenly over the rows its range covers. Where TradingView 
 bars that far back, or the chart's own bar is the smaller, the chart's bars are used. The VWAP
 runs on the chart's own bars, as TradingView's does.
 
+**Only the last two periods are gathered** (15 Dec, on request). The small bars are kept from three
+periods and two weeks before the chart's last bar on: on the daily, the month, that is about 105
+days, so AVGO's chart at 11 Dec keeps them from 28 Aug and November is whole. Before that every
+period in the chart's history was gathered and thrown away a period later. `tools/vp-check.py`
+checks the cut falls before the previous period began on every day from 2000 to 2030, for every
+period, with weekends, a week shut and a 28-day month allowed for, and that two periods and two
+weeks would do but one period would not. The intraday data itself is still requested for every bar:
+Pine has no way to ask for less of it.
+
 **The profile.** The period's range is cut into `Profile rows`, 50. The POC is the middle of the
 fullest row. The value area grows from it one row at a time, taking whichever neighbour holds
 more volume, the upper on a tie, until it holds `Value area, %`, 70. A level cannot be finer than
@@ -396,12 +405,14 @@ one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0
 left is levels that really are that close together, TSLA's 350.13, 348.23, 344.84 and 344.31 among
 them, and they still stack in price order.
 
-**Rows are measured on the bars in view** since the same day. KO's daily, zoomed out to a year,
+**Rows were measured on the bars in view from 12 to 15 Dec.** KO's daily, zoomed out to a year,
 printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was taken from the last
-100 bars, a third of what was on screen. The script now reads the chart's zoom, which makes it run
-again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
-stretched by something other than the bars, a line far from price or another indicator, still makes
-rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
+100 bars, a third of what was on screen. Reading the chart's zoom fixed that, but it made the whole
+script run again, every bar of it, whenever the chart was scrolled or zoomed. On 15 Dec it was taken
+out on request, and rows are measured on the last 100 bars again. Zoomed far out, raise
+`Label spacing ×`: KO's year needs about 3. Pine cannot read the price scale either, so a scale
+stretched by something other than the bars, a line far from price or another indicator, makes
+rows taller than measured the same way. `Label spacing ×` scales the row, 1 as shipped, up to 4.
 
 **A price axis dragged by hand is the case the script cannot see** (12 Dec). On QQQ's 4h chart
 seventy bars were in view, spanning 120 points, and the axis had been stretched to show 42 of
@@ -484,9 +495,10 @@ row of 1.2% of price the furthest label from its line goes from 0.7 rows to 2.3 
 
 **The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
 22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
-which is what a chart opens on. That is a proxy: Pine cannot read the pane's height in pixels or
-its zoom, which is what overlap actually depends on. Zoomed far out, stacked labels can still
-touch. Zoomed far in, a stack is spaced wider than it needs to be.
+which is what a chart opens on. That is a proxy: Pine cannot read the pane's height in pixels,
+and reading its zoom makes the script run again on every scroll (see How often the script runs),
+yet those are what overlap actually depends on. Zoomed far out, stacked labels can touch: raise
+`Label spacing ×`. Zoomed far in, a stack is spaced wider than it needs to be: lower it.
 
 It replaced two proxies that both got this wrong:
 
@@ -1810,14 +1822,15 @@ pages say, read 12 Dec:
   the script drew on the open bar the update before, so a script that sat one out would show the
   drawings of the last bar's close until the next one. The lines and labels are therefore redrawn
   on each update, which is what every indicator that draws on the last bar does.
-- **Scrolling or zooming reloads the whole script**, every bar of it. That is TradingView's rule
-  for any script that reads which bars are in view, and this one reads them for one thing: the
-  height of a label row (see Stacking). It is the one cause of reloading here that an ordinary
-  indicator does not have. Taking it out means spacing the labels by a fixed number of bars, which
-  fits one zoom and not the others. Not changed; it is the user's choice.
+- **Scrolling or zooming no longer reloads the script** (15 Dec). TradingView runs a script again,
+  every bar of it, on each scroll and zoom when it reads which bars are in view. This one read them
+  for one thing, the height of a label row (see Stacking), and on 15 Dec, asked, the user had it
+  taken out. Rows are measured on the last 100 bars, which fits the zoom a chart opens on and not
+  the others; `Label spacing ×` makes up the difference by hand.
 
 What it already does to stay light is under Cost below: the trendline search runs only when a
-pivot confirms, and the daily rules run once a daily close.
+pivot confirms, the daily rules run once a daily close, and the volume profile gathers its small
+bars only near the end of the chart.
 
 ## Breaks
 
@@ -1832,6 +1845,12 @@ The pair search runs only when a new pivot confirms — the one moment the answe
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
 also why `max_bars_back` is set to 500.
+
+The volume profile gathers its small bars only from three periods and two weeks before the chart's
+last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
+period in the chart's history and threw each away a period later. The cut is always before the
+previous period began, so both are whole and draw exactly as before; see VWAP and the volume
+profile.
 
 ## The size limit, 12 Dec
 
@@ -1855,7 +1874,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block and 84,992 after TSLA's 433.16 was retired. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired and 84,844 once the zoom reading went and the profile gathered only its last periods. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
