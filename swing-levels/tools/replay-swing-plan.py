@@ -58,8 +58,8 @@ if a:
 print("\nTSLA: support-and-resistance block")
 for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
-check("33 levels parsed (19 panel + 2 unrated from the Mon report + 2 left of the 11 Dec one + 10 from\n"
-      "        the 15 Dec review), 352 from the 10 Dec video retired 13 Dec", len(sr) == 33)
+check("32 levels parsed (19 panel + 2 unrated from the Mon report + 1 left of the 11 Dec one + 10 from\n"
+      "        the 15 Dec review), 352 from the 10 Dec video retired 13 Dec, 433.16 15 Dec", len(sr) == 32)
 panel = sr[:19]
 check("the 19 panel prices come first and descend, as printed",
       all(panel[i][0] > panel[i+1][0] for i in range(18)))
@@ -71,9 +71,9 @@ check("350.13 carries 3 stars", stars.get(350.13) == 3)
 check("the other 16 panel levels carry 1 star", sum(1 for _, st, _ in panel if st == 1) == 16)
 unrated = [v for v, st, _ in sr if st == 0]
 TSLA_15 = [435.58, 420.17, 397.30, 352.94, 346.78, 345.84, 321.96, 297.38, 269.49, 231.35]
-check("14 unrated levels, none given a star rating here",
+check("13 unrated levels, none given a star rating here",
       unrated == [557.42, 498.83,
-                  433.16, 348.23] + TSLA_15
+                  348.23] + TSLA_15
       and [f for (v, _, _), f in zip(sr, sr.froms) if v in TSLA_15] == ["2026-12-15"] * 10)
 # The 10 Dec video's TSLA level stood in the second box: 352, his triangle breakdown, a whole number
 # as spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
@@ -104,10 +104,12 @@ check("297.38 stands as spoken on 14 and 15 Dec, and 297.83, spoken on 11 Dec, i
 # 417.83, 433.16 and 348.23 were already listed when a later report named them again. A second line at
 # the same price draws twice, so each must appear exactly once. 270.88 is not listed at all: on 14 Dec
 # it became the was line of 269.49, the same channel bottom read a week later. The 15 Dec review names
-# 348.23 again as the top of its buy area, so it is in the notes, not listed a second time.
-check("417.83, 433.16 & 348.23 each listed once, no 15 Dec price twice, and 270.88 not at all",
-      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 433.16, 348.23) + tuple(TSLA_15))
-      and 270.88 not in stars)
+# 348.23 again as the top of its buy area, so it is in the notes, not listed a second time. 433.16 is
+# not listed either since 15 Dec: it is the was line of 435.58, the same channel top a weekly bar later,
+# and the owner retired the flat line it also drew (docs/tsla_levels_retired_dec15.txt, below).
+check("417.83 & 348.23 each listed once, no 15 Dec price twice, and 270.88 & 433.16 not at all",
+      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 348.23) + tuple(TSLA_15))
+      and 270.88 not in stars and 433.16 not in stars)
 check("453.40 and 417.83 match the lines drawn on the chart",
       453.40 in stars and 417.83 in stars)
 check("the label on 432.42 survives whole",
@@ -223,6 +225,21 @@ check("21 lines archived, none still in the box, nor the 14 Dec date line",
 check("no 14 Dec call is left, and 345.34 and 321.71 are only was lines now",
       not any(tp in (352.94, 345.34) for tp, _, _, _ in rules) and not any(v in (345.34, 321.71) for v in stars)
       and (345.34, "2026-12-14") in sr.was and (321.71, "2026-12-14") in sr.was)
+# The same day, at the owner's word, 433.16 of 11 Dec, the channel top the 15 Dec review reads at
+# 435.58. It stood listed and drew flat 2.42 under the sloped line it is the was line of.
+ARCH14 = DOCS / 'tsla_levels_retired_dec15.txt'
+check("the archive of 433.16 exists", ARCH14.exists())
+_a14 = open(ARCH14, encoding='utf-8').read() if ARCH14.exists() else ""
+_a14_body = _a14[_a14.index("\nTSLA:\n") + 1:] if ARCH14.exists() else ""
+_, _, a14sr, a14rules, a14bias = parse(_a14_body, "TSLA")
+check("it holds 433.16, unrated, with its note, no call and no bias",
+      [(v, st) for v, st, _ in a14sr] == [(433.16, 0)] and a14sr[0][2].startswith("Channel top")
+      and not a14rules and a14bias == "")
+_a14_lines = [l for l in _a14_body.split("\n") if l and l != "TSLA:"]
+check("1 line archived, not in the box, 433.16 no level, no trigger and no target, and still 435.58's was line",
+      len(_a14_lines) == 1 and _a14_lines[0] not in plan.split("\n") and 433.16 not in stars
+      and not any(433.16 in (tp, tg) for tp, _, tg, _ in rules) and (433.16, "2026-12-08") in sr.was
+      and "\nTSLA:\n348.23 -  5/8 downside Fibonacci\n" in "\n" + plan1)
 # The lines read again are drawn at the new reading, sloped from the old one: the price given is never
 # changed, and the older reading is its was line. On 15 Dec the speed line read 345.84, a session after
 # 345.34, the trend line 321.96 after 321.71, and the channel top 435.58, a weekly bar after the 11 Dec
@@ -1562,8 +1579,8 @@ check("TSLA: all 16 single-star minors become ticks, none is a trigger",
       tick == [453.40, 445.27, 440.22, 435.52, 432.42, 410.65, 407.46, 404.11, 397.45, 394.22,
                388.02, 377.58, 372.50, 368.27, 359.86, 354.02])
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 10 unrated levels off a trigger are not made ticks",
-      all(v in full for v in (557.42, 498.83, 433.16, 348.23,
+check("TSLA: the 9 unrated levels off a trigger are not made ticks",
+      all(v in full for v in (557.42, 498.83, 348.23,
                               435.58, 352.94, 321.96, 297.38, 269.49, 231.35)))
 check("TSLA: 345.84, 346.78, 397.30 and 420.17, levels on a trigger, draw as the trigger",
       all(p in trig and p not in full for p in (345.84, 346.78, 397.30, 420.17)))

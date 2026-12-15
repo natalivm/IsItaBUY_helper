@@ -264,8 +264,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  It replaced the 14 Dec block, archived whole in docs/tsla_plan_retired_dec15.txt at the owner's
  word. Most of it is the 14 Dec map again. 345.34 & 321.71 are read 345.84 & 321.96, a session
  on, & are their was lines. 435.58, the channel top "presently", is read as the 11 Dec 433.16 a
- wkly bar later, so 433.16 is its was line, & 433.16 stays listed in the 11 Dec block above,
- drawing flat beside it. The two wkly lines date their older reading 8 Dec, a week before this
+ wkly bar later, so 433.16 is its was line. 433.16 stood listed in the 11 Dec block above too,
+ drawing flat beside it, until the owner retired it the same day, archived whole in
+ docs/tsla_levels_retired_dec15.txt. The two wkly lines date their older reading 8 Dec, a week before this
  block's Tue, as 270.88 was dated 7 Dec under the 14 Dec block's Mon, so 269.49 keeps 1.39 a wk
  & meets 231.35 on 26 Jun 2027. The two daily lines were read a day apart, so the script steps
  their per-session move every calendar day & runs ahead of the chart across a wkend.
