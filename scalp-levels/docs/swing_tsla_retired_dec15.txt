@@ -1,0 +1,43 @@
+Retired Tue 15 Dec 2026, on the owner's instruction: "kill the swing lines we added for tsla
+it was for a different indicator."
+
+The eleven ^TSLA swing levels entered earlier the same morning from the Wicked Stocks video
+transcript. They were in the box for part of one session and were never on a chart that the
+owner had Scalp Lvls switched on for. Removed verbatim, note and all:
+
+
+(^TSLA is a SWING line, not GOAT levels - eleven levels taken from a third-party technical
+ video transcript of Tue 15 Dec, entered on the owner's instruction. Five are static and
+ were checked against the tape: 376.79 and 397.30 are the 0.382 and 0.618 retracements of
+ the 3 Dec high 430.50 against the 11 Dec low 343.60, and 348.23 is the 0.618 of the
+ 29 Jul low 297.38 against that same high - all three reproduce to the cent. 297.38 is
+ that July low itself, also exact, and the author's 2-to-3-week downside target. 346.78
+ is his weekly-close sell trigger and its source was not identified. SIX ARE SLOPING
+ LINES QUOTED AT TUESDAY'S VALUE - which is now every level here that is not one of those
+ five: 420.17, a 2-year rising channel floor that gave way in July 2026 and was retested
+ from beneath on 3 Dec, with 435.58 the matching ceiling of that same channel; 345.84, a
+ rising two-thirds speed line, and 321.96, a rising daily trendline; and 269.49 with
+ 231.35, a long-term support band whose two lines CONVERGE - the author has 269.49 falling
+ weekly to meet 231.35 in the spring, narrowing into the 240s by April or May. So six of
+ the eleven move, and two of those move toward each other, which makes the band read wider
+ here than it will on any later date. Re-read them rather than trusting the numbers a week
+ from now. This is the transcript's complete set; nothing it named was left out. Draws from 4h up, so the A+ ladder keeps 5m and 15m to itself.)
+^TSLA: 376.79, 397.30, 420.17, 435.58 | 348.23, 346.78, 345.84, 321.96, 297.38, 269.49, 231.35
+
+THE ELEVEN PRICES, so they can be put back without re-reading the transcript:
+
+  up    376.79  397.30  420.17  435.58
+  down  348.23  346.78  345.84  321.96  297.38  269.49  231.35
+
+Five are static and reproduce off the tape to the cent: 376.79 and 397.30 are the 0.382 and
+0.618 of the 3 Dec high 430.50 against the 11 Dec low 343.60; 348.23 is the 0.618 of the
+29 Jul low 297.38 against that same high; 297.38 is that July low; 346.78 was the author's
+weekly-close sell trigger and its source was never identified.
+
+Six are sloping lines quoted at Tuesday 15 Dec's value and go stale at a predictable rate -
+420.17 and 435.58 (floor and ceiling of the same rising channel), 345.84 (a rising two-thirds
+speed line), 321.96 (a rising daily trendline), and 269.49 with 231.35 (a long-term band whose
+two lines converge into the 240s by April or May). Re-read those rather than re-entering them
+from this file.
+
+Nothing else in the box was touched.

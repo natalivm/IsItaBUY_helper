@@ -1409,3 +1409,32 @@ a file saying the right thing is not.
 The merge kept today's A+ block over the cron's older one, per the race rule written into its
 own prompt: *never carry a stale A+ block over a fresher one.* Its five were taken as they
 stand, being the same numbers.
+
+### The ^TSLA swing line was retired the same day it went in
+
+*"kill the swing lines we added for tsla it was for a different indicator"* - the owner, a few
+hours after asking for all eleven. The eleven levels came off the box, the note with them, and
+the block is archived verbatim in `docs/swing_tsla_retired_dec15.txt` with the eleven prices
+listed separately so they can go back without re-reading the transcript.
+
+**This is not the hard rule being bent.** That rule protects levels from being dropped by
+*this* side of the conversation - "never remove a ticker's line because it looks stale; say it
+looks stale and let the owner decide". The owner deciding is the mechanism the rule exists to
+preserve, so an explicit instruction to remove is the rule working, not an exception to it.
+The ^ prefix also had no retirement rule of its own: the trade-plan cycle explicitly exempts
+swing lines, *"a swing plan is multi-day by design and stays until the user replaces it"* - and
+"until the user replaces it" is what happened, with nothing put in its place.
+
+**What stands from the section above, and what does not.** The analysis is still worth having:
+the Fibonacci verification against real daily bars, the abandoned first reconstruction, the
+observation that six of the eleven were sloping lines with an expiry. What is no longer true is
+anything in this file that describes the box as containing them - and the open question it
+raised, *"whether sloping lines belong in a box with no way to age them"*, is now moot for this
+set and still live for the next one.
+
+**One loose end, flagged and not acted on.** `refSkip` defaults to `TSLA`, and the 15 Dec entry
+justifies that with two reasons: eleven swing levels on 4h-and-up plus eight reference lines on
+one chart, and another tool already drawing `PrevD High` / `OR 15 High` on the owner's charts.
+**The first reason has just gone.** The second has not, and it is the one the owner's own
+screenshots evidence, so the default is left alone rather than quietly reverted on half an
+argument. It is a one-word change if she wants it back.
