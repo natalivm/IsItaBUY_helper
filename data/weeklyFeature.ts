@@ -49,29 +49,10 @@ export interface WeeklyFeature {
 }
 
 export const WEEKLY_FEATURE: WeeklyFeature = {
-  weekOf: "2026-12-07",
-  weekEnd: "2026-12-11",
-  generatedOn: "2026-12-11",
+  weekOf: "2026-12-14",
+  weekEnd: "2026-12-18",
+  generatedOn: "2026-12-15",
   hot: [
-    {
-      ticker: "KLAC",
-      name: "KLA Corporation",
-      pattern: "Descending Channel",
-      timeframe: "daily",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-11-30",
-      price: 136.25,
-      priceDate: "2026-12-10",
-      target: 169.99,
-      invalidation: 115.34,
-      rsi: 43.2,
-      score: 85.7,
-      why: [
-        "Turning up \u2014 pivot confirmed 13 bars ago",
-        "24.8% from here to the target"
-      ]
-    },
     {
       ticker: "LITE",
       name: "Lumentum Holdings Inc.",
@@ -80,15 +61,15 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-09-14",
-      price: 552.6,
-      priceDate: "2026-12-10",
+      price: 574.78,
+      priceDate: "2026-12-11",
       target: 1202.2,
-      invalidation: 415.07,
-      rsi: 44.1,
+      invalidation: 403.28,
+      rsi: 47.1,
       score: 84,
       why: [
-        "Turning up \u2014 pivot confirmed 13 bars ago",
-        "117.6% from here to the target"
+        "Turning up \u2014 pivot confirmed 14 bars ago",
+        "109.2% from here to the target"
       ]
     },
     {
@@ -99,15 +80,53 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-10-09",
-      price: 166.38,
-      priceDate: "2026-12-10",
+      price: 172.37,
+      priceDate: "2026-12-11",
       target: 248.22,
-      invalidation: 140.93,
-      rsi: 44.3,
+      invalidation: 139.37,
+      rsi: 49.5,
       score: 84,
       why: [
-        "Turning up \u2014 pivot confirmed 13 bars ago",
-        "49.2% from here to the target"
+        "Turning up \u2014 pivot confirmed 14 bars ago",
+        "44.0% from here to the target"
+      ]
+    },
+    {
+      ticker: "KLAC",
+      name: "KLA Corporation",
+      pattern: "Falling Wedge",
+      timeframe: "daily",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-09-22",
+      price: 142.1,
+      priceDate: "2026-12-11",
+      target: 214.27,
+      invalidation: 123.06,
+      rsi: 47.3,
+      score: 84,
+      why: [
+        "Turning up \u2014 pivot confirmed 14 bars ago",
+        "50.8% from here to the target"
+      ]
+    },
+    {
+      ticker: "NET",
+      name: "Cloudflare, Inc.",
+      pattern: "Rising Wedge",
+      timeframe: "weekly",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-11-06",
+      price: 309.43,
+      priceDate: "2026-12-11",
+      target: 200.09,
+      invalidation: 401.43,
+      rsi: 46.6,
+      score: 84,
+      why: [
+        "Turning down \u2014 pivot confirmed 3 bars ago",
+        "35.3% from here to the target"
       ]
     },
     {
@@ -118,63 +137,35 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "down",
       stage: "confirmed",
       stageDate: "2026-07-20",
-      price: 347.87,
-      priceDate: "2026-12-10",
+      price: 349.17,
+      priceDate: "2026-12-11",
       target: 292.28,
       invalidation: 486.4,
-      rsi: 38,
-      score: 65,
+      rsi: 38.6,
+      score: 80.2,
       why: [
-        "Turning down \u2014 pivot confirmed 5 bars ago",
-        "Daily RSI 38 backs the downside"
+        "Turning down \u2014 pivot confirmed 6 bars ago",
+        "Daily RSI 39 backs the downside"
       ]
     },
     {
-      ticker: "MSFT",
-      name: "Microsoft Corp",
-      pattern: "Ascending Channel",
+      ticker: "LLY",
+      name: "Eli Lilly & Co.",
+      pattern: "Rising Wedge",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-02-02",
-      price: 441.6,
-      priceDate: "2026-12-10",
-      target: 300.46,
-      invalidation: 588.56,
-      rsi: 32.2,
-      score: 58.6,
+      price: 1374.86,
+      priceDate: "2026-12-11",
+      target: 697.87,
+      invalidation: 1384.9,
+      rsi: 48.9,
+      score: 79,
       why: [
-        "Daily RSI 32 backs the downside",
-        "The stock's own trend is down"
-      ]
-    },
-    {
-      ticker: "COIN",
-      name: "Coinbase Global, Inc.",
-      pattern: "Descending Channel",
-      timeframe: "daily",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-11-16",
-      price: 100.59,
-      priceDate: "2026-12-10",
-      target: 63.28,
-      invalidation: 127.13,
-      rsi: 38.8,
-      score: 55.6,
-      why: [
-        "Daily RSI 39 backs the downside",
-        "The stock's own trend is down"
+        "Turning down \u2014 pivot confirmed 4 bars ago",
+        "49.2% from here to the target"
       ]
     }
   ],
-  earnings: [
-    {
-      ticker: "CIEN",
-      name: "Ciena Corporation",
-      date: "2026-12-10",
-      estimated: false,
-      time: "bmo"
-    }
-  ]
+  earnings: []
 };
