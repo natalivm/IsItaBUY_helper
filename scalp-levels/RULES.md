@@ -1210,3 +1210,53 @@ where width varies across dates as well as names. Today raises the prior; it doe
 **AAPL is seven levels for the second read running.** Its lowest rung on the down side is below
 the chart's visible range, and with the two readable ones already 4.05 u and 5.05 u under the
 trigger, the missing one is further still. Not invented, same as 11 Dec.
+
+### A third-party level set, and the first levels in the box that expire (15 Dec)
+
+A TSLA video transcript was pasted in for interpretation - Wicked Stocks, recorded Tue 15 Dec.
+Six of its levels went in on the owner's instruction as `^TSLA`, drawing from 4h up so the A+
+ladder keeps 5m and 15m. They are the first levels in the box from neither the owner nor GOAT;
+every other note on the board reads *A+ message*, *read off the GOAT indicator* or *computed*.
+
+**Four of the six reproduce off the tape to the cent, and that is what made them enterable.**
+The transcript is speech-to-text and its numbers are mangled throughout - `34584 to 4823`,
+`31.35 and 69.49`, `321 ninety six`, `42017`. Checking is what separates a real level from a
+transcription artifact:
+
+| level | what it is | check |
+|---|---|---|
+| 397.30 | 0.618 of 430.50 -> 343.60 | exact |
+| 376.79 | 0.382 of the same | 376.80 |
+| 348.23 | 0.618 of 297.38 -> 430.50 | exact |
+| 297.38 | the July low, 29 Jul 2026 | exact |
+| 352.94 | Fri 11 Dec high | 352.95 |
+
+430.50 is the 3 Dec high and 343.60 the 11 Dec low, both verified. So the two Fibonacci labels
+the transcript destroyed - `348-2358` and `a 5.8s Fibonacci` - are **both the 0.618**, of
+different swings.
+
+**The restraint that mattered: the first reconstruction was abandoned.** Working from the
+garbled text alone, two different swings each produced 348.23 to within a few cents - a 0.618
+off a 430.50 high and a 0.586 off a 420.2 high - and neither reproduced 397.30. That is the
+META feed-offset episode again: a quantity inferred from rounded fields, landing on a clean
+value, nearly written up inside one turn. The tape settled it in two commands and neither guess
+was needed.
+
+**What is new and has no rule yet: two of the six are sloping lines quoted at one morning's
+value.** 420.17 is a rising channel floor and 321.96 a rising daily trendline; the author says
+so himself - *"presently around 435.58"*, *"269.49, dropping weekly"*. Every other price in the
+box is static. A GOAT level is a price, and a stale one is merely in the wrong place. A
+trendline value is a price **with an expiry**, wrong by a predictable amount a week later.
+
+Nothing is dropped and the hard rule still holds - a stale line is said, not removed. But
+"looks stale" is a judgement for a GOAT level and a certainty for these two, so the line's note
+names which two move and says to re-read rather than trust them. If a second set like this ever
+arrives, the question to settle is whether sloping lines belong in a box with no way to age them.
+
+**346.78 is in both the video and our own TSLA ladder, to the cent** - the author's weekly-close
+sell trigger, and the T2 target of Monday's A+ Breakdown setup. Null stated before raising it,
+per the rule: 13 unique prices in our TSLA set over a 33-point span against 4 of his in range is
+roughly a 1-in-60 chance of an exact cent match, and it was noticed after the fact. His 352.94
+is also 4 cents off our Rejection T2 at 352.98. The duller reading is the likelier one - both
+are marking Friday's extremes, and GOAT's rejection targets landing on Friday's high is what
+"volume clusters on the 1h" should produce. Recorded, not claimed.
