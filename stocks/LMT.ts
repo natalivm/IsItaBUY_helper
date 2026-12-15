@@ -5,8 +5,8 @@ export const LMT = defineStock({
   name: 'Lockheed Martin Corp.',
   sector: 'Aerospace & Defense',
   themeColor: '#4b8ef5',
-  currentPrice: 610.34,
-  updatedOn: '12/12',
+  currentPrice: 604.98,
+  updatedOn: '12/15',
   lastReportTag: 'Q2 2026',
   dataReviewedOn: '2026-10-11',
   fairPriceRange: '$503 - $756',  // stockanalysis.com analyst target range (Oct 2026)

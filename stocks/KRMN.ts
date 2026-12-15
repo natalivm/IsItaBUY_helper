@@ -5,8 +5,8 @@ export const KRMN = defineStock({
   name: 'Karman Holdings Inc.',
   sector: 'Aerospace, Defense, Hypersonics & Space Systems',
   themeColor: '#0d9488',
-  currentPrice: 34.37,
-  updatedOn: '12/12',
+  currentPrice: 36.94,
+  updatedOn: '12/15',
   lastReportTag: 'Q2 2026',
   dataReviewedOn: '2026-10-10',
   fairPriceRange: '$63 - $100',  // stockanalysis.com analyst target range, Oct 8 2026

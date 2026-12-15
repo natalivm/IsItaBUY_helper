@@ -1164,6 +1164,18 @@
     "lastPrice": 41.17
   },
   {
+    "ticker": "PAAS",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 36.22,
+    "invalidation": 34.54,
+    "target": 44.83,
+    "lastPrice": 33.84
+  },
+  {
     "ticker": "PANW",
     "pattern": "Ascending Channel",
     "timeframe": "daily",

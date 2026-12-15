@@ -1,14 +1,8 @@
 {
- "AAOI|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
-  "setup": "Falling Wedge (daily)",
-  "stage": "forming",
-  "ticker": "AAOI"
- },
  "AAOI|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Falling Wedge (daily)",
+  "stage": "forming",
   "ticker": "AAOI"
  },
  "AAOI|weekly Hammer": {
@@ -197,10 +191,10 @@
   "stage": "confirmed",
   "ticker": "AGCO"
  },
- "ALAB|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+ "ALAB|daily Descending Channel": {
+  "label": "daily Descending Channel",
+  "setup": "Descending Channel (daily)",
+  "stage": "update",
   "ticker": "ALAB"
  },
  "ALAB|daily Falling Wedge": {
@@ -211,8 +205,8 @@
  },
  "ALAB|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
-  "stage": "update",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "ALAB"
  },
  "ALAB|main": {
@@ -236,12 +230,6 @@
  "ALOY|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "ALOY"
- },
- "ALOY|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
-  "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "ALOY"
  },
@@ -253,7 +241,7 @@
  },
  "ALOY|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "ALOY"
  },
@@ -275,14 +263,14 @@
   "stage": "update",
   "ticker": "ALOY"
  },
- "AMAT|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
+ "AMAT|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "signal",
   "ticker": "AMAT"
  },
- "AMAT|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
+ "AMAT|daily Descending Channel": {
+  "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "AMAT"
@@ -295,8 +283,8 @@
  },
  "AMAT|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "signal",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "AMAT"
  },
  "AMAT|main": {
@@ -584,13 +572,13 @@
  "ASML|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "forming",
+  "stage": "update",
   "ticker": "ASML"
  },
- "ASML|daily alt": {
-  "label": "daily alt",
+ "ASML|daily Descending Channel #2": {
+  "label": "daily Descending Channel #2",
   "setup": "Descending Channel (daily)",
-  "stage": "update",
+  "stage": "forming",
   "ticker": "ASML"
  },
  "ASML|main": {
@@ -617,8 +605,8 @@
   "stage": "forming",
   "ticker": "ASML"
  },
- "ASML|weekly Falling Wedge": {
-  "label": "weekly Falling Wedge",
+ "ASML|weekly alt": {
+  "label": "weekly alt",
   "setup": "Falling Wedge (weekly)",
   "stage": "forming",
   "ticker": "ASML"
@@ -629,8 +617,8 @@
   "stage": "confirmed",
   "ticker": "ASTS"
  },
- "AVGO|daily Descending Channel": {
-  "label": "daily Descending Channel",
+ "AVGO|daily alt": {
+  "label": "daily alt",
   "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "AVGO"
@@ -638,6 +626,12 @@
  "AVGO|main": {
   "label": "main",
   "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "AVGO"
+ },
+ "AVGO|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "AVGO"
  },
@@ -657,18 +651,6 @@
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "signal",
-  "ticker": "AVGO"
- },
- "AVGO|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "confirmed",
-  "ticker": "AVGO"
- },
- "AVGO|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
   "ticker": "AVGO"
  },
  "AXON|daily Ascending Channel": {
@@ -793,7 +775,7 @@
  },
  "BKNG|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "BKNG"
  },
@@ -813,12 +795,6 @@
   "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
-  "ticker": "BKNG"
- },
- "BKNG|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "confirmed",
   "ticker": "BKNG"
  },
  "B|daily Descending Channel": {
@@ -887,12 +863,6 @@
   "stage": "forming",
   "ticker": "CACI"
  },
- "CACI|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "failed",
-  "ticker": "CACI"
- },
  "CAKE|daily Ascending Channel": {
   "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
@@ -913,12 +883,6 @@
  },
  "CAKE|weekly Ascending Channel": {
   "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "failed",
-  "ticker": "CAKE"
- },
- "CAKE|weekly Ascending Channel #2": {
-  "label": "weekly Ascending Channel #2",
   "setup": "Ascending Channel (weekly)",
   "stage": "update",
   "ticker": "CAKE"
@@ -1079,27 +1043,9 @@
   "stage": "confirmed",
   "ticker": "CCJ"
  },
- "CEG|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CEG"
- },
- "CEG|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CEG"
- },
  "CEG|main": {
   "label": "main",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "CEG"
- },
- "CEG|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "CEG"
  },
@@ -1121,6 +1067,12 @@
   "stage": "confirmed",
   "ticker": "CEG"
  },
+ "CELH|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "CELH"
+ },
  "CELH|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -1129,13 +1081,13 @@
  },
  "CELH|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "CELH"
  },
  "CELH|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Falling Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "CELH"
  },
@@ -1151,23 +1103,11 @@
   "stage": "update",
   "ticker": "CELH"
  },
- "CELH|weekly Falling Wedge": {
-  "label": "weekly Falling Wedge",
-  "setup": "Falling Wedge (weekly)",
-  "stage": "confirmed",
-  "ticker": "CELH"
- },
  "CELH|weekly Rising Wedge": {
   "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
   "stage": "forming",
   "ticker": "CELH"
- },
- "CIEN|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CIEN"
  },
  "CIEN|daily Falling Wedge": {
   "label": "daily Falling Wedge",
@@ -1183,7 +1123,7 @@
  },
  "CIEN|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "CIEN"
  },
@@ -1214,12 +1154,6 @@
  "CIFR|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "CIFR"
- },
- "CIFR|daily Topping Tail": {
-  "label": "daily Topping Tail",
-  "setup": "Topping Tail (daily)",
   "stage": "confirmed",
   "ticker": "CIFR"
  },
@@ -1319,12 +1253,6 @@
   "stage": "confirmed",
   "ticker": "COIN"
  },
- "COST|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
-  "setup": "Falling Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "COST"
- },
  "COST|daily Rising Wedge": {
   "label": "daily Rising Wedge",
   "setup": "Rising Wedge (daily)",
@@ -1333,13 +1261,13 @@
  },
  "COST|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Falling Wedge (daily)",
   "stage": "confirmed",
   "ticker": "COST"
  },
  "COST|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "COST"
  },
@@ -1445,12 +1373,6 @@
   "stage": "forming",
   "ticker": "CRM"
  },
- "CRWD|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CRWD"
- },
  "CRWD|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -1471,7 +1393,7 @@
  },
  "CRWD|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "CRWD"
  },
@@ -1484,6 +1406,12 @@
  "CRWV|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "CRWV"
+ },
+ "CRWV|daily Descending Channel #2": {
+  "label": "daily Descending Channel #2",
+  "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "CRWV"
  },
@@ -1493,21 +1421,9 @@
   "stage": "forming",
   "ticker": "CRWV"
  },
- "CRWV|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CRWV"
- },
  "CRWV|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CRWV"
- },
- "CRWV|weekly Ascending Channel": {
-  "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "CRWV"
  },
@@ -1517,45 +1433,21 @@
   "stage": "forming",
   "ticker": "CRWV"
  },
+ "CRWV|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Ascending Channel (weekly)",
+  "stage": "confirmed",
+  "ticker": "CRWV"
+ },
  "CSCO|daily Ascending Channel": {
   "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
   "stage": "forming",
   "ticker": "CSCO"
  },
- "CSCO|daily alt": {
-  "label": "daily alt",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "CSCO"
- },
  "CSCO|main": {
   "label": "main",
-  "setup": "Falling Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "CSCO"
- },
- "CSCO|weekly Ascending Channel": {
-  "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "CSCO"
- },
- "CSCO|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "CSCO"
- },
- "CSCO|weekly Falling Wedge": {
-  "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
-  "stage": "confirmed",
-  "ticker": "CSCO"
- },
- "CSCO|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "CSCO"
  },
@@ -1715,27 +1607,27 @@
   "stage": "forming",
   "ticker": "DDOG"
  },
- "DELL|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "DELL"
- },
  "DELL|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "DELL"
  },
+ "DELL|daily Falling Wedge": {
+  "label": "daily Falling Wedge",
+  "setup": "Falling Wedge (daily)",
+  "stage": "confirmed",
+  "ticker": "DELL"
+ },
  "DELL|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "DELL"
  },
  "DELL|main": {
   "label": "main",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "DELL"
  },
@@ -1802,19 +1694,19 @@
  "DLO|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
+  "stage": "signal",
   "ticker": "DLO"
  },
- "DLO|weekly Descending Channel #2": {
-  "label": "weekly Descending Channel #2",
-  "setup": "Descending Channel (weekly)",
-  "stage": "signal",
+ "DLO|weekly Rising Wedge": {
+  "label": "weekly Rising Wedge",
+  "setup": "Rising Wedge (weekly)",
+  "stage": "forming",
   "ticker": "DLO"
  },
  "DLO|weekly alt": {
   "label": "weekly alt",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "forming",
+  "setup": "Descending Channel (weekly)",
+  "stage": "confirmed",
   "ticker": "DLO"
  },
  "DUK|main": {
@@ -1949,10 +1841,10 @@
   "stage": "signal",
   "ticker": "ENPH"
  },
- "ENVA|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "update",
+ "ENVA|daily Descending Channel": {
+  "label": "daily Descending Channel",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "ENVA"
  },
  "ENVA|daily Falling Wedge": {
@@ -1970,6 +1862,12 @@
  "ENVA|monthly Bullish Bald Candle": {
   "label": "monthly Bullish Bald Candle",
   "setup": "Bullish Bald Candle (monthly)",
+  "stage": "confirmed",
+  "ticker": "ENVA"
+ },
+ "ENVA|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "ENVA"
  },
@@ -2105,16 +2003,10 @@
   "stage": "forming",
   "ticker": "FISV"
  },
- "FISV|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "FISV"
- },
  "FISV|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
-  "stage": "signal",
+  "setup": "Rising Wedge (daily)",
+  "stage": "confirmed",
   "ticker": "FISV"
  },
  "FISV|weekly Descending Channel": {
@@ -2138,7 +2030,7 @@
  "FISV|weekly Rising Wedge": {
   "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
-  "stage": "confirmed",
+  "stage": "update",
   "ticker": "FISV"
  },
  "FISV|weekly alt": {
@@ -2159,26 +2051,14 @@
   "stage": "forming",
   "ticker": "FLEX"
  },
- "FLEX|daily alt": {
-  "label": "daily alt",
+ "FLEX|main": {
+  "label": "main",
   "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "FLEX"
  },
- "FLEX|main": {
-  "label": "main",
-  "setup": "Ascending Channel (daily)",
-  "stage": "update",
-  "ticker": "FLEX"
- },
  "FLEX|weekly Descending Channel": {
   "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "FLEX"
- },
- "FLEX|weekly Descending Channel #2": {
-  "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
   "ticker": "FLEX"
@@ -2193,6 +2073,12 @@
   "label": "weekly Inverted Hammer",
   "setup": "Inverted Hammer (weekly)",
   "stage": "update",
+  "ticker": "FLEX"
+ },
+ "FLEX|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Descending Channel (weekly)",
+  "stage": "confirmed",
   "ticker": "FLEX"
  },
  "FN|daily Ascending Channel": {
@@ -2231,33 +2117,21 @@
   "stage": "forming",
   "ticker": "FN"
  },
- "FRSH|daily Descending Channel": {
-  "label": "daily Descending Channel",
+ "FRSH|daily alt": {
+  "label": "daily alt",
   "setup": "Descending Channel (daily)",
   "stage": "update",
   "ticker": "FRSH"
  },
- "FRSH|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "FRSH"
- },
- "FRSH|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "FRSH"
- },
  "FRSH|main": {
   "label": "main",
-  "setup": "Descending Channel (weekly)",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "FRSH"
  },
- "FRSH|weekly Ascending Channel": {
-  "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
+ "FRSH|weekly Descending Channel": {
+  "label": "weekly Descending Channel",
+  "setup": "Descending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "FRSH"
  },
@@ -2273,12 +2147,6 @@
   "stage": "forming",
   "ticker": "FTNT"
  },
- "FTNT|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "forming",
-  "ticker": "FTNT"
- },
  "FTNT|daily Rising Wedge": {
   "label": "daily Rising Wedge",
   "setup": "Rising Wedge (daily)",
@@ -2287,8 +2155,8 @@
  },
  "FTNT|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Descending Channel (daily)",
+  "stage": "forming",
   "ticker": "FTNT"
  },
  "FTNT|main": {
@@ -2363,21 +2231,9 @@
   "stage": "confirmed",
   "ticker": "GE"
  },
- "GE|weekly Ascending Channel": {
-  "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "failed",
-  "ticker": "GE"
- },
- "GE|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "GE"
- },
  "GE|weekly alt": {
   "label": "weekly alt",
-  "setup": "Rising Wedge (weekly)",
+  "setup": "Descending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "GE"
  },
@@ -2531,16 +2387,10 @@
   "stage": "forming",
   "ticker": "HIMS"
  },
- "HIMS|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
-  "setup": "Falling Wedge (daily)",
-  "stage": "forming",
-  "ticker": "HIMS"
- },
  "HIMS|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Falling Wedge (daily)",
+  "stage": "forming",
   "ticker": "HIMS"
  },
  "HIMS|main": {
@@ -2609,32 +2459,20 @@
   "stage": "confirmed",
   "ticker": "HPE"
  },
- "HPE|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "HPE"
- },
- "HPE|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "HPE"
- },
- "HPE|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "HPE"
- },
  "HPE|daily alt": {
   "label": "daily alt",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Rising Wedge (daily)",
   "stage": "confirmed",
   "ticker": "HPE"
  },
  "HPE|main": {
   "label": "main",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "HPE"
+ },
+ "HPE|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
   "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "HPE"
@@ -2807,8 +2645,8 @@
   "stage": "forming",
   "ticker": "ITT"
  },
- "ITT|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
+ "ITT|daily alt": {
+  "label": "daily alt",
   "setup": "Rising Wedge (daily)",
   "stage": "forming",
   "ticker": "ITT"
@@ -2819,16 +2657,16 @@
   "stage": "confirmed",
   "ticker": "ITT"
  },
+ "ITT|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
+  "stage": "update",
+  "ticker": "ITT"
+ },
  "ITT|weekly Rising Wedge": {
   "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
   "stage": "forming",
-  "ticker": "ITT"
- },
- "ITT|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "update",
   "ticker": "ITT"
  },
  "JPM|daily Descending Channel": {
@@ -2855,12 +2693,6 @@
   "stage": "update",
   "ticker": "JPM"
  },
- "JPM|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "JPM"
- },
  "JPM|weekly alt": {
   "label": "weekly alt",
   "setup": "Ascending Channel (weekly)",
@@ -2881,14 +2713,14 @@
  },
  "KKR|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Ascending Channel (daily)",
+  "stage": "signal",
   "ticker": "KKR"
  },
  "KKR|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
-  "stage": "signal",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "KKR"
  },
  "KKR|weekly Ascending Channel": {
@@ -2927,14 +2759,14 @@
   "stage": "confirmed",
   "ticker": "KMB"
  },
- "KMB|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
+ "KMB|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "KMB"
  },
- "KMB|weekly Descending Channel #2": {
-  "label": "weekly Descending Channel #2",
+ "KMB|weekly Descending Channel": {
+  "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
   "ticker": "KMB"
@@ -2953,7 +2785,7 @@
  },
  "KMB|weekly alt": {
   "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
+  "setup": "Descending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "KMB"
  },
@@ -3059,12 +2891,6 @@
   "stage": "confirmed",
   "ticker": "LHX"
  },
- "LIFE|daily Evening Star": {
-  "label": "daily Evening Star",
-  "setup": "Evening Star (daily)",
-  "stage": "confirmed",
-  "ticker": "LIFE"
- },
  "LIFE|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
@@ -3073,7 +2899,7 @@
  },
  "LIFE|daily alt": {
   "label": "daily alt",
-  "setup": "Rising Wedge (daily)",
+  "setup": "Evening Star (daily)",
   "stage": "confirmed",
   "ticker": "LIFE"
  },
@@ -3137,22 +2963,16 @@
   "stage": "confirmed",
   "ticker": "LMT"
  },
- "LQDA|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "signal",
-  "ticker": "LQDA"
- },
  "LQDA|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "update",
+  "setup": "Rising Wedge (daily)",
+  "stage": "signal",
   "ticker": "LQDA"
  },
  "LQDA|main": {
   "label": "main",
   "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
+  "stage": "update",
   "ticker": "LQDA"
  },
  "LRCX|daily Falling Wedge": {
@@ -3253,7 +3073,7 @@
  },
  "META|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Falling Wedge (daily)",
   "stage": "confirmed",
   "ticker": "META"
  },
@@ -3266,7 +3086,7 @@
  "META|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
-  "stage": "update",
+  "stage": "signal",
   "ticker": "META"
  },
  "META|weekly Falling Wedge": {
@@ -3281,26 +3101,26 @@
   "stage": "forming",
   "ticker": "META"
  },
- "MLM|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "retest",
-  "ticker": "MLM"
- },
- "MLM|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "MLM"
- },
- "MLM|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
+ "MLM|daily alt": {
+  "label": "daily alt",
   "setup": "Falling Wedge (daily)",
   "stage": "confirmed",
   "ticker": "MLM"
  },
  "MLM|main": {
   "label": "main",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "MLM"
+ },
+ "MLM|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
+  "stage": "confirmed",
+  "ticker": "MLM"
+ },
+ "MLM|weekly Descending Channel": {
+  "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "MLM"
@@ -3311,18 +3131,6 @@
   "stage": "confirmed",
   "ticker": "MLM"
  },
- "MLM|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "MLM"
- },
- "MNDY|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "MNDY"
- },
  "MNDY|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -3331,7 +3139,7 @@
  },
  "MNDY|main": {
   "label": "main",
-  "setup": "Rising Wedge (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "MNDY"
  },
@@ -3339,12 +3147,6 @@
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "forming",
-  "ticker": "MNDY"
- },
- "MNDY|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "confirmed",
   "ticker": "MNDY"
  },
  "MNDY|weekly alt": {
@@ -3701,12 +3503,6 @@
   "stage": "forming",
   "ticker": "NU"
  },
- "NU|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "NU"
- },
  "NU|main": {
   "label": "main",
   "setup": "Descending Channel (daily)",
@@ -3731,8 +3527,8 @@
   "stage": "forming",
   "ticker": "NU"
  },
- "NU|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
+ "NU|weekly alt": {
+  "label": "weekly alt",
   "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "NU"
@@ -3761,12 +3557,6 @@
   "stage": "signal",
   "ticker": "NVDA"
  },
- "NVDA|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "signal",
-  "ticker": "NVDA"
- },
  "NVDA|weekly Falling Wedge": {
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
@@ -3775,8 +3565,8 @@
  },
  "NVDA|weekly alt": {
   "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
+  "setup": "Descending Channel (weekly)",
+  "stage": "signal",
   "ticker": "NVDA"
  },
  "NVO|main": {
@@ -3819,12 +3609,6 @@
   "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
   "stage": "update",
-  "ticker": "OIH"
- },
- "OIH|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
   "ticker": "OIH"
  },
  "OIH|main": {
@@ -3935,21 +3719,21 @@
   "stage": "confirmed",
   "ticker": "ONDS"
  },
- "ON|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "ON"
- },
  "ON|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
   "stage": "update",
   "ticker": "ON"
  },
+ "ON|daily Falling Wedge": {
+  "label": "daily Falling Wedge",
+  "setup": "Falling Wedge (daily)",
+  "stage": "confirmed",
+  "ticker": "ON"
+ },
  "ON|daily alt": {
   "label": "daily alt",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "ON"
  },
@@ -4055,16 +3839,10 @@
   "stage": "forming",
   "ticker": "OXY"
  },
- "OXY|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "failed",
-  "ticker": "OXY"
- },
  "PAAS|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "retest",
+  "stage": "failed",
   "ticker": "PAAS"
  },
  "PAAS|daily alt": {
@@ -4145,6 +3923,12 @@
   "stage": "forming",
   "ticker": "PFE"
  },
+ "PINS|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "PINS"
+ },
  "PINS|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -4165,7 +3949,7 @@
  },
  "PINS|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "PINS"
  },
@@ -4175,27 +3959,15 @@
   "stage": "confirmed",
   "ticker": "PINS"
  },
- "PINS|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "confirmed",
-  "ticker": "PINS"
- },
- "PLTR|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "PLTR"
- },
  "PLTR|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "PLTR"
  },
  "PLTR|main": {
   "label": "main",
-  "setup": "Rising Wedge (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "PLTR"
  },
@@ -4217,14 +3989,14 @@
   "stage": "forming",
   "ticker": "PLTR"
  },
- "PLUG|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
+ "PLUG|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "PLUG"
  },
- "PLUG|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
+ "PLUG|daily Descending Channel": {
+  "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "PLUG"
@@ -4237,7 +4009,7 @@
  },
  "PLUG|daily alt": {
   "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "PLUG"
  },
@@ -4259,16 +4031,16 @@
   "stage": "update",
   "ticker": "QCOM"
  },
- "QCOM|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "QCOM"
- },
  "QCOM|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
   "stage": "forming",
+  "ticker": "QCOM"
+ },
+ "QCOM|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "QCOM"
  },
  "QCOM|main": {
@@ -4289,8 +4061,8 @@
   "stage": "forming",
   "ticker": "QCOM"
  },
- "QCOM|weekly alt": {
-  "label": "weekly alt",
+ "QCOM|weekly Rising Wedge": {
+  "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "QCOM"
@@ -4367,15 +4139,9 @@
   "stage": "update",
   "ticker": "Q"
  },
- "RBRK|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "RBRK"
- },
  "RBRK|daily alt": {
   "label": "daily alt",
-  "setup": "Rising Wedge (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "RBRK"
  },
@@ -4451,9 +4217,15 @@
   "stage": "confirmed",
   "ticker": "RDDT"
  },
+ "RGTI|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "forming",
+  "ticker": "RGTI"
+ },
  "RGTI|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Falling Wedge (weekly)",
   "stage": "forming",
   "ticker": "RGTI"
  },
@@ -4463,20 +4235,8 @@
   "stage": "forming",
   "ticker": "RGTI"
  },
- "RGTI|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Falling Wedge (weekly)",
-  "stage": "forming",
-  "ticker": "RGTI"
- },
  "RIOT|daily Ascending Channel": {
   "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "RIOT"
- },
- "RIOT|daily Ascending Channel #2": {
-  "label": "daily Ascending Channel #2",
   "setup": "Ascending Channel (daily)",
   "stage": "update",
   "ticker": "RIOT"
@@ -4489,7 +4249,7 @@
  },
  "RIOT|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "RIOT"
  },
@@ -4565,6 +4325,12 @@
   "stage": "confirmed",
   "ticker": "ROAD"
  },
+ "ROAD|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
+  "stage": "confirmed",
+  "ticker": "ROAD"
+ },
  "ROAD|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
@@ -4577,27 +4343,15 @@
   "stage": "forming",
   "ticker": "ROAD"
  },
- "ROAD|weekly Hammer": {
-  "label": "weekly Hammer",
+ "ROAD|weekly alt": {
+  "label": "weekly alt",
   "setup": "Hammer (weekly)",
   "stage": "confirmed",
   "ticker": "ROAD"
  },
- "ROAD|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "ROAD"
- },
- "RTX|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "RTX"
- },
  "RTX|main": {
   "label": "main",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "RTX"
  },
@@ -4607,22 +4361,22 @@
   "stage": "confirmed",
   "ticker": "RTX"
  },
- "RTX|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "signal",
-  "ticker": "RTX"
- },
  "RTX|weekly Falling Wedge": {
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "RTX"
  },
- "RTX|weekly alt": {
-  "label": "weekly alt",
+ "RTX|weekly Rising Wedge": {
+  "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
+  "ticker": "RTX"
+ },
+ "RTX|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Descending Channel (weekly)",
+  "stage": "signal",
   "ticker": "RTX"
  },
  "RVLV|daily Falling Wedge": {
@@ -4679,14 +4433,8 @@
   "stage": "confirmed",
   "ticker": "SEZL"
  },
- "SEZL|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
-  "setup": "Descending Channel (daily)",
-  "stage": "forming",
-  "ticker": "SEZL"
- },
- "SEZL|daily alt": {
-  "label": "daily alt",
+ "SEZL|daily Rising Wedge": {
+  "label": "daily Rising Wedge",
   "setup": "Rising Wedge (daily)",
   "stage": "update",
   "ticker": "SEZL"
@@ -4703,14 +4451,8 @@
   "stage": "forming",
   "ticker": "SEZL"
  },
- "SEZL|weekly Descending Channel": {
-  "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "forming",
-  "ticker": "SEZL"
- },
- "SEZL|weekly Hanging Man": {
-  "label": "weekly Hanging Man",
+ "SEZL|weekly alt": {
+  "label": "weekly alt",
   "setup": "Hanging Man (weekly)",
   "stage": "forming",
   "ticker": "SEZL"
@@ -4721,16 +4463,16 @@
   "stage": "signal",
   "ticker": "SE"
  },
- "SE|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "SE"
- },
  "SE|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
   "stage": "signal",
+  "ticker": "SE"
+ },
+ "SE|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "SE"
  },
  "SE|main": {
@@ -4739,35 +4481,17 @@
   "stage": "confirmed",
   "ticker": "SE"
  },
+ "SE|weekly Ascending Channel": {
+  "label": "weekly Ascending Channel",
+  "setup": "Ascending Channel (weekly)",
+  "stage": "confirmed",
+  "ticker": "SE"
+ },
  "SE|weekly Falling Wedge": {
   "label": "weekly Falling Wedge",
   "setup": "Falling Wedge (weekly)",
   "stage": "signal",
   "ticker": "SE"
- },
- "SE|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "SE"
- },
- "SHOP|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "SHOP"
- },
- "SHOP|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "SHOP"
- },
- "SHOP|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "SHOP"
  },
  "SHOP|main": {
   "label": "main",
@@ -4785,12 +4509,6 @@
   "label": "weekly Ascending Channel #2",
   "setup": "Ascending Channel (weekly)",
   "stage": "forming",
-  "ticker": "SHOP"
- },
- "SHOP|weekly Falling Wedge": {
-  "label": "weekly Falling Wedge",
-  "setup": "Falling Wedge (weekly)",
-  "stage": "confirmed",
   "ticker": "SHOP"
  },
  "SIMO|daily Falling Wedge": {
@@ -4889,16 +4607,16 @@
   "stage": "confirmed",
   "ticker": "SMCI"
  },
+ "SMWB|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "SMWB"
+ },
  "SMWB|daily Rising Wedge": {
   "label": "daily Rising Wedge",
   "setup": "Rising Wedge (daily)",
   "stage": "signal",
-  "ticker": "SMWB"
- },
- "SMWB|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
   "ticker": "SMWB"
  },
  "SMWB|main": {
@@ -4910,18 +4628,18 @@
  "SMWB|weekly Ascending Channel": {
   "label": "weekly Ascending Channel",
   "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "SMWB"
- },
- "SMWB|weekly Ascending Channel #2": {
-  "label": "weekly Ascending Channel #2",
-  "setup": "Ascending Channel (weekly)",
   "stage": "update",
   "ticker": "SMWB"
  },
  "SMWB|weekly Rising Wedge": {
   "label": "weekly Rising Wedge",
   "setup": "Rising Wedge (weekly)",
+  "stage": "confirmed",
+  "ticker": "SMWB"
+ },
+ "SMWB|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "SMWB"
  },
@@ -5087,12 +4805,6 @@
   "stage": "forming",
   "ticker": "SPCX"
  },
- "SPCX|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
-  "setup": "Falling Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "SPCX"
- },
  "SPCX|daily Rising Wedge": {
   "label": "daily Rising Wedge",
   "setup": "Rising Wedge (daily)",
@@ -5101,13 +4813,13 @@
  },
  "SPCX|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Falling Wedge (daily)",
   "stage": "confirmed",
   "ticker": "SPCX"
  },
  "SPCX|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
+  "setup": "Descending Channel (daily)",
   "stage": "confirmed",
   "ticker": "SPCX"
  },
@@ -5246,12 +4958,6 @@
  "TEAM|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "signal",
-  "ticker": "TEAM"
- },
- "TEAM|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
-  "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "TEAM"
  },
@@ -5259,6 +4965,12 @@
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
   "stage": "forming",
+  "ticker": "TEAM"
+ },
+ "TEAM|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "signal",
   "ticker": "TEAM"
  },
  "TEAM|main": {
@@ -5360,18 +5072,18 @@
  "THM|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
-  "stage": "update",
+  "stage": "confirmed",
   "ticker": "THM"
  },
- "THM|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
+ "THM|daily Descending Channel #2": {
+  "label": "daily Descending Channel #2",
+  "setup": "Descending Channel (daily)",
+  "stage": "update",
   "ticker": "THM"
  },
  "THM|daily alt": {
   "label": "daily alt",
-  "setup": "Descending Channel (daily)",
+  "setup": "Rising Wedge (daily)",
   "stage": "confirmed",
   "ticker": "THM"
  },
@@ -5441,6 +5153,12 @@
   "stage": "confirmed",
   "ticker": "TSLA"
  },
+ "TSLA|daily Rising Wedge": {
+  "label": "daily Rising Wedge",
+  "setup": "Rising Wedge (daily)",
+  "stage": "signal",
+  "ticker": "TSLA"
+ },
  "TSLA|main": {
   "label": "main",
   "setup": "Rising Wedge (weekly)",
@@ -5450,7 +5168,7 @@
  "TSLA|weekly Ascending Channel": {
   "label": "weekly Ascending Channel",
   "setup": "Ascending Channel (weekly)",
-  "stage": "update",
+  "stage": "confirmed",
   "ticker": "TSLA"
  },
  "TSLA|weekly alt": {
@@ -5507,16 +5225,10 @@
   "stage": "confirmed",
   "ticker": "TTWO"
  },
- "TTWO|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "signal",
-  "ticker": "TTWO"
- },
  "TTWO|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
+  "setup": "Rising Wedge (daily)",
+  "stage": "signal",
   "ticker": "TTWO"
  },
  "TTWO|weekly Descending Channel": {
@@ -5729,12 +5441,6 @@
   "stage": "signal",
   "ticker": "VAL"
  },
- "VEEV|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "VEEV"
- },
  "VEEV|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
@@ -5743,7 +5449,7 @@
  },
  "VEEV|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (daily)",
   "stage": "confirmed",
   "ticker": "VEEV"
  },
@@ -5759,17 +5465,23 @@
   "stage": "forming",
   "ticker": "VEEV"
  },
- "VEEV|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "signal",
+ "VEEV|weekly Falling Wedge": {
+  "label": "weekly Falling Wedge",
+  "setup": "Falling Wedge (weekly)",
+  "stage": "confirmed",
   "ticker": "VEEV"
  },
  "VEEV|weekly alt": {
   "label": "weekly alt",
-  "setup": "Falling Wedge (weekly)",
-  "stage": "confirmed",
+  "setup": "Rising Wedge (weekly)",
+  "stage": "signal",
   "ticker": "VEEV"
+ },
+ "VRT|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
+  "setup": "Ascending Channel (daily)",
+  "stage": "update",
+  "ticker": "VRT"
  },
  "VRT|daily Descending Channel": {
   "label": "daily Descending Channel",
@@ -5783,12 +5495,6 @@
   "stage": "forming",
   "ticker": "VRT"
  },
- "VRT|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "update",
-  "ticker": "VRT"
- },
  "VRT|main": {
   "label": "main",
   "setup": "Descending Channel (daily)",
@@ -5797,12 +5503,6 @@
  },
  "VRT|weekly Descending Channel": {
   "label": "weekly Descending Channel",
-  "setup": "Descending Channel (weekly)",
-  "stage": "signal",
-  "ticker": "VRT"
- },
- "VRT|weekly Descending Channel #2": {
-  "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
   "ticker": "VRT"
@@ -5819,6 +5519,12 @@
   "stage": "update",
   "ticker": "VRT"
  },
+ "VRT|weekly alt": {
+  "label": "weekly alt",
+  "setup": "Descending Channel (weekly)",
+  "stage": "signal",
+  "ticker": "VRT"
+ },
  "VST|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -5833,7 +5539,7 @@
  },
  "VST|main": {
   "label": "main",
-  "setup": "Rising Wedge (weekly)",
+  "setup": "Descending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "VST"
  },
@@ -5851,7 +5557,7 @@
  },
  "VST|weekly alt": {
   "label": "weekly alt",
-  "setup": "Descending Channel (weekly)",
+  "setup": "Rising Wedge (weekly)",
   "stage": "confirmed",
   "ticker": "VST"
  },
@@ -5861,10 +5567,16 @@
   "stage": "confirmed",
   "ticker": "VZ"
  },
- "V|main": {
-  "label": "main",
+ "V|daily Ascending Channel": {
+  "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
   "stage": "signal",
+  "ticker": "V"
+ },
+ "V|main": {
+  "label": "main",
+  "setup": "Descending Channel (weekly)",
+  "stage": "confirmed",
   "ticker": "V"
  },
  "V|weekly Ascending Channel": {
@@ -5876,29 +5588,17 @@
  "V|weekly Ascending Channel #2": {
   "label": "weekly Ascending Channel #2",
   "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "V"
- },
- "V|weekly Ascending Channel #3": {
-  "label": "weekly Ascending Channel #3",
-  "setup": "Ascending Channel (weekly)",
   "stage": "forming",
   "ticker": "V"
  },
  "V|weekly alt": {
   "label": "weekly alt",
-  "setup": "Descending Channel (weekly)",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "V"
  },
  "WDC|daily Descending Channel": {
   "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "WDC"
- },
- "WDC|daily Descending Channel #2": {
-  "label": "daily Descending Channel #2",
   "setup": "Descending Channel (daily)",
   "stage": "forming",
   "ticker": "WDC"
@@ -5909,6 +5609,12 @@
   "stage": "forming",
   "ticker": "WDC"
  },
+ "WDC|daily alt": {
+  "label": "daily alt",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "WDC"
+ },
  "WDC|main": {
   "label": "main",
   "setup": "Ascending Channel (daily)",
@@ -5917,6 +5623,12 @@
  },
  "WDC|weekly Descending Channel": {
   "label": "weekly Descending Channel",
+  "setup": "Descending Channel (weekly)",
+  "stage": "confirmed",
+  "ticker": "WDC"
+ },
+ "WDC|weekly Descending Channel #2": {
+  "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
   "ticker": "WDC"
@@ -5933,12 +5645,6 @@
   "stage": "update",
   "ticker": "WDC"
  },
- "WDC|weekly alt": {
-  "label": "weekly alt",
-  "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "WDC"
- },
  "WIX|daily Descending Channel": {
   "label": "daily Descending Channel",
   "setup": "Descending Channel (daily)",
@@ -5949,12 +5655,6 @@
   "label": "daily Descending Channel #2",
   "setup": "Descending Channel (daily)",
   "stage": "forming",
-  "ticker": "WIX"
- },
- "WIX|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
-  "setup": "Falling Wedge (daily)",
-  "stage": "signal",
   "ticker": "WIX"
  },
  "WIX|daily Rising Wedge": {
@@ -5981,46 +5681,34 @@
   "stage": "forming",
   "ticker": "WIX"
  },
- "WULF|daily Ascending Channel": {
-  "label": "daily Ascending Channel",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "WULF"
- },
- "WULF|daily Falling Wedge": {
-  "label": "daily Falling Wedge",
+ "WULF|daily alt": {
+  "label": "daily alt",
   "setup": "Falling Wedge (daily)",
   "stage": "forming",
   "ticker": "WULF"
  },
- "WULF|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "WULF"
- },
- "WULF|daily alt": {
-  "label": "daily alt",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "WULF"
- },
  "WULF|main": {
   "label": "main",
-  "setup": "Falling Wedge (weekly)",
-  "stage": "update",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
   "ticker": "WULF"
  },
  "WULF|weekly Descending Channel": {
   "label": "weekly Descending Channel",
   "setup": "Descending Channel (weekly)",
-  "stage": "confirmed",
+  "stage": "update",
   "ticker": "WULF"
  },
  "WULF|weekly Descending Channel #2": {
   "label": "weekly Descending Channel #2",
   "setup": "Descending Channel (weekly)",
   "stage": "forming",
+  "ticker": "WULF"
+ },
+ "WULF|weekly Falling Wedge": {
+  "label": "weekly Falling Wedge",
+  "setup": "Falling Wedge (weekly)",
+  "stage": "update",
   "ticker": "WULF"
  },
  "WULF|weekly Inverted Hammer": {
@@ -6049,12 +5737,6 @@
  },
  "WWD|main": {
   "label": "main",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "WWD"
- },
- "WWD|weekly Ascending Channel": {
-  "label": "weekly Ascending Channel",
   "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "WWD"
@@ -6065,38 +5747,20 @@
   "stage": "forming",
   "ticker": "WWD"
  },
- "XOM|daily Descending Channel": {
-  "label": "daily Descending Channel",
+ "XOM|daily alt": {
+  "label": "daily alt",
   "setup": "Descending Channel (daily)",
   "stage": "update",
   "ticker": "XOM"
  },
- "XOM|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "XOM"
- },
- "XOM|daily alt": {
-  "label": "daily alt",
-  "setup": "Ascending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "XOM"
- },
  "XOM|main": {
   "label": "main",
-  "setup": "Descending Channel (weekly)",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "XOM"
  },
  "XOM|weekly Ascending Channel": {
   "label": "weekly Ascending Channel",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
-  "ticker": "XOM"
- },
- "XOM|weekly Ascending Channel #2": {
-  "label": "weekly Ascending Channel #2",
   "setup": "Ascending Channel (weekly)",
   "stage": "forming",
   "ticker": "XOM"
@@ -6107,9 +5771,15 @@
   "stage": "update",
   "ticker": "XOP"
  },
+ "XOP|daily Descending Channel": {
+  "label": "daily Descending Channel",
+  "setup": "Descending Channel (daily)",
+  "stage": "confirmed",
+  "ticker": "XOP"
+ },
  "XOP|main": {
   "label": "main",
-  "setup": "Descending Channel (daily)",
+  "setup": "Ascending Channel (weekly)",
   "stage": "confirmed",
   "ticker": "XOP"
  },
@@ -6119,16 +5789,10 @@
   "stage": "forming",
   "ticker": "XOP"
  },
- "XOP|weekly Rising Wedge": {
-  "label": "weekly Rising Wedge",
-  "setup": "Rising Wedge (weekly)",
-  "stage": "signal",
-  "ticker": "XOP"
- },
  "XOP|weekly alt": {
   "label": "weekly alt",
-  "setup": "Ascending Channel (weekly)",
-  "stage": "confirmed",
+  "setup": "Rising Wedge (weekly)",
+  "stage": "signal",
   "ticker": "XOP"
  },
  "ZETA|daily Rising Wedge": {
@@ -6173,21 +5837,9 @@
   "stage": "forming",
   "ticker": "ZS"
  },
- "ZS|daily Descending Channel": {
-  "label": "daily Descending Channel",
-  "setup": "Descending Channel (daily)",
-  "stage": "confirmed",
-  "ticker": "ZS"
- },
- "ZS|daily Rising Wedge": {
-  "label": "daily Rising Wedge",
-  "setup": "Rising Wedge (daily)",
-  "stage": "confirmed",
-  "ticker": "ZS"
- },
  "ZS|daily alt": {
   "label": "daily alt",
-  "setup": "Falling Wedge (daily)",
+  "setup": "Rising Wedge (daily)",
   "stage": "confirmed",
   "ticker": "ZS"
  },
