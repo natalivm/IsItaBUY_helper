@@ -1266,3 +1266,39 @@ roughly a 1-in-60 chance of an exact cent match, and it was noticed after the fa
 is also 4 cents off our Rejection T2 at 352.98. The duller reading is the likelier one - both
 are marking Friday's extremes, and GOAT's rejection targets landing on Friday's high is what
 "volume clusters on the 1h" should produce. Recorded, not claimed.
+
+### Reference levels off on TSLA, as a list in the source (15 Dec)
+
+Asked for after the ^TSLA swing line reached eleven levels. New `Skip these tickers` input in the
+`Reference levels` group, defaulting to **TSLA**: a chart whose ticker is named there draws no
+prior-day / week / month / pre-market lines, whatever the six toggles say. `refSkipped()` matches
+`syminfo.ticker` case-insensitively against the comma-separated list; the guard is ANDed onto each
+`show*` branch and onto the cascade, so nothing else changes.
+
+**The first version justified it with a claim that was false, and it nearly shipped.** The tooltip
+said the toggles are global and "cannot express off on this one chart". They are not global -
+TradingView gives every chart's instance its own inputs, so unticking them on the TSLA chart
+already works and already leaves META alone. The cheap check was to ask what the toggles actually
+are before writing a sentence about what they cannot do. Same family as the META feed-offset
+episode and the 09:15 anchor docstring: **check what a thing is, not just that it is there.**
+
+**What the list does add, which is real but smaller:** it moves the choice from one chart's saved
+settings into the indicator, so it is the default on any fresh copy and it travels with the
+published artifact - which this project treats as the durable record, the container being
+ephemeral. Per-chart unticking is invisible to everything here; a line in the source is not.
+
+Two things worth keeping:
+
+- **The dashboard says so.** `levels drawn` previously appended a reference count only when
+  `nRef > 0`, so a suppressed chart was indistinguishable from a broken one. It now reads
+  `reference levels off for TSLA` in the note. The row exists as the cheap check for a chart going
+  unreadable, and a deliberate absence it cannot report is the same blind spot as a line it cannot
+  count.
+- **Simulated before it went near a chart**, as the cascade was: `TSLA` matches TSLA and not META
+  or SPY, `TSLA, META` matches both, `tsla` matches (case-folded), and an **empty box matches
+  nothing** - which is the case to get right, since `str.split("", ",")` returns one empty token
+  and a careless comparison would suppress every chart.
+
+The reason TSLA in particular: eleven swing levels on 4h and up, plus up to eight reference lines,
+is about nineteen on one chart - and the 11 Dec screenshots show another tool already drawing
+`PrevD High` and `OR 15 High` on the owner's charts. Both halves of the line-count rule at once.

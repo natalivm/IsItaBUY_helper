@@ -129,6 +129,7 @@ prevMCol   = input.color(#ab47bc, "", group = GRP_RF, inline = "pm")
 refCascade = input.bool(true, "On fast charts show only the nearest above and below", group = GRP_RF, tooltip = "Applies at or below the scalp timeframe set in Levels (15m by default), so on 5m and 15m.\n\nInstead of six prior-period lines it draws two: the nearest boundary above price and the nearest below.\n\nAbove price the day comes first, then the week, then the month, and a tier drops out once price has moved past it - so the line overhead is the nearest level price has not yet taken out.\n\nBelow price it is simply the nearest of the six, whatever period it belongs to, because the first level a pullback meets is the one that matters there.\n\nWith price inside yesterday's range that gives PrevD H above and PrevD L below. Above yesterday's high it gives PrevW H above and PrevD H below.\n\nOff draws every enabled line on every timeframe, which is what slower charts do either way.")
 showPreMkt = input.bool(true, "Today's pre-market high / low", group = GRP_RF, inline = "pk")
 preMktCol  = input.color(#42a5f5, "", group = GRP_RF, inline = "pk", tooltip = "The high and low of today's pre-market, 04:00 ET to the open.\n\nRequested from the extended-hours session at 5m rather than read off this chart, so it is exact whatever timeframe you are on and whether or not the chart itself has extended hours switched on. Reading it off the chart would be wrong above 15m: a 1h bar running 09:00-10:00 straddles the open, so the last half hour of pre-market would be missing from the range.")
+refSkip    = input.string("TSLA", "Skip these tickers", group = GRP_RF, tooltip = "Comma-separated. Reference levels are not drawn on a chart whose ticker is named here, whatever the toggles above say. Nothing else on the indicator is affected - ladders, extras and swing lines all draw as usual.\n\nThe toggles above already work chart by chart. What differs is where the choice lives: unticking them is saved with that one chart, while a name here is part of the indicator itself, so it travels with the published source and is the default on any fresh copy.\n\nTSLA is here by default: its ^swing line draws eleven levels on 4h and up, and another tool on the owner's charts already draws prior-day lines. Two sources drawing the same boundary a few cents apart is the pile the line-count rule is about.\n\nClear the box to draw reference levels on every chart.")
 
 // Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the
 // glyph opens its tooltip.
@@ -593,6 +594,21 @@ refPick(array<float> v, array<int> tier, bool above) =>
                 bi := i
     bi
 
+// Reference levels can be switched off per ticker from the SOURCE rather than per chart. The
+// toggles above already work chart by chart - what this adds is where the choice lives: a name
+// here is part of the indicator, so it survives a fresh copy and is carried by the published
+// artifact, which is this project's durable record. Two sources drawing the same prior-day
+// boundary a few cents apart is the line-count rule's own failure mode.
+// It is a list rather than a hard-coded ticker so any chart can opt out without touching code.
+refSkipped() =>
+    string me  = str.upper(syminfo.ticker)
+    bool   hit = false
+    for t in str.split(str.replace_all(str.upper(refSkip), " ", ""), ",")
+        if t == me
+            hit := true
+    hit
+refOff = refSkipped()
+
 // Sort the queue high to low, then shift each label right of the one above it when they are closer
 // together than gap. Selection sort: at most a few dozen levels, once per redraw.
 //
@@ -733,7 +749,7 @@ if barstate.islast and (tfScalp or tfSwing)
     array<int>    rfT = array.new<int>()
     array<string> rfN = array.new<string>()
     array<color>  rfC = array.new<color>()
-    if showPrevD
+    if showPrevD and not refOff
         rfV.push(pdHigh)
         rfT.push(1)
         rfN.push("PrevD H")
@@ -742,7 +758,7 @@ if barstate.islast and (tfScalp or tfSwing)
         rfT.push(1)
         rfN.push("PrevD L")
         rfC.push(prevDCol)
-    if showPrevW
+    if showPrevW and not refOff
         rfV.push(pwHigh)
         rfT.push(2)
         rfN.push("PrevW H")
@@ -751,7 +767,7 @@ if barstate.islast and (tfScalp or tfSwing)
         rfT.push(2)
         rfN.push("PrevW L")
         rfC.push(prevWCol)
-    if showPrevM
+    if showPrevM and not refOff
         rfV.push(pmHigh)
         rfT.push(3)
         rfN.push("PrevM H")
@@ -760,7 +776,7 @@ if barstate.islast and (tfScalp or tfSwing)
         rfT.push(3)
         rfN.push("PrevM L")
         rfC.push(prevMCol)
-    if refCascade and tfDense
+    if refCascade and tfDense and not refOff
         int ia = refPick(rfV, rfT, true)
         int ib = refPick(rfV, rfT, false)
         if ia >= 0
@@ -771,9 +787,9 @@ if barstate.islast and (tfScalp or tfSwing)
     else
         for [i, x] in rfV
             nRef += drawRef(x, rfC.get(i), rfN.get(i), x1, x2)
-    if showPrevDC
+    if showPrevDC and not refOff
         nRef += drawRef(pdClose, prevDCol, "PrevD C", x1, x2)
-    if showPreMkt
+    if showPreMkt and not refOff
         nRef += drawRef(preHigh, preMktCol, "PreM H", x1, x2)
         nRef += drawRef(preLow, preMktCol, "PreM L", x1, x2)
     emitLabels(x2, labelGap, tfDense)
@@ -1461,6 +1477,8 @@ if showDash and barstate.islast
     if nRef > 0
         string rTx = str.tostring(nRef) + " reference" + (refNote == "" ? "" : " (" + refNote + ")")
         dNote := dNote == "" ? rTx : dNote + ", " + rTx
+    else if refOff
+        dNote := dNote == "" ? "reference levels off for " + syminfo.ticker : dNote + ", reference off"
     dRow(dash, r, "levels drawn", str.tostring(drawn.size() + nCtr + nRef), color.new(color.white, 0), dNote)
     r += 1
 
