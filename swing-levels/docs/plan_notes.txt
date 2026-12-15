@@ -254,6 +254,29 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  now 231.35. All 4 are archived whole in docs/tsla_levels_retired_dec13.txt. 420.17 stays
  flat, as above, at the owner's word.)
 
+[TSLA, the block dated 2026-12-15, entered 15 Dec]
+(Wicked Stocks TSLA review of Tue 15 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Tue 15 Dec. It says Mon closed above Fri's high 352.94, which the
+ candles here, ending Fri 11 Dec, cannot show. The transcript runs prices together & drops
+ digits, 34584 as 345.84, 42017 as 420.17, 43558 as 435.58, 321 ninety six as 321.96, 48.23 &
+ 348-2358 as 348.23, 31.35 & 69.49 as 231.35 & 269.49, & says 5.8s for 5/8.
+
+ It replaced the 14 Dec block, archived whole in docs/tsla_plan_retired_dec15.txt at the owner's
+ word. Most of it is the 14 Dec map again. 345.34 & 321.71 are read 345.84 & 321.96, a session
+ on, & are their was lines. 435.58, the channel top "presently", is read as the 11 Dec 433.16 a
+ wkly bar later, so 433.16 is its was line, & 433.16 stays listed in the 11 Dec block above,
+ drawing flat beside it. The two wkly lines date their older reading 8 Dec, a week before this
+ block's Tue, as 270.88 was dated 7 Dec under the 14 Dec block's Mon, so 269.49 keeps 1.39 a wk
+ & meets 231.35 on 26 Jun 2027. The two daily lines were read a day apart, so the script steps
+ their per-session move every calendar day & runs ahead of the chart across a wkend.
+
+ The 550s call is given two ways, a wkly settlement above 420.17 & closing back above the
+ 420.17–435.58 region. The owner chose 420.17. 352.94 is a level now, the intraday support he
+ names, & no call starts from it. 348.23 is listed above already, so the buy area 345.84–348.23
+ is in the notes. Selling on a test of 376.79 or in 420.17–435.58 is not a close, so it is in
+ the notes too. The call below 346.78 wants a Fri close, which a daily close cannot test, so
+ that is in its note. The 420s-430s, 550s, 260s & 230s are zones in words.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
