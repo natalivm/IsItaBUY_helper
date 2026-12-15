@@ -1438,3 +1438,15 @@ one chart, and another tool already drawing `PrevD High` / `OR 15 High` on the o
 **The first reason has just gone.** The second has not, and it is the one the owner's own
 screenshots evidence, so the default is left alone rather than quietly reverted on half an
 argument. It is a one-word change if she wants it back.
+
+**`refSkip` cleared the same hour, on the owner's instruction** - *"yes turn the reference
+levels back on for tsla"*. The input now defaults to empty, so reference levels draw on every
+chart, and the tooltip and the code comment both say why it is empty and what it is for rather
+than naming TSLA. The mechanism is untouched: `refSkipped()`, the six guards and the dashboard's
+`reference levels off for X` note all still work, so putting a ticker back is typing one word.
+
+The **empty-box case is the one that had to be right**, since `str.split("", ",")` returns a
+single empty token and a careless comparison would suppress every chart. Re-simulated after the
+change: empty matches nothing (TSLA, META, SPY all draw), `TSLA` matches TSLA alone, `tsla, meta`
+matches both case-folded. Same three cases the input was built against on 15 Dec, re-run because
+the default changing is exactly when the empty case starts mattering in production.
