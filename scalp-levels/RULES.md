@@ -1450,3 +1450,47 @@ single empty token and a careless comparison would suppress every chart. Re-simu
 change: empty matches nothing (TSLA, META, SPY all draw), `TSLA` matches TSLA alone, `tsla, meta`
 matches both case-folded. Same three cases the input was built against on 15 Dec, re-run because
 the default changing is exactly when the empty case starts mattering in production.
+
+### The TSLA 5m chart, midday 15 Dec: the A+ ladder confirmed, and the PrevD collision found
+
+A 5m screenshot arrived with no text. Three things on it, all checked against Yahoo rather than
+read off the picture.
+
+**GOAT draws exactly the A+ message's two break ladders, eight levels, to the cent.** Up
+373.71 / 378.39 / 381.24 / 384.10 and down 364.14 / 361.67 / 358.81 / 352.96 - the Breakout
+trigger with its three targets and the Breakdown trigger with its three. Identical to what went
+in the box this morning. That is the second independent confirmation of the entry pass after
+NVDA on 11 Dec, and it also says plainly **which** eight of the message's sixteen prices GOAT
+considers the ladder: the two break setups. The Rejection and Bounce triggers are in the message
+and are not drawn.
+
+**The levels worked and are now back in the dead zone.** TSLA opened at 375.72, above the 373.71
+trigger, ran to 379.02 - through the 378.39 first target by 0.63 - and faded all morning to a
+368.71 last, **48% across the gap** with the 364.14 trigger untouched (session low 367.19, 3.05
+clear of it). So the up side triggered, paid its first target and gave it back inside one
+session. The `ladder state` row is what reads that position.
+
+**The PrevD collision is no longer hypothetical.** Something on that chart draws a labelled
+`PrevD High`, and it sits at **370.58 - Monday's high, matching Yahoo to the cent.** Our own
+reference levels went back on for TSLA an hour earlier at the owner's instruction, so working out
+what the cascade would actually put on a 5m chart at 368.71:
+
+| | |
+|---|---|
+| above (day first, then week, then month) | **PrevD H 370.58** |
+| below (nearest, whatever tier) | PreMkt L 361.66 |
+
+Candidates were PrevD 370.58 / 349.03, PrevW 371.60 / 343.60, PrevM 417.00 / 338.15 and today's
+pre-market 376.18 / 361.66.
+
+**So it is two lines, one of them an exact duplicate** - not the pile of six the line-count rule
+is about. That is worth stating precisely rather than as "they would double up": the cascade is
+doing its job, and what it leaves is one redundant line and one the other tool does not draw.
+Reported to the owner as a choice rather than acted on, since she had just asked for these on.
+
+**A fourth thing, and it is the one that limits all of the above.** The legend reads Vol, A+ Dash,
+LUOF and Swing all hidden, with `GOAT Scalps Alpha` the only indicator drawing - and **`Scalp
+Lvls` is not in the list at all.** The list may be cut off below the visible area, so this is not
+proof it is absent; what it is, is a second screenshot in five days on which nothing this project
+builds can be seen. Before concluding a feature of ours works or does not, check it is switched
+on - the 11 Dec entry says the same thing and the evidence has not changed since.
