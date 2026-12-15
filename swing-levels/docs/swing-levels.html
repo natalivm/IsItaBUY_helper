@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>1977 lines</span><span>141.3 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>1976 lines</span><span>141.5 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -199,7 +199,7 @@ trigCol   = input.color(#ffb300, &quot;Open windows, bias, last signal&quot;, gr
 
 labSize  = input.string(&quot;Small&quot;, &quot;Chart label text size&quot;, options = [&quot;Tiny&quot;, &quot;Small&quot;, &quot;Normal&quot;, &quot;Large&quot;], group = GRP_DB)
 labNote  = input.int(26, &quot;Notes on the chart up to (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;A longer note shows as … and is read on hover.&quot;)
-labGap   = input.float(1.0, &quot;Label spacing ×&quot;, minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = &quot;Lower it when the price axis is stretched by hand, which the script cannot see.&quot;)
+labGap   = input.float(1.0, &quot;Label spacing ×&quot;, minval = 0.1, maxval = 4, step = 0.05, group = GRP_DB, tooltip = &quot;Raise it when zoomed far out and labels overlap. Lower it when the price axis is stretched by hand.&quot;)
 labWrap  = input.int(0, &quot;Wrap labels at (characters)&quot;, minval = 0, maxval = 200, group = GRP_DB, tooltip = &quot;0 = one line.&quot;)
 labLines = input.int(3, &quot;Lines per label, at most&quot;, minval = 1, maxval = 6, group = GRP_DB)
 
@@ -232,24 +232,18 @@ int   xr   = bar_index + 20 - LEAD
 <span class="c">// prices hundreds of points off-screen. TSLA&#x27;s runs 231 to 557, which made every label within</span>
 <span class="c">// 27 points a &quot;collision&quot; on a 1h chart where a row of text is about 2 points tall.</span>
 <span class="c">//</span>
-<span class="c">// Since 12 Dec it reads the bars actually in view instead, from the chart&#x27;s zoom: KO&#x27;s daily</span>
-<span class="c">// zoomed out to a year had rows three times taller in price than the last 100 bars made them,</span>
-<span class="c">// and close levels printed over each other. Reading the zoom makes the script run again whenever</span>
-<span class="c">// the chart is scrolled or zoomed. The 100 bars are the fallback where the zoom is not known, and</span>
-<span class="c">// `Label spacing` scales either, for a price scale stretched by something other than the bars.</span>
+<span class="c">// From 12 to 15 Dec it read the bars in view instead, from the chart&#x27;s zoom. That made the whole</span>
+<span class="c">// script run again, every bar of it, whenever the chart was scrolled or zoomed, and on 15 Dec it</span>
+<span class="c">// was taken out on request. Zoomed far out the rows come out short and close levels can print over</span>
+<span class="c">// each other, as KO&#x27;s daily did over a year, where a row needed three times the height:</span>
+<span class="c">// `Label spacing` up to 4 makes the rows taller by hand.</span>
 <span class="c">//</span>
 <span class="c">// A price axis dragged by hand is the case nothing here can see: QQQ&#x27;s 4h with seventy bars in</span>
 <span class="c">// view spans 120 points, the axis was stretched to show 42 of them, and the rows came out 54</span>
 <span class="c">// pixels apart for text 20 tall, so a dozen labels stood up to 100 pixels off their lines</span>
 <span class="c">// (12 Dec). The leaders in emitTags tie each label to its line whatever the axis does, and</span>
 <span class="c">// `Label spacing` goes down to 0.1 to close the stack up: 0.35 for that chart.</span>
-var float visHi = na
-var float visLo = na
-if time &gt;= chart.left_visible_bar_time and time &lt;= chart.right_visible_bar_time
-    visHi := na(visHi) ? high : math.max(visHi, high)
-    visLo := na(visLo) ? low : math.min(visLo, low)
-float rng100  = ta.highest(high, 100) - ta.lowest(low, 100)
-float viewRng = (na(visHi) or na(visLo) or visHi &lt;= visLo ? rng100 : visHi - visLo) * labGap
+float viewRng = (ta.highest(high, 100) - ta.lowest(low, 100)) * labGap
 
 labRows(string s) =&gt;
     s == &quot;Tiny&quot; ? 48 : s == &quot;Small&quot; ? 38 : s == &quot;Large&quot; ? 22 : 30
@@ -527,6 +521,11 @@ fill(vwP2, vwP3, color = color.new(vwCol, 90), title = &quot;VWAP band&quot;)
 
 <span class="c">// The small bars of the period so far and of the one before it, kept whole. A period&#x27;s range is</span>
 <span class="c">// not known until it ends, so the rows are cut on the last bar instead of as the bars arrive.</span>
+<span class="c">// Only the last two periods are ever drawn, so the bars are kept from three periods and two weeks</span>
+<span class="c">// before the chart&#x27;s last bar on (15 Dec, on request). That is always before the previous period</span>
+<span class="c">// began, whatever weekends and holidays lie between, so both periods are whole as before. Older</span>
+<span class="c">// bars were gathered and thrown away a period later.</span>
+int vpFrom = last_bar_time - (3 * timeframe.in_seconds(vpTf) + 14 * 86400) * 1000
 [vpLH, vpLL, vpLV] = request.security_lower_tf(syminfo.tickerid, vpLtf, [high, low, volume], ignore_invalid_timeframe = true)
 var array&lt;float&gt; vcH = array.new&lt;float&gt;()
 var array&lt;float&gt; vcL = array.new&lt;float&gt;()
@@ -537,7 +536,7 @@ var array&lt;float&gt; vqV = array.new&lt;float&gt;()
 var int vcB = na     // the bar the current period began on
 var int vcT = na
 var int vqB = na     // and the one before it
-if showVp and vpFits
+if showVp and vpFits and time &gt;= vpFrom
     if vpNew or na(vcB)
         if not na(vcB)
             vqH := vcH
@@ -2076,7 +2075,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2041 lines</span><span>149.7 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2060 lines</span><span>151.3 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2381,6 +2380,15 @@ one&#x27;s volume is spread evenly over the rows its range covers. Where Trading
 bars that far back, or the chart&#x27;s own bar is the smaller, the chart&#x27;s bars are used. The VWAP
 runs on the chart&#x27;s own bars, as TradingView&#x27;s does.
 
+**Only the last two periods are gathered** (15 Dec, on request). The small bars are kept from three
+periods and two weeks before the chart&#x27;s last bar on: on the daily, the month, that is about 105
+days, so AVGO&#x27;s chart at 11 Dec keeps them from 28 Aug and November is whole. Before that every
+period in the chart&#x27;s history was gathered and thrown away a period later. `tools/vp-check.py`
+checks the cut falls before the previous period began on every day from 2000 to 2030, for every
+period, with weekends, a week shut and a 28-day month allowed for, and that two periods and two
+weeks would do but one period would not. The intraday data itself is still requested for every bar:
+Pine has no way to ask for less of it.
+
 **The profile.** The period&#x27;s range is cut into `Profile rows`, 50. The POC is the middle of the
 fullest row. The value area grows from it one row at a time, taking whichever neighbour holds
 more volume, the upper on a tie, until it holds `Value area, %`, 70. A level cannot be finer than
@@ -2476,12 +2484,14 @@ one line each: TSLA 7.0 → 2.6, SPY 7.7 → 2.5, META 4.1 → 1.3, MU 2.3 → 0
 left is levels that really are that close together, TSLA&#x27;s 350.13, 348.23, 344.84 and 344.31 among
 them, and they still stack in price order.
 
-**Rows are measured on the bars in view** since the same day. KO&#x27;s daily, zoomed out to a year,
+**Rows were measured on the bars in view from 12 to 15 Dec.** KO&#x27;s daily, zoomed out to a year,
 printed 94.67 over 94.39 and 90.58 over 90.45: the height of a row of text was taken from the last
-100 bars, a third of what was on screen. The script now reads the chart&#x27;s zoom, which makes it run
-again whenever the chart is scrolled or zoomed. Pine cannot read the price scale itself, so a scale
-stretched by something other than the bars, a line far from price or another indicator, still makes
-rows taller than measured: `Label spacing ×` scales the row, 1 as shipped.
+100 bars, a third of what was on screen. Reading the chart&#x27;s zoom fixed that, but it made the whole
+script run again, every bar of it, whenever the chart was scrolled or zoomed. On 15 Dec it was taken
+out on request, and rows are measured on the last 100 bars again. Zoomed far out, raise
+`Label spacing ×`: KO&#x27;s year needs about 3. Pine cannot read the price scale either, so a scale
+stretched by something other than the bars, a line far from price or another indicator, makes
+rows taller than measured the same way. `Label spacing ×` scales the row, 1 as shipped, up to 4.
 
 **A price axis dragged by hand is the case the script cannot see** (12 Dec). On QQQ&#x27;s 4h chart
 seventy bars were in view, spanning 120 points, and the axis had been stretched to show 42 of
@@ -2564,9 +2574,10 @@ row of 1.2% of price the furthest label from its line goes from 0.7 rows to 2.3 
 
 **The row height is `(highest − lowest of the last 100 bars) ÷ rows`**, with rows 48 / 38 / 30 /
 22 for Tiny / Small / Normal / Large text. It assumes the pane shows about the last 100 bars,
-which is what a chart opens on. That is a proxy: Pine cannot read the pane&#x27;s height in pixels or
-its zoom, which is what overlap actually depends on. Zoomed far out, stacked labels can still
-touch. Zoomed far in, a stack is spaced wider than it needs to be.
+which is what a chart opens on. That is a proxy: Pine cannot read the pane&#x27;s height in pixels,
+and reading its zoom makes the script run again on every scroll (see How often the script runs),
+yet those are what overlap actually depends on. Zoomed far out, stacked labels can touch: raise
+`Label spacing ×`. Zoomed far in, a stack is spaced wider than it needs to be: lower it.
 
 It replaced two proxies that both got this wrong:
 
@@ -3890,14 +3901,15 @@ pages say, read 12 Dec:
   the script drew on the open bar the update before, so a script that sat one out would show the
   drawings of the last bar&#x27;s close until the next one. The lines and labels are therefore redrawn
   on each update, which is what every indicator that draws on the last bar does.
-- **Scrolling or zooming reloads the whole script**, every bar of it. That is TradingView&#x27;s rule
-  for any script that reads which bars are in view, and this one reads them for one thing: the
-  height of a label row (see Stacking). It is the one cause of reloading here that an ordinary
-  indicator does not have. Taking it out means spacing the labels by a fixed number of bars, which
-  fits one zoom and not the others. Not changed; it is the user&#x27;s choice.
+- **Scrolling or zooming no longer reloads the script** (15 Dec). TradingView runs a script again,
+  every bar of it, on each scroll and zoom when it reads which bars are in view. This one read them
+  for one thing, the height of a label row (see Stacking), and on 15 Dec, asked, the user had it
+  taken out. Rows are measured on the last 100 bars, which fits the zoom a chart opens on and not
+  the others; `Label spacing ×` makes up the difference by hand.
 
 What it already does to stay light is under Cost below: the trendline search runs only when a
-pivot confirms, and the daily rules run once a daily close.
+pivot confirms, the daily rules run once a daily close, and the volume profile gathers its small
+bars only near the end of the chart.
 
 ## Breaks
 
@@ -3912,6 +3924,12 @@ The pair search runs only when a new pivot confirms — the one moment the answe
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate&#x27;s validity scan is capped at 400 bars, which is
 also why `max_bars_back` is set to 500.
+
+The volume profile gathers its small bars only from three periods and two weeks before the chart&#x27;s
+last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
+period in the chart&#x27;s history and threw each away a period later. The cut is always before the
+previous period began, so both are whole and draw exactly as before; see VWAP and the volume
+profile.
 
 ## The size limit, 12 Dec
 
@@ -3935,7 +3953,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block and 84,992 after TSLA&#x27;s 433.16 was retired. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired and 84,844 once the zoom reading went and the profile gathered only its last periods. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4121,7 +4139,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit e1023cd4, 15 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit ed7c0b61, 15 Dec 2026.</footer>
 </div>
 <script>
 {
