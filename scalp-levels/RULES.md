@@ -1214,12 +1214,13 @@ trigger, the missing one is further still. Not invented, same as 11 Dec.
 ### A third-party level set, and the first levels in the box that expire (15 Dec)
 
 A TSLA video transcript was pasted in for interpretation - Wicked Stocks, recorded Tue 15 Dec.
-Nine of its levels went in on the owner's instruction as `^TSLA` - six first, then
-297.38, then the 269.49 / 231.35 band, each asked for in turn the same morning -, drawing from 4h up so the A+
+All eleven of its levels went in on the owner's instruction as `^TSLA` - six first,
+then 297.38, then the 269.49 / 231.35 band, and last the 435.58 ceiling and the 345.84
+speed line, each asked for in turn across the same morning -, drawing from 4h up so the A+
 ladder keeps 5m and 15m. They are the first levels in the box from neither the owner nor GOAT;
 every other note on the board reads *A+ message*, *read off the GOAT indicator* or *computed*.
 
-**Four of the nine reproduce off the tape to the cent, and that is what made them enterable.**
+**Four of the eleven reproduce off the tape to the cent, and that is what made them enterable.**
 The transcript is speech-to-text and its numbers are mangled throughout - `34584 to 4823`,
 `31.35 and 69.49`, `321 ninety six`, `42017`. Checking is what separates a real level from a
 transcription artifact:
@@ -1243,9 +1244,10 @@ META feed-offset episode again: a quantity inferred from rounded fields, landing
 value, nearly written up inside one turn. The tape settled it in two commands and neither guess
 was needed.
 
-**What is new and has no rule yet: four of the nine are sloping lines quoted at one morning's
-value.** 420.17 is a rising channel floor, 321.96 a rising daily trendline, and 269.49 / 231.35
-a long-term support band whose two lines *converge*; the author says so himself - *"presently
+**What is new and has no rule yet: six of the eleven are sloping lines quoted at one morning's
+value** - a majority of the set, once the whole transcript was in. 420.17 and 435.58 are the
+floor and ceiling of the same rising channel, 345.84 a rising two-thirds speed line, 321.96 a
+rising daily trendline, and 269.49 / 231.35 a long-term support band whose two lines *converge*; the author says so himself - *"presently
 around 435.58"*, *"269.49, dropping weekly, converging this spring with 231.35"*. Every other
 price in the box is static. A GOAT level is a price, and a stale one is merely in the wrong
 place. A trendline value is a price **with an expiry**, wrong by a predictable amount a week
@@ -1253,8 +1255,8 @@ later - and a converging pair is worse again, because what goes stale is the ban
 and not only where it sits.
 
 Nothing is dropped and the hard rule still holds - a stale line is said, not removed. But
-"looks stale" is a judgement for a GOAT level and a certainty for these two, so the line's note
-names which two move and says to re-read rather than trust them. If a second set like this ever
+"looks stale" is a judgement for a GOAT level and a certainty for these six, so the line's note
+names which six move and says to re-read rather than trust them. If a second set like this ever
 arrives, the question to settle is whether sloping lines belong in a box with no way to age them.
 
 **346.78 is in both the video and our own TSLA ladder, to the cent** - the author's weekly-close
