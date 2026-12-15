@@ -1494,3 +1494,14 @@ Lvls` is not in the list at all.** The list may be cut off below the visible are
 proof it is absent; what it is, is a second screenshot in five days on which nothing this project
 builds can be seen. Before concluding a feature of ours works or does not, check it is switched
 on - the 11 Dec entry says the same thing and the evidence has not changed since.
+
+**Settled: the owner left them on**, after being shown the measurement rather than the worry -
+*"yes leave them on"*. So the TSLA reference levels stay, the duplicate `PrevD H` at 370.58 is
+accepted, and `refSkip` stays empty. **Do not reopen this** on a future screenshot showing the
+same two lines a cent apart; it is a decision taken with the number in view.
+
+The reusable part is how the question got answered. The first telling of it was *"turning ours
+on would double them"* - true, vague, and the shape of a thing that sounds like a reason. What
+settled it was computing what the cascade would actually draw at the actual price: two lines,
+one duplicate. **A line-count worry is cheap to turn into a line count**, and the cascade's own
+logic is sitting right there to run.
