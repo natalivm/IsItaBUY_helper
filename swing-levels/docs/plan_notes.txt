@@ -309,6 +309,14 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  The same day the owner said to leave out a second TSLA video of 15 Dec, a next-day setup in round
  numbers, resistance 378–379, long > 385, short < 362. Nothing of it was entered.)
 
+[TSLA, the panel's 16 minors retired 16 Dec]
+(At the owner's word, after TSLA's labels overlapped on the chart, the 16 one-star levels of the
+ 4 Dec panel went, the minors & the session & intra-day containments, 453.40 down to 354.02. All
+ 16 are archived whole in docs/tsla_panel_minors_retired_dec16.txt. The panel keeps 428.14 &
+ 417.83, the multi-week containments, & 350.13, the wkly containment. The same day rows of label
+ text began to be measured on the last 150 bars, the span the lines are drawn over, not 100.
+ Notes above that name the 16 are left as written.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
@@ -539,3 +547,10 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  720.69. At the owner's word the whole 12 Dec block went too, archived whole in
  docs/mu_weekly_retired_dec14.txt, so this is MU's only dated block. Notes above that name its
  prices are left as written.)
+
+[MU, the trading plan of 14 Dec retired 16 Dec]
+(At the owner's word, after too many levels on MU, the whole plan above went, its date line,
+ bias, 28 levels & 12 calls, archived whole in docs/mu_plan_retired_dec16.txt. It played out on
+ its day. Mon 14 Dec traded 765.26 to 806.34, through the 772 entry & every call target up to
+ 798–800, then fell through 751–750 to 738.27 & closed 739.65. MU keeps the 5 levels of the 6 Dec
+ wkly in the first box & has no calls or bias. The note above is left as written.)
