@@ -278,6 +278,37 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  the notes too. The call below 346.78 wants a Fri close, which a daily close cannot test, so
  that is in its note. The 420s-430s, 550s, 260s & 230s are zones in words.)
 
+[TSLA, the block dated 2026-12-16, entered 16 Dec]
+(Wicked Stocks TSLA review of Wed 16 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Wed 16 Dec & "tomorrow" Thu 17 Dec. The transcript runs prices together
+ & drops digits, 42017 as 420.17, 34634 as 346.34, 4823 & 34823 as 348.23, 35713 as 357.13, 23135
+ as 231.35, 34678 as 346.78 & 76.79 as 376.79, & says 5.8 & 5 eighths for 5/8.
+
+ He says the 3–5 d target met on Tue was 367.79. Read as 376.79, which the context settles. The
+ 3–5 d target he gave on 15 Dec was 376.79, Tue's high on Yahoo, 379.02, traded through it, he
+ says 376.79 in full twice later, & he corrects the same slip himself, "above 367, sorry, 376.79".
+ 357.13, the 5/8 down "over only the last 3 d", checks to the cent, Tue's high 379.02 less 0.618
+ of the 35.42 from the 11 Dec low 343.60.
+
+ It replaced the 15 Dec block, archived whole in docs/tsla_plan_retired_dec16.txt at the owner's
+ word. 345.84, the speed line, is read 346.34 a session on & is its was line now, dated 15 Dec;
+ 345.34, the older reading, is in that archive. The daily line was read Tue & Wed, so the script
+ steps 0.50 every calendar day & runs ahead of the chart across a wkend. 435.58 & 269.49 are named
+ as they stood, so 433.16 & 270.88 stay their was lines, dated 9 Dec, a week before this block's
+ Wed, & 269.49 keeps 1.39 a wk & meets 231.35 on 27 Jun 2027. 352.94, 321.96 with 321.71 under
+ it, the 550s & the 230s are not given & went with the 15 Dec block. 420.17 is a level only now.
+
+ The 3–5 wk swing buys 346.34–348.23 back into the 420s, so it is a holding call above 346.34.
+ The retest after a close today < 357.13 is dated Thu 17 Dec. "Closing the week below 346.78 or
+ today below 346.34" both lead to 297.38 in 2–3 wk & 269.49 by the end of Feb at the latest, so
+ each close carries both. The close below 346.78 wants a Fri close, which a daily close cannot
+ test, so that is in its note. The 260s over the next few mo are a zone in words, 3–5 mo being
+ his long term. Shorting the 370s or the 420s is not a close, so it is in the bias. A settlement
+ above 397.30 for a retest of 420.17–435.58 names no time & carries no tag.
+
+ The same day the owner said to leave out a second TSLA video of 15 Dec, a next-day setup in round
+ numbers, resistance 378–379, long > 385, short < 362. Nothing of it was entered.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
