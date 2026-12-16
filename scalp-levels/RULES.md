@@ -1505,3 +1505,158 @@ on would double them"* - true, vague, and the shape of a thing that sounds like 
 settled it was computing what the cascade would actually draw at the actual price: two lines,
 one duplicate. **A line-count worry is cheap to turn into a line count**, and the cascade's own
 logic is sitting right there to run.
+
+### Wed 16 Dec: the corpus median came back to exactly where it started
+
+Today's four read `u` identical on both sides to the cent on every one - SPY 1.77, TSLA 2.88,
+NVDA 1.16, QQQ 2.33 - so `T2 = T1 + 1u` holds on all four for the third session running.
+
+| | n | median | range |
+|---|---|---|---|
+| every core A+ ladder, 1-16 Dec | **96** | **0.1591** | 0.1230 - 0.1992 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1542 |
+| Wed 2 Dec | 0.1704 | | QQQ | 0.1576 |
+| Thu 3 Dec | 0.1575 | | TSLA | 0.1592 |
+| Fri 4 Dec | 0.1493 | | NVDA | 0.1620 |
+| Mon 7 Dec | 0.1503 | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+| Thu 10 Dec | 0.1784 | | | |
+| Fri 11 Dec | 0.1698 | | | |
+| Mon 14 Dec | 0.1604 | | | |
+| Tue 15 Dec | 0.1348 | | | |
+| **Wed 16 Dec** | **0.1348** | | | |
+
+Today reads 0.13485 against yesterday's 0.13481 - the same to the digit, and the two lowest
+of the twelve dates. Per ticker NVDA 0.1232, QQQ 0.1343, SPY 0.1353, TSLA 0.1522, so no one
+ladder is carrying it, for the second day running.
+
+**The finding is the corpus median, and it is the clearest vindication in this file of
+refusing to retune.** Tracked as the sample grew:
+
+| measured | n | corpus median |
+|---|---|---|
+| 9 Dec | 56 | **0.1591** |
+| 14 Dec | 80 | 0.1646 |
+| 15 Dec | 88 | 0.1602 |
+| **16 Dec** | **96** | **0.1591** |
+
+Forty readings later it is back on the number the 28-ladder measurement settled on, having
+gone up 3.5% and come back down. The 14 Dec entry declined to move `autoUnit` on the grounds
+that *"a target that drifts that much as data arrives is not a constant being measured more
+precisely"* - that was an argument then and it is a demonstration now.
+
+**The streak argument has reversed, which is the other half of it.** On 9, 10, 11 and 14 Dec
+every daily median read above both 0.1591 and the generator's 0.1569, four sessions running
+past the "three dates" trigger the 6 Dec section set, and the 14 Dec entry put the change to
+the owner as a decision. Two sessions have now read about **14% under** 0.1569. A rule that
+followed the trailing streak would have moved the number up a week ago and want to move it
+down today, and the correct number would have been 0.1569 throughout.
+
+Daily medians span **32%** across twelve sessions; ticker medians span **5.1%** across the
+four names. `u/ATR` is a property of the day - the sixth time this file has measured it.
+
+Trigger gaps today are SPY 1.89 u, TSLA 1.81, NVDA 1.97, QQQ 2.23, against the 55-ladder
+distribution of 0.78 to 3.96 with a median of 1.98. All four ordinary; measured anyway,
+because the rule bans flagging the merely unusual and the way to obey it is to measure.
+
+### The anchor, fourth day - and the between-day shape is not monotone after all
+
+Scored against what `tools/gen_pm.py` anchored on this morning:
+
+| | pm width | range-mid | 09:15 spot |
+|---|---|---|---|
+| NVDA | 0.19 ATR | **0.009 u** | 0.625 u |
+| TSLA | 0.21 | **0.019** | 0.155 |
+| SPY | 0.22 | **0.028** | 0.206 |
+| QQQ | 0.57 | 1.159 | 0.755 |
+| **median** | | **0.024** | **0.416** |
+
+Closer on 3 of 4 and it wins the median by a factor of **17**, which is the range midpoint's
+second-best day on record after 14 Dec's 0.020. Within the day the width ordering is
+**perfect** - the three narrow ladders rank exactly by width and the one wide one is an order
+of magnitude worse - but Spearman +1.00 on n = 4 is one swap from meaningless and is recorded
+only to be counted.
+
+Between days now has four points, and **adding today breaks the monotone run the 15 Dec entry
+recorded**:
+
+| | ladders | median pm width | median range-mid error |
+|---|---|---|---|
+| **Wed 16 Dec** | 4 | **0.218 ATR** | **0.024 u** |
+| Mon 14 Dec | 6 | 0.295 | 0.020 |
+| Tue 15 Dec | 4 | 0.40 | 0.294 |
+| Fri 11 Dec | 8 | 0.57 | 0.680 |
+
+Today is the narrowest morning of the four and lands *above* 14 Dec, which is 35% wider. So
+the between-day shape is **"narrow days are accurate, wide days are not"**, a step rather than
+a smooth function of width - and the two narrow days are tied inside their own noise. That is
+worth having before anyone writes the conditional rule, because a smooth relationship would
+invite fitting a coefficient and a step only needs a threshold.
+
+Still nothing in the generator. The rule has a free parameter in it, the proper test is the
+one 11 Dec named and nobody has run - all 32 ladders on record, where width varies across
+dates as well as names - and this file records two cases of a number chosen on one sample
+reversing on the next.
+
+### The seventh collision, and the first where the two computed sets were NOT identical
+
+The scheduled task published at 09:22:13 ET, two minutes before this session tried to, and
+the publish was refused with its version handed back. Same shape as the six before it: **its
+A+ block was still Tuesday's**, because it fires at 09:20 and the message publishes at 09:15.
+The merge kept today's block over the stale one, per the race rule in its own prompt.
+
+**What is new is that its five computed ladders no longer match this session's exactly.** On
+14 and 15 Dec all forty prices agreed to the cent. Today **34 of 40 agree and six differ by
+exactly 0.01**:
+
+| | rung | this session | the cron's, carried |
+|---|---|---|---|
+| AMD | up T3 (3.95 u) | 465.50 | **465.49** |
+| AMD | dn T1 (1.51 u) | 421.92 | **421.93** |
+| AMD | dn T3 (5.69 u) | 398.54 | **398.55** |
+| GOOGL | dn T2 (2.51 u) | 258.06 | **258.07** |
+| GOOGL | dn T3 (5.69 u) | 253.03 | **253.04** |
+| MSFT | dn T3 (5.69 u) | 407.46 | **407.47** |
+
+**It is ATR's last decimals, not the anchor and not the constant, and the arithmetic says
+so.** All ten triggers agree to the cent on all five ladders - a trigger sits `1.165 u` from
+the anchor, so a different anchor or a different `u/ATR` would move it first. Every one of
+the six differences instead moves in the direction a marginally smaller `u` moves it, and
+three of the six sit on the 5.69 u rung, the one that magnifies `u` most. ATR is the only
+input that can change between two fetches four minutes apart, and it demonstrably did: the
+corpus measurement run twice this morning returned a daily median of 0.13481 once and
+0.13485 the next time, from the same code on the same ladders.
+
+So the thing the forty-price match was evidence *for* - that the 11 Dec prompt fix reached
+the unattended job - is untouched. **Do not read a one-cent spread as the constants drifting
+apart again**; read a trigger that has moved, or a `u` that differs by a percent rather than
+a hundredth of one.
+
+The cron's five were carried verbatim, as on 9, 14 and 15 Dec: they were in the box first,
+both sets are built the way the owner last asked for, and recomputing a ladder already in the
+box is not a merge's business. This session's own five are archived beside them in
+`docs/levels_dec16_pre_aplus_archive.txt` so the pair can be compared later.
+
+### AAPL is the second ladder price has completely left behind, and MU the third
+
+| | pasted range | price 09:22 | clear of it | its own u |
+|---|---|---|---|---|
+| **AAPL** | 333.24 - 346.12 | 327.66 | **-5.58 = -5.26 u** | 1.06 |
+| **MU** | 607.43 - 760.01 | 790.00 | **+29.99 = +2.77 u** | 10.82 |
+
+AAPL's is **worse than META's 4.9 u on 14 Dec**, which is the case this file wrote the rule
+up against, and it carries the same second-order cost: a pasted ladder suppresses the
+computed one, so AAPL draws seven levels all above price and **no gray fallback fills in near
+it**, where a ticker with nothing pasted would get one. Yesterday it was "a whisker outside",
+at 332.00 against a lowest rung of 333.24; a 4.99 fall overnight turned a boundary into a
+gap. MU is the same shape the other way and milder, and was also a whisker outside yesterday.
+
+Both stay, both are said. The hard rule is explicit that a stale line is named and not
+removed, and the fix is a fresh read off the chart rather than a code change - a computed
+ladder would be a worse answer than a stale real one for every ticker where price has not run
+away, and no rule can tell those apart without looking. META, AMZN and PLTR all sit inside
+their sets this morning.

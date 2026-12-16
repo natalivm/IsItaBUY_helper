@@ -1,0 +1,117 @@
+Archived Wed 16 Dec 2026, 09:2x ET, before entering the A+ Scalp Setups message for
+Wed 16 Dec and regenerating the five computed ladders.
+
+=== A+ block as it stood (Tue 15 Dec) ===
+
+A+ Scalp Setups - Tues Dec 15
+
+SPY
+❌ Rejection 706.69 🔻 704.37, 702.35, 699.26
+🔻 Breakdown 700.02 🔻 698.19, 696.45, 687.49
+🔼 Breakout 704.37 🔼 706.69, 708.43, 712.39
+🔄 Bounce 701.80 🔼 705.00, 707.03, 710.18
+Bias (before 10:00) Lean Bearish — watch for bounce first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+TSLA
+❌ Rejection 380.38 🔻 373.71, 370.38, 365.51
+🔻 Breakdown 364.14 🔻 361.67, 358.81, 352.96 ⚠️ counter-trend
+🔼 Breakout 373.71 🔼 378.39, 381.24, 384.10
+🔄 Bounce 362.41 🔼 368.00, 371.34, 375.76
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Bullish — watch for dips to be likely bought
+
+NVDA
+❌ Rejection 126.48 🔻 125.03, 123.56, 121.52
+🔻 Breakdown 123.07 🔻 120.60, 119.33, 116.74
+🔼 Breakout 125.03 🔼 126.48, 127.75, 130.85
+🔄 Bounce 123.55 🔼 125.99, 127.47, 130.85
+Bias (before 10:00) Lean Bearish — watch for bounce first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+QQQ
+❌ Rejection 644.23 🔻 640.38, 637.58, 634.38
+🔻 Breakdown 635.23 🔻 631.68, 629.27, 623.87
+🔼 Breakout 640.38 🔼 644.23, 646.64, 653.72
+🔄 Bounce 634.38 🔼 638.05, 640.86, 645.22
+Bias (before 10:00) Neutral — watch for bounce first
+(after 10:00) Lean Bearish — watch for rips to be likely sold
+
+(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Tue 15 Dec, and
+ they replace Monday's, archived in docs/levels_dec15_pre_aplus_archive.txt. Entered exactly
+ as published. At 09:21 ET SPY 702.38, NVDA 123.99 and QQQ 638.05 each sat between their two
+ triggers, a little past halfway across the gap; TSLA at 374.13 had just cleared its upper
+ one, by 0.42 = 0.15 u. Each ladder gives the same u on both sides - SPY 1.74, NVDA 1.27 and
+ QQQ 2.41 to the cent, TSLA 2.85 against 2.86 for a 0.35% split - so T2 = T1 + 1u holds on
+ all four.
+ u/ATR14 reads a median 0.1348 over today's eight readings, the LOWEST daily median of the
+ eleven dates on record, where the other ten run 0.1493 to 0.1784. No one ladder is carrying
+ it: NVDA 0.1296, SPY 0.1331, QQQ 0.1362, TSLA 0.1494. That is 14% under the generator's
+ 0.1569, where the last four sessions all read above it and the 14 Dec note had put moving
+ autoUnit to the owner as a decision. Adding today takes the whole-corpus median from 0.1646
+ to 0.1602 over 88 readings - down 2.7% from one date, after one date took it up 3.5% a week
+ ago. The number to chase keeps moving; the generator's does not, and today is the argument
+ for that.)
+
+=== computed ladders as they stood (Tue 15 Dec) ===
+
+(Five computed, Tue 15 Dec, from tools/gen_pm.py. Anchored on the pre-market RANGE MIDPOINT
+ over every 5m bar before 09:15 ET, with no offset, so the anchor is the ladder centre.
+ u = 0.1569 x ATR14 as of the Mon 14 Dec close; the two triggers 2.33 u apart; rungs 1.14
+ and 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws gray with
+ the uncertainty band and the dashboard reads computed. These five are the only tickers on
+ the board with nothing pasted for them - every other name below carries levels the owner
+ gave, and a computed ladder never fills in behind those.
+ They replace yesterday's five, archived with the rest in
+ docs/levels_dec15_pre_aplus_archive.txt.
+ The scheduled pre-market refresh published its own five at 09:22 ET and all forty prices
+ match these to the cent, for the second session running. Its A+ block was still Monday's,
+ because it fires at 09:20 and the message publishes at 09:15, so this merge keeps today's
+ block over its older one.)
+~AMD: 419.35, 425.91, 431.66, 442.07 | 405.95, 397.27, 391.52, 373.23
+~AVGO: 357.71, 361.14, 364.15, 369.59 | 350.69, 346.15, 343.14, 333.57
+~GOOGL: 270.11, 271.94, 273.54, 276.45 | 266.36, 263.94, 262.33, 257.23
+~MSFT: 435.07, 437.91, 440.40, 444.91 | 429.26, 425.50, 423.01, 415.08
+~NFLX: 59.83, 60.21, 60.55, 61.15 | 59.06, 58.55, 58.22, 57.16
+
+=== WHAT WAS NOT REMOVED ===
+Every other line in the box is untouched: published META and AAPL (read 14 Dec),
+AMZN and PLTR (11 Dec), MU (6 Dec), and the +AMD / +GOOGL partials (4 Dec).
+No intraday trade plan was in the box, so the retirement rule had nothing to drop.
+No ^ swing lines are in the box - the ^TSLA set was retired on 15 Dec and is in
+docs/swing_tsla_retired_dec15.txt.
+
+
+=== this session's own run of tools/gen_pm.py for Wed 16 Dec ===
+
+Superseded by the scheduled refresh's five, which were in the box first and were
+carried verbatim. 34 of the 40 prices are identical; the six below differ by 0.01.
+Kept so the pair can be compared later.
+
+(Five computed, Wed 16 Dec, from tools/gen_pm.py. Anchored on the pre-market RANGE MIDPOINT
+ over every 5m bar before 09:15 ET, with no offset, so the anchor is the ladder centre.
+ u = 0.1569 x ATR14 as of the Tue 15 Dec close; the two triggers 2.33 u apart; rungs 1.14
+ and 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws gray with
+ the uncertainty band and the dashboard reads computed. These five are the only tickers on
+ the board with nothing pasted for them - every other name below carries levels the owner
+ gave, and a computed ladder never fills in behind those.
+ They replace yesterday's five, archived with the rest in
+ docs/levels_dec16_pre_aplus_archive.txt.
+ AMD is the one to read twice. It gapped 5.1% overnight, so its ladder is centred 21.09
+ above yesterday's close, and its pre-market range ran 23.97 points = 0.67 ATR against
+ 0.09 to 0.26 for the other four. A wide pre-market range is where the midpoint anchor has
+ been worst on every day it has been scored, so treat AMD's centre as the loosest of these
+ five.)
+~AMD: 443.40, 449.78, 455.37, 465.50 | 430.37, 421.92, 416.33, 398.54
+~AVGO: 362.70, 366.03, 368.95, 374.23 | 355.90, 351.49, 348.57, 339.29
+~GOOGL: 265.72, 267.53, 269.11, 271.97 | 262.04, 259.65, 258.06, 253.03
+~MSFT: 427.36, 430.19, 432.67, 437.16 | 421.58, 417.83, 415.35, 407.46
+~NFLX: 58.96, 59.33, 59.66, 60.25 | 58.19, 57.70, 57.37, 56.33
+
+the six that differ (mine -> the cron's, carried):
+  AMD   up T3  465.50 -> 465.49
+  AMD   dn T1  421.92 -> 421.93
+  AMD   dn T3  398.54 -> 398.55
+  GOOGL dn T2  258.06 -> 258.07
+  GOOGL dn T3  253.03 -> 253.04
+  MSFT  dn T3  407.46 -> 407.47
