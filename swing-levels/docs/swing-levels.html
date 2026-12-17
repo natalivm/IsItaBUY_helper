@@ -555,7 +555,7 @@ fibZig(float rev, float unit, bool on) =&gt;
 <span class="c">// cents apart, where the regular-hours chart&#x27;s runs 363.21 to 381.11). The candles, trendlines, VWAP</span>
 <span class="c">// and profile still read every bar.</span>
 bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended
-bool  fibOn      = not fibRthOnly or session.ismarket
+bool  fibBarOn   = not fibRthOnly or session.ismarket
 var float rthA   = na
 var float rthSum = 0.0
 var int   rthN   = 0
@@ -572,8 +572,8 @@ if fibRthOnly and session.ismarket
 float fibAtr  = fibRthOnly ? rthA : atrv
 bool  fibFast = isFast and chunky and fastFib
 float fibUnit = fibFast ? dA1 : fibAtr
-[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibOn)
-[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibOn)
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibBarOn)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibBarOn)
 
 fibRatio(float r) =&gt;
     str.tostring(r, &quot;#.###&quot;)
@@ -2232,7 +2232,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2337 lines</span><span>174.6 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2338 lines</span><span>174.8 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -4386,7 +4386,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, and 85,520 with the swings read off the regular session on an extended-hours chart. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, and 85,529 once its switch was renamed from `fibOn`, a name already taken. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4556,8 +4556,9 @@ to the TradingView editor: unknown escapes, continuation lines indented on the 4
 brackets, a non-const `table.new` position, a `table.cell` past the row count, a Pine keyword
 used as a name (`int by = na` was refused with CE10150), and `for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
 walks out through the enclosing scopes, since the guard is usually at the top of the function
-rather than on the line above. `preflight-pine.py` finds undefined names and names used before
-they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
+rather than on the line above. `preflight-pine.py` finds undefined names, names used before
+they are defined, and a name declared twice at the top level (17 Dec: a new `bool fibOn` met the
+dashboard&#x27;s `int fibOn` and TradingView refused it, CE10095, with nothing here saying so). Neither is a compiler, and there is none here: TradingView is the real test.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
 symbol resolves to when run on its own (imported, it fetches nothing); `tools/swing-render.py` draws it as an SVG so the lines can be checked against
@@ -4573,7 +4574,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit b5fc873a, 17 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 12c453af, 17 Dec 2026.</footer>
 </div>
 <script>
 {
