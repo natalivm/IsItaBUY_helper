@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2109 lines</span><span>147.1 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2133 lines</span><span>148.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -154,6 +154,7 @@ fibMajRev = input.float(5.0, &quot;Major swing: a turn of at least × ATR&quot;,
 fibConf   = input.float(0.10, &quot;Confluence: two levels within × ATR&quot;, minval = 0, step = 0.05, group = GRP_FB)
 fibNear   = input.int(3, &quot;Levels either side of price&quot;, minval = 1, maxval = 13, group = GRP_FB)
 fibRecent = input.int(10, &quot;Lost within this many bars is a breakdown&quot;, minval = 1, maxval = 100, group = GRP_FB)
+fibRth    = input.bool(true, &quot;With extended hours, swings from regular hours&quot;, group = GRP_FB, tooltip = &quot;Pre- and post-market bars are skipped, so the ladders are the regular-hours chart&#x27;s.&quot;)
 
 const string P_AUTO = &quot;Auto, by chart timeframe&quot;
 const string P_D    = &quot;Day&quot;
@@ -489,7 +490,7 @@ var array&lt;float&gt; FIB_R = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 
 <span class="c">// Called once per bar at the top level, like ta.pivothigh, because its state lives in var. Returns the</span>
 <span class="c">// ladder: the last confirmed swing low and the high after it, which while that leg is still rising is</span>
 <span class="c">// the highest high so far, each with its bar and time. unit is the ATR a turn is counted in.</span>
-fibZig(float rev, float unit) =&gt;
+fibZig(float rev, float unit, bool on) =&gt;
     var int   zD    = 0
     var float zExt  = na
     var int   zExtB = na
@@ -500,7 +501,7 @@ fibZig(float rev, float unit) =&gt;
     var float zHi   = na
     var int   zHiB  = na
     var int   zHiT  = na
-    if barstate.isconfirmed and not na(unit)
+    if barstate.isconfirmed and not na(unit) and on
         float zR = rev * unit
         if zD == 0
             zD    := 1
@@ -546,10 +547,33 @@ fibZig(float rev, float unit) =&gt;
 <span class="c">// a day&#x27;s range, with rungs $2 to $4 apart. With QQQ in fastSyms it runs from 606.23 on 20 Nov to</span>
 <span class="c">// 675.47 on 3 Dec and puts its 0.382 and 0.5 at 649.02 and 640.85, the two fibs the video of 10 Dec</span>
 <span class="c">// named, to the cent. Every other chart counts them in its own ATR, as before.</span>
+<span class="c">//</span>
+<span class="c">// On a chart showing extended hours the swings are read off the regular session&#x27;s bars alone, and a</span>
+<span class="c">// turn is counted in their own ATR, kept here bar by bar as ta.atr(14) keeps it, so the ladders are</span>
+<span class="c">// the ones the regular-hours chart draws (17 Dec, on request: the quiet pre- and post-market bars</span>
+<span class="c">// made swings of their own, and TSLA&#x27;s 5m ladder at 12:10 ET ran 374.87 to 378.58, its rungs 40 to 60</span>
+<span class="c">// cents apart, where the regular-hours chart&#x27;s runs 363.21 to 381.11). The candles, trendlines, VWAP</span>
+<span class="c">// and profile still read every bar.</span>
+bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended
+bool  fibOn      = not fibRthOnly or session.ismarket
+var float rthA   = na
+var float rthSum = 0.0
+var int   rthN   = 0
+var float rthC1  = na
+if fibRthOnly and session.ismarket
+    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))
+    rthN += 1
+    if rthN &lt;= 14
+        rthSum += rtr
+        rthA := rthN == 14 ? rthSum / 14 : na
+    else
+        rthA := (rthA * 13 + rtr) / 14
+    rthC1 := close
+float fibAtr  = fibRthOnly ? rthA : atrv
 bool  fibFast = isFast and chunky and fastFib
-float fibUnit = fibFast ? dA1 : atrv
-[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit)
-[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit)
+float fibUnit = fibFast ? dA1 : fibAtr
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibOn)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibOn)
 
 fibRatio(float r) =&gt;
     str.tostring(r, &quot;#.###&quot;)
@@ -1847,7 +1871,7 @@ if barstate.islast
 
 <span class="c">    // ── Fibonacci: two ladders from this chart&#x27;s swings, the nearest levels either side ──</span>
 <span class="c">    // Confluence is counted in the unit the swings were: the day&#x27;s ATR with larger chunks.</span>
-    float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : atrv)
+    float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : fibAtr)
     fibTxt   := &quot;&quot;
     fibTip   := &quot;&quot;
     fibDrawn := 0
@@ -2208,7 +2232,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2325 lines</span><span>173.3 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2337 lines</span><span>174.6 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2236,6 +2260,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo&#x27;s TSLA daily bars, 1 to 15 Dec: the fib fixture&#x27;s to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block&#x27;s calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
 | `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fixtures/ext_bars_dec17.json` | TSLA&#x27;s 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo&#x27;s bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO&#x27;s 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
@@ -2387,6 +2412,17 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   day&#x27;s (17 Dec).** The turns and the confluence are counted in the daily ATR as of the day before,
   so the ladders are the daily chart&#x27;s. Every other ticker counts them in its own ATR, as it always
   did. See Fast charts below.
+- **With extended hours on the chart, the swings come from the regular session (17 Dec, on
+  request).** `With extended hours, swings from regular hours`, on by default, skips the pre- and
+  post-market bars when the swings are read, and counts a turn in `ta.atr(14)` kept on the regular
+  bars alone. The ladders are then the ones the regular-hours chart draws, to the bar, while the
+  candles, trendlines, VWAP and profile still read every bar. The quiet bars outside the session had
+  made swings of their own: TSLA&#x27;s 5m at 12:10 ET ran 374.87 to 378.58, a swing inside the morning
+  with its levels 40 to 60 cents apart, and four of the six drawn landed within 0.10 daily ATR of
+  the pasted 376.79 and were named on it. Read off the regular bars it runs 363.21, the last bar of
+  16 Dec, to 381.11 at 10:00, as the regular-hours chart&#x27;s does, and only the 0.236 at 376.89 lands on
+  376.79. The swing-anchored VWAPs start from these swings too. `tools/fast-check.py` replays it on
+  `tools/fixtures/ext_bars_dec17.json`. A daily chart has no extended hours, so it reads as before.
 - **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
   `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
   the pasted line&#x27;s label gets `· Fib major 0.618` added. AVGO&#x27;s 355 trigger with the 353.22 fib a
@@ -4350,7 +4386,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, and 84,901 with a folded fib&#x27;s explanation said once. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, and 85,520 with the swings read off the regular session on an extended-hours chart. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4537,7 +4573,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 464dfd55, 17 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit b5fc873a, 17 Dec 2026.</footer>
 </div>
 <script>
 {
