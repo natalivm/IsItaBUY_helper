@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2133 lines</span><span>147.8 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2284 lines</span><span>156.8 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -107,6 +107,7 @@ const string GRP_SW = &quot;Swing structure&quot;
 const string GRP_LV = &quot;Horizontal levels&quot;
 const string GRP_TL = &quot;Trendlines&quot;
 const string GRP_FB = &quot;Fibonacci&quot;
+const string GRP_MP = &quot;Swing map&quot;
 const string GRP_VP = &quot;VWAP and volume profile&quot;
 const string GRP_FT = &quot;Fast charts&quot;
 const string GRP_PL = &quot;Pasted swing plan&quot;
@@ -155,6 +156,10 @@ fibConf   = input.float(0.10, &quot;Confluence: two levels within × ATR&quot;, 
 fibNear   = input.int(3, &quot;Levels either side of price&quot;, minval = 1, maxval = 13, group = GRP_FB)
 fibRecent = input.int(10, &quot;Lost within this many bars is a breakdown&quot;, minval = 1, maxval = 100, group = GRP_FB)
 fibRth    = input.bool(true, &quot;With extended hours, swings from regular hours&quot;, group = GRP_FB, tooltip = &quot;Pre- and post-market bars are skipped, so the ladders are the regular-hours chart&#x27;s.&quot;)
+
+showMap = input.bool(true, &quot;Draw the swing map&quot;, group = GRP_MP, tooltip = &quot;Charts of 1D and under.&quot;)
+mapRev  = input.float(1.5, &quot;A swing: a turn of at least × daily ATR&quot;, minval = 0.5, step = 0.25, group = GRP_MP)
+mapBand = input.float(0.15, &quot;Decision zone, × daily ATR either side&quot;, minval = 0, step = 0.05, group = GRP_MP)
 
 const string P_AUTO = &quot;Auto, by chart timeframe&quot;
 const string P_D    = &quot;Day&quot;
@@ -586,6 +591,68 @@ var string fibTip = &quot;&quot;
 var int    fibDrawn = 0
 var int    fibOn    = 0     // Fibonacci levels named on a pasted line instead of drawn
 
+<span class="c">// ── The swing map ──</span>
+<span class="c">// The decision points of a swing map, worked out by the script instead of typed in (17 Dec, asked</span>
+<span class="c">// for after the user&#x27;s Friday maps of QQQ, SNDK and NVDA). It reads the latest daily swing in</span>
+<span class="c">// either direction: a high is a swing high once price has come down mapRev daily ATR from it, a low</span>
+<span class="c">// a swing low once it has gone that far up, as fibZig does, but the leg is the one still running,</span>
+<span class="c">// up or down, from the last confirmed swing to the extreme since. Its fibs are measured from that</span>
+<span class="c">// extreme: 0% at it, 100% at the swing it started from. The fib nearest price is the decision, a</span>
+<span class="c">// zone mapBand daily ATR either side of it. Holding above the zone, the next two fibs up are the</span>
+<span class="c">// targets; a close below it, the next two down. A turn of 1.5 daily ATR gives the legs all three</span>
+<span class="c">// of the user&#x27;s maps were drawn on (QQQ 675.47 on 3 Dec to 626.34 on 15 Dec, NVDA 159.98 on 1 Dec</span>
+<span class="c">// to 118.25 on 16 Dec, SNDK 106.48 on 4 Dec to 82.11 on 15 Dec), and at the prices the maps were</span>
+<span class="c">// drawn at it puts the decision at 664.96, 134.19 and 97.17, inside the zones the user drew.</span>
+<span class="c">// fibRev&#x27;s 3 finds none of the three. Ported in tools/fib-check.py.</span>
+<span class="c">// Price that has not given back the first rung, 23.6%, of the swing still running is pushing it on,</span>
+<span class="c">// so the map reads the swing before it, the one price is taking back, while price is inside it. On</span>
+<span class="c">// 17 Dec the bounce off those three lows became a swing of its own, and at the close each map reads</span>
+<span class="c">// the leg it was drawn on still: QQQ 664.96, SNDK 97.17, NVDA 139.12.</span>
+<span class="c">// Read on the daily bars and taken as of the day before, like dA1, so a day still trading cannot</span>
+<span class="c">// move it and then take it back. The 1D chart reads it the same way.</span>
+mapZig(float rev) =&gt;
+    float a = ta.atr(14)
+    var int   d  = 0
+    var float e  = na
+    var int   eT = na
+    var float s  = na
+    var int   sT = na
+    var float p  = na
+    var int   pT = na
+    if not na(a)
+        if d == 0
+            d  := 1
+            e  := high
+            eT := time
+        else if d == 1 ? high &gt; e : low &lt; e
+            e  := d == 1 ? high : low
+            eT := time
+        else if (d == 1 ? e - low : high - e) &gt;= rev * a
+            p  := s
+            pT := sT
+            s  := e
+            sT := eT
+            d  := -d
+            e  := d == 1 ? high : low
+            eT := time
+    [p, pT, s, sT, e, eT]
+mapPack(float rev) =&gt;
+    [zp, zpT, zs, zsT, ze, zeT] = mapZig(rev)
+    [zp[1], zpT[1], zs[1], zsT[1], ze[1], zeT[1]]
+[mpP, mpPT, mpS, mpST, mpE, mpET] = request.security(syminfo.tickerid, &quot;1D&quot;, mapPack(mapRev), lookahead = barmerge.lookahead_on)
+
+<span class="c">// The ladder, by its distance from the extreme in parts of the swing. Past 0% is the swing running</span>
+<span class="c">// on, an extension; past 100% is price back beyond where the swing began.</span>
+var array&lt;float&gt; MAP_R = array.from(-0.618, -0.272, 0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1.272, 1.618)
+mapName(float r) =&gt;
+    (r &lt; 0 ? &quot;ext &quot; : &quot;&quot;) + str.tostring((r &lt; 0 ? 1 - r : r) * 100, &quot;#.#&quot;) + &quot;%&quot;
+
+var string mapTxt   = &quot;&quot;
+var string mapTip   = &quot;&quot;
+var int    mapSide  = 0     // 1 above the decision zone, -1 below it, 0 in it
+var int    mapDrawn = 0
+var int    mapOnN   = 0     // swing-map levels named on a line already drawn
+
 <span class="c">// ───────────── VWAP and volume profile ─────────────</span>
 <span class="c">// Ported in tools/vp-check.py, which holds the profile to its own definition: every share lands in</span>
 <span class="c">// a row, the POC is the fullest row, and the value area holds at least its share of the volume.</span>
@@ -597,6 +664,7 @@ string vpPrev = vpTf == &quot;1D&quot; ? &quot;PD&quot; : vpTf == &quot;1W&quot;
 <span class="c">// What the short names stand for, read on hover (12 Dec, on request).</span>
 const string FIB_SAYS = &quot;Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high. major is the larger swing, recent the latest.&quot;
 const string VP_SAYS  = &quot;VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year.&quot;
+const string MAP_SAYS = &quot;Map: the latest daily swing either way. Its fib nearest price is the decision. Holding above it the next two fibs up are the targets, a close below it the next two down.&quot;
 const string ATR_SAYS = &quot;ATR: average true range, the size of a typical bar on this chart.&quot;
 
 <span class="c">// k: 0 VAH, 1 POC, 2 VAL. prev: the finished period&#x27;s.</span>
@@ -1869,6 +1937,10 @@ if barstate.islast
             pkQ.push(qPx.size() - 1)
             lvDrawn += 1
 
+<span class="c">    // The Fibonacci lines drawn, each with its label, so a swing-map level on one is named there.</span>
+    array&lt;float&gt; fbPx = array.new&lt;float&gt;()
+    array&lt;int&gt;   fbQ  = array.new&lt;int&gt;()
+
 <span class="c">    // ── Fibonacci: two ladders from this chart&#x27;s swings, the nearest levels either side ──</span>
 <span class="c">    // Confluence is counted in the unit the swings were: the day&#x27;s ATR with larger chunks.</span>
     float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : fibAtr)
@@ -1967,10 +2039,78 @@ if barstate.islast
                         addTag(p, &quot;  Fib &quot; + fNm.get(j) + (mkS == &quot;&quot; ? &quot;&quot; : &quot;  &quot; + mkS), c)
                         setTip(&quot;Fib &quot; + fNm.get(j) + &quot;  &quot; + mark + &quot;\n&quot; + FIB_SAYS)
                         fibDrawn += 1
+                        fbPx.push(p)
+                        fbQ.push(qPx.size() - 1)
                         foldKeep(p)
         string aTxt = up.size() &gt; 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : &quot;—&quot;
         string bTxt = dn.size() &gt; 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : &quot;—&quot;
         fibTxt := not (mOk or rOk) ? &quot;no swing&quot; : lostK &gt; 0 ? &quot;▼ lost &quot; + aTxt + &quot; &quot; + str.tostring(lostK) + &quot;b · next &quot; + bTxt : bTxt + &quot; – &quot; + aTxt
+
+<span class="c">    // ── The swing map: the decision zone and two targets either side ──</span>
+<span class="c">    // A level within foldD of a pasted line, or of a Fibonacci line drawn, is named on that line&#x27;s</span>
+<span class="c">    // label, the decision anywhere in its zone. The rest draw dashed from where the swing began.</span>
+    mapTxt   := &quot;&quot;
+    mapTip   := &quot;&quot;
+    mapSide  := 0
+    mapDrawn := 0
+    mapOnN   := 0
+    if showMap and not dHigher and not na(mpS) and not na(dA1) and dA1 &gt; 0
+<span class="c">        // The swing read: the one still running, or the one before it where price has not given back</span>
+<span class="c">        // a rung of the running one and is inside the one before.</span>
+        bool  mPrev = not na(mpP) and (mpE - close) / (mpE - mpS) &lt; 0.236 and (close - mpP) * (close - mpS) &lt; 0
+        float mA   = mPrev ? mpP : mpS
+        int   mAT  = mPrev ? mpPT : mpST
+        float mB   = mPrev ? mpS : mpE
+        int   mBT  = mPrev ? mpST : mpET
+        float mRng = mA - mB
+        int   mSt  = mRng &gt; 0 ? 1 : -1      // which way up runs along the ladder
+        int   mK   = 0
+        for [i, r] in MAP_R
+            if math.abs(mB + r * mRng - close) &lt; math.abs(mB + MAP_R.get(mK) * mRng - close)
+                mK := i
+        float mDec = mB + MAP_R.get(mK) * mRng
+        float mBd  = mapBand * dA1
+        int   mX0  = bar_index
+        for i = 0 to math.min(bar_index, 4999)
+            if time[i] &lt; mAT
+                break
+            mX0 := bar_index - i
+<span class="c">        // ▲ 1st and 2nd, then ▼ 1st and 2nd; -1 past the end of the ladder.</span>
+        array&lt;int&gt;    mT  = array.new&lt;int&gt;()
+        array&lt;string&gt; mTx = array.new&lt;string&gt;()
+        for j = 0 to 3
+            int ix = mK + (j &lt; 2 ? mSt : -mSt) * (j % 2 + 1)
+            ix := ix &gt;= 0 and ix &lt; MAP_R.size() ? ix : -1
+            mT.push(ix)
+            mTx.push(ix &lt; 0 ? &quot;—&quot; : str.tostring(mB + MAP_R.get(ix) * mRng, format.mintick) + &quot; (&quot; + mapName(MAP_R.get(ix)) + &quot;)&quot;)
+        string mLeg  = (mSt &gt; 0 ? &quot;Down&quot; : &quot;Up&quot;) + &quot; swing &quot; + str.tostring(mA, format.mintick) + &quot; (&quot; + fibDate(mAT) + &quot;) → &quot; + str.tostring(mB, format.mintick) + &quot; (&quot; + fibDate(mBT) + &quot;), a turn of &quot; + str.tostring(mapRev) + &quot; daily ATR.&quot; + (mPrev ? &quot; Price is taking it back: the swing since, to &quot; + str.tostring(mpE, format.mintick) + &quot;, has not given back 23.6%.&quot; : &quot;&quot;)
+        string mPlan = &quot;Decision &quot; + str.tostring(mDec, format.mintick) + &quot;, the &quot; + mapName(MAP_R.get(mK)) + &quot;, zone &quot; + str.tostring(mDec - mBd, format.mintick) + &quot;–&quot; + str.tostring(mDec + mBd, format.mintick) + &quot;. Holding above → &quot; + mTx.get(0) + &quot;, then &quot; + mTx.get(1) + &quot;. A close below → &quot; + mTx.get(2) + &quot;, then &quot; + mTx.get(3) + &quot;.&quot;
+        string mSays = mLeg + &quot;\n&quot; + mPlan
+        mapTip  := mSays
+        mapSide := close &gt; mDec + mBd ? 1 : close &lt; mDec - mBd ? -1 : 0
+        mapTxt  := str.tostring(mDec, format.mintick) + &quot; ▲&quot; + (mT.get(0) &lt; 0 ? &quot;—&quot; : str.tostring(mB + MAP_R.get(mT.get(0)) * mRng, format.mintick)) + &quot; ▼&quot; + (mT.get(2) &lt; 0 ? &quot;—&quot; : str.tostring(mB + MAP_R.get(mT.get(2)) * mRng, format.mintick))
+        dBoxes.push(box.new(mX0, mDec + mBd, xr, mDec - mBd, border_color = NO_BG, bgcolor = color.new(trigCol, 88)))
+        for j = -1 to 3
+            int ix = j &lt; 0 ? mK : mT.get(j)
+            if ix &gt;= 0
+                float  p  = mB + MAP_R.get(ix) * mRng
+                string nm = &quot;Map &quot; + mapName(MAP_R.get(ix)) + (j &lt; 0 ? &quot; decision&quot; : (j &lt; 2 ? &quot; ▲&quot; : &quot; ▼&quot;) + (j % 2 == 0 ? &quot;1st&quot; : &quot;2nd&quot;))
+                color  c  = j &lt; 0 ? trigCol : levCol(p)
+                int    on = foldOn(p, pkPx, j &lt; 0 ? math.max(foldD, mBd) : foldD)
+                int    oq = on &gt;= 0 ? pkQ.get(on) : -1
+                if oq &lt; 0
+                    int onF = foldOn(p, fbPx, j &lt; 0 ? math.max(foldD, mBd) : foldD)
+                    oq := onF &gt;= 0 ? fbQ.get(onF) : -1
+                if oq &gt;= 0
+                    foldTag(oq, nm + &quot; &quot; + str.tostring(p, format.mintick), nm + &quot; &quot; + str.tostring(p, format.mintick))
+                    qTip.set(oq, str.replace_all(qTip.get(oq), &quot;\n&quot; + mSays, &quot;&quot;) + &quot;\n&quot; + mSays)
+                    mapOnN += 1
+                else
+                    addLine(mX0, p, xr, p, color.new(c, j &lt; 0 ? 0 : 30), j &lt; 0 ? 2 : 1, line.style_dashed)
+                    addTag(p, &quot;  &quot; + nm, c)
+                    setTip(nm + &quot;\n&quot; + mSays)
+                    mapDrawn += 1
+                    foldKeep(p)
 
 <span class="c">    // ── VWAP and the volume profile: this period&#x27;s levels, and the finished period&#x27;s dashed ──</span>
     vpTxt   := &quot;&quot;
@@ -2100,7 +2240,7 @@ dashPosition(string p) =&gt;
 
 <span class="c">// The dashboard answers one question: where are we, and what happens next either way. The three</span>
 <span class="c">// rows that matter intraday are the two nearest triggers and whichever one last fired.</span>
-var table dash = table.new(position.top_right, 2, 15, bgcolor = color.new(color.black, 25))
+var table dash = table.new(position.top_right, 2, 16, bgcolor = color.new(color.black, 25))
 
 <span class="c">// Values are trimmed to keep the table narrow and carry the full text in the cell tooltip, so</span>
 <span class="c">// nothing is lost -- a report&#x27;s bias line runs to a couple of sentences and would otherwise</span>
@@ -2121,6 +2261,12 @@ fibRow(table tb, int r) =&gt;
     color c = str.startswith(fibTxt, &quot;▼&quot;) ? bearCol : fibTxt == &quot;&quot; or fibTxt == &quot;no swing&quot; ? color.gray : color.silver
     tb.cell(0, r, &quot;fib&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = FIB_SAYS + (fibTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot; + fibTip))
     tb.cell(1, r, clip(fibTxt == &quot;&quot; ? &quot;off&quot; : fibTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = fibTip + (str.length(fibTxt) &gt; dashW ? &quot;\n&quot; + fibTxt : &quot;&quot;))
+
+<span class="c">// The map row: the decision and the first target either way, coloured by the side price is on.</span>
+mapRow(table tb, int r) =&gt;
+    color c = mapTxt == &quot;&quot; ? color.gray : mapSide &gt; 0 ? bullCol : mapSide &lt; 0 ? bearCol : trigCol
+    tb.cell(0, r, &quot;map&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = MAP_SAYS)
+    tb.cell(1, r, clip(mapTxt == &quot;&quot; ? (not showMap ? &quot;off&quot; : dHigher ? &quot;1D and under&quot; : &quot;no swing&quot;) : mapTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = mapTip)
 
 <span class="c">// The value row: which period, where the close sits against its value area and its VWAP, with the</span>
 <span class="c">// numbers of both periods on hover.</span>
@@ -2148,9 +2294,11 @@ if showDash and barstate.islast
 <span class="c">    // not-covered line, so what is on the chart is read off the board as it is on a covered one.</span>
     bool tlRows = not active and tlEvery and showTl
     bool fbRows = not active and showFib
+    bool mpRows = not active and showMap
     bool vpShown = not active and (showVwap or showVp or showSw)
-    int  vpR    = (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
-    int  infoR  = active ? 14 : vpR + (vpShown ? 1 : 0)
+    int  mpR    = (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
+    int  vpR    = mpR + (mpRows ? 1 : 0)
+    int  infoR  = active ? 15 : vpR + (vpShown ? 1 : 0)
     dash.cell(0, infoR, &quot;ⓘ&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == &quot;&quot; ? &quot;none&quot; : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
@@ -2168,6 +2316,8 @@ if showDash and barstate.islast
                 dTip(dash, r, ATR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
+        if mpRows
+            mapRow(dash, mpR)
         if vpShown
             vpRow(dash, vpR)
     else
@@ -2218,10 +2368,11 @@ if showDash and barstate.islast
         dRow(dash, 10, &quot;channel&quot;, cTxt, color.white)
         for r = 8 to 10
             dTip(dash, r, ATR_SAYS)
-        dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (fibDrawn &gt; 0 ? &quot; + &quot; + str.tostring(fibDrawn) + &quot; fib&quot; : &quot;&quot;) + (fibOn &gt; 0 ? &quot; · &quot; + str.tostring(fibOn) + &quot; fib on levels&quot; : &quot;&quot;) + (vpDrawn &gt; 0 ? &quot; + &quot; + str.tostring(vpDrawn) + &quot; value&quot; : &quot;&quot;) + (vpOn &gt; 0 ? &quot; · &quot; + str.tostring(vpOn) + &quot; value on levels&quot; : &quot;&quot;) + (swDrawn &gt; 0 ? &quot; + &quot; + str.tostring(swDrawn) + &quot; AVWAP&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
-        dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within &quot; + str.tostring(fastGap) + &quot; daily ATR, not drawn twice.&quot;)
+        dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (fibDrawn &gt; 0 ? &quot; + &quot; + str.tostring(fibDrawn) + &quot; fib&quot; : &quot;&quot;) + (fibOn &gt; 0 ? &quot; · &quot; + str.tostring(fibOn) + &quot; fib on levels&quot; : &quot;&quot;) + (mapDrawn &gt; 0 ? &quot; + &quot; + str.tostring(mapDrawn) + &quot; map&quot; : &quot;&quot;) + (mapOnN &gt; 0 ? &quot; · &quot; + str.tostring(mapOnN) + &quot; map on levels&quot; : &quot;&quot;) + (vpDrawn &gt; 0 ? &quot; + &quot; + str.tostring(vpDrawn) + &quot; value&quot; : &quot;&quot;) + (vpOn &gt; 0 ? &quot; · &quot; + str.tostring(vpOn) + &quot; value on levels&quot; : &quot;&quot;) + (swDrawn &gt; 0 ? &quot; + &quot; + str.tostring(swDrawn) + &quot; AVWAP&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
+        dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + swing-map lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within &quot; + str.tostring(fastGap) + &quot; daily ATR, not drawn twice.&quot;)
         fibRow(dash, 12)
-        vpRow(dash, 13)
+        mapRow(dash, 13)
+        vpRow(dash, 14)
 </code></pre>
   </article>
   <article class="card">
@@ -2232,7 +2383,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2392 lines</span><span>179.8 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2491 lines</span><span>188.4 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2250,12 +2401,13 @@ in source and is obviously wrong on a chart.
 
 | | |
 |---|---|
-| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the swing map, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/swing_plan.py` | the Pine&#x27;s reading of the plan, mirrored once: the two boxes, the parser, and what the daily closes do to the calls and the levels. The replay checks it and the morning brief runs it |
 | `tools/morning-brief.py` | the morning brief: what the last daily close did to the plan, on fresh candles from Yahoo. It only reads |
 | `tools/ledger-brief.py` | the same brief for the stocks outside the plan, read off the IsItaBUY ledger as committed on `main`. It only reads, and only through `git show` |
-| `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
+| `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`, and the swing map, checked against the user&#x27;s three Friday maps on `tools/fixtures/map_bars_dec17.json`; the replay runs it |
+| `tools/fixtures/map_bars_dec17.json` | Yahoo&#x27;s daily bars of QQQ, NVDA and SNDK from 17 Dec 2025 to the close of 17 Dec 2026, agreeing with `maps_daily_dec16.json` on every candle they share |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo&#x27;s daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls&#x27; own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo&#x27;s TSLA daily bars, 1 to 15 Dec: the fib fixture&#x27;s to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block&#x27;s calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
@@ -2520,6 +2672,102 @@ is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 J
 because SPY&#x27;s lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
 702.38 and 696.49 included. The layer is what the same rule finds on any chart.
 
+## The swing map — decision points worked out, 17 Dec
+
+Asked for on 17 Dec, after the user&#x27;s Friday maps of QQQ, SNDK and NVDA: &quot;can you figure out a fib
+retracement - decision points for other stocks like we did on QQQ&quot;, and then &quot;maybe some auto mode
+can do it ? so it&#x27;s not hand written&quot;. The script now works a map like those out for any ticker, on
+charts of 1D and under. It is a computed layer like the Fibonacci one: its tags start `Map`, its
+lines are dashed, its decision zone is a faint band, and it never touches the paste boxes.
+
+**The rule**, read off the three maps:
+
+1. The swing is the latest one on the daily chart, either way. A high is a swing high once price
+   has come down 1.5 daily ATR from it, a low a swing low once price has gone 1.5 up from it
+   (`A swing: a turn of at least × daily ATR`). The swing still running goes from the last of those
+   to the extreme since.
+2. Its fibs are measured from that extreme: 0% at it, 100% at the swing it started from, and past
+   the ends 127.2% and 161.8%, called `ext` on the side where the swing runs on.
+3. The fib nearest price is the **decision**, with a zone 0.15 daily ATR either side
+   (`Decision zone, × daily ATR either side`).
+4. Holding above the zone, the next two fibs up are the targets, `▲1st` and `▲2nd`; a close below
+   it, the next two down, `▼1st` and `▼2nd`.
+5. Where price has not given back the first rung, 23.6%, of the swing still running, it is pushing
+   that swing on, and the map reads the swing before it, the one price is taking back, as long as
+   price is inside it.
+
+The swings are read off the daily bars as of the day before, as the day&#x27;s ATR is, so a bar still
+trading cannot move them and take it back. A level within `fibConf` daily ATR of a pasted line, or of
+a Fibonacci line drawn, is named on that line&#x27;s label with its own price (`650  · Map 50% ▲2nd
+650.90`), the decision anywhere in its zone; the rest draw from where the swing began. The
+dashboard&#x27;s `map` row reads the decision and the first target either way, `664.96 ▲675.47 ▼656.70`,
+green with price above the zone, red below it and amber inside; the swing and the whole plan are on
+its hover.
+
+**Against the user&#x27;s three maps**, on the daily bars to 16 Dec at the prices each was drawn at
+(`tools/fib-check.py`):
+
+| map | swing | decision | the user&#x27;s zone | up | down |
+|---|---|---|---|---|---|
+| QQQ at 664.05 | 675.47 (3 Dec) → 626.34 (15 Dec) | 664.96, the 78.6% | 664–666 | 675.47, 688.83 | 656.70, 650.90 |
+| SNDK at 97.69 | 106.48 (4 Dec) → 82.11 (15 Dec) | 97.17, the 61.8% | 97–98.50 | 101.26, 106.48 | 94.30, 91.42 |
+| NVDA at 135.83 | 159.98 (1 Dec) → 118.25 (16 Dec) | 134.19, the 38.2% | 134–138 | 139.12, 144.04 | 128.10, 118.25 |
+
+Every decision is inside the zone the user drew. 8 of the 12 targets fall on one of the user&#x27;s,
+inside a zone named that way or within 0.1 daily ATR of a single price: NVDA&#x27;s and SNDK&#x27;s two up,
+QQQ&#x27;s 675.47 and 650.90, SNDK&#x27;s 91.42 and NVDA&#x27;s 128.10. The four that do not are QQQ&#x27;s 688.83 and
+656.70, SNDK&#x27;s 94.30, and NVDA&#x27;s 118.25, which the user&#x27;s map has as the level where the rebound
+base breaks rather than a target. The user also draws levels no fib makes, QQQ&#x27;s 670.95 and 659 and
+SNDK&#x27;s 87.20, so a map the user draws stays the call, and the computed one is named on its lines.
+
+**Why 1.5.** All three swings come out at every turn from 1.1 to 1.55 daily ATR and at none outside
+it: under 1.1 SNDK&#x27;s swing starts from its 14 Dec high, 94.48, and under 1.05 QQQ&#x27;s does too, from
+650.16, while from 1.6 NVDA&#x27;s 1 Dec high is no longer a swing and its leg runs from 171.50 on 23 Nov. The Fibonacci layer&#x27;s 3 finds none of the
+three. 1.5 was kept over the middle of that range because at 1.3, on Yahoo&#x27;s bars to 16 Dec, META&#x27;s
+swing is the one day&#x27;s drop from 692.65 on 14 Dec to 657.71 on 15 Dec, where at 1.5 it is the leg up
+from 558.68 on 20 Nov.
+
+**Why the swing before.** At the close of 17 Dec the bounce off each of the three lows had run 1.5
+daily ATR and become a swing up of its own. Read on it alone, each decision would sit at the day&#x27;s
+high, 667.68, 98.44 and 138.46, with nothing above it but extensions. None of the three closed a rung
+below that high (QQQ 0.7% given back, NVDA 3.4%, SNDK 11.6%), so each map reads the swing it was
+drawn on: QQQ 664.96 and SNDK 97.17 again, and NVDA 139.12, the 50% and its map&#x27;s first target,
+reached. Without step 5 the map would have jumped to the new swing the day it was confirmed.
+
+**What it reads for Fri 18 Dec**, at the close of Thu 17 Dec on Yahoo&#x27;s daily bars (only QQQ&#x27;s,
+SNDK&#x27;s and NVDA&#x27;s are in the fixture; VIX was not fetched):
+
+| ticker | close | swing | decision | up, 1st and 2nd | down, 1st and 2nd |
+|---|---|---|---|---|---|
+| TSLA | 376.03 | down 430.50 (3 Dec) → 343.60 (11 Dec) | 376.80 (38.2%) | 387.05 (50%), 397.30 (61.8%) | 364.11 (23.6%), 343.60 (0%) |
+| MSFT | 439.20 | down 477.83 (8 Dec) → 418.67 (16 Dec) | 441.27 (38.2%) | 448.25 (50%), 455.23 (61.8%) | 432.63 (23.6%), 418.67 (0%) |
+| META | 703.80 | up 558.68 (20 Nov) → 712.45 (17 Dec) | 712.45 (0%) | 754.28 (ext 127.2%), 807.48 (ext 161.8%) | 676.16 (23.6%), 653.71 (38.2%) |
+| MU | 859.81 | up 653.88 (7 Dec) → 863.67 (17 Dec) | 863.67 (0%) | 920.73 (ext 127.2%), 993.32 (ext 161.8%) | 814.16 (23.6%), 783.53 (38.2%) |
+| SPCX | 152.41 | up 126.88 (7 Dec) → 152.71 (17 Dec) | 152.71 (0%) | 159.74 (ext 127.2%), 168.67 (ext 161.8%) | 146.61 (23.6%), 142.84 (38.2%) |
+| GOOGL | 279.92 | down 301.68 (1 Dec) → 259.00 (16 Dec) | 280.34 (50%) | 285.38 (61.8%), 292.55 (78.6%) | 275.30 (38.2%), 269.07 (23.6%) |
+| AMZN | 259.43 | down 267.00 (2 Dec) → 245.56 (16 Dec) | 258.81 (61.8%) | 262.41 (78.6%), 267.00 (100%) | 256.28 (50%), 253.75 (38.2%) |
+| TSM | 357.11 | down 381.87 (3 Dec) → 317.30 (15 Dec) | 357.20 (61.8%) | 368.05 (78.6%), 381.87 (100%) | 349.59 (50%), 341.97 (38.2%) |
+| PLTR | 194.80 | up 173.11 (11 Dec) → 195.95 (17 Dec) | 195.95 (0%) | 202.16 (ext 127.2%), 210.07 (ext 161.8%) | 190.56 (23.6%), 187.23 (38.2%) |
+| INTC | 58.59 | down 63.92 (3 Dec) → 51.28 (15 Dec) | 59.09 (61.8%) | 61.22 (78.6%), 63.92 (100%) | 57.60 (50%), 56.11 (38.2%) |
+| AMD | 507.18 | up 402.69 (11 Dec) → 509.38 (17 Dec) | 509.38 (0%) | 538.40 (ext 127.2%), 575.31 (ext 161.8%) | 484.20 (23.6%), 468.62 (38.2%) |
+| AKAM | 112.42 | down 114.84 (9 Dec) → 105.44 (15 Dec) | 112.83 (78.6%) | 114.84 (100%), 117.40 (127.2%) | 111.25 (61.8%), 110.14 (50%) |
+| SPY | 719.05 | down 741.32 (2 Dec) → 687.76 (16 Dec) | 720.86 (61.8%) | 729.86 (78.6%), 741.32 (100%) | 714.54 (50%), 708.22 (38.2%) |
+| IWM | 264.86 | down 278.25 (4 Dec) → 255.45 (16 Dec) | 264.16 (38.2%) | 266.85 (50%), 269.54 (61.8%) | 260.83 (23.6%), 255.45 (0%) |
+| AVGO | 389.05 | up 300.75 (7 Dec) → 389.64 (17 Dec) | 389.64 (0%) | 413.82 (ext 127.2%), 444.57 (ext 161.8%) | 368.66 (23.6%), 355.68 (38.2%) |
+| QQQ | 667.39 | down 675.47 (3 Dec) → 626.34 (15 Dec) | 664.96 (78.6%) | 675.47 (100%), 688.83 (127.2%) | 656.70 (61.8%), 650.90 (50%) |
+| SNDK | 96.55 | down 106.48 (4 Dec) → 82.11 (15 Dec) | 97.17 (61.8%) | 101.26 (78.6%), 106.48 (100%) | 94.30 (50%), 91.42 (38.2%) |
+| NVDA | 137.77 | down 159.98 (1 Dec) → 118.25 (16 Dec) | 139.12 (50%) | 144.04 (61.8%), 151.05 (78.6%) | 134.19 (38.2%), 128.10 (23.6%) |
+
+TSLA&#x27;s decision, 376.80, sits a cent from the pasted 376.79. Six tickers closed at or near a new
+high of a swing that has passed the one before it (META, MU, SPCX, PLTR, AMD and AVGO), so their
+decision is that high and the targets above it are extensions, prices no chart has traded at. The
+map is one swing&#x27;s fibs and nothing else: it knows no volume, no earlier level and no news.
+
+On the 15 minute charts at the 16 Dec close it draws two lines on TSLA&#x27;s and two on QQQ&#x27;s and names
+its other levels on lines already there (`tools/fast-check.py`), so they show 22 and 18 lines in view
+where they showed 20 and 16. On MU&#x27;s 5 minute with the larger chunks the count stays at 5: the map&#x27;s
+770.36 is drawn where the previous day&#x27;s POC was, and the POC, 0.35 away, is named on it.
+
 ## VWAP and the volume profile — where the period&#x27;s volume traded
 
 Added 12 Dec at the user&#x27;s request, from a reference that asked for a VWAP with a single deviation
@@ -2715,9 +2963,9 @@ line rather than a fixed line onto them. The lines labelled within the last 150 
 
 | chart | a day&#x27;s ATR | 0.15 of it | lines before | lines with the larger chunks |
 |---|---|---|---|---|
-| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05, as drawn |
-| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers; not listed, so 20 |
-| QQQ 15m | 17.20 | 2.58 | 16 | 7; not listed, so 16 |
+| MU 5m | 61.58 | 9.24 | 15, from 748.10 to 811.11 | 5: 811.11, 797.08, 782.71, 770.36, 749.05, as drawn |
+| TSLA 15m | 18.49 | 2.77 | 22 | 9, five of them pasted lines and triggers; not listed, so 22 |
+| QQQ 15m | 17.20 | 2.58 | 18 | 8; not listed, so 18 |
 
 QQQ&#x27;s count before read 7 when this section was first written: the port then let the VWAP and the
 AVWAPs fold onto pasted lines without the larger chunks, which the script never did. It holds them
@@ -2726,7 +2974,8 @@ VWAP and four profile levels, all within 1.72 of it. That is the chunk the setti
 it off and the lines come back one by one. Since 17 Dec QQQ&#x27;s chart holds the user&#x27;s Friday map in
 place of the video&#x27;s block, 634 included, so the count is 16, and 7 were QQQ listed; the map&#x27;s 650
 and 640 then carry the recent 0.382 and 0.5, 649.02 and 640.85. The dashboard&#x27;s `drawn` row counts a folded level under
-`on levels` as before.
+`on levels` as before. The counts in the table take in the swing map of 17 Dec: before it they read
+13 and 5 for MU, 20 and 7 for TSLA, 16 and 7 for QQQ.
 
 ## Label collisions
 
@@ -3376,7 +3625,7 @@ time on their label and no box: there is no price to put one on.
 
 ## The dashboard
 
-Fifteen rows, answering where we are and what happens next either way.
+Sixteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
@@ -3390,8 +3639,9 @@ Fifteen rows, answering where we are and what happens next either way.
 | resistance / support | the trendline&#x27;s value now and its distance in ATR |
 | channel | width, in price and in ATR |
 | fib | the nearest Fibonacci levels either side, `▼ lost` when the one above was lost lately; the anchors on hover |
+| map | the swing map&#x27;s decision and its first target either way, coloured by the side of the decision zone price is on; the swing and the whole plan on hover |
 | value | the period, and where the close sits against its value area and its VWAP: `month · above value · above VWAP`. Every level of both periods on hover |
-| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the profile&#x27;s levels and the swing-anchored VWAPs counted after a `+` |
+| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the swing map&#x27;s, the profile&#x27;s levels and the swing-anchored VWAPs counted after a `+` |
 | ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell&#x27;s hover |
 
 ### Making it readable
@@ -4440,7 +4690,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user&#x27;s Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, and 84,758 once the older QQQ, NVDA and SNDK blocks were retired. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user&#x27;s Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, and 89,069 with the swing map. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4628,7 +4878,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 5228fb77, 17 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit b52f2086, 17 Dec 2026.</footer>
 </div>
 <script>
 {
