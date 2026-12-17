@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2092 lines</span><span>146.1 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2100 lines</span><span>146.6 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -97,6 +97,10 @@
 <span class="c">// How each part works, and why, is in the README beside this file. The notes on where each</span>
 <span class="c">// pasted block came from are in docs/plan_notes.txt.</span>
 indicator(&quot;Swing Levels&quot;, &quot;Swing&quot;, overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 250, max_bars_back = 500)
+<span class="c">// A drawing placed by bar reads the time of the bar it starts on. The previous day&#x27;s value area,</span>
+<span class="c">// begun 695 bars back, stopped the script on 17 Dec with 694 bars of time kept, so 5000 are kept,</span>
+<span class="c">// and no drawing starts further back than 4999 (addLine).</span>
+max_bars_back(time, 5000)
 
 <span class="c">// ───────────── Inputs ─────────────</span>
 const string GRP_SW = &quot;Swing structure&quot;
@@ -1319,8 +1323,12 @@ var int   lvDrawn = 0
 var int   lvTicks = 0     // minor list levels drawn as a tick, not counted as crowding
 var float chWidth = na
 
+<span class="c">// A line that would start more than 4999 bars back starts there instead, on itself, so a sloped</span>
+<span class="c">// line keeps its slope.</span>
 addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =&gt;
-    dLines.push(line.new(x1, y1, x2, y2, color = c, width = w, style = sty))
+    int   xa = math.max(x1, bar_index - 4999)
+    float ya = xa == x1 or x2 == x1 ? y1 : y1 + (y2 - y1) * (xa - x1) / (x2 - x1)
+    dLines.push(line.new(xa, ya, x2, y2, color = c, width = w, style = sty))
 
 <span class="c">// The colour of a pasted level, a trigger or a Fibonacci line at v. Under the close is the bear</span>
 <span class="c">// case, where a breakdown runs; at or above it is the bull case, what a bounce has to recapture.</span>
@@ -2191,7 +2199,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2309 lines</span><span>171.9 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2320 lines</span><span>172.8 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -4289,6 +4297,17 @@ several thousand times the cost. Each candidate&#x27;s validity scan is capped a
 also why `max_bars_back` is set to 500. Since 17 Dec there are up to 15 candidates a side and the
 line drawn, against 10, so a search costs about half as much again.
 
+**Drawings far back (17 Dec, reported from the chart).** &quot;Error on bar 20127: The requested
+historical offset (695) is beyond the historical buffer&#x27;s limit (694)&quot;, at `addLine` from `vpMark`:
+the previous day&#x27;s value area line, drawn from where that day began, 695 bars back. A drawing
+placed by bar reads the time of the bar it starts on, and the script kept less of it than that.
+`max_bars_back(time, 5000)` now keeps 5000 bars of it, and `addLine` starts any line further back
+than 4999 bars at 4999, on the line itself, so a sloped one keeps its slope. The value area&#x27;s
+histogram and the AVWAP curves already stopped there; the trendlines, the clusters and the
+Fibonacci lines start at a pivot or a swing and did not. The code that drew the value area lines
+from the period&#x27;s start is from 12 Dec; what set the limit at 694 bars on that chart cannot be seen
+from here.
+
 The volume profile gathers its small bars only from three periods and two weeks before the chart&#x27;s
 last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
 period in the chart&#x27;s history and threw each away a period later. The cut is always before the
@@ -4317,7 +4336,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, and 84,700 with the larger chunks kept to MU. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, and 84,809 once no drawing starts past the bars kept. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4504,7 +4523,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit d2219571, 17 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 5de4df22, 17 Dec 2026.</footer>
 </div>
 <script>
 {
