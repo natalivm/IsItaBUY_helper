@@ -16,6 +16,10 @@ MU sat every $2 to $3 when what is wanted is larger chunks. Three rules came of 
     first and are never merged with each other; then the Fibonacci levels, the POC, the value area's
     edges, the previous session's, the VWAP and the AVWAPs, in the order the Pine draws them.
 
+The same day the last two were taken back everywhere but MU: they hold only on the tickers in
+fastSyms, MU by default, and every other chart draws its levels as before. The trendline rules
+hold on every chart.
+
 The bars are Yahoo's, rounded to the cent, to the close of Wed 16 Dec (fixtures/fast_bars_dec16.json):
 MU at 5 minutes and TSLA and QQQ at 15, each from 24 Sep, their daily bars, and the 1-minute bars of 15
 and 16 Dec the day's volume profile is built from. The trendlines are replayed as a chart watched live
@@ -46,6 +50,7 @@ ET = dt.timezone(dt.timedelta(hours=-5))    # New York in December
 PIV, LOOK, TOL, TOUCH, CAP = 10, 5, 0.10, 0.30, 400     # pivLen, tlLook, tlTol, tlTouch, SCANCAP
 MAXD, MAXDD = 6.0, 1.5                                  # tlMaxD, tlMaxDd
 FAST_MIN, FAST_GAP = 60, 0.15                           # fastMin, fastGap
+FAST_SYMS = ('MU',)                                     # fastSyms
 WINDOW = 300
 
 
@@ -162,8 +167,10 @@ def ohlcv(b, ix):
 
 def lines(sym, iv, fast):
     """What the last-bar block labels on sym's iv chart at the 16 Dec close, in the order it draws
-    them: (price, [names], computed). fast=False is the rule before 17 Dec, a computed level folding
-    only onto a pasted line within fibConf daily ATR and the ladders counted in the chart's own ATR."""
+    them: (price, [names], computed). fast=True is larger chunks, as on a ticker in fastSyms. False
+    is the rule before 17 Dec, and on every other ticker still: the ladders counted in the chart's
+    own ATR, a Fibonacci or profile level folding only onto a pasted line within fibConf daily ATR,
+    the VWAP and the AVWAPs never folding, and the AVWAPs only ever on the major swings."""
     b, d, m = BARS['%s_%s' % (sym, iv)], BARS['%s_1d' % sym], BARS['%s_1m' % sym]
     last = len(b['c']) - 1
     close = b['c'][last]
@@ -172,9 +179,9 @@ def lines(sym, iv, fast):
     unit = day_atr(b, d) if fast else None
     out = []
 
-    def place(p, nm, computed=True):
+    def place(p, nm, computed=True, folds=True):
         cand = [k for k, (q, _, c) in enumerate(out) if abs(q - p) <= fold and (fast or not c)]
-        if computed and cand:
+        if computed and folds and cand:
             k = min(cand, key=lambda k: abs(out[k][0] - p))
             out[k][1].append(nm + (' %.2f' % p if fast else ''))
         else:
@@ -208,16 +215,16 @@ def lines(sym, iv, fast):
     # The VWAP of the session, on the chart's own bars, then the AVWAPs.
     ix = [i for i, t in enumerate(b['t']) if day(t) == day(b['t'][last])]
     vw = vc.vwap_band(*ohlcv(b, ix))[0]
-    place(vw, 'VWAP')
+    place(vw, 'VWAP', folds=fast)
     zr = fc.zigzag(b, fc.REV_RECENT, unit)[last]
     zm = fc.zigzag(b, fc.REV_MAJOR, unit)[last]
-    z = zm or zr
+    z = (zm or zr) if fast else zm
     if z:
         lw_i = z['lo_i'] if z['up'] else z['ext_i']
         for nm, a in (('AVWAP high', z['hi_i']), ('AVWAP low', lw_i)):
             if last - a >= 2:
                 h, l, c, v = ohlcv(b, range(a, last + 1))
-                place(sum((hh + ll + cc) / 3 * vv for hh, ll, cc, vv in zip(h, l, c, v)) / sum(v), nm)
+                place(sum((hh + ll + cc) / 3 * vv for hh, ll, cc, vv in zip(h, l, c, v)) / sum(v), nm, folds=fast)
     lo150, hi150 = min(b['l'][-150:]), max(b['h'][-150:])
     return out, (lo150, hi150), dAL, st
 
@@ -275,7 +282,7 @@ def run():
     check("no daily chart has a line on fewer bars than before, either side",
           all(n[0] >= o[0] and n[1] >= o[1] for o, n in dd.values()))
 
-    print("\n Fibonacci, the swings counted in daily ATR")
+    print("\n Fibonacci, the swings counted in daily ATR, as they would be with QQQ in fastSyms")
     b = BARS['QQQ_15m']
     unit = day_atr(b, BARS['QQQ_1d'])
     last = len(b['c']) - 1
@@ -292,10 +299,16 @@ def run():
     check("counted in the 15m's own ATR the ladder was a swing of under a day's range",
           old[2] - old[0] < day_atr_now(b, BARS['QQQ_1d']))
 
-    print("\n Spacing, the lines labelled within the last 150 bars' range")
-    for sym, iv in (('MU', '5m'), ('TSLA', '15m'), ('QQQ', '15m')):
+    print("\n Spacing, the lines labelled within the last 150 bars' range; fastSyms is %s" % ", ".join(FAST_SYMS))
+    for sym, iv in (('TSLA', '15m'), ('QQQ', '15m')):
+        o0, rng, _, _ = lines(sym, iv, False)
+        o1, _, _, _ = lines(sym, iv, sym in FAST_SYMS)
+        print("  %s %s, not in fastSyms, %d lines in view:  %s" % (sym, iv, len(in_view(o1, rng)),
+              ", ".join("%.2f" % p for p, _, _ in in_view(o1, rng))))
+        check("%s %s: not in fastSyms, so every line as before 17 Dec, in the same order" % (sym, iv), o1 == o0)
+    for sym, iv in (('MU', '5m'),):
         o0, rng, dAL, _ = lines(sym, iv, False)
-        o1, _, _, _ = lines(sym, iv, True)
+        o1, _, _, _ = lines(sym, iv, sym in FAST_SYMS)
         v0, v1 = in_view(o0, rng), in_view(o1, rng)
         gap = FAST_GAP * dAL
         print("  %s %s, %.2f to %.2f, a day's ATR %.2f, so %.2f apart at least" % (sym, iv, rng[0], rng[1], dAL, gap))
@@ -315,7 +328,7 @@ def run():
           any(nm[0] == 'VAH' and any(x.startswith('VWAP ') for x in nm) for _, nm, _ in o1)
           and any(nm[0] == 'POC' and any(x.startswith('VAL ') for x in nm) for _, nm, _ in o1))
     o1, _, _, _ = lines('QQQ', '15m', True)
-    check("QQQ's 15m: the recent 0.382 and 0.5 are named on the pasted 649.02 and 640.85, not drawn beside them",
+    check("QQQ's 15m, were it in fastSyms: the recent 0.382 and 0.5 named on the pasted 649.02 and 640.85",
           any(p == 649.02 and 'Fib recent 0.382 649.02' in nm for p, nm, _ in o1)
           and any(p == 640.85 and 'Fib recent 0.5 640.85' in nm for p, nm, _ in o1))
 

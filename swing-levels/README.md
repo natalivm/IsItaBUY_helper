@@ -23,7 +23,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block's calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
-| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels, on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
@@ -171,8 +171,10 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
-- **On a chart under 1h the ATR is the day's (17 Dec).** The turns and the confluence are counted in
-  the daily ATR as of the day before, so the ladders are the daily chart's. See Fast charts below.
+- **On a chart under 1h of a ticker in `Larger chunks on these tickers`, MU by default, the ATR is the
+  day's (17 Dec).** The turns and the confluence are counted in the daily ATR as of the day before,
+  so the ladders are the daily chart's. Every other ticker counts them in its own ATR, as it always
+  did. See Fast charts below.
 - **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
   `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
   the pasted line's label gets `· Fib major 0.618` added. AVGO's 355 trigger with the 353.22 fib a
@@ -402,6 +404,14 @@ changes, each replayed by `tools/fast-check.py` on the bars to the 16 Dec close.
 one under `A fast chart is one under (minutes)`, **60** by default, the same line the volume
 profile's Auto period draws between a day and a week. The settings are in the `Fast charts` group.
 
+**The same day the larger chunks were taken back everywhere but MU** ("bring everything back except
+mu"). The Fibonacci and Spacing rules below hold only on a fast chart of a ticker listed in `Larger
+chunks on these tickers`, **MU** by default, comma-separated. On every other ticker the levels are
+drawn exactly as before 17 Dec: the ladders in the chart's own ATR, every line on its own, the
+VWAP's stub before the value area's lines and those in the order VAH, POC, VAL, and the
+swing-anchored VWAPs on the major swings only. `tools/fast-check.py` replays TSLA's and QQQ's 15m
+and finds every line as before, in the same order. **The trendline rules hold on every chart.**
+
 **Trendlines.** Three things took a line away that was still good:
 
 - **Its anchors aged out.** A line had to be anchored on one of the two latest pivots, so two new
@@ -432,14 +442,15 @@ line that goes now has been broken by a closed bar, or left behind by price by m
 
 **Fibonacci.** Counted in a 5 or 15 minute chart's own ATR, a swing was a few hours of trade and its
 ladder's rungs $2 to $4 apart: QQQ's 15m recent ladder at the 16 Dec close ran from 626.34 in the
-last bar of 15 Dec to 641.92 the next afternoon. Under 1h with `Its Fibonacci swings in daily ATR` on (the default) the turns
-are counted in the day's ATR as of the day before, and the ladders are the daily chart's, give or
-take where inside a day a turn is confirmed. QQQ's 15m ladder now runs from 606.23 on 20 Nov to
-675.47 on 3 Dec, the one the video of 10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to
-the cent, which fold onto the pasted lines at those prices. A chart's history may be too short to
+last bar of 15 Dec to 641.92 the next afternoon. On a listed ticker under 1h, with `Their Fibonacci
+swings in daily ATR` on (the default), the turns are counted in the day's ATR as of the day before,
+and the ladders are the daily chart's, give or take where inside a day a turn is confirmed. With
+QQQ on the list its 15m ladder runs from 606.23 on 20 Nov to 675.47 on 3 Dec, the one the video of
+10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to the cent, which fold onto the pasted
+lines at those prices. QQQ is not on the list, so its 15m keeps its own ladder. A chart's history may be too short to
 hold a major swing of five daily ATR; the swing-anchored VWAPs then anchor on the recent swings.
 
-**Spacing.** Under 1h a computed line within `Computed lines closer than × daily ATR share one`,
+**Spacing.** On a listed ticker under 1h a computed line within `Computed lines closer than × daily ATR share one`,
 **0.15** by default, of a line already drawn draws nothing of its own and is named on that line's
 label with its own price: `797.08  VAH · VWAP 792.85`. The fold distance from a pasted line widens
 from `fibConf` to the same 0.15 daily ATR. Pasted lines and triggers are drawn as they always were
@@ -450,15 +461,18 @@ are curves drawn in full whatever happens to their names, so they are the ones f
 line rather than a fixed line onto them. The lines labelled within the last 150 bars' range at the
 16 Dec close:
 
-| chart | a day's ATR | 0.15 of it | lines before | lines now |
+| chart | a day's ATR | 0.15 of it | lines before | lines with the larger chunks |
 |---|---|---|---|---|
-| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05 |
-| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers |
-| QQQ 15m | 17.20 | 2.58 | 7 | 5 |
+| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05, as drawn |
+| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers; not listed, so 20 |
+| QQQ 15m | 17.20 | 2.58 | 10 | 5; not listed, so 10 |
 
-At the 16 Dec close QQQ's pasted 634 carries five folded names, the VWAP and four profile levels, all
-within 1.72 of it. That is the chunk the setting makes; 0 turns it off and the lines come back one by one. The
-dashboard's `drawn` row counts a folded level under `on levels` as before.
+QQQ's count before read 7 when this section was first written: the port then let the VWAP and the
+AVWAPs fold onto pasted lines without the larger chunks, which the script never did. It holds them
+apart now, and the count is 10. With QQQ listed, its pasted 634 would carry five folded names, the
+VWAP and four profile levels, all within 1.72 of it. That is the chunk the setting makes; 0 turns
+it off and the lines come back one by one. The dashboard's `drawn` row counts a folded level under
+`on levels` as before.
 
 ## Label collisions
 
@@ -2108,7 +2122,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, and 84,306 with the fast-chart rules of 17 Dec. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, and 84,700 with the larger chunks kept to MU. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

@@ -286,7 +286,7 @@ def main():
         ('the running sums, written by index', 'avPV.set(bar_index, avP0 + hlc3 * avVv)'),
         ('the anchored VWAP is a difference of them', 'float pv = avPV.get(i) - (a > 0 ? avPV.get(a - 1) : 0.0)'),
         ('from the high and from the latest low of the picked swings', 'int   ancB = sw == 0 ? (useMaj ? zmHiB : zrHiB) : (useMaj ? zmLwB : zrLwB)'),
-        ('the recent swings where the chart holds no major one', 'bool useMaj = swMaj and not na(zmHiB) and not na(zmLwB)'),
+        ('with larger chunks, the recent swings where the chart holds no major one', 'bool useMaj = swMaj and (not fibFast or (not na(zmHiB) and not na(zmLwB)))'),
         ('the latest low is the running one on a leg down', 'zUp ? zLo : zExt, zUp ? zLoB : zExtB, zUp ? zLoT : zExtT]'),
         ('an anchor under 2 bars old is not drawn', 'bar_index - ancB >= 2'),
         ('as shipped: on, at the major swings', 'swPick   = input.string(SW_MAJ,'),
