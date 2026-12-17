@@ -1597,8 +1597,9 @@ check("and in play within tlMaxD of the chart's ATR or, under 1D, tlMaxDd of the
 check("a drawing never starts further back than the 5000 bars of time kept: addLine stops at 4999, on its own line",
       "\nmax_bars_back(time, 5000)\n" in src
       and "    int   xa = math.max(x1, bar_index - 4999)\n    float ya = xa == x1 or x2 == x1 ? y1 : y1 + (y2 - y1) * (xa - x1) / (x2 - x1)\n    dLines.push(line.new(xa, ya, x2, y2," in src
-      and len(re.findall(r'(?<![\w.])line\.new\(', src)) == 3 and src.count("box.new(") == 2
-      and "int   hx   = math.max(vcB, bar_index - 4999)" in src and "for i = math.max(ancB, bar_index - 4999) to bar_index" in src)
+      and len(re.findall(r'(?<![\w.])line\.new\(', src)) == 3 and src.count("box.new(") == 3
+      and "int   hx   = math.max(vcB, bar_index - 4999)" in src and "for i = math.max(ancB, bar_index - 4999) to bar_index" in src
+      and "        int   mX0  = bar_index\n        for i = 0 to math.min(bar_index, 4999)\n" in src)
 check("a close up through a trendline is marked green under the bar, a close down red over it, as the trigger arrows are",
       'plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = supCol,' in src
       and 'plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = resCol,' in src
@@ -1617,7 +1618,7 @@ check("the fold distance: fibConf daily ATR, or on a fast chart fastGap if wider
       "float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)" in src
       and src.count("float foldD =") == 1)
 check("every computed line looks for a line to fold onto, and a drawn one takes folds on a fast chart only",
-      src.count("foldOn(") == 6 and src.count("foldKeep(") == 6
+      src.count("foldOn(") == 8 and src.count("foldKeep(") == 7
       and "foldKeep(float p) =>\n    if fastFold\n        pkPx.push(p)\n        pkQ.push(qPx.size() - 1)" in src)
 check("pasted lines are drawn whatever lies near them, and the fold targets are cleared on each last bar",
       src.count("pkPx.push(") == 5 and "    pkPx.clear()\n    pkQ.clear()\n" in src)
@@ -1625,6 +1626,22 @@ check("on a fast chart a folded level carries its own price",
       src.count('(fastFold ? " " + str.tostring(p, format.mintick) : "")') == 2
       and 'foldTag(pkQ.get(on), "VWAP " + vpWord + " " + str.tostring(vwMid, format.mintick), vwTip)' in src
       and 'foldTag(pkQ.get(on), "AVWAP " + nm + " " + str.tostring(avNow, format.mintick), avTip)' in src)
+# The swing map of 17 Dec: its rule is ported and checked in fib-check.py. Here, that the Pine reads it
+# off the daily bars a day back, as it reads dA1, so a day still trading cannot move it.
+check("the swing map reads the daily swings as of the day before, the one before the running one where price has not "
+      "given back 23.6% of it, and draws only on charts of 1D and under",
+      "    [zp, zpT, zs, zsT, ze, zeT] = mapZig(rev)\n    [zp[1], zpT[1], zs[1], zsT[1], ze[1], zeT[1]]\n" in src
+      and '[mpP, mpPT, mpS, mpST, mpE, mpET] = request.security(syminfo.tickerid, "1D", mapPack(mapRev), lookahead = barmerge.lookahead_on)' in src
+      and "bool  mPrev = not na(mpP) and (mpE - close) / (mpE - mpS) < 0.236 and (close - mpP) * (close - mpS) < 0" in src
+      and "if showMap and not dHigher and not na(mpS) and not na(dA1) and dA1 > 0" in src
+      and "float mBd  = mapBand * dA1" in src)
+check("it comes after the Fibonacci lines and before the VWAP and profile, and a level is named on a pasted line, "
+      "else a Fibonacci line drawn, with its price",
+      src.index("// ── Fibonacci: two ladders") < src.index("// ── The swing map: the decision zone")
+      < src.index("// ── VWAP and the volume profile: this period's levels")
+      and "int    on = foldOn(p, pkPx, j < 0 ? math.max(foldD, mBd) : foldD)" in src
+      and "int onF = foldOn(p, fbPx, j < 0 ? math.max(foldD, mBd) : foldD)" in src
+      and 'foldTag(oq, nm + " " + str.tostring(p, format.mintick), nm + " " + str.tostring(p, format.mintick))' in src)
 _vo = src[src.index("// ── VWAP and the volume profile: this period's levels"):src.index("// ── Swing-anchored VWAPs")]
 check("the order the port replays with larger chunks: Fibonacci, the POC before the value area's edges, the previous session's, the VWAP last",
       src.index("// ── Fibonacci: two ladders") < src.index("// ── VWAP and the volume profile: this period's levels")
@@ -1647,9 +1664,9 @@ check("it defaults to bull above, bear below, red bearish and green bullish",
       re.search(r'colMode\s*=\s*input\.string\(CM_BB,', src) is not None
       and re.search(r'bullCol\s*=\s*input\.color\(#26a69a,', src) is not None
       and re.search(r'bearCol\s*=\s*input\.color\(#ef5350,', src) is not None)
-check("the pasted levels, the triggers and the Fibonacci lines all take it",
+check("the pasted levels, the triggers, the Fibonacci lines and the swing map's targets all take it",
       "color c     = levCol(v)" in src and "color tc = levCol(tp)" in src and "color c = levCol(p)" in src
-      and src.count("levCol(") == 4)
+      and "color  c  = j < 0 ? trigCol : levCol(p)" in src and src.count("levCol(") == 5)
 check("no ladder colours are left: a fib line's colour says which side it is on, its tag which ladder",
       "fibMajCol" not in src and "fibSwCol" not in src)
 
@@ -2123,8 +2140,9 @@ check("a trigger's label lists its targets without times; the times and the call
       'trigTargets(tp, dn, false), tc)' in src
       and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
 check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
-check("a folded fib or profile name goes on the hover too, with what it stands for, even where the label said it all",
-      'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 6
+check("a folded fib, profile or swing-map name goes on the hover too, with what it stands for, even where the label said it all",
+      'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 7
+      and 'qTip.set(oq, str.replace_all(qTip.get(oq), "\\n" + mSays, "") + "\\n" + mSays)' in src
       and re.search(r'foldTag\(int q, string nm, string ex\) =>\n(?:    //[^\n]*\n)*    if qTip\.get\(q\) == ""\n        qTip\.set\(q, qTxt\.get\(q\)\)\n    qTxt\.set\(', src) is not None)
 
 def short_note(n):

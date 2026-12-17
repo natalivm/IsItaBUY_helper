@@ -16,6 +16,7 @@ const string GRP_SW = "Swing structure"
 const string GRP_LV = "Horizontal levels"
 const string GRP_TL = "Trendlines"
 const string GRP_FB = "Fibonacci"
+const string GRP_MP = "Swing map"
 const string GRP_VP = "VWAP and volume profile"
 const string GRP_FT = "Fast charts"
 const string GRP_PL = "Pasted swing plan"
@@ -64,6 +65,10 @@ fibConf   = input.float(0.10, "Confluence: two levels within × ATR", minval = 0
 fibNear   = input.int(3, "Levels either side of price", minval = 1, maxval = 13, group = GRP_FB)
 fibRecent = input.int(10, "Lost within this many bars is a breakdown", minval = 1, maxval = 100, group = GRP_FB)
 fibRth    = input.bool(true, "With extended hours, swings from regular hours", group = GRP_FB, tooltip = "Pre- and post-market bars are skipped, so the ladders are the regular-hours chart's.")
+
+showMap = input.bool(true, "Draw the swing map", group = GRP_MP, tooltip = "Charts of 1D and under.")
+mapRev  = input.float(1.5, "A swing: a turn of at least × daily ATR", minval = 0.5, step = 0.25, group = GRP_MP)
+mapBand = input.float(0.15, "Decision zone, × daily ATR either side", minval = 0, step = 0.05, group = GRP_MP)
 
 const string P_AUTO = "Auto, by chart timeframe"
 const string P_D    = "Day"
@@ -495,6 +500,68 @@ var string fibTip = ""
 var int    fibDrawn = 0
 var int    fibOn    = 0     // Fibonacci levels named on a pasted line instead of drawn
 
+// ── The swing map ──
+// The decision points of a swing map, worked out by the script instead of typed in (17 Dec, asked
+// for after the user's Friday maps of QQQ, SNDK and NVDA). It reads the latest daily swing in
+// either direction: a high is a swing high once price has come down mapRev daily ATR from it, a low
+// a swing low once it has gone that far up, as fibZig does, but the leg is the one still running,
+// up or down, from the last confirmed swing to the extreme since. Its fibs are measured from that
+// extreme: 0% at it, 100% at the swing it started from. The fib nearest price is the decision, a
+// zone mapBand daily ATR either side of it. Holding above the zone, the next two fibs up are the
+// targets; a close below it, the next two down. A turn of 1.5 daily ATR gives the legs all three
+// of the user's maps were drawn on (QQQ 675.47 on 3 Dec to 626.34 on 15 Dec, NVDA 159.98 on 1 Dec
+// to 118.25 on 16 Dec, SNDK 106.48 on 4 Dec to 82.11 on 15 Dec), and at the prices the maps were
+// drawn at it puts the decision at 664.96, 134.19 and 97.17, inside the zones the user drew.
+// fibRev's 3 finds none of the three. Ported in tools/fib-check.py.
+// Price that has not given back the first rung, 23.6%, of the swing still running is pushing it on,
+// so the map reads the swing before it, the one price is taking back, while price is inside it. On
+// 17 Dec the bounce off those three lows became a swing of its own, and at the close each map reads
+// the leg it was drawn on still: QQQ 664.96, SNDK 97.17, NVDA 139.12.
+// Read on the daily bars and taken as of the day before, like dA1, so a day still trading cannot
+// move it and then take it back. The 1D chart reads it the same way.
+mapZig(float rev) =>
+    float a = ta.atr(14)
+    var int   d  = 0
+    var float e  = na
+    var int   eT = na
+    var float s  = na
+    var int   sT = na
+    var float p  = na
+    var int   pT = na
+    if not na(a)
+        if d == 0
+            d  := 1
+            e  := high
+            eT := time
+        else if d == 1 ? high > e : low < e
+            e  := d == 1 ? high : low
+            eT := time
+        else if (d == 1 ? e - low : high - e) >= rev * a
+            p  := s
+            pT := sT
+            s  := e
+            sT := eT
+            d  := -d
+            e  := d == 1 ? high : low
+            eT := time
+    [p, pT, s, sT, e, eT]
+mapPack(float rev) =>
+    [zp, zpT, zs, zsT, ze, zeT] = mapZig(rev)
+    [zp[1], zpT[1], zs[1], zsT[1], ze[1], zeT[1]]
+[mpP, mpPT, mpS, mpST, mpE, mpET] = request.security(syminfo.tickerid, "1D", mapPack(mapRev), lookahead = barmerge.lookahead_on)
+
+// The ladder, by its distance from the extreme in parts of the swing. Past 0% is the swing running
+// on, an extension; past 100% is price back beyond where the swing began.
+var array<float> MAP_R = array.from(-0.618, -0.272, 0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1.272, 1.618)
+mapName(float r) =>
+    (r < 0 ? "ext " : "") + str.tostring((r < 0 ? 1 - r : r) * 100, "#.#") + "%"
+
+var string mapTxt   = ""
+var string mapTip   = ""
+var int    mapSide  = 0     // 1 above the decision zone, -1 below it, 0 in it
+var int    mapDrawn = 0
+var int    mapOnN   = 0     // swing-map levels named on a line already drawn
+
 // ───────────── VWAP and volume profile ─────────────
 // Ported in tools/vp-check.py, which holds the profile to its own definition: every share lands in
 // a row, the POC is the fullest row, and the value area holds at least its share of the volume.
@@ -506,6 +573,7 @@ string vpPrev = vpTf == "1D" ? "PD" : vpTf == "1W" ? "PW" : vpTf == "1M" ? "PM" 
 // What the short names stand for, read on hover (12 Dec, on request).
 const string FIB_SAYS = "Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high. major is the larger swing, recent the latest."
 const string VP_SAYS  = "VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year."
+const string MAP_SAYS = "Map: the latest daily swing either way. Its fib nearest price is the decision. Holding above it the next two fibs up are the targets, a close below it the next two down."
 const string ATR_SAYS = "ATR: average true range, the size of a typical bar on this chart."
 
 // k: 0 VAH, 1 POC, 2 VAL. prev: the finished period's.
@@ -1778,6 +1846,10 @@ if barstate.islast
             pkQ.push(qPx.size() - 1)
             lvDrawn += 1
 
+    // The Fibonacci lines drawn, each with its label, so a swing-map level on one is named there.
+    array<float> fbPx = array.new<float>()
+    array<int>   fbQ  = array.new<int>()
+
     // ── Fibonacci: two ladders from this chart's swings, the nearest levels either side ──
     // Confluence is counted in the unit the swings were: the day's ATR with larger chunks.
     float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : fibAtr)
@@ -1876,10 +1948,78 @@ if barstate.islast
                         addTag(p, "  Fib " + fNm.get(j) + (mkS == "" ? "" : "  " + mkS), c)
                         setTip("Fib " + fNm.get(j) + "  " + mark + "\n" + FIB_SAYS)
                         fibDrawn += 1
+                        fbPx.push(p)
+                        fbQ.push(qPx.size() - 1)
                         foldKeep(p)
         string aTxt = up.size() > 0 ? str.tostring(fPx.get(up.get(0)), format.mintick) : "—"
         string bTxt = dn.size() > 0 ? str.tostring(fPx.get(dn.get(0)), format.mintick) : "—"
         fibTxt := not (mOk or rOk) ? "no swing" : lostK > 0 ? "▼ lost " + aTxt + " " + str.tostring(lostK) + "b · next " + bTxt : bTxt + " – " + aTxt
+
+    // ── The swing map: the decision zone and two targets either side ──
+    // A level within foldD of a pasted line, or of a Fibonacci line drawn, is named on that line's
+    // label, the decision anywhere in its zone. The rest draw dashed from where the swing began.
+    mapTxt   := ""
+    mapTip   := ""
+    mapSide  := 0
+    mapDrawn := 0
+    mapOnN   := 0
+    if showMap and not dHigher and not na(mpS) and not na(dA1) and dA1 > 0
+        // The swing read: the one still running, or the one before it where price has not given back
+        // a rung of the running one and is inside the one before.
+        bool  mPrev = not na(mpP) and (mpE - close) / (mpE - mpS) < 0.236 and (close - mpP) * (close - mpS) < 0
+        float mA   = mPrev ? mpP : mpS
+        int   mAT  = mPrev ? mpPT : mpST
+        float mB   = mPrev ? mpS : mpE
+        int   mBT  = mPrev ? mpST : mpET
+        float mRng = mA - mB
+        int   mSt  = mRng > 0 ? 1 : -1      // which way up runs along the ladder
+        int   mK   = 0
+        for [i, r] in MAP_R
+            if math.abs(mB + r * mRng - close) < math.abs(mB + MAP_R.get(mK) * mRng - close)
+                mK := i
+        float mDec = mB + MAP_R.get(mK) * mRng
+        float mBd  = mapBand * dA1
+        int   mX0  = bar_index
+        for i = 0 to math.min(bar_index, 4999)
+            if time[i] < mAT
+                break
+            mX0 := bar_index - i
+        // ▲ 1st and 2nd, then ▼ 1st and 2nd; -1 past the end of the ladder.
+        array<int>    mT  = array.new<int>()
+        array<string> mTx = array.new<string>()
+        for j = 0 to 3
+            int ix = mK + (j < 2 ? mSt : -mSt) * (j % 2 + 1)
+            ix := ix >= 0 and ix < MAP_R.size() ? ix : -1
+            mT.push(ix)
+            mTx.push(ix < 0 ? "—" : str.tostring(mB + MAP_R.get(ix) * mRng, format.mintick) + " (" + mapName(MAP_R.get(ix)) + ")")
+        string mLeg  = (mSt > 0 ? "Down" : "Up") + " swing " + str.tostring(mA, format.mintick) + " (" + fibDate(mAT) + ") → " + str.tostring(mB, format.mintick) + " (" + fibDate(mBT) + "), a turn of " + str.tostring(mapRev) + " daily ATR." + (mPrev ? " Price is taking it back: the swing since, to " + str.tostring(mpE, format.mintick) + ", has not given back 23.6%." : "")
+        string mPlan = "Decision " + str.tostring(mDec, format.mintick) + ", the " + mapName(MAP_R.get(mK)) + ", zone " + str.tostring(mDec - mBd, format.mintick) + "–" + str.tostring(mDec + mBd, format.mintick) + ". Holding above → " + mTx.get(0) + ", then " + mTx.get(1) + ". A close below → " + mTx.get(2) + ", then " + mTx.get(3) + "."
+        string mSays = mLeg + "\n" + mPlan
+        mapTip  := mSays
+        mapSide := close > mDec + mBd ? 1 : close < mDec - mBd ? -1 : 0
+        mapTxt  := str.tostring(mDec, format.mintick) + " ▲" + (mT.get(0) < 0 ? "—" : str.tostring(mB + MAP_R.get(mT.get(0)) * mRng, format.mintick)) + " ▼" + (mT.get(2) < 0 ? "—" : str.tostring(mB + MAP_R.get(mT.get(2)) * mRng, format.mintick))
+        dBoxes.push(box.new(mX0, mDec + mBd, xr, mDec - mBd, border_color = NO_BG, bgcolor = color.new(trigCol, 88)))
+        for j = -1 to 3
+            int ix = j < 0 ? mK : mT.get(j)
+            if ix >= 0
+                float  p  = mB + MAP_R.get(ix) * mRng
+                string nm = "Map " + mapName(MAP_R.get(ix)) + (j < 0 ? " decision" : (j < 2 ? " ▲" : " ▼") + (j % 2 == 0 ? "1st" : "2nd"))
+                color  c  = j < 0 ? trigCol : levCol(p)
+                int    on = foldOn(p, pkPx, j < 0 ? math.max(foldD, mBd) : foldD)
+                int    oq = on >= 0 ? pkQ.get(on) : -1
+                if oq < 0
+                    int onF = foldOn(p, fbPx, j < 0 ? math.max(foldD, mBd) : foldD)
+                    oq := onF >= 0 ? fbQ.get(onF) : -1
+                if oq >= 0
+                    foldTag(oq, nm + " " + str.tostring(p, format.mintick), nm + " " + str.tostring(p, format.mintick))
+                    qTip.set(oq, str.replace_all(qTip.get(oq), "\n" + mSays, "") + "\n" + mSays)
+                    mapOnN += 1
+                else
+                    addLine(mX0, p, xr, p, color.new(c, j < 0 ? 0 : 30), j < 0 ? 2 : 1, line.style_dashed)
+                    addTag(p, "  " + nm, c)
+                    setTip(nm + "\n" + mSays)
+                    mapDrawn += 1
+                    foldKeep(p)
 
     // ── VWAP and the volume profile: this period's levels, and the finished period's dashed ──
     vpTxt   := ""
@@ -2009,7 +2149,7 @@ dashPosition(string p) =>
 
 // The dashboard answers one question: where are we, and what happens next either way. The three
 // rows that matter intraday are the two nearest triggers and whichever one last fired.
-var table dash = table.new(position.top_right, 2, 15, bgcolor = color.new(color.black, 25))
+var table dash = table.new(position.top_right, 2, 16, bgcolor = color.new(color.black, 25))
 
 // Values are trimmed to keep the table narrow and carry the full text in the cell tooltip, so
 // nothing is lost -- a report's bias line runs to a couple of sentences and would otherwise
@@ -2030,6 +2170,12 @@ fibRow(table tb, int r) =>
     color c = str.startswith(fibTxt, "▼") ? bearCol : fibTxt == "" or fibTxt == "no swing" ? color.gray : color.silver
     tb.cell(0, r, "fib", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = FIB_SAYS + (fibTip == "" ? "" : "\n" + fibTip))
     tb.cell(1, r, clip(fibTxt == "" ? "off" : fibTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = fibTip + (str.length(fibTxt) > dashW ? "\n" + fibTxt : ""))
+
+// The map row: the decision and the first target either way, coloured by the side price is on.
+mapRow(table tb, int r) =>
+    color c = mapTxt == "" ? color.gray : mapSide > 0 ? bullCol : mapSide < 0 ? bearCol : trigCol
+    tb.cell(0, r, "map", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = MAP_SAYS)
+    tb.cell(1, r, clip(mapTxt == "" ? (not showMap ? "off" : dHigher ? "1D and under" : "no swing") : mapTxt), text_color = c, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = mapTip)
 
 // The value row: which period, where the close sits against its value area and its VWAP, with the
 // numbers of both periods on hover.
@@ -2057,9 +2203,11 @@ if showDash and barstate.islast
     // not-covered line, so what is on the chart is read off the board as it is on a covered one.
     bool tlRows = not active and tlEvery and showTl
     bool fbRows = not active and showFib
+    bool mpRows = not active and showMap
     bool vpShown = not active and (showVwap or showVp or showSw)
-    int  vpR    = (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
-    int  infoR  = active ? 14 : vpR + (vpShown ? 1 : 0)
+    int  mpR    = (tlRows ? 4 : 1) + (fbRows ? 1 : 0)
+    int  vpR    = mpR + (mpRows ? 1 : 0)
+    int  infoR  = active ? 15 : vpR + (vpShown ? 1 : 0)
     dash.cell(0, infoR, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
@@ -2077,6 +2225,8 @@ if showDash and barstate.islast
                 dTip(dash, r, ATR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
+        if mpRows
+            mapRow(dash, mpR)
         if vpShown
             vpRow(dash, vpR)
     else
@@ -2127,7 +2277,8 @@ if showDash and barstate.islast
         dRow(dash, 10, "channel", cTxt, color.white)
         for r = 8 to 10
             dTip(dash, r, ATR_SAYS)
-        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (swDrawn > 0 ? " + " + str.tostring(swDrawn) + " AVWAP" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
-        dTip(dash, 11, "Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within " + str.tostring(fastGap) + " daily ATR, not drawn twice.")
+        dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (mapDrawn > 0 ? " + " + str.tostring(mapDrawn) + " map" : "") + (mapOnN > 0 ? " · " + str.tostring(mapOnN) + " map on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (swDrawn > 0 ? " + " + str.tostring(swDrawn) + " AVWAP" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
+        dTip(dash, 11, "Lines on the chart: pasted levels, + short ticks, + fib lines, + swing-map lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within " + str.tostring(fastGap) + " daily ATR, not drawn twice.")
         fibRow(dash, 12)
-        vpRow(dash, 13)
+        mapRow(dash, 13)
+        vpRow(dash, 14)

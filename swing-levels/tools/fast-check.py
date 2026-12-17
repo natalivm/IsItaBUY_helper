@@ -32,6 +32,11 @@ extended hours shown the swings are now read off the regular session's bars alon
 own ATR (fibRth, on by default). fixtures/ext_bars_dec17.json holds TSLA's 5m bars with extended
 hours from 19 Nov to 12:10 ET on 17 Dec, and its daily bars.
 
+The swing map of 17 Dec (fib-check.py has its rule) is drawn on these charts too: the daily swing as
+of the day before, its decision and two targets either way. A level is named on a pasted line within
+fibConf daily ATR of it, or on a Fibonacci line drawn, the decision anywhere in its zone, and with
+larger chunks on any line drawn before it, so the spacing below counts it.
+
 Run from swing-levels/: python3 tools/fast-check.py. The replay runs it too.
 """
 import json, pathlib, importlib.util, datetime as dt, sys
@@ -239,6 +244,25 @@ def lines(sym, iv, fast):
     below = sorted((x for x in lvs if x[0] <= close), key=lambda x: -x[0])[:3]
     for p, nms in above + below:
         place(p, 'Fib ' + ' = '.join('%s %g' % nr for nr in nms))
+    # The swing map, the daily swing as of the day before: the decision, then up 1st and 2nd, then
+    # down. Named on a pasted line near it, or on a Fibonacci line drawn, with its price; the decision
+    # anywhere in its zone. With larger chunks, on any line drawn before it.
+    dd = [day(t) for t in d['t']]
+    k1 = max(j for j, x in enumerate(dd) if x < day(b['t'][last]))
+    mp = fc.swing_map(d, k1, close)
+    if mp:
+        zone = (mp['zone'][1] - mp['zone'][0]) / 2
+        for nm, (p, r), far in ([('decision', mp['dec'], max(fold, zone))]
+                                + [('▲' + o, lv, fold) for o, lv in zip(('1st', '2nd'), mp['up'])]
+                                + [('▼' + o, lv, fold) for o, lv in zip(('1st', '2nd'), mp['dn'])]):
+            nm = 'Map %s %s' % (fc.map_name(r), nm) if nm == 'decision' else 'Map %s %s' % (fc.map_name(r), nm)
+            near = lambda ok: [k for k, (q, n_, c) in enumerate(out) if abs(q - p) <= far and ok(n_, c)]
+            cand = near(lambda n_, c: fast or not c) or near(lambda n_, c: n_[0].startswith('Fib'))
+            if cand:
+                k = min(cand, key=lambda k: abs(out[k][0] - p))
+                out[k][1].append('%s %.2f' % (nm, p))
+            else:
+                out.append((p, [nm], True))
     # The volume profile, POC first, from the day's 1-minute bars, then the day before's.
     days = sorted({day(t) for t in m['t']})
     for pre, dy in (('', days[-1]), ('PD ', days[-2])):
@@ -339,6 +363,16 @@ def run():
         print("  %s %s, not in fastSyms, %d lines in view:  %s" % (sym, iv, len(in_view(o1, rng)),
               ", ".join("%.2f" % p for p, _, _ in in_view(o1, rng))))
         check("%s %s: not in fastSyms, so every line as before 17 Dec, in the same order" % (sym, iv), o1 == o0)
+    mapped = {}
+    for sym, iv in (('TSLA', '15m'), ('QQQ', '15m')):
+        o, rng, _, _ = lines(sym, iv, False)
+        v = in_view(o, rng)
+        mapped[sym] = (sum(1 for _, nm, _ in v if nm[0].startswith('Map')),
+                       sum(1 for _, nm, _ in v for x in nm[1:] if x.startswith('Map')))
+        print("  %s %s, the swing map: %d drawn, %d named on lines already there: %s" % (sym, iv, mapped[sym][0], mapped[sym][1],
+              "; ".join("%.2f %s" % (p, " · ".join(nm)) for p, nm, _ in v if any(x.startswith('Map') for x in nm))))
+    check("the swing map draws two lines on each 15m, and names TSLA's other three and QQQ's other two on lines "
+          "already there (QQQ's fifth, 612.98, is out of view)", mapped == {'TSLA': (2, 3), 'QQQ': (2, 2)})
     for sym, iv in (('MU', '5m'),):
         o0, rng, dAL, _ = lines(sym, iv, False)
         o1, _, _, _ = lines(sym, iv, sym in FAST_SYMS)

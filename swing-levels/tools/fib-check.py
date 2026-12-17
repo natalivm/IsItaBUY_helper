@@ -22,6 +22,11 @@ his charts and confirmed against the candles:
     as resistance. The next level down is the follow-through. Getting bullish takes recapturing the
     lost levels in order.
 
+The swing map (17 Dec) is the second half of this file: the decision points of the user's Friday
+swing maps of QQQ, SNDK and NVDA, worked out from the daily swing in either direction instead of
+typed in, and checked against those three maps on the daily bars to 16 Dec, and again at the close of
+17 Dec, the day before the maps were for (fixtures/map_bars_dec17.json).
+
 Run from swing-levels/: python3 tools/fib-check.py. The replay runs it too.
 """
 import json, pathlib, sys
@@ -29,6 +34,9 @@ import json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 # Two years of daily bars to the close of 11 Dec, so the major swings have history behind them.
 BARS = json.load(open(HERE / 'fixtures' / 'fib_bars_dec11.json', encoding='utf-8'))
+# A year of daily bars to the close of 17 Dec for the three tickers the user drew swing maps on.
+MAP_BARS = json.load(open(HERE / 'fixtures' / 'map_bars_dec17.json', encoding='utf-8'))
+PINE = HERE.parent / 'pine' / 'swing-levels.pine'
 
 RATIOS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.236, 1.382, 1.5, 1.618, 1.786, 2]
 REV_RECENT = 3.0                # fibRev in the Pine: a turn of this many ATR makes a recent swing
@@ -172,6 +180,74 @@ def state(b, i, unit=None, mask=None):
                 lost = k
                 break
     return dict(atr=atr, unit=cu, legs=legs, levels=levels, above=above, below=below, lost=lost, close=c)
+
+
+# ── The swing map ──
+MAP_REV = 1.5       # mapRev: a turn of this many daily ATR makes a swing
+MAP_BAND = 0.15     # mapBand: the decision zone, this many daily ATR either side of its fib
+# The ladder by distance from the leg's extreme, in parts of the leg: 0 at the extreme, 1 at the swing
+# it started from. Below 0 the swing runs on, an extension; past 1 price is beyond where it began.
+MAP_R = [-0.618, -0.272, 0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618]
+
+
+def map_zig(b, rev=MAP_REV):
+    """mapZig in the Pine, over every daily bar. The same turns as zigzag, but what it keeps is the leg
+    still running, either way, and the swing before it: per bar (the swing before, its bar, start, its
+    bar, extreme, its bar), the start being the last confirmed swing and the extreme the highest high
+    since it on a leg up, the lowest low on a leg down. None until the first turn, and the swing
+    before None until the second."""
+    atr = atr14(b)
+    d, e, ei, s, si, p, pi = 0, None, None, None, None, None, None
+    out = []
+    for i in range(len(b['c'])):
+        h, l, a = b['h'][i], b['l'][i], atr[i]
+        if a is not None:
+            if d == 0:
+                d, e, ei = 1, h, i
+            elif (h > e) if d == 1 else (l < e):
+                e, ei = (h if d == 1 else l), i
+            elif ((e - l) if d == 1 else (h - e)) >= rev * a:
+                p, pi = s, si
+                s, si, d = e, ei, -d
+                e, ei = (h if d == 1 else l), i
+        out.append(None if s is None else (p, pi, s, si, e, ei))
+    return out
+
+
+def map_name(r):
+    """mapName: 61.8%, and past the extreme ext 127.2%."""
+    t = ('%.1f' % ((1 - r if r < 0 else r) * 100)).rstrip('0').rstrip('.')
+    return ('ext ' if r < 0 else '') + t + '%'
+
+
+def swing_map(b, i, price, rev=MAP_REV, band=MAP_BAND):
+    """What the map draws on the day after bar i, with price where it is: the leg as of bar i's close
+    (the Pine reads it a day back, as it reads dA1), the fib nearest price as the decision, its zone,
+    and the next two fibs up and down, nearest first. Each level is (price, ratio).
+
+    The leg is the one still running, unless price has not given back its first rung, 23.6%, and sits
+    inside the one before: price is then pushing the running one on, and taking back the one before,
+    which is the one read (prev True)."""
+    z = map_zig(b, rev)[i]
+    if z is None:
+        return None
+    p0, pi, s0, si0, e0, ei0 = z
+    prev = p0 is not None and (e0 - price) / (e0 - s0) < 0.236 and (price - p0) * (price - s0) < 0
+    s, si, e, ei = (p0, pi, s0, si0) if prev else (s0, si0, e0, ei0)
+    rng = s - e
+    st = 1 if rng > 0 else -1          # a leg down has its fibs rising with the ratio
+    px = lambda j: e + MAP_R[j] * rng
+    k = min(range(len(MAP_R)), key=lambda j: abs(px(j) - price))
+    tg = []
+    for j in range(4):
+        ix = k + (st if j < 2 else -st) * (j % 2 + 1)
+        tg.append(ix if 0 <= ix < len(MAP_R) else None)
+    bd = band * atr14(b)[i]
+    lv = lambda j: (px(j), MAP_R[j])
+    dec = px(k)
+    return dict(leg=(s, si, e, ei), prev=prev, run=(s0, si0, e0, ei0), down=rng > 0, dec=lv(k), zone=(dec - bd, dec + bd),
+                up=[lv(j) for j in tg[:2] if j is not None], dn=[lv(j) for j in tg[2:] if j is not None],
+                side=1 if price > dec + bd else -1 if price < dec - bd else 0)
 
 
 ok = True
@@ -353,8 +429,142 @@ def run():
             else:
                 nxt = "a rise to %.2f starts a new one from the %.2f low of %s" % (z['turn'], z['ext'], b['t'][z['ext_i']][5:])
             print("  %-5s %-6s %.2f %s -> %.2f %s   %s" % (sym, name, z['lo'], b['t'][z['lo_i']][5:], z['hi'], b['t'][z['hi_i']][5:], nxt))
+    run_map()
     print("\nRESULT: " + ("PASS" if ok else "FAIL"))
     return ok
+
+
+# The user's Friday swing maps of 17 Dec: each drawn off a 1H snapshot of 17 Dec at this price, its
+# decision zone, and every level its targets name, from the blocks in the second paste box.
+MAPS = {
+    'QQQ':  dict(price=664.05, zone=(664, 666), up=[(670.95, 670.95), (675.47, 677.74)], dn=[(650, 652), (640, 642)]),
+    'SNDK': dict(price=97.69, zone=(97, 98.50), up=[(100, 101.30), (103, 106.50)], dn=[(92, 93), (87.20, 87.20)]),
+    'NVDA': dict(price=135.83, zone=(134, 138), up=[(139, 141), (144, 146)], dn=[(128, 130), (123, 125)]),
+}
+
+
+def mshow(lv):
+    return " ".join("%.2f (%s)" % (p, map_name(r)) for p, r in lv) or "—"
+
+
+def run_map():
+    print("\nThe swing map, on the daily bars to the close of 16 Dec, at the prices the user's maps were drawn at")
+    got = {}
+    for sym, m in MAPS.items():
+        b = MAP_BARS[sym]
+        i = b['t'].index('2026-12-16')
+        mp = got[sym] = swing_map(b, i, m['price'])
+        s, si, e, ei = mp['leg']
+        print("  %-4s %s %.2f (%s) -> %.2f (%s); at %.2f the decision %.2f (%s), zone %.2f-%.2f; up %s; down %s"
+              % (sym, 'down' if mp['down'] else 'up', s, b['t'][si][5:], e, b['t'][ei][5:], m['price'],
+                 mp['dec'][0], map_name(mp['dec'][1]), mp['zone'][0], mp['zone'][1], mshow(mp['up']), mshow(mp['dn'])))
+    leg = lambda sym: (lambda b, l: (l[0], b['t'][l[1]], l[2], b['t'][l[3]]))(MAP_BARS[sym], got[sym]['leg'])
+    check("QQQ: the swing is the user's, down from 675.47 on 3 Dec to 626.34 on 15 Dec",
+          leg('QQQ') == (675.47, '2026-12-03', 626.34, '2026-12-15'))
+    check("NVDA: down from 159.98 on 1 Dec to 118.25 on 16 Dec",
+          leg('NVDA') == (159.98, '2026-12-01', 118.25, '2026-12-16'))
+    check("SNDK: down from 106.48 on 4 Dec to 82.11 on 15 Dec",
+          leg('SNDK') == (106.48, '2026-12-04', 82.11, '2026-12-15'))
+    r2 = lambda lv: [(round(p, 2), r) for p, r in lv]
+    check("the decisions: QQQ 664.96 the 78.6%, SNDK 97.17 the 61.8%, NVDA 134.19 the 38.2%",
+          [r2([got[x]['dec']])[0] for x in ('QQQ', 'SNDK', 'NVDA')] == [(664.96, 0.786), (97.17, 0.618), (134.19, 0.382)])
+    check("each inside the decision zone the user drew: 664-666, 97-98.50, 134-138",
+          all(MAPS[x]['zone'][0] <= got[x]['dec'][0] <= MAPS[x]['zone'][1] for x in MAPS))
+    check("NVDA: up 139.12 then 144.04, down 128.10 then 118.25",
+          r2(got['NVDA']['up']) == [(139.12, 0.5), (144.04, 0.618)] and r2(got['NVDA']['dn']) == [(128.10, 0.236), (118.25, 0)])
+    check("SNDK: up 101.26 then 106.48, down 94.30 then 91.42",
+          r2(got['SNDK']['up']) == [(101.26, 0.786), (106.48, 1)] and r2(got['SNDK']['dn']) == [(94.30, 0.5), (91.42, 0.382)])
+    check("QQQ: up 675.47 then 688.83, down 656.70 then 650.90",
+          r2(got['QQQ']['up']) == [(675.47, 1), (688.83, 1.272)] and r2(got['QQQ']['dn']) == [(656.70, 0.618), (650.90, 0.5)])
+    # Where the targets land against the user's. A target is on the map when it falls in a zone the
+    # user named that way, or within 0.1 daily ATR of a single price.
+    hit, miss = [], []
+    for sym, m in MAPS.items():
+        a = atr14(MAP_BARS[sym])[-1]
+        for way in ('up', 'dn'):
+            for p, r in got[sym][way]:
+                on = any(lo - 0.1 * a <= p <= hi + 0.1 * a for lo, hi in m[way])
+                (hit if on else miss).append("%s %s %.2f" % (sym, '▲' if way == 'up' else '▼', p))
+    print("  on the user's targets: %s\n  not: %s" % (", ".join(hit), ", ".join(miss)))
+    check("8 of the 12 targets fall on one of the user's, NVDA's and SNDK's two up and QQQ's 675.47 among them",
+          len(hit) == 8 and {'NVDA ▲ 139.12', 'NVDA ▲ 144.04', 'SNDK ▲ 101.26', 'SNDK ▲ 106.48', 'QQQ ▲ 675.47'} <= set(hit))
+    check("the four that do not: QQQ's 688.83 and 656.70, NVDA's 118.25 (the user's level where the base breaks, not a target) and SNDK's 94.30",
+          set(miss) == {'QQQ ▲ 688.83', 'QQQ ▼ 656.70', 'NVDA ▼ 118.25', 'SNDK ▼ 94.30'})
+
+    # The turn. The Fibonacci layer's 3 ATR finds none of the three swings; 1.5 is where all three hold.
+    print("  the swing at other turns:")
+    hold = {}
+    for rev in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0):
+        legs = {}
+        for sym in MAPS:
+            b = MAP_BARS[sym]
+            z = map_zig(b, rev)[b['t'].index('2026-12-16')]
+            legs[sym] = (z[2], b['t'][z[3]], z[4], b['t'][z[5]])
+        hold[rev] = [x for x in MAPS if legs[x] == leg(x)]
+        print("    %.2f ATR  %s" % (rev, ";  ".join("%s %.2f %s -> %.2f %s" % ((x,) + (legs[x][0], legs[x][1][5:], legs[x][2], legs[x][3][5:])) for x in MAPS)))
+    fine = []
+    for n in range(100, 201, 5):
+        rev = n / 100
+        if all((lambda b, z: (z[2], b['t'][z[3]], z[4], b['t'][z[5]]))(MAP_BARS[x], map_zig(MAP_BARS[x], rev)[MAP_BARS[x]['t'].index('2026-12-16')]) == leg(x)
+               for x in MAPS):
+            fine.append(rev)
+    print("    in steps of 0.05, all three hold from %.2f to %.2f" % (fine[0], fine[-1]))
+    check("all three swings at turns of 1.5 daily ATR, so 1.5 it is", len(hold[1.5]) == 3)
+    check("and at every turn from 1.1 to 1.55, none outside it: NVDA's 1 Dec high needs under 1.6",
+          fine == [n / 100 for n in range(110, 156, 5)])
+    check("at the Fibonacci layer's 3, none of them", hold[3.0] == [])
+    check("at 2 NVDA's is the leg from 23 Nov, and at 1 something shorter", 'NVDA' not in hold[2.0] and len(hold[1.0]) < 3)
+    # History starting later gives the same swing.
+    same = []
+    for sym in MAPS:
+        b = MAP_BARS[sym]
+        k = b['t'].index(next(t for t in b['t'] if t >= '2026-06-01'))
+        c = {f: v[k:] for f, v in b.items()}
+        z = map_zig(c)[c['t'].index('2026-12-16')]
+        if (z[2], c['t'][z[3]], z[4], c['t'][z[5]]) == leg(sym):
+            same.append(sym)
+    check("starting the candles on 1 Jun 2026 instead of a year back gives the same three swings", same == list(MAPS))
+    # The ladder and the switches are the Pine's.
+    import re
+    pine = PINE.read_text(encoding='utf-8')
+    mr = re.search(r'MAP_R = array\.from\(([^)]*)\)', pine)
+    rv = re.search(r'mapRev\s*=\s*input\.float\(([\d.]+)', pine)
+    bd = re.search(r'mapBand\s*=\s*input\.float\(([\d.]+)', pine)
+    check("the Pine's ladder, turn and zone are these: %s, %s ATR, %s ATR" % (MAP_R, MAP_REV, MAP_BAND),
+          mr and [float(x) for x in mr.group(1).split(',')] == [float(x) for x in MAP_R]
+          and rv and float(rv.group(1)) == MAP_REV and bd and float(bd.group(1)) == MAP_BAND)
+    # Friday's map, at the close of Thu 17 Dec. The bounce off each low ran 1.5 daily ATR that day and
+    # became a swing of its own, and each closed under a rung of it: price is pushing that swing on and
+    # taking back the one before, the one the maps were drawn on.
+    print("  at the close of 17 Dec, the map Friday opens on:")
+    fri = {}
+    for sym in MAPS:
+        b = MAP_BARS[sym]
+        i = b['t'].index('2026-12-17')
+        mp = fri[sym] = swing_map(b, i, b['c'][i])
+        r0 = mp['run']
+        print("    %-4s close %.2f, the swing since %.2f (%s) to %.2f (%s) %.1f%% given back, so %s; decision %.2f (%s), up %s, down %s"
+              % (sym, b['c'][i], r0[0], b['t'][r0[1]][5:], r0[2], b['t'][r0[3]][5:], 100 * (r0[2] - b['c'][i]) / (r0[2] - r0[0]),
+                 "the swing before" if mp['prev'] else "that swing", mp['dec'][0], map_name(mp['dec'][1]), mshow(mp['up']), mshow(mp['dn'])))
+    check("on 17 Dec each bounce became a swing up of its own: QQQ from 626.34, NVDA from 118.25, SNDK from 82.11",
+          [(fri[x]['run'][0], fri[x]['run'][2] > fri[x]['run'][0]) for x in ('QQQ', 'NVDA', 'SNDK')] == [(626.34, True), (118.25, True), (82.11, True)])
+    check("none gave back 23.6% of it, so each map reads the swing it was drawn on, the same three swings",
+          all(fri[x]['prev'] and fri[x]['leg'][::2] == got[x]['leg'][::2] for x in MAPS))
+    check("Friday's decisions: QQQ 664.96 the 78.6% again, SNDK 97.17 the 61.8% again, NVDA 139.12 the 50%, its first target, reached",
+          [r2([fri[x]['dec']])[0] for x in ('QQQ', 'SNDK', 'NVDA')] == [(664.96, 0.786), (97.17, 0.618), (139.12, 0.5)])
+    check("and the targets: QQQ up 675.47, SNDK up 101.26, NVDA up 144.04 and down 134.19",
+          r2(fri['QQQ']['up'])[0] == (675.47, 1) and r2(fri['SNDK']['up'])[0] == (101.26, 0.786)
+          and r2(fri['NVDA']['up'])[0] == (144.04, 0.618) and r2(fri['NVDA']['dn'])[0] == (134.19, 0.382))
+    # Read on the running swing alone it would put the decision at each new high, with only extensions above.
+    alone = {}
+    for x in MAPS:
+        b = MAP_BARS[x]
+        p0, pi, s0, si0, e0, ei0 = map_zig(b)[-1]
+        alone[x] = round(e0, 2)
+    check("read on the new swing alone the decision would sit at each day's high, 667.68, 98.44 and 138.46, "
+          "with nothing above it but extensions", alone == {'QQQ': 667.68, 'SNDK': 98.44, 'NVDA': 138.46})
+    check("names: 61.8%, 0%, 100%, ext 127.2%, ext 161.8%, 161.8%",
+          [map_name(r) for r in (0.618, 0, 1, -0.272, -0.618, 1.618)] == ['61.8%', '0%', '100%', 'ext 127.2%', 'ext 161.8%', '161.8%'])
 
 
 if __name__ == '__main__':
