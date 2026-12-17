@@ -317,6 +317,36 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  text began to be measured on the last 150 bars, the span the lines are drawn over, not 100.
  Notes above that name the 16 are left as written.)
 
+[TSLA, the block dated 2026-12-17, entered 17 Dec]
+(Wicked Stocks TSLA review of Thu 17 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Thu 17 Dec & "tomorrow" Fri 18 Dec, the wk's close, which he corrects
+ himself, "close the week today below, sorry, that's tomorrow". The transcript runs prices
+ together, 42017 as 420.17, 4823 as 348.23, 7679 & "376-7938s" as 376.79, 34678 as 346.78 &
+ "230,1.35" as 231.35, & says 5.8 for 5/8, each read as on 16 Dec, the context settling it.
+
+ He says "we rallied yesterday, Tuesday" to 376.79. The run was Tue's, high 379.02 on Yahoo, &
+ Wed's high was 371.63, so Tue is meant. Wed's low 358.93 held 1.80 above the 16 Dec block's
+ 357.13, & it closed 363.56.
+
+ It replaced the 16 Dec block, archived whole in docs/tsla_plan_retired_dec17.txt at the owner's
+ word. 346.34, the daily speed line, is read 346.84 a session on, the 0.50 a day it was already
+ stepping, & is its was line now, dated 16 Dec; 345.84, the older reading, is in that archive.
+ 346.78 is the same speed line on the wkly chart this wk, given beside it, so both stand, 0.06
+ apart. 435.58 & 269.49 are named as they stood, so 433.16 & 270.88 stay their was lines, dated
+ 10 Dec, a week before this block's Thu, & 269.49 meets 231.35 on 28 Jun 2027. 357.13 is not
+ given & went with the 16 Dec block. 322.47 is new.
+
+ Holding above the mid to upper 340s keeps 420.17 in reach, so it is a holding call above the
+ daily speed line, 346.84, as the 16 Dec buy was above 346.34. "If settled above", after 420.17
+ to 435.58 where it could top out through Q1, is read as above 435.58, the top of that region, so
+ 435.58 is a trigger & draws flat at its price, its was line kept. 498.83 is listed from the
+ 4 Dec report & is not listed again. The end of next wk is Fri 25 Dec, Christmas, so Thu 24 Dec is
+ the last session for 397.30 & 322.47. A close this wk below 346.78 names only 269.49, by the end
+ of Feb. It wants a Fri close, which a daily close cannot test, so that is in its note. Selling
+ 376.79 as a 3–5 d swing down & selling the 420s & 430s name no close, so they are in the bias. A
+ close above 397.30 over the next wk or two for 420.17–435.58 names no time for the region & has
+ no tag. The 550s are a zone in words.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]

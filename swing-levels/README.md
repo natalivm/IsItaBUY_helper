@@ -21,7 +21,8 @@ in source and is obviously wrong on a chart.
 | `tools/ledger-brief.py` | the same brief for the stocks outside the plan, read off the IsItaBUY ledger as committed on `main`. It only reads, and only through `git show` |
 | `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
-| `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the replay checks the 16 Dec calls on them |
+| `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block's calls were checked on them until it was retired |
+| `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
@@ -42,6 +43,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec15.txt` | TSLA's 14 Dec block, retired 15 Dec at the owner's instruction when the review of Tue 15 Dec replaced it: its date line, bias, 8 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood |
 | `docs/tsla_plan_retired_dec16.txt` | TSLA's 15 Dec block, retired 16 Dec at the owner's instruction when the review of Wed 16 Dec replaced it: its date line, bias, 10 levels with their 4 `was` lines and 11 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
 | `docs/tsla_panel_minors_retired_dec16.txt` | the 16 one-star levels of TSLA's 4 Dec panel, retired 16 Dec at the owner's instruction when TSLA's labels overlapped: the 16 lines verbatim, under their header |
+| `docs/tsla_plan_retired_dec17.txt` | TSLA's 16 Dec block, retired 17 Dec at the owner's instruction when the review of Thu 17 Dec replaced it: its date line, bias, 9 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood on the candle of 16 Dec |
 | `docs/mu_plan_retired_dec16.txt` | MU's trading plan of 14 Dec, retired 16 Dec at the owner's instruction (too many levels on MU) after it played out on its day: its date line, bias, 28 levels and 12 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
 | `docs/tsla_levels_retired_dec15.txt` | TSLA's 433.16 of 11 Dec, the channel top, retired 15 Dec at the owner's instruction once the 15 Dec review read it at 435.58: the line verbatim, under its header |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
@@ -632,7 +634,7 @@ block in the second, but for MU, which has only its 6 Dec levels since its 14 De
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its review of Wed 16 Dec (levels, calls and bias), which replaced the block of its 15 Dec review that day, as that had replaced its 14 Dec commentary's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 9 unrated from 16 Dec | 9 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its review of Thu 17 Dec (levels, calls and bias), which replaced the block of its 16 Dec review that day, as that had replaced its 15 Dec review's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 9 unrated from 17 Dec | 9 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 14, all unrated: 6 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
 | MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box). The trading video of the weekend of 12 Dec and the Market Leaders weekly of 12 Dec were retired on 14 Dec, and the user's trading plan of 14 Dec on 16 Dec, each at the user's request | 5, all unrated, from 6 Dec | 0 |
@@ -978,14 +980,14 @@ How each call's words became a tag, so any can be corrected:
 
 | call | words | tag |
 |---|---|---|
-| TSLA > 346.34 → 420s | buy 346.34–348.23 on a three to five week basis back into the 420s | `@3-5w` |
-| TSLA > 376.79 → 397.30 | closing today above, within two to three days, could be by Friday's close | `@2-3d` |
-| TSLA < 357.13 → 346.34-348.23 | a close today below, a retest tomorrow, Thursday | `@2026-12-17` |
-| TSLA < 346.34 → 297.38 | today below, within two to three weeks | `@2-3w` |
-| TSLA < 346.34 → 269.49 | within a couple of months, by the end of February at the latest | `@2027-02-28` |
-| TSLA < 346.78 → 297.38 | closing the week below, within two to three weeks | `@2-3w` |
-| TSLA < 346.78 → 269.49 | by the end of February at the latest | `@2027-02-28` |
-| TSLA < 346.78 → 260s | bearish rotation into the 260s and descending over the next few months, his long term being three to five months | `@3-5m` |
+| TSLA > 376.79 → 397.30 | if settled above, 397.30 likely by the end of next week or sooner | `@2026-12-25` |
+| TSLA > 435.58 → 498.83 | settled above 420.17 to 435.58, 498.83 likely within a couple of months | `@2m` |
+| TSLA > 435.58 → 550s | the 550s within about three to five months | `@3-5m` |
+| TSLA > 346.84 → 420.17 | holding above the mid to upper 340s keeps 420.17 in reach over the next three to five weeks or less | `@3-5w` |
+| TSLA < 346.84 → 322.47 | a close below, 322.47 likely by the end of next week | `@2026-12-25` |
+| TSLA < 346.84 → 297.38 | the July low within about two to three weeks | `@2-3w` |
+| TSLA < 346.84 → 269.49 | the 269.49 formation by the end of February | `@2027-02-28` |
+| TSLA < 346.78 → 269.49 | closing the week below, 269.49 likely by the end of February | `@2027-02-28` |
 | MSFT < 453.14 → 350.60 | the two to three month objective, by the end of Q1 | `@2027-03-31` |
 | MSFT < 428.40 → 398.01 | likely within another week or two | `@1-2w` |
 | MSFT < 428.40 → 350.60 | stair-stepping lower, by the end of Q1 | `@2027-03-31` |
@@ -1011,9 +1013,11 @@ How each call's words became a tag, so any can be corrected:
 | AMD > 382.61 → 514.29 | should test it over the next week or two (the 6 Dec call, restored 12 Dec) | `@1-2w` |
 | AMD > 519.56 → 606.00 / 630.67 | a three to five week target | `@3-5w` |
 
-TSLA's 11 Dec, 14 Dec and 15 Dec calls had their own tags, and they are in
-`docs/tsla_plan_retired_dec13.txt`, `docs/tsla_plan_retired_dec15.txt` and
-`docs/tsla_plan_retired_dec16.txt`. Its > 397.30 of 16 Dec, for a retest of 420.17-435.58, names no time.
+TSLA's 11 Dec, 14 Dec, 15 Dec and 16 Dec calls had their own tags, and they are in
+`docs/tsla_plan_retired_dec13.txt`, `docs/tsla_plan_retired_dec15.txt`,
+`docs/tsla_plan_retired_dec16.txt` and `docs/tsla_plan_retired_dec17.txt`. Its > 397.30 of 17 Dec,
+for 420.17-435.58, names no time, as on 16 Dec. 25 Dec, the end of next week, is Christmas, so Thu
+24 Dec is the last session either call dated that day can be met on.
 
 The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2m`, `@2w` and
 `@2-3w`) went with its retirement on 11 Dec, and its two of 12 Dec (`@2-3m` and `@3-5m`, > 390.43 for
@@ -1331,6 +1335,18 @@ inside 743–738; the two below 734 did not fire. MU keeps the five levels of th
 1255.00, 720.69, 691.75, 538.38 and 311.49, with no calls or bias. The replay checks the archive
 parses back whole and that nothing of it is left in MU.
 
+**The seventeenth retirement, TSLA's 16 Dec block, 17 Dec.** The Wicked Stocks review of Thu 17 Dec
+came in as a pasted transcript. Asked what had changed, the answer was not much: the same framework a
+day on, with 322.47 new, 397.30 given until the end of next week, the bullish case above 420.17–435.58
+back, and 357.13 not named. The user said to replace the block. Its date line, bias, 9 levels with
+their 3 `was` lines and 9 calls went to `docs/tsla_plan_retired_dec17.txt` first, verbatim. Where its
+calls stood, on Yahoo's candle of Wed 16 Dec (high 371.63, low 358.93, close 363.56): the holding call
+above 346.34 for the 420s was in force from that close, its first session; 357.13 held, 1.80 under
+the low, so no retest Thursday was called for; no other call fired. What went with it: 357.13, the
+calls for the 420s, 346.34-348.23 and the 260s, and 345.84, which was the `was` line of 346.34.
+346.34 itself is now the `was` line of 346.84. The replay checks the archive parses back whole, `was`
+lines included, and that no 16 Dec call is left.
+
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
 that went with them, archived first, verbatim, in `docs/avgo_weekly_retired_dec11.txt`.
@@ -1379,23 +1395,24 @@ stacked.
 
 **Since 16 Dec TSLA draws 17**: the panel's 428.14, 417.83 and 350.13, its 16 minors having been
 retired that day (the fifteenth retirement), 2 unrated levels left from the 4 Dec report, 1 left of
-the 11 Dec commentary's 7, 348.23, the 16 Dec review's 9 less 397.30, 357.13, 346.78 and 346.34,
-which draw as their triggers, and six triggers: 346.34 above with one call and below with two,
-376.79 and 397.30 above with one each, 357.13 below with one, and 346.78 below with three. That is 9
-at `srMinStars` 1 or 2. It drew 33 before the minors went, well past the 20 or so a fast chart
+the 11 Dec commentary's 7, 348.23, the 17 Dec review's 9 less 435.58, 397.30, 346.84 and 346.78,
+which draw as their triggers, and six triggers: 346.84 above with one call and below with three,
+376.79 and 397.30 above with one each, 435.58 above with two, and 346.78 below with one. That is 9
+at `srMinStars` 1 or 2. The 17 Dec block swapped 357.13 and 346.34 for 322.47 and 346.84, so the
+count held. It drew 33 before the minors went, well past the 20 or so a fast chart
 holds. The video's 344.3, its fib 1 at the 20 Nov low 344.33, was
 entered too and removed on 11 Dec on request; the line is archived in
 `docs/tsla_video_level_removed_dec11.txt`. The Fibonacci layer adds up to six dotted lines on top.
 417.83 and 348.23, which a later report named again, are listed once, and 433.16 is only the `was`
 line of 435.58 since its flat line was retired on 15 Dec (the thirteenth retirement). The closest
-pair is 346.34 and 346.78, 0.44 apart, both triggers, as he gives them, with 348.23 1.45 above and
-350.13 1.90 above that. Until 16 Dec 435.58 sat 0.06 over the panel's 435.52, 397.30 0.15 under its
+pair is 346.84 and 346.78, 0.06 apart, both triggers, the daily and the weekly speed line as he gives
+them, with 348.23 1.39 above and 350.13 1.90 above that; until 17 Dec it was 346.34 and 346.78, 0.44
+apart. Until 16 Dec 435.58 sat 0.06 over the panel's 435.52, 397.30 0.15 under its
 397.45 and 376.79 0.79 under its 377.58, all three minors retired that day. The four older levels that sat beside a
 14 Dec one, 378.12, 398.12, 297.83 and 231.16, were retired on 13 Dec (the seventh retirement), and
-so was the 10 Dec video's 352, 0.94 under 352.94 (the eighth). No close since 30 Nov fired a 16 Dec
-trigger but 357.13's, crossed down on 9 Dec, a week before the call. Fri 11 Dec traded through 346.78
-and 346.34, down to 343.60, and closed above both at 349.17; Tue 15 Dec traded through 376.79, up to
-379.02, and closed under it at 366.18.
+so was the 10 Dec video's 352, 0.94 under 352.94 (the eighth). No close since 30 Nov has fired a
+17 Dec trigger. Fri 11 Dec traded through 346.84 and 346.78, down to 343.60, and closed above both at
+349.17; Tue 15 Dec traded through 376.79, up to 379.02, and closed under it at 366.18.
 
 MSFT adds **9**: nine levels and two triggers, but both trigger prices are in its level list, and a
 level that is also a trigger draws only once, as the trigger. The three calls on 448.98 collapse
@@ -1589,6 +1606,54 @@ On Friday's candles, where the other checks stop, the close of 349.17 is already
 above 346.34, so the morning brief lists both of those calls as starting at Wednesday's close, the
 calls' first session, if it holds there. On the real candles Tuesday closed 366.18, above 357.13, so
 that call waits for a close below it; the replay checks both on the TSLA fixture to 15 Dec.
+
+### TSLA, the review of 17 Dec
+
+The Wicked Stocks TSLA review of Thu 17 Dec came in as a pasted transcript. Read against the 16 Dec
+block it changes little, and the user said to replace that block with it (the seventeenth
+retirement). What the review says:
+
+- **Long term**, 420.17, the two-year channel bottom, held the April lows and closed below in July;
+  holding below it allows a fall into the narrowing 231.35–269.49 zone, and a close this week,
+  Friday, below 346.78 tips its hand, with 269.49 by the end of February. The 230s and 260s are
+  "investment grade support", to buy and tuck away.
+- **Near term**, the rising speed line, 346.78 on the weekly chart this week and 346.84 on the daily
+  today, with 348.23, the 5/8 down, tested last week. The 3–5 d swing from the 340s played out at
+  376.79, which may be sold as a 3–5 d swing down. Buy the mid to upper 340s, sell the 420s and 430s,
+  through January and beyond.
+- **Calls:** above 346.84, 420.17 in 3–5 wk or less; a settle above 376.79, 397.30 by the end of next
+  week; a close above 397.30, 420.17–435.58, where it could top out through Q1; a settle above that,
+  498.83 within a couple of months and the 550s in 3–5 months, "a long way from that"; a close below
+  346.84, 322.47 by the end of next week, 297.38 in 2–3 wk and 269.49 by the end of February; a close
+  this week below 346.78, 269.49 by the end of February.
+
+It went into the first box as a block dated 2026-12-17. The judgement calls, each also in
+`docs/plan_notes.txt`:
+
+- **346.84 is the speed line read a session on.** Read 346.34 on Wednesday, it is 346.84 on Thursday,
+  exactly the 0.50 a day the 16 Dec block's line was already stepping, so 346.34 is its `was` line,
+  dated 16 Dec. 346.78 is the same line on the weekly chart, given beside it, so both stand.
+- **The weekly `was` lines are dated 10 Dec**, a week before the block's Thursday: 435.58 keeps 433.16
+  and 269.49 keeps 270.88, at 2.42 and 1.39 a week, and 269.49 meets 231.35 on 28 Jun 2027, a day
+  later than under the 16 Dec block.
+- **"If settled above" is read as above 435.58**, the top of the 420.17–435.58 region he names just
+  before. 435.58 is then a trigger, so it draws flat at 435.58 as 346.84 does, its `was` line kept.
+  On 15 Dec the 550s came from a weekly settle above 420.17. 498.83 is already listed from the 4 Dec
+  report and is not listed again.
+- **"Yesterday, Tuesday"**: the run to 376.79 was Tuesday's, high 379.02. Wednesday's high was 371.63.
+- **The end of next week is Fri 25 Dec**, Christmas, so Thu 24 Dec is the last session for 397.30 and
+  322.47.
+- **Selling 376.79 or the 420s and 430s names no close and no target**, so it is in the bias.
+
+The garbled numbers are read as on 16 Dec, the context settling each: 4823 as 348.23, 7679 and
+"376-7938s" as 376.79, 42017 as 420.17, 34678 as 346.78, "230,1.35" as 231.35, 5.8 as 5/8.
+
+On Friday's candles, where the other checks stop, the close of 349.17 is already above 346.84, so the
+morning brief lists the call for 420.17 as starting at Thursday's close, the call's first session, if
+it holds there; 346.84 and 346.78 below are the second and third nearest triggers. On the real
+candles Wednesday closed 363.56, so it starts Thursday if that close holds above 346.84; the replay
+checks it on the TSLA fixture to 16 Dec, and that a close under 346.78 would fire both speed lines'
+calls, a daily close being all the script reads.
 
 ### MU, the user's trading plan of 14 Dec
 
@@ -1967,7 +2032,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, and 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, and 81,842 with TSLA's 17 Dec review in place of its 16 Dec block. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
