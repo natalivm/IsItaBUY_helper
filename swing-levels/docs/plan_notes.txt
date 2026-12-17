@@ -612,3 +612,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  is inside 128–130, & 131 & 133 sit between the map's 130, 132 & 134. SNDK's 106.50 is 0.02 > the
  106.48 of 8 Dec, 100–101.30 holds 100.44 & its top is 0.26 > 101.04, 98.50 is 0.75 < 99.25,
  92–93 is 0.90 > 91.10 & 87.20 is 1.02 < 88.22. Nothing older was moved or removed.)
+
+[QQQ & NVDA's 10 Dec video blocks & SNDK's two 8 Dec blocks, retired 17 Dec]
+(At the owner's word, once the Friday maps above were in, the older blocks of the three went, QQQ's
+ 3 levels & 2 calls, NVDA's 4 levels & 2 calls, SNDK's 11 levels & 6 calls, & the three biases,
+ archived whole in docs/qqq_nvda_sndk_retired_dec17.txt w/ where each call stood on the candles to
+ 16 Dec. Each ticker keeps only its map. Notes above that name their prices are left as written.)

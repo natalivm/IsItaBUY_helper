@@ -361,9 +361,11 @@ def run():
           any(nm[0] == 'VAH' and any(x.startswith('VWAP ') for x in nm) for _, nm, _ in o1)
           and any(nm[0] == 'POC' and any(x.startswith('VAL ') for x in nm) for _, nm, _ in o1))
     o1, _, _, _ = lines('QQQ', '15m', True)
-    check("QQQ's 15m, were it in fastSyms: the recent 0.382 and 0.5 named on the pasted 649.02 and 640.85",
-          any(p == 649.02 and 'Fib recent 0.382 649.02' in nm for p, nm, _ in o1)
-          and any(p == 640.85 and 'Fib recent 0.5 640.85' in nm for p, nm, _ in o1))
+    # Until 17 Dec the video's 649.02 and 640.85 were pasted and took these two fibs' names. They went
+    # with the video's block when the user's Friday map came in, and the map's 650 and 640 take them.
+    check("QQQ's 15m, were it in fastSyms: the recent 0.382 and 0.5, 649.02 and 640.85, named on the map's 650 and 640",
+          any(p == 650 and 'Fib recent 0.382 649.02' in nm and nm[0] == 'pasted' for p, nm, _ in o1)
+          and any(p == 640 and 'Fib recent 0.5 640.85' in nm and nm[0] == 'pasted' for p, nm, _ in o1))
 
     print("\n Extended hours: TSLA 5m to 12:10 ET on 17 Dec, the Fibonacci swings")
     e = EXT['TSLA_5m_ext']
