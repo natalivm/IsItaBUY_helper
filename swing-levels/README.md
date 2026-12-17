@@ -23,6 +23,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block's calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
+| `tools/fixtures/maps_daily_dec16.json` | Yahoo's daily bars of QQQ, NVDA and SNDK, 1 to 16 Dec: the replay checks the swing each of the user's Friday maps of 17 Dec draws on them |
 | `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
 | `tools/fixtures/ext_bars_dec17.json` | TSLA's 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
@@ -733,7 +734,8 @@ unrated level at any setting above 0, which is why it defaults to 0.
 
 The defaults carry nineteen tickers. SPY, QQQ, NVDA, IWM, VIX and AVGO are in the second box only,
 and since 12 Dec the Market Leaders tickers have their 6 Dec levels in the first and their 12 Dec
-block in the second, but for MU, which has only its 6 Dec levels since its 14 Dec plan was retired on 16 Dec:
+block in the second, but for MU, which has only its 6 Dec levels since its 14 Dec plan was retired on 16 Dec.
+SNDK's blocks of 8 Dec are in the first box and the user's Friday map of 17 Dec in the second:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
@@ -749,11 +751,11 @@ block in the second, but for MU, which has only its 6 Dec levels since its 14 De
 | INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 4 from 6 Dec, 4 from 12 Dec | 5 |
 | AVGO | the user's update of 14 Dec 2026 (levels, calls and bias, second box), after which the Market Leaders weekly of 12 Dec was retired the same day at the user's request | 20, all unrated | 7 |
 | AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels and one restored call, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 7, all unrated: 4 from 6 Dec, 3 from 12 Dec | 4 |
-| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
+| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026. The user's Friday swing map of 17 Dec (levels, calls and bias, second box) | 22, all unrated: the user's 8 and 3 read off the volume on request, 11 from the map | 9 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
 | SPY | a trading video of Thu 10 Dec 2026 and the daily chart in it, entered 11 Dec | 8, all unrated: 6 fibs as printed, 701 and 699 as spoken | 3 |
-| QQQ | the same video and its daily chart | 3, all unrated: 2 fibs as printed, 634 as spoken | 2 |
-| NVDA | the same video, spoken, no chart | 4, all unrated | 2 |
+| QQQ | the same video and its daily chart; the user's Friday swing map of 17 Dec | 13, all unrated: 2 fibs as printed, 634 as spoken, 10 from the map | 4 |
+| NVDA | the same video, spoken, no chart; the user's Friday swing map of 17 Dec | 17, all unrated: 4 from the video, 13 from the map | 4 |
 | IWM | the same video, spoken, no chart | 2, all unrated | 1 |
 | VIX | the same video, spoken, no chart | 5, all unrated | 0 |
 
@@ -1829,6 +1831,33 @@ plan's prices stay out. Three lines sat near the 12 Dec block's: 353 was 0.58 un
 carried a call each way, and 388–392 and 407–414 held 390.43 and 407.55. Asked, the owner said to
 remove the whole 12 Dec block, the ninth retirement, so this block is AVGO's only one.
 
+### QQQ, SNDK and NVDA, the user's Friday swing maps of 17 Dec
+
+The user sent three charts on Thu 17 Dec, each a swing map for Fri 18 Dec drawn on the daily candles
+to 16 Dec, with a 1H snapshot of 17 Dec. They went into the second box as three blocks dated
+2026-12-17, after everything else, entered as the user's own plans are: each zone by both ends,
+every level unrated, a zone target kept in words. Each bias is the map's own words, so it is the
+last bias of its ticker and the one read. The older QQQ, NVDA and SNDK blocks stay as they were.
+
+| map | up, on a 1H close above and hold | down | decision |
+|---|---|---|---|
+| QQQ (664.05) | 666 → 670.95 first, then the 675.47–677.74 stretch | < 659 → 650–652, then 640–642; a failed reclaim of 659 favours the pullback | 664–666 |
+| SNDK (97.69) | 98.50 → 100–101.30 first, then the 103–106.50 stretch; 101.26 is the 78.6% | < 95 → 92–93; < 92, 87.20 comes into view | 97–98.50 |
+| NVDA (135.83) | 138 → 139–141 first, then the 144–146 stretch, the 61.8%; 139.12 is the 50% | < 132 → 128–130, then 123–125; < 118.25 the rebound base breaks | 134–138 |
+
+The script reads a call on the day's close, not on a 1H close, so each fires on the close of the
+day that ends through its trigger. NVDA's 118.25 names no target, so it is a level and part of the
+bias, not a call. The swing each map draws is printed on Yahoo's daily candles to the cent (QQQ's
+3 Dec high 675.47, 10 Dec high 657.43 and 15 Dec low 626.34; NVDA's 1 Dec high 159.98, 9 Dec high
+134.39 and 16 Dec low 118.25; SNDK's 4 Dec high 106.48, 10 Dec high 96.30 and 15 Dec low 82.11), and
+the two fibs are the swing's own: 139.12 the 50% of 159.98 to 118.25, 101.26 the 78.6% of 106.48 to
+82.11. The swing points that only mark the drawn swing are not targets and stay out; 675.47 the QQQ
+map names, so it went in, the replay having held it out as the video's ladder top until then.
+
+Beside older lines: QQQ's 650–652 sits 0.98 over the video's 649.02 and 640–642 holds its 640.85;
+NVDA's 134–138 holds the video's 134.5; SNDK's 106.50 is 0.02 over the 106.48 of 8 Dec, and its map
+puts 11 lines among that block's 11, for 22 in all. Nothing older was moved or removed.
+
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
 
 **Replaced the same day** by the Market Leaders weekly of 12 Dec at the user's request (see the
@@ -2150,7 +2179,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, and 85,529 once its switch was renamed from `fibOn`, a name already taken. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, and 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

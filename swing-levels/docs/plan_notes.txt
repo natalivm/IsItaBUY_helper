@@ -584,3 +584,31 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  its day. Mon 14 Dec traded 765.26 to 806.34, through the 772 entry & every call target up to
  798–800, then fell through 751–750 to 738.27 & closed 739.65. MU keeps the 5 levels of the 6 Dec
  wkly in the first box & has no calls or bias. The note above is left as written.)
+
+
+[QQQ, SNDK & NVDA, the user's Friday swing maps dated 2026-12-17, entered 17 Dec]
+(Three charts the user sent Thu 17 Dec 2026, each headed Friday swing map for Fri 18 Dec, daily
+ candles through 16 Dec & a 1H snapshot of 17 Dec, QQQ 664.05, SNDK 97.69 & NVDA 135.83. Entered
+ as given at the end of the second box, after the video block of 10 Dec for QQQ & NVDA, like the
+ user's own plans. A zone goes in by both ends, every level carries a dash, meaning unrated, & a
+ zone target is kept in words. Each bias is the map's two lines of words, so it is the last bias
+ of its ticker & the one read. Each map's calls key off the 1H close it names, 666, 98.50 & 138
+ up, 659, 95 & 132 down, & SNDK's < 92 for 87.20. NVDA's < 118.25, the rebound base breaks,
+ names no target, so it is a level & part of the bias, not a call. The script reads calls on
+ daily closes, not 1H ones, so a call fires on the close of the day. The open & close times
+ the maps print, in Kyiv time, are left out, being clock times.
+
+ The swing each map draws is printed on candles. On Yahoo's daily candles QQQ's is the 3 Dec high
+ 675.47, the 10 Dec high 657.43 & the 15 Dec low 626.34, NVDA's the 1 Dec high 159.98, the 9 Dec
+ high 134.39 & the 16 Dec low 118.25, & SNDK's the 4 Dec high 106.48, the 10 Dec high 96.30 & the
+ 15 Dec low 82.11, all to the cent. NVDA's 139.12 is the 50% of 159.98 to 118.25 & 144–146 holds
+ its 61.8%, 144.04. SNDK's 101.26 is the 78.6% of 106.48 to 82.11, 4 cents < 101.30, the top of
+ the first target, so both draw. The swing points that mark the drawn swing & are not among the
+ targets, 657.43, 626.34, 159.98, 134.39, 96.30 & 82.11, stay out, as do the snapshot prices &
+ the dashed downtrend lines, which the trendline layer draws for itself.
+
+ Beside older lines. QQQ's 650–652 sits 0.98 > the video's 649.02, & 640–642 holds its 640.85,
+ the trigger for 649.02. NVDA's 134–138 holds the video's 134.5, its trigger for the 20 DMA, 129
+ is inside 128–130, & 131 & 133 sit between the map's 130, 132 & 134. SNDK's 106.50 is 0.02 > the
+ 106.48 of 8 Dec, 100–101.30 holds 100.44 & its top is 0.26 > 101.04, 98.50 is 0.75 < 99.25,
+ 92–93 is 0.90 > 91.10 & 87.20 is 1.02 < 88.22. Nothing older was moved or removed.)
