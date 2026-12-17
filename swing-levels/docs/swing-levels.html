@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2081 lines</span><span>145.3 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2092 lines</span><span>146.1 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -179,7 +179,8 @@ pocCol   = input.color(#e040fb, &quot;POC&quot;, group = GRP_VP)
 vpPrvCol = input.color(#b0bec5, &quot;Previous period&quot;, group = GRP_VP)
 
 fastMin = input.int(60, &quot;A fast chart is one under (minutes)&quot;, minval = 1, group = GRP_FT)
-fastFib = input.bool(true, &quot;Its Fibonacci swings in daily ATR&quot;, group = GRP_FT, tooltip = &quot;The ladders then come from the swings the daily chart sees, and sit as far apart as they do there.&quot;)
+fastSyms = input.string(&quot;MU&quot;, &quot;Larger chunks on these tickers&quot;, group = GRP_FT, tooltip = &quot;Comma-separated. Every other ticker draws each line on its own, with its usual Fibonacci.&quot;)
+fastFib = input.bool(true, &quot;Their Fibonacci swings in daily ATR&quot;, group = GRP_FT, tooltip = &quot;The ladders then come from the swings the daily chart sees, and sit as far apart as they do there.&quot;)
 fastGap = input.float(0.15, &quot;Computed lines closer than × daily ATR share one&quot;, minval = 0, step = 0.05, group = GRP_FT, tooltip = &quot;Named on the label of the line already drawn, with its own price. Pasted lines never merge. 0 = off.&quot;)
 
 planText  = input.text_area(&quot;TSLA:\n428.14 ****  multi-week contain\n417.83 ****  multi-week contain\n350.13 ***  wkly containment  DP\n\nTSLA:\n557.42 -  6 yr long term rising channel top\n498.83 -  Expected within 2–3 mo if we hold &gt; 428.79\n\nTSLA:\n348.23 -  5/8 downside Fibonacci\n\nTSLA:\nfrom 2026-12-17\nbias Long term, 420.17, the two-yr channel bottom, closed below in Jul, a sell signal that played out, &amp; that leaves it highly susceptible to bearish continuation, &amp; holding below it allows a fall into the narrowing 231.35–269.49 in the coming mo, tipped by a close this wk, Fri, &lt; 346.78. Near term, support at the rising speed line, 346.78 wkly &amp; 346.84 daily, tested repeatedly for a couple of mo, &amp; at 348.23, the 5/8 downside Fibonacci, tested last wk. The 3–5 d swing from the mid to upper 340s to the mid 370s played out Tue at 376.79, which may be sold as a 3–5 d swing ↓, still in the midst of it. Buy the mid to upper 340s, sell the 420s &amp; 430s, through Jan &amp; beyond. A settle &gt; 420.17–435.58 flips it bullish for Q1, a long way off\n435.58 -  Top of the 420.17–435.58 region, on the wkly chart. Could top out there through all of Q1. A settle above flips the bearish framework bullish\nwas 433.16 on 2026-12-10\n420.17 -  Former two-yr channel bottom. Held the Apr lows, closed below in Jul, tested quite a bit over the last few mo. In reach again in 3–5 wk or less holding above the mid to upper 340s\n397.30 -  Classic 5/8 upside Fibonacci, correlates w/ the Oct–Nov highs. Can tap out on a wkly basis\n346.84 -  Rising speed line on the daily chart, today. A close below, not seen today, 322.47 by the end of next wk &amp; 297.38 in 2–3 wk\nwas 346.34 on 2026-12-16\n346.78 -  Rising speed line on the wkly chart, this wk. A close this wk, Fri, below tips its hand ↓, 269.49 by the end of Feb\n322.47 -  Likely by the end of next wk after a close &lt; 346.84\n297.38 -  The Jul low, within ~2–3 wk of a close &lt; 346.84\n269.49 -  The 269.49 formation, narrowing long-term support ↓ 231.35. By the end of Feb on a close &lt; 346.84, or this wk &lt; 346.78\nwas 270.88 on 2026-12-10\n231.35 -  Bottom of the narrowing zone of long-term support, can absorb selling through all of 2027. The 230s &amp; 260s are investment grade support, to buy &amp; tuck away for the long haul\n&gt; 376.79 =&gt; 397.30 @2026-12-25  Can contain daily highs if seen today. A settle above shifts the 3–5 d swing southbound to the upside, 397.30 by the end of next wk or sooner, to tap out on a wkly basis\n&gt; 397.30 =&gt; 420.17-435.58  A close above over the next wk or two, &amp; 420.17–435.58, where it could top out through all of Q1\n&gt; 435.58 =&gt; 498.83 @2m  A settle above flips the Q1 bearish framework on its head, 498.83 likely within a couple of mo. A long way from that now\n&gt; 435.58 =&gt; 550s @3-5m  &amp; the 550s within ~3–5 mo\n&gt; 346.84 =&gt; 420.17 @3-5w  Holding above the mid to upper 340s keeps 420.17 in reach in 3–5 wk or less. Buy the mid to upper 340s, sell the 420s &amp; 430s\n&lt; 346.84 =&gt; 322.47 @2026-12-25  A close below, not seen today, &amp; 322.47 likely by the end of next wk\n&lt; 346.84 =&gt; 297.38 @2-3w  The Jul low within ~2–3 wk\n&lt; 346.84 =&gt; 269.49 @2027-02-28  The 269.49 formation by the end of Feb\n&lt; 346.78 =&gt; 269.49 @2027-02-28  A close this wk, Fri, below tips its hand ↓, &amp; 269.49 likely by the end of Feb\n\nMSFT:\n536.96 -  Structure the sell signal came below a month ago. The upper zone, 530s\n495.90 -  High of the low. An important upward pivot into later Dec\n428.40 -  5/8 downside pivot from the Jun low against the more recent Nov high\n398.01 -  Pivot area. Not significant support, more a target w/ present volatility\n349.67 -  Horizontal off the 2021 high. Drawn on the chart, not discussed in the report\n344.79 -  Horizontal at the 2025 low. Drawn on the chart, not discussed in the report\n\nMETA:\n679.60 -  Holding below keeps a lid on buying. A close above is a good low, at least for Dec\n543.58 -  Long-term rising channel bottom, support in play by the end of Dec, Jan anyway\n509.77 -  Falling lower line of the congestion. A close below means erosion into 358–384\n384.33 -  Horizontal off the 2021 high\n358.61 -  5/8 of 22-25, as printed on the chart\n327 -  Lower zone of long-term support where the market can be bought long term. Significant enough to absorb selling on an annual basis\n\nMU:\n1255.00 -  The 2026 high. Drawn on the chart, not discussed in the commentary\n720.69 -  High of the low. Settled above it last week by a narrow margin, at 727.08\n691.75 -  Short-term descending channel top. A wkly close back below means a 538.38 retest\n538.38 -  Channel bottom, tested 2 wk ago. Base of support for mthly &amp; quarterly selling\n311.49 -  Horizontal from the low before the 2026 run-up. Target of wkly ▼ 538.38\n\nSPCX:\n225.64 -  The ATH, in Jun. Drawn on the chart, not discussed in the commentary\n185.00 -  Close of the week that made the 225.64 high. Drawn on the chart, not discussed in the commentary\n180.97 -  The low 180s. Expected by the end of Jan or sooner after ▲ 141.87\n165.15 -  Rising channel bottom, the formation the sell signal came below the week of Oct 26. Could contain wkly buying pressures\n149.83 -  The descending channel top as spoken the second time. The first time it was 139.83\n141.87 -  High of the low. A close above is a good low for Dec. Go long, stay long through Dec\n104.83 -  The Aug low, the all-time low of the short-lived stock. The objective, &amp; the top of 98.11–104.83\n98.11 -  Bottom of 98.11–104.83, the 3–5 wk target\n\nGOOGL:\n363.23 -  Steep rising line, broken in Oct. Drawn on the chart, not discussed in the commentary\n181.70 -  Simple three-year long-term trend line, the lower 180s. May contain quarterly selling pressures when tested\n\nAMZN:\n307.04 -  Channel top as drawn on the second chart. Drawn on the chart, not discussed in the commentary\n274.48 -  The high settlement price, the ATH on the wkly chart. Named in the commentary w/o a number\n\nTSM:\n385.46 -  High of the low. With 384.22, sellable resistance that was almost tested last week. A close this week above is a nice buy signal\n318.48 -  The low settlement price from 3 wk ago. In play over the next week or two &lt; 384.22–385.46\n\nPLTR:\n209.58 -  The high settlement price on the wkly chart, as spoken. May contain mthly buying pressures. Top of 207.52–209.58\n207.52 -  Bottom of 207.52–209.58, expected by the end of Dec or sooner after a close this week &gt; 184.45\n184.45 -  Low of the high. Price held below it the last few weeks. A close this week above → 207.52–209.58\n167.13 -  High of the low. Price held above it the last few weeks &amp; could keep trading between here &amp; 184.45\n128.87 -  Top of 126.23–128.87, the mid to upper 120s. A 2–3 wk target after ▼ 147.94\n126.23 -  Bottom of 126.23–128.87, the mid to upper 120s\n66.12 -  Top of 63.40–66.12. Drawn on the chart, not discussed in the commentary\n63.40 -  Bottom of 63.40–66.12. Drawn on the chart, not discussed in the commentary\n\nINTC:\n139.57 -  A-B+A, the 26 yr wave count. Drawn on both charts, not discussed in the commentary\n84.75 -  The 3/8 upside Fibonacci. 2–3 mo or sooner after ▲ 60.90, 3–5 wk only w/ an expansion of volatility\n71.69 -  Long-term rising channel top on the mthly chart. Drawn on the chart. The spoken channel top at 1690, the aggressive up pivot through Dec &amp; well into Jan, is this or 60.90\n41.76 -  Former channel top on the mthly chart. In reach while holding &lt; 60.90. Can contain selling through all of 2027 perhaps\n\nAMD:\n606.00 -  Low of the high. The low 600s, expected within ~3–5 wk of a close this week &gt; 514.29\n514.29 -  The formation to test over the next week or two, which may contain Dec highs. A close this week above → the low 600s\n382.61 -  Rising channel bottom, tested ~2 wk ago. Defines the bullish trend &amp; the HH/HL framework. Investment grade support that can be bought through Q1\n267.07 -  The area ▼ 382.61 erodes to within 3–5 wk. May contain mthly selling pressures\n\nAMD:\nfrom 2026-12-06\n&gt; 382.61 =&gt; 514.29 @1-2w  Holding &gt; 382.61, the bullish trend, 514.29 should be tested over the next week or two, where Dec highs may be contained\n\nSNDK:\n126.99 -  Close of 29 Jul, a day on 1.9× the 50-day avg volume. Top of the thin volume pocket 121–127\n121.02 -  High of 5 Nov, the gap down on the heaviest volume since Feb, 3.3× avg. Bottom of the thin pocket above\n110.28 -  The closes of 9 &amp; 13 Nov, 110.81 &amp; 110.63, on a volume shelf\n106.48 -  From the volume, added 8 Dec. High of 4 Dec, where the break above the pivot zone stopped, on 1.7× avg volume\n101.04 -  Closes of 16 Nov &amp; 3 Dec, 101.14 &amp; 101.12. Top of the pivot zone, the most traded price since Oct\n100.44 -  Low of 5 Nov, 100.50 on the candles, the heavy volume day. Inside the pivot zone\n99.25 -  Bottom of the pivot zone. High of 23 Nov, 99.07\n91.10 -  Inside the 88–94 volume shelf, the second most traded since Oct. Close of 7 Dec, 90.83\n88.22 -  Support on closes. The lows of 88.28 on 7 Dec, 86.01 on 8 Dec &amp; 87.79 on 9 Dec all closed back above it. Lost on 10 Dec, closes of 85.43 &amp; 85.59 since\n78.25 -  From the volume, added 8 Dec. The most traded price of the last 12 mo, inside the 72–81 Feb base. Also the low of 20 Nov\n67.02 -  From the volume, added 8 Dec. Low of 25 Nov, the low of the decline, on top of the 30 Jan low of 66.62 made on the heaviest volume of the year, 3.1× avg\n\nSNDK:\nfrom 2026-12-08\nbias Under the 99.25–101.04 pivot zone, the most traded prices since Oct, after the 3 &amp; 4 Dec break above it failed at 106.48. Lost 88.22 &amp; the 88–94 volume shelf on closes, 85.43 on 10 Dec &amp; 85.59 on 11 Dec, low 82.62. The next heavy volume is the Feb base, 72–81, w/ 78.25 the most traded price of the year. A daily close back &gt; 88.22 steadies it, daily ▲ 101.04 turns it up.\n&gt; 101.04 =&gt; 110.28  ▲ the pivot zone &amp; the first target is the 110.28 volume shelf, past 106.48, where the 4 Dec break stopped\n&gt; 110.28 =&gt; 121.02  Through the shelf, the high of the 5 Nov gap down is next\n&gt; 121.02 =&gt; 126.99  &gt; 121.02 there is almost no volume ↑ 127, so the 29 Jul close is the next stop\n&lt; 99.25 =&gt; 88.22  ▼ the pivot zone &amp; 88.22 is next. Fired 7 Dec &amp; reached 8 Dec, at a low of 86.01\n&lt; 88.22 =&gt; 78.25  ▼ 88.22 &amp; the next heavy volume is the Feb base, 72–81, w/ the point of control of the year at 78.25\n&lt; 78.25 =&gt; 67.02  ▼ the point of control &amp; the 67.02 low of 25 Nov is next, on the 30 Jan low of 66.62\n\nAKAM:\n147.71 -  Third target. Close of 8 May, the earnings gap, on 5.5× a normal day&#x27;s volume. Wkly closes held 147–151 for 5 wk\n131.08 -  Second target. High of 10 Jul, the summer high. Above it almost nothing traded ↑ the May highs\n128.46 -  High of 25 Sep, the heaviest volume day of the year at 8× normal. It opened 125.23 &amp; closed 113.94. Top of the summer range\n124.97 -  First target, from the plan. Just under the 125–128.46 summer ceiling. Take half off &amp; move ✕ to the entry\n113.61 -  Entry, from the plan. The 8 Dec close was 113.62, on the 113.94 close of 25 Sep, whose sellers sit overhead\n108.84 -  Better entry. Low of 8 Dec &amp; of 26 Jun to the cent, inside 104–110.66, the most traded since Sep\n104.07 -  Low of 25 Aug. Bottom of that volume band, where the volume profile puts ✕, at 103.95\n102.25 -  ✕, from the plan. Under the volume band &amp; above the 100.77 low of 8 Sep\n100.77 -  Low of 8 Sep, the summer range low. Below it volume is light ↓ 82–93\n93.53 -  Close of 23 Oct, also that week&#x27;s close. Top of 82–93, the heaviest since Sep\n\nAKAM:\nfrom 2026-12-08\nbias The entry fired on the 8 Dec close, 113.62, held 113.80 on 9 Dec, then fell back under it, closing 107.94 on 10 Dec &amp; 109.33 on 11 Dec, low 107.12. That is inside 104–110.66, the most traded prices since Sep, near the 108.84 better entry. The 25 Sep sellers sit overhead, 113.94–128.46. A daily close back &gt; 113.61 enters again for the same targets. Daily ▼ 102.25 ends it.\n&gt; 113.61 =&gt; 124.97  The entry. Daily ▲ 113.61, made on 8 Dec at 113.62. The first target sits just under the 125–128.46 ceiling. Take half there &amp; move ✕ to 113.61\n&gt; 124.97 =&gt; 131.08  ▲ the first target is a close into the 25 Sep selling, &amp; through it the Jul high is next\n&gt; 131.08 =&gt; 147.71  Above the Jul high almost nothing traded ↑ the May highs, so a move tends to run to the 8 May close, the third target\n&lt; 102.25 =&gt; 93.53  ✕. ▼ 102.25 has lost the summer range &amp; the volume band, &amp; volume is light ↓ 82–93&quot;, &quot;Swing plan&quot;, group = GRP_PL)
@@ -237,9 +238,12 @@ dPack() =&gt;
 [dC, dC1, dC2, dA, dA1, dT, dT1, dH, dH1, dL, dL1] = request.security(syminfo.tickerid, &quot;1D&quot;, dPack(), lookahead = barmerge.lookahead_on)
 bool dayUnder = timeframe.in_seconds(timeframe.period) &lt; 86400
 <span class="c">// A fast chart is one under fastMin, an hour by default, the same line the volume profile&#x27;s Auto</span>
-<span class="c">// period draws between a day and a week. On one its computed lines are spaced in daily ATR.</span>
+<span class="c">// period draws between a day and a week. On a fast chart of a ticker in fastSyms, MU alone by</span>
+<span class="c">// default, the computed lines are spaced in daily ATR. Every other chart draws its levels as it did</span>
+<span class="c">// before 17 Dec (asked for that day: larger chunks on MU, everything else as it was).</span>
+bool chunky   = str.contains(&quot;,&quot; + str.replace_all(str.upper(fastSyms), &quot; &quot;, &quot;&quot;) + &quot;,&quot;, &quot;,&quot; + str.upper(syminfo.ticker) + &quot;,&quot;)
 bool isFast   = timeframe.in_seconds(timeframe.period) &lt; fastMin * 60
-bool fastFold = isFast and fastGap &gt; 0
+bool fastFold = isFast and chunky and fastGap &gt; 0
 <span class="c">// Every line ends at xr and its label starts LEAD bars further right, at the bar the labels</span>
 <span class="c">// always stood on. A thin leader joins the two, so a label the stack has moved off its line</span>
 <span class="c">// still points at it.</span>
@@ -529,13 +533,14 @@ fibZig(float rev, float unit) =&gt;
 <span class="c">    // starts from it, since the low price is bouncing from is the one whose buyers matter.</span>
     [zLo, zLoB, zLoT, zUp ? zExt : zHi, zUp ? zExtB : zHiB, zUp ? zExtT : zHiT, zUp ? zLo : zExt, zUp ? zLoB : zExtB, zUp ? zLoT : zExtT]
 
-<span class="c">// On a fast chart the turns are counted in the day&#x27;s ATR, as of the day before (17 Dec, asked for as</span>
-<span class="c">// larger chunks). Counted in its own, QQQ&#x27;s 15m ladder at the 16 Dec close ran from 626.34, the</span>
-<span class="c">// last bar of 15 Dec, to 641.92, a swing under a day&#x27;s range, with rungs $2 to $4 apart. Now a fast</span>
-<span class="c">// chart&#x27;s ladders are the daily chart&#x27;s, give or take where inside a day a turn is confirmed: QQQ&#x27;s</span>
-<span class="c">// 15m runs from 606.23 on 20 Nov to 675.47 on 3 Dec and puts its 0.382 and 0.5 at 649.02 and 640.85,</span>
-<span class="c">// the two fibs the video of 10 Dec named, to the cent.</span>
-bool  fibFast = isFast and fastFib
+<span class="c">// With larger chunks, on a fast chart of a ticker in fastSyms, the turns are counted in the day&#x27;s</span>
+<span class="c">// ATR, as of the day before (17 Dec, asked for as larger chunks on MU). The ladders are then the</span>
+<span class="c">// daily chart&#x27;s, give or take where inside a day a turn is confirmed. Counted in its own ATR, QQQ&#x27;s</span>
+<span class="c">// 15m ladder at the 16 Dec close ran from 626.34, the last bar of 15 Dec, to 641.92, a swing under</span>
+<span class="c">// a day&#x27;s range, with rungs $2 to $4 apart. With QQQ in fastSyms it runs from 606.23 on 20 Nov to</span>
+<span class="c">// 675.47 on 3 Dec and puts its 0.382 and 0.5 at 649.02 and 640.85, the two fibs the video of 10 Dec</span>
+<span class="c">// named, to the cent. Every other chart counts them in its own ATR, as before.</span>
+bool  fibFast = isFast and chunky and fastFib
 float fibUnit = fibFast ? dA1 : atrv
 [zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit)
 [zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit)
@@ -1351,7 +1356,7 @@ setTip(string t) =&gt;
     qTip.set(qTip.size() - 1, t)
 
 <span class="c">// The lines a computed level can be named on instead of drawn, each with the index of its label:</span>
-<span class="c">// every pasted line, and on a fast chart every computed line drawn before it as well.</span>
+<span class="c">// every pasted line, and with larger chunks every computed line drawn before it as well.</span>
 var array&lt;float&gt; pkPx = array.new&lt;float&gt;()
 var array&lt;int&gt;   pkQ  = array.new&lt;int&gt;()
 
@@ -1365,7 +1370,7 @@ foldOn(float p, array&lt;float&gt; px, float d) =&gt;
                 on := m
     on
 
-<span class="c">// On a fast chart a computed line that is drawn takes folds from those after it. Its label is the</span>
+<span class="c">// With larger chunks a computed line that is drawn takes folds from those after it. Its label is the</span>
 <span class="c">// one just queued.</span>
 foldKeep(float p) =&gt;
     if fastFold
@@ -1514,6 +1519,12 @@ emitTags(int x, float row) =&gt;
     qTxt.clear()
     qTip.clear()
 
+<span class="c">// The VWAP&#x27;s dotted stub, from the last bar, where its plot stops, out to its name.</span>
+vwStub(float p, string word, string tip) =&gt;
+    addLine(bar_index, p, xr, p, color.new(vwCol, 40), 1, line.style_dotted)
+    addTag(p, &quot;  VWAP &quot; + word, vwCol)
+    setTip(tip)
+
 <span class="c">// A profile level: named on a pasted line within d of it, like a Fibonacci level, or else drawn</span>
 <span class="c">// from where its period began with its name at the right edge. True when it was folded.</span>
 vpMark(float p, int x0, string nm, string ex, color c, int w, string sty, array&lt;float&gt; px, array&lt;int&gt; qi, float d) =&gt;
@@ -1547,7 +1558,7 @@ if barstate.islast
     pkPx.clear()
     pkQ.clear()
 <span class="c">    // A level within foldD of a line already drawn is named on that line&#x27;s label: fibConf daily ATR</span>
-<span class="c">    // from a pasted line, and on a fast chart fastGap daily ATR from any line, whichever is wider.</span>
+<span class="c">    // from a pasted line, and with larger chunks fastGap daily ATR from any line, whichever is wider.</span>
     float dAtrL = dHigher ? (not na(lA) and lA.size() &gt; 0 ? lA.last() : na) : dA
     float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)
 
@@ -1818,7 +1829,7 @@ if barstate.islast
             lvDrawn += 1
 
 <span class="c">    // ── Fibonacci: two ladders from this chart&#x27;s swings, the nearest levels either side ──</span>
-<span class="c">    // Confluence is counted in the unit the swings were: the day&#x27;s ATR on a fast chart.</span>
+<span class="c">    // Confluence is counted in the unit the swings were: the day&#x27;s ATR with larger chunks.</span>
     float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : atrv)
     fibTxt   := &quot;&quot;
     fibTip   := &quot;&quot;
@@ -1904,7 +1915,7 @@ if barstate.islast
 <span class="c">                    // On a pasted line, within fibConf daily ATR of it, the fib is named on that</span>
 <span class="c">                    // line&#x27;s label and draws nothing of its own (12 Dec, on request: AVGO&#x27;s 355</span>
 <span class="c">                    // trigger and the 353.22 fib under it read as two levels saying one thing).</span>
-<span class="c">                    // On a fast chart, within fastGap daily ATR of any line drawn before it.</span>
+<span class="c">                    // With larger chunks, within fastGap daily ATR of any line drawn before it.</span>
                     int on = foldOn(p, pkPx, foldD)
                     if on &gt;= 0
                         string fn = &quot;Fib &quot; + fNm.get(j) + (fastFold ? &quot; &quot; + str.tostring(p, format.mintick) : &quot;&quot;)
@@ -1932,8 +1943,12 @@ if barstate.islast
         vpTxt := &quot;no volume&quot;
         vpTip := &quot;This symbol reports no volume, so there is no VWAP or profile to draw.&quot;
     else
-        string side = &quot;&quot;
+        string side  = &quot;&quot;
+        string vwTip = &quot;VWAP: volume-weighted average price, the average price paid this &quot; + vpWord + &quot;, each trade counted by its size.&quot;
         if vwOn and not na(vwMid)
+<span class="c">            // With larger chunks the stub comes after the value areas instead, below.</span>
+            if not fastFold
+                vwStub(vwMid, vpWord, vwTip)
             side  := close &gt;= vwMid ? &quot;above VWAP&quot; : &quot;below VWAP&quot;
             vpTip := vpWord + &quot; VWAP &quot; + str.tostring(vwMid, format.mintick) + (vwBand &gt; 0 ? &quot;, band &quot; + str.tostring(vwBot, format.mintick) + &quot; – &quot; + str.tostring(vwTop, format.mintick) : &quot;&quot;)
         if showVp
@@ -1953,9 +1968,9 @@ if barstate.islast
                                 bool  inV = rb + cStp / 2 &gt; cVal and rb + cStp / 2 &lt; cVah
                                 dBoxes.push(box.new(hx, rb + cStp, hx + wb, rb, border_color = NO_BG, bgcolor = color.new(inV ? vaCol : vpPrvCol, inV ? 70 : 82)))
                 int x0 = na(vcB) ? bar_index : vcB
-<span class="c">                // The POC first, so on a fast chart the value area&#x27;s edges fold onto it, not it onto them.</span>
+<span class="c">                // With larger chunks the POC first, so the value area&#x27;s edges fold onto it, not it onto them.</span>
                 for kk = 0 to 2
-                    int    k  = kk == 0 ? 1 : kk == 1 ? 0 : 2
+                    int    k  = not fastFold ? kk : kk == 0 ? 1 : kk == 1 ? 0 : 2
                     float  p  = k == 0 ? cVah : k == 1 ? cPoc : cVal
                     string nm = k == 0 ? &quot;VAH&quot; : k == 1 ? &quot;POC&quot; : &quot;VAL&quot;
                     if vpMark(p, x0, nm, vpMeans(k, false), k == 1 ? pocCol : vaCol, k == 1 ? 2 : 1, line.style_solid, pkPx, pkQ, foldD)
@@ -1970,7 +1985,7 @@ if barstate.islast
                 if not na(qPoc)
                     int x1 = na(vqB) ? bar_index : vqB
                     for kk = 0 to 2
-                        int    k  = kk == 0 ? 1 : kk == 1 ? 0 : 2
+                        int    k  = not fastFold ? kk : kk == 0 ? 1 : kk == 1 ? 0 : 2
                         float  p  = k == 0 ? qVah : k == 1 ? qPoc : qVal
                         string nm = vpPrev + (k == 0 ? &quot; VAH&quot; : k == 1 ? &quot; POC&quot; : &quot; VAL&quot;)
                         if vpMark(p, x1, nm, vpMeans(k, true), vpPrvCol, k == 1 ? 2 : 1, line.style_dashed, pkPx, pkQ, foldD)
@@ -1978,19 +1993,15 @@ if barstate.islast
                         else
                             vpDrawn += 1
                     vpTip += (vpTip == &quot;&quot; ? &quot;&quot; : &quot;\n&quot;) + &quot;previous &quot; + vpWord + &quot;\n&quot; + vpPrev + &quot; VAH &quot; + str.tostring(qVah, format.mintick) + &quot; · &quot; + vpPrev + &quot; POC &quot; + str.tostring(qPoc, format.mintick) + &quot; · &quot; + vpPrev + &quot; VAL &quot; + str.tostring(qVal, format.mintick)
-<span class="c">        // The VWAP&#x27;s stub and name come after the value areas. Its plot shows where it is whatever</span>
-<span class="c">        // happens to the name, so on a fast chart it is the one folded onto a fixed line, not a</span>
-<span class="c">        // fixed line onto it.</span>
-        if vwOn and not na(vwMid)
-            string vwTip = &quot;VWAP: volume-weighted average price, the average price paid this &quot; + vpWord + &quot;, each trade counted by its size.&quot;
-            int    on    = fastFold ? foldOn(vwMid, pkPx, foldD) : -1
+<span class="c">        // With larger chunks the VWAP&#x27;s stub and name come after the value areas. Its plot shows</span>
+<span class="c">        // where it is whatever happens to the name, so it is the one folded onto a fixed line, not</span>
+<span class="c">        // a fixed line onto it.</span>
+        if fastFold and vwOn and not na(vwMid)
+            int on = foldOn(vwMid, pkPx, foldD)
             if on &gt;= 0
                 foldTag(pkQ.get(on), &quot;VWAP &quot; + vpWord + &quot; &quot; + str.tostring(vwMid, format.mintick), vwTip)
             else
-<span class="c">                // The plot stops at the last bar; a dotted stub carries it to its name.</span>
-                addLine(bar_index, vwMid, xr, vwMid, color.new(vwCol, 40), 1, line.style_dotted)
-                addTag(vwMid, &quot;  VWAP &quot; + vpWord, vwCol)
-                setTip(vwTip)
+                vwStub(vwMid, vpWord, vwTip)
                 foldKeep(vwMid)
         if vpTxt == &quot;&quot; and side != &quot;&quot;
             vpTxt := vpWord + &quot; · &quot; + side
@@ -2002,9 +2013,9 @@ if barstate.islast
     swDrawn := 0
     if showSw and avPV.size() == bar_index + 1
         bool swMaj = swPick == SW_MAJ
-<span class="c">        // The major swings, or the recent ones where the chart holds no major swing: on a fast chart,</span>
-<span class="c">        // whose swings are counted in the day&#x27;s ATR, the history loaded may hold none.</span>
-        bool useMaj = swMaj and not na(zmHiB) and not na(zmLwB)
+<span class="c">        // The major swings, or with the swings counted in the day&#x27;s ATR the recent ones where the</span>
+<span class="c">        // chart holds no major swing: the history a fast chart loads may hold none.</span>
+        bool useMaj = swMaj and (not fibFast or (not na(zmHiB) and not na(zmLwB)))
         for sw = 0 to 1
             int   ancB = sw == 0 ? (useMaj ? zmHiB : zrHiB) : (useMaj ? zmLwB : zrLwB)
             int   ancT = sw == 0 ? (useMaj ? zmHiT : zrHiT) : (useMaj ? zmLwT : zrLwT)
@@ -2023,7 +2034,7 @@ if barstate.islast
                         string nm = sw == 0 ? &quot;high&quot; : &quot;low&quot;
                         dPolys.push(polyline.new(pts, line_color = c, line_width = 2))
                         string avTip = &quot;AVWAP: anchored VWAP, the average price paid by everyone who traded since the &quot; + str.tostring(ancP, format.mintick) + &quot; &quot; + nm + &quot; of &quot; + fibDate(ancT) + &quot;, weighted by volume. Close &quot; + (close &gt;= avNow ? &quot;above&quot; : &quot;below&quot;) + &quot; it&quot;
-<span class="c">                        // Its curve is drawn either way, so on a fast chart it is the stub and name that fold.</span>
+<span class="c">                        // Its curve is drawn either way, so with larger chunks it is the stub and name that fold.</span>
                         int on = fastFold ? foldOn(avNow, pkPx, foldD) : -1
                         if on &gt;= 0
                             foldTag(pkQ.get(on), &quot;AVWAP &quot; + nm + &quot; &quot; + str.tostring(avNow, format.mintick), avTip)
@@ -2167,7 +2178,7 @@ if showDash and barstate.islast
         for r = 8 to 10
             dTip(dash, r, ATR_SAYS)
         dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (fibDrawn &gt; 0 ? &quot; + &quot; + str.tostring(fibDrawn) + &quot; fib&quot; : &quot;&quot;) + (fibOn &gt; 0 ? &quot; · &quot; + str.tostring(fibOn) + &quot; fib on levels&quot; : &quot;&quot;) + (vpDrawn &gt; 0 ? &quot; + &quot; + str.tostring(vpDrawn) + &quot; value&quot; : &quot;&quot;) + (vpOn &gt; 0 ? &quot; · &quot; + str.tostring(vpOn) + &quot; value on levels&quot; : &quot;&quot;) + (swDrawn &gt; 0 ? &quot; + &quot; + str.tostring(swDrawn) + &quot; AVWAP&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
-        dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or on a chart under &quot; + str.tostring(fastMin) + &quot; minutes of any line within &quot; + str.tostring(fastGap) + &quot; daily ATR, not drawn twice.&quot;)
+        dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within &quot; + str.tostring(fastGap) + &quot; daily ATR, not drawn twice.&quot;)
         fibRow(dash, 12)
         vpRow(dash, 13)
 </code></pre>
@@ -2180,7 +2191,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2295 lines</span><span>170.6 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2309 lines</span><span>171.9 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2207,7 +2218,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo&#x27;s daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls&#x27; own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo&#x27;s TSLA daily bars, 1 to 15 Dec: the fib fixture&#x27;s to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block&#x27;s calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
-| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels, on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo&#x27;s bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO&#x27;s 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
@@ -2355,8 +2366,10 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder&#x27;s 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
-- **On a chart under 1h the ATR is the day&#x27;s (17 Dec).** The turns and the confluence are counted in
-  the daily ATR as of the day before, so the ladders are the daily chart&#x27;s. See Fast charts below.
+- **On a chart under 1h of a ticker in `Larger chunks on these tickers`, MU by default, the ATR is the
+  day&#x27;s (17 Dec).** The turns and the confluence are counted in the daily ATR as of the day before,
+  so the ladders are the daily chart&#x27;s. Every other ticker counts them in its own ATR, as it always
+  did. See Fast charts below.
 - **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
   `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
   the pasted line&#x27;s label gets `· Fib major 0.618` added. AVGO&#x27;s 355 trigger with the 353.22 fib a
@@ -2586,6 +2599,14 @@ changes, each replayed by `tools/fast-check.py` on the bars to the 16 Dec close.
 one under `A fast chart is one under (minutes)`, **60** by default, the same line the volume
 profile&#x27;s Auto period draws between a day and a week. The settings are in the `Fast charts` group.
 
+**The same day the larger chunks were taken back everywhere but MU** (&quot;bring everything back except
+mu&quot;). The Fibonacci and Spacing rules below hold only on a fast chart of a ticker listed in `Larger
+chunks on these tickers`, **MU** by default, comma-separated. On every other ticker the levels are
+drawn exactly as before 17 Dec: the ladders in the chart&#x27;s own ATR, every line on its own, the
+VWAP&#x27;s stub before the value area&#x27;s lines and those in the order VAH, POC, VAL, and the
+swing-anchored VWAPs on the major swings only. `tools/fast-check.py` replays TSLA&#x27;s and QQQ&#x27;s 15m
+and finds every line as before, in the same order. **The trendline rules hold on every chart.**
+
 **Trendlines.** Three things took a line away that was still good:
 
 - **Its anchors aged out.** A line had to be anchored on one of the two latest pivots, so two new
@@ -2616,14 +2637,15 @@ line that goes now has been broken by a closed bar, or left behind by price by m
 
 **Fibonacci.** Counted in a 5 or 15 minute chart&#x27;s own ATR, a swing was a few hours of trade and its
 ladder&#x27;s rungs $2 to $4 apart: QQQ&#x27;s 15m recent ladder at the 16 Dec close ran from 626.34 in the
-last bar of 15 Dec to 641.92 the next afternoon. Under 1h with `Its Fibonacci swings in daily ATR` on (the default) the turns
-are counted in the day&#x27;s ATR as of the day before, and the ladders are the daily chart&#x27;s, give or
-take where inside a day a turn is confirmed. QQQ&#x27;s 15m ladder now runs from 606.23 on 20 Nov to
-675.47 on 3 Dec, the one the video of 10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to
-the cent, which fold onto the pasted lines at those prices. A chart&#x27;s history may be too short to
+last bar of 15 Dec to 641.92 the next afternoon. On a listed ticker under 1h, with `Their Fibonacci
+swings in daily ATR` on (the default), the turns are counted in the day&#x27;s ATR as of the day before,
+and the ladders are the daily chart&#x27;s, give or take where inside a day a turn is confirmed. With
+QQQ on the list its 15m ladder runs from 606.23 on 20 Nov to 675.47 on 3 Dec, the one the video of
+10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to the cent, which fold onto the pasted
+lines at those prices. QQQ is not on the list, so its 15m keeps its own ladder. A chart&#x27;s history may be too short to
 hold a major swing of five daily ATR; the swing-anchored VWAPs then anchor on the recent swings.
 
-**Spacing.** Under 1h a computed line within `Computed lines closer than × daily ATR share one`,
+**Spacing.** On a listed ticker under 1h a computed line within `Computed lines closer than × daily ATR share one`,
 **0.15** by default, of a line already drawn draws nothing of its own and is named on that line&#x27;s
 label with its own price: `797.08  VAH · VWAP 792.85`. The fold distance from a pasted line widens
 from `fibConf` to the same 0.15 daily ATR. Pasted lines and triggers are drawn as they always were
@@ -2634,15 +2656,18 @@ are curves drawn in full whatever happens to their names, so they are the ones f
 line rather than a fixed line onto them. The lines labelled within the last 150 bars&#x27; range at the
 16 Dec close:
 
-| chart | a day&#x27;s ATR | 0.15 of it | lines before | lines now |
+| chart | a day&#x27;s ATR | 0.15 of it | lines before | lines with the larger chunks |
 |---|---|---|---|---|
-| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05 |
-| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers |
-| QQQ 15m | 17.20 | 2.58 | 7 | 5 |
+| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05, as drawn |
+| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers; not listed, so 20 |
+| QQQ 15m | 17.20 | 2.58 | 10 | 5; not listed, so 10 |
 
-At the 16 Dec close QQQ&#x27;s pasted 634 carries five folded names, the VWAP and four profile levels, all
-within 1.72 of it. That is the chunk the setting makes; 0 turns it off and the lines come back one by one. The
-dashboard&#x27;s `drawn` row counts a folded level under `on levels` as before.
+QQQ&#x27;s count before read 7 when this section was first written: the port then let the VWAP and the
+AVWAPs fold onto pasted lines without the larger chunks, which the script never did. It holds them
+apart now, and the count is 10. With QQQ listed, its pasted 634 would carry five folded names, the
+VWAP and four profile levels, all within 1.72 of it. That is the chunk the setting makes; 0 turns
+it off and the lines come back one by one. The dashboard&#x27;s `drawn` row counts a folded level under
+`on levels` as before.
 
 ## Label collisions
 
@@ -4292,7 +4317,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, and 84,306 with the fast-chart rules of 17 Dec. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, and 84,700 with the larger chunks kept to MU. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4479,7 +4504,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 20a98b8c, 17 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit d2219571, 17 Dec 2026.</footer>
 </div>
 <script>
 {
