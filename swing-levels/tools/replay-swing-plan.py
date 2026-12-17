@@ -1493,6 +1493,10 @@ check("a drawing never starts further back than the 5000 bars of time kept: addL
       and "    int   xa = math.max(x1, bar_index - 4999)\n    float ya = xa == x1 or x2 == x1 ? y1 : y1 + (y2 - y1) * (xa - x1) / (x2 - x1)\n    dLines.push(line.new(xa, ya, x2, y2," in src
       and len(re.findall(r'(?<![\w.])line\.new\(', src)) == 3 and src.count("box.new(") == 2
       and "int   hx   = math.max(vcB, bar_index - 4999)" in src and "for i = math.max(ancB, bar_index - 4999) to bar_index" in src)
+check("a close up through a trendline is marked green under the bar, a close down red over it, as the trigger arrows are",
+      'plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = supCol,' in src
+      and 'plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = resCol,' in src
+      and 'textcolor = dn ? resCol : supCol' in src)
 check("the daily bars are read before the trendlines, and dA1 is the day before's ATR",
       src.index("dPack() =>") < src.index("tlHolds(float x1") and src.count("request.security(syminfo.tickerid, \"1D\", dPack()") == 1
       and "[dC, dC1, dC2, dA, dA1, dT, dT1, dH, dH1, dL, dL1] = request.security" in src)

@@ -2081,7 +2081,10 @@ bars only near the end of the chart.
 
 ## Breaks
 
-A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
+A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side. The
+triangle is green under a close up through the resistance line and red over a close down through
+the support line, as the trigger arrows are (17 Dec, on request: it took the broken line's colour,
+and a break up in red read as bearish).
 Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line
 *as it stood at the time*. That is the honest reading, but it means old marks can sit off the line
 currently drawn.

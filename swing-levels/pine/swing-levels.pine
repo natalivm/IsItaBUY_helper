@@ -377,8 +377,10 @@ float sNow = sHas ? supOut.get(1) + supOut.get(2) * (bar_index - supOut.get(0)) 
 bool brkUp = markBrk and not na(rNow) and not na(rNow[1]) and close > rNow and close[1] <= rNow[1]
 bool brkDn = markBrk and not na(sNow) and not na(sNow[1]) and close < sNow and close[1] >= sNow[1]
 
-plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = resCol, size = size.tiny)
-plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = supCol, size = size.tiny)
+// Coloured by the way the close went, as the trigger arrows are (17 Dec, on request: a break up in
+// the resistance line's red read as bearish).
+plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = supCol, size = size.tiny)
+plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = resCol, size = size.tiny)
 alertcondition(brkUp, "Swing: close above the resistance trendline", "Closed above the descending trendline")
 alertcondition(brkDn, "Swing: close below the support trendline", "Closed below the rising trendline")
 
