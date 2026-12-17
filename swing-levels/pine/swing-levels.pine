@@ -464,7 +464,7 @@ fibZig(float rev, float unit, bool on) =>
 // cents apart, where the regular-hours chart's runs 363.21 to 381.11). The candles, trendlines, VWAP
 // and profile still read every bar.
 bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended
-bool  fibOn      = not fibRthOnly or session.ismarket
+bool  fibBarOn   = not fibRthOnly or session.ismarket
 var float rthA   = na
 var float rthSum = 0.0
 var int   rthN   = 0
@@ -481,8 +481,8 @@ if fibRthOnly and session.ismarket
 float fibAtr  = fibRthOnly ? rthA : atrv
 bool  fibFast = isFast and chunky and fastFib
 float fibUnit = fibFast ? dA1 : fibAtr
-[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibOn)
-[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibOn)
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibBarOn)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibBarOn)
 
 fibRatio(float r) =>
     str.tostring(r, "#.###")

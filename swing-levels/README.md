@@ -2150,7 +2150,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, and 85,520 with the swings read off the regular session on an extended-hours chart. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, and 85,529 once its switch was renamed from `fibOn`, a name already taken. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -2320,8 +2320,9 @@ to the TradingView editor: unknown escapes, continuation lines indented on the 4
 brackets, a non-const `table.new` position, a `table.cell` past the row count, a Pine keyword
 used as a name (`int by = na` was refused with CE10150), and `for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
 walks out through the enclosing scopes, since the guard is usually at the top of the function
-rather than on the line above. `preflight-pine.py` finds undefined names and names used before
-they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
+rather than on the line above. `preflight-pine.py` finds undefined names, names used before
+they are defined, and a name declared twice at the top level (17 Dec: a new `bool fibOn` met the
+dashboard's `int fibOn` and TradingView refused it, CE10095, with nothing here saying so). Neither is a compiler, and there is none here: TradingView is the real test.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
 symbol resolves to when run on its own (imported, it fetches nothing); `tools/swing-render.py` draws it as an SVG so the lines can be checked against

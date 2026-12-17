@@ -1443,8 +1443,8 @@ check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.g
 # The swings are kept in var state, so fibZig has to run on every bar: called at the top level, once
 # per ladder, never inside the last-bar block. It judges closed bars only.
 check("fibZig runs on every bar at the top level, once for each ladder",
-      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev, fibUnit, fibOn\)$', src, re.M) is not None
-      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev, fibUnit, fibOn\)$', src, re.M) is not None
+      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev, fibUnit, fibBarOn\)$', src, re.M) is not None
+      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev, fibUnit, fibBarOn\)$', src, re.M) is not None
       and src.count("fibZig(") == 3)
 _zb = src[src.index("fibZig(float rev, float unit, bool on) =>"):src.index("[zrLo, zrLoB")]
 check("it moves a swing only on a closed bar, with the turn in ATR, and the windows are gone",
@@ -1460,7 +1460,7 @@ check("the ATR is the chart's own, or with larger chunks and fastFib on the day'
 check("with extended hours shown, under 1D, the swings skip the bars outside the regular session, unless fibRth is off",
       re.search(r'^fibRth    = input\.bool\(true, ', src, re.M) is not None
       and "bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended" in _zb
-      and "bool  fibOn      = not fibRthOnly or session.ismarket" in _zb)
+      and "bool  fibBarOn   = not fibRthOnly or session.ismarket" in _zb)
 check("and a turn is counted in ta.atr(14) kept on the regular bars alone, as the port keeps it",
       "if fibRthOnly and session.ismarket\n"
       "    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))\n"
