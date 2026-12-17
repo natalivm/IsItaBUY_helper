@@ -1726,8 +1726,21 @@ print("\na fib on a pasted line")
 check("a fib within fibConf daily ATR of a pasted line or trigger goes on its label and draws nothing",
       "float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)" in src
       and 'string fn = "Fib " + fNm.get(j) + (fastFold ? " " + str.tostring(p, format.mintick) : "")' in src
-      and 'foldTag(pkQ.get(on), fn, fn + ". " + FIB_SAYS)' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
+      and 'foldFib(pkQ.get(on), fn)' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
       and src.count("pkPx.push(") == 5 and src.count("pkQ.push(qPx.size() - 1)") == 5)
+# 17 Dec, on request: six fibs folded onto TSLA's 376.79 on the 5m put the Fibonacci explanation in
+# its hover six times. Each fib now adds its name, and the explanation is moved to the end, once.
+_ff = re.search(r'foldFib\(int q, string fn\) =>\n    foldTag\(q, fn, fn\)\n    qTip\.set\(q, str\.replace_all\(qTip\.get\(q\), "\\n" \+ FIB_SAYS, ""\) \+ "\\n" \+ FIB_SAYS\)\n', src)
+def _fold_fibs(tip, names, says="Fib: Fibonacci retracement."):
+    for fn in names:
+        tip = tip + "\n· " + fn
+        tip = tip.replace("\n" + says, "") + "\n" + says
+    return tip
+_six = _fold_fibs("376.79 ▲ → 397.30 (by 25 Dec)", ["Fib recent 0.5", "Fib recent 0.382", "Fib major 0.382",
+                                                    "Fib recent 0.618", "Fib major 0.5", "Fib recent 0.786"])
+check("folded fibs: each named on the hover, what a fib is said once, after them; six on TSLA's 376.79 say it once",
+      _ff is not None and src.count("foldFib(") == 2 and _six.count("Fib: Fibonacci retracement.") == 1
+      and _six.endswith("· Fib recent 0.786\nFib: Fibonacci retracement.") and _six.count("\n· Fib ") == 6)
 def fib_view(sym, pasted):
     """The Pine's fib block on the daily chart at the last close: both ladders, a recent level within
     fibConf ATR of a major one merged into it, the fibNear nearest either side, and each of those

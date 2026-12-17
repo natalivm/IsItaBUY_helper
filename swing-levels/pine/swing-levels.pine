@@ -1305,6 +1305,13 @@ foldTag(int q, string nm, string ex) =>
     qTxt.set(q, qTxt.get(q) + "  · " + nm)
     qTip.set(q, qTip.get(q) + "\n· " + ex)
 
+// A Fibonacci level folded onto a label: its name on the label and in the hover, and what a fib is
+// said once, after the last of them (17 Dec, on request: six fibs folded onto TSLA's 376.79 on the
+// 5m said it six times).
+foldFib(int q, string fn) =>
+    foldTag(q, fn, fn)
+    qTip.set(q, str.replace_all(qTip.get(q), "\n" + FIB_SAYS, "") + "\n" + FIB_SAYS)
+
 // What a label shows of a pasted note: all of it when it is labNote characters or fewer, else … for
 // the hover. The note itself is never cut.
 shortNote(string n) =>
@@ -1838,7 +1845,7 @@ if barstate.islast
                     int on = foldOn(p, pkPx, foldD)
                     if on >= 0
                         string fn = "Fib " + fNm.get(j) + (fastFold ? " " + str.tostring(p, format.mintick) : "")
-                        foldTag(pkQ.get(on), fn, fn + ". " + FIB_SAYS)
+                        foldFib(pkQ.get(on), fn)
                         fibOn += 1
                     else
                         addLine(fX.get(j), p, xr, p, color.new(c, key ? 0 : 40), key ? 2 : 1, line.style_dotted)

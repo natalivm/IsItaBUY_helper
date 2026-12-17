@@ -181,7 +181,9 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   point and a half under it read as two levels saying one thing. The daily ATR keeps the fold the
   same on every chart. On AVGO's daily chart at the 11 Dec close four of the six nearest fibs land
   on the plan's lines (368.29 on 370, 392.48 on 392, 333.84 on 335, 324.49 on 326) and only 353.22
-  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`.
+  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`. The hover names each
+  folded fib and says what a fib is once, after the last of them (17 Dec, on request: six fibs folded
+  onto TSLA's 376.79 on the 5m repeated the explanation six times).
 - **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
   ladder's low to the right edge, red under the close and green at or above it like every level
   (see the colours below); the tag says which ladder. The nearest
@@ -2136,7 +2138,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, and 84,809 once no drawing starts past the bars kept. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, and 84,901 with a folded fib's explanation said once. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
