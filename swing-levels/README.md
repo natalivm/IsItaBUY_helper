@@ -2094,6 +2094,17 @@ several thousand times the cost. Each candidate's validity scan is capped at 400
 also why `max_bars_back` is set to 500. Since 17 Dec there are up to 15 candidates a side and the
 line drawn, against 10, so a search costs about half as much again.
 
+**Drawings far back (17 Dec, reported from the chart).** "Error on bar 20127: The requested
+historical offset (695) is beyond the historical buffer's limit (694)", at `addLine` from `vpMark`:
+the previous day's value area line, drawn from where that day began, 695 bars back. A drawing
+placed by bar reads the time of the bar it starts on, and the script kept less of it than that.
+`max_bars_back(time, 5000)` now keeps 5000 bars of it, and `addLine` starts any line further back
+than 4999 bars at 4999, on the line itself, so a sloped one keeps its slope. The value area's
+histogram and the AVWAP curves already stopped there; the trendlines, the clusters and the
+Fibonacci lines start at a pivot or a swing and did not. The code that drew the value area lines
+from the period's start is from 12 Dec; what set the limit at 694 bars on that chart cannot be seen
+from here.
+
 The volume profile gathers its small bars only from three periods and two weeks before the chart's
 last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
 period in the chart's history and threw each away a period later. The cut is always before the
@@ -2122,7 +2133,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, and 84,700 with the larger chunks kept to MU. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, and 84,809 once no drawing starts past the bars kept. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

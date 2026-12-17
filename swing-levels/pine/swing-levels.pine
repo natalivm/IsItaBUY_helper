@@ -6,6 +6,10 @@
 // How each part works, and why, is in the README beside this file. The notes on where each
 // pasted block came from are in docs/plan_notes.txt.
 indicator("Swing Levels", "Swing", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 250, max_bars_back = 500)
+// A drawing placed by bar reads the time of the bar it starts on. The previous day's value area,
+// begun 695 bars back, stopped the script on 17 Dec with 694 bars of time kept, so 5000 are kept,
+// and no drawing starts further back than 4999 (addLine).
+max_bars_back(time, 5000)
 
 // ───────────── Inputs ─────────────
 const string GRP_SW = "Swing structure"
@@ -1228,8 +1232,12 @@ var int   lvDrawn = 0
 var int   lvTicks = 0     // minor list levels drawn as a tick, not counted as crowding
 var float chWidth = na
 
+// A line that would start more than 4999 bars back starts there instead, on itself, so a sloped
+// line keeps its slope.
 addLine(int x1, float y1, int x2, float y2, color c, int w, string sty) =>
-    dLines.push(line.new(x1, y1, x2, y2, color = c, width = w, style = sty))
+    int   xa = math.max(x1, bar_index - 4999)
+    float ya = xa == x1 or x2 == x1 ? y1 : y1 + (y2 - y1) * (xa - x1) / (x2 - x1)
+    dLines.push(line.new(xa, ya, x2, y2, color = c, width = w, style = sty))
 
 // The colour of a pasted level, a trigger or a Fibonacci line at v. Under the close is the bear
 // case, where a breakdown runs; at or above it is the bull case, what a bounce has to recapture.
