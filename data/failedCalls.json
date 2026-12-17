@@ -1020,6 +1020,18 @@
     "lastPrice": 128.64
   },
   {
+    "ticker": "NFLX",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-15",
+    "confirm": 61.26,
+    "invalidation": 51.32,
+    "target": 68.65,
+    "lastPrice": 59.6
+  },
+  {
     "ticker": "NRG",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
