@@ -1443,13 +1443,68 @@ check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.g
 # The swings are kept in var state, so fibZig has to run on every bar: called at the top level, once
 # per ladder, never inside the last-bar block. It judges closed bars only.
 check("fibZig runs on every bar at the top level, once for each ladder",
-      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev\)$', src, re.M) is not None
-      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev\)$', src, re.M) is not None
+      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev, fibUnit\)$', src, re.M) is not None
+      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev, fibUnit\)$', src, re.M) is not None
       and src.count("fibZig(") == 3)
-_zb = src[src.index("fibZig(float rev) =>"):src.index("[zrLo, zrLoB")]
+_zb = src[src.index("fibZig(float rev, float unit) =>"):src.index("[zrLo, zrLoB")]
 check("it moves a swing only on a closed bar, with the turn in ATR, and the windows are gone",
-      "if barstate.isconfirmed and not na(atrv)" in _zb and "float zR = rev * atrv" in _zb
+      "if barstate.isconfirmed and not na(unit)" in _zb and "float zR = rev * unit" in _zb
       and "fibSwLen" not in src and "fibMajLen" not in src and "fibMinAtr" not in src)
+check("the ATR is the chart's own, or on a fast chart with fastFib on the day's as of the day before",
+      "bool  fibFast = isFast and fastFib" in _zb and "float fibUnit = fibFast ? dA1 : atrv" in _zb
+      and "float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : atrv)" in src
+      and src.count("fibConfD") == 2)
+
+# --- fast charts: steadier trendlines and larger chunks (17 Dec) ---
+# Asked for on 17 Dec: the trendlines on the 5- and 15-minute charts came and went, and MU's levels sat
+# every $2 to $3 where larger chunks are wanted. tools/fast-check.py replays the three rules on the bars
+# to the 16 Dec close; these hold the Pine to what it replays.
+print("\nFast charts (tools/fast-check.py)")
+_kspec = importlib.util.spec_from_file_location("fast_check", pathlib.Path(__file__).resolve().parent / "fast-check.py")
+_kc = importlib.util.module_from_spec(_kspec)
+_kspec.loader.exec_module(_kc)
+check("tools/fast-check.py passes: steadier trendlines, the daily chart's ladders, lines 0.15 daily ATR apart",
+      _kc.run())
+for name, val, kind in (("pivLen", _kc.PIV, "int"), ("tlLook", _kc.LOOK, "int"), ("tlTol", _kc.TOL, "float"),
+                        ("tlTouch", _kc.TOUCH, "float"), ("tlMaxD", _kc.MAXD, "float"), ("tlMaxDd", _kc.MAXDD, "float"),
+                        ("fastMin", _kc.FAST_MIN, "int"), ("fastGap", _kc.FAST_GAP, "float")):
+    mm = re.search(r'^%s\s*=\s*input\.%s\(([\d.]+)' % (name, kind), src, re.M)
+    check("the Pine's %s is the %g the port replays" % (name, val), bool(mm) and float(mm.group(1)) == val)
+check("SCANCAP is the %d bars the port checks back" % _kc.CAP, re.search(r'const int\s+SCANCAP = %d\b' % _kc.CAP, src) is not None)
+check("fastFib is on by default", re.search(r'^fastFib = input\.bool\(true,', src, re.M) is not None)
+_tb = src[src.index("tlHolds(float x1"):src.index("var array<float> resOut")]
+check("a trendline: closed bars only, the line drawn kept while it holds, three anchors",
+      "int   kEnd  = barstate.isconfirmed ? bar_index : bar_index - 1" in _tb
+      and "if had and tlHolds(hx, hy, hs, isHigh, tol, far, kEnd)" in _tb
+      and "bestT := tlTouches(px, bx, hx, hy, hs, tTol)" in _tb
+      and "for jj = 0 to 2\n" in _tb and "if tc > bestT" in _tb and "for jj = 0 to 1" not in src)
+check("and in play within tlMaxD of the chart's ATR or, under 1D, tlMaxDd of the day's, whichever is wider",
+      "float tlFar = math.max(atrv * tlMaxD, dayUnder and not na(dA1) ? dA1 * tlMaxDd : 0.0)" in src
+      and "findTl(phPx, phBx, true, atrv, tlFar, resOut)" in src and "findTl(plPx, plBx, false, atrv, tlFar, supOut)" in src
+      and "if ok and math.abs(y1 + sl * (bar_index - x1) - close) > far" in _tb)
+check("the daily bars are read before the trendlines, and dA1 is the day before's ATR",
+      src.index("dPack() =>") < src.index("tlHolds(float x1") and src.count("request.security(syminfo.tickerid, \"1D\", dPack()") == 1
+      and "[dC, dC1, dC2, dA, dA1, dT, dT1, dH, dH1, dL, dL1] = request.security" in src)
+check("a fast chart is one under fastMin, and its lines fold only when fastGap is above 0",
+      "bool isFast   = timeframe.in_seconds(timeframe.period) < fastMin * 60" in src
+      and "bool fastFold = isFast and fastGap > 0" in src)
+check("the fold distance: fibConf daily ATR, or on a fast chart fastGap if wider",
+      "float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)" in src
+      and src.count("float foldD =") == 1)
+check("every computed line looks for a line to fold onto, and a drawn one takes folds on a fast chart only",
+      src.count("foldOn(") == 6 and src.count("foldKeep(") == 6
+      and "foldKeep(float p) =>\n    if fastFold\n        pkPx.push(p)\n        pkQ.push(qPx.size() - 1)" in src)
+check("pasted lines are drawn whatever lies near them, and the fold targets are cleared on each last bar",
+      src.count("pkPx.push(") == 5 and "    pkPx.clear()\n    pkQ.clear()\n" in src)
+check("on a fast chart a folded level carries its own price",
+      src.count('(fastFold ? " " + str.tostring(p, format.mintick) : "")') == 2
+      and 'foldTag(pkQ.get(on), "VWAP " + vpWord + " " + str.tostring(vwMid, format.mintick), vwTip)' in src
+      and 'foldTag(pkQ.get(on), "AVWAP " + nm + " " + str.tostring(avNow, format.mintick), avTip)' in src)
+_vo = src[src.index("// ── VWAP and the volume profile: this period's levels"):src.index("// ── Swing-anchored VWAPs")]
+check("the order the port replays: Fibonacci, the POC before the value area's edges, the previous session's, the VWAP last",
+      src.index("// ── Fibonacci: two ladders") < src.index("// ── VWAP and the volume profile: this period's levels")
+      and _vo.count("int    k  = kk == 0 ? 1 : kk == 1 ? 0 : 2") == 2
+      and _vo.index("vpMark(p, x1,") < _vo.index('addTag(vwMid, "  VWAP " + vpWord, vwCol)'))
 
 # --- colours: bull case above, bear case below ---
 # Asked for on 11 Dec: the levels the video calls bearish, under the breakdown, red, and the bullish
@@ -1646,9 +1701,10 @@ check("357.13 is 61.8% of Fri's low 343.60 to Tue's high 379.02, taken off the h
 # --- a fib on a pasted line is named on its label, not drawn beside it (12 Dec, on request) ---
 print("\na fib on a pasted line")
 check("a fib within fibConf daily ATR of a pasted line or trigger goes on its label and draws nothing",
-      "float foldD = fibConf * (na(dAtrL) ? atrv : dAtrL)" in src
-      and 'foldTag(qi, "Fib " + fNm.get(j), "Fib " + fNm.get(j) + ". " + FIB_SAYS)' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
-      and src.count("pkPx.push(") == 4 and src.count("pkQ.push(qPx.size() - 1)") == 4)
+      "float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)" in src
+      and 'string fn = "Fib " + fNm.get(j) + (fastFold ? " " + str.tostring(p, format.mintick) : "")' in src
+      and 'foldTag(pkQ.get(on), fn, fn + ". " + FIB_SAYS)' in src and 'qTxt.set(q, qTxt.get(q) + "  · " + nm)' in src
+      and src.count("pkPx.push(") == 5 and src.count("pkQ.push(qPx.size() - 1)") == 5)
 def fib_view(sym, pasted):
     """The Pine's fib block on the daily chart at the last close: both ladders, a recent level within
     fibConf ATR of a major one merged into it, the fibNear nearest either side, and each of those
@@ -1924,7 +1980,7 @@ check("a trigger's label lists its targets without times; the times and the call
       and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
 check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
 check("a folded fib or profile name goes on the hover too, with what it stands for, even where the label said it all",
-      'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 3
+      'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 6
       and re.search(r'foldTag\(int q, string nm, string ex\) =>\n(?:    //[^\n]*\n)*    if qTip\.get\(q\) == ""\n        qTip\.set\(q, qTxt\.get\(q\)\)\n    qTxt\.set\(', src) is not None)
 
 def short_note(n):
@@ -2600,9 +2656,10 @@ check("VAH, POC and VAL are spelled out with the share of volume set in the inpu
       and all(w in src for w in ('"VAH: value area high, the top of the prices that held "', '"POC: point of control, the price with the most volume"',
                                  '"VAL: value area low, the bottom of the prices that held "', '(prev ? ", previous " : ", this ") + vpWord', '(prev ? vpPrev + " " : "")'))
       and re.search(r'addTag\(p, "  " \+ nm, c\)\n        setTip\(ex\)', src) is not None)
-check("VWAP and AVWAP are spelled out on their own labels",
-      'setTip("VWAP: volume-weighted average price, the average price paid this " + vpWord' in src
-      and 'setTip("AVWAP: anchored VWAP, the average price paid by everyone who traded since the "' in src)
+check("VWAP and AVWAP are spelled out on their own labels, and on the label they fold onto",
+      'string vwTip = "VWAP: volume-weighted average price, the average price paid this " + vpWord' in src
+      and 'string avTip = "AVWAP: anchored VWAP, the average price paid by everyone who traded since the "' in src
+      and "setTip(vwTip)" in src and "setTip(avTip)" in src and ", vwTip)" in src and ", avTip)" in src)
 check("a Fibonacci label says what the number is, drawn or folded onto a pasted line",
       _pine_str("FIB_SAYS").startswith("Fib: Fibonacci retracement. 0.618 is 61.8% of the swing given back from its high.")
       and 'setTip("Fib " + fNm.get(j) + "  " + mark + "\\n" + FIB_SAYS)' in src)

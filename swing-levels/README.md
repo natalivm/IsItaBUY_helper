@@ -23,6 +23,8 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block's calls were checked on them until it was retired |
 | `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
+| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels, on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
@@ -91,17 +93,21 @@ level eight average days' range away costs a nearer one its place.
 
 ## Trendlines — "best" is defined, not eyeballed
 
-For resistance: candidate pairs are anchored on one of the two most recent pivot highs, reaching
-back up to `Pivots to search back` for the partner. A trendline that does not touch recent price is
-history, not structure. Each candidate is then:
+For resistance: candidate pairs are anchored on one of the three most recent pivot highs (two
+until 17 Dec), reaching back up to `Pivots to search back` for the partner. A trendline that does
+not touch recent price is history, not structure. Each candidate is then:
 
-1. **Disqualified if anything traded through it** since the first anchor. With the default,
+1. **Disqualified if a closed bar traded through it** since the first anchor. With the default,
    bodies break a line and wicks do not — the trader's convention, and the same distinction Scalp
-   Levels makes between a rejection and a break.
-2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`.**
+   Levels makes between a rejection and a break. The bar still trading is judged once it closes
+   (17 Dec).
+2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`**, or under
+   1D further than `…or × daily ATR`, **1.5** by default, whichever is wider (17 Dec).
 3. **Scored** by how many other pivots fall within `A pivot touches within × ATR` of it.
 
-Highest score wins. Support is the mirror.
+Highest score wins. **The line already drawn is a candidate too while it holds, and a new line has
+to touch more pivots to take its place** (17 Dec). Support is the mirror. Why the three changes of
+17 Dec were made, and what they did on the 5 and 15 minute charts, is under Fast charts below.
 
 **Rule 2 exists because rule 1 is not enough, and the chart is what showed it.** A *rising* line
 drawn above a market that has since pulled back can never be closed through — price never goes
@@ -165,6 +171,8 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
+- **On a chart under 1h the ATR is the day's (17 Dec).** The turns and the confluence are counted in
+  the daily ATR as of the day before, so the ladders are the daily chart's. See Fast charts below.
 - **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
   `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
   the pasted line's label gets `· Fib major 0.618` added. AVGO's 355 trigger with the 353.22 fib a
@@ -384,6 +392,73 @@ others. It runs on the chart's own bars, typical price `hlc3`, the anchor bar in
 The close, 350.80, is between the two: above the buyers since the low, under the buyers since the
 top. Neither number was fitted to the plan. That the stop and the breakout each have one beside
 them is the plan's levels and the volume agreeing.
+
+## Fast charts, 17 Dec
+
+Asked for on Thu 17 Dec: the trendlines on the 5 and 15 minute charts came and went, and MU's levels
+sat every $2 to $3 where larger chunks were wanted. The trendline code had not changed since 6 Dec;
+it had always done this on a fast chart, and the daily charts' lines came and went as well. Three
+changes, each replayed by `tools/fast-check.py` on the bars to the 16 Dec close. A **fast chart** is
+one under `A fast chart is one under (minutes)`, **60** by default, the same line the volume
+profile's Auto period draws between a day and a week. The settings are in the `Fast charts` group.
+
+**Trendlines.** Three things took a line away that was still good:
+
+- **Its anchors aged out.** A line had to be anchored on one of the two latest pivots, so two new
+  pivots that stayed clear of it removed it with nothing through it. The line drawn is now a
+  candidate itself while it holds, a new one has to touch more pivots to replace it, and candidates
+  are anchored on the three latest pivots.
+- **The bar still trading broke it.** Recomputed on every tick, a line was gone the moment the live
+  bar's body poked through and back the moment it closed inside. Only closed bars count now.
+- **The reach was in the chart's own ATR.** Six ATR of a 5 minute bar is under half a day's range
+  (MU's 5m ATR was 3.63 at the 16 Dec close, its daily 61.58), so a line price was still trading
+  toward was dropped.
+  Under 1D a line is now in play within 1.5 daily ATR as well, whichever is wider. On a daily chart
+  that is the six ATR it always was.
+
+The last 300 bars of each chart replayed as a live chart sees them, each bar in turn the one still
+trading:
+
+| chart | before: resistance / support drawn | came or went | now | came or went |
+|---|---|---|---|---|
+| MU 5m | 62% / 39% | 31 | 97% / 97% | 4 |
+| TSLA 15m | 55% / 57% | 34 | 77% / 77% | 15 |
+| QQQ 15m | 57% / 69% | 29 | 79% / 81% | 13 |
+
+On the daily charts, two years to 11 Dec, no side is drawn on fewer bars than before: QQQ goes from
+68% / 36% to 82% / 61%, TSLA 64% / 74% to 67% / 81%, NVDA 60% / 65% to 61% / 72%. Lines come and go
+about as often there as before: QQQ 30 times before and 38 now, TSLA 47 and 44, NVDA 39 and 39. A
+line that goes now has been broken by a closed bar, or left behind by price by more than the reach.
+
+**Fibonacci.** Counted in a 5 or 15 minute chart's own ATR, a swing was a few hours of trade and its
+ladder's rungs $2 to $4 apart: QQQ's 15m recent ladder at the 16 Dec close ran from 626.34 in the
+last bar of 15 Dec to 641.92 the next afternoon. Under 1h with `Its Fibonacci swings in daily ATR` on (the default) the turns
+are counted in the day's ATR as of the day before, and the ladders are the daily chart's, give or
+take where inside a day a turn is confirmed. QQQ's 15m ladder now runs from 606.23 on 20 Nov to
+675.47 on 3 Dec, the one the video of 10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to
+the cent, which fold onto the pasted lines at those prices. A chart's history may be too short to
+hold a major swing of five daily ATR; the swing-anchored VWAPs then anchor on the recent swings.
+
+**Spacing.** Under 1h a computed line within `Computed lines closer than × daily ATR share one`,
+**0.15** by default, of a line already drawn draws nothing of its own and is named on that line's
+label with its own price: `797.08  VAH · VWAP 792.85`. The fold distance from a pasted line widens
+from `fibConf` to the same 0.15 daily ATR. Pasted lines and triggers are drawn as they always were
+and never merge with each other. The order the lines are placed in decides which one keeps its line:
+pasted lines and triggers first, then the Fibonacci levels, the day's POC and then its value area's
+edges, the previous day's in the same order, the VWAP and the AVWAPs last. The VWAP and the AVWAPs
+are curves drawn in full whatever happens to their names, so they are the ones folded onto a fixed
+line rather than a fixed line onto them. The lines labelled within the last 150 bars' range at the
+16 Dec close:
+
+| chart | a day's ATR | 0.15 of it | lines before | lines now |
+|---|---|---|---|---|
+| MU 5m | 61.58 | 9.24 | 13, from 762.07 to 811.11 | 5: 811.11, 797.08, 782.71, 770.71, 749.05 |
+| TSLA 15m | 18.49 | 2.77 | 20 | 7, five of them pasted lines and triggers |
+| QQQ 15m | 17.20 | 2.58 | 7 | 5 |
+
+At the 16 Dec close QQQ's pasted 634 carries five folded names, the VWAP and four profile levels, all
+within 1.72 of it. That is the chunk the setting makes; 0 turns it off and the lines come back one by one. The
+dashboard's `drawn` row counts a folded level under `on levels` as before.
 
 ## Label collisions
 
@@ -2002,7 +2077,8 @@ currently drawn.
 The pair search runs only when a new pivot confirms — the one moment the answer can change — plus
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
-also why `max_bars_back` is set to 500.
+also why `max_bars_back` is set to 500. Since 17 Dec there are up to 15 candidates a side and the
+line drawn, against 10, so a search costs about half as much again.
 
 The volume profile gathers its small bars only from three periods and two weeks before the chart's
 last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
@@ -2032,7 +2108,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, and 81,842 with TSLA's 17 Dec review in place of its 16 Dec block. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, and 84,306 with the fast-chart rules of 17 Dec. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -2187,7 +2263,8 @@ if-then calls against what was entered, in order and to the cent. It also checks
 archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and the video's
 344.3 removed 11 Dec. It reads both paste
 boxes, checks the second box's levels and comments against the candles in
-`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
+`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py`, `tools/vp-check.py` and
+`tools/fast-check.py`.
 It also runs `tools/morning-brief.py` on the stored candles and holds the brief to what the
 checks above it establish, and runs each section of `tools/ledger-brief.py` on made-up rows.
 
@@ -2205,7 +2282,7 @@ rather than on the line above. `preflight-pine.py` finds undefined names and nam
 they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
-symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against
+symbol resolves to when run on its own (imported, it fetches nothing); `tools/swing-render.py` draws it as an SVG so the lines can be checked against
 the candles. The two defects the introduction mentions were found by looking at that picture, not
 at the source.
 

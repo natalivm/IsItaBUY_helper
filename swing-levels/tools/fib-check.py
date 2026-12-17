@@ -57,10 +57,14 @@ def atr14(b):
 
 
 _zz = {}
-def zigzag(b, rev):
+def zigzag(b, rev, unit=None):
     """fibZig in the Pine, run over every bar of b. A high is a swing high once price has come down rev
     ATR from it, a low a swing low once price has gone rev ATR up from it, the ATR being the one on the
     bar that does it. Once confirmed a swing never moves, which is what keeps the ladders still.
+
+    unit is the ATR a turn is counted in, one per bar: the chart's own, atr14(b), when None. On a chart
+    under 1h the Pine counts in the daily ATR as of the day before (dA1), which tools/fast-check.py
+    hands in.
 
     Per bar, None until a swing low has been confirmed, then a dict:
       lo, lo_i   the last confirmed swing low, the ladder's 1
@@ -70,10 +74,10 @@ def zigzag(b, rev):
                  high when not
       turn       the price that confirms that extreme as a swing: ext less rev ATR when up, ext plus
                  rev ATR when not. When not up, reaching it starts a new ladder from ext."""
-    key = (id(b), rev)
-    if key in _zz and _zz[key][0] is b:
+    key = (id(b), rev, id(unit))
+    if key in _zz and _zz[key][0] is b and _zz[key][2] is unit:
         return _zz[key][1]
-    atr = atr14(b)
+    atr = atr14(b) if unit is None else unit
     d, ext, ei = 0, None, None
     lo = li = hi = hj = None
     out = []
@@ -101,22 +105,22 @@ def zigzag(b, rev):
             up = d == 1
             out.append(dict(lo=lo, lo_i=li, hi=ext if up else hi, hi_i=ei if up else hj, up=up,
                             ext=ext, ext_i=ei, turn=None if R is None else (ext - R if up else ext + R)))
-    _zz[key] = (b, out)       # b is kept so its id cannot be handed to another chart
+    _zz[key] = (b, out, unit)       # b and unit are kept so their ids cannot be handed on
     return out
 
 
-def leg(b, i, rev):
+def leg(b, i, rev, unit=None):
     """The ladder fibZig holds after bar i closes: (low, its bar, high, its bar), or None."""
-    z = zigzag(b, rev)[i]
+    z = zigzag(b, rev, unit)[i]
     return None if z is None else (z['lo'], z['lo_i'], z['hi'], z['hi_i'])
 
 
-def recent_leg(b, i):
-    return leg(b, i, REV_RECENT)
+def recent_leg(b, i, unit=None):
+    return leg(b, i, REV_RECENT, unit)
 
 
-def major_leg(b, i):
-    return leg(b, i, REV_MAJOR)
+def major_leg(b, i, unit=None):
+    return leg(b, i, REV_MAJOR, unit)
 
 
 def window_major(b, i, n=100):
@@ -133,12 +137,14 @@ def ladder(lo, hi):
     return [(r, hi - r * (hi - lo)) for r in RATIOS]
 
 
-def state(b, i):
-    """What the Pine draws on bar i: both ladders, merged where they agree, and the breakdown read."""
+def state(b, i, unit=None):
+    """What the Pine draws on bar i: both ladders, merged where they agree, and the breakdown read.
+    With unit, the turns and the confluence are counted in it, as on a fast chart."""
     atr = atr14(b)[i]
+    cu = atr if unit is None else unit[i]
     legs = {}
     for name, fn in (('recent', recent_leg), ('major', major_leg)):
-        lg = fn(b, i)
+        lg = fn(b, i, unit)
         if lg:
             legs[name] = lg
     levels = []   # (price, [(ladder, ratio)])
@@ -148,7 +154,7 @@ def state(b, i):
         lo, _, hi, _ = legs[name]
         for r, p in ladder(lo, hi):
             for lv in levels:
-                if abs(lv[0] - p) <= CONF_ATR * atr and all(n != name for n, _ in lv[1]):
+                if abs(lv[0] - p) <= CONF_ATR * cu and all(n != name for n, _ in lv[1]):
                     lv[1].append((name, r))
                     break
             else:
@@ -162,7 +168,7 @@ def state(b, i):
             if b['c'][i-k] >= above[0]:
                 lost = k
                 break
-    return dict(atr=atr, legs=legs, levels=levels, above=above, below=below, lost=lost, close=c)
+    return dict(atr=atr, unit=cu, legs=legs, levels=levels, above=above, below=below, lost=lost, close=c)
 
 
 ok = True
