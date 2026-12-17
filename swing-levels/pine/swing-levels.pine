@@ -63,6 +63,7 @@ fibMajRev = input.float(5.0, "Major swing: a turn of at least × ATR", minval = 
 fibConf   = input.float(0.10, "Confluence: two levels within × ATR", minval = 0, step = 0.05, group = GRP_FB)
 fibNear   = input.int(3, "Levels either side of price", minval = 1, maxval = 13, group = GRP_FB)
 fibRecent = input.int(10, "Lost within this many bars is a breakdown", minval = 1, maxval = 100, group = GRP_FB)
+fibRth    = input.bool(true, "With extended hours, swings from regular hours", group = GRP_FB, tooltip = "Pre- and post-market bars are skipped, so the ladders are the regular-hours chart's.")
 
 const string P_AUTO = "Auto, by chart timeframe"
 const string P_D    = "Day"
@@ -398,7 +399,7 @@ var array<float> FIB_R = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1
 // Called once per bar at the top level, like ta.pivothigh, because its state lives in var. Returns the
 // ladder: the last confirmed swing low and the high after it, which while that leg is still rising is
 // the highest high so far, each with its bar and time. unit is the ATR a turn is counted in.
-fibZig(float rev, float unit) =>
+fibZig(float rev, float unit, bool on) =>
     var int   zD    = 0
     var float zExt  = na
     var int   zExtB = na
@@ -409,7 +410,7 @@ fibZig(float rev, float unit) =>
     var float zHi   = na
     var int   zHiB  = na
     var int   zHiT  = na
-    if barstate.isconfirmed and not na(unit)
+    if barstate.isconfirmed and not na(unit) and on
         float zR = rev * unit
         if zD == 0
             zD    := 1
@@ -455,10 +456,33 @@ fibZig(float rev, float unit) =>
 // a day's range, with rungs $2 to $4 apart. With QQQ in fastSyms it runs from 606.23 on 20 Nov to
 // 675.47 on 3 Dec and puts its 0.382 and 0.5 at 649.02 and 640.85, the two fibs the video of 10 Dec
 // named, to the cent. Every other chart counts them in its own ATR, as before.
+//
+// On a chart showing extended hours the swings are read off the regular session's bars alone, and a
+// turn is counted in their own ATR, kept here bar by bar as ta.atr(14) keeps it, so the ladders are
+// the ones the regular-hours chart draws (17 Dec, on request: the quiet pre- and post-market bars
+// made swings of their own, and TSLA's 5m ladder at 12:10 ET ran 374.87 to 378.58, its rungs 40 to 60
+// cents apart, where the regular-hours chart's runs 363.21 to 381.11). The candles, trendlines, VWAP
+// and profile still read every bar.
+bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended
+bool  fibOn      = not fibRthOnly or session.ismarket
+var float rthA   = na
+var float rthSum = 0.0
+var int   rthN   = 0
+var float rthC1  = na
+if fibRthOnly and session.ismarket
+    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))
+    rthN += 1
+    if rthN <= 14
+        rthSum += rtr
+        rthA := rthN == 14 ? rthSum / 14 : na
+    else
+        rthA := (rthA * 13 + rtr) / 14
+    rthC1 := close
+float fibAtr  = fibRthOnly ? rthA : atrv
 bool  fibFast = isFast and chunky and fastFib
-float fibUnit = fibFast ? dA1 : atrv
-[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit)
-[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit)
+float fibUnit = fibFast ? dA1 : fibAtr
+[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT] = fibZig(fibRev, fibUnit, fibOn)
+[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT] = fibZig(fibMajRev, fibUnit, fibOn)
 
 fibRatio(float r) =>
     str.tostring(r, "#.###")
@@ -1756,7 +1780,7 @@ if barstate.islast
 
     // ── Fibonacci: two ladders from this chart's swings, the nearest levels either side ──
     // Confluence is counted in the unit the swings were: the day's ATR with larger chunks.
-    float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : atrv)
+    float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : fibAtr)
     fibTxt   := ""
     fibTip   := ""
     fibDrawn := 0

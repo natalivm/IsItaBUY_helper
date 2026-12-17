@@ -1443,17 +1443,30 @@ check("the Pine's ratios are the port's", bool(_fr) and [float(x) for x in _fr.g
 # The swings are kept in var state, so fibZig has to run on every bar: called at the top level, once
 # per ladder, never inside the last-bar block. It judges closed bars only.
 check("fibZig runs on every bar at the top level, once for each ladder",
-      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev, fibUnit\)$', src, re.M) is not None
-      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev, fibUnit\)$', src, re.M) is not None
+      re.search(r'^\[zrLo, zrLoB, zrLoT, zrHi, zrHiB, zrHiT, zrLw, zrLwB, zrLwT\] = fibZig\(fibRev, fibUnit, fibOn\)$', src, re.M) is not None
+      and re.search(r'^\[zmLo, zmLoB, zmLoT, zmHi, zmHiB, zmHiT, zmLw, zmLwB, zmLwT\] = fibZig\(fibMajRev, fibUnit, fibOn\)$', src, re.M) is not None
       and src.count("fibZig(") == 3)
-_zb = src[src.index("fibZig(float rev, float unit) =>"):src.index("[zrLo, zrLoB")]
+_zb = src[src.index("fibZig(float rev, float unit, bool on) =>"):src.index("[zrLo, zrLoB")]
 check("it moves a swing only on a closed bar, with the turn in ATR, and the windows are gone",
-      "if barstate.isconfirmed and not na(unit)" in _zb and "float zR = rev * unit" in _zb
+      "if barstate.isconfirmed and not na(unit) and on" in _zb and "float zR = rev * unit" in _zb
       and "fibSwLen" not in src and "fibMajLen" not in src and "fibMinAtr" not in src)
 check("the ATR is the chart's own, or with larger chunks and fastFib on the day's as of the day before",
-      "bool  fibFast = isFast and chunky and fastFib" in _zb and "float fibUnit = fibFast ? dA1 : atrv" in _zb
-      and "float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : atrv)" in src
+      "bool  fibFast = isFast and chunky and fastFib" in _zb and "float fibUnit = fibFast ? dA1 : fibAtr" in _zb
+      and "float fibAtr  = fibRthOnly ? rthA : atrv" in _zb
+      and "float fibConfD = fibConf * (fibFast and not na(dA1) ? dA1 : fibAtr)" in src
       and src.count("fibConfD") == 2)
+# 17 Dec, on request: with extended hours on the chart the pre- and post-market bars made swings of
+# their own. tools/fast-check.py replays TSLA's 5m with extended hours against the regular-hours chart.
+check("with extended hours shown, under 1D, the swings skip the bars outside the regular session, unless fibRth is off",
+      re.search(r'^fibRth    = input\.bool\(true, ', src, re.M) is not None
+      and "bool  fibRthOnly = fibRth and dayUnder and syminfo.session == session.extended" in _zb
+      and "bool  fibOn      = not fibRthOnly or session.ismarket" in _zb)
+check("and a turn is counted in ta.atr(14) kept on the regular bars alone, as the port keeps it",
+      "if fibRthOnly and session.ismarket\n"
+      "    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))\n"
+      "    rthN += 1\n    if rthN <= 14\n        rthSum += rtr\n        rthA := rthN == 14 ? rthSum / 14 : na\n"
+      "    else\n        rthA := (rthA * 13 + rtr) / 14\n    rthC1 := close\n" in _zb
+      and "var float rthA   = na" in _zb and "var float rthSum = 0.0" in _zb and "var int   rthN   = 0" in _zb)
 
 # --- fast charts: steadier trendlines and larger chunks (17 Dec) ---
 # Asked for on 17 Dec: the trendlines on the 5- and 15-minute charts came and went, and MU's levels sat

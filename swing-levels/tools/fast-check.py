@@ -26,12 +26,19 @@ and 16 Dec the day's volume profile is built from. The trendlines are replayed a
 sees them: each of the last 300 bars in turn is the bar still trading, with the line found on the bar
 before it as the one drawn. The daily charts are replayed on fib_bars_dec11.json, two years to 11 Dec.
 
+Later that day, also on request: on a chart showing extended hours the quiet pre- and post-market
+bars made Fibonacci swings of their own, and TSLA's 5m ladder shrank to a few dollars. With
+extended hours shown the swings are now read off the regular session's bars alone, counted in their
+own ATR (fibRth, on by default). fixtures/ext_bars_dec17.json holds TSLA's 5m bars with extended
+hours from 19 Nov to 12:10 ET on 17 Dec, and its daily bars.
+
 Run from swing-levels/: python3 tools/fast-check.py. The replay runs it too.
 """
 import json, pathlib, importlib.util, datetime as dt, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 BARS = json.load(open(HERE / 'fixtures' / 'fast_bars_dec16.json', encoding='utf-8'))
+EXT = json.load(open(HERE / 'fixtures' / 'ext_bars_dec17.json', encoding='utf-8'))
 
 
 def _load(name, f):
@@ -74,6 +81,32 @@ def day_atr_now(b, d):
     """dA on the last bar, the day's ATR with the day itself in it: what the last-bar block folds by."""
     A, days = fc.atr14(d), [day(t) for t in d['t']]
     return A[days.index(day(b['t'][-1]))]
+
+
+# ── Extended hours ──
+def regular(t):
+    """session.ismarket: a bar that opens inside 9:30 to 16:00 New York time."""
+    x = dt.datetime.fromtimestamp(t, ET).time()
+    return dt.time(9, 30) <= x < dt.time(16, 0)
+
+
+def regular_atr(b, mask):
+    """rthA in the Pine: ta.atr(14) kept on the regular session's bars alone, each one's true range
+    taken from the regular bar before it, and carried unchanged across the others."""
+    out, a, s, n, c1 = [], None, 0.0, 0, None
+    for i in range(len(b['c'])):
+        if mask[i]:
+            h, l = b['h'][i], b['l'][i]
+            tr = h - l if c1 is None else max(h - l, abs(h - c1), abs(l - c1))
+            n += 1
+            if n <= 14:
+                s += tr
+                a = s / 14 if n == 14 else None
+            else:
+                a = (a * 13 + tr) / 14
+            c1 = b['c'][i]
+        out.append(a)
+    return out
 
 
 # ── Trendlines ──
@@ -331,6 +364,42 @@ def run():
     check("QQQ's 15m, were it in fastSyms: the recent 0.382 and 0.5 named on the pasted 649.02 and 640.85",
           any(p == 649.02 and 'Fib recent 0.382 649.02' in nm for p, nm, _ in o1)
           and any(p == 640.85 and 'Fib recent 0.5 640.85' in nm for p, nm, _ in o1))
+
+    print("\n Extended hours: TSLA 5m to 12:10 ET on 17 Dec, the Fibonacci swings")
+    e = EXT['TSLA_5m_ext']
+    m = [regular(t) for t in e['t']]
+    ra = regular_atr(e, m)
+    r = {k: [e[k][i] for i in range(len(m)) if m[i]] for k in e}
+    ri = [i for i in range(len(m)) if m[i]]
+    same = True
+    for rev in (fc.REV_RECENT, fc.REV_MAJOR):
+        rz, ez = fc.zigzag(r, rev), fc.zigzag(e, rev, ra, m)
+        for k, i in enumerate(ri):
+            x, y = rz[k], ez[i]
+            if (x is None) != (y is None) or (x is not None and (x['lo'], r['t'][x['lo_i']], x['hi'], r['t'][x['hi_i']])
+                                               != (y['lo'], e['t'][y['lo_i']], y['hi'], e['t'][y['hi_i']])):
+                same = False
+    check("read off the regular bars alone, every ladder on every regular bar is the regular-hours chart's, "
+          "both swings, to the bar", same)
+    li = len(e['c']) - 1
+    hhmm = lambda i: dt.datetime.fromtimestamp(e['t'][i], ET).strftime('%d %b %H:%M')
+    every, alone = fc.recent_leg(e, li), fc.recent_leg(e, li, ra, m)
+    print("  every bar:         recent %.2f (%s) -> %.2f (%s)" % (every[0], hhmm(every[1]), every[2], hhmm(every[3])))
+    print("  regular bars only: recent %.2f (%s) -> %.2f (%s)" % (alone[0], hhmm(alone[1]), alone[2], hhmm(alone[3])))
+    check("at 12:10 ET every bar gave 374.87 to 378.58, a swing inside the morning; the regular bars give 363.21 at "
+          "16 Dec's last bar to 381.11 at 10:00",
+          (every[0], every[2]) == (374.87, 378.58) and (alone[0], alone[2]) == (363.21, 381.11)
+          and fc.major_leg(e, li, ra, m)[::2] == (363.21, 381.11))
+    reach = 0.10 * day_atr_now(e, EXT['TSLA_1d'])
+    def on_trigger(st):
+        lv, c = st['levels'], st['close']
+        near = sorted((x for x in lv if x[0] > c), key=lambda x: x[0])[:3] + sorted((x for x in lv if x[0] <= c), key=lambda x: -x[0])[:3]
+        return [p for p, _ in near if abs(p - 376.79) <= reach]
+    f0, f1 = on_trigger(fc.state(e, li)), on_trigger(fc.state(e, li, ra, m))
+    print("  of the six fibs drawn nearest the close, within %.2f of the pasted 376.79: every bar %s, regular bars %s"
+          % (reach, ", ".join("%.2f" % p for p in f0), ", ".join("%.2f" % p for p in f1)))
+    check("so the pasted 376.79 carries one fib, the 0.236 at 376.89, where every bar folded four onto it",
+          len(f0) == 4 and [round(p, 2) for p in f1] == [376.89])
 
     print("\nRESULT: " + ("PASS" if ok else "FAIL"))
     return ok
