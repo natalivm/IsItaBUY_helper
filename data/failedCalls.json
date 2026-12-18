@@ -372,6 +372,18 @@
     "lastPrice": 33.58
   },
   {
+    "ticker": "CELH",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-16",
+    "confirm": 35.77,
+    "invalidation": 34.4,
+    "target": 42.53,
+    "lastPrice": 34.58
+  },
+  {
     "ticker": "CLS",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
