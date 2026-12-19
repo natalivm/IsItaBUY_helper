@@ -6,8 +6,8 @@ export const INTC = defineStock({
   sector: 'Semiconductors / CPU & Foundry',
   themeColor: '#0071c5',
   updatedOn: '12/19',
-  lastReportTag: 'Q2 FY26',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 FY26',
+  dataReviewedOn: '2026-12-19',
   currentPrice: 58.8,
   fairPriceRange: '$80 - $200',  // stockanalysis.com analyst target range, Oct 6 2026
   shares0: 5104,          // ~5.10B diluted shares (Q2 FY26)
@@ -19,8 +19,8 @@ export const INTC = defineStock({
   beta: 1.5,
   costDebt: 0.04,
   modelType: 'EPS_PE',
-  baseEps: 1.52,          // FY2026E non-GAAP EPS — stockanalysis consensus (Oct 6 2026; FY27E $2.08, +37%). Q1 $0.29 + Q2 $0.42 (vs $0.20 guide) + Q3 guide $0.38. Prior $0.90 was the Q1-era estimate.
-  rsRating: 76,          // IBD RS per user, 10/10/2026 (was 99)
+  baseEps: 1.48,          // FY2026E non-GAAP EPS, Dec 19 2026: Q1 $0.29 + Q2 $0.42 + Q3 $0.52 actual (vs $0.38 guide) + Q4 guide $0.25 (client inventory correction, Fab 28 incident: ~$300M revenue / 200bp GM). Prior $1.52 — stockanalysis consensus (Oct 6 2026; FY27E $2.08, +37%). Q1 $0.29 + Q2 $0.42 (vs $0.20 guide) + Q3 guide $0.38. Prior $0.90 was the Q1-era estimate.
+  rsRating: 42,          // IBD RS per user, 12/19/2026 (99 -> 76 -> 42)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
 

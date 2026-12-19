@@ -17,10 +17,8 @@ export const AMD = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 7.56,        // FY2026E non-GAAP EPS from the Q3 call: $0.89 + $1.66 + $2.09 actual + $2.92 guided (Q4 at $17B, 55% GM, $3.75B opex, 13% tax, 1.67B shares). Lands on the $7.59 consensus it replaces — the Q4 guide came in exactly where the street had FY26. Prior: $7.59 (stockanalysis consensus, Oct 6 2026).
-  rsRating: 79,         // IBD RS per user, 11/07/2026 (97 -> 99 -> 79). It gates the quality boost that IS the
-                        // difference between BUY and HOLD here — the 9.3% CAGR is under the hard 10% BUY line —
-                        // but 79 is far above the 30 floor, so the verdict and the group both hold.
-  rsTrend: 'falling',   // 99 -> 79 on the user's own successive reads
+  rsRating: 89,         // IBD RS per user, 12/19/2026 (99 -> 79 -> 89)
+  rsTrend: 'rising',    // 79 -> 89 on the user's own successive reads
   aiImpact: 'TAILWIND',
   // ratingOverride REMOVED 2026-11-07. It read 'HOLD' and was set after Q2 2026,
   // when the stock was $608 on ~80x FY26E / ~39x FY27E and the base case landed
@@ -32,7 +30,7 @@ export const AMD = defineStock({
   // judgement goes the other way.
   updatedOn: '12/19',
   lastReportTag: 'Q3 2026',
-  dataReviewedOn: '2026-11-06',
+  dataReviewedOn: '2026-12-19',
 
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call
   // ─────────────────────────────────────────────────────────────────────────
@@ -136,7 +134,7 @@ export const AMD = defineStock({
   ebitdaProxy: [0.20, 0.28, 0.36],
   bullMaOptVal: false,
 
-  epsCagr: [13, 30, 38],   // Base 30% (was 28): FY27 EPS rebuilt from the guide is $15.82, which only CONFIRMS the $15.72 consensus already assumed — what improved is the tail. 90 days ago management guided server +70% and data center more than doubling; it is now server doubling, data center AI faster still, company revenue +80%, and opex held to less than half the revenue growth rate. Bear cut to 13 for the new explicit drag: management plans for PC market units down a double-digit percentage in 2027, on top of memory and component cost inflation.
+  epsCagr: [13, 35, 42],   // Dec 19 2026: base 30 -> 35, bull 38 -> 42. FY27 consensus EPS is ~$17.60 (Benzinga / 24/7 Wall St., Dec 2026), +133% on the $7.56 base, so 30% a year to FY31 implied only ~12%/yr after 2027 on a company guiding +80% revenue for 2027. 35% implies ~18%/yr after FY27. Rerated after the Dec 18 week's +22% took the base case under the BUY line. Previously — base 30% (was 28): FY27 EPS rebuilt from the guide is $15.82, which only CONFIRMS the $15.72 consensus already assumed — what improved is the tail. 90 days ago management guided server +70% and data center more than doubling; it is now server doubling, data center AI faster still, company revenue +80%, and opex held to less than half the revenue growth rate. Bear cut to 13 for the new explicit drag: management plans for PC market units down a double-digit percentage in 2027, on top of memory and component cost inflation.
   exitPE: [20, 25, 30],    // Unchanged by the call. The stock is ~59x FY26E / ~28x FY27E at $449, against ~80x / ~39x when this was last set at $608 — cheaper, but the de-rating came from the price, not from anything in this quarter.
   prob: [25, 50, 25],
 
