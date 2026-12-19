@@ -49,10 +49,48 @@ export interface WeeklyFeature {
 }
 
 export const WEEKLY_FEATURE: WeeklyFeature = {
-  weekOf: "2026-12-14",
-  weekEnd: "2026-12-18",
-  generatedOn: "2026-12-15",
+  weekOf: "2026-12-21",
+  weekEnd: "2026-12-25",
+  generatedOn: "2026-12-18",
   hot: [
+    {
+      ticker: "MU",
+      name: "Micron Technology, Inc.",
+      pattern: "Ascending Channel",
+      timeframe: "weekly",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-09-21",
+      price: 806.37,
+      priceDate: "2026-12-18",
+      target: 1436.78,
+      invalidation: 663.02,
+      rsi: 54.7,
+      score: 94,
+      why: [
+        "Turning up \u2014 pivot confirmed 8 bars ago",
+        "The stock's own trend is up"
+      ]
+    },
+    {
+      ticker: "TSLA",
+      name: "Tesla, Inc.",
+      pattern: "Descending Channel",
+      timeframe: "weekly",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-12-04",
+      price: 393.33,
+      priceDate: "2026-12-18",
+      target: 520.83,
+      invalidation: 382.99,
+      rsi: 55.3,
+      score: 87.4,
+      why: [
+        "Turning up \u2014 pivot confirmed 5 bars ago",
+        "32.4% from here to the target"
+      ]
+    },
     {
       ticker: "LITE",
       name: "Lumentum Holdings Inc.",
@@ -61,53 +99,33 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-09-14",
-      price: 574.78,
-      priceDate: "2026-12-11",
+      price: 691.19,
+      priceDate: "2026-12-18",
       target: 1202.2,
-      invalidation: 403.28,
-      rsi: 47.1,
+      invalidation: 391.5,
+      rsi: 59.6,
       score: 84,
       why: [
-        "Turning up \u2014 pivot confirmed 14 bars ago",
-        "109.2% from here to the target"
+        "Turning up \u2014 pivot confirmed 19 bars ago",
+        "73.9% from here to the target"
       ]
     },
     {
-      ticker: "DASH",
-      name: "DoorDash, Inc.",
-      pattern: "Falling Wedge",
-      timeframe: "daily",
-      direction: "up",
+      ticker: "LLY",
+      name: "Eli Lilly & Co.",
+      pattern: "Rising Wedge",
+      timeframe: "weekly",
+      direction: "down",
       stage: "confirmed",
-      stageDate: "2026-10-09",
-      price: 172.37,
-      priceDate: "2026-12-11",
-      target: 248.22,
-      invalidation: 139.37,
-      rsi: 49.5,
-      score: 84,
+      price: 1315,
+      priceDate: "2026-12-18",
+      target: 697.87,
+      invalidation: 1384.9,
+      rsi: 38,
+      score: 87,
       why: [
-        "Turning up \u2014 pivot confirmed 14 bars ago",
-        "44.0% from here to the target"
-      ]
-    },
-    {
-      ticker: "KLAC",
-      name: "KLA Corporation",
-      pattern: "Falling Wedge",
-      timeframe: "daily",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-09-22",
-      price: 142.1,
-      priceDate: "2026-12-11",
-      target: 214.27,
-      invalidation: 123.06,
-      rsi: 47.3,
-      score: 84,
-      why: [
-        "Turning up \u2014 pivot confirmed 14 bars ago",
-        "50.8% from here to the target"
+        "Turning down \u2014 pivot confirmed 9 bars ago",
+        "Daily RSI 38 backs the downside"
       ]
     },
     {
@@ -118,52 +136,34 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "down",
       stage: "confirmed",
       stageDate: "2026-11-06",
-      price: 309.43,
-      priceDate: "2026-12-11",
+      price: 374.83,
+      priceDate: "2026-12-18",
       target: 200.09,
-      invalidation: 401.43,
-      rsi: 46.6,
-      score: 84,
+      invalidation: 405.5,
+      rsi: 60.9,
+      score: 74,
       why: [
-        "Turning down \u2014 pivot confirmed 3 bars ago",
-        "35.3% from here to the target"
+        "Turning down \u2014 pivot confirmed 8 bars ago",
+        "46.6% from here to the target"
       ]
     },
     {
-      ticker: "TSLA",
-      name: "Tesla, Inc.",
-      pattern: "Rising Wedge",
+      ticker: "MSFT",
+      name: "Microsoft Corp",
+      pattern: "Ascending Channel",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-07-20",
-      price: 349.17,
-      priceDate: "2026-12-11",
-      target: 292.28,
-      invalidation: 486.4,
-      rsi: 38.6,
-      score: 80.2,
+      stageDate: "2026-02-02",
+      price: 452.15,
+      priceDate: "2026-12-18",
+      target: 300.46,
+      invalidation: 597.16,
+      rsi: 43.2,
+      score: 72.1,
       why: [
-        "Turning down \u2014 pivot confirmed 6 bars ago",
-        "Daily RSI 39 backs the downside"
-      ]
-    },
-    {
-      ticker: "LLY",
-      name: "Eli Lilly & Co.",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
-      direction: "down",
-      stage: "confirmed",
-      price: 1374.86,
-      priceDate: "2026-12-11",
-      target: 697.87,
-      invalidation: 1384.9,
-      rsi: 48.9,
-      score: 79,
-      why: [
-        "Turning down \u2014 pivot confirmed 4 bars ago",
-        "49.2% from here to the target"
+        "The stock's own trend is down",
+        "33.5% from here to the target"
       ]
     }
   ],
