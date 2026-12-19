@@ -618,3 +618,40 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  3 levels & 2 calls, NVDA's 4 levels & 2 calls, SNDK's 11 levels & 6 calls, & the three biases,
  archived whole in docs/qqq_nvda_sndk_retired_dec17.txt w/ where each call stood on the candles to
  16 Dec. Each ticker keeps only its map. Notes above that name their prices are left as written.)
+
+
+[The Market Leaders weekly of 19 Dec, eleven tickers, entered 19 Dec]
+(Two transcripts the user pasted Sat 19 Dec 2026, the Wicked Market Leaders weekly for the wk of
+ 21 Dec, one for META, MU, SpaceX, Alphabet, AMZN, TSM, PLTR, INTC, AVGO & AMD & one for MSFT,
+ w/ the user's weekly charts of MSFT, META, AVGO, AMZN & MU. "Apple" in the transcript is
+ Alphabet throughout. Entered at the end of the second box, a block each dated from 2026-12-19,
+ once the older blocks went (below). Every level carries a dash, meaning unrated. A line read
+ again carries its older reading as its was line.
+
+ Prices read off a chart or the candles rather than the words, to check before trading them.
+ INTC 100.05 was spoken as "1.05". The 12 Dec block had 102.21, was 104.37 on 6 Dec, a line
+ falling 2.16 a wk, & 102.21 less 2.16 is 100.05. Its 55.70, spoken whole, is the same kind of
+ step, 56.94 less 1.24.
+ AVGO 542.73 was spoken as "540, 273". The user's AVGO chart prints 542.73 on the rising channel
+ top. META 547.84 was spoken as "540, 784". The META chart prints 547.84 on the rising channel
+ bottom. META 807.59 was also said as 807.15, kept in its note.
+ SPCX 134.86 was spoken as "13.5 486" & 149.06 as "141.149.06", each the 12 Dec reading less
+ the wk's 2.48. AMD 393.15 was spoken as "293.15", the 12 Dec 387.88 plus the wk's 5.27. AMD
+ 524.83 was also said as 524.38, & 524.83 is the 12 Dec 519.56 plus the same 5.27.
+ MSFT 453.76 was spoken as "45376", last wk's high on Yahoo's candles. 505.49 is the 5/8 of the
+ Nov high 559.15 against last wk's low 418.67, & 504.96 the low of the high.
+ GOOGL's stop is a settlement 1% below 253.43, 250.90. The trigger is the line, 253.43, & the 1%
+ is in the note as 253.43 less 2.53. Its 255.96, 1% above, is where buying starts.
+ META's 1000 is the round number said for a close above the channel top. AMD's 720s is a zone in
+ words, & 725 the level the chart rounds it to.
+
+ Four triggers are 6 Dec levels of the first box, META 679.60, MU 720.69, TSM 318.48 & PLTR
+ 209.58, & are not entered twice. MU's 718.35 is the bottom of the 718.35–720.69 support it
+ names.)
+
+[The 12 Dec blocks, AVGO's 14 Dec block, META's & AMZN's 10 Dec blocks & five 6 Dec levels, retired 19 Dec]
+(At the owner's word, once the weekly above was in, the nine 12 Dec Market Leaders blocks, AVGO's
+ update of 14 Dec, the 10 Dec video blocks for META & AMZN, & META 543.58 & 509.77, MU 538.38,
+ SPCX 180.97 & GOOGL 181.70 of the first box went, archived whole in
+ docs/market_leaders_retired_dec19.txt w/ where each call stood at the close of 18 Dec. The rest
+ of the first box's 6 Dec levels stay. Notes above that name their prices are left as written.)
