@@ -103,10 +103,10 @@ export const AMD = defineStock({
       'Data center growth drops to <25%, margins stall at 50-52%, opex creep (+34% YoY current) eats into profit. ' +
       'The 2027 plan is a supply plan — management says demand exceeds supply — so a hyperscaler pause converts straight into a miss. PC units fall the double digits management is planning for and memory cost inflation is not passed on. EPS compounds only ~13% from the $7.56 FY26E base and the multiple compresses to ~20×. 5yr target {target} ({cagr} annualized).',
     'The Helios/MI450 ramp roughly doubles EPS in FY27 — rebuilt from the guide it is $15.82, which is where consensus already sat — then growth normalizes as the base gets large. AMD wins durable AI share but NVDA still dominates training. ' +
-      'Opex held to less than half the revenue growth rate carries operating margin up from 29%; gross margin caps near 55-57% as data center AI mix dilutes it. EPS compounds ~30% from the $7.56 base. ' +
+      'Opex held to less than half the revenue growth rate carries operating margin up from 29%; gross margin caps near 55-57% as data center AI mix dilutes it. EPS compounds ~35% from the $7.56 base (FY27 consensus ~$17.60, then ~18%/yr). ' +
       'Multiple compresses 59× FY26E → 25× as the cycle matures. 5yr target {target} ({cagr} annualized) — business performs, stock already prices it.',
     'AI super-cycle extends 2027-2029. AMD captures durable hyperscaler share with MI450/Helios, OpenAI partnership scales, Meta deal expands. ' +
-      'MI500 and MI600 land into multi-gigawatt deployments already being planned with frontier labs, and the server TAM reaches the ~$220B management sizes for 2030. Margins push toward 58-60% on AI mix and embedded strength. EPS compounds ~38% from the $7.56 base. ' +
+      'MI500 and MI600 land into multi-gigawatt deployments already being planned with frontier labs, and the server TAM reaches the ~$220B management sizes for 2030. Margins push toward 58-60% on AI mix and embedded strength. EPS compounds ~42% from the $7.56 base. ' +
       'Market maintains a premium ~30× given the structural #2 position. 5yr target {target} ({cagr} annualized) — requires near-perfect execution.',
   ],
 
@@ -125,7 +125,7 @@ export const AMD = defineStock({
     'AI super-cycle extends through 2028-2029 and AMD becomes a durable #2 platform with real software ecosystem (ROCm matures, AMD-native frameworks). ' +
       'MI450/Helios delivers competitive performance at attractive pricing → repeat orders, not pilots. ' +
       'OpenAI partnership scales to multi-billion-dollar revenue, Meta partnership expands. Custom silicon (Pensando, Xilinx) cross-sells. ' +
-      'Margins push toward NVDA-like 58-60% on AI mix dominance. EPS compounds at 38%, market awards a sustained 30× premium. ' +
+      'Margins push toward NVDA-like 58-60% on AI mix dominance. EPS compounds at 42%, market awards a sustained 30× premium. ' +
       'Requires execution and the AI capex cycle to hold together — but the supply is now contracted and the 2027 customer deployments are located, which is further than this case stood a quarter ago.',
   ],
 
