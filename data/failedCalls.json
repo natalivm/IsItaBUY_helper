@@ -660,6 +660,18 @@
     "lastPrice": 52.33
   },
   {
+    "ticker": "FLYW",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-10-27",
+    "confirm": 19.18,
+    "invalidation": 18.41,
+    "target": 25.01,
+    "lastPrice": 22.04
+  },
+  {
     "ticker": "FN",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
