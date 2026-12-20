@@ -18,9 +18,9 @@ export const ANET = defineStock({
   debt: 0,
   beta: 1.64,          // TIKR 5-year beta, Nov 6 2026 (was 1.10). This raises the WACC and is the single biggest adverse input in this update.
   costDebt: 0.045,
-  rsRating: 77,         // IBD RS per user, 11/07/2026 (83 -> 99 -> 77). Still over the 70 momentum line, and the
+  rsRating: 99,         // IBD RS per user, 12/19/2026 (99 -> 77 -> 99). Model unchanged at the Dec 19 review: the +19% week was analyst moves (JPM focus list $270), no new fundamentals; the base case now reads HOLD at ~5.4%/yr. Previously 77: Still over the 70 momentum line, and the
                         // 11.5% CAGR clears the hard 10% BUY line without the quality boost, so nothing moves.
-  rsTrend: 'falling',   // 99 -> 77 on the user's own successive reads
+  rsTrend: 'rising',    // 77 -> 99 on the user's own successive reads
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 7 2026) — call plus TIKR quarterly actuals
   // ─────────────────────────────────────────────────────────────────────────

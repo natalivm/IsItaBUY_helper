@@ -17,10 +17,8 @@ export const AMD = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 7.56,        // FY2026E non-GAAP EPS from the Q3 call: $0.89 + $1.66 + $2.09 actual + $2.92 guided (Q4 at $17B, 55% GM, $3.75B opex, 13% tax, 1.67B shares). Lands on the $7.59 consensus it replaces — the Q4 guide came in exactly where the street had FY26. Prior: $7.59 (stockanalysis consensus, Oct 6 2026).
-  rsRating: 79,         // IBD RS per user, 11/07/2026 (97 -> 99 -> 79). It gates the quality boost that IS the
-                        // difference between BUY and HOLD here — the 9.3% CAGR is under the hard 10% BUY line —
-                        // but 79 is far above the 30 floor, so the verdict and the group both hold.
-  rsTrend: 'falling',   // 99 -> 79 on the user's own successive reads
+  rsRating: 89,         // IBD RS per user, 12/19/2026 (99 -> 79 -> 89)
+  rsTrend: 'rising',    // 79 -> 89 on the user's own successive reads
   aiImpact: 'TAILWIND',
   // ratingOverride REMOVED 2026-11-07. It read 'HOLD' and was set after Q2 2026,
   // when the stock was $608 on ~80x FY26E / ~39x FY27E and the base case landed
@@ -32,7 +30,7 @@ export const AMD = defineStock({
   // judgement goes the other way.
   updatedOn: '12/19',
   lastReportTag: 'Q3 2026',
-  dataReviewedOn: '2026-11-06',
+  dataReviewedOn: '2026-12-19',
 
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call
   // ─────────────────────────────────────────────────────────────────────────
@@ -105,10 +103,10 @@ export const AMD = defineStock({
       'Data center growth drops to <25%, margins stall at 50-52%, opex creep (+34% YoY current) eats into profit. ' +
       'The 2027 plan is a supply plan — management says demand exceeds supply — so a hyperscaler pause converts straight into a miss. PC units fall the double digits management is planning for and memory cost inflation is not passed on. EPS compounds only ~13% from the $7.56 FY26E base and the multiple compresses to ~20×. 5yr target {target} ({cagr} annualized).',
     'The Helios/MI450 ramp roughly doubles EPS in FY27 — rebuilt from the guide it is $15.82, which is where consensus already sat — then growth normalizes as the base gets large. AMD wins durable AI share but NVDA still dominates training. ' +
-      'Opex held to less than half the revenue growth rate carries operating margin up from 29%; gross margin caps near 55-57% as data center AI mix dilutes it. EPS compounds ~30% from the $7.56 base. ' +
+      'Opex held to less than half the revenue growth rate carries operating margin up from 29%; gross margin caps near 55-57% as data center AI mix dilutes it. EPS compounds ~35% from the $7.56 base (FY27 consensus ~$17.60, then ~18%/yr). ' +
       'Multiple compresses 59× FY26E → 25× as the cycle matures. 5yr target {target} ({cagr} annualized) — business performs, stock already prices it.',
     'AI super-cycle extends 2027-2029. AMD captures durable hyperscaler share with MI450/Helios, OpenAI partnership scales, Meta deal expands. ' +
-      'MI500 and MI600 land into multi-gigawatt deployments already being planned with frontier labs, and the server TAM reaches the ~$220B management sizes for 2030. Margins push toward 58-60% on AI mix and embedded strength. EPS compounds ~38% from the $7.56 base. ' +
+      'MI500 and MI600 land into multi-gigawatt deployments already being planned with frontier labs, and the server TAM reaches the ~$220B management sizes for 2030. Margins push toward 58-60% on AI mix and embedded strength. EPS compounds ~42% from the $7.56 base. ' +
       'Market maintains a premium ~30× given the structural #2 position. 5yr target {target} ({cagr} annualized) — requires near-perfect execution.',
   ],
 
@@ -127,7 +125,7 @@ export const AMD = defineStock({
     'AI super-cycle extends through 2028-2029 and AMD becomes a durable #2 platform with real software ecosystem (ROCm matures, AMD-native frameworks). ' +
       'MI450/Helios delivers competitive performance at attractive pricing → repeat orders, not pilots. ' +
       'OpenAI partnership scales to multi-billion-dollar revenue, Meta partnership expands. Custom silicon (Pensando, Xilinx) cross-sells. ' +
-      'Margins push toward NVDA-like 58-60% on AI mix dominance. EPS compounds at 38%, market awards a sustained 30× premium. ' +
+      'Margins push toward NVDA-like 58-60% on AI mix dominance. EPS compounds at 42%, market awards a sustained 30× premium. ' +
       'Requires execution and the AI capex cycle to hold together — but the supply is now contracted and the 2027 customer deployments are located, which is further than this case stood a quarter ago.',
   ],
 
@@ -136,7 +134,7 @@ export const AMD = defineStock({
   ebitdaProxy: [0.20, 0.28, 0.36],
   bullMaOptVal: false,
 
-  epsCagr: [13, 30, 38],   // Base 30% (was 28): FY27 EPS rebuilt from the guide is $15.82, which only CONFIRMS the $15.72 consensus already assumed — what improved is the tail. 90 days ago management guided server +70% and data center more than doubling; it is now server doubling, data center AI faster still, company revenue +80%, and opex held to less than half the revenue growth rate. Bear cut to 13 for the new explicit drag: management plans for PC market units down a double-digit percentage in 2027, on top of memory and component cost inflation.
+  epsCagr: [13, 35, 42],   // Dec 19 2026: base 30 -> 35, bull 38 -> 42. FY27 consensus EPS is ~$17.60 (Benzinga / 24/7 Wall St., Dec 2026), +133% on the $7.56 base, so 30% a year to FY31 implied only ~12%/yr after 2027 on a company guiding +80% revenue for 2027. 35% implies ~18%/yr after FY27. Rerated after the Dec 18 week's +22% took the base case under the BUY line. Previously — base 30% (was 28): FY27 EPS rebuilt from the guide is $15.82, which only CONFIRMS the $15.72 consensus already assumed — what improved is the tail. 90 days ago management guided server +70% and data center more than doubling; it is now server doubling, data center AI faster still, company revenue +80%, and opex held to less than half the revenue growth rate. Bear cut to 13 for the new explicit drag: management plans for PC market units down a double-digit percentage in 2027, on top of memory and component cost inflation.
   exitPE: [20, 25, 30],    // Unchanged by the call. The stock is ~59x FY26E / ~28x FY27E at $449, against ~80x / ~39x when this was last set at $608 — cheaper, but the de-rating came from the price, not from anything in this quarter.
   prob: [25, 50, 25],
 

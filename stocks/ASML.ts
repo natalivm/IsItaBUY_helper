@@ -7,8 +7,8 @@ export const ASML = defineStock({
   themeColor: '#0064d2',
   updatedOn: '12/19',
   currentPrice: 1434.43,
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-19',
   fairPriceRange: '$868 - $2,902',  // stockanalysis.com analyst target range (Oct 9 2026)
   shares0: 384.1,
   rev25: 37900,        // FY2025A €32.7B × ~1.16 USD/EUR; revGrowth[0] = FY26 (guide €43-45B raised at Q2; consensus €42.9B), FY27E €54.7B
@@ -18,9 +18,18 @@ export const ASML = defineStock({
   debt: 2260,
   beta: 1.15,
   costDebt: 0.025,
-  rsRating: 94,         // IBD RS per user, 10/11/2026 (was 94)
-  rsTrend: 'flat',
+  rsRating: 80,         // IBD RS per user, 12/19/2026 (94 -> 80)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
+  // Q3 2026 UPDATE (Oct 14, 2026; applied Dec 19) — net sales €11.7B (record,
+  // high end of the €11.0-12.0B guide), GM 57.5%, net income €5.0B. FY26 guide
+  // raised to €44-45B (from €43-45B), GM ~56%. Q4 guide €14.2-15.2B, GM ~57%.
+  // Management: supply as planned for 2027 AND 2028 will not fully meet customer
+  // demand. No numeric 2027 guide and no quarterly bookings (backlog is annual
+  // now). Base FY26 growth moved to the guide midpoint (+36% -> ~€44.5B), FY28
+  // 10 -> 12% for the supply-short 2028, FCF margins +1-2pts on the GM step-up.
+  // Full 2027 review due with Q4 in late January.
+  //
   // Q2 2026 UPDATE (Jul 15, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Net sales €9.3B (above guide on Installed Base Mgmt €2.8B; systems
@@ -38,12 +47,12 @@ export const ASML = defineStock({
   analystConsensus: { rating: 'Strong Buy', targetLow: 868, targetMedian: 2158, targetHigh: 2902, numAnalysts: 42 },  // stockanalysis.com (Oct 9 2026)
   revGrowth: [
     [0.28, 0.02, -0.05, 0.04, 0.04],  // Bear: FY26 at low end of guide, then a memory/logic capex digestion
-    [0.33, 0.22, 0.10, 0.09, 0.08],   // Base: FY26 ≈ €43.5B, FY27 ~€53B (haircut vs €54.7B consensus), then normal cycle
+    [0.36, 0.22, 0.12, 0.09, 0.08],   // Base: FY26 ≈ €44.5B (Q3 guide midpoint), FY27 ~€53B (haircut vs €54.7B consensus), then normal cycle
     [0.36, 0.28, 0.16, 0.13, 0.11],   // Bull: AI + DRAM EUV intensity sustain a multi-year supercycle
   ],
   fcfMargin: [
     [0.24, 0.22, 0.22, 0.24, 0.24],
-    [0.29, 0.30, 0.31, 0.31, 0.32],
+    [0.31, 0.31, 0.32, 0.32, 0.33],   // Base: +1-2pts at Q3 (GM 57.5% vs 54% at Q2)
     [0.31, 0.33, 0.34, 0.35, 0.36],
   ],
   exitMultiple: [20, 25, 30],
