@@ -2038,3 +2038,48 @@ session can be the right ladder on the next, which is exactly why a stale set is
 removed and why no rule can tell the two apart without looking.
 
 All five stay, all five are said. The fix for the four is a fresh read off the chart.
+
+### Mon 21 Dec: the indicator's own computed ladder was not the generator's ladder
+
+Asked to check the levels, this session re-derived every one. **Everything in the box was right:**
+`gen_pm.py` re-run against Yahoo rebuilt the five `~` ladders (AVGO, GOOGL and NFLX to the cent,
+AMD and MSFT within 0.02 on 8 of 40 prices, the ATR-decimal shape the ninth-collision entry
+describes); every rung of each sits on `centre ± k·u` to within rounding; and every figure the
+notes quote reproduces from the bars - u/ATR, how far across the gap price sat at 09:22, the
+pre-market widths, the bracket offsets, how far each pasted set sits clear of price. ATR from 3
+months of bars against 2 years differs by 0.4% at worst (NFLX), so the generator's short history
+costs nothing.
+
+**What was wrong is `autoLadder`, the gray ladder the Pine draws for a ticker with nothing
+pasted.** No ticker on today's box uses it, which is how it went unseen. Three faults:
+
+- **Its multipliers were the 23 Oct calibration**, never updated when the generators froze the
+  medians on 7 Dec: gap 2.3 against 2.33, one T1 of 1.2 for both sides against 1.14 up / 1.51
+  down, T3 4.2 / 5.8 against 3.95 / 5.69. On the same anchor that alone put rungs 0.33 u off,
+  the bear T1 and T2 too close to their trigger. `check_constants()` compared `autoUnit` and
+  nothing else, so the other five could drift with no guard - the 11 Dec lesson again: a
+  constant is under control only once every reader of it is checked.
+- **Its anchor was the last print before the bell**, which the generators dropped on 10 Dec for
+  the pre-market range midpoint. On today's data the two anchors sat 1.00 to 3.69 u apart on four
+  of the five computed names (NFLX 0.13), and with the old multipliers the gray ladder would have
+  missed the published one by 1.09 / 1.47 / 4.02 / 1.71 / 0.22 u (AMD, AVGO, GOOGL, MSFT, NFLX).
+- **That anchor was never cleared at the day change.** `var float preMkt` and `sessOpen` carried
+  over, so through pre-market - the hours the ladder matters most - it was the PREVIOUS session's
+  09:29 print with TODAY's ATR: 1.6 to 5.9 u under today's midpoint on these five, GOOGL worst.
+  The previous-close fallback the comment promised could only ever run on a chart's first day.
+
+**Fixed:** the five defaults now carry the generator's constants, with a separate `autoT1Dn`;
+the anchor is the midpoint of today's pre-market range over 5m extended bars opening before
+09:15 ET, the same cut `pm_mid` makes, reset every day and falling back to today's open and then
+the previous close; and `check_constants()` in both generators now checks all six numbers.
+
+`autoT1Dn` is declared **after every other input** rather than beside `autoT1`: TradingView keeps
+a chart's saved settings in declaration order, so an input inserted mid-list hands each later
+input the value saved for the one before it. It still renders under Computed levels.
+
+**The dashboard measured distance in the wrong u for a published ladder.** "Next level up /
+down" divided by `0.1569 × ATR`, and today's A+ ladders run at 0.124 to 0.147 × ATR, so those
+readings were 7-21% short. They now use the drawn ladder's own T2 - T1 (the Breakout set's for
+A+), and the u row says which; ATR-u remains the fallback where nothing is drawn.
+
+The levels box was not touched.

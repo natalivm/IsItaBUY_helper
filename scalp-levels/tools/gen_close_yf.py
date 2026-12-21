@@ -27,6 +27,19 @@ def check_constants():
                          "the same ticker. Change both or neither."
                          %(m.group(1),UNIT,100*abs(float(m.group(1))/UNIT-1)))
 
+    # The other five constants are the Pine's computed-ladder defaults. Only autoUnit was checked
+    # until 21 Dec 2026, and the Pine's other five had sat at an October calibration the whole
+    # time - gap 2.3, T1 1.2 on both sides, T3 4.2 / 5.8 - so a gray ladder drawn on the chart
+    # and a ~line from this file disagreed by up to 0.33 u on the same anchor.
+    off=[]
+    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D)):
+        m=re.search(r'\b%s\s*=\s*input\.float\(\s*([\d.]+)'%name,pine)
+        if not m: off.append('%s not found'%name)
+        elif abs(float(m.group(1))-want)>1e-9: off.append('%s %s there, %s here'%(name,m.group(1),want))
+    if off:
+        raise SystemExit("the indicator's computed-ladder defaults differ from this file: %s. "
+                         "Change both or neither."%'; '.join(off))
+
 def daily(sym):
     u=("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=3mo&interval=1d"%sym)
     r=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=25).read().decode())

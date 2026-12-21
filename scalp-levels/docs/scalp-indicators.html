@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1507 lines</span><span>105.6 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1533 lines</span><span>108.2 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -146,11 +146,11 @@ alertCross = input.bool(true, &quot;alert() when a bar closes across a level&quo
 autoBullCol = input.color(#b0bec5, &quot;Computed ▲&quot;, group = GRP_AU, inline = &quot;ac&quot;)
 autoBearCol = input.color(#78909c, &quot;Computed ▼&quot;, group = GRP_AU, inline = &quot;ac&quot;, tooltip = &quot;Computed levels are drawn in gray so they are never mistaken for the pasted ones. They appear only for a ticker with nothing pasted for it.&quot;)
 autoUnit   = input.float(0.1569, &quot;× this = u&quot;, minval = 0.001, step = 0.005, group = GRP_AU, inline = &quot;u&quot;, tooltip = &quot;Every level is a multiple of one base unit u, and this sets its size.\n\nMeasured, not guessed: ten of the 23 Oct ladders were matched against real daily ATR(14) from the bar data in the isitabuy_helper repo, using the ATR as of the previous close since the levels are published pre-market. u / ATR came out at a median of 0.1496, range 0.138 to 0.158 — every ticker within 8% of the median.\n\nThat tightness did NOT hold. Re-measured 9 Dec 2026 over all 28 real A+ ladders on record - SPY, TSLA, NVDA and QQQ for each of 1, 2, 3, 4, 7, 8 and 9 Dec, both sides of every one - u / ATR has a median of 0.1591 and a range of 0.1275 to 0.1866. It clusters by date, not by ticker: the daily medians run 0.1493 to 0.1716, so no constant is right on any particular day.\n\nThe reason is that u is not a parameter of anything. The GOAT indicator reads its levels off volume clusters on the 1h chart, so the spacing between them is set by where people traded; it scales loosely with range, which is why ATR correlates at all. This input is a fallback that puts plausible levels near price, not a prediction of the real ones.\n\n0.1569 is the project&#x27;s one number for u / ATR. tools/gen_close_yf.py and tools/gen_pm.py carry the same value, and both refuse to run if this input disagrees with it. This input read 0.165 until 9 Dec 2026, which is how two sessions came to generate ladders for the same tickers 5% apart in u - up to 0.6% apart on the outermost rungs, where the difference is multiplied by 5.69 - with whichever published last deciding what the chart showed. The 28-ladder median is 0.1591 and 0.1569 sits 1.4% under it, well inside a spread that runs 0.1275 to 0.1866. Having ONE number matters; which of the two it is does not. Changing it means changing all three.&quot;)
-autoTrigGap = input.float(2.3, &quot;Trigger gap = u ×&quot;, minval = 0.1, step = 0.1, group = GRP_AU, tooltip = &quot;Distance between the Breakout and Breakdown triggers, split evenly around the anchor. Median 2.32 across 22 real ladders, but the range is 0.97 to 3.96 and nothing observable predicts where in that range a given day lands — on 3 Nov alone, META came in at 1.96 u while AMD was 3.35 and MU 3.55.\n\nThis is the weakest part of the computed ladder and the reason its triggers can be a long way out. The rung spacing is sound; the placement of the pair is a median, not a prediction.&quot;)
-autoT1     = input.float(1.2, &quot;T1 = trigger + u ×&quot;, step = 0.1, group = GRP_AU, tooltip = &quot;Median 1.22 on the bull ladders and 1.09 on the bear ladders across the nine 23 Oct ladders, range 0.85-1.97. T2 always sits exactly one more u past T1, and that part is not a guess: the T1→T2 gap matched to the cent on both sides of all nine.&quot;)
-autoT3     = input.float(4.2, &quot;T3: up + u ×&quot;, step = 0.1, group = GRP_AU, inline = &quot;t3&quot;)
-autoT3Dn   = input.float(5.8, &quot;down −&quot;, step = 0.1, group = GRP_AU, inline = &quot;t3&quot;, tooltip = &quot;T3 is the weak input and it is not symmetric: the bear ladder reaches further than the bull. Medians across the eleven 23 Oct ladders were 4.21 up against 5.79 down. The spread is wide either way (3.66-8.77 up, 4.10-19.51 down) because T3 is a structural level rather than a multiple — SPY and QQQ both carry a deliberate flush target far below the rest.&quot;)
-anchorOff  = input.float(0.0, &quot;Anchor = pre-market + u ×&quot;, step = 0.05, group = GRP_AU, tooltip = &quot;Shifts the ladder centre off the pre-market print. DEFAULT IS 0, deliberately.\n\nIt was +0.41 u between 25 Nov and 2 Dec 2026, fitted to six ladders from one morning. On 2 Dec all five real ladders came in BELOW the pre-market price - SPY -0.32 u, TSLA -0.20, NVDA -0.07, QQQ -0.29, AMD -0.24, median -0.24 - so the fitted value was 0.66 u wrong on every computed ladder that day, in the same direction.\n\nThe offset is not a constant: +0.41 one week, -0.24 the next. Zero is the honest setting - it anchors on the price itself and leaves a worst case of about 0.4 u either way, against 0.66 u for a number fitted to the wrong morning.&quot;)
+autoTrigGap = input.float(2.33, &quot;Trigger gap = u ×&quot;, minval = 0.1, step = 0.01, group = GRP_AU, tooltip = &quot;Distance between the Breakout and Breakdown triggers, split evenly around the anchor. 2.33 is the median of the real ladders, the same constant tools/gen_pm.py and tools/gen_close_yf.py publish the ~computed lines with, and both refuse to run if this default disagrees. The range is 0.97 to 3.96, but the range is 0.97 to 3.96 and nothing observable predicts where in that range a given day lands — on 3 Nov alone, META came in at 1.96 u while AMD was 3.35 and MU 3.55.\n\nThis is the weakest part of the computed ladder and the reason its triggers can be a long way out. The rung spacing is sound; the placement of the pair is a median, not a prediction.&quot;)
+autoT1     = input.float(1.14, &quot;T1: up + u ×&quot;, step = 0.01, group = GRP_AU, tooltip = &quot;How far T1 sits past its trigger on the bull ladder. The bear ladder has its own input, \&quot;T1: down − u ×\&quot;, at the bottom of this group, because the two sides are not the same distance: 1.14 up against 1.51 down, the generator&#x27;s medians (tools/gen_pm.py). Until 21 Dec 2026 this one input served both sides at 1.2, a 23 Oct calibration, which put the bear T1 and T2 0.33 u too close to their trigger.\n\nT2 sits exactly one more u past T1 on both sides. That part is not a guess: the T1→T2 gap matches to the cent on both sides of nearly every real ladder on record.&quot;)
+autoT3     = input.float(3.95, &quot;T3: up + u ×&quot;, step = 0.01, group = GRP_AU, inline = &quot;t3&quot;)
+autoT3Dn   = input.float(5.69, &quot;down −&quot;, step = 0.01, group = GRP_AU, inline = &quot;t3&quot;, tooltip = &quot;T3 is the weak input and it is not symmetric: the bear ladder reaches further than the bull. The generator&#x27;s medians are 3.95 up against 5.69 down (4.2 and 5.8 until 21 Dec 2026, from the 23 Oct ladders). The spread is wide either way (3.66-8.77 up, 4.10-19.51 down) because T3 is a structural level rather than a multiple — SPY and QQQ both carry a deliberate flush target far below the rest.&quot;)
+anchorOff  = input.float(0.0, &quot;Anchor = pre-market midpoint + u ×&quot;, step = 0.05, group = GRP_AU, tooltip = &quot;Shifts the ladder centre off the anchor, which is the midpoint of today&#x27;s pre-market range up to 09:15 ET. DEFAULT IS 0, deliberately.\n\nIt was +0.41 u between 25 Nov and 2 Dec 2026, fitted to six ladders from one morning. On 2 Dec all five real ladders came in BELOW the pre-market price - SPY -0.32 u, TSLA -0.20, NVDA -0.07, QQQ -0.29, AMD -0.24, median -0.24 - so the fitted value was 0.66 u wrong on every computed ladder that day, in the same direction.\n\nThe offset is not a constant: +0.41 one week, -0.24 the next. Zero is the honest setting, and the one tools/gen_pm.py uses.&quot;)
 autoTrigErr = input.float(0.0, &quot;Shade the computed triggers ± u ×&quot;, minval = 0, step = 0.1, group = GRP_AU, tooltip = &quot;Draws each computed trigger as a band rather than a line, because that is what it honestly is. Against 22 real ladders the predicted triggers land a root-mean-square 0.82 u out, and the band is that error made visible — about 7 points wide on MU, 1 on SPY.\n\nThe width comes from the trigger gap, which runs anywhere from 0.97 to 3.96 u with nothing observable predicting it, so the pair of triggers can sit well inside or well outside where the band is centred. The rungs within each ladder are far more reliable than the placement of the ladder itself.\n\nDEFAULT IS 0, so the triggers draw as plain lines: at 0.8 u the two bands are most of the height of a 5m chart and swamp the levels they qualify. Raise it when you want the error back on screen. Pasted levels are never banded — they are exact.&quot;)
 autoCal    = input.bool(false, &quot;Calibration: read u and the multipliers off the pasted levels&quot;, group = GRP_AU, tooltip = &quot;Works in any levels mode. Shows, top right, what u and which multipliers this ticker&#x27;s pasted levels actually imply, so the settings above can be matched to them.&quot;)
 
@@ -178,7 +178,7 @@ buyColor  = input.color(#089981, &quot;BUY&quot;, group = GRP_ST, inline = &quot
 flashBars = input.int(3, &quot;Flash the newest ✸ for N bars (live only)&quot;, minval = 0, group = GRP_ST)
 debugSig  = input.bool(false, &quot;Debug: show the 10m RSI and move state&quot;, group = GRP_ST)
 
-showDash  = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB, tooltip = &quot;A small table reading out what this ticker&#x27;s levels are built on: the daily ATR, the base unit u derived from it, and how far the nearest level above and below sits in units of u.\n\nDistance in u is the number worth reading. One daily ATR is about 6.4 u, so a level 7 u away is more than an average day&#x27;s whole range - not a scalp target, whatever list it came from.&quot;)
+showDash  = input.bool(true, &quot;Show the dashboard&quot;, group = GRP_DB, tooltip = &quot;A small table reading out what this ticker&#x27;s levels are built on: the daily ATR, the base unit u derived from it, and how far the nearest level above and below sits in units of u.\n\nThose distances use the drawn ladder&#x27;s own u, its T2 - T1, wherever it has one, and say so on the u row; ATR-u is the fallback. A published ladder&#x27;s u can sit well off ATR x 0.1569 - the 21 Dec A+ ladders ran at 0.124 to 0.147 x ATR.\n\nDistance in u is the number worth reading. One daily ATR is about 6.4 u, so a level 7 u away is more than an average day&#x27;s whole range - not a scalp target, whatever list it came from.&quot;)
 dashPos   = input.string(&quot;Top right&quot;, &quot;Position&quot;, options = [&quot;Top right&quot;, &quot;Top centre&quot;, &quot;Middle right&quot;, &quot;Bottom left&quot;], group = GRP_DB, tooltip = &quot;Top right is also where the calibration table goes, so move one of them if you run both.&quot;)
 dashWatch = input.bool(false, &quot;Add a watchlist of other tickers&quot;, group = GRP_DB, tooltip = &quot;One row per ticker below, each showing its daily ATR and that ATR as a percentage of price. Useful for judging reach across names: a 7% move is routine on MU, where ATR is near 10% of price, and rare on AAPL, where it is 2.3%.\n\nEach ticker costs one extra data request, so leave the ones you do not need blank.&quot;)
 wl1 = input.symbol(&quot;&quot;, &quot;1&quot;, group = GRP_DB, inline = &quot;w1&quot;)
@@ -216,6 +216,11 @@ refCascade = input.bool(true, &quot;On fast charts show only the nearest above a
 showPreMkt = input.bool(true, &quot;Today&#x27;s pre-market high / low&quot;, group = GRP_RF, inline = &quot;pk&quot;)
 preMktCol  = input.color(#42a5f5, &quot;&quot;, group = GRP_RF, inline = &quot;pk&quot;, tooltip = &quot;The high and low of today&#x27;s pre-market, 04:00 ET to the open.\n\nRequested from the extended-hours session at 5m rather than read off this chart, so it is exact whatever timeframe you are on and whether or not the chart itself has extended hours switched on. Reading it off the chart would be wrong above 15m: a 1h bar running 09:00-10:00 straddles the open, so the last half hour of pre-market would be missing from the range.&quot;)
 refSkip    = input.string(&quot;&quot;, &quot;Skip these tickers&quot;, group = GRP_RF, tooltip = &quot;Comma-separated. Reference levels are not drawn on a chart whose ticker is named here, whatever the toggles above say. Nothing else on the indicator is affected - ladders, extras and swing lines all draw as usual.\n\nThe toggles above already work chart by chart. What differs is where the choice lives: unticking them is saved with that one chart, while a name here is part of the indicator itself, so it travels with the published source and is the default on any fresh copy.\n\nEmpty by default, so reference levels draw on every chart. TSLA was the default until 15 Dec 2026, when its eleven-level swing line came off the box and took half the reason with it.\n\nName a ticker here when its chart already carries another tool&#x27;s prior-day or opening-range lines - two sources drawing the same boundary a few cents apart is the pile the line-count rule is about. The dashboard&#x27;s note says when a chart is skipped, so a deliberate absence never reads as a broken indicator.&quot;)
+
+<span class="c">// Declared here, after every other input, rather than beside autoT1 where it belongs: a chart</span>
+<span class="c">// keeps its saved settings in declaration order, so an input inserted mid-list would hand each</span>
+<span class="c">// later input the saved value of the one before it. It still shows in the Computed levels group.</span>
+autoT1Dn   = input.float(1.51, &quot;T1: down − u ×&quot;, step = 0.01, group = GRP_AU, tooltip = &quot;How far T1 sits past its trigger on the bear ladder: 1.51, the generator&#x27;s median (tools/gen_pm.py), against 1.14 up. Added 21 Dec 2026; before that the bear ladder used the bull side&#x27;s 1.2.&quot;)
 
 <span class="c">// Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the</span>
 <span class="c">// glyph opens its tooltip.</span>
@@ -450,42 +455,76 @@ if levelMode != M_MANUAL or autoCal or showDash
     dAtr   := a
     dClose := c
 
-<span class="c">// Late pre-market price, frozen at the bell, and today&#x27;s open as the fallback. Both are kept</span>
-<span class="c">// locally so the anchor needs no second request.</span>
-var float preMkt  = na
+<span class="c">// Today&#x27;s pre-market range, from a 5m request on the EXTENDED-hours session rather than off this</span>
+<span class="c">// chart, for two reasons: the chart may have extended hours switched off, and above 15m its bars</span>
+<span class="c">// straddle the open (a 1h bar running 09:00-10:00 is market, so the last half hour of pre-market</span>
+<span class="c">// would silently drop out of the range).</span>
+<span class="c">// Two ranges come back. [h, l] is the whole pre-market, 04:00 ET to the open, for the PreM H / L</span>
+<span class="c">// reference lines. [ah, al] stops at 09:15 ET and is the computed ladder&#x27;s anchor, below.</span>
+<span class="c">// Both reset on the day change - which inside the extended session is 04:00 ET, not 09:30 - and</span>
+<span class="c">// stop at the first regular bar, so the afternoon&#x27;s post-market never reopens them.</span>
+<span class="c">// The 09:15 cut is on each bar&#x27;s OPEN time: the bar opening at 09:15 holds five minutes the A+</span>
+<span class="c">// message had not seen when it was published, so the last bar counted is 09:10-09:15. That is the</span>
+<span class="c">// cut tools/gen_pm.py makes with `&lt; (9,15)` on Yahoo&#x27;s bar-start stamps.</span>
+preHL() =&gt;
+    var float h  = na
+    var float l  = na
+    var float ah = na
+    var float al = na
+    var bool  shut = false
+    if timeframe.change(&quot;D&quot;)
+        h := na
+        l := na
+        ah := na
+        al := na
+        shut := false
+    if session.ismarket
+        shut := true
+    if not session.ismarket and not shut
+        h := na(h) ? high : math.max(h, high)
+        l := na(l) ? low  : math.min(l, low)
+        if hour(time, &quot;America/New_York&quot;) * 60 + minute(time, &quot;America/New_York&quot;) &lt; 9 * 60 + 15
+            ah := na(ah) ? high : math.max(ah, high)
+            al := na(al) ? low  : math.min(al, low)
+    [h, l, ah, al]
+
+float preHigh = na
+float preLow  = na
+float pmAncHi = na
+float pmAncLo = na
+if showPreMkt or levelMode != M_MANUAL or autoCal
+    [prh, prl, pah, pal] = request.security(ticker.new(syminfo.prefix, syminfo.ticker, session = session.extended), &quot;5&quot;, preHL())
+    preHigh := prh
+    preLow  := prl
+    pmAncHi := pah
+    pmAncLo := pal
+
+<span class="c">// Today&#x27;s open, the fallback when there is no pre-market. Cleared at every day change, so it is</span>
+<span class="c">// today&#x27;s open or nothing.</span>
 var float sessOpen = na
-if session.ismarket and not session.ismarket[1]
-    preMkt := close[1]            // last print before the regular session opened
+if timeframe.change(&quot;D&quot;)
+    sessOpen := na
 if session.isfirstbar_regular
     sessOpen := open
 
-<span class="c">// Anchor: the late pre-market price. The levels are PUBLISHED pre-market, so the original cannot</span>
-<span class="c">// be reading the 09:30 open — and measuring it says the same. Against the six real ladders of</span>
-<span class="c">// 25 Nov 2026 (SPY, TSLA, NVDA, QQQ, META, MSFT), the trigger midpoint sat:</span>
+<span class="c">// Anchor: the MIDPOINT of today&#x27;s pre-market range, over every 5m bar opening before 09:15 ET.</span>
+<span class="c">// It is the anchor tools/gen_pm.py publishes the ~computed lines on, so a gray ladder drawn here</span>
+<span class="c">// and a ~line pasted from the generator are the same ladder. Measured over the 32 real A+ ladders</span>
+<span class="c">// of 1-10 Dec, the range midpoint sat 0.241 u from the real ladder&#x27;s centre against 0.528 u for</span>
+<span class="c">// the 09:15 print (RULES.md has the workings), and the generator switched to it on 10 Dec.</span>
 <span class="c">//</span>
-<span class="c">//   previous close   median -4.29 u   spread 0.94 u     &lt;- the old fallback, hopeless on a gap day</span>
-<span class="c">//   09:30 open       median +0.58 u   spread 0.86 u</span>
-<span class="c">//   09:00 ET pre     median +0.63 u   spread 0.45 u</span>
-<span class="c">//   09:15 ET pre     median +0.41 u   spread 0.41 u     &lt;- used here</span>
+<span class="c">// Until 21 Dec 2026 this anchor was the last print before the bell instead, kept in a var that</span>
+<span class="c">// was never cleared. So it disagreed with the generator - by up to 3.7 u on 21 Dec, GOOGL - and</span>
+<span class="c">// through pre-market it still held the PREVIOUS session&#x27;s print, paired with today&#x27;s ATR: 1.6 to</span>
+<span class="c">// 5.9 u under where the ladder belonged on 21 Dec, with the previous-close fallback never reached</span>
+<span class="c">// after the chart&#x27;s first day.</span>
 <span class="c">//</span>
-<span class="c">// Tested out of sample the same day on three tickers whose ladders were computed this way before</span>
-<span class="c">// their real ones arrived, then scored against them:</span>
+<span class="c">// It is today&#x27;s or nothing now. Between 04:00 and 09:15 it is the range so far and moves as the</span>
+<span class="c">// range grows; from 09:15 it is frozen. With no pre-market bars today it falls back to today&#x27;s</span>
+<span class="c">// open, then to the previous close. No setting on the chart is needed for any of it.</span>
 <span class="c">//</span>
-<span class="c">//   PLTR   centre -0.06 u   triggers -0.18 / +0.06 u   u 8% low</span>
-<span class="c">//   NFLX   centre -0.10 u   triggers +0.00 / -0.20 u   u 3% high</span>
-<span class="c">//   AAPL   centre +0.23 u   triggers +0.14 / +0.31 u   u 6% low</span>
-<span class="c">//</span>
-<span class="c">// Every centre inside 0.23 u, against the 0.8 u RMS the close/open blend carried. What error is</span>
-<span class="c">// left is in u, not in placement, and it does not share a sign — so it is noise in ATR rather</span>
-<span class="c">// than a bias in u/ATR worth correcting.</span>
-<span class="c">//</span>
-<span class="c">// Pre-market halves the spread against the open. That day gapped down hard — SPY closed 718.78</span>
-<span class="c">// and opened 703.20 — which is exactly when the close anchor falls apart and why the earlier</span>
-<span class="c">// close/open blend, tuned on quiet days, had to go: it would have put QQQ 2.7 u out.</span>
-<span class="c">//</span>
-<span class="c">// anchorOff shifts the midpoint up by a fraction of u, because the real ladders sit consistently</span>
-<span class="c">// above the pre-market print. That offset rests on six ladders from one day; the anchor choice</span>
-<span class="c">// rests on the mechanism as well.</span>
+<span class="c">// Known weakness, shared with the generator: a midpoint of a high and a low moves with a single</span>
+<span class="c">// spike in a thin pre-market. GOOGL on 21 Dec rested on one print at 283.20.</span>
 <span class="c">//</span>
 <span class="c">// Be aware of what this still cannot do. The triggers land roughly 0.8 u out, because the real</span>
 <span class="c">// trigger gap varies from 0.97 to 4.79 u and nothing observable predicts it: prior-day range</span>
@@ -493,9 +532,8 @@ if session.isfirstbar_regular
 <span class="c">// samples. The rung spacing is reliable; where the pair of triggers sits is not. For anything you</span>
 <span class="c">// actually trade, paste the real levels.</span>
 <span class="c">//</span>
-<span class="c">// Pre-market needs extended hours on (chart settings, Symbol, Extended trading hours). Without it</span>
-<span class="c">// preMkt never fills and this falls back to the open, then to the previous close.</span>
-float anchorRaw = na(preMkt) ? (na(sessOpen) ? dClose : sessOpen) : preMkt
+float pmAnchor  = na(pmAncHi) or na(pmAncLo) ? na : (pmAncHi + pmAncLo) / 2
+float anchorRaw = not na(pmAnchor) ? pmAnchor : not na(sessOpen) ? sessOpen : dClose
 float autoU = na(dAtr) ? na : dAtr * autoUnit
 float anchorPx = na(anchorRaw) or na(autoU) ? anchorRaw : anchorRaw + anchorOff * autoU
 
@@ -503,10 +541,11 @@ autoLadder(float ctr, float u, bool up) =&gt;
     array&lt;float&gt; out = array.new&lt;float&gt;()
     if not na(ctr) and not na(u) and u &gt; 0
         float dir  = up ? 1.0 : -1.0
+        float t1   = up ? autoT1 : autoT1Dn
         float t3   = up ? autoT3 : autoT3Dn
         float trig = ctr + dir * (autoTrigGap / 2) * u
         out.push(math.round_to_mintick(trig))
-        for m in array.from(autoT1, autoT1 + 1.0, t3)
+        for m in array.from(t1, t1 + 1.0, t3)
             out.push(math.round_to_mintick(trig + dir * m * u))
     out
 
@@ -598,33 +637,7 @@ if showPrevM
     pmHigh := pmh
     pmLow  := pml
 
-<span class="c">// Today&#x27;s pre-market range. Tracked inside a 5m request on the EXTENDED-hours session rather than</span>
-<span class="c">// off this chart, for two reasons: the chart may have extended hours switched off, and above 15m</span>
-<span class="c">// its bars straddle the open (a 1h bar running 09:00-10:00 is market, so the last half hour of</span>
-<span class="c">// pre-market would silently drop out of the range).</span>
-<span class="c">// The accumulator resets on the day change - which inside the extended session is 04:00 ET, not</span>
-<span class="c">// 09:30 - and stops at the first regular bar, so the afternoon&#x27;s post-market never reopens it.</span>
-preHL() =&gt;
-    var float h = na
-    var float l = na
-    var bool  shut = false
-    if timeframe.change(&quot;D&quot;)
-        h := na
-        l := na
-        shut := false
-    if session.ismarket
-        shut := true
-    if not session.ismarket and not shut
-        h := na(h) ? high : math.max(h, high)
-        l := na(l) ? low  : math.min(l, low)
-    [h, l]
-
-float preHigh = na
-float preLow  = na
-if showPreMkt
-    [prh, prl] = request.security(ticker.new(syminfo.prefix, syminfo.ticker, session = session.extended), &quot;5&quot;, preHL())
-    preHigh := prh
-    preLow  := prl
+<span class="c">// Today&#x27;s pre-market range is requested above, beside the anchor it also feeds.</span>
 
 <span class="c">// ───────────── Level lines (redrawn on the last bar only) ─────────────</span>
 var array&lt;line&gt;  lvLines  = array.new&lt;line&gt;()
@@ -765,6 +778,13 @@ drawSetups(int x1, int x2, float gap) =&gt;
         prev := px
         color c = cols.get(px)
         lvLabels.push(label.new(x2 + off, px, marks.get(px) + &quot; &quot; + str.tostring(px, format.mintick), style = label.style_label_left, color = color.new(c, 82), textcolor = c, size = size.small))
+
+setupU() =&gt;
+    float u = na
+    for st in setups
+        if na(u) and st.kind == &quot;Breakout&quot; and st.tgts.size() &gt; 1
+            u := st.tgts.get(1) - st.tgts.get(0)
+    u
 
 biasNow() =&gt;
     bool pre = hour(timenow, &quot;America/New_York&quot;) * 60 + minute(timenow, &quot;America/New_York&quot;) &lt; 600
@@ -1438,7 +1458,7 @@ if autoCal and barstate.islast
     float u   = na(uUp) ? uDn : na(uDn) ? uUp : (uUp + uDn) / 2
     bool  ok  = not na(u) and u &gt; 0
     calRow(cal, 0, syminfo.ticker + &quot; calibration&quot;, useSetups ? &quot;from setups&quot; : &quot;from pasted list&quot;)
-    calRow(cal, 1, &quot;anchor (pre-market)&quot;, na(anchorPx) ? &quot;n/a&quot; : str.tostring(anchorPx, format.mintick))
+    calRow(cal, 1, &quot;anchor (pre-market mid to 09:15)&quot;, na(anchorPx) ? &quot;n/a&quot; : str.tostring(anchorPx, format.mintick))
     calRow(cal, 2, &quot;daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;)&quot;, na(dAtr) ? &quot;n/a&quot; : str.tostring(dAtr, &quot;#.##&quot;))
     calRow(cal, 3, &quot;u implied (T1→T2 gap)&quot;, ok ? str.tostring(u, &quot;#.##&quot;) : &quot;needs 3+ levels&quot;)
     calRow(cal, 4, &quot;→ u = ATR ×&quot;, ok and not na(dAtr) and dAtr &gt; 0 ? str.tostring(u / dAtr, &quot;#.###&quot;) : &quot;n/a&quot;)
@@ -1508,6 +1528,12 @@ if showDash and barstate.islast
     string src = useSetups ? &quot;A+ setups&quot; : manAuto ? &quot;computed&quot; : hasManual ? &quot;published&quot; : useAuto ? &quot;computed&quot; : &quot;none&quot;
     color  srcC = src == &quot;computed&quot; ? color.new(color.silver, 0) : src == &quot;none&quot; ? color.new(color.gray, 40) : bullColor
     float  uNow = na(dAtr) ? na : dAtr * autoUnit
+<span class="c">    // Distances are measured in the drawn ladder&#x27;s OWN u, its T2 - T1, wherever it has one. The</span>
+<span class="c">    // ATR-derived u above is right for a computed ladder and can be well off a published one: the</span>
+<span class="c">    // 21 Dec A+ ladders ran at 0.124 to 0.147 x ATR against 0.1569, so ATR-u read their distances</span>
+<span class="c">    // 7-21% short. ATR-u stays the fallback - a ticker with only +extra or ^swing lines has no ladder.</span>
+    float  lvU  = tfScalp ? (useSetups ? setupU() : ladderU) : na
+    float  dU   = na(lvU) or lvU &lt;= 0 ? uNow : lvU
     float  atrPc = na(dAtr) or na(close) or close == 0 ? na : dAtr / close * 100
 
     int r = 0
@@ -1518,14 +1544,14 @@ if showDash and barstate.islast
     float pdPc = na(pdClose) or na(close) or pdClose == 0 ? na : (close - pdClose) / pdClose * 100
     dRow(dash, r, &quot;prior close (this chart)&quot;, na(pdClose) ? &quot;n/a&quot; : str.tostring(pdClose, format.mintick), color.new(color.white, 0), na(pdPc) ? &quot;&quot; : (pdPc &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(pdPc, &quot;#.##&quot;) + &quot;% today&quot;)
     r += 1
-    dRow(dash, r, &quot;u  = ATR x &quot; + str.tostring(autoUnit, &quot;#.###&quot;), na(uNow) ? &quot;n/a&quot; : str.tostring(uNow, format.mintick), color.new(color.white, 0), &quot;1 ATR = &quot; + (na(uNow) or uNow == 0 ? &quot;n/a&quot; : str.tostring(dAtr / uNow, &quot;#.#&quot;)) + &quot; u&quot;)
+    dRow(dash, r, &quot;u  = ATR x &quot; + str.tostring(autoUnit, &quot;#.###&quot;), na(uNow) ? &quot;n/a&quot; : str.tostring(uNow, format.mintick), color.new(color.white, 0), na(lvU) or lvU &lt;= 0 ? &quot;1 ATR = &quot; + (na(uNow) or uNow == 0 ? &quot;n/a&quot; : str.tostring(dAtr / uNow, &quot;#.#&quot;)) + &quot; u&quot; : &quot;ladder&#x27;s own u &quot; + str.tostring(lvU, format.mintick) + (na(dAtr) or dAtr == 0 ? &quot;&quot; : &quot; = ATR x &quot; + str.tostring(lvU / dAtr, &quot;#.###&quot;)) + &quot;, used below&quot;)
     r += 1
 
     float up = nearestLv(drawn, true)
     float dn = nearestLv(drawn, false)
-    dRow(dash, r, &quot;next level up&quot;, na(up) ? &quot;-&quot; : str.tostring(up, format.mintick), bullColor, na(up) or na(uNow) or uNow == 0 ? &quot;&quot; : &quot;+&quot; + str.tostring((up - close) / uNow, &quot;#.##&quot;) + &quot; u&quot;)
+    dRow(dash, r, &quot;next level up&quot;, na(up) ? &quot;-&quot; : str.tostring(up, format.mintick), bullColor, na(up) or na(dU) or dU == 0 ? &quot;&quot; : &quot;+&quot; + str.tostring((up - close) / dU, &quot;#.##&quot;) + &quot; u&quot;)
     r += 1
-    dRow(dash, r, &quot;next level down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(uNow) or uNow == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / uNow, &quot;#.##&quot;) + &quot; u&quot;)
+    dRow(dash, r, &quot;next level down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(dU) or dU == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / dU, &quot;#.##&quot;) + &quot; u&quot;)
     r += 1
 <span class="c">    // The centre is reported but deliberately kept out of nearestLv above: price sits closer to it</span>
 <span class="c">    // than to anything else most of the day, and it would push the trigger - the line you act on -</span>
