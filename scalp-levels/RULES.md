@@ -2204,3 +2204,63 @@ weekly framework - and this test scores neither as a plan. Whether a ladder's fi
 reached after its trigger fires is the test that would, and it has not been run. The previous
 day's value area reads 1m bars where Yahoo still has them (7 days) and 5m before that, so a re-run
 moves the numbers a little.
+
+### Mon 21 Dec: once a setup triggers, does price reach its first target? The break pair does.
+
+The test the entry above said had not been run. `tools/target_test.py` takes every A+ block in the
+archives (67 ticker-days on 17 dates, SPY / QQQ / NVDA / TSLA, 20 Nov to 18 Dec, the 27 Nov half
+session included; today is still open and is left out) and replays each of its four setups on
+5m regular-session bars with the indicator's own firing rules: Breakout on a close above the
+trigger after a close at or under it, Breakdown the mirror, Rejection when the high reaches the
+trigger and the whole body stays under it, Bounce the mirror, each once a session, targets counted
+from the next bar.
+
+The indicator's own ★ only asks whether T1 was reached by the close, and a trade with no stop says
+yes to that more than it deserves. So the scored test is symmetric: **from the firing bar's close,
+did price reach T1 before it moved the same distance the other way?** A random walk wins that half
+the time. The control is the same ladder shifted up and down in half-u steps out to 4 u, sixteen
+copies a day, so that drift and intraday mean reversion are not credited to where the ladder sits.
+A bar that touched both counts half; a trade that reached neither by the close is left out.
+
+| setup | fired | T1 by close | T2 | T3 | T1 first | shifted copies |
+|---|---|---|---|---|---|---|
+| Breakout | 42 | 67% | 36% | 10% | 19.0 / 33 = 58% | 50% |
+| Breakdown | 43 | 70% | 42% | 12% | 23.5 / 33 = 71% | 49% |
+| Rejection | 23 | 35% | 22% | 17% | 5.0 / 12 = 42% | 51% |
+| Bounce | 39 | 56% | 36% | 10% | 14.0 / 29 = 48% | 56% |
+| **break pair** | 85 | 68% | 39% | 11% | **42.5 / 66 = 64%** | **50%** |
+| all four | 147 | 60% | 35% | 12% | 61.5 / 107 = 57% | 52% |
+
+Bootstrap over **dates**, not ticker-days - the four tickers on one day move together, and a
+ticker-day bootstrap counts one market move four times. Break pair 64%, 95% [53%, 77%]; **real
+minus shifted +15 points, [+4, +27]**. All four +6, [-4, +17].
+
+**The Breakout and Breakdown setups carry real information about the next move; the Rejection
+and Bounce setups carry none.** The break pair reaches T1 first 64% of the time against 50% for
+the same ladder anywhere else, and that holds the ways it could have failed: counting a bar that
+touched both as a loss (61% against 48%), either half of the sample (58% before 7 Dec, 69% from
+it), the near copies against the far ones (52% at 0.5-1.5 u, 47% at 2-4 u, so it is not one
+distant shift dragging the control down), and every ticker (NVDA 11.5 / 15, QQQ 10.5 / 19, SPY
+11.0 / 18, TSLA 9.5 / 14). It is the pair GOAT draws and the indicator shows by default
+(`showRB` off), and it was the grouping chosen before the run, not after it. The other two sit at
+or under chance on small samples, which is consistent with the default and says nothing stronger.
+
+This is the first test in this file that the ladders pass, and it squares with the turning-point
+test above rather than contradicting it. That one asked whether price **turns at** a level and
+found it does not, any more than at a random price. This asks whether price **keeps going** once
+it has closed through a trigger, and it does. Triggers that work as break levels rather than as
+walls are what a breakout ladder is for.
+
+What it does not say. T1 is a small move - about 1.1 to 1.5 u, a fifth of a day's ATR - so this
+is a statement about the first leg and nothing beyond it. T2 comes in 39% of the time and T3 11%,
+both by the close, with no stop, so neither is a trading result. Seven of the 85 fires closed past
+T1 on the firing bar itself, which is a target nobody could have traded for. And 66 decided trades
+is enough to tell 64% from 50% and not enough to tell 64% from 58%.
+
+Three splits, each of them post hoc and on a third of the sample or less, recorded so that they
+are not later quoted as findings: fired before 10:00 62% (39), after it 69% (27); a setup in the
+direction of the message's bias for its half of the day 77% (35), against it 53% (18), bias
+neutral 46% (13). The bias split is the one worth re-testing as blocks accumulate. It is not a
+reason to skip a setup yet.
+
+Nothing in the levels box was changed by this.
