@@ -15,6 +15,24 @@ This is enforced in `scalp-levels.pine`:
 - There is no "Auto" levels mode. It was removed so no setting can override pasted levels.
 - Computed levels draw in gray (`autoBullCol` / `autoBearCol`) so they are never mistaken for pasted ones.
 
+## Hard rule: Scalp Levels and Swing Levels stay separate
+
+They are **two indicators, two scripts, two folders** (`scalp-levels/`, `swing-levels/`), and
+they are never mixed or merged. The owner, 21 Dec 2026: *"they should not be mixed and merged,
+but you can reuse swing levels code to calibrate scalp levels"*.
+
+- Never put Swing Levels' code, plan or levels into `scalp-levels.pine`, or Scalp's into
+  `swing-levels.pine`. That includes the `^` swing-line prefix the parser still reads: the
+  ^TSLA line of 15 Dec came off the same day, *"it was for a different indicator"*.
+- Never put both in one deliverable. A .txt for the owner holds one script, or one settings box
+  of one script. On 21 Dec an "all levels" .txt carried the Scalp box and both Swing plan boxes,
+  and the owner said no; the Scalp box alone replaced it.
+- **Allowed: reuse Swing Levels' code to calibrate or test Scalp Levels.** Port the piece needed
+  into a tool under `scalp-levels/tools/` and measure with it, as `compare_swing.py` does with the
+  swing map, value area and Fibonacci ladders. That is measurement: it reads Swing's logic and
+  writes nothing into either script. What it finds goes in this file, and any change to the
+  Scalp box it seems to call for still goes through the rule above - ask first.
+
 ## Verifying a levels edit
 
 After changing `levelsText`, re-run the parser replay before reporting done — it lives in the
