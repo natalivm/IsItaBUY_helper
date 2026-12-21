@@ -1,0 +1,39 @@
+Archived Mon 21 Dec 2026, about 10:30 ET, before entering two fresh reads off the GOAT
+indicator from the owner's 5m charts.
+
+WHAT THIS IS
+  The two lines in levelsText that today's reads replace, exactly as they stood, with the
+  note that carried each. Asked for by the owner: "Enter GOOGL ladder", and for AAPL,
+  "Replace AAPL too".
+
+REPLACED
+  ~GOOGL  - computed by the 09:22 ET scheduled pre-market run, anchored on a pre-market
+            midpoint that rested on one 283.20 print at 08:05. Its triggers sat 3.9-5.7
+            points under the GOAT indicator's.
+  AAPL    - read off the GOAT indicator on Mon 14 Dec, five sessions old, seven levels.
+
+WHAT TOOK THEIR PLACE
+  GOOGL: 294.40, 295.43, 296.71, 308.44 | 292.55, 291.00, 289.73, 283.34
+  AAPL: 339.23, 341.55, 342.57, 344.57 | 336.40, 335.50, 334.48, 330.70
+
+WHAT WAS NOT REMOVED
+  +GOOGL      - the partial ladder read Thu 4 Dec stays on its + line
+  META        - read Mon 14 Dec with AAPL, still on the board; its note now covers META alone
+  Nothing else in the box was touched.
+
+========================= THE LINES AS THEY STOOD =========================
+
+From the computed group (note: "Five computed, Mon 21 Dec ..." - the scheduled run's):
+~GOOGL: 290.51, 292.31, 293.89, 296.74 | 286.84, 284.45, 282.88, 277.86
+
+From the 14 Dec chart reads:
+(META and AAPL read off the GOAT indicator on the owner's 15m charts, Mon 14 Dec, five
+ sessions ago. PUBLISHED. META's two sides give u = 4.08 and 4.09, a 0.24% split, and AAPL's
+ give 1.06 and 1.06 to the cent, which is the check that each was read correctly off the
+ screen. AAPL carries seven levels rather than eight: its lowest rung on the down side sat
+ below the visible range of the chart and was not invented.
+ AAPL at 338.73 is back INSIDE its set this morning, having been 3.10 u under it on Friday -
+ the only one of the five pasted names price has come back to. META at 725.71 is 14.71 over
+ its highest rung, 3.61 u clear of the set.)
+META: 689.73, 697.90, 701.98, 711.00 | 681.48, 677.37, 673.28, 663.09
+AAPL: 340.79, 341.82, 342.88, 346.12 | 338.59, 334.30, 333.24

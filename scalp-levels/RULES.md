@@ -2083,3 +2083,47 @@ readings were 7-21% short. They now use the drawn ladder's own T2 - T1 (the Brea
 A+), and the u row says which; ATR-u remains the fallback where nothing is drawn.
 
 The levels box was not touched.
+
+### Mon 21 Dec, mid-morning: GOOGL and AAPL read off the chart
+
+Two 5m screenshots of the GOAT indicator, about 10:20 ET. The owner asked for both to be
+entered: GOOGL in place of its computed ladder, AAPL in place of its 14 Dec read. Both old
+lines are in `docs/levels_dec21_intraday_archive.txt`; the `+GOOGL` partial from 4 Dec stays.
+
+| | GOOGL | AAPL |
+|---|---|---|
+| up side | 294.40 / 295.43 / 296.71 / 308.44 | 339.23 / 341.55 / 342.57 / 344.57 |
+| down side | 292.55 / 291.00 / 289.73 / 283.34 | 336.40 / 335.50 / 334.48 / 330.70 |
+| u, up / down | 1.28 / 1.27 (0.8% split) | 1.02 / 1.02 |
+| u / ATR14 (Fri 18 Dec close) | 0.1268 | 0.1373 |
+| trigger gap | 1.45 u | 2.77 u |
+| T1 / T2 / T3, up | 0.81 / 1.81 / 11.01 u | 2.27 / 3.27 / 5.24 u |
+| T1 / T2 / T3, down | 1.22 / 2.21 / 7.22 u | 0.88 / 1.88 / 5.59 u |
+| pre-market range to 09:15 | 283.20 - 294.15, 1.09 ATR | 335.91 - 338.80, 0.39 ATR |
+| centre - pre-market mid | **+3.77 u** | +0.45 u |
+| centre - 09:15 price | +0.52 u | -0.72 u |
+| centre - 09:30 open | -0.77 u | +1.57 u |
+| centre - Friday's close | +8.62 u | +0.05 u |
+
+**GOOGL's 3.77 u is the worst anchor miss on record**, past META's 2.64 u on 11 Dec, and it is
+the single print the 09:22 note had already named: drop the 283.20 bar at 08:05 (the next
+lowest is 291.10) and the miss is 0.67 u. A trimmed centre would have fixed this one. It also
+puts back a free parameter, which is the trade the 10 Dec entry declined, and one chart is not
+the sample to reopen it on. This is the first measured cost of that decision, and it is large:
+the computed triggers sat 3.9-5.7 points under the real ones, with price above all but the top
+rung by 10:17.
+
+**The straddle condition held again; the width threshold did not.** Neither ladder's triggers
+straddle its pre-market range, and both are off-centre (3.77 u and 0.45 u), so the condition
+the 09:22 note found - straddling ladders centred to hundredths of a u, the rest out by more -
+now reads six of six on today's real ladders. The 0.35-ATR width threshold called both right
+as well (1.09 and 0.39 are both over it), which takes it to four of six today. AAPL's 0.45 u is
+smaller than either of this morning's non-straddling A+ ladders (SPY 0.662, NVDA 0.944).
+
+AAPL's centre landing on Friday's close to 0.05 u is one ladder and is not a finding. Its far
+first target on the up side, 2.27 u, has precedent (QQQ 5.71 u this morning, SPY 8.96 u on
+23 Oct) and both sets ascend in order with u exact, so both were entered as read.
+
+Today now carries twelve readings of u/ATR (six ladders, two sides each), median **0.1322**
+against 0.1321 on the A+ eight alone; all six ladders read under the generator's 0.1569. The
+corpus figures in `tools/measure_u_atr.py` stop at 11 Dec and were not re-run.
