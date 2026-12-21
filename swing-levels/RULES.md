@@ -19,18 +19,23 @@ This is enforced in `swing-levels.pine`:
 - `onlyPlan` (default on): a chart whose ticker has no block in the plan draws nothing at all.
 - Pasted prices are never clustered, ranked or merged with the computed ones.
 
-**Three layers are drawn on every chart, pasted levels or not**, because none is a level filled
+**Four layers are drawn on every chart, pasted levels or not**, because none is a level filled
 in for a ticker: the **trendlines** (no published list contains one), since 11 Dec at the
-user's request the **Fibonacci layer**, two ladders built from the chart's own swings, and since
+user's request the **Fibonacci layer**, two ladders built from the chart's own swings, since
 12 Dec at the user's request the **VWAP and volume profile**, the period's VWAP with its band,
-the POC and value area of this period and the one before, and the two swing-anchored VWAPs. Each is
-switched off by its own input (`showTl`, `showFib`, `showVwap`, `showVp` and `showSw`). The trendlines are also gated by `tlOn`. The
+the POC and value area of this period and the one before, and the two swing-anchored VWAPs, and
+since 17 Dec at the user's request the **swing map**, a decision zone and two targets either way
+off the latest daily swing, on charts of 1D and under. Each is switched off by its own input
+(`showTl`, `showFib`, `showVwap`, `showVp`, `showSw` and `showMap`). The trendlines are also gated by `tlOn`. The
 Fibonacci layer is not: since 11 Dec it stays apart from the trendline settings. Its lines are dotted and every one of their tags starts `Fib`, so a computed fib can never be read as
 a published level. The profile's tags are `VAH`, `POC`, `VAL` and `VWAP`, the finished period's led
 by `PD`, `PW`, `PM`, `PQ` or `PY`, and the swing-anchored ones start `AVWAP from`, in colours no
-pasted level takes. None of the three touches the
-pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
-level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
+pasted level takes. The swing map's lines are dashed and every tag starts `Map`, its decision zone a
+faint band. None of them touches the
+pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib, a swing-map or a
+profile level beside a pasted line adds its name to the end of that line's label and nothing else.
+A swing map worked out by the script never replaces one the user drew: the user's lines are drawn as
+pasted, and a computed level near one of them is named on it rather than drawn. Anything else computed still stands down wherever something is pasted.
 
 ## Hard rule: Swing Levels and Scalp Levels stay separate
 

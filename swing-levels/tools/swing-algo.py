@@ -37,12 +37,24 @@ def pivots(bars, n):
         if all(bars[k][3] >= l for k in range(i-n, i+n+1) if k != i): pl.append((i, l))
     return ph[-60:], pl[-60:]
 
-def find_tl(piv, bars, is_high, atr, look, body=True, tol_m=0.10, touch_m=0.30, cap=400, maxd=6.0):
+def find_tl(piv, bars, is_high, atr, look, body=True, tol_m=0.10, touch_m=0.30, cap=400, maxd=6.0, far=None, prev=None):
+    """findTl on the last bar, every bar closed. far is how far from the close a line may be, maxd ATR
+    unless given: under 1D the Pine also allows 1.5 daily ATR. prev is the line drawn before, kept
+    while it holds unless a new one touches more pivots. tools/fast-check.py replays it bar by bar."""
     n = len(piv); last = len(bars)-1
     if n < 2: return None
     tol, ttol = atr*tol_m, atr*touch_m
+    far = atr*maxd if far is None else far
     best = None; bestT = -1
-    for jj in (0, 1):
+    if prev is not None:
+        x1, y1, sl = prev[:3]
+        ok = all(not ((is_high and ((max(bars[k][1], bars[k][4]) if body else bars[k][2]) > y1 + sl*(k-x1) + tol))
+                      or (not is_high and ((min(bars[k][1], bars[k][4]) if body else bars[k][3]) < y1 + sl*(k-x1) - tol)))
+                 for k in range(max(x1, last-cap), last+1))
+        if ok and abs(y1 + sl*(last-x1) - bars[last][4]) <= far:
+            bestT = sum(1 for (xm,pm) in piv if abs(pm-(y1+sl*(xm-x1))) <= ttol)
+            best = (x1, y1, sl, bestT)
+    for jj in (0, 1, 2):
         j = n-1-jj
         if j < 1: continue
         for i in range(max(0, j-look), j):
@@ -58,7 +70,7 @@ def find_tl(piv, bars, is_high, atr, look, body=True, tol_m=0.10, touch_m=0.30, 
                 if not is_high and v < la-tol: ok = False; break
             if not ok: continue
             line_now = y1 + sl*(last-x1)
-            if abs(line_now - bars[last][4]) > atr*maxd: continue
+            if abs(line_now - bars[last][4]) > far: continue
             tc = sum(1 for (xm,pm) in piv if abs(pm-(y1+sl*(xm-x1))) <= ttol)
             if tc > bestT:
                 bestT = tc; best = (x1,y1,sl,tc)
@@ -79,7 +91,7 @@ def clusters(ph, pl, atr, tol_m, min_t, close=None, maxd=8.0):
     out.append((s/n, n, mb))
     return sorted([c for c in out if c[1] >= min_t and abs(c[0]-close) <= atr*maxd], key=lambda c: -c[1])
 
-for sym, rng, iv, piv in [("TSLA","2y","1d",10), ("MU","2y","1d",10), ("SPY","2y","1d",10), ("QQQ","1y","1d",8)]:
+for sym, rng, iv, piv in ([] if __name__ != "__main__" else [("TSLA","2y","1d",10), ("MU","2y","1d",10), ("SPY","2y","1d",10), ("QQQ","1y","1d",8)]):
     bars = chart(sym, rng, iv)
     atr = atr14(bars)[-1]
     ph, pl = pivots(bars, piv)

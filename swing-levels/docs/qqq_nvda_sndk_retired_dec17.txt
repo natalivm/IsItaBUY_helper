@@ -1,0 +1,82 @@
+(QQQ's & NVDA's blocks from the trading video of Thu 10 Dec 2026, in the second box, & SNDK's two
+ blocks of 8 Dec 2026 in the first, its 11 levels, the user's 8 from the daily chart of 4 Dec & 3
+ read off the volume on request, & its block of calls & bias dated 8 Dec.
+
+ RETIRED FROM swing-levels.pine ON 17 Dec 2026, at the owner's instruction (yes remove them), once
+ the user's Friday swing maps for 18 Dec were in the second box, a block dated 17 Dec for each of
+ the three. The maps' biases were already the ones read, but these blocks' levels & calls still
+ drew, several within a dollar of the maps' lines, & SNDK drew 22 lines in all. Each ticker keeps
+ only its map.
+
+ Where each call stood, on Yahoo's daily candles to Wed 16 Dec (tools/fixtures/maps_daily_dec16.json)
+ - QQQ < 632.68 => 621.05 fired on the 10 Dec close, 632.60. 11 Dec closed back above at 640.57,
+   14 & 15 Dec under again, 631.80 & 626.53, & 16 Dec 638.94. The low was 626.34 on 15 Dec, 5.29
+   short of 621.05.
+ - QQQ > 640.85 => 649.02 never fired on a close, 11 Dec's 640.57 coming 28 cents short. Thu 17
+   Dec opened 650.73, above both, & traded to 665.60 before the close.
+ - NVDA < 124.5 => 113.4 fired on the 14 Dec close, 123.62. The low was 118.25 on 16 Dec, 4.85
+   short of 113.4, & 16 Dec closed 123.28.
+ - NVDA > 134.5 => 20DMA never fired on a close. Thu 17 Dec traded 130.39–138.42, through it, before
+   the close.
+ - SNDK > 101.04 => 110.28, & the calls above 110.28 & 121.02, never fired after the block's day,
+   no close since 8 Dec being above 101.04. The 3 Dec close of 101.12 came before it.
+ - SNDK < 99.25 => 88.22 had played out. Its note says it fired 7 Dec & reached 88.22 on 8 Dec,
+   at a low of 86.01. Counted from the block's day, as the script does, it was in force from the
+   8 Dec close & reached 88.22 on 9 Dec, low 87.79.
+ - SNDK < 88.22 => 78.25 fired on the 10 Dec close, 85.43. The low was 82.11 on 15 Dec, 3.86 short
+   of 78.25, & 16 Dec closed back above 88.22 at 92.01.
+ - SNDK < 78.25 => 67.02 never fired.
+
+ What went. QQQ's 649.02, 634 & 621.05, & its triggers 632.68 & 640.85. NVDA's 133, 131, 129 &
+ 113.4, & its triggers 124.5 & 134.5, w/ the 20DMA target. SNDK's 126.99, 121.02, 110.28, 106.48,
+ 101.04, 100.44, 99.25, 91.10, 88.22, 78.25 & 67.02, all six of its calls & its 8 Dec bias. Each
+ ticker's video or 8 Dec bias was no longer read, the map's being the last.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal. Notes in docs/plan_notes.txt & the README that name these prices
+ are left as written.
+
+ All four blocks exactly as they stood, restorable by pasting the two SNDK blocks back into the
+ first box & the QQQ & NVDA blocks into the second, before the Friday maps, so that each map's
+ bias stays the last one read.)
+SNDK:
+126.99 -  Close of 29 Jul, a day on 1.9× the 50-day avg volume. Top of the thin volume pocket 121–127
+121.02 -  High of 5 Nov, the gap down on the heaviest volume since Feb, 3.3× avg. Bottom of the thin pocket above
+110.28 -  The closes of 9 & 13 Nov, 110.81 & 110.63, on a volume shelf
+106.48 -  From the volume, added 8 Dec. High of 4 Dec, where the break above the pivot zone stopped, on 1.7× avg volume
+101.04 -  Closes of 16 Nov & 3 Dec, 101.14 & 101.12. Top of the pivot zone, the most traded price since Oct
+100.44 -  Low of 5 Nov, 100.50 on the candles, the heavy volume day. Inside the pivot zone
+99.25 -  Bottom of the pivot zone. High of 23 Nov, 99.07
+91.10 -  Inside the 88–94 volume shelf, the second most traded since Oct. Close of 7 Dec, 90.83
+88.22 -  Support on closes. The lows of 88.28 on 7 Dec, 86.01 on 8 Dec & 87.79 on 9 Dec all closed back above it. Lost on 10 Dec, closes of 85.43 & 85.59 since
+78.25 -  From the volume, added 8 Dec. The most traded price of the last 12 mo, inside the 72–81 Feb base. Also the low of 20 Nov
+67.02 -  From the volume, added 8 Dec. Low of 25 Nov, the low of the decline, on top of the 30 Jan low of 66.62 made on the heaviest volume of the year, 3.1× avg
+
+SNDK:
+from 2026-12-08
+bias Under the 99.25–101.04 pivot zone, the most traded prices since Oct, after the 3 & 4 Dec break above it failed at 106.48. Lost 88.22 & the 88–94 volume shelf on closes, 85.43 on 10 Dec & 85.59 on 11 Dec, low 82.62. The next heavy volume is the Feb base, 72–81, w/ 78.25 the most traded price of the year. A daily close back > 88.22 steadies it, daily ▲ 101.04 turns it up.
+> 101.04 => 110.28  ▲ the pivot zone & the first target is the 110.28 volume shelf, past 106.48, where the 4 Dec break stopped
+> 110.28 => 121.02  Through the shelf, the high of the 5 Nov gap down is next
+> 121.02 => 126.99  > 121.02 there is almost no volume ↑ 127, so the 29 Jul close is the next stop
+< 99.25 => 88.22  ▼ the pivot zone & 88.22 is next. Fired 7 Dec & reached 8 Dec, at a low of 86.01
+< 88.22 => 78.25  ▼ 88.22 & the next heavy volume is the Feb base, 72–81, w/ the point of control of the year at 78.25
+< 78.25 => 67.02  ▼ the point of control & the 67.02 low of 25 Nov is next, on the 30 Jan low of 66.62
+
+QQQ:
+from 2026-12-10
+bias Super bearish, losing multiple levels. Bearish < 632.68 & 640.85, nothing until 621.05. A bounce needs to stay > 632.68, clear 634 & 640.85, then maybe 649.02 or higher
+649.02 -  Fib 0.382, maybe a bounce back up here or higher. Spoken 649
+634 -  To clear after holding > 632.68
+621.05 -  Fib 0.786. Nothing < 632.68 until here. Spoken 621
+< 632.68 => 621.05  Fib 0.618, the last level lost. As long as below it & 640.85, more downside. Spoken 632.6
+> 640.85 => 649.02  Fib 0.5, lost. Stay > 632.6, clear 634 & 640.8 & maybe a bounce back to 649 or higher. Spoken 640.8
+
+NVDA:
+from 2026-12-10
+bias Bearish < 134.5, which held as resistance on the 9 Dec backtest. Losing 124.5 → 113.4. Bullish only on recapturing 129, 131, 133 & the critical 134.5 fib
+133 -  A lost level to recapture, the 3rd of 4
+131 -  A lost level to recapture, the 2nd of 4
+129 -  A lost level to recapture, the 1st of 4
+113.4 -  Nothing < 124.5 until here
+< 124.5 => 113.4  Breaking 124.5 is more downside incoming, nothing until 113.4. It can get a lot uglier
+> 134.5 => 20DMA  The critical fib. Recapture it & gaps can fill, & the 20 DMA could be retested as resistance

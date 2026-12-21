@@ -14,15 +14,21 @@ in source and is obviously wrong on a chart.
 
 | | |
 |---|---|
-| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
+| `pine/swing-levels.pine` | the indicator: pivots, clustered levels, trendlines and channels, the Fibonacci layer, the swing map, the VWAP and volume profile, the pasted plan in `planText` and `planText2`, trade hints and the dashboard |
 | `tools/replay-swing-plan.py` | parser replay for both paste boxes. **Run after every edit to the script** |
 | `tools/swing_plan.py` | the Pine's reading of the plan, mirrored once: the two boxes, the parser, and what the daily closes do to the calls and the levels. The replay checks it and the morning brief runs it |
 | `tools/morning-brief.py` | the morning brief: what the last daily close did to the plan, on fresh candles from Yahoo. It only reads |
 | `tools/ledger-brief.py` | the same brief for the stocks outside the plan, read off the IsItaBUY ledger as committed on `main`. It only reads, and only through `git show` |
-| `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`; the replay runs it |
+| `tools/fib-check.py` | the Fibonacci layer ported to Python and replayed on the candles in `tools/fixtures/fib_bars_dec11.json`, and the swing map, checked against the user's three Friday maps on `tools/fixtures/map_bars_dec17.json`; the replay runs it |
+| `tools/fixtures/map_bars_dec17.json` | Yahoo's daily bars of QQQ, NVDA and SNDK from 17 Dec 2025 to the close of 17 Dec 2026, agreeing with `maps_daily_dec16.json` on every candle they share |
 | `tools/fixtures/leaders_daily_dec11.json` | Yahoo's daily bars, 1 Sep to 11 Dec, for the ten tickers the fib fixture lacks (MSFT, MU, SPCX, GOOGL, TSM, PLTR, INTC, AMD, and SNDK and AKAM from 14 Sep); the replay runs the calls' own days on them |
 | `tools/fixtures/tsla_daily_dec15.json` | Yahoo's TSLA daily bars, 1 to 15 Dec: the fib fixture's to 11 Dec, then Mon 14 and Tue 15 Dec; the 16 Dec block's calls were checked on them until it was retired |
-| `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the replay checks the 17 Dec calls on them |
+| `tools/fixtures/tsla_daily_dec16.json` | the same to Wed 16 Dec, agreeing with the 15 Dec file on every candle it holds; the 17 Dec calls were checked on them until that block was retired |
+| `tools/fixtures/tsla_daily_dec18.json` | the same to Fri 18 Dec, agreeing with the 16 Dec file on every candle it holds; the replay checks the 21 Dec calls, the steep daily channel drawn from the candles and how the 17 Dec calls stood on them |
+| `tools/fixtures/maps_daily_dec16.json` | Yahoo's daily bars of QQQ, NVDA and SNDK, 1 to 16 Dec: the replay checks the swing each of the user's Friday maps of 17 Dec draws on them |
+| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fixtures/ext_bars_dec17.json` | TSLA's 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
+| `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
 | `tools/shorten-notes.py` | writes the notes of both boxes in short form; the replay fails while any is in longhand |
 | `tools/build_swing_page.py` | builds `docs/swing-levels.html`, the page with the Copy button. **Rebuild and republish after every edit** |
@@ -44,12 +50,15 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec16.txt` | TSLA's 15 Dec block, retired 16 Dec at the owner's instruction when the review of Wed 16 Dec replaced it: its date line, bias, 10 levels with their 4 `was` lines and 11 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
 | `docs/tsla_panel_minors_retired_dec16.txt` | the 16 one-star levels of TSLA's 4 Dec panel, retired 16 Dec at the owner's instruction when TSLA's labels overlapped: the 16 lines verbatim, under their header |
 | `docs/tsla_plan_retired_dec17.txt` | TSLA's 16 Dec block, retired 17 Dec at the owner's instruction when the review of Thu 17 Dec replaced it: its date line, bias, 9 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood on the candle of 16 Dec |
+| `docs/tsla_plan_retired_dec21.txt` | TSLA's 17 Dec block, retired 21 Dec at the owner's instruction when the commentary of Mon 21 Dec replaced it: its date line, bias, 9 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood on the candles to Fri 18 Dec and Mon 21 Dec's morning |
+| `docs/qqq_nvda_sndk_retired_dec17.txt` | QQQ's and NVDA's blocks from the 10 Dec video and SNDK's two blocks of 8 Dec, retired 17 Dec at the owner's instruction once the user's Friday swing maps were in: 22 levels, 10 calls and 3 biases verbatim, with where each call stood on the candles to 16 Dec |
 | `docs/mu_plan_retired_dec16.txt` | MU's trading plan of 14 Dec, retired 16 Dec at the owner's instruction (too many levels on MU) after it played out on its day: its date line, bias, 28 levels and 12 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
 | `docs/tsla_levels_retired_dec15.txt` | TSLA's 433.16 of 11 Dec, the channel top, retired 15 Dec at the owner's instruction once the 15 Dec review read it at 435.58: the line verbatim, under its header |
 | `docs/avgo_weekly_retired_dec11.txt` | AVGO's 6 Dec weekly read, retired 11 Dec when the trade plan replaced it, all 11 lines and their comments verbatim |
 | `docs/market_leaders_calls_retired_dec12.txt` | the 6 Dec calls and bias of MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, retired 12 Dec when the Market Leaders weekly of 12 Dec replaced them: all 50 lines and their headers verbatim, with why each went |
 | `docs/market_leaders_levels_retired_dec12.txt` | 23 of the 6 Dec levels of MSFT, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, retired 12 Dec at the user's request: each a sloped line or a zone the weekly of 12 Dec read again a week on. Every line verbatim, beside the 12 Dec reading that took its place and how far the line moved in the week |
 | `docs/avgo_plan_retired_dec12.txt` | AVGO's trade plan as it stood after its trims, replaced 12 Dec at the user's request by the Market Leaders weekly of 12 Dec: its 7 levels, 6 calls, bias and 3 comments verbatim |
+| `docs/market_leaders_retired_dec19.txt` | the Market Leaders blocks of 12 Dec for MSFT, META, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, AVGO's update of 14 Dec, META's and AMZN's 10 Dec video blocks and five 6 Dec levels of the first box (META 543.58 and 509.77, MU 538.38, SPCX 180.97, GOOGL 181.70), retired 19 Dec at the owner's instruction when the Market Leaders weekly of 19 Dec went in: the 12 blocks and the 5 lines verbatim, which prices were read again, which were not carried, and where each call stood at the close of 18 Dec |
 | `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
 Split out of `scalp-levels/` on 6 Dec 2026 and detached from it the same day: nothing in this
@@ -91,17 +100,21 @@ level eight average days' range away costs a nearer one its place.
 
 ## Trendlines — "best" is defined, not eyeballed
 
-For resistance: candidate pairs are anchored on one of the two most recent pivot highs, reaching
-back up to `Pivots to search back` for the partner. A trendline that does not touch recent price is
-history, not structure. Each candidate is then:
+For resistance: candidate pairs are anchored on one of the three most recent pivot highs (two
+until 17 Dec), reaching back up to `Pivots to search back` for the partner. A trendline that does
+not touch recent price is history, not structure. Each candidate is then:
 
-1. **Disqualified if anything traded through it** since the first anchor. With the default,
+1. **Disqualified if a closed bar traded through it** since the first anchor. With the default,
    bodies break a line and wicks do not — the trader's convention, and the same distinction Scalp
-   Levels makes between a rejection and a break.
-2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`.**
+   Levels makes between a rejection and a break. The bar still trading is judged once it closes
+   (17 Dec).
+2. **Disqualified if it sits further than `Ignore a line further than × ATR from price`**, or under
+   1D further than `…or × daily ATR`, **1.5** by default, whichever is wider (17 Dec).
 3. **Scored** by how many other pivots fall within `A pivot touches within × ATR` of it.
 
-Highest score wins. Support is the mirror.
+Highest score wins. **The line already drawn is a candidate too while it holds, and a new line has
+to touch more pivots to take its place** (17 Dec). Support is the mirror. Why the three changes of
+17 Dec were made, and what they did on the 5 and 15 minute charts, is under Fast charts below.
 
 **Rule 2 exists because rule 1 is not enough, and the chart is what showed it.** A *rising* line
 drawn above a market that has since pulled back can never be closed through — price never goes
@@ -165,13 +178,30 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
+- **On a chart under 1h of a ticker in `Larger chunks on these tickers`, MU by default, the ATR is the
+  day's (17 Dec).** The turns and the confluence are counted in the daily ATR as of the day before,
+  so the ladders are the daily chart's. Every other ticker counts them in its own ATR, as it always
+  did. See Fast charts below.
+- **With extended hours on the chart, the swings come from the regular session (17 Dec, on
+  request).** `With extended hours, swings from regular hours`, on by default, skips the pre- and
+  post-market bars when the swings are read, and counts a turn in `ta.atr(14)` kept on the regular
+  bars alone. The ladders are then the ones the regular-hours chart draws, to the bar, while the
+  candles, trendlines, VWAP and profile still read every bar. The quiet bars outside the session had
+  made swings of their own: TSLA's 5m at 12:10 ET ran 374.87 to 378.58, a swing inside the morning
+  with its levels 40 to 60 cents apart, and four of the six drawn landed within 0.10 daily ATR of
+  the pasted 376.79 and were named on it. Read off the regular bars it runs 363.21, the last bar of
+  16 Dec, to 381.11 at 10:00, as the regular-hours chart's does, and only the 0.236 at 376.89 lands on
+  376.79. The swing-anchored VWAPs start from these swings too. `tools/fast-check.py` replays it on
+  `tools/fixtures/ext_bars_dec17.json`. A daily chart has no extended hours, so it reads as before.
 - **A fib on a pasted line is named on it, not drawn beside it (12 Dec, on request).** Within
   `fibConf` of the **daily** ATR of a pasted level or trigger, the fib draws no line and no label;
   the pasted line's label gets `· Fib major 0.618` added. AVGO's 355 trigger with the 353.22 fib a
   point and a half under it read as two levels saying one thing. The daily ATR keeps the fold the
   same on every chart. On AVGO's daily chart at the 11 Dec close four of the six nearest fibs land
   on the plan's lines (368.29 on 370, 392.48 on 392, 333.84 on 335, 324.49 on 326) and only 353.22
-  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`.
+  and 315.61 draw. The dashboard's `drawn` row counts them as `fib on levels`. The hover names each
+  folded fib and says what a fib is once, after the last of them (17 Dec, on request: six fibs folded
+  onto TSLA's 376.79 on the 5m repeated the explanation six times).
 - **Only the `fibNear` levels nearest the close on each side** (default **3**), dotted, from the
   ladder's low to the right edge, red under the close and green at or above it like every level
   (see the colours below); the tag says which ladder. The nearest
@@ -257,6 +287,102 @@ His small one (5 Nov to 12 Nov) sits inside the leg down into 20 Nov, so the rec
 is 30 Mar to 6 Oct. Until 11 Dec the 100-bar window happened to land on his 29 Jul low, but only
 because SPY's lower 26 Jun low, 716.58, sat just outside it. His levels are in the paste box,
 702.38 and 696.49 included. The layer is what the same rule finds on any chart.
+
+## The swing map — decision points worked out, 17 Dec
+
+Asked for on 17 Dec, after the user's Friday maps of QQQ, SNDK and NVDA: "can you figure out a fib
+retracement - decision points for other stocks like we did on QQQ", and then "maybe some auto mode
+can do it ? so it's not hand written". The script now works a map like those out for any ticker, on
+charts of 1D and under. It is a computed layer like the Fibonacci one: its tags start `Map`, its
+lines are dashed, its decision zone is a faint band, and it never touches the paste boxes.
+
+**The rule**, read off the three maps:
+
+1. The swing is the latest one on the daily chart, either way. A high is a swing high once price
+   has come down 1.5 daily ATR from it, a low a swing low once price has gone 1.5 up from it
+   (`A swing: a turn of at least × daily ATR`). The swing still running goes from the last of those
+   to the extreme since.
+2. Its fibs are measured from that extreme: 0% at it, 100% at the swing it started from, and past
+   the ends 127.2% and 161.8%, called `ext` on the side where the swing runs on.
+3. The fib nearest price is the **decision**, with a zone 0.15 daily ATR either side
+   (`Decision zone, × daily ATR either side`).
+4. Holding above the zone, the next two fibs up are the targets, `▲1st` and `▲2nd`; a close below
+   it, the next two down, `▼1st` and `▼2nd`.
+5. Where price has not given back the first rung, 23.6%, of the swing still running, it is pushing
+   that swing on, and the map reads the swing before it, the one price is taking back, as long as
+   price is inside it.
+
+The swings are read off the daily bars as of the day before, as the day's ATR is, so a bar still
+trading cannot move them and take it back. A level within `fibConf` daily ATR of a pasted line, or of
+a Fibonacci line drawn, is named on that line's label with its own price (`650  · Map 50% ▲2nd
+650.90`), the decision anywhere in its zone; the rest draw from where the swing began. The
+dashboard's `map` row reads the decision and the first target either way, `664.96 ▲675.47 ▼656.70`,
+green with price above the zone, red below it and amber inside; the swing and the whole plan are on
+its hover.
+
+**Against the user's three maps**, on the daily bars to 16 Dec at the prices each was drawn at
+(`tools/fib-check.py`):
+
+| map | swing | decision | the user's zone | up | down |
+|---|---|---|---|---|---|
+| QQQ at 664.05 | 675.47 (3 Dec) → 626.34 (15 Dec) | 664.96, the 78.6% | 664–666 | 675.47, 688.83 | 656.70, 650.90 |
+| SNDK at 97.69 | 106.48 (4 Dec) → 82.11 (15 Dec) | 97.17, the 61.8% | 97–98.50 | 101.26, 106.48 | 94.30, 91.42 |
+| NVDA at 135.83 | 159.98 (1 Dec) → 118.25 (16 Dec) | 134.19, the 38.2% | 134–138 | 139.12, 144.04 | 128.10, 118.25 |
+
+Every decision is inside the zone the user drew. 8 of the 12 targets fall on one of the user's,
+inside a zone named that way or within 0.1 daily ATR of a single price: NVDA's and SNDK's two up,
+QQQ's 675.47 and 650.90, SNDK's 91.42 and NVDA's 128.10. The four that do not are QQQ's 688.83 and
+656.70, SNDK's 94.30, and NVDA's 118.25, which the user's map has as the level where the rebound
+base breaks rather than a target. The user also draws levels no fib makes, QQQ's 670.95 and 659 and
+SNDK's 87.20, so a map the user draws stays the call, and the computed one is named on its lines.
+
+**Why 1.5.** All three swings come out at every turn from 1.1 to 1.55 daily ATR and at none outside
+it: under 1.1 SNDK's swing starts from its 14 Dec high, 94.48, and under 1.05 QQQ's does too, from
+650.16, while from 1.6 NVDA's 1 Dec high is no longer a swing and its leg runs from 171.50 on 23 Nov. The Fibonacci layer's 3 finds none of the
+three. 1.5 was kept over the middle of that range because at 1.3, on Yahoo's bars to 16 Dec, META's
+swing is the one day's drop from 692.65 on 14 Dec to 657.71 on 15 Dec, where at 1.5 it is the leg up
+from 558.68 on 20 Nov.
+
+**Why the swing before.** At the close of 17 Dec the bounce off each of the three lows had run 1.5
+daily ATR and become a swing up of its own. Read on it alone, each decision would sit at the day's
+high, 667.68, 98.44 and 138.46, with nothing above it but extensions. None of the three closed a rung
+below that high (QQQ 0.7% given back, NVDA 3.4%, SNDK 11.6%), so each map reads the swing it was
+drawn on: QQQ 664.96 and SNDK 97.17 again, and NVDA 139.12, the 50% and its map's first target,
+reached. Without step 5 the map would have jumped to the new swing the day it was confirmed.
+
+**What it reads for Fri 18 Dec**, at the close of Thu 17 Dec on Yahoo's daily bars (only QQQ's,
+SNDK's and NVDA's are in the fixture; VIX was not fetched):
+
+| ticker | close | swing | decision | up, 1st and 2nd | down, 1st and 2nd |
+|---|---|---|---|---|---|
+| TSLA | 376.03 | down 430.50 (3 Dec) → 343.60 (11 Dec) | 376.80 (38.2%) | 387.05 (50%), 397.30 (61.8%) | 364.11 (23.6%), 343.60 (0%) |
+| MSFT | 439.20 | down 477.83 (8 Dec) → 418.67 (16 Dec) | 441.27 (38.2%) | 448.25 (50%), 455.23 (61.8%) | 432.63 (23.6%), 418.67 (0%) |
+| META | 703.80 | up 558.68 (20 Nov) → 712.45 (17 Dec) | 712.45 (0%) | 754.28 (ext 127.2%), 807.48 (ext 161.8%) | 676.16 (23.6%), 653.71 (38.2%) |
+| MU | 859.81 | up 653.88 (7 Dec) → 863.67 (17 Dec) | 863.67 (0%) | 920.73 (ext 127.2%), 993.32 (ext 161.8%) | 814.16 (23.6%), 783.53 (38.2%) |
+| SPCX | 152.41 | up 126.88 (7 Dec) → 152.71 (17 Dec) | 152.71 (0%) | 159.74 (ext 127.2%), 168.67 (ext 161.8%) | 146.61 (23.6%), 142.84 (38.2%) |
+| GOOGL | 279.92 | down 301.68 (1 Dec) → 259.00 (16 Dec) | 280.34 (50%) | 285.38 (61.8%), 292.55 (78.6%) | 275.30 (38.2%), 269.07 (23.6%) |
+| AMZN | 259.43 | down 267.00 (2 Dec) → 245.56 (16 Dec) | 258.81 (61.8%) | 262.41 (78.6%), 267.00 (100%) | 256.28 (50%), 253.75 (38.2%) |
+| TSM | 357.11 | down 381.87 (3 Dec) → 317.30 (15 Dec) | 357.20 (61.8%) | 368.05 (78.6%), 381.87 (100%) | 349.59 (50%), 341.97 (38.2%) |
+| PLTR | 194.80 | up 173.11 (11 Dec) → 195.95 (17 Dec) | 195.95 (0%) | 202.16 (ext 127.2%), 210.07 (ext 161.8%) | 190.56 (23.6%), 187.23 (38.2%) |
+| INTC | 58.59 | down 63.92 (3 Dec) → 51.28 (15 Dec) | 59.09 (61.8%) | 61.22 (78.6%), 63.92 (100%) | 57.60 (50%), 56.11 (38.2%) |
+| AMD | 507.18 | up 402.69 (11 Dec) → 509.38 (17 Dec) | 509.38 (0%) | 538.40 (ext 127.2%), 575.31 (ext 161.8%) | 484.20 (23.6%), 468.62 (38.2%) |
+| AKAM | 112.42 | down 114.84 (9 Dec) → 105.44 (15 Dec) | 112.83 (78.6%) | 114.84 (100%), 117.40 (127.2%) | 111.25 (61.8%), 110.14 (50%) |
+| SPY | 719.05 | down 741.32 (2 Dec) → 687.76 (16 Dec) | 720.86 (61.8%) | 729.86 (78.6%), 741.32 (100%) | 714.54 (50%), 708.22 (38.2%) |
+| IWM | 264.86 | down 278.25 (4 Dec) → 255.45 (16 Dec) | 264.16 (38.2%) | 266.85 (50%), 269.54 (61.8%) | 260.83 (23.6%), 255.45 (0%) |
+| AVGO | 389.05 | up 300.75 (7 Dec) → 389.64 (17 Dec) | 389.64 (0%) | 413.82 (ext 127.2%), 444.57 (ext 161.8%) | 368.66 (23.6%), 355.68 (38.2%) |
+| QQQ | 667.39 | down 675.47 (3 Dec) → 626.34 (15 Dec) | 664.96 (78.6%) | 675.47 (100%), 688.83 (127.2%) | 656.70 (61.8%), 650.90 (50%) |
+| SNDK | 96.55 | down 106.48 (4 Dec) → 82.11 (15 Dec) | 97.17 (61.8%) | 101.26 (78.6%), 106.48 (100%) | 94.30 (50%), 91.42 (38.2%) |
+| NVDA | 137.77 | down 159.98 (1 Dec) → 118.25 (16 Dec) | 139.12 (50%) | 144.04 (61.8%), 151.05 (78.6%) | 134.19 (38.2%), 128.10 (23.6%) |
+
+TSLA's decision, 376.80, sits a cent from the pasted 376.79. Six tickers closed at or near a new
+high of a swing that has passed the one before it (META, MU, SPCX, PLTR, AMD and AVGO), so their
+decision is that high and the targets above it are extensions, prices no chart has traded at. The
+map is one swing's fibs and nothing else: it knows no volume, no earlier level and no news.
+
+On the 15 minute charts at the 16 Dec close it draws two lines on TSLA's and two on QQQ's and names
+its other levels on lines already there (`tools/fast-check.py`), so they show 22 and 18 lines in view
+where they showed 20 and 16. On MU's 5 minute with the larger chunks the count stays at 5: the map's
+770.36 is drawn where the previous day's POC was, and the POC, 0.35 away, is named on it.
 
 ## VWAP and the volume profile — where the period's volume traded
 
@@ -384,6 +510,88 @@ others. It runs on the chart's own bars, typical price `hlc3`, the anchor bar in
 The close, 350.80, is between the two: above the buyers since the low, under the buyers since the
 top. Neither number was fitted to the plan. That the stop and the breakout each have one beside
 them is the plan's levels and the volume agreeing.
+
+## Fast charts, 17 Dec
+
+Asked for on Thu 17 Dec: the trendlines on the 5 and 15 minute charts came and went, and MU's levels
+sat every $2 to $3 where larger chunks were wanted. The trendline code had not changed since 6 Dec;
+it had always done this on a fast chart, and the daily charts' lines came and went as well. Three
+changes, each replayed by `tools/fast-check.py` on the bars to the 16 Dec close. A **fast chart** is
+one under `A fast chart is one under (minutes)`, **60** by default, the same line the volume
+profile's Auto period draws between a day and a week. The settings are in the `Fast charts` group.
+
+**The same day the larger chunks were taken back everywhere but MU** ("bring everything back except
+mu"). The Fibonacci and Spacing rules below hold only on a fast chart of a ticker listed in `Larger
+chunks on these tickers`, **MU** by default, comma-separated. On every other ticker the levels are
+drawn exactly as before 17 Dec: the ladders in the chart's own ATR, every line on its own, the
+VWAP's stub before the value area's lines and those in the order VAH, POC, VAL, and the
+swing-anchored VWAPs on the major swings only. `tools/fast-check.py` replays TSLA's and QQQ's 15m
+and finds every line as before, in the same order. **The trendline rules hold on every chart.**
+
+**Trendlines.** Three things took a line away that was still good:
+
+- **Its anchors aged out.** A line had to be anchored on one of the two latest pivots, so two new
+  pivots that stayed clear of it removed it with nothing through it. The line drawn is now a
+  candidate itself while it holds, a new one has to touch more pivots to replace it, and candidates
+  are anchored on the three latest pivots.
+- **The bar still trading broke it.** Recomputed on every tick, a line was gone the moment the live
+  bar's body poked through and back the moment it closed inside. Only closed bars count now.
+- **The reach was in the chart's own ATR.** Six ATR of a 5 minute bar is under half a day's range
+  (MU's 5m ATR was 3.63 at the 16 Dec close, its daily 61.58), so a line price was still trading
+  toward was dropped.
+  Under 1D a line is now in play within 1.5 daily ATR as well, whichever is wider. On a daily chart
+  that is the six ATR it always was.
+
+The last 300 bars of each chart replayed as a live chart sees them, each bar in turn the one still
+trading:
+
+| chart | before: resistance / support drawn | came or went | now | came or went |
+|---|---|---|---|---|
+| MU 5m | 62% / 39% | 31 | 97% / 97% | 4 |
+| TSLA 15m | 55% / 57% | 34 | 77% / 77% | 15 |
+| QQQ 15m | 57% / 69% | 29 | 79% / 81% | 13 |
+
+On the daily charts, two years to 11 Dec, no side is drawn on fewer bars than before: QQQ goes from
+68% / 36% to 82% / 61%, TSLA 64% / 74% to 67% / 81%, NVDA 60% / 65% to 61% / 72%. Lines come and go
+about as often there as before: QQQ 30 times before and 38 now, TSLA 47 and 44, NVDA 39 and 39. A
+line that goes now has been broken by a closed bar, or left behind by price by more than the reach.
+
+**Fibonacci.** Counted in a 5 or 15 minute chart's own ATR, a swing was a few hours of trade and its
+ladder's rungs $2 to $4 apart: QQQ's 15m recent ladder at the 16 Dec close ran from 626.34 in the
+last bar of 15 Dec to 641.92 the next afternoon. On a listed ticker under 1h, with `Their Fibonacci
+swings in daily ATR` on (the default), the turns are counted in the day's ATR as of the day before,
+and the ladders are the daily chart's, give or take where inside a day a turn is confirmed. With
+QQQ on the list its 15m ladder runs from 606.23 on 20 Nov to 675.47 on 3 Dec, the one the video of
+10 Dec drew, and its 0.382 and 0.5 are 649.02 and 640.85 to the cent, which fold onto the pasted
+lines at those prices. QQQ is not on the list, so its 15m keeps its own ladder. A chart's history may be too short to
+hold a major swing of five daily ATR; the swing-anchored VWAPs then anchor on the recent swings.
+
+**Spacing.** On a listed ticker under 1h a computed line within `Computed lines closer than × daily ATR share one`,
+**0.15** by default, of a line already drawn draws nothing of its own and is named on that line's
+label with its own price: `797.08  VAH · VWAP 792.85`. The fold distance from a pasted line widens
+from `fibConf` to the same 0.15 daily ATR. Pasted lines and triggers are drawn as they always were
+and never merge with each other. The order the lines are placed in decides which one keeps its line:
+pasted lines and triggers first, then the Fibonacci levels, the day's POC and then its value area's
+edges, the previous day's in the same order, the VWAP and the AVWAPs last. The VWAP and the AVWAPs
+are curves drawn in full whatever happens to their names, so they are the ones folded onto a fixed
+line rather than a fixed line onto them. The lines labelled within the last 150 bars' range at the
+16 Dec close:
+
+| chart | a day's ATR | 0.15 of it | lines before | lines with the larger chunks |
+|---|---|---|---|---|
+| MU 5m | 61.58 | 9.24 | 15, from 748.10 to 811.11 | 5: 811.11, 797.08, 782.71, 770.36, 749.05, as drawn |
+| TSLA 15m | 18.49 | 2.77 | 22 | 9, five of them pasted lines and triggers; not listed, so 22 |
+| QQQ 15m | 17.20 | 2.58 | 18 | 8; not listed, so 18 |
+
+QQQ's count before read 7 when this section was first written: the port then let the VWAP and the
+AVWAPs fold onto pasted lines without the larger chunks, which the script never did. It holds them
+apart now, and the count is 10. With QQQ listed, its pasted 634 would carry five folded names, the
+VWAP and four profile levels, all within 1.72 of it. That is the chunk the setting makes; 0 turns
+it off and the lines come back one by one. Since 17 Dec QQQ's chart holds the user's Friday map in
+place of the video's block, 634 included, so the count is 16, and 7 were QQQ listed; the map's 650
+and 640 then carry the recent 0.382 and 0.5, 649.02 and 640.85. The dashboard's `drawn` row counts a folded level under
+`on levels` as before. The counts in the table take in the swing map of 17 Dec: before it they read
+13 and 5 for MU, 20 and 7 for TSLA, 16 and 7 for QQQ.
 
 ## Label collisions
 
@@ -592,6 +800,9 @@ of Fri 11 Dec:
 | IWM | 263.25 | ▼265 (lost 10 Dec), 266 | 260 |
 | VIX | 23.25 | 24, 26, 28.3, 31 | 22.8 |
 
+QQQ's and NVDA's rows are the 10 Dec video's lines, retired on 17 Dec when the user's Friday maps
+replaced them; the maps' lines take the same rule.
+
 Until 11 Dec the colours meant the opposite, red resistance above and green support below.
 `Level colours` in the plan group (`Resistance above, support below`) restores that, and
 `Bullish` / `Bearish` set the two colours. Trigger lines took the level colours too: the trigger
@@ -628,29 +839,30 @@ a rating is the same class of mistake as dropping a price, so the replay asserts
 them acquired a star. The cost is that `Draw list levels of at least this many stars` hides every
 unrated level at any setting above 0, which is why it defaults to 0.
 
-The defaults carry nineteen tickers. SPY, QQQ, NVDA, IWM, VIX and AVGO are in the second box only,
-and since 12 Dec the Market Leaders tickers have their 6 Dec levels in the first and their 12 Dec
-block in the second, but for MU, which has only its 6 Dec levels since its 14 Dec plan was retired on 16 Dec:
+The defaults carry nineteen tickers. SPY, QQQ, NVDA, IWM, VIX, SNDK and AVGO are in the second box
+only. The Market Leaders tickers have their 6 Dec levels in the first and, since 19 Dec, their block
+of the 19 Dec weekly at the end of the second, MU and AVGO among them; the 12 Dec blocks went that
+day. QQQ, SNDK and NVDA have only the user's Friday maps of 17 Dec, before them:
 
 | ticker | source | levels | triggers |
 |---|---|---|---|
-| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its review of Thu 17 Dec (levels, calls and bias), which replaced the block of its 16 Dec review that day, as that had replaced its 15 Dec review's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 9 unrated from 17 Dec | 9 |
-| MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 6 from 6 Dec, 4 from 12 Dec | 4 |
-| META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 14, all unrated: 6 from 6 Dec, 5 from the video, 3 from 12 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box). The trading video of the weekend of 12 Dec and the Market Leaders weekly of 12 Dec were retired on 14 Dec, and the user's trading plan of 14 Dec on 16 Dec, each at the user's request | 5, all unrated, from 6 Dec | 0 |
-| SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 10, all unrated: 8 from 6 Dec, 2 from 12 Dec | 3 |
-| GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
-| AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box); the 10 Dec video | 12, all unrated: 2 from 6 Dec, 3 from the video, 7 from 12 Dec | 7 |
-| TSM | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 6, all unrated: 2 from 6 Dec, 4 from 12 Dec | 3 |
-| PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 11, all unrated: 8 from 6 Dec, 3 from 12 Dec | 7 |
-| INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 8, all unrated: 4 from 6 Dec, 4 from 12 Dec | 5 |
-| AVGO | the user's update of 14 Dec 2026 (levels, calls and bias, second box), after which the Market Leaders weekly of 12 Dec was retired the same day at the user's request | 20, all unrated | 7 |
-| AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels and one restored call, first box) and 12 Dec 2026 (levels, calls and bias, second box) | 7, all unrated: 4 from 6 Dec, 3 from 12 Dec | 4 |
-| SNDK | the user's daily chart of 4 Dec 2026, levels only; the calls are Claude's, entered 8 Dec 2026 | 11, all unrated: the user's 8 and 3 read off the volume on request | 6 |
+| TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its commentary of Mon 21 Dec (levels, calls and bias, written as short trading notes at the owner's word), which replaced the block of its 17 Dec review that day, as that had replaced its 16 Dec review's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 10 unrated from 21 Dec | 4 |
+| MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block that day, with the weekly chart the user sent | 11, all unrated: 6 from 6 Dec, 5 from 19 Dec | 3 |
+| META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block and the 10 Dec video's that day, with the weekly chart the user sent | 8, all unrated: 4 from 6 Dec, 4 from 19 Dec | 3 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, call and bias, second box), with the weekly chart the user sent. The trading video and weekly of 12 Dec were retired 14 Dec and the user's trading plan of 14 Dec on 16 Dec, each at the user's request | 7, all unrated: 4 from 6 Dec, 3 from 19 Dec | 1 |
+| SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block that day | 11, all unrated: 7 from 6 Dec, 4 from 19 Dec | 2 |
+| GOOGL | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block that day | 8, all unrated: 1 from 6 Dec, 7 from 19 Dec | 4 |
+| AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block and the 10 Dec video's that day, with the weekly chart the user sent | 7, all unrated: 2 from 6 Dec, 5 from 19 Dec | 3 |
+| TSM | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block that day | 7, all unrated: 2 from 6 Dec, 5 from 19 Dec | 3 |
+| PLTR | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, call and bias, second box), which replaced the 12 Dec block that day | 9, all unrated: 8 from 6 Dec, 1 from 19 Dec | 1 |
+| INTC | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and 19 Dec 2026 (levels, call and bias, second box), which replaced the 12 Dec block that day | 8, all unrated: 4 from 6 Dec, 4 from 19 Dec | 1 |
+| AVGO | Wicked Market Leaders weekly, 19 Dec 2026 (levels, calls and bias, second box), with the weekly chart the user sent; it replaced the user's update of 14 Dec that day | 9, all unrated | 4 |
+| AMD | Wicked Market Leaders weekly, 6 Dec 2026 (levels and one restored call, first box) and 19 Dec 2026 (levels, calls and bias, second box), which replaced the 12 Dec block that day | 8, all unrated: 4 from 6 Dec, 4 from 19 Dec | 4 |
+| SNDK | the user's Friday swing map of 17 Dec 2026 (levels, calls and bias, second box); the blocks of 8 Dec, from the user's daily chart of 4 Dec, were retired the same day at the user's request | 11, all unrated | 3 |
 | AKAM | a trade plan the user sent, 8 Dec 2026; the other targets and the calls are Claude's | 10, all unrated: the plan's entry, stop and first target, and 7 candle prints | 4 |
 | SPY | a trading video of Thu 10 Dec 2026 and the daily chart in it, entered 11 Dec | 8, all unrated: 6 fibs as printed, 701 and 699 as spoken | 3 |
-| QQQ | the same video and its daily chart | 3, all unrated: 2 fibs as printed, 634 as spoken | 2 |
-| NVDA | the same video, spoken, no chart | 4, all unrated | 2 |
+| QQQ | the user's Friday swing map of 17 Dec 2026; the 10 Dec video's block was retired the same day at the user's request | 10, all unrated | 2 |
+| NVDA | the user's Friday swing map of 17 Dec 2026; the 10 Dec video's block was retired the same day at the user's request | 13, all unrated | 2 |
 | IWM | the same video, spoken, no chart | 2, all unrated | 1 |
 | VIX | the same video, spoken, no chart | 5, all unrated | 0 |
 
@@ -667,11 +879,14 @@ returned about 530, leaving it at 38,088 (93%). So the second box, `Swing plan, 
 that day returned another 2,825 to the first box. The second holds 11,462 characters (11,662 UTF-8
 bytes, 28%). The Pine reads the first box and then the second, a block ending where its box does. A
 ticker can have blocks in both and gets all of them; a `bias` line in the second box replaces the
-first box's, which is why the second box's video blocks for TSLA, META and AMZN carry none. The
-Market Leaders blocks of 12 Dec carry theirs, and so does AVGO's: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
+first box's, which is why the second box's video blocks for TSLA, META and AMZN carried none. The
+Market Leaders blocks of 19 Dec carry theirs, AVGO's among them: since 11 Dec its only block is there. The replay fails if either box reaches the limit counted
 any of the three ways. After the retirements of 12 Dec the first box held 24,600 characters, 60% of
 the limit, and the second 27,649, 68%. With the comments out, later the same day, they hold 11,837
-and 19,471 (see The size limit, below).
+and 19,471 (see The size limit, below). After the 19 Dec weekly went in and the 12 Dec blocks
+went, they held 9,504 and 16,586 (9,632 and 16,886 UTF-8 bytes), 23% and 40% of the limit. With
+TSLA's 21 Dec block in place of its 17 Dec one they hold 7,751 and 16,586 (8,009 and 17,119 UTF-8
+bytes as written), 20% and 42%.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -980,38 +1195,32 @@ How each call's words became a tag, so any can be corrected:
 
 | call | words | tag |
 |---|---|---|
-| TSLA > 376.79 → 397.30 | if settled above, 397.30 likely by the end of next week or sooner | `@2026-12-25` |
-| TSLA > 435.58 → 498.83 | settled above 420.17 to 435.58, 498.83 likely within a couple of months | `@2m` |
-| TSLA > 435.58 → 550s | the 550s within about three to five months | `@3-5m` |
-| TSLA > 346.84 → 420.17 | holding above the mid to upper 340s keeps 420.17 in reach over the next three to five weeks or less | `@3-5w` |
-| TSLA < 346.84 → 322.47 | a close below, 322.47 likely by the end of next week | `@2026-12-25` |
-| TSLA < 346.84 → 297.38 | the July low within about two to three weeks | `@2-3w` |
-| TSLA < 346.84 → 269.49 | the 269.49 formation by the end of February | `@2027-02-28` |
-| TSLA < 346.78 → 269.49 | closing the week below, 269.49 likely by the end of February | `@2027-02-28` |
-| MSFT < 453.14 → 350.60 | the two to three month objective, by the end of Q1 | `@2027-03-31` |
-| MSFT < 428.40 → 398.01 | likely within another week or two | `@1-2w` |
-| MSFT < 428.40 → 350.60 | stair-stepping lower, by the end of Q1 | `@2027-03-31` |
-| MSFT > 477.83 → 550s | into January, February, March | `@2027-03-31` |
-| META > 679.60 → 805.45 | in play over the next two to three months, said twice; the end of January is what could happen | `@2-3m` |
-| META > 691.52 → 790s-800s | the low 800s over two to three months | `@2-3m` |
-| SPCX > 137.34 → low-180s | by the end of January, over three to five weeks, seven at most | `@2027-01-31` |
-| SPCX < 137.34 → 104.83 | within about three to five weeks | `@3-5w` |
-| GOOGL < 292.63 → 252.95 | a one to two week target | `@1-2w` |
-| GOOGL > 292.63 → 332.57 | within two to three weeks, three to five at most, by the end of January or sooner | `@2027-01-31` |
-| GOOGL < 252.95 → low-180s | within another two to three months, as Q2 begins | `@2-3m` |
-| AMZN < 239.45 → 212.41 / 199.43 | could be three to five weeks; call it a two to three month objective | `@2-3m` |
-| AMZN > 239.45 → 309.10 | holding above, over the next roughly three to five months | `@3-5m` |
-| TSM < 291.48 → 192.10 | another two to three month sell signal | `@2-3m` |
-| TSM > 385.46 → 453.57 | within three to five weeks, a couple of months at most | `@3-8w` |
-| PLTR < 143.49 → upper-120s | quickly, like within a week | `@1w` |
-| PLTR < 143.49 → 109.13 | within a month or two | `@1-2m` |
-| INTC < 56.94 → 51.28 | for three to five day swing traders | `@3-5d` |
-| INTC < 56.94 → 41.76 | holding below keeps it in reach by the end of January | `@2027-01-31` |
-| INTC < 51.28 → 41.76 | a three to five week target with present volatility | `@3-5w` |
-| INTC > 60.12 → 84.75 | by the end of January | `@2027-01-31` |
-| INTC > 60.12 → 102.21 | by the end of Q1, or a couple of months with an expansion of volatility | `@2027-03-31` |
+| TSLA > 349.25 → 422.51 | holding above the upper 340s, 422.51 in two to three weeks now rather than three to five | `@2-3w` |
+| TSLA < 349.25 → 268.09 | a close this week below, longer-term bearish rotation, 268.09 by the end of February | `@2027-02-28` |
+| TSLA > 437.79 → 498.83 | a close above over the next one to three weeks, the all-time high within a couple of months | `@2m` |
+| TSLA > 437.79 → 550s | 550 within three to five months | `@3-5m` |
+| MSFT > 457.30 → 540s-550s | the old high area within two to three months, possibly higher into Q2 | `@2-3m` |
+| MSFT < 457.30 → 350.66 | holding below, the 350s by the end of Q1 | `@2027-03-31` |
+| META > 679.60 → 807.59 | the two to three month objective, three to five weeks at the soonest; it could tap by the end of January | `@2-3m` |
+| MU > 720.69 → 974.06 | over the next two to three months | `@2-3m` |
+| SPCX > 149.06 → 181.98 | bullish momentum intact into January, the low 180s by the end of it | `@2027-01-31` |
+| SPCX < 134.86 → 104.83-105.15 | within three to five weeks of a close below | `@3-5w` |
+| GOOGL > 297.77 → 329.59 | within two to three weeks of a settlement above | `@2-3w` |
+| GOOGL > 329.59 → 450s-460s | over the next three to six months | `@3-6m` |
+| GOOGL < 253.43 → 207.05 | a one to two month objective | `@1-2m` |
+| GOOGL < 253.43 → 182.65 | within two to three months of closing below | `@2-3m` |
+| AMZN > 262.48 → 285.24-292.12 | bullish through January above the high of the low | `@2027-01-31` |
+| TSM < 318.48 → 292.13 | likely next week, after a close below this week | `@1w` |
+| TSM > 385.72 → 450.18 | a three to five week objective | `@3-5w` |
+| PLTR > 209.58 → 258.78 | a couple of months at most, three to five weeks with present volatility | `@1-2m` |
+| INTC > 59.77 → 100.05 | about two months with present volatility, three to five weeks if it expands | `@3-8w` |
+| AVGO > 391.05 → 495 | within one to two months | `@1-2m` |
+| AVGO > 391.05 → 542.73 | three to five months, into Q2 | `@3-5m` |
+| AVGO < 386.69 → 349.66 | three to five day weakness into later in the week | `@3-5d` |
 | AMD > 382.61 → 514.29 | should test it over the next week or two (the 6 Dec call, restored 12 Dec) | `@1-2w` |
-| AMD > 519.56 → 606.00 / 630.67 | a three to five week target | `@3-5w` |
+| AMD > 524.83 → 627.89 | within one to three weeks of a settlement above | `@1-3w` |
+| AMD > 524.83 → 720s | the ultimate play, by March, April, May | `@2027-05-31` |
+| AMD < 393.15 → 267.07 | a three to five week objective | `@3-5w` |
 
 TSLA's 11 Dec, 14 Dec, 15 Dec and 16 Dec calls had their own tags, and they are in
 `docs/tsla_plan_retired_dec13.txt`, `docs/tsla_plan_retired_dec15.txt`,
@@ -1023,13 +1232,15 @@ The rest name no time and carry no tag. AVGO's three timed calls of 6 Dec (`@1-2
 `@2-3w`) went with its retirement on 11 Dec, and its two of 12 Dec (`@2-3m` and `@3-5m`, > 390.43 for
 495 and the 550s) with that block on 14 Dec. MU's one of 12 Dec (`@2027-01-31`, > 752.30 for 992.50
 by the end of January) went with its block the same day. Each archive keeps its tags, as
-`docs/market_leaders_calls_retired_dec12.txt` keeps the 30 tags of the 6 Dec calls retired on 12 Dec (one of them, AMD's `@1-2w`, is back in the box).
-MSFT's and AVGO's 550s, META's 790s-800s, the low-180s of SPCX and GOOGL and PLTR's upper-120s are zones in words, so they get the
-time on their label and no box: there is no price to put one on.
+`docs/market_leaders_calls_retired_dec12.txt` keeps the 30 tags of the 6 Dec calls retired on 12 Dec (one of them, AMD's `@1-2w`, is back in the box)
+and `docs/market_leaders_retired_dec19.txt` the 25 tags of the 12 Dec calls retired on 19 Dec.
+MSFT's 540s-550s, GOOGL's 450s-460s and AMD's 720s are zones in words, so they get the
+time on their label and no box: there is no price to put one on. MSFT's 505.49, META's 1000,
+AMZN's 309.78 and 200-212, TSM's 385.43 and AVGO's 289.96 name no time and carry no tag.
 
 ## The dashboard
 
-Fifteen rows, answering where we are and what happens next either way.
+Sixteen rows, answering where we are and what happens next either way.
 
 | row | what it tells you |
 |---|---|
@@ -1043,8 +1254,9 @@ Fifteen rows, answering where we are and what happens next either way.
 | resistance / support | the trendline's value now and its distance in ATR |
 | channel | width, in price and in ATR |
 | fib | the nearest Fibonacci levels either side, `▼ lost` when the one above was lost lately; the anchors on hover |
+| map | the swing map's decision and its first target either way, coloured by the side of the decision zone price is on; the swing and the whole plan on hover |
 | value | the period, and where the close sits against its value area and its VWAP: `month · above value · above VWAP`. Every level of both periods on hover |
-| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the profile's levels and the swing-anchored VWAPs counted after a `+` |
+| drawn | the crowding check, flagged past 20, with the Fibonacci lines, the swing map's, the profile's levels and the swing-anchored VWAPs counted after a `+` |
 | ⓘ | last row: the tickers the plan covers, read live from the paste box; the full note is on the cell's hover |
 
 ### Making it readable
@@ -1346,6 +1558,71 @@ the low, so no retest Thursday was called for; no other call fired. What went wi
 calls for the 420s, 346.34-348.23 and the 260s, and 345.84, which was the `was` line of 346.34.
 346.34 itself is now the `was` line of 346.84. The replay checks the archive parses back whole, `was`
 lines included, and that no 16 Dec call is left.
+
+**The eighteenth retirement, QQQ, NVDA and SNDK, 17 Dec.** With the user's Friday swing maps in, the
+older blocks of the three still drew their levels and calls, several within a dollar of the maps'
+lines, SNDK 22 lines in all. Asked, the owner said to remove them. QQQ's and NVDA's blocks from the
+10 Dec video and SNDK's two of 8 Dec, its 11 levels and its calls and bias, went to
+`docs/qqq_nvda_sndk_retired_dec17.txt` first, verbatim. Where the calls stood on the candles to Wed 16
+Dec: QQQ's < 632.68 fired on the 10 Dec close and its low, 626.34, stopped 5.29 short of 621.05, and
+its > 640.85 never fired on a close, 11 Dec's 640.57 being 28 cents short; NVDA's < 124.5 fired on
+the 14 Dec close and its low, 118.25, stopped 4.85 short of 113.4, and its > 134.5 never fired on a
+close; SNDK's < 99.25 had reached 88.22 on 9 Dec, its < 88.22 fired on the 10 Dec close and its low,
+82.11, stopped 3.86 short of 78.25, and nothing above 101.04 fired after 8 Dec. Thu 17 Dec traded
+through QQQ's 640.85 and 649.02 and NVDA's 134.5 before the close. What went: QQQ's 649.02, 634 and
+621.05 with its triggers 632.68 and 640.85; NVDA's 133, 131, 129 and 113.4 with 124.5 and 134.5;
+SNDK's 126.99, 121.02, 110.28, 106.48, 101.04, 100.44, 99.25, 91.10, 88.22, 78.25 and 67.02 with its
+six calls. Each ticker keeps only its map. The replay checks the archive parses back whole, that
+nothing of it is left in either box, and runs the morning brief's checks written on these calls,
+a quiet trigger and a close back through one among them, on the plan as it stood before.
+
+**The nineteenth retirement, the Market Leaders weekly of 12 Dec, 19 Dec.** The weekly of 19 Dec,
+for the week of 21 Dec, came in as two pasted transcripts, one for ten tickers and one for MSFT,
+with weekly charts of MSFT, META, AVGO, AMZN and MU. Asked, the owner chose all four retirements
+offered: the nine 12 Dec blocks (MSFT, META, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AMD), AVGO's update
+of 14 Dec, META's and AMZN's 10 Dec video blocks, and the five 6 Dec levels of the first box the
+weekly read again (META 543.58 and 509.77, MU 538.38, SPCX 180.97, GOOGL 181.70). All of it went to
+`docs/market_leaders_retired_dec19.txt` first, verbatim, with where each call stood at the close of
+Fri 18 Dec: INTC's < 56.94 reached 51.28 on 15 Dec inside its 3–5 d; AVGO's > 370 reached 380 and
+388-392 on 17 Dec, 399-402 not reached (high 395.00); its < 353 was in force from 14 Dec and its low
+that day, 348.07, stopped short of 346-343; MSFT's < 453.14 and < 428.40 were in force from 14 Dec
+and 398.01 was not reached (low 418.67), the week closing back above 428.40; META's > 679.60 was in
+force from 17 Dec, 805.45 not reached (high 716.38); GOOGL's < 292.63 was in force from 14 Dec, its
+low 259.00 about 2% off 252.95; nothing else reached a target. The weekly of 19 Dec went in at the end
+of the second box, a block each for MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD:
+51 levels, 28 calls and their biases, every block dated `from 2026-12-19`, so no clock starts before
+the close of Mon 21 Dec. 24 of its levels are lines the weekly read again, and each carries the older
+reading as its `was` line: 19 read on 12 Dec and the 5 first-box lines read on 6 Dec. Fourteen of
+those lines have now been read on 6, 12 and 19 Dec, and the line through the first two readings stood
+on Mon 21 Dec within a cent of the third, INTC's 100.05 aside, which was read from the spoken "1.05"
+by that very step. The sloped lines were where the weekly said they were. Four triggers are 6 Dec levels of the first box (META 679.60, MU 720.69, TSM 318.48, PLTR 209.58)
+and are not entered twice. Prices that needed a reading off a chart or the candles rather than the
+words are in `docs/plan_notes.txt`. The replay checks the archive parses back whole, that nothing of
+it is left in either box but as a `was` line, and runs the checks written on the 12 Dec calls on the
+plan as it stood before.
+
+**The twentieth retirement, TSLA's 17 Dec block, 21 Dec.** The Wicked Stocks commentary of Mon 21 Dec
+came in as a pasted transcript, with day lows for day trading. The user said to replace the block,
+to slope the day trade lines from the candles, and not to copy his words: tradable, visible on the
+chart, making sense. Its date line, bias, 9 levels with their 3 `was` lines and 9 calls went to
+`docs/tsla_plan_retired_dec21.txt` first, verbatim. Where its calls stood: the call above 376.79 for
+397.30 fired on the Fri 18 Dec close, 393.33, and 397.30 was reached on Mon 21 Dec, high 406.20 in its
+first five minutes; the holding call above 346.84 for 420.17 was in force from Thursday's close and
+420.17 was not reached; nothing else fired. The 21 Dec block is ten levels and four calls, every note
+26 characters or fewer, so each shows on the chart at the default rather than as … with its words on
+hover. The day trade is the steep daily channel, 373.20 to 399.46 on 21 Dec: buy the bottom, sell the
+top, a daily close through either a 3–5 d signal, said in each line's note. He gave the channel only
+for that day, so its earlier reading is worked out from the candles at the user's word: the bottom
+through the 11 Dec low, 343.60, and 373.20, 4.93 a session, the top parallel, every candle of 11 to
+18 Dec inside it. Each line's `was` line is its value on Mon 14 Dec, 348.53 and 374.79, the steepest
+real reading a script that counts calendar days can take, so the lines are exact Monday to Monday and
+run about 1.4 a session under the channel midweek, 4.23 by Thursday. The two lines are not
+triggers: a level on a trigger's price draws as the flat trigger, which would lose the slope, and a
+fixed 399.46 would fire on a close inside the channel from Tuesday on. 437.79, 422.51, 349.25, 347.83,
+268.09 and 231.55 are the same lines as 435.58, 420.17, 346.78, 346.84, 269.49 and 231.35 read again,
+and carry them as their `was` lines; 433.16, 346.34 and 270.88 went with the archive, and 322.47 and
+297.38 are not given. The replay checks the archive parses back whole, the channel fit against the
+candles, and runs the checks written on the 17 Dec calls on the plan as it stood before.
 
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
@@ -1726,6 +2003,35 @@ plan's prices stay out. Three lines sat near the 12 Dec block's: 353 was 0.58 un
 carried a call each way, and 388–392 and 407–414 held 390.43 and 407.55. Asked, the owner said to
 remove the whole 12 Dec block, the ninth retirement, so this block is AVGO's only one.
 
+### QQQ, SNDK and NVDA, the user's Friday swing maps of 17 Dec
+
+The user sent three charts on Thu 17 Dec, each a swing map for Fri 18 Dec drawn on the daily candles
+to 16 Dec, with a 1H snapshot of 17 Dec. They went into the second box as three blocks dated
+2026-12-17, after everything else, entered as the user's own plans are: each zone by both ends,
+every level unrated, a zone target kept in words. Each bias is the map's own words, so it is the
+last bias of its ticker and the one read. The same day, asked, the owner retired the older QQQ, NVDA
+and SNDK blocks (the eighteenth retirement, under Retiring a plan), so each map is its ticker's only
+block.
+
+| map | up, on a 1H close above and hold | down | decision |
+|---|---|---|---|
+| QQQ (664.05) | 666 → 670.95 first, then the 675.47–677.74 stretch | < 659 → 650–652, then 640–642; a failed reclaim of 659 favours the pullback | 664–666 |
+| SNDK (97.69) | 98.50 → 100–101.30 first, then the 103–106.50 stretch; 101.26 is the 78.6% | < 95 → 92–93; < 92, 87.20 comes into view | 97–98.50 |
+| NVDA (135.83) | 138 → 139–141 first, then the 144–146 stretch, the 61.8%; 139.12 is the 50% | < 132 → 128–130, then 123–125; < 118.25 the rebound base breaks | 134–138 |
+
+The script reads a call on the day's close, not on a 1H close, so each fires on the close of the
+day that ends through its trigger. NVDA's 118.25 names no target, so it is a level and part of the
+bias, not a call. The swing each map draws is printed on Yahoo's daily candles to the cent (QQQ's
+3 Dec high 675.47, 10 Dec high 657.43 and 15 Dec low 626.34; NVDA's 1 Dec high 159.98, 9 Dec high
+134.39 and 16 Dec low 118.25; SNDK's 4 Dec high 106.48, 10 Dec high 96.30 and 15 Dec low 82.11), and
+the two fibs are the swing's own: 139.12 the 50% of 159.98 to 118.25, 101.26 the 78.6% of 106.48 to
+82.11. The swing points that only mark the drawn swing are not targets and stay out; 675.47 the QQQ
+map names, so it went in, the replay having held it out as the video's ladder top until then.
+
+Beside the older lines, before they went: QQQ's 650–652 sat 0.98 over the video's 649.02 and 640–642
+held its 640.85; NVDA's 134–138 held the video's 134.5; SNDK's 106.50 was 0.02 over the 106.48 of 8
+Dec, and its map put 11 lines among that block's 11, for 22 in all.
+
 ### AVGO: the 11 Dec trade plan, as a fib swing plan, 12 Dec
 
 **Replaced the same day** by the Market Leaders weekly of 12 Dec at the user's request (see the
@@ -1992,7 +2298,10 @@ bars only near the end of the chart.
 
 ## Breaks
 
-A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side.
+A triangle on the bar that closes through a trendline, plus an `alertcondition` for each side. The
+triangle is green under a close up through the resistance line and red over a close down through
+the support line, as the trigger arrows are (17 Dec, on request: it took the broken line's colour,
+and a break up in red read as bearish).
 Because a trendline is rebuilt whenever a new pivot confirms, a mark shows a close through the line
 *as it stood at the time*. That is the honest reading, but it means old marks can sit off the line
 currently drawn.
@@ -2002,7 +2311,19 @@ currently drawn.
 The pair search runs only when a new pivot confirms — the one moment the answer can change — plus
 on the last bar so the live chart is current. Running it every bar would be the same answer at
 several thousand times the cost. Each candidate's validity scan is capped at 400 bars, which is
-also why `max_bars_back` is set to 500.
+also why `max_bars_back` is set to 500. Since 17 Dec there are up to 15 candidates a side and the
+line drawn, against 10, so a search costs about half as much again.
+
+**Drawings far back (17 Dec, reported from the chart).** "Error on bar 20127: The requested
+historical offset (695) is beyond the historical buffer's limit (694)", at `addLine` from `vpMark`:
+the previous day's value area line, drawn from where that day began, 695 bars back. A drawing
+placed by bar reads the time of the bar it starts on, and the script kept less of it than that.
+`max_bars_back(time, 5000)` now keeps 5000 bars of it, and `addLine` starts any line further back
+than 4999 bars at 4999, on the line itself, so a sloped one keeps its slope. The value area's
+histogram and the AVWAP curves already stopped there; the trendlines, the clusters and the
+Fibonacci lines start at a pivot or a swing and did not. The code that drew the value area lines
+from the period's start is from 12 Dec; what set the limit at 694 bars on that chart cannot be seen
+from here.
 
 The volume profile gathers its small bars only from three periods and two weeks before the chart's
 last bar (15 Dec). It draws the current period and the one before, and until then it gathered every
@@ -2032,7 +2353,7 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, and 81,842 with TSLA's 17 Dec review in place of its 16 Dec block. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, and 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -2187,7 +2508,8 @@ if-then calls against what was entered, in order and to the cent. It also checks
 archives, the `^TSLA` plan retired 6 Dec and the 4 Dec calls retired 11 Dec, and the video's
 344.3 removed 11 Dec. It reads both paste
 boxes, checks the second box's levels and comments against the candles in
-`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py` and `tools/vp-check.py`.
+`tools/fixtures/fib_bars_dec11.json`, and runs `tools/fib-check.py`, `tools/vp-check.py` and
+`tools/fast-check.py`.
 It also runs `tools/morning-brief.py` on the stored candles and holds the brief to what the
 checks above it establish, and runs each section of `tools/ledger-brief.py` on made-up rows.
 
@@ -2201,11 +2523,12 @@ to the TradingView editor: unknown escapes, continuation lines indented on the 4
 brackets, a non-const `table.new` position, a `table.cell` past the row count, a Pine keyword
 used as a name (`int by = na` was refused with CE10150), and `for i = 0 to n - 1` without a size guard (it counts *backwards* when `n` is 0). The loop check
 walks out through the enclosing scopes, since the guard is usually at the top of the function
-rather than on the line above. `preflight-pine.py` finds undefined names and names used before
-they are defined. Neither is a compiler, and there is none here: TradingView is the real test.
+rather than on the line above. `preflight-pine.py` finds undefined names, names used before
+they are defined, and a name declared twice at the top level (17 Dec: a new `bool fibOn` met the
+dashboard's `int fibOn` and TradingView refused it, CE10095, with nothing here saying so). Neither is a compiler, and there is none here: TradingView is the real test.
 
 `tools/swing-algo.py` ports the pivot, cluster and trendline logic to Python and prints what each
-symbol resolves to; `tools/swing-render.py` draws it as an SVG so the lines can be checked against
+symbol resolves to when run on its own (imported, it fetches nothing); `tools/swing-render.py` draws it as an SVG so the lines can be checked against
 the candles. The two defects the introduction mentions were found by looking at that picture, not
 at the source.
 

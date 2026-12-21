@@ -60,6 +60,23 @@ for path in (sys.argv[1:] or [str(p) for p in sorted(pathlib.Path('pine').glob('
             mm = re.match(r'^\s+(?:int|float|bool|string|color|line|label|table|box|array<[^>]*>)\s+([a-zA-Z_]\w*)', l)
             if mm: declared.setdefault(mm.group(1), i)
 
+    # A name declared twice at the top level, which Pine refuses: "already defined" (CE10095). Added on
+    # 17 Dec after a new bool fibOn met the dashboard's int fibOn and nothing here caught it.
+    glob, dup = {}, []
+    for i, l in enumerate(clean, 1):
+        names = []
+        m = re.match(r'^(?:var\s+|varip\s+|const\s+)?(?:(?:int|float|bool|string|color|line|label|table|box|array<[^>]*>|matrix<[^>]*>|map<[^>]*>|[A-Z]\w*)\s+)?([a-zA-Z_]\w*)\s*=(?!=)', l)
+        if m and not re.match(r'^[a-zA-Z_]\w*\s*\(', l):
+            names.append(m.group(1))
+        m = re.match(r'^\[([^\]]+)\]\s*=(?!=)', l)
+        if m:
+            names += [nm.strip().split()[-1] for nm in m.group(1).split(',') if nm.strip()]
+        for nm in names:
+            if nm in glob:
+                dup.append((i, nm, glob[nm]))
+            else:
+                glob[nm] = i
+
     unknown, early = {}, []
     for i, l in enumerate(clean, 1):
         body = re.sub(r'\b(?:[a-z]\w*)\s*\(', lambda m: ' '*len(m.group(0)) if m.group(0)[:-1].strip() in funcs else m.group(0), l)
@@ -83,6 +100,10 @@ for path in (sys.argv[1:] or [str(p) for p in sorted(pathlib.Path('pine').glob('
         for i, nm, d in early: print('  USE-BEFORE-DEF  line %d uses %s(), defined line %d' % (i, nm, d))
     else:
         print('  every function is defined before it is used')
+    if dup:
+        for i, nm, d in dup: print('  ALREADY-DEFINED  line %d declares %s again, first declared line %d' % (i, nm, d))
+    else:
+        print('  no name declared twice at the top level')
     if unknown:
         print('  identifiers not matched to a declaration (review, many will be built-ins):')
         for nm, i in sorted(unknown.items(), key=lambda x: x[1]):
