@@ -1,0 +1,63 @@
+(TSLA, the Wicked Stocks review of Wed 16 Dec 2026 as it stood in the first paste box: its date
+ line, bias, 9 levels with the 3 was lines under them, and 9 calls.
+
+ RETIRED FROM swing-levels.pine ON 17 Dec 2026, at the owner's instruction (yes replace it with the
+ 17 dec block), when the Wicked Stocks review of Thu 17 Dec replaced it. That review is in the first
+ box in its place as the TSLA block dated 2026-12-17. Every other TSLA level stays: the 4 Dec star
+ panel's three, 557.42 & 498.83, and of the 11 Dec levels 348.23.
+
+ Where each call stood. Yahoo's daily candle of Wed 16 Dec: open 371.49, high 371.63, low 358.93,
+ close 363.56 (tools/fixtures/tsla_daily_dec16.json, which agrees with tsla_daily_dec15.json on
+ every candle of 1 to 15 Dec).
+ - > 376.79 => 397.30 @2-3d: not fired; Wed's high 371.63 stayed under 376.79. The 17 Dec review
+   keeps it, 397.30 now by the end of next wk or sooner.
+ - > 397.30 => 420.17-435.58: not fired. The 17 Dec review keeps it, a close above over the next wk
+   or two, no time for the region.
+ - > 346.34 => 420s @3-5w: in force from the Wed 16 Dec close, its first session, 363.56 holding
+   above 346.34. The 420s not reached. The 17 Dec review keeps 420.17 in reach in 3-5 wk or less
+   while the mid to upper 340s hold, so it stands there as > 346.84 => 420.17.
+ - < 357.13 => 346.34-348.23 @2026-12-17: not fired. Wed's low 358.93 held 1.80 above 357.13 and
+   closed 363.56, so no retest on Thu was called for. Its arrow of 9 Dec, a week before the call
+   was made, started no clock. The 17 Dec review does not name 357.13.
+ - < 346.34 => 297.38 @2-3w and => 269.49 @2027-02-28: not fired. The 17 Dec review moves the
+   close to 346.84, the same speed line a day on, for 322.47 by the end of next wk, 297.38 in 2-3
+   wk & 269.49 by the end of Feb.
+ - < 346.78 => 297.38, 269.49, 260s: not fired, the close it wants being Fri 18 Dec's. The 17 Dec
+   review keeps 269.49 by the end of Feb on that close and names neither 297.38 nor the 260s for it.
+ - 346.34, the daily speed line, is read 346.84 on 17 Dec and is now the was line of that reading;
+   its own was line, 345.84 of 15 Dec, is kept here. 357.13 is not given on 17 Dec. 435.58, 420.17,
+   397.30, 346.78, 297.38, 269.49 & 231.35 are given again and stand in that block with its notes;
+   435.58 keeps 433.16 and 269.49 keeps 270.88 as their was lines, dated 10 Dec there, a week before
+   that block's Thursday, as 9 Dec was a week before this block's Wednesday.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 24 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the first paste box before the 17 Dec block. The last bias line in a
+ ticker wins, so put it before that block to keep the 17 Dec bias the one read. Its levels would
+ draw beside the same prices of 17 Dec.)
+TSLA:
+from 2026-12-16
+bias Long term, 3–5 mo & beyond, no compelling reason to be long until back over 420.17, the two-yr channel bottom closed below in Jul. A case to be short for the 260s over the next few mo, probable on a close this wk < 346.78. Near term, testing 420.17 brought the 340s, & Fri, Mon & Tue sprang out of 346.34–348.23 to the 3–5 d target 376.79 on Tue, a ceiling that held. 3–5 d swing, bottom pick the mid to upper 340s for the mid 370s, then short back into the 340s. 3–5 wk swing, buy the mid 340s for the 420s, short the 420s for the 340s
+435.58 -  Top of the 420.17–435.58 region. Can top out there through Jan, perhaps Q1, & fall away < 346.78 into the 260s
+was 433.16 on 2026-12-09
+420.17 -  Two-yr channel bottom. Closed below in Jul, a big sell signal, tested for several mo since. No reason to be long long term until back over it
+397.30 -  5/8 upside Fibonacci over the last couple of wk. Can top out on a wkly basis & fall away
+357.13 -  Downside 5/8 Fibonacci over only the last 3 d. Can contain at least intraday selling pressures today
+346.78 -  A close this wk below shifts bearish rotation into the 260s from possible to probable
+346.34 -  Rising two thirds speed line. With 348.23, near-term support to buy on a 3–5 wk basis back into the 420s
+was 345.84 on 2026-12-15
+297.38 -  Within 2–3 wk of a close this wk < 346.78, or today < 346.34
+269.49 -  Channel bottom, descending wkly. By the end of Feb at the latest. Converges this spring w/ 231.35 in the 240s, Apr–May
+was 270.88 on 2026-12-09
+231.35 -  Longer term & more significant formation. Converging w/ 269.49 in the 240s, Apr–May, can absorb selling through all of 2027
+> 376.79 => 397.30 @2-3d  376.79 met Tue, a ceiling that can contain daily buying. A close today above & 397.30 within 2–3 d, could be by Fri's close
+> 397.30 => 420.17-435.58  A settlement above sets up a retest of the region, top out through Jan, perhaps Q1, & fall away
+> 346.34 => 420s @3-5w  Buy 346.34–348.23 on a 3–5 wk basis back into the 420s. Not a foregone conclusion
+< 357.13 => 346.34-348.23 @2026-12-17  A close today below, a retest Thu of 346.34–348.23
+< 346.34 => 297.38 @2-3w  A close today below, not likely. Exit all longs, go short
+< 346.34 => 269.49 @2027-02-28  By the end of Feb at the latest
+< 346.78 => 297.38 @2-3w  A close this Fri below. Exit all longs, go short
+< 346.78 => 269.49 @2027-02-28  By the end of Feb at the latest
+< 346.78 => 260s @3-5m  Bearish rotation into the 260s & descending over the next few mo

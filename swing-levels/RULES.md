@@ -32,6 +32,20 @@ pasted level takes. None of the three touches the
 pasted arrays: no pasted level is moved, hidden, merged or re-rated by them. A fib or a profile
 level beside a pasted line adds its name to the end of that line's label and nothing else. Anything else computed still stands down wherever something is pasted.
 
+## Hard rule: Swing Levels and Scalp Levels stay separate
+
+They are **two indicators, two scripts, two folders** (`swing-levels/`, `scalp-levels/`), and
+they are never mixed or merged. The owner, 21 Dec 2026: *"they should not be mixed and merged,
+but you can reuse swing levels code to calibrate scalp levels"*.
+
+- Never put Swing Levels' code, plan or levels into `scalp-levels.pine`, or Scalp's into
+  `swing-levels.pine`.
+- Never put both in one deliverable. A .txt for the owner holds one script, or one settings box
+  of one script.
+- **Allowed: Swing's code reused to calibrate or test Scalp Levels**, ported into a tool under
+  `scalp-levels/tools/` (`compare_swing.py` is the first). That reads this script's logic and
+  changes nothing here. A change to this script still comes only from its own work.
+
 ## A block's own day
 
 A line `from 2026-12-12` on its own, above a block's calls, says when those calls were made

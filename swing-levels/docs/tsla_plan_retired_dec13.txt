@@ -1,0 +1,55 @@
+(TSLA, from the Wicked Stocks commentary of Fri 11 Dec 2026 - its bias and nine if-then calls -
+ and three of the levels the 14 Dec commentary read again: 270.88 from the report of 4 Dec,
+ 344.84 and 321.46 from 11 Dec.
+
+ RETIRED FROM swing-levels.pine ON 13 Dec 2026, at the owner's instruction, after the Wicked
+ Stocks commentary for Mon 14 Dec replaced them. It is in the first box as the TSLA block
+ dated 2026-12-14. Every other TSLA level stays in the box: the 4 Dec star panel, 557.42,
+ 498.83 and 231.16, and of the 11 Dec levels 433.16, 398.12, 378.12, 348.23 and 297.83.
+
+ Why each went, checked against Yahoo's daily candles (Fri 11 Dec: 343.60-352.95, close 349.17):
+ - bias Sitting just above support ...: replaced by the 14 Dec bias.
+ - > 362.45 => 378.12, 398.12, 417.83, 433.16: never fired. The 14 Dec commentary moved the
+   go-long close to 352.94, Fri's high, for 376.79 in 3-5 d, 397.30 in ~2 wk and 420.17 in
+   3-5 wk. Fri's low 343.60, under Thu's 345.75, moved his fib: 343.60 to the 3 Dec high
+   430.50 puts the 0.382 at 376.80 and the 0.618 at 397.30, where 345.75 put them at 378.12
+   and 398.13.
+ - < 344.31 => 321.46, 297.83, 270.88: never fired. The 14 Dec commentary moved the close
+   that ends longs to 345.34, the rising two-thirds speed line, for 321.71 by Fri 18 Dec,
+   297.38 in 2-3 wk and 269.49 by the end of Feb with a week settling below 346.78.
+ - > 344.31 => 417.83, 433.16: in force from the 11 Dec close, neither target reached. The
+   14 Dec commentary holds the same long above 345.34 for the 420s and 433.16 in 3-5 wk.
+ - 344.84, the speed line on the daily chart: read 345.34 on 14 Dec, where it stands now with
+   344.84 as its was line.
+ - 321.46, the long-term trend line: read 321.71 on 14 Dec, the same way.
+ - 270.88, the descending channel bottom: read 269.49 on 14 Dec, the same way. Its was line
+   is dated 7 Dec, the Monday of the weekly bar he read it on 11 Dec, not 11 Dec: a line on the
+   weekly chart steps once a week, and at 1.39 a week it meets 231.35 in late June, which is
+   when he says the two converge. Dated 11 Dec it would fall 3.24 a week and meet it in March.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 13 lines and the 11 Dec block's date line, exactly as they stood, restorable by pasting the blocks below back into the first
+ paste box. The last bias line in a ticker wins, so put the bias above the 14 Dec block, or leave
+ it out, if the 14 Dec bias should still be the one read. The three levels would draw beside the
+ lines that replaced them.)
+TSLA:
+270.88 -  Descending channel bottom
+
+TSLA:
+344.84 -  The same two thirds speed line on the daily chart
+321.46 -  Likely by the end of next week after a daily ▼ 344.31
+
+TSLA:
+from 2026-12-11
+bias Sitting just above support. 344.31–348.23 can contain selling through Dec into Jan & a round back ↑ 417.83–433.16 remains realistic. Long for 3–5 wk swing traders while closes hold > 344.31. Daily ▲ 362.45 is a momentum reversal, daily ▼ 344.31 a go short strategy into later Jan
+> 362.45 => 378.12 @2026-12-15  Close above today, Fri 11 Dec, is a milestone & a momentum reversal. 378.12 Mon–Tue, likely Mon
+> 362.45 => 398.12 @2026-12-18  398.12 in reach by the end of next week. Buy on strength w/ ▲ 362.45, follow through buying into next week
+> 362.45 => 417.83 @2w  With present volatility, ↑ 417.83 over the next couple of weeks, the long term channel bottom
+> 362.45 => 433.16 @2w  And on ↑ 433.16, the channel top, where it can top out again through Jan & fall away
+< 344.31 => 321.46 @2026-12-18  Close below today, Fri 11 Dec, under the wkly rising two thirds speed line, 344.84 on the daily. 321.46 likely by the end of next week
+< 344.31 => 297.83 @2-3w  The Jul low within 2–3 wk
+< 344.31 => 270.88 @2027-02-28  Within 1–2 mo, by the end of Feb at the latest, then into the 260s. Part of a range ↓ 231.16 that may contain selling through all of 2027. A go short strategy through Dec into later Jan
+> 344.31 => 417.83 @3-5w  Until ▼ 344.31, still a go long strategy for 3–5 wk swing traders bottom picking this, into the 410s
+> 344.31 => 433.16 @3-5w  Then the 430s, the channel top

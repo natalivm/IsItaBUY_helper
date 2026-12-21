@@ -1,0 +1,101 @@
+Archived Fri 18 Dec 2026 before entering the A+ Scalp Setups message for Fri Dec 18.
+
+RECONSTRUCTED Mon 21 Dec 2026. The original file was written on 18 Dec and lost when this
+container was reclaimed, the 18 Dec commit never having been pushed. The block below is the
+Wed 16 Dec A+ block and its five computed ladders, recovered verbatim from the levelsText of
+commit 35d36856, which is the last commit that reached the remote. The eight-cent comparison
+of the two 18 Dec generator runs that the original also held is NOT recovered; RULES.md
+records it under 'The eighth collision, and the cent-difference recurs'.
+
+WHAT WAS NOT REMOVED on 18 Dec
+  META, AAPL  - read off the GOAT indicator Mon 14 Dec
+  AMZN, PLTR  - read Fri 11 Dec
+  MU          - read Sat 6 Dec
+  +AMD +GOOGL - partial ladders read Thu 4 Dec
+  Nothing pasted was edited, rounded, reordered or dropped.
+
+========================= THE BLOCK AS IT STOOD =========================
+
+A+ Scalp Setups - Wed Dec 16
+
+SPY
+❌ Rejection 694.89 🔻 692.92, 690.86, 688.74
+🔻 Breakdown 691.29 🔻 688.74, 686.97, 684.83
+🔼 Breakout 694.64 🔼 696.96, 698.73, 703.88 ⚠️ counter-trend
+🔄 Bounce 691.57 🔼 694.36, 696.43, 698.68
+Bias (before 10:00) Bearish — watch for rejection first
+(after 10:00) Bearish — watch for trend continuation likely
+
+TSLA
+❌ Rejection 379.01 🔻 374.63, 371.62, 368.60
+🔻 Breakdown 369.42 🔻 366.62, 363.74, 357.84
+🔼 Breakout 374.63 🔼 377.22, 380.10, 384.04
+🔄 Bounce 370.00 🔼 375.44, 378.80, 382.55
+Bias (before 10:00) Lean Bullish — watch for rejection first
+(after 10:00) Lean Bullish — watch for dips to be likely bought
+
+NVDA
+❌ Rejection 122.16 🔻 120.01, 118.66, 117.06
+🔻 Breakdown 119.75 🔻 117.06, 115.90, 112.03 ⚠️ counter-trend
+🔼 Breakout 122.04 🔼 123.47, 124.63, 126.48
+🔄 Bounce 120.01 🔼 122.66, 123.70, 124.75
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+QQQ
+❌ Rejection 637.16 🔻 634.38, 631.68, 629.74
+🔻 Breakdown 631.11 🔻 627.06, 624.73, 622.40
+🔼 Breakout 636.31 🔼 638.74, 641.07, 647.19
+🔄 Bounce 631.48 🔼 635.00, 637.72, 641.49
+Bias (before 10:00) Lean Bullish — watch for rejection first
+(after 10:00) Neutral — watch for two-way trade environment
+
+(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Wed 16 Dec, and
+ they replace Tuesday's, archived in docs/levels_dec16_pre_aplus_archive.txt. Entered
+ exactly as published. At 09:22 ET all four sat between their two triggers - SPY 692.61 at
+ 39% across the gap, TSLA 372.00 at 50%, QQQ 635.66 at 88% and NVDA 121.93 at 95%, the last
+ two pressing their upper trigger from 0.65 and 0.11 below it. Every ladder gives the same u
+ on both sides to the cent - SPY 1.77, TSLA 2.88, NVDA 1.16, QQQ 2.33 - so T2 = T1 + 1u
+ holds on all four, for the third session running.
+ u/ATR14 reads a median 0.1348 over today's eight readings, which is where yesterday read to
+ the digit, and the two are the lowest of the twelve dates on record, the other ten running
+ 0.1493 to 0.1784. Per ticker NVDA 0.1232, QQQ 0.1343, SPY 0.1353, TSLA 0.1522. So two
+ sessions running read about 14% UNDER the generator's 0.1569, where four sessions running
+ read above it a week ago and the 14 Dec note had put moving autoUnit to the owner as a
+ decision. Adding today takes the whole-corpus median over 96 readings to 0.1591 - exactly
+ the figure the 28-ladder measurement settled on on 9 Dec, reached again with forty more
+ readings and two excursions either side of it in between. The daily medians span 32% and
+ the four tickers 5%, so the number worth chasing is a property of the day, and the
+ generator's stays where it is.)
+
+(Five computed, Wed 16 Dec. These are the scheduled pre-market refresh's own five, published
+ at 09:22 ET and carried here verbatim - recomputing a ladder already in the box is not this
+ merge's business. Anchored on the pre-market RANGE MIDPOINT over every 5m bar before 09:15
+ ET, with no offset, so the anchor is the ladder centre. u = 0.1569 x ATR14 as of the Tue
+ 15 Dec close; the two triggers 2.33 u apart; rungs 1.14 and 3.95 u above and 1.51 and 5.69
+ u below. Every line carries ~, so each draws gray with the uncertainty band and the
+ dashboard reads computed. These five are the only tickers on the board with nothing pasted
+ for them - every other name below carries levels the owner gave, and a computed ladder
+ never fills in behind those. They replace yesterday's five, archived in
+ docs/levels_dec16_pre_aplus_archive.txt together with this session's own run.
+ This session generated the same five four minutes later and 34 of the 40 prices match to
+ the cent. The six that differ do so by exactly 0.01 each: AMD 465.49 / 421.93 / 398.55,
+ GOOGL 258.07 / 253.04 and MSFT 407.47. All ten triggers agree to the cent on all five
+ ladders, and each of the six moves the way a marginally smaller u would move it - three of
+ them on the 5.69 u rung, which magnifies u the most. So the anchor and the constant agree
+ between the two runs and what differs is ATR in its last decimals, which is the one input
+ that can move between two fetches minutes apart. The same Yahoo revision showed up
+ separately this morning, in a daily median reading 0.13481 on one run and 0.13485 on
+ another. On 14 and 15 Dec all forty matched exactly; this is the first day they have not,
+ and it is feed noise rather than the constant drifting apart again.
+ AMD is the one to read twice. It gapped 5.1% overnight, so its ladder is centred 21.09
+ above yesterday's close, and its pre-market range ran 23.97 points = 0.67 ATR against 0.16
+ to 0.51 for the other four. A wide pre-market range is where the midpoint anchor has been
+ worst on every day it has been scored, so treat AMD's centre as the loosest of these
+ five.)
+~AMD: 443.40, 449.78, 455.37, 465.49 | 430.37, 421.93, 416.33, 398.55
+~AVGO: 362.70, 366.03, 368.95, 374.23 | 355.90, 351.49, 348.57, 339.29
+~GOOGL: 265.72, 267.53, 269.11, 271.97 | 262.04, 259.65, 258.07, 253.04
+~MSFT: 427.36, 430.19, 432.67, 437.16 | 421.58, 417.83, 415.35, 407.47
+~NFLX: 58.96, 59.33, 59.66, 60.25 | 58.19, 57.70, 57.37, 56.33
+

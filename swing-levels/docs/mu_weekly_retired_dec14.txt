@@ -1,0 +1,37 @@
+(MU, the Wicked Market Leaders weekly of 12 Dec 2026 as it stood in the second paste box: its date
+ line, 3 levels, the was line under 992.50, its bias and 1 call.
+
+ RETIRED FROM swing-levels.pine ON 14 Dec 2026, at the owner's instruction (remove the 12 dec mu
+ block too), after its 13 Dec video block had gone the same day and with the user's MU trading
+ plan of 14 Dec in the second box after it. That plan's bias was already the one read; its levels
+ and calls, with the 6 Dec levels in the first box, are now MU's only ones.
+
+ Where its call stood at the close of Fri 11 Dec, 719.56-764.42, close 756.75, the last close on
+ Yahoo's daily candles here:
+ - > 752.30 => 992.50 by 31 Jan: the 11 Dec close of 756.75 was already above 752.30, before the
+   call was made (the 3 Dec close of 761.10 was too), so it started no clock. On the call's first
+   session, Mon 14 Dec, it would have stood in force from that close if it held above. Retired
+   before that close was known here. 992.50 was not reached: the high since 30 Nov is 776.73.
+
+ Beside the 14 Dec plan: 752.30 sat 1.30 over its 751, the top of its 751-750 put entry. 992.50
+ & 527.88 have nothing near them there, its highest line being 832 & its lowest 711. In the first
+ box the 6 Dec 538.38, the channel bottom tested 2 wk ago, stays, 10.50 over 527.88. 996.38, the
+ 6 Dec reading of the line 992.50 read again, was retired on 12 Dec
+ (docs/market_leaders_levels_retired_dec12.txt) & stays retired, so that line is no longer drawn.
+
+ Notes in docs/plan_notes.txt & the README that name these prices are left as written.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 8 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the second paste box before MU's 14 Dec block. The last bias line in a
+ ticker wins, so put it before that block to keep the 14 Dec bias the one read.)
+MU:
+from 2026-12-12
+992.50 -  Channel resistance. Can contain buying through Feb & fall away. ▲ that formation is a significant buy signal into Q2
+was 996.38 on 2026-12-06
+752.30 -  Descending channel top, the more aggressive upward pivot. Close this week above it & 992.50 within 3–5 wk
+527.88 -  Base of channel support, tested. Still an area to buy, can contain selling on a mthly or quarterly basis
+bias Tested channel support, 527.88 the base, & closed more decisively above the high of the low 720.69 last week. Channel dynamics favour a rally ↑ 992.50. A close this week > 752.30 brings it within 3–5 wk, by the end of Jan, where it can contain buying through Feb
+> 752.30 => 992.50 @2027-01-31  Close this week above the descending channel top & 992.50 within 3–5 wk, by the end of Jan

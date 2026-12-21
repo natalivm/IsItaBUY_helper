@@ -225,6 +225,128 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  the volume, on daily closes, & they carry no time. The entry call fired on the 8 Dec close,
  & price closed back under the entry on 10 Dec.)
 
+[TSLA, the block dated 2026-12-14, entered 13 Dec]
+(Wicked Stocks TSLA commentary for Mon 14 Dec 2026, from the transcript the user pasted, entered
+ as spoken. "Today" in it is Mon 14 Dec: his last Friday's high 352.94 is the 11 Dec high, 352.95
+ on Yahoo, & his new fibs run from that day's low 343.60. 0.382 & 0.618 of 343.60 to the 3 Dec
+ high 430.50 are 376.80 & 397.30, his 376.79 & 397.30. The transcript runs 417.83 together as
+ 41783 & 345.34 as 345-34, & says 5.8 & 38ths for 5/8 & 3/8. 348.23 & 433.16 are already listed
+ above, so they are not listed again.
+
+ It replaced the 11 Dec bias & nine calls, & three levels it read again: 344.84 as 345.34, 321.46
+ as 321.71 & 270.88 as 269.49, each now the was line of the new one. All 13 lines are archived
+ whole in docs/tsla_plan_retired_dec13.txt. 270.88's was line is dated 7 Dec, the Monday of the
+ weekly bar he read it on 11 Dec: a weekly line steps once a week, & at 1.39 a week it meets
+ 231.35 in late Jun, where he says the two converge. 345.34 is also a trigger, so it draws flat at
+ the call's price & its two readings are on hover. The two daily lines were read on a Fri & a
+ Mon, one bar apart & three days, & the script counts days, so their slope reads about half what a
+ bar a session would give.
+
+ 420.17, the former two-yr channel bottom, is not paired w/ 417.83. The 4 Dec panel rates 417.83
+ **** & this file reads it as a true horizontal on his chart, so 420.17 is entered flat beside it.
+ His call above 345.34 quotes 417.83–433.16 & says to call it 420 & change, so it targets 420.17.
+ The 269.49 call also needs the wk to settle < 346.78, which a daily close cannot test, so that is
+ in its note. 376.79 is a trigger as well as a target & draws as the trigger.
+
+ The same day, at the owner's word, four older levels went too, each within 1.33 of a line this
+ block gives for the same thing: 398.12 & 378.12, his 11 Dec fibs from 345.75, now 397.30 &
+ 376.79 from 343.60; 297.83, the Jul low as spoken on 11 Dec, now 297.38; & 231.16 of 4 Dec,
+ now 231.35. All 4 are archived whole in docs/tsla_levels_retired_dec13.txt. 420.17 stays
+ flat, as above, at the owner's word.)
+
+[TSLA, the block dated 2026-12-15, entered 15 Dec]
+(Wicked Stocks TSLA review of Tue 15 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Tue 15 Dec. It says Mon closed above Fri's high 352.94, which the
+ candles here, ending Fri 11 Dec, cannot show. The transcript runs prices together & drops
+ digits, 34584 as 345.84, 42017 as 420.17, 43558 as 435.58, 321 ninety six as 321.96, 48.23 &
+ 348-2358 as 348.23, 31.35 & 69.49 as 231.35 & 269.49, & says 5.8s for 5/8.
+
+ It replaced the 14 Dec block, archived whole in docs/tsla_plan_retired_dec15.txt at the owner's
+ word. Most of it is the 14 Dec map again. 345.34 & 321.71 are read 345.84 & 321.96, a session
+ on, & are their was lines. 435.58, the channel top "presently", is read as the 11 Dec 433.16 a
+ wkly bar later, so 433.16 is its was line. 433.16 stood listed in the 11 Dec block above too,
+ drawing flat beside it, until the owner retired it the same day, archived whole in
+ docs/tsla_levels_retired_dec15.txt. The two wkly lines date their older reading 8 Dec, a week before this
+ block's Tue, as 270.88 was dated 7 Dec under the 14 Dec block's Mon, so 269.49 keeps 1.39 a wk
+ & meets 231.35 on 26 Jun 2027. The two daily lines were read a day apart, so the script steps
+ their per-session move every calendar day & runs ahead of the chart across a wkend.
+
+ The 550s call is given two ways, a wkly settlement above 420.17 & closing back above the
+ 420.17–435.58 region. The owner chose 420.17. 352.94 is a level now, the intraday support he
+ names, & no call starts from it. 348.23 is listed above already, so the buy area 345.84–348.23
+ is in the notes. Selling on a test of 376.79 or in 420.17–435.58 is not a close, so it is in
+ the notes too. The call below 346.78 wants a Fri close, which a daily close cannot test, so
+ that is in its note. The 420s-430s, 550s, 260s & 230s are zones in words.)
+
+[TSLA, the block dated 2026-12-16, entered 16 Dec]
+(Wicked Stocks TSLA review of Wed 16 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Wed 16 Dec & "tomorrow" Thu 17 Dec. The transcript runs prices together
+ & drops digits, 42017 as 420.17, 34634 as 346.34, 4823 & 34823 as 348.23, 35713 as 357.13, 23135
+ as 231.35, 34678 as 346.78 & 76.79 as 376.79, & says 5.8 & 5 eighths for 5/8.
+
+ He says the 3–5 d target met on Tue was 367.79. Read as 376.79, which the context settles. The
+ 3–5 d target he gave on 15 Dec was 376.79, Tue's high on Yahoo, 379.02, traded through it, he
+ says 376.79 in full twice later, & he corrects the same slip himself, "above 367, sorry, 376.79".
+ 357.13, the 5/8 down "over only the last 3 d", checks to the cent, Tue's high 379.02 less 0.618
+ of the 35.42 from the 11 Dec low 343.60.
+
+ It replaced the 15 Dec block, archived whole in docs/tsla_plan_retired_dec16.txt at the owner's
+ word. 345.84, the speed line, is read 346.34 a session on & is its was line now, dated 15 Dec;
+ 345.34, the older reading, is in that archive. The daily line was read Tue & Wed, so the script
+ steps 0.50 every calendar day & runs ahead of the chart across a wkend. 435.58 & 269.49 are named
+ as they stood, so 433.16 & 270.88 stay their was lines, dated 9 Dec, a week before this block's
+ Wed, & 269.49 keeps 1.39 a wk & meets 231.35 on 27 Jun 2027. 352.94, 321.96 with 321.71 under
+ it, the 550s & the 230s are not given & went with the 15 Dec block. 420.17 is a level only now.
+
+ The 3–5 wk swing buys 346.34–348.23 back into the 420s, so it is a holding call above 346.34.
+ The retest after a close today < 357.13 is dated Thu 17 Dec. "Closing the week below 346.78 or
+ today below 346.34" both lead to 297.38 in 2–3 wk & 269.49 by the end of Feb at the latest, so
+ each close carries both. The close below 346.78 wants a Fri close, which a daily close cannot
+ test, so that is in its note. The 260s over the next few mo are a zone in words, 3–5 mo being
+ his long term. Shorting the 370s or the 420s is not a close, so it is in the bias. A settlement
+ above 397.30 for a retest of 420.17–435.58 names no time & carries no tag.
+
+ The same day the owner said to leave out a second TSLA video of 15 Dec, a next-day setup in round
+ numbers, resistance 378–379, long > 385, short < 362. Nothing of it was entered.)
+
+[TSLA, the panel's 16 minors retired 16 Dec]
+(At the owner's word, after TSLA's labels overlapped on the chart, the 16 one-star levels of the
+ 4 Dec panel went, the minors & the session & intra-day containments, 453.40 down to 354.02. All
+ 16 are archived whole in docs/tsla_panel_minors_retired_dec16.txt. The panel keeps 428.14 &
+ 417.83, the multi-week containments, & 350.13, the wkly containment. The same day rows of label
+ text began to be measured on the last 150 bars, the span the lines are drawn over, not 100.
+ Notes above that name the 16 are left as written.)
+
+[TSLA, the block dated 2026-12-17, entered 17 Dec]
+(Wicked Stocks TSLA review of Thu 17 Dec 2026, from the transcript the user pasted, entered as
+ spoken. "Today" in it is Thu 17 Dec & "tomorrow" Fri 18 Dec, the wk's close, which he corrects
+ himself, "close the week today below, sorry, that's tomorrow". The transcript runs prices
+ together, 42017 as 420.17, 4823 as 348.23, 7679 & "376-7938s" as 376.79, 34678 as 346.78 &
+ "230,1.35" as 231.35, & says 5.8 for 5/8, each read as on 16 Dec, the context settling it.
+
+ He says "we rallied yesterday, Tuesday" to 376.79. The run was Tue's, high 379.02 on Yahoo, &
+ Wed's high was 371.63, so Tue is meant. Wed's low 358.93 held 1.80 above the 16 Dec block's
+ 357.13, & it closed 363.56.
+
+ It replaced the 16 Dec block, archived whole in docs/tsla_plan_retired_dec17.txt at the owner's
+ word. 346.34, the daily speed line, is read 346.84 a session on, the 0.50 a day it was already
+ stepping, & is its was line now, dated 16 Dec; 345.84, the older reading, is in that archive.
+ 346.78 is the same speed line on the wkly chart this wk, given beside it, so both stand, 0.06
+ apart. 435.58 & 269.49 are named as they stood, so 433.16 & 270.88 stay their was lines, dated
+ 10 Dec, a week before this block's Thu, & 269.49 meets 231.35 on 28 Jun 2027. 357.13 is not
+ given & went with the 16 Dec block. 322.47 is new.
+
+ Holding above the mid to upper 340s keeps 420.17 in reach, so it is a holding call above the
+ daily speed line, 346.84, as the 16 Dec buy was above 346.34. "If settled above", after 420.17
+ to 435.58 where it could top out through Q1, is read as above 435.58, the top of that region, so
+ 435.58 is a trigger & draws flat at its price, its was line kept. 498.83 is listed from the
+ 4 Dec report & is not listed again. The end of next wk is Fri 25 Dec, Christmas, so Thu 24 Dec is
+ the last session for 397.30 & 322.47. A close this wk below 346.78 names only 269.49, by the end
+ of Feb. It wants a Fri close, which a daily close cannot test, so that is in its note. Selling
+ 376.79 as a 3–5 d swing down & selling the 420s & 430s name no close, so they are in the bias. A
+ close above 397.30 over the next wk or two for 420.17–435.58 names no time for the region & has
+ no tag. The 550s are a zone in words.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
@@ -363,3 +485,102 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  633.46 was retired on 12 Dec, & 382.61 & 514.29 stay, the restored call standing on them. The
  first box already holds 606.00 & 267.07, the high area of Oct 2025, a double top. The transcript runs 519.56 together as 51956 & 387.88 as 3878.)
 
+
+[MU, the video block dated 2026-12-13, entered 13 Dec]
+(MU from a trading video recorded over the weekend of 12 Dec, after Fri's close, from the
+ transcript & a screenshot of his daily chart the user pasted on 13 Dec, so it is dated that
+ day. It is not the Wicked Stocks series. Prices are entered as his chart prints them, the
+ spoken number in the note where it differs. It carries no bias line, like the 10 Dec video's
+ blocks, so the Market Leaders bias of 12 Dec stays the one read. His read of momentum. Daily
+ RSI pushing through 50, leaning bullish, accelerating > 60. MACD < 0 but pointing up. MU
+ reports Thu, & he won't hold options overnight into it.
+
+ Checked against Yahoo's daily candles. 776.73 is the 10 Dec high & 705 its low, to the cent,
+ & 3 Dec, the other rejection, topped at 774.80. 799.70 is the 12 Nov high & 782.69 the 13 Nov
+ open, to the cent. 13 Nov is his near-doji, 782.69 to 778.31 w/ a wick to 796.18, his 795 &
+ 796. 827.54 is 4 cents < the 11 Nov high 827.58, & 845.83 is 58 cents > the 3 Nov low 845.25.
+ 807.84, the order block's center, is no daily price. The daily gap there runs from the 12 Nov
+ high 799.70 to the 11 Nov close 811.30. 665 is near the 9 Dec low 664.01 & the 8 Dec close
+ 665.15. 856.80 is drawn on his chart & not spoken.
+
+ His fib retraces the Oct–Nov fall, measured up from its low. 0 at 547.93, 1 at 1016.63, so
+ 0.236 658.54, 0.382 726.97, 0.5 782.28, 0.618 837.59 & 0.786 916.33, as printed. On Yahoo the
+ low is 548.13, 25 Nov, & the 1 is the 9 Oct low 1017.00, the top of the 12 Oct gap down, not
+ the swing high, 1108.72 on 25 Sep. His spoken 727.17 is the same 0.382 from 548.13, 20 cents
+ up. 782.69, which he calls a fib, is the 13 Nov open, 0.41 > his printed 0.5.
+
+ This script's own ladder runs the other way, from the 25 Nov low 548.13 up to the 10 Dec high
+ 776.73, measured down from the high. 722.78, 689.40 & 662.43. Its 0 is his trigger, its 0.236
+ lands between 720.69 & 726.97 & its 0.5 2.57 < 665, so neither draws a line of its
+ own. It draws no ladder of a fall.
+
+ 726.97 sat 0.11 < 727.08, the 4 Dec close in the first box, & 782.69 3.57 < 786.26. At the
+ owner's word both older lines were retired the same day, archived whole in
+ docs/mu_levels_retired_dec13.txt.)
+
+
+[META, MU, AMZN & TSLA, four levels retired 13 Dec]
+(At the owner's word, after a check of the stocks that had bounced off their late Nov lows for
+ the same fault as MU's 727.08 & 786.26, four more older levels went, each within 3.70 of a newer
+ line for the same thing, so the chart drew two where the reports mean one.
+
+ META 640.70 of 6 Dec, first box, "▲ this week & 679.60 is likely next week". Mon 7 Dec closed
+ 650.60 & 679.60 was reached Fri 11 Dec, high 687.93. The 10 Dec video's 640 is 0.70 under it.
+ MU 725 of 6 Dec, first box, the channel top from memory, 725 & change. The video's 726.97 is
+ 1.97 over it. AMZN 239.5, the 10 Dec video's triangle bottom, second box, 0.05 over 239.45,
+ the 12 Dec channel bottom. The video's call < 246.8 for 239.5 stays, so its target still draws.
+ TSLA 352, the 10 Dec video's breakdown line, second box, 0.94 under the 14 Dec trigger 352.94,
+ Fri 11 Dec's high as spoken. It was the only line of its block, so the block's TSLA header went w/ it.
+
+ All 4 are archived whole in docs/levels_retired_dec13.txt. Notes above that name them are left
+ as written, being what the reports said when they were entered.)
+
+
+[AVGO, the update dated 2026-12-14, entered 14 Dec]
+(AVGO update the user sent Mon 14 Dec 2026, entered as given after the Market Leaders block of
+ 12 Dec, which stays. A zone goes in by both ends, every level carries a dash, meaning unrated, &
+ a zone target is kept in words in the order written. Its bias is the last AVGO bias, so it is
+ the one read. The swing long bought 14 Dec to hold a few days works only on a daily close > 353
+ & names no target, so it is a level & part of the bias, not a call. "Tomorrow" is Tue 15 Dec.
+
+ Checked against Yahoo's daily candles to Fri 11 Dec, which traded 329.50–353.22 & closed 350.80.
+ 353 is 0.22 < Fri's high 353.22, the top of the leg from the 25 Nov low 278.00. 370 is just >
+ the Nov double top, 369.82 on 12 Nov, & the major fib 0.618 at 368.29. 375–376 holds the 6 & 7
+ Oct closes 375.81 & 376.51, & 380 is < the 6 Oct high 380.84. 346–343 holds the 3 & 10 Dec
+ highs 345.67 & 345.70, & 337–334 the 3 Dec low 337.81 & the 2 Dec low 334.93, w/ the major
+ 0.786 at 333.84. 329–332 holds Fri's low 329.50. The fib layer's 353.22, 368.29, 392.48 &
+ 333.84 fold onto 353, 370, 392 & 334, so none draws a line of its own.
+
+ Nine of the prices are the 11 Dec plan's again, 402, 399, 392, 388, 385, 380, 376, 372 & 370,
+ given anew. 353 sat 0.58 < the 12 Dec block's 353.58, & 388–392 & 407–414 held its 390.43 &
+ 407.55. At the owner's word the whole 12 Dec block went the same day, archived whole in
+ docs/avgo_weekly_retired_dec14.txt, so this is AVGO's only block. Notes above that name its
+ prices are left as written.)
+
+
+[MU, the trading plan dated 2026-12-14, entered 14 Dec]
+(MU trading plan the user sent Mon 14 Dec 2026, entered as given after the video block of 13 Dec.
+ A zone goes in by both ends, every level carries a dash, meaning unrated, & a zone target is kept
+ in words in the order written. Its bias is the last MU bias, so it is the one read. The calls key
+ off the ideal entry, 772, w/ the aggressive 770 in its note. The bears take control < 751–750, so
+ the put call keys off 750, its bottom & the top of the 750–749 entry. No ✕ price is given.
+
+ Checked against Yahoo's daily candles to Fri 11 Dec, which traded 719.56–764.42 & closed 756.75,
+ between 750 & 772 & inside 758–745. 776–778 holds the 10 Dec high 776.73, 751–750 sits on the
+ 13 Nov low 750.25, 743 & 738 are the 4 Dec & 1 Dec highs 743.43 & 738.30, & 721–719 holds Fri's
+ low 719.56 & the 23 Nov high 720.69.
+
+ Beside older MU lines. 776–778 held the video's 776.73 & 798–800 its 799.70. 784 was 1.31 > its
+ 782.69, 810–811 2.16 > its 807.84 & 822–827 0.54 < its 827.54. At the owner's word the whole
+ video block of 13 Dec went the same day, archived whole in docs/mu_video_retired_dec14.txt. Its
+ notes above are left as written. 751 sat 1.30 < the 12 Dec 752.30, & 721–719 holds the 6 Dec
+ 720.69. At the owner's word the whole 12 Dec block went too, archived whole in
+ docs/mu_weekly_retired_dec14.txt, so this is MU's only dated block. Notes above that name its
+ prices are left as written.)
+
+[MU, the trading plan of 14 Dec retired 16 Dec]
+(At the owner's word, after too many levels on MU, the whole plan above went, its date line,
+ bias, 28 levels & 12 calls, archived whole in docs/mu_plan_retired_dec16.txt. It played out on
+ its day. Mon 14 Dec traded 765.26 to 806.34, through the 772 entry & every call target up to
+ 798–800, then fell through 751–750 to 738.27 & closed 739.65. MU keeps the 5 levels of the 6 Dec
+ wkly in the first box & has no calls or bias. The note above is left as written.)
