@@ -24,6 +24,7 @@ def g(u,t=5):
             if i==t-1: raise
             time.sleep(2*(i+1))
 CORE={'SPY','TSLA','NVDA','QQQ'}
+PINE='pine/scalp-levels.pine'
 _b={}
 def bars(t):
     if t not in _b:
@@ -60,23 +61,43 @@ SRC=[('docs/msg_dec01.txt',date(2026,12,1)),('docs/msg_dec02.txt',date(2026,12,2
      ('docs/levels_dec09_pre_aplus_archive.txt',date(2026,12,8)),
      ('docs/levels_dec10_pre_aplus_archive.txt',date(2026,12,9)),
      ('docs/levels_dec11_pre_aplus_archive.txt',date(2026,12,10)),
-     ('docs/levels_dec14_pre_aplus_archive.txt',date(2026,12,11))]
+     ('docs/levels_dec14_pre_aplus_archive.txt',date(2026,12,11)),
+     ('docs/levels_dec15_pre_aplus_archive.txt',date(2026,12,14)),
+     ('docs/levels_dec16_pre_aplus_archive.txt',date(2026,12,15)),
+     ('docs/levels_dec18_pre_aplus_archive.txt',date(2026,12,16)),
+     ('docs/levels_dec21_pre_aplus_archive.txt',date(2026,12,18)),
+     (PINE,date(2026,12,21))]
+# Each archive holds the block it REPLACED, so levels_decNN carries the previous session's
+# ladders, and the newest block lives in the Pine itself rather than in any archive. Reading
+# it from pine/scalp-levels.pine is what keeps today's date in the corpus without waiting
+# for tomorrow's archive. The 14 Dec row used to be a hardcoded dict here because its archive
+# did not exist yet; levels_dec15 carries it now, so the hardcode is gone.
+def text_of(f):
+    raw=open(f,encoding='utf-8').read()
+    if not f.endswith('.pine'): return raw
+    ln=[l for l in raw.split('\n') if l.startswith('levelsText')][0]
+    a=ln.index('input.text_area("')+len('input.text_area("'); b=ln.index('", "Pasted levels"')
+    s=ln[a:b]; out=[];i=0
+    # Hand-rolled, because s.encode().decode('unicode_escape') reads the UTF-8 emoji in the
+    # A+ block as latin-1 and turns every one of them into mojibake.
+    while i<len(s):
+        if s[i]=='\\' and i+1<len(s):
+            out.append({'n':'\n','t':'\t','\\':'\\','"':'"',"'":"'"}.get(s[i+1],'\\'+s[i+1])); i+=2
+        else: out.append(s[i]); i+=1
+    return ''.join(out)
 for f,d in SRC:
-    t=open(f).read()
-    segs=[]
-    for m in re.finditer(r'A\+ Scalp Setups', t): segs.append(t[m.start():m.start()+4000])
-    if not segs: segs=[t]
+    t=text_of(f)
+    segs=[t[m.start():m.start()+4000] for m in re.finditer(r'A\+ Scalp Setups', t)] or [t]
     merged={}
     for seg in segs:
         for k,v in aplus(seg).items(): merged.setdefault(k,{}).update(v)
+    got=0
     for tk,v in merged.items():
         if tk not in CORE: continue
         a=atr14(tk,d)
-        for s in ('up','dn'):
-            if s in v: rows.append((d,tk,v[s]/a))
-T14={'SPY':1.99,'TSLA':3.14,'NVDA':1.69,'QQQ':2.73}
-for tk,u in T14.items():
-    a=atr14(tk,date(2026,12,14)); rows.append((date(2026,12,14),tk,u/a)); rows.append((date(2026,12,14),tk,u/a))
+        for s_ in ('up','dn'):
+            if s_ in v: rows.append((d,tk,v[s_]/a)); got+=1
+    print("  %-48s %s  n=%d"%(f.rsplit('/',1)[1],d,got))
 v=[r[2] for r in rows]
 print("ALL core A+ readings n=%d  median %.4f  range %.4f-%.4f"%(len(v),st.median(v),min(v),max(v)))
 print("\nby date:")

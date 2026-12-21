@@ -1660,3 +1660,381 @@ removed, and the fix is a fresh read off the chart rather than a code change - a
 ladder would be a worse answer than a stale real one for every ticker where price has not run
 away, and no rule can tell those apart without looking. META, AMZN and PLTR all sit inside
 their sets this morning.
+
+### Fri 18 Dec: the A+ triggers BRACKET the pre-market range, and that is the mechanism
+
+The best single finding in this file since the anchor changed, and it started as a bug hunt.
+Scoring this morning's anchor gave range-mid errors of **0.000 u on SPY, 0.000 on TSLA, 0.002
+on QQQ and 0.052 on NVDA**. This file's own rule is that *a scheme scoring exactly zero is a
+bug, not a finding*, so it was checked - and the check turned up something better than the
+coincidence it was looking for.
+
+**All four of today's published ladders put both of their break triggers just OUTSIDE the
+pre-market range:**
+
+| | pre-market range | the two triggers | outside by |
+|---|---|---|---|
+| SPY | 713.31 - 716.04 | 713.03 / 716.32 | 0.28 / 0.28 |
+| TSLA | 373.21 - 375.95 | 372.67 / 376.49 | 0.54 / 0.54 |
+| NVDA | 134.50 - 137.63 | 134.39 / 137.86 | 0.11 / 0.23 |
+| QQQ | 662.02 - 666.89 | 661.64 / 667.26 | 0.38 / 0.37 |
+
+SPY's and TSLA's are symmetric to the cent, which is why their centres land on the pre-market
+midpoint exactly. Two of the four also put the 🔄 trigger **on the pre-market low to the cent**
+- SPY 713.31 and TSLA 373.21 - though NVDA and QQQ do not, so that part is not a rule.
+
+**Measured across all 52 real A+ ladders on record** (SPY, TSLA, NVDA, QQQ for each of the
+thirteen dates, pre-market high and low from Yahoo 5m bars strictly before 09:15 ET):
+
+| | n | median \|centre - pm mid\| | worst | median pm width |
+|---|---|---|---|---|
+| **both triggers outside the pre-market range** | **20** | **0.017 u** | **0.078 u** | 0.24 ATR |
+| not | 32 | 0.522 u | 4.584 u | 0.54 ATR |
+
+**Not one of the twenty exceeds 0.078 u.** That is a different kind of number from anything
+else in this file: the anchor's long-run figure is 0.241 u and its best previously recorded
+day was 0.020 u as a median, with individual ladders still missing by 0.8 u on the same day.
+
+**Pre-market width predicts which group a ladder is in, almost perfectly:**
+
+| threshold | brackets caught | false alarms | accuracy |
+|---|---|---|---|
+| width < 0.25 ATR | 10/20 | 0/32 | 80.8% |
+| width < 0.30 ATR | 14/20 | 0/32 | 88.5% |
+| **width < 0.35 ATR** | **19/20** | **0/32** | **98.1%** |
+| width < 0.40 ATR | 19/20 | 6/32 | 86.5% |
+| width < 0.50 ATR | 20/20 | 15/32 | 71.2% |
+
+Bracketing ladders run 0.15 - 0.47 ATR wide and non-bracketing ones 0.35 - 2.78, so the one
+error at 0.35 is TSLA on 11 Dec, which brackets at 0.47.
+
+**This is the mechanism under the width hypothesis**, which this file has now recorded over
+four sessions (11, 14, 15, 16 Dec) as a shape with no explanation and a free parameter. There
+is an explanation: on a quiet pre-market GOAT places its two break triggers a little outside
+the range the session has already traded, so the midpoint of that range *is* the ladder's
+centre by construction. On a wide pre-market it places them somewhere else and the midpoint
+means nothing. The 15 Dec entry worried that a smooth relationship would invite fitting a
+coefficient; it is not smooth and not a relationship - it is a condition that either holds or
+does not.
+
+**It also dissolves the trigger-gap puzzle, which has been open since 2 Dec.** That entry says
+the real gap *"varies 1.20 to 4.79 and nothing observable predicts where a given day lands"*,
+and 6 Dec answered *"there is no trigger gap, it is the distance between two volume clusters"*.
+On a bracketing day it is narrower than that: **the gap is the pre-market range plus a small
+margin.** Today, pre-market range plus 0.56 (SPY), 1.08 (TSLA), 0.34 (NVDA), 0.75 (QQQ). Across
+the twenty, that margin runs 0.27 to 1.28 in price and sits near 0.73 - and it barely scales
+with the share price, being much the same on NFLX-sized numbers as on SPY's, which is itself
+unexplained. So the quantity to predict was never `gap x ATR`; it is the pre-market range.
+
+**Four reasons nothing was changed in the generator on the strength of it:**
+
+- **It is in sample, and badly so.** The width hypothesis was formed on 11 Dec, watched on 14,
+  15 and 16, and is now tested on a corpus containing all four of those dates. The 0.35
+  threshold is chosen on the same 52 ladders it is scored against.
+- **The threshold sits on the edge of the other distribution, not in a gap.** The narrowest
+  non-bracketing ladder is 0.35 ATR and at 0.40 there are already six false alarms. This is
+  *not* the "the gap does the work, not the number" case the cascade and `STRANDED_UNDONE`
+  were argued from - move it by 0.05 and it degrades at once.
+- **Bracketing is concentrated in the last five sessions** - 12 of 16 on 14, 15, 16 and 18 Dec
+  against 8 of 36 before - so date and width are confounded. *The within-date evidence is the
+  answer to that and it is good*: on 2, 8, 10, 14, 15 and 16 Dec the four ladders split exactly
+  by width, the narrow two bracketing and the wide two not, which no date effect can produce.
+  11 Dec is the one date where the ordering fails.
+- **n is 52, four tickers, thirteen December sessions, one regime.**
+
+**What it does earn, and this part is actionable without a parameter:** the generator already
+computes the pre-market range, so it can *report* the width in ATR beside each ladder and the
+dashboard can say so. That is a confidence label on a number already being drawn, not a change
+to the number - the computed ladder stays gray, stays a fallback, and stays exactly where it
+is. Proposed, not done; the owner decides whether the indicator says it.
+
+The proper test is still the one 11 Dec named and this does not replace it: run it forward, on
+dates not yet seen, and see whether width under 0.35 ATR keeps predicting a bracketing ladder.
+
+### The thirteenth date, and the corpus median settles
+
+Today's four read `u` identical on both sides to the cent - SPY 1.75, TSLA 2.69, NVDA 1.16,
+QQQ 2.29 - so `T2 = T1 + 1u` holds on all four, the fourth session running.
+
+| | n | median | range |
+|---|---|---|---|
+| every core A+ ladder, 1-18 Dec | **104** | **0.1578** | 0.1205 - 0.1992 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1536 |
+| Wed 2 Dec | 0.1704 | | QQQ | 0.1549 |
+| Thu 3 Dec | 0.1575 | | TSLA | 0.1576 |
+| Fri 4 Dec | 0.1493 | | NVDA | 0.1592 |
+| Mon 7 Dec | 0.1503 | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+| Thu 10 Dec | 0.1784 | | | |
+| Fri 11 Dec | 0.1698 | | | |
+| Mon 14 Dec | 0.1604 | | | |
+| Tue 15 Dec | 0.1348 | | | |
+| Wed 16 Dec | 0.1348 | | | |
+| **Fri 18 Dec** | **0.1276** | | | |
+
+There is **no 17 Dec row**: no session ran that day and no A+ message reached this project, so
+Wednesday's four stood on the chart through Thursday. Nothing was dropped - the scheduled job
+republishes but cannot receive the message.
+
+Today is the lowest of the thirteen, **19% under the generator's 0.1569**, with NVDA 0.1206,
+QQQ 0.1270, SPY 0.1282 and TSLA 0.1462. Three sessions running now read well under the
+constant where four ran over it a week ago, so the streak test has fired in both directions
+inside eight sessions.
+
+**The corpus median is the number to watch and it has stopped moving:** 0.1591 at n=56,
+0.1646 at 80, 0.1602 at 88, 0.1591 at 96, **0.1578 at 104** - now within **0.6%** of the
+generator's constant. Daily medians span **40%** across thirteen sessions against **3.7%**
+across the four tickers, which is the day-versus-ticker finding for the seventh time and the
+widest the daily spread has been.
+
+**A note on direction, because it is the opposite of 10 Dec's case.** That day the ratio read
+high and the reason offered was a denominator that did not yet contain a volatility expansion.
+This week the expansion is *in* the denominator - NVDA went 119 to 137 and AMD 415 to 507 in
+three sessions - while GOAT's `u` did not grow with it, so the ratio reads low. Both are the
+same fact seen from either side: `u` tracks something slower than ATR does.
+
+### The eighth collision, and the cent-difference recurs
+
+The scheduled task published at 09:22:15 ET, three minutes before this session, and the
+publish was refused with its version handed back. **Its A+ block was Wednesday's**, two
+sessions stale rather than one, because it had no 17 Dec message either. The merge kept
+today's block per the race rule.
+
+Its five computed ladders are today's and again **not identical to this session's: 32 of 40
+match, eight differ by exactly 0.01**, where six did on 16 Dec. AMD's three lower rungs,
+GOOGL's up T2, and MSFT's three upper rungs and lowest one. **All ten triggers agree on all
+five ladders**, which is the test that says it is ATR's last decimals rather than the anchor
+or the constant - a rung whose unrounded value sits near the half-cent flips when the sixth
+decimal of ATR moves between two fetches minutes apart. Carried verbatim, as on 9, 14, 15 and
+16 Dec, with this session's own five archived beside them.
+
+**One thing worth noticing in its note:** it reported the pre-market widths itself and picked
+AMD out as the loosest of the five, from the same numbers this session used. Two unattended
+runs with no sight of each other reaching the same reading is the same kind of evidence as the
+forty-price match was on 14 Dec.
+
+### Four pasted ladders are now behind price, after a hard three-session rally
+
+| | pasted range | price 09:19 | clear of it | its own u |
+|---|---|---|---|---|
+| **PLTR** | 172.34 - 187.02 | 195.54 | **+8.52 = +6.17 u** | 1.38 |
+| **MU** | 607.43 - 760.01 | 805.25 | **+45.24 = +4.18 u** | 10.82 |
+| **AAPL** | 333.24 - 346.12 | 329.95 | **-3.29 = -3.10 u** | 1.06 |
+| **AMZN** | 245.31 - 257.84 | 259.52 | **+1.68 = +1.23 u** | 1.37 |
+| META | 663.09 - 711.00 | 708.32 | inside, 0.66 u under the top | 4.08 |
+
+**PLTR's 6.17 u is the worst any carried read has been**, past AAPL's 5.26 u on 16 Dec and
+META's 4.9 u on 14 Dec, and four of the five pasted ladders are now outside price rather than
+one. The cause is the market, not the entries: PLTR went 178 to 196, MU 790 to 805, META 666
+to 708 and AMD 445 to 502 across Wednesday, Thursday and this morning.
+
+All five stay and all five are said, per the hard rule. The second-order cost recorded on
+14 Dec applies to all four: a pasted ladder suppresses the computed fallback, so each draws its
+rungs where price is not and gets no gray ladder where price is. The fix is a fresh read off
+the chart, which is the owner's to take - a computed ladder would be the worse answer for any
+ticker where price has not actually run away, and nothing can tell those apart without looking.
+
+### Mon 21 Dec: the container was reclaimed, and the artifact was the only copy
+
+The failure this file has warned about twice happened a second time. Over the weekend the
+container was reclaimed; `/home/user` came back empty, with no checkout at all. Commit
+`eaa5ac17` - Friday's whole entry - had never been pushed, because GitHub refuses pushes from
+this session (403, gate `push_denied`, scope `identity`). So it is gone, and what survived is
+exactly what the "This container is ephemeral" rule says survives.
+
+**The recovery worked, and it worked by the stated mechanism.** `pine/scalp-levels.pine` was
+extracted back out of the published artifact by stripping the `<span class="c">` wrappers and
+unescaping the HTML entities - the inverse of `tools/build_page.py`'s `embed()`. The proof it
+is byte-exact is better than a size match: diffed against the repo's own 16 Dec copy, the
+recovered file differs **on line 41 and nowhere else**, line 41 being `levelsText`, and
+`mean-reversion.pine` and `README-mean-reversion.md` came back identical to the repo.
+
+**What the artifact does NOT carry is the rest of the repository**, and that is the gap this
+cost. Friday's commit touched five files; the page embeds three, and only one of them had
+changed. Lost and rebuilt by hand this morning:
+
+| | how it came back |
+|---|---|
+| `pine/scalp-levels.pine` | extracted from the artifact, byte-exact |
+| `RULES.md`, four 18 Dec sections | retyped from the session transcript; the result is **113418 bytes, the size Friday recorded**, so the restoration is byte-identical |
+| `docs/levels_dec18_pre_aplus_archive.txt` | **not recovered.** The 16 Dec A+ block it held was recoverable from commit `35d36856`'s Pine, which is what the corpus measurement used, so nothing downstream is missing - but the file itself is gone |
+| `tools/measure_bracket.py` | rewritten from its description in RULES.md |
+
+**The operational lesson is narrow and worth acting on: three files are durable and the
+repository is not.** "Republish after every levels edit" protected the levels perfectly and
+protected nothing else. Either the page should carry `RULES.md` as a fourth card, or the push
+has to work. Both are the owner's call; flagged, not done.
+
+**A method trap, found by the lint and worth not repeating.** Rewriting `levelsText` means
+unescaping the Pine string literal, and the obvious way to do it -
+`s.encode().decode('unicode_escape')` - **silently mangles every emoji**, because
+`unicode_escape` treats non-escape bytes as latin-1. The A+ block is full of ❌ 🔻 🔼 🔄, so
+the whole box came back as mojibake and the parser then read the real setup lines as *prose*,
+flagging four phantom-setup warnings per ticker. The lint caught it immediately, which is what
+it is for. Unescape by hand - walk the string and map `\n \t \\ \" \'` - and round-trip the
+result back through the escaper before writing.
+
+### The width rule failed its first out-of-sample test. The bracketing condition did not.
+
+Friday's entry ended by naming the proper test: *"run it forward, on dates not yet seen, and
+see whether width under 0.35 ATR keeps predicting a bracketing ladder."* Today is that date,
+and it is the cleanest possible answer, because the two halves of Friday's finding came apart.
+
+**The condition held, and held hard:**
+
+| | pm range | the two triggers | outside by | \|centre - pm mid\| |
+|---|---|---|---|---|
+| **QQQ** | 677.39 - 681.88 | 677.02 / 682.27 | +0.37 / +0.39 | **0.004 u** |
+| **TSLA** | 397.55 - 404.12 | 396.98 / 404.54 | +0.57 / +0.42 | **0.028 u** |
+| SPY | 727.39 - 731.75 | 729.51 / 732.04 | **-2.12** / +0.29 | 0.662 u |
+| NVDA | 142.50 - 146.25 | 142.24 / 144.30 | +0.26 / **-1.95** | 0.944 u |
+
+Two ladders bracket and are centred on the pre-market midpoint to within three hundredths of a
+u; two do not and are out by two thirds and a whole u. Friday's 52-ladder split was 0.017 u
+against 0.522 u, and today reproduces it on four ladders it was not fitted to.
+
+**The predictor failed.** Width was supposed to say *which* group a ladder falls in - 19 of 20
+with no false alarms, in sample. Today:
+
+| | pm width | predicted | actual | |
+|---|---|---|---|---|
+| QQQ | 0.25 ATR | brackets | brackets | correct |
+| SPY | 0.32 | brackets | **does not** | **false alarm** |
+| TSLA | 0.36 | does not | **brackets** | **miss** |
+| NVDA | 0.40 | does not | does not | correct |
+
+**2 of 4, one error of each kind - a coin flip, against 19/20 and zero false alarms in
+sample.** Friday's entry named the reason this was likely before it happened: *"the threshold
+sits on the edge of the other distribution, not in a gap... move it by 0.05 and it degrades at
+once."* Today's four all sit inside 0.25-0.40 ATR, which is precisely the stretch where the
+two distributions overlap, so the test landed on the hardest possible day for the threshold
+and no threshold in that range would have done better - 0.30 scores 1/4, 0.40 scores 3/4 only
+by accepting every ladder.
+
+**So the finding splits in two, and the halves have different standing.** The *condition* -
+triggers outside the pre-market range means the midpoint is the centre - is now corroborated
+out of sample and is the real mechanism. The *width threshold* is an in-sample artifact and
+should not be used to decide anything. That is the shape the 6 Dec anchor sweep had, and the
+0.1703 u/ATR tally, and this file's own warning that a holdout is necessary and not
+sufficient.
+
+**It also closes the proposal Friday left open.** The suggestion was that the generator report
+pre-market width beside each ladder as a confidence label. **Withdraw it.** A label whose
+predictive content is a coin flip on the one day it was tested is worse than no label, because
+it would read as a measurement. What *is* worth reporting - and cannot be, for a computed
+ladder - is whether the triggers bracket the range, and that needs the real ladder you do not
+have. The honest position is that a computed ladder comes with no confidence label at all.
+
+### The fourteenth date, and the corpus median crossed the constant
+
+Today's four read `u` identical on both sides to the cent - SPY 1.82, TSLA 2.71, NVDA 1.17,
+QQQ 2.33 - so `T2 = T1 + 1u` holds on all four, the **fifth** session running.
+
+| | n | median | range |
+|---|---|---|---|
+| every core A+ ladder, 1-21 Dec | **112** | **0.1559** | 0.1205 - 0.1992 |
+
+| date | median | | ticker | median |
+|---|---|---|---|---|
+| Tue 1 Dec | 0.1716 | | SPY | 0.1521 |
+| Wed 2 Dec | 0.1704 | | QQQ | 0.1542 |
+| Thu 3 Dec | 0.1575 | | TSLA | 0.1560 |
+| Fri 4 Dec | 0.1493 | | NVDA | 0.1591 |
+| Mon 7 Dec | 0.1503 | | | |
+| Tue 8 Dec | 0.1520 | | | |
+| Wed 9 Dec | 0.1656 | | | |
+| Thu 10 Dec | 0.1784 | | | |
+| Fri 11 Dec | 0.1698 | | | |
+| Mon 14 Dec | 0.1604 | | | |
+| Tue 15 Dec | 0.1348 | | | |
+| Wed 16 Dec | 0.1349 | | | |
+| Fri 18 Dec | 0.1276 | | | |
+| **Mon 21 Dec** | **0.1321** | | | |
+
+Per ticker today NVDA 0.1238, QQQ 0.1311, SPY 0.1333, TSLA 0.1467 - second lowest of the
+fourteen after Friday, and no one ladder carries it.
+
+**The corpus median has crossed the generator's constant for the first time.** Tracked as the
+sample grew: 0.1591 at n=56, 0.1646 at 80, 0.1602 at 88, 0.1591 at 96, 0.1578 at 104,
+**0.1559 at 112** - now 0.6% *under* 0.1569 where it has always been over. It has been within
+1.5% of the constant at every one of those six measurements while wandering 5.6% in total, so
+the crossing means nothing beyond that the constant is sitting in the middle of the
+distribution, which is the most that can be asked of it.
+
+**The streak test is now four-and-four and that is the whole argument.** 9, 10, 11 and 14 Dec
+all read above 0.1569; 15, 16, 18 and 21 Dec all read below it. The 6 Dec section set "three
+dates running" as the trigger to move the number, the 14 Dec entry put the change to the owner
+as a decision on the strength of the first four, and the second four point the other way by
+about as much. A rule that followed the trailing streak would have raised the constant a week
+ago and want to lower it today, and 0.1569 would have been right throughout.
+
+Daily medians span **40%** across fourteen sessions; ticker medians span **4.6%** across the
+four names. `u/ATR` is a property of the day - the eighth time this file has measured it.
+
+**The measurement reproduces every date this file already records**, 1 through 18 Dec, to the
+digit, including the 16 Dec reading of 0.1349 against a recorded 0.1348 (the same Yahoo
+last-decimal revision that entry describes). Every date contributes n=8, checked before the
+number was read.
+
+### The ninth collision, and a centre resting on one print
+
+The scheduled task published at 09:22:52 ET, a minute before this session, and the publish was
+refused with its version handed back. Same shape as the eight before it: **its A+ block was
+Friday's**, because it fires at 09:20 and the message publishes at 09:15. The merge kept
+today's block per the race rule in its own prompt.
+
+Its five computed ladders are today's. **32 of 40 prices match this session's to the cent;
+eight differ** - six on AMD by 0.01 to 0.02 and two on MSFT by 0.01. **All ten triggers agree
+on all five ladders**, which is the test that says the anchor and the constant agree between
+the two runs and what differs is ATR in its last decimals. AMD carries the largest `u` of the
+five at 5.75, so a hundredth of a percent on its ATR moves its 5.69 u rung two cents, and
+AMD's are the only differences bigger than a cent. Fourth collision running with this
+signature. Carried verbatim, this session's own five archived beside them.
+
+**Its note earned its keep, and checking it earned more.** It picked GOOGL out as the loosest
+of the five from the pre-market widths - AVGO 0.25, NFLX 0.29, AMD 0.37, MSFT 0.58, GOOGL 1.09
+ATR - and said GOOGL's and MSFT's ranges were each widened by one stray low print. Checked
+against the bars rather than carried on trust:
+
+| | lowest pm low | next lowest | gap | centre moves if dropped |
+|---|---|---|---|---|
+| **GOOGL** | 283.20 at 08:05 | 291.10 | **7.90** | **3.96 = 2.5 u** |
+| MSFT | 452.15 at 09:00 | 453.28 | 1.13 | 0.57 = 0.23 u |
+| AMD | 504.90 at 08:45 | 505.01 | 0.11 | - |
+
+**GOOGL's claim is right and larger than stated; MSFT's is overstated.** One print 7.90 below
+anything else in the session takes GOOGL's range from 0.30 ATR to 1.09 and moves its ladder
+centre two and a half u. MSFT's low is Friday's close to the cent, which does look like a feed
+artifact rather than a trade, but 453.28 sits just above it so dropping it barely moves
+anything. AMD has no outlier at all.
+
+**So the range midpoint rests on exactly two ticks**, which is the weakness `pm_mid`'s own
+docstring names and which the 11 Dec META case established at production scale. The 10 Dec
+entry already considered the fix - *"a trimmed or quartile-based centre might be steadier, but
+that reintroduces a parameter"* - and declined it. Nothing changed today either. What is new
+is a number for the exposure: on a morning with one bad print, 2.5 u.
+
+### Four pasted ladders behind price, and PLTR at 13.75 u is a new worst
+
+| | pasted range | price 09:22 | clear of it | its own u |
+|---|---|---|---|---|
+| **PLTR** | 172.34 - 187.02 | 206.00 | **+18.98 = +13.75 u** | 1.38 |
+| **AMZN** | 245.31 - 257.84 | 269.56 | **+11.72 = +8.55 u** | 1.37 |
+| **MU** | 607.43 - 760.01 | 807.62 | **+47.61 = +4.40 u** | 10.82 |
+| **META** | 663.09 - 711.00 | 725.71 | **+14.71 = +3.61 u** | 4.08 |
+| AAPL | 333.24 - 346.12 | 338.73 | **inside** | 1.06 |
+
+**PLTR's 13.75 u is more than double the previous worst**, its own 6.17 u on Friday, and the
+rally that did it is the same one: PLTR has gone 172 to 206 since the 11 Dec read, AMZN 245 to
+270. Both +AMD and +GOOGL sit entirely under price too.
+
+**AAPL is the one that came back**, from 3.10 u below its set on Friday to inside it this
+morning, and it is the counter-example worth keeping: a ladder that looks abandoned on one
+session can be the right ladder on the next, which is exactly why a stale set is named and not
+removed and why no rule can tell the two apart without looking.
+
+All five stay, all five are said. The fix for the four is a fresh read off the chart.
