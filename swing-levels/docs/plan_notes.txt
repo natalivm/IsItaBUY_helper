@@ -347,6 +347,51 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  close above 397.30 over the next wk or two for 420.17–435.58 names no time for the region & has
  no tag. The 550s are a zone in words.)
 
+[TSLA, the 17 Dec block retired 21 Dec]
+(At the owner's word, "yes replace it, slope them from the candles", the 17 Dec block went whole to
+ docs/tsla_plan_retired_dec21.txt w/ where each call stood. Notes above that name its prices are
+ left as written.)
+
+[TSLA, the block dated 2026-12-21, entered 21 Dec]
+(Wicked Stocks TSLA commentary of Mon 21 Dec 2026, from the transcript the user pasted. "Today" in
+ it is Mon 21 Dec. The prices are his. The notes are not. At the owner's word, "don't copy it word
+ by word make sure it's tradeble and visible and makes sense", each note is a short trading
+ instruction in Claude's words, 26 characters or fewer so it shows on the chart, & the bias is the
+ plan in a few lines.
+
+ The transcript runs prices together. "370, 320" & "3730. 20" are 373.20, the steeply rising
+ channel bottom he puts just below 376.79. "4 4222251" is 422.51. "349 and a quarter" is 349.25.
+ 5.8 & 3.8 are 5/8 & 3/8. 231.55 is the longer-term support given as 231.35 from 14 to 17 Dec,
+ read again, so 231.35 is its was line.
+
+ The steep daily channel, 373.20 & 399.46, is given for today only, so its slope is NOT his. At the
+ owner's word it is worked out from Yahoo's candles. The bottom runs through the 11 Dec low 343.60
+ & 373.20, 29.60 over six sessions, 4.93 a session, & the top is parallel through 399.46. Every
+ candle of 11 to 18 Dec sits inside, the 16 Dec low 0.53 over the bottom & the 15 & 18 Dec highs
+ 0.71 under the top. The was lines are the two lines' values on Mon 14 Dec, 348.53 & 374.79. The
+ script counts calendar days, so the lines step 24.67 a wk, exact each Mon, & run 1.41 a session
+ under the channel midweek, 4.23 by Thu 24 Dec, 383.77 & 410.03 against 388.00 & 414.26. A script
+ that counted sessions would track it every day. Not changed.
+
+ His day trade signals, a settlement today above 399.46 a 3–5 d buy for 422.51 & below 373.20 a
+ 3–5 d sell for the upper 340s, are not calls here. A call fires on a close through a fixed price,
+ & from Tue the channel stands above today's numbers, so a fixed 399.46 would fire on a close
+ inside it. A level on a trigger's price also draws as the flat trigger, losing the slope & the
+ note. The signal is in each line's note & in the bias instead.
+
+ The wkly lines read again carry the 17 Dec readings as was lines, dated 14 Dec, a wkly bar before
+ this block's Mon. 437.79 was 435.58, 422.51 was 420.17, 349.25 was 346.78, 268.09 was 269.49 &
+ 231.55 was 231.35. 347.83, the daily speed line, was 346.84 on 17 Dec. Drawn that way 268.09 meets
+ 231.55 on 30 May 2027 at 236.12, where he says the 240s by spring.
+
+ A close this wk below 349.25 wants Fri's close, which a daily close cannot test, so the note says
+ wkly. 422.51 is in reach in 2–3 wk now while the upper 340s hold, a holding call above 349.25 as
+ the 17 Dec one was above 346.84. 422.51–437.79 can absorb buying through Jan & Q1, so it is the
+ swing sell, in the bias. A close above 437.79 over the next 1–3 wk names 498.83, the ATH, within a
+ couple of mo & 550 in 3–5 mo, the 550s here as on 17 Dec. 376.79, the 3/8 taken out Fri, & 397.30,
+ the 5/8 & a minor point now, are listed as he gives them. 348.23, his 5/8 Fibonacci, stays as
+ listed from 11 Dec.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
@@ -584,3 +629,74 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  its day. Mon 14 Dec traded 765.26 to 806.34, through the 772 entry & every call target up to
  798–800, then fell through 751–750 to 738.27 & closed 739.65. MU keeps the 5 levels of the 6 Dec
  wkly in the first box & has no calls or bias. The note above is left as written.)
+
+
+[QQQ, SNDK & NVDA, the user's Friday swing maps dated 2026-12-17, entered 17 Dec]
+(Three charts the user sent Thu 17 Dec 2026, each headed Friday swing map for Fri 18 Dec, daily
+ candles through 16 Dec & a 1H snapshot of 17 Dec, QQQ 664.05, SNDK 97.69 & NVDA 135.83. Entered
+ as given at the end of the second box, after the video block of 10 Dec for QQQ & NVDA, like the
+ user's own plans. A zone goes in by both ends, every level carries a dash, meaning unrated, & a
+ zone target is kept in words. Each bias is the map's two lines of words, so it is the last bias
+ of its ticker & the one read. Each map's calls key off the 1H close it names, 666, 98.50 & 138
+ up, 659, 95 & 132 down, & SNDK's < 92 for 87.20. NVDA's < 118.25, the rebound base breaks,
+ names no target, so it is a level & part of the bias, not a call. The script reads calls on
+ daily closes, not 1H ones, so a call fires on the close of the day. The open & close times
+ the maps print, in Kyiv time, are left out, being clock times.
+
+ The swing each map draws is printed on candles. On Yahoo's daily candles QQQ's is the 3 Dec high
+ 675.47, the 10 Dec high 657.43 & the 15 Dec low 626.34, NVDA's the 1 Dec high 159.98, the 9 Dec
+ high 134.39 & the 16 Dec low 118.25, & SNDK's the 4 Dec high 106.48, the 10 Dec high 96.30 & the
+ 15 Dec low 82.11, all to the cent. NVDA's 139.12 is the 50% of 159.98 to 118.25 & 144–146 holds
+ its 61.8%, 144.04. SNDK's 101.26 is the 78.6% of 106.48 to 82.11, 4 cents < 101.30, the top of
+ the first target, so both draw. The swing points that mark the drawn swing & are not among the
+ targets, 657.43, 626.34, 159.98, 134.39, 96.30 & 82.11, stay out, as do the snapshot prices &
+ the dashed downtrend lines, which the trendline layer draws for itself.
+
+ Beside older lines. QQQ's 650–652 sits 0.98 > the video's 649.02, & 640–642 holds its 640.85,
+ the trigger for 649.02. NVDA's 134–138 holds the video's 134.5, its trigger for the 20 DMA, 129
+ is inside 128–130, & 131 & 133 sit between the map's 130, 132 & 134. SNDK's 106.50 is 0.02 > the
+ 106.48 of 8 Dec, 100–101.30 holds 100.44 & its top is 0.26 > 101.04, 98.50 is 0.75 < 99.25,
+ 92–93 is 0.90 > 91.10 & 87.20 is 1.02 < 88.22. Nothing older was moved or removed.)
+
+[QQQ & NVDA's 10 Dec video blocks & SNDK's two 8 Dec blocks, retired 17 Dec]
+(At the owner's word, once the Friday maps above were in, the older blocks of the three went, QQQ's
+ 3 levels & 2 calls, NVDA's 4 levels & 2 calls, SNDK's 11 levels & 6 calls, & the three biases,
+ archived whole in docs/qqq_nvda_sndk_retired_dec17.txt w/ where each call stood on the candles to
+ 16 Dec. Each ticker keeps only its map. Notes above that name their prices are left as written.)
+
+
+[The Market Leaders weekly of 19 Dec, eleven tickers, entered 19 Dec]
+(Two transcripts the user pasted Sat 19 Dec 2026, the Wicked Market Leaders weekly for the wk of
+ 21 Dec, one for META, MU, SpaceX, Alphabet, AMZN, TSM, PLTR, INTC, AVGO & AMD & one for MSFT,
+ w/ the user's weekly charts of MSFT, META, AVGO, AMZN & MU. "Apple" in the transcript is
+ Alphabet throughout. Entered at the end of the second box, a block each dated from 2026-12-19,
+ once the older blocks went (below). Every level carries a dash, meaning unrated. A line read
+ again carries its older reading as its was line.
+
+ Prices read off a chart or the candles rather than the words, to check before trading them.
+ INTC 100.05 was spoken as "1.05". The 12 Dec block had 102.21, was 104.37 on 6 Dec, a line
+ falling 2.16 a wk, & 102.21 less 2.16 is 100.05. Its 55.70, spoken whole, is the same kind of
+ step, 56.94 less 1.24.
+ AVGO 542.73 was spoken as "540, 273". The user's AVGO chart prints 542.73 on the rising channel
+ top. META 547.84 was spoken as "540, 784". The META chart prints 547.84 on the rising channel
+ bottom. META 807.59 was also said as 807.15, kept in its note.
+ SPCX 134.86 was spoken as "13.5 486" & 149.06 as "141.149.06", each the 12 Dec reading less
+ the wk's 2.48. AMD 393.15 was spoken as "293.15", the 12 Dec 387.88 plus the wk's 5.27. AMD
+ 524.83 was also said as 524.38, & 524.83 is the 12 Dec 519.56 plus the same 5.27.
+ MSFT 453.76 was spoken as "45376", last wk's high on Yahoo's candles. 505.49 is the 5/8 of the
+ Nov high 559.15 against last wk's low 418.67, & 504.96 the low of the high.
+ GOOGL's stop is a settlement 1% below 253.43, 250.90. The trigger is the line, 253.43, & the 1%
+ is in the note as 253.43 less 2.53. Its 255.96, 1% above, is where buying starts.
+ META's 1000 is the round number said for a close above the channel top. AMD's 720s is a zone in
+ words, & 725 the level the chart rounds it to.
+
+ Four triggers are 6 Dec levels of the first box, META 679.60, MU 720.69, TSM 318.48 & PLTR
+ 209.58, & are not entered twice. MU's 718.35 is the bottom of the 718.35–720.69 support it
+ names.)
+
+[The 12 Dec blocks, AVGO's 14 Dec block, META's & AMZN's 10 Dec blocks & five 6 Dec levels, retired 19 Dec]
+(At the owner's word, once the weekly above was in, the nine 12 Dec Market Leaders blocks, AVGO's
+ update of 14 Dec, the 10 Dec video blocks for META & AMZN, & META 543.58 & 509.77, MU 538.38,
+ SPCX 180.97 & GOOGL 181.70 of the first box went, archived whole in
+ docs/market_leaders_retired_dec19.txt w/ where each call stood at the close of 18 Dec. The rest
+ of the first box's 6 Dec levels stay. Notes above that name their prices are left as written.)
