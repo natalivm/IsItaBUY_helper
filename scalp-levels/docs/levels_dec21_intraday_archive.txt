@@ -1,20 +1,22 @@
-Archived Mon 21 Dec 2026, about 10:30 ET, before entering two fresh reads off the GOAT
+Archived Mon 21 Dec 2026, 10:30-10:50 ET, before entering three fresh reads off the GOAT
 indicator from the owner's 5m charts.
 
 WHAT THIS IS
   The two lines in levelsText that today's reads replace, exactly as they stood, with the
   note that carried each. Asked for by the owner: "Enter GOOGL ladder", and for AAPL,
-  "Replace AAPL too".
+  "Replace AAPL too", and for MSFT, "also update msft".
 
 REPLACED
   ~GOOGL  - computed by the 09:22 ET scheduled pre-market run, anchored on a pre-market
             midpoint that rested on one 283.20 print at 08:05. Its triggers sat 3.9-5.7
             points under the GOAT indicator's.
   AAPL    - read off the GOAT indicator on Mon 14 Dec, five sessions old, seven levels.
+  ~MSFT   - computed by the same 09:22 ET run. Its centre sat 1.38 u under the GOAT ladder's.
 
 WHAT TOOK THEIR PLACE
   GOOGL: 294.40, 295.43, 296.71, 308.44 | 292.55, 291.00, 289.73, 283.34
   AAPL: 339.23, 341.55, 342.57, 344.57 | 336.40, 335.50, 334.48, 330.70
+  MSFT: 461.48, 466.32, 468.59, 475.55 | 458.05, 453.28, 451.01, 446.13
 
 WHAT WAS NOT REMOVED
   +GOOGL      - the partial ladder read Thu 4 Dec stays on its + line
@@ -25,6 +27,7 @@ WHAT WAS NOT REMOVED
 
 From the computed group (note: "Five computed, Mon 21 Dec ..." - the scheduled run's):
 ~GOOGL: 290.51, 292.31, 293.89, 296.74 | 286.84, 284.45, 282.88, 277.86
+~MSFT: 459.46, 462.23, 464.66, 469.05 | 453.79, 450.12, 447.69, 439.97
 
 From the 14 Dec chart reads:
 (META and AAPL read off the GOAT indicator on the owner's 15m charts, Mon 14 Dec, five

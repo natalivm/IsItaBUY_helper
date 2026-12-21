@@ -2127,3 +2127,25 @@ first target on the up side, 2.27 u, has precedent (QQQ 5.71 u this morning, SPY
 Today now carries twelve readings of u/ATR (six ladders, two sides each), median **0.1322**
 against 0.1321 on the A+ eight alone; all six ladders read under the generator's 0.1569. The
 corpus figures in `tools/measure_u_atr.py` stop at 11 Dec and were not re-run.
+
+**MSFT followed at about 10:50 ET** ("also update msft"), in place of its computed ladder, which
+is archived in the same file.
+
+| | MSFT |
+|---|---|
+| up side | 461.48 / 466.32 / 468.59 / 475.55 |
+| down side | 458.05 / 453.28 / 451.01 / 446.13 |
+| u, up / down | 2.27 / 2.27 |
+| u / ATR14 (Fri 18 Dec close) | 0.1465 |
+| trigger gap | 1.51 u |
+| T1 / T2 / T3, up | 2.13 / 3.13 / 6.20 u |
+| T1 / T2 / T3, down | 2.10 / 3.10 / 5.25 u |
+| pre-market range to 09:15 | 452.15 - 461.10, 0.58 ATR |
+| centre - pre-market mid | +1.38 u (+1.13 u without the 452.15 print) |
+| centre - 09:15 price / 09:30 open / Friday's close | -0.49 / -1.08 / +3.35 u |
+
+Its triggers do not straddle the pre-market range either and it is off-centre, so the straddle
+condition reads **seven of seven** today; the width threshold called it right too (0.58 ATR),
+five of seven. The 452.15 low is Friday's close to the cent, the shape the 09:22 note described,
+and dropping it moves the centre only 0.25 u, as that note predicted. With MSFT today carries
+fourteen u/ATR readings over seven ladders, median **0.1333**, every one under 0.1569.
