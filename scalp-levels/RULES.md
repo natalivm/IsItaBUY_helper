@@ -2149,3 +2149,58 @@ condition reads **seven of seven** today; the width threshold called it right to
 five of seven. The 452.15 low is Friday's close to the cent, the shape the 09:22 note described,
 and dropping it moves the centre only 0.25 u, as that note predicted. With MSFT today carries
 fourteen u/ATR readings over seven ladders, median **0.1333**, every one under 0.1569.
+
+### Mon 21 Dec: the hand-pasted ladders against the Swing Levels indicator's levels
+
+Asked: "use the swing indicator to calibrate our levels for today ... check which ones make more
+sense, these hand pasted or from our swing levels indicator". `tools/compare_swing.py` ports the
+parts of the Swing script (as pasted 21 Dec, now in `../swing-levels/pine/`) that are fixed before
+the bell: the swing map (decision and two targets either way, daily swing of 1.5 daily ATR, as of
+the day before), the previous day's value area (VAH / POC / VAL, 70%, extended hours) and the two
+5m Fibonacci ladders (regular-session swings of 3 and 5 ATR, three levels either side of the open).
+The VWAP, today's developing profile, the anchored VWAPs and the trendlines move during the
+session and are not in it.
+
+**The test is turning points, not touches.** A touch count rewards a set for being dense: a
+first bar that sweeps three rungs credits all three. So each session's 5m regular-hours turning
+points are found (an extreme price then leaves by R = 0.15 daily ATR, about one u), a set hits one
+with a level within TOL = 0.05 daily ATR, and the hits are set against chance: the share of the
+day's range the set covers at that tolerance, times the turning points. **Lift 1 is a random
+price.** Checked the test can see an edge: the session's own high and low, known afterwards,
+score **1.85**.
+
+67 ticker-days of the A+ core four, 20 Nov - 18 Dec, 657 turning points:
+
+| set | hits | chance | lift |
+|---|---|---|---|
+| A+ ladders (hand-pasted) | 391 | 405.6 | **0.96** |
+| Swing, all three parts | 297 | 321.1 | **0.93** |
+| Swing map | 101 | 114.9 | 0.88 |
+| previous day's value area | 104 | 120.0 | 0.87 |
+| 5m Fibonacci | 185 | 203.1 | 0.91 |
+| A+ levels a Swing level agrees with | 236 | 233.5 | 1.01 |
+| control: prior day H / L / C, pre-market H / L | 169 | 181.9 | 0.93 |
+| oracle: the session's own high and low | 161 | 87.1 | 1.85 |
+
+Bootstrap over ticker-days, 95%: A+ [0.90, 1.03], Swing [0.87, 0.99], the difference
+[-0.04, +0.12]. The same at TOL 0.02 / 0.05 and R 0.10 / 0.25: every set between 0.80 and 1.14,
+every interval across 1, and no setting where one set leads the other outside noise.
+
+**Neither set marks where price turns better than a random price drawn as densely, and they
+cannot be told apart.** Agreement between them buys nothing either (1.01), so a level both draw
+is not a stronger level. The A+ ladders look better on any chart for a reason that is not skill:
+fifteen levels inside about one ATR cover ~60% of a day's range at this tolerance, so something
+is always near a turn. The control lands at chance too, so this is not a defect of either
+source - at this scale intraday turns simply are not level-driven in a way this sample can see.
+
+Today, to 10:45 ET on seven tickers (the A+ four and the three GOAT reads), 22 turning points: hand
+9 hits against 13.5 by chance, Swing 9 against 8.0. Twenty-two points is not a sample and is
+recorded only so the morning is not quoted later as evidence either way.
+
+What follows: **nothing in the levels box was changed on the strength of the Swing indicator**,
+and there is no case for calibrating one set to the other. The two do different jobs - the A+ and
+GOAT ladders are the published intraday plan of triggers and targets, and the Swing plan is the
+weekly framework - and this test scores neither as a plan. Whether a ladder's first target is
+reached after its trigger fires is the test that would, and it has not been run. The previous
+day's value area reads 1m bars where Yahoo still has them (7 days) and 5m before that, so a re-run
+moves the numbers a little.
