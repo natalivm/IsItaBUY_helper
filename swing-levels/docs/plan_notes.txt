@@ -347,6 +347,51 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  close above 397.30 over the next wk or two for 420.17–435.58 names no time for the region & has
  no tag. The 550s are a zone in words.)
 
+[TSLA, the 17 Dec block retired 21 Dec]
+(At the owner's word, "yes replace it, slope them from the candles", the 17 Dec block went whole to
+ docs/tsla_plan_retired_dec21.txt w/ where each call stood. Notes above that name its prices are
+ left as written.)
+
+[TSLA, the block dated 2026-12-21, entered 21 Dec]
+(Wicked Stocks TSLA commentary of Mon 21 Dec 2026, from the transcript the user pasted. "Today" in
+ it is Mon 21 Dec. The prices are his. The notes are not. At the owner's word, "don't copy it word
+ by word make sure it's tradeble and visible and makes sense", each note is a short trading
+ instruction in Claude's words, 26 characters or fewer so it shows on the chart, & the bias is the
+ plan in a few lines.
+
+ The transcript runs prices together. "370, 320" & "3730. 20" are 373.20, the steeply rising
+ channel bottom he puts just below 376.79. "4 4222251" is 422.51. "349 and a quarter" is 349.25.
+ 5.8 & 3.8 are 5/8 & 3/8. 231.55 is the longer-term support given as 231.35 from 14 to 17 Dec,
+ read again, so 231.35 is its was line.
+
+ The steep daily channel, 373.20 & 399.46, is given for today only, so its slope is NOT his. At the
+ owner's word it is worked out from Yahoo's candles. The bottom runs through the 11 Dec low 343.60
+ & 373.20, 29.60 over six sessions, 4.93 a session, & the top is parallel through 399.46. Every
+ candle of 11 to 18 Dec sits inside, the 16 Dec low 0.53 over the bottom & the 15 & 18 Dec highs
+ 0.71 under the top. The was lines are the two lines' values on Mon 14 Dec, 348.53 & 374.79. The
+ script counts calendar days, so the lines step 24.67 a wk, exact each Mon, & run 1.41 a session
+ under the channel midweek, 4.23 by Thu 24 Dec, 383.77 & 410.03 against 388.00 & 414.26. A script
+ that counted sessions would track it every day. Not changed.
+
+ His day trade signals, a settlement today above 399.46 a 3–5 d buy for 422.51 & below 373.20 a
+ 3–5 d sell for the upper 340s, are not calls here. A call fires on a close through a fixed price,
+ & from Tue the channel stands above today's numbers, so a fixed 399.46 would fire on a close
+ inside it. A level on a trigger's price also draws as the flat trigger, losing the slope & the
+ note. The signal is in each line's note & in the bias instead.
+
+ The wkly lines read again carry the 17 Dec readings as was lines, dated 14 Dec, a wkly bar before
+ this block's Mon. 437.79 was 435.58, 422.51 was 420.17, 349.25 was 346.78, 268.09 was 269.49 &
+ 231.55 was 231.35. 347.83, the daily speed line, was 346.84 on 17 Dec. Drawn that way 268.09 meets
+ 231.55 on 30 May 2027 at 236.12, where he says the 240s by spring.
+
+ A close this wk below 349.25 wants Fri's close, which a daily close cannot test, so the note says
+ wkly. 422.51 is in reach in 2–3 wk now while the upper 340s hold, a holding call above 349.25 as
+ the 17 Dec one was above 346.84. 422.51–437.79 can absorb buying through Jan & Q1, so it is the
+ swing sell, in the bias. A close above 437.79 over the next 1–3 wk names 498.83, the ATH, within a
+ couple of mo & 550 in 3–5 mo, the 550s here as on 17 Dec. 376.79, the 3/8 taken out Fri, & 397.30,
+ the 5/8 & a minor point now, are listed as he gives them. 348.23, his 5/8 Fibonacci, stays as
+ listed from 11 Dec.)
+
 ==================== Second box, planText2 ====================
 
 [stood after: top of the box]
