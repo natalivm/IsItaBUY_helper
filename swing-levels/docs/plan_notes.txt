@@ -1,0 +1,365 @@
+Notes on the pasted plan of swing-levels.pine: where each block came from, how its chart was
+read, what was left out and why.
+
+Until 12 Dec 2026 these stood inside the two paste boxes as comments in parentheses. TradingView
+counts every character of the boxes against the size limit of a script, 100,256 tokens, and the
+script went over it that day, so at the owner's word the comments left the boxes and came here,
+word for word, in the order they stood. No level, call, bias or date line was touched.
+
+Each note is headed by the line it stood after, as that line read on 12 Dec. Notes for a block
+added later go at the end of that box's part, headed by the ticker. Symbols are the house ones:
+& and, w/ with, w/o without, wk week, mo month, wkly weekly, mthly monthly.
+
+==================== First box, planText ====================
+
+[stood after: top of the box]
+(The ^TSLA swing plan of Mon 30 Nov was retired from this box on 6 Dec, replaced by the
+ Wicked Stocks framework below. Its 20 prices are archived whole in
+ docs/tsla_swing_plan_retired_dec06.txt. Scalp Levels dropped its copy the same day.)
+
+[stood after: top of the box]
+(The 4 Dec calls & bias, 428.79 & 352.71 were retired on 11 Dec, played out or replaced by
+ the 11 Dec commentary. All 8 lines are archived whole in docs/tsla_plan_retired_dec11.txt.
+ Its note on 498.83 still names 428.79, as the report wrote it.)
+
+[stood after: top of the box]
+(The 6 Dec calls & bias for MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC & AMD were retired
+ on 12 Dec, played out or replaced by the Market Leaders wkly of 12 Dec in the second box. All 50 lines are archived
+ whole in docs/market_leaders_calls_retired_dec12.txt. Some notes
+ still name the old calls, as the reports wrote them. One call, AMD's ▲ 382.61 for 514.29, was
+ put back the same day on request.)
+
+[stood after: top of the box]
+(Of the 6 Dec levels, 23 were retired on 12 Dec at the user's request, each a sloped line or a
+ zone the 12 Dec commentary read again a week on, so the chart drew one line twice. All 23 are
+ archived whole in docs/market_leaders_levels_retired_dec12.txt beside the 12 Dec reading
+ that took the place of each. Every other 6 Dec level stays here. Some notes & comments below
+ still name the retired ones, as the reports wrote them.)
+
+[stood after: top of the box]
+(Wicked Stocks support & resistance for TSLA, Fri 4 Dec 2026, entered exactly as published.
+ The same 19 prices appear on the wkly chart & on the daily chart.)
+
+[stood after: 350.13 ***  wkly containment  DP]
+(Named in the Mon report but not on the panel above. No star rating was given for any of
+ these, so none is invented. They carry a dash marker, meaning unrated, & draw at base weight.)
+
+[stood after: 231.16 -  Converging next spring, end of Q1 into early Q2]
+(On the daily chart 428.14, 388.02 & 350.13 are arrows pointing at channel lines rather than
+ horizontals, so those three advance as the channels do & the printed number is today's value.
+ 417.83 is a true horizontal.)
+
+[stood after: 231.16 -  Converging next spring, end of Q1 into early Q2]
+(Wicked Stocks TSLA commentary, Fri 11 Dec 2026 premarket, entered as spoken. The gap down
+ followed the weekend news of no SpaceX merger any time soon. Prices spoken run together are
+ written w/ their decimal, 43316 as 433.16 & 27088 as 270.88. 417.83, 270.88 & 231.16 are
+ already listed above, so what this report says of them is in the calls & the bias. The two
+ triggers draw their own lines, so they are not listed again as levels.)
+
+[stood after: 297.83 -  The Jul low, within 2–3 wk after a daily ▼ 344.31]
+(The Jul low on the candles is 297.38 on 29 Jul, close 298.32. 297.83 is kept as spoken.
+ Both calls were for the close of Fri 11 Dec. That close was 349.17 & fired neither, the day
+ trading 343.60–352.95. 362.45 is the 10 Dec high.)
+
+[stood after: 297.83 -  The Jul low, within 2–3 wk after a daily ▼ 344.31]
+(The commentary's own if-then calls. Trigger first, then what it expects.)
+
+[stood after: 297.83 -  The Jul low, within 2–3 wk after a daily ▼ 344.31]
+(An @ tag after the target is the time the call gives itself, counted from the close that fires it.
+ For example a 1-2d tag is 1–2 d, 1w within a week, 2-3m 2–3 mo, & a date
+ such as 2027-01-31 means by that date. Calls that name no time carry no tag.)
+
+[stood after: > 344.31 => 433.16 @3-5w  Then the 430s, the channel top]
+(Wicked Market Leaders MSFT wkly, from the Mon report, entered 6 Dec 2026. No star rated
+ panel was published w/ this one, so every level carries a dash, meaning unrated, & draws at base weight.)
+
+[stood after: 344.79 -  Horizontal at the 2025 low. Drawn on the chart, not discussed in the report]
+(META wkly, entered 6 Dec 2026 from the chart & the commentary read over it. No star rated
+ panel came w/ it, so every level carries a dash, meaning unrated, & draws at base weight.)
+
+[stood after: 327 -  Lower zone of long-term support where the market can be bought long term. Significa …]
+(543.58 & 509.77 are arrows pointing at sloped lines, not horizontals, so both move w/ their
+ lines & the printed number is today's value. 679.60, 640.70, 384.33 & 358.61 are horizontals.
+ The commentary also names 327 as long term support. It is not printed on the chart, & it is
+ entered as spoken, a whole number w/ no decimals given.)
+
+[stood after: 327 -  Lower zone of long-term support where the market can be bought long term. Significa …]
+(MU wkly, entered 6 Dec 2026 from the chart & the commentary read over it. No star rated
+ panel came w/ it, so every level carries a dash, meaning unrated, & draws at base weight.)
+
+[stood after: 311.49 -  Horizontal from the low before the 2026 run-up. Target of wkly ▼ 538.38]
+(996.38, 691.75 & 538.38 sit on sloped channel lines, so they move w/ their lines & the
+ printed number is this week's value. 1255.00 & 311.49 are horizontals. 786.26, 727.08, 725
+ & 720.69 are spoken, not on this chart. 727.08 is last week's close. 725 is the channel top
+ as recalled from memory, 725 & change, so the true number sits a little above that line. The
+ yellow box reading 487.89 is the charting tool's cursor readout, not a published level & not
+ in the commentary, so it is not entered.)
+
+[stood after: 311.49 -  Horizontal from the low before the 2026 run-up. Target of wkly ▼ 538.38]
+(SpaceX wkly, ticker SPCX, entered 6 Dec 2026 from the chart & the commentary read over it. The
+ commentary then moves to a second chart that was not shared, & its numbers are entered as spoken.
+ No star rated panel came w/ either, so every level carries a dash, meaning unrated.)
+
+[stood after: 98.11 -  Bottom of 98.11–104.83, the 3–5 wk target]
+(225.64, 185.00, 165.15 & 104.83 are printed on the wkly chart. 165.15 is an arrow at the lower
+ line of the rising channel, so it moves w/ that line, & 225.64 & 104.83 are horizontals. The
+ other five are spoken over the second chart. The commentary gives the descending channel top twice,
+ as 139.83 & later as 149.83. The first fits the upper 130s, low 140s zone & the words of course
+ above for a close over 141.87, so 149.83 looks like a slip of the tongue, but both were entered as said.
+ In the candle data 141.87 is the high of the week of 23 Nov, 185.00 the close of the week of 15 Jun
+ & 104.83 the low of 3 Aug. The H, L & delta readout at the top left of the chart is the charting
+ tool's data box for the last bar, not a level, so none of it is entered.)
+
+[stood after: 98.11 -  Bottom of 98.11–104.83, the 3–5 wk target]
+(Alphabet wkly, ticker GOOGL, entered 6 Dec 2026 from two wkly charts & the commentary read
+ over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 181.70 -  Simple three-year long-term trend line, the lower 180s. May contain quarterly se …]
+(295.14, 252.48, 363.23 & 181.70 are arrows at sloped lines, so each moves w/ its line & the
+ printed number is this week's value. The first chart also draws 252.48 as a horizontal, half hidden
+ by a yellow box that is the charting tool's channel readout, not a level. 335.55 is spoken & is on
+ neither chart. Two numbers come through garbled in the transcript, an early one read as 1 to be 248,
+ most likely 252.48, & 3355, said twice for 335.55, which is also said in full. Neither adds a level.
+ The commentary's lower 180s is the trend line the second chart prints as 181.70.)
+
+[stood after: 181.70 -  Simple three-year long-term trend line, the lower 180s. May contain quarterly se …]
+(Amazon wkly, ticker AMZN, entered 6 Dec 2026 from two wkly charts & the commentary read over
+ them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 274.48 -  The high settlement price, the ATH on the wkly chart. Named in the commentary w/ …]
+(308.41, 307.04, 281.94, 211.84 & 198.29 are arrows at sloped lines, so each moves w/ its line
+ & the printed number is this week's value. 238.79 is a horizontal on the first chart & an arrow
+ at a rising line on the second. 274.48 is a horizontal, & the candle data agrees it is the highest
+ wkly close, the week of 3 Aug. Two numbers come through garbled in the transcript, 1184 for 211.84
+ & 30841 for 308.41, & both are printed on the charts. The readout box at the top left of every
+ chart here is the charting tool's data for the last bar, not a level, so none of it is entered.)
+
+[stood after: 274.48 -  The high settlement price, the ATH on the wkly chart. Named in the commentary w/ …]
+(Taiwan Semiconductor wkly, ticker TSM, entered 6 Dec 2026 from two wkly charts & the commentary
+ read over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 318.48 -  The low settlement price from 3 wk ago. In play over the next week or two < 384. …]
+(On these charts 456.96, 384.22, 290.82 & 191.44 are arrows at sloped lines, so each moves w/ its line
+ & the printed number is this week's value. 385.46 & 318.48 are horizontals. The transcript reads the
+ first two numbers as 3D422 & 3D546, & the charts print them as 384.22 & 385.46. The yellow box
+ reading 384.24 on the first chart is the charting tool's channel readout, & the box at the top left
+ of both charts is its data for the last bar, so neither is a level. There is no TSM candle file here
+ to check the prices against.)
+
+[stood after: 318.48 -  The low settlement price from 3 wk ago. In play over the next week or two < 384. …]
+(Palantir wkly, ticker PLTR, entered 6 Dec 2026 from two wkly charts & the commentary read over
+ them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 63.40 -  Bottom of 63.40–66.12. Drawn on the chart, not discussed in the commentary]
+(On the first chart 147.94 is an arrow at the descending channel top & on the second a horizontal. The
+ arrow at 109.02 points at the rising channel bottom, so it moves w/ that line & the printed number
+ is this week's value. The rest are horizontals. In the candle data 209.58 is the high of the week of the
+ fifth of Oct, not a close, & the highest wkly close is 209.05, so the high settlement price is
+ entered as spoken. The 207.52 high is the week of 3 Nov 2025, 184.45 the low of the week of 12 Oct,
+ & 167.13 the high of the week of 16 Nov. The 126.23 low is in Feb & the 128.87 high in Jun,
+ & the 63.40 & 66.12 lows are Jan & Apr 2025. The commentary's mid to upper 120s is the area
+ the second chart prints as 126.23–128.87. The box at the top left of both charts is the tool's data
+ for the last bar.)
+
+[stood after: 63.40 -  Bottom of 63.40–66.12. Drawn on the chart, not discussed in the commentary]
+(Intel mthly & wkly, ticker INTC, entered 6 Dec 2026 from the two charts & the commentary read
+ over them. No star rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 41.76 -  Former channel top on the mthly chart. In reach while holding < 60.90. Can contai …]
+(On the wkly chart 104.37 is an arrow at the descending channel top & 60.90 an arrow at the upper line
+ of the newer inner channel. The 139.57 & 84.75 levels are horizontals, & 84.75 is printed as the 3/8
+ Fibonacci. On the mthly chart 71.69 is an arrow at the long-term rising channel top & 41.76 an arrow
+ at the former descending channel top, so the sloped ones move w/ their lines & the printed number is
+ this week or this month's value. The transcript garbles several numbers. Its 847838 is the chart's 84.75
+ & 3/8, & its 10437 & 4176 are 104.37 & 41.76. Its channel top at 1690 could be the mthly 71.69
+ or the wkly 60.90, both of which were entered. Its 5818 was entered as 58.18, a former channel bottom
+ pushed through last week w/o a close above it. That number is on neither chart, & in the candle
+ data last week closed at 58.51, above it, so the line or the number may be off. The box at the top left
+ of both charts is the tool's data for the last bar.)
+
+[stood after: 41.76 -  Former channel top on the mthly chart. In reach while holding < 60.90. Can contai …]
+(AMD wkly, entered 6 Dec 2026 from three wkly charts & the commentary read over them. No star
+ rated panel came w/ them, so every level carries a dash, meaning unrated.)
+
+[stood after: 267.07 -  The area ▼ 382.61 erodes to within 3–5 wk. May contain mthly selling pressures]
+(On the first & third charts 514.29 is an arrow at the middle line of the rising channel & 382.61 an
+ arrow at its bottom, so both move w/ their lines & the printed number is this week's value. On the
+ second, 633.46 is an arrow at the descending channel top & 606.00 & 514.29 are horizontals. A yellow
+ box, the charting tool's channel readout, half hides the 267.07 horizontal on the first chart, and
+ another reading 304.92 sits on the third. The box at the top left of every chart is the tool's data
+ for the last bar. In the candle data 606.00 is the low of the week of 5 Oct, the week of the high, and
+ the 267.07 horizontal sits 1¢ under the high of the week of 27 Oct 2025, which reads 267.08 there.
+ The transcript garbles 382.61 several ways, as 38261, 3D 261, 3261 & 38.261, & the charts print it,
+ along w/ 514.29 & 633.46.)
+
+[stood after: 267.07 -  The area ▼ 382.61 erodes to within 3–5 wk. May contain mthly selling pressures]
+(AMD, the 6 Dec call for 514.29. Retired on 12 Dec w/ the rest & put back the same day at the
+ user's request, exactly as it stood. The 12 Dec commentary did not repeat it. No bias line
+ here, so the 12 Dec bias in the second box stays the one read.)
+
+[stood after: 67.02 -  From the volume, added 8 Dec. Low of 25 Nov, the low of the decline, on top of th …]
+(Levels from the daily chart of 4 Dec 2026, as given, all unrated, except 106.48, 78.25 & 67.02,
+ which were read off the volume & added on 8 Dec on request, & say so. Checked against the daily
+ candles & their volume on 8 Dec. 126.99 is the exact close of 29 Jul, & 121.02 & 100.44 the
+ high & low of 5 Nov to within 6¢, both days volume spikes. Since 1 Oct the most traded
+ price is 100–101, the 99.25–101.04 zone, the next most 88–94, & 121–127 is nearly
+ empty, so a move into it tends to run through it. < 88 the most traded prices of the year are
+ the Feb base, 72–81.)
+
+[stood after: 67.02 -  From the volume, added 8 Dec. Low of 25 Nov, the low of the decline, on top of th …]
+(SNDK if-then calls. Not from a commentary. Claude drew them on 8 Dec from these levels, the candles
+ & the volume, on daily closes, & they carry no time. The ▲ 101.04 fired on 3 Dec and
+ the ▼ 99.25 on 7 Dec. The ▼ 88.22 fired on 10 Dec, at a close of 85.43.)
+
+[stood after: 93.53 -  Close of 23 Oct, also that week's close. Top of 82–93, the heaviest since Sep]
+(AKAM levels of 8 Dec 2026. The entry 113.61, ✕ 102.25 & the first target 124.97 are from
+ the trade plan the user sent, entered as given. Its other targets were 136.33 & 147.69. Asked for
+ targets that fit the chart, Claude put the 131.08 Jul high in place of 136.33, which is no level on
+ it, & 147.71, the 8 May close, in place of 147.69, 2¢ under it. Every other price is a print
+ on the daily candles, checked against them & their volume as fetched from Yahoo on 8 Dec, since
+ AKAM has no bar file. Normal volume is the median day of the year. Since Sep the most traded
+ prices are 104–110.66 & 82–93, & 118–128 is nearly empty.)
+
+[stood after: 93.53 -  Close of 23 Oct, also that week's close. Top of 82–93, the heaviest since Sep]
+(AKAM if-then calls. Not from a commentary. Claude drew them on 8 Dec from the plan, the candles and
+ the volume, on daily closes, & they carry no time. The entry call fired on the 8 Dec close,
+ & price closed back under the entry on 10 Dec.)
+
+==================== Second box, planText2 ====================
+
+[stood after: top of the box]
+(Second box, opened 11 Dec 2026 when the first reached 93% of the 40,960 character limit. It is
+ read after the first box, so its blocks add to the same tickers & a bias line here wins.)
+
+[stood after: top of the box]
+(Levels & Fibonacci from a trading video recorded Thu 10 Dec 2026 after the close, the day of the
+ CPI print, entered as spoken & checked against Yahoo daily candles. Where he read a level off a
+ fib printed on his chart, the printed fib goes in & the spoken number is in its note. His fibs
+ run from a swing low ↑ the swing high that followed, 0 at the high & 1 at the low, w/
+ extensions below it. A close below a level is a breakdown & bearish below it, the next level
+ down is the follow through, & turning bullish takes recapturing the lost levels in order.)
+
+[stood after: top of the box]
+(SPY, two fib ladders on his daily chart. The large one runs from the 29 Jul low 729.10 to the
+ all time high, 781.86 on his chart & 781.62 on Yahoo. The small one runs from the 5 Nov low
+ 732.71 to the 12 Nov high 763.04. Both lows & the 12 Nov high match Yahoo to the cent. Fri
+ 11 Dec, the day after, traded 701.80 to 711.43 & closed 705.29. It tested 702.38 & closed back
+ above it, & traded through 708.87 & 708.95 but closed under both. No trigger fired.)
+
+[stood after: > 708.95 => 713.97  Large fib 1.382, spoken 709. Stay > 702.4 & recapture 709 & a relief b …]
+(QQQ, one fib ladder on his daily chart, from the 20 Nov low 606.23 to the 3 Dec high 675.47,
+ both matching Yahoo to the cent. His 632.6 is the fib 0.618 at 632.68, the 10 Dec close being
+ 632.60. Fri 11 Dec traded 631.67 to 645.27 & closed 640.57, back above 632.68 & 634 & 28 cents
+ under 640.85.)
+
+[stood after: > 640.85 => 649.02  Fib 0.5, lost. Stay > 632.6, clear 634 & 640.8 & maybe a bounce back t …]
+(NVDA, spoken, no chart shared. His 134.5 & 113.4 are the 0.786 & 1.236 of the 20 Nov low
+ 124.50 to the 23 Nov high 171.50, & 124.5 is that low itself. He says 134.5 was backtested on
+ 9 Dec, the high that day 134.39. The 20 DMA was 147.64 on 10 Dec. Fri 11 Dec traded 123.88 to
+ 128.92 & closed 127.53, under 124.5 during the day & back above it on the close.)
+
+[stood after: > 134.5 => 20DMA  The critical fib. Recapture it & gaps can fill, & the 20 DMA could be re …]
+(IWM, spoken, no chart shared. The words after 265 are garbled in the transcript & are read as
+ below 265 the next level is 260. Fri 11 Dec traded 262.33 to 266.39 & closed 263.25, under 265.)
+
+[stood after: < 265 => 260  The 265 fib was the last level lost. As long as below it, 260 is next]
+(VIX, spoken, no chart shared. On TradingView the ticker is VIX. Fri 11 Dec traded 22.68–27.95
+ & closed 23.25, short of 28.3 & back < 26 & 24.)
+
+[stood after: 22.8 -  The 1st of the 3 levels he watched it clear]
+(TSLA from the same video, beside the Wicked Stocks levels in the first box. His fib runs from the
+ 20 Nov low 344.33 to the 3 Dec high 430.50, so his critical fib 344.3 is that low, the fib 1. It
+ was entered here & removed on 11 Dec at the user's request, the Wicked trigger 344.31 1¢ away
+ marking the same low. What he said of it, that losing it is the bearish follow through & could be
+ another 20 plus point move, is archived in docs/tsla_video_level_removed_dec11.txt. No bias line
+ here, so the Wicked bias stays the one read. The size of the bounce he gives is garbled in the
+ transcript. Fri 11 Dec traded 343.60–352.95 & closed 349.17, < 344.31 during the day & back
+ above it on the close.)
+
+[stood after: 352 -  Broke down the triangle. < 352 TSLA stays in breakdown mode. Bullish again only bac …]
+(META from the same video, beside the levels in the first box. 648.4 & 648.5 are both said for
+ one level, the 11 Nov high being 648.45, so both go in. The 50 DMA was 655.27 & the 200 DMA
+ 627.28 on 10 Dec, his about 655 & about 627. The after hours gap down he describes did not
+ hold. Fri 11 Dec opened 668.05 & closed 687.34, > 648.5 & 655.)
+
+[stood after: < 637 => 627  Lose 640 & 637 & more downside, the 200 DMA ~627 back in play]
+(AMZN from the same video, beside the levels in the first box. 39.5 in the transcript is read
+ as 239.5, the only reading near the price. The 200 DMA was 248.41 on 10 Dec, his ~248. Fri
+ 11 Dec traded 250.60 to 255.90 & closed 252.39, above 252.3 & short of 248.)
+
+[stood after: < 246.8 => 239.5  The fib under the 200 DMA. Lose 248 & 246.8 & a lot more downside is inc …]
+(Wicked Market Leaders, the wkly YouTube series, Sat 12 Dec 2026, for MSFT, META, MU, SPCX,
+ GOOGL, AMZN, TSM, PLTR, INTC, AVGO & AMD, entered as spoken. They replace the 6 Dec calls & bias
+ in the first box, so a price already in the first box is not entered twice here, &
+ AVGO's trade plan of 11 Dec in this box. The first box kept its 6 Dec levels, less 23 retired
+ the same day as last week's reading of a line read again here. No star rated panel came
+ w/ any of them, so every level carries a dash, meaning unrated. Checked against Yahoo's daily
+ candles for the week of 7 Dec, every high & close spoken of as last week's matches.)
+
+[stood after: < 246.8 => 239.5  The fib under the 200 DMA. Lose 248 & 246.8 & a lot more downside is inc …]
+(MSFT. 477.83 is the 8 Dec high, the week's high, & the week closed 439.91 < 450.58–453.14.
+ The 5/8 retracement of the 25 Jun low 349.20 to the 4 Nov high 559.15 is 427.93, 0.47 from
+ the 428.40 the commentary gives for it. The 550s are a zone, so the call names them in words.)
+
+[stood after: > 477.83 => 550s @2027-03-31  Close above last week's high is an outright reversal. Go lon …]
+(META. 796.25 is the 15 Aug 2025 high, the ATH, & 691.52 the 17 Apr 2026 high. The week
+ closed 687.34, above the 679.60 & 640.70 in the first box. The low 500s support & the 790s
+ to low 800s are zones, so they are not entered as prices & the second call names its target
+ in words.)
+
+[stood after: > 691.52 => 790s-800s @2-3m  If not long > 679.60, wait for ▲ 691.52 for fuller clarity on …]
+(MU. The week closed 756.75, above the 720.69 in the first box & > 752.30 already, but the
+ descending channel top it sits on falls, & the call is for a close this week, the week of 14 Dec,
+ so it is entered as said. 992.50 & 527.88 sit on channel lines & move w/ them.)
+
+[stood after: > 752.30 => 992.50 @2027-01-31  Close this week above the descending channel top & 992.50  …]
+(SPCX. The week closed 144.76, > 137.34 & the 141.87 high of the low in the first box, &
+ topped at 146.90, short of 151.54. The low 180s are a zone, so the calls name them in words.
+ The first box's 180.97 is the low 180s number given on 6 Dec.)
+
+[stood after: < 137.34 => 104.83 @3-5w  Close back below rejects the buy signal. Into the low 100s withi …]
+(GOOGL. The week closed 268.85, low 262.07, so the transcript's 360s for where price is now
+ are the 260s. The upper 200s the commentary calls the Feb 25 high is 207.05, the 4 Feb 2025 high. The
+ low 180s is the trend line the first box prints as 181.70, so the call names it in words. The
+ new 252.95 is the first box's 252.48, the same former channel top a week on. That older reading
+ was retired on 12 Dec w/ 295.14 & 335.55, read here as 292.63 & 332.57.)
+
+[stood after: < 252.95 => low-180s @2-3m  ▼ this week for more downside, a low 180s objective within 2–3 …]
+(AMZN. The week closed 252.39, inside 239.45–271.10. The transcript runs 271.10 together as
+ the words 271 ten. The rising 283.59 & the mostly horizontal 291.88 converge in later Jan.)
+
+[stood after: > 239.45 => 309.10 @3-5m  Holding above long-term support, the low 300 area, 309.10, over  …]
+(TSM. The week of 2 Nov closed 375.44, below the channel bottom, the sell signal of a month ago.
+ The transcript runs 384.82 & 385.46 together as 8482 & 8546, & 291.48 as 29148. The first box
+ already holds 385.46. The week of 7 Dec closed 330.97, low 321.81, after a gap lower.)
+
+[stood after: > 385.46 => 453.57 @3-8w  Close above over the next few weeks, not seen this week, & 453.5 …]
+(PLTR. The week of 16 Nov closed 143.49, the low settlement price, & made the 167.13 high. The
+ week of 7 Dec opened 176.21 & traded to 192.22, > 184.45, then closed 179.83 below it, so
+ the commentary's opened above is read as traded above. The first box already holds
+ 167.13, 184.45, 207.52 & 209.58. The new 146.89 & 109.13 sit on the channel lines the first box read
+ at 147.94 & 109.02 a week earlier, & those two were retired on 12 Dec. The upper 120s is a zone,
+ so the call names it in words.)
+
+[stood after: < 143.49 => 109.13 @1-2m  Ultimately 109.13 within 1–2 mo, long-term support that may cont …]
+(INTC. The old high from Dec 23 is the 27 Dec 2023 high, 51.28, also the close of the week
+ of 16 Nov. The week of 30 Nov pushed through 56.94, as high as 63.92, w/o closing above it, &
+ the week of 7 Dec topped at 57.61 & closed 54.65. The transcript runs the numbers together,
+ so 4176 is 41.76, 5128 is 51.28, 6012 is 60.12 & 8 84475 is 84.75. The first box already
+ holds 84.75 & 41.76. The new 56.94, 60.12 & 102.21 are likely the lines the first box read
+ at 58.18, 60.90 & 104.37 a week earlier, & those three were retired on 12 Dec.)
+
+[stood after: > 60.12 => 102.21 @2027-03-31  And 102.21 by the end of Q1, or ~2 mo w/ an expansion of vo …]
+(AVGO from the Market Leaders wkly of 12 Dec. It replaced the trade plan of 11 Dec on 12 Dec at
+ the user's request, & that plan, its 7 levels, 6 calls, bias & comments, is archived whole in
+ docs/avgo_plan_retired_dec12.txt. The 495 is the 3 Jun high, 495.00 on the candles, & 289.96 the
+ low of 30 Mar. The week closed 350.80, 2.78 short of 353.58. The commentary sets up 390.43
+ within 3–5 d on a Mon open > 353.58, which a close-based call cannot express, so that call
+ carries no time. The 550s are a zone in words.)
+
+[stood after: < 289.96 => 228.87  Close this week below & the descending channel bottom is likely, able  …]
+(AMD. The week of 7 Dec closed 420.28, inside 387.88–519.56. The new 387.88, 519.56 & 630.67
+ sit on the channel lines the first box reads at 382.61, 514.29 & 633.46 a week earlier. Of those
+ 633.46 was retired on 12 Dec, & 382.61 & 514.29 stay, the restored call standing on them. The
+ first box already holds 606.00 & 267.07, the high area of Oct 2025, a double top. The transcript runs 519.56 together as 51956 & 387.88 as 3878.)
+

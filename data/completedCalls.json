@@ -703,6 +703,17 @@
     "target": 711.96
   },
   {
+    "ticker": "META",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "target",
+    "stageDate": "2026-12-14",
+    "confirm": 636.62,
+    "invalidation": 570.66,
+    "target": 696.12
+  },
+  {
     "ticker": "MLM",
     "pattern": "Descending Channel",
     "timeframe": "daily",

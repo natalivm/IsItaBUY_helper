@@ -1,0 +1,40 @@
+(TSLA, from the Wicked Stocks report of Fri 4 Dec 2026 - its if-then calls, its bias, and two
+ of the unrated levels named in the Monday report.
+
+ RETIRED FROM swing-levels.pine ON 11 Dec 2026, at the owner's instruction, after the Wicked
+ Stocks commentary of Fri 11 Dec replaced them. The 4 Dec star panel (19 prices) and the other
+ four unrated levels (557.42, 498.83, 270.88, 231.16) stay in the paste box.
+
+ Why each went, checked against Yahoo's daily candles:
+ - bias Bearish ... hold for the lower 350s: played out. 350.13 traded on 9 Dec (low 348.17).
+   The 11 Dec bias replaced it.
+ - < 404.11 => 388.02: fired on the 7 Dec close of 368.12, the gap down having already taken
+   price through 388.02.
+ - < 388.02 => 350.13: fired on the same 7 Dec close; 350.13 was reached on 9 Dec.
+ - < 350.13 => 270.88: fired on the 9 Dec close of 349.02. The 11 Dec commentary moved the
+   go-short line to a close below 344.31, with 270.88 by the end of February at the latest.
+ - > 432.42 => 453.40: never fired (the highest close was 424.76 on 3 Dec) and its window, a
+   close above Tue or Wed with 453.40 by Fri of the week of 30 Nov, has passed.
+ - > 428.79 => 498.83: never fired, and the 11 Dec commentary did not repeat it.
+ - 428.79, the weekly rising channel top: the 11 Dec commentary quotes the channel top at 433.16.
+   498.83's own note still names 428.79, as the report wrote it.
+ - 352.71, the weekly rising two-thirds speed line: the 11 Dec commentary quotes the weekly
+   two-thirds speed line at 344.31. A rising line cannot fall 8.40 in a week, so it was redrawn,
+   and 344.31 is the current reading.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 8 lines, exactly as they stood, restorable by pasting the two blocks below back into the
+ Swing Levels paste box. The last bias line in a ticker wins, so put the bias above the 11 Dec
+ block, or leave it out, if the 11 Dec bias should still be the one read.)
+TSLA:
+428.79 -  Wkly rising channel top back to the Jul low. Contained last week's highs
+352.71 -  Rising two thirds speed line on the wkly
+TSLA:
+bias Bearish. Path of least resistance is down. Sell the upper 420s, hold for the lower 350s.
+< 404.11 => 388.02 @1-2d  Close below today & 388.02 is likely Tue or Wed at the latest
+< 388.02 => 350.13 @1-2w  Close below over 3–5 d & 350.13 is expected within 1–2 wk
+< 350.13 => 270.88  Below here & the 352.71 speed line, aggressive sellers into later Q1
+> 432.42 => 453.40 @3d  1% violation threshold. Close above Tue or Wed & 453.40 by Fri
+> 428.79 => 498.83 @2-3m  Hold above into the wkly close & 498.83 within 2–3 mo

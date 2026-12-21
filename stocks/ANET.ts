@@ -5,10 +5,10 @@ export const ANET = defineStock({
   name: 'Arista Networks',
   sector: 'Cloud Networking',
   themeColor: '#6366f1',
-  updatedOn: '12/05',
+  updatedOn: '12/19',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
-  currentPrice: 196.05,
+  currentPrice: 226.2,
   fairPriceRange: '$190 - $289',  // stockanalysis.com analyst target range, Oct 9 2026
   shares0: 1280,       // Q4 2026 guided diluted (TIKR Q3 actual 1,278.20 weighted diluted, 1,262.20 basic)
   rev25: 9006,         // FY2025. FY26 is now $13,352M from TIKR's actual quarters ($2,709.0 + $3,035.7 + $3,657.6) plus the $3.95B Q4 guide midpoint — +48.3%, against the $12.68B consensus this file was built on. FY27 is guided to ~$18.5B.
@@ -18,9 +18,9 @@ export const ANET = defineStock({
   debt: 0,
   beta: 1.64,          // TIKR 5-year beta, Nov 6 2026 (was 1.10). This raises the WACC and is the single biggest adverse input in this update.
   costDebt: 0.045,
-  rsRating: 77,         // IBD RS per user, 11/07/2026 (83 -> 99 -> 77). Still over the 70 momentum line, and the
+  rsRating: 99,         // IBD RS per user, 12/19/2026 (99 -> 77 -> 99). Model unchanged at the Dec 19 review: the +19% week was analyst moves (JPM focus list $270), no new fundamentals; the base case now reads HOLD at ~5.4%/yr. Previously 77: Still over the 70 momentum line, and the
                         // 11.5% CAGR clears the hard 10% BUY line without the quality boost, so nothing moves.
-  rsTrend: 'falling',   // 99 -> 77 on the user's own successive reads
+  rsTrend: 'rising',    // 77 -> 99 on the user's own successive reads
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 7 2026) — call plus TIKR quarterly actuals
   // ─────────────────────────────────────────────────────────────────────────

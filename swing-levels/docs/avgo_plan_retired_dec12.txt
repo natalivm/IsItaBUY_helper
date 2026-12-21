@@ -1,0 +1,61 @@
+(AVGO, the trade plan the user sent on 11 Dec 2026 as it stood in the second paste box after its
+ trim on 12 Dec - its 7 levels, its 6 calls and its bias, all redrawn by Claude off the fib layer's
+ ladders, and the three comments that went with them.
+
+ RETIRED FROM swing-levels.pine ON 12 Dec 2026, at the owner's instruction (replace avgo with this
+ plan), when the Wicked Market Leaders weekly of 12 Dec became AVGO's plan. The commentary's
+ levels, calls and bias are in the second box in its place.
+
+ Where it stood at the 11 Dec close, checked against Yahoo's daily candles:
+ - > 335 => 370: fired on 1 Dec, stopped by the < 326 on the 4 Dec close of 317.18, and fired
+   again on 11 Dec, a close of 350.80. 370 was not reached (high 353.22).
+ - > 370 => 380 and 392, > 392 => 400 and 410: never fired.
+ - < 326 => 300s: fired on 4 Dec; the 7 Dec low was 300.75.
+ - bias Bounced from 278.00 ... Daily < 326 ends the long plan: replaced by the commentary's.
+ - 410, 400, 392, 380, 370, 335, 326: the plan's own prices, unrated, not part of the
+   commentary's read. The commentary's levels are 495, 407.55, 390.43, 353.58, 289.96 and 228.87.
+
+ The fib layer still draws the ladders the comments quote; they are computed, not pasted, so
+ nothing about them went with this. The 11 Dec plan before either trim is in
+ docs/avgo_plan_trimmed_dec12.txt, and the 6 Dec weekly read it replaced in
+ docs/avgo_weekly_retired_dec11.txt.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 14 lines and the 3 comments, exactly as they stood, restorable by pasting the block below
+ back into the second paste box. The last bias line in a ticker wins, so take the 12 Dec bias out,
+ or put the block after it, if this plan's bias should be the one read.)
+(AVGO, the trade plan the user sent on 11 Dec 2026, trimmed on 12 Dec at the user's request to 7
+ of its 24 levels, w/ the calls & bias redrawn by Claude as a swing plan off the fib layer's
+ ladders. Every price kept is the plan's, unchanged. Its entry 370, its final support 335, its
+ ✕ 326 & its targets 380, 392, 400 & 410, a zone keeping one line. The 17 dropped levels & the
+ plan's own 8 calls & bias are archived whole in docs/avgo_plan_trimmed_dec12.txt, w/ the 12
+ level first trim.)
+(The fibs as the fib layer drew them on the daily chart at the 11 Dec close, ATR 19.28. Recent,
+ the leg from the 25 Nov low 278.00 to the 11 Dec high 353.22, still rising. Its 0.236 is 335.47
+ & its 0.382 is 324.49. Major, the 30 Mar low 289.96 to the 3 Jun high 495.00, w/ the decline
+ from it now at 278.00. Its 0.786 is 333.84, its 0.618 368.29, its 0.5 392.48 & its 0.382 416.67.
+ A new high of the leg moves the recent ladder up, & a rise to ~374 confirms 278.00 as a major
+ low & redraws the major ladder from it, so read later fibs off the dotted lines. A shorter
+ chart's ladders run off its own swings & differ.)
+(The swing structure. Lower highs at 432.73 on 10 Aug, 380.84 on 6 Oct & 369.82 on 12 Nov,
+ w/ 369.26 on 19 Nov, a lower low at 278.00 on 25 Nov, then a higher low at 300.75 on 7 Dec. A
+ close above 369.82 is the first higher high. The calls are on daily closes & carry no time. The
+ ▲ 335 fired on 1 Dec & was stopped by the ▼ 326 on 4 Dec, & fired again on 11 Dec. Fri 11 Dec
+ traded 329.50–353.22 & closed 350.80.)
+AVGO:
+bias Bounced from 278.00 through the major 0.786 & closed 350.80, just under the 353.22 high of the leg & 19 short of 370, where the major 0.618 & the Nov double top sit. Don't chase it there. Buy a pullback that holds 335 on a daily close, ✕ a daily close < 326. A daily close > 370 is the first higher high & the breakout → 380 & 392. Daily ▼ 326 ends the long plan.
+410 -  410–412, the plan's highest resistance for now & the last target, under the major 0.382 at 416.67. Take the rest off into it
+400 -  The plan's 400–402, where a strong breakout could extend. The first target > 392
+392 -  The plan's 388–392 target zone, topped by the major 0.5 at 392.48. A daily close above it → 400 & 410–412
+380 -  The plan's test of 380, on the 6 Oct high 380.84, the lower high before 369.82. First target > 370
+370 -  The breakout. A daily close above it reclaims the major 0.618, 368.29, & clears the Nov double top at 369.82, the first higher high. The plan's 367–369 sits just under it
+335 -  The plan's final support, on the recent 0.236 at 335.47 & the major 0.786 at 333.84. The pullback buy
+326 -  ✕. No daily close under it, per the plan. Its 328–326 last support, w/ the recent 0.382, 324.49, just under
+> 335 => 370  The pullback buy. A daily close back > 335 after a dip under it, at the recent 0.236 & the major 0.786. ✕ a daily close < 326, ~9 of risk. Past the 353.22 high, 370 is 3.9R. Take profit into 367–370, the major 0.618 & the Nov double top
+> 370 => 380  The breakout. A daily close > 370 reclaims the major 0.618 & clears 369.82, the first higher high. ✕ daily ▼ 353.22, the high of the leg, ~17 of risk. 380 is the 6 Oct high 380.84
+> 370 => 392  Then 388–392, the major 0.5 at its top, 1.3R. By then the major ladder may have redrawn from 278.00, & 392 stays as the plan's level
+> 392 => 400  A daily close > 392 is over the major 0.5. The plan's 400–402 is next
+> 392 => 410  Then 410–412, the plan's highest resistance, under the major 0.382 at 416.67. From the 370 breakout, ✕ < 353.22, it is 2.4R
+< 326 => 300s  ✕ for the long plan. Under it the recent 0.382, 324.49, is lost & the 0.618 & 0.786, 306.73 & 294.10, are next, w/ the 7 Dec higher low 300.75 between them

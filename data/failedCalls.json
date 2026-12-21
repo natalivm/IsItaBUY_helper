@@ -324,6 +324,30 @@
     "lastPrice": 705.43
   },
   {
+    "ticker": "CACI",
+    "pattern": "Rising Wedge",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 461.73,
+    "invalidation": 680.94,
+    "target": 241.37,
+    "lastPrice": 722.9
+  },
+  {
+    "ticker": "CAKE",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 103.33,
+    "invalidation": 99.61,
+    "target": 121.42,
+    "lastPrice": 97.73
+  },
+  {
     "ticker": "CCJ",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -346,6 +370,18 @@
     "invalidation": 32.55,
     "target": 27.17,
     "lastPrice": 33.58
+  },
+  {
+    "ticker": "CELH",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-16",
+    "confirm": 35.77,
+    "invalidation": 34.4,
+    "target": 42.53,
+    "lastPrice": 34.58
   },
   {
     "ticker": "CLS",
@@ -612,6 +648,30 @@
     "lastPrice": 62.88
   },
   {
+    "ticker": "FISV",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-08",
+    "confirm": 59.38,
+    "invalidation": 54.01,
+    "target": 65.92,
+    "lastPrice": 52.33
+  },
+  {
+    "ticker": "FLYW",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-10-27",
+    "confirm": 19.18,
+    "invalidation": 18.41,
+    "target": 25.01,
+    "lastPrice": 22.04
+  },
+  {
     "ticker": "FN",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -840,6 +900,18 @@
     "lastPrice": 209.76
   },
   {
+    "ticker": "MARA",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-07",
+    "confirm": 6.02,
+    "invalidation": 4.95,
+    "target": 9.58,
+    "lastPrice": 4.75
+  },
+  {
     "ticker": "META",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -936,6 +1008,18 @@
     "lastPrice": 498.3
   },
   {
+    "ticker": "MSFT",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-08",
+    "confirm": 465.51,
+    "invalidation": 468.8,
+    "target": 358.26,
+    "lastPrice": 476.88
+  },
+  {
     "ticker": "MU",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -958,6 +1042,18 @@
     "invalidation": 140.54,
     "target": 71.87,
     "lastPrice": 128.64
+  },
+  {
+    "ticker": "NFLX",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-15",
+    "confirm": 61.26,
+    "invalidation": 51.32,
+    "target": 68.65,
+    "lastPrice": 59.6
   },
   {
     "ticker": "NRG",
@@ -994,6 +1090,18 @@
     "invalidation": 151.31,
     "target": 53.23,
     "lastPrice": 165.05
+  },
+  {
+    "ticker": "NVDA",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-07",
+    "confirm": 153.47,
+    "invalidation": 138.17,
+    "target": 175.97,
+    "lastPrice": 130.87
   },
   {
     "ticker": "OIH",
@@ -1068,6 +1176,18 @@
     "lastPrice": 57.24
   },
   {
+    "ticker": "OXY",
+    "pattern": "Descending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 59.55,
+    "invalidation": 51.0,
+    "target": 88.29,
+    "lastPrice": 50.11
+  },
+  {
     "ticker": "PAAS",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -1078,6 +1198,18 @@
     "invalidation": 35.12,
     "target": 67.45,
     "lastPrice": 41.17
+  },
+  {
+    "ticker": "PAAS",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-11",
+    "confirm": 36.22,
+    "invalidation": 34.54,
+    "target": 44.83,
+    "lastPrice": 33.84
   },
   {
     "ticker": "PANW",
