@@ -1,0 +1,40 @@
+(TSLA, the 16 one-star levels of the Wicked Stocks support & resistance panel of Fri 4 Dec 2026, as
+ they stood in the first TSLA block of the first paste box, its minors & its session & intra-day
+ containments.
+
+ RETIRED FROM swing-levels.pine ON 16 Dec 2026, at the owner's instruction (150 bars + retire 16
+ minors), after the owner found TSLA's labels overlapping. 29 of TSLA's 33 level labels sat
+ between 297 & 453, more than a daily pane has rows of text for, so the labels stacked well off
+ their lines or printed over each other. The rest of the panel stays, 428.14 & 417.83 (****) &
+ 350.13 (***), & so do 557.42 & 498.83 of 4 Dec, 348.23 of 11 Dec & the block dated 2026-12-16.
+
+ Each was a single-star minor drawn as a tick, & none was a trigger or target of a call in the
+ box. Beside the 16 Dec block, 435.52 sat 0.06 under 435.58, 397.45 0.15 over 397.30, 377.58 0.79
+ over 376.79, & 359.86 & 354.02 2.73 over & 3.11 under 357.13. On Yahoo's daily candles Tue 15 Dec
+ traded 365.65-379.02 & closed 366.18, between 359.86 & 368.27.
+
+ Notes in docs/plan_notes.txt & the README that name these prices are left as written.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 16 lines exactly as they stood, in their order, under the header of the block they stood
+ in, restorable by pasting each back into that block in price order, between the panel levels
+ above & below it. They would draw as ticks again at the default of 2 stars for full lines.)
+TSLA:
+453.40 *  session containment
+445.27 *  minor
+440.22 *  minor
+435.52 *  minor
+432.42 *  (1% above 428.14)
+410.65 *  minor
+407.46 *  minor
+404.11 *  intra-day containment
+397.45 *  minor
+394.22 *  minor
+388.02 *  session containment
+377.58 *  minor
+372.50 *  minor
+368.27 *  intra-day containment
+359.86 *  minor
+354.02 *  minor

@@ -1,0 +1,22 @@
+(TSLA, one level from the Wicked Stocks commentary of Fri 11 Dec 2026, 433.16, the channel top.
+
+ RETIRED FROM swing-levels.pine ON 15 Dec 2026, at the owner's instruction (yes remove 433.16),
+ after the review of Tue 15 Dec went in as the TSLA block dated 2026-12-15. That review reads the
+ channel top at 435.58, "presently", taken here as the same weekly line a bar later, so 433.16
+ stands in that block as the was line of 435.58, dated 8 Dec. Listed as well, it drew flat 2.42
+ under the sloped line, two lines where the reports mean one. Every other TSLA level stays in the
+ box: the 4 Dec star panel, 557.42 and 498.83, 348.23 of 11 Dec, and the 15 Dec block.
+
+ Its note names the 417.83-433.16 resistance range, where it can top out again through Jan & fall
+ away. The 15 Dec review puts that zone at 420.17-435.58, a short sale zone, in its 435.58 note.
+ 433.16 was no trigger or target of a call still in the box: the calls that named it went on 13
+ and 15 Dec (docs/tsla_plan_retired_dec13.txt, docs/tsla_plan_retired_dec15.txt). On Yahoo's
+ daily candles to Fri 11 Dec the high since 30 Nov is 430.50 on 3 Dec, under it.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal, and 433.16 is still the was line of 435.58.
+
+ The line exactly as it stood, under the header of the block it stood in, restorable by pasting
+ it back into the first paste box above 348.23 in that block. It would draw flat beside 435.58.)
+TSLA:
+433.16 -  Channel top. Top of the 417.83–433.16 resistance range, where it can top out again through Jan & fall away

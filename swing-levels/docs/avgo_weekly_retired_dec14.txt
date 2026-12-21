@@ -1,0 +1,39 @@
+(AVGO, the Wicked Market Leaders weekly of 12 Dec 2026 as it stood in the second paste box: its
+ date line, bias, 6 levels and 5 calls.
+
+ RETIRED FROM swing-levels.pine ON 14 Dec 2026, at the owner's instruction (remove the whole 12 dec
+ block), once the user's AVGO update of 14 Dec was in the second box after it. That block's bias
+ was already the one read; its levels and calls are now AVGO's only ones.
+
+ Where each call stood at the close of Fri 11 Dec, 329.50-353.22, close 350.80, the last close on
+ Yahoo's daily candles here:
+ - > 353.58 => 390.43: not fired. Fri's high was 353.22 & it closed under.
+ - > 390.43 => 495 and 550s: never fired.
+ - < 353.58 => 289.96: Fri's close was already under 353.58, so on the call's first session, Mon
+   14 Dec, it would have stood in force from that close if it held. Retired before that close was
+   known here.
+ - < 289.96 => 228.87: not fired.
+
+ Beside the 14 Dec block: 353.58 sat 0.58 over its 353, & its 390.43 & 407.55 inside its 388-392
+ & 407-414. 495, 289.96 & 228.87 have nothing near them there.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 14 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the second paste box before the 14 Dec AVGO block. The last bias line in a
+ ticker wins, so put it before that block to keep the 14 Dec bias the one read.)
+AVGO:
+from 2026-12-12
+bias Consolidating since Sep, when it settled below the rising channel bottom. Holding < 353.58 keeps 289.96 in play, the old low that captured selling over the last month & a half, & may yield the 220s. A close > 353.58 → 390.43, & a Mon open above it sets that up within 3–5 d, where price could top out through Jan. 407.55 matters intra-week only. Wkly ▲ 390.43, maybe by the end of Dec, is the turning point into Q1, a significant buy signal for the 495 high in 2–3 mo & the 550s & climbing in 3–5 mo. Wkly ▼ 289.96 → 228.87, able to contain selling through Jan & into Feb
+495 -  The high. Within 2–3 mo of ▲ 390.43
+407.55 -  Still meaningful on an intra-week basis. Can be ignored by longer-term swing traders once 390.43 is closed above
+390.43 -  Descending channel top, the aggressive up pivot & the turning point into & through Q1. Settled above, a significant buy signal & a resumption of the bull trend
+353.58 -  The structure price is very close to. Not 390.43 w/o a close above it. A Mon open above sets up 390.43 within 3–5 d, where it could top out through Jan
+289.96 -  The old low. Captured selling over the last month & a half & stays in play while holding < 353.58
+228.87 -  The 220s, the descending channel bottom. A clear objective only after a close this week < 289.96. Able to contain selling through Jan, even into Feb
+> 353.58 => 390.43  ▲ the structure for 390.43. A Mon open above sets it up within 3–5 d, a swing trade for the week ahead, where it could top out through Jan & fall away
+> 390.43 => 495 @2-3m  Close above, maybe by the end of Dec, a significant buy signal. The 495 high within 2–3 mo
+> 390.43 => 550s @3-5m  A resumption of bull trend activity, the 550s & climbing within 3–5 mo
+< 353.58 => 289.96  Holding below keeps the old low in play
+< 289.96 => 228.87  Close this week below & the descending channel bottom is likely, able to contain selling through Jan & into Feb

@@ -1,0 +1,70 @@
+(TSLA, the Wicked Stocks review of Tue 15 Dec 2026 as it stood in the first paste box: its date
+ line, bias, 10 levels with the 4 was lines under them, and 11 calls.
+
+ RETIRED FROM swing-levels.pine ON 16 Dec 2026, at the owner's instruction (yes replace it), when
+ the Wicked Stocks review of Wed 16 Dec replaced it. That review is in the first box in its place
+ as the TSLA block dated 2026-12-16. Every other TSLA level stays: the 4 Dec star panel, 557.42 &
+ 498.83, and of the 11 Dec levels 348.23. The same day the owner said to leave out a second TSLA
+ video of 15 Dec, a next-day setup in round numbers (long > 385, short < 362); nothing of it was
+ entered.
+
+ Where each call stood. Yahoo's daily candles: Mon 14 Dec 349.03-370.58, close 362.57; Tue 15 Dec
+ 365.65-379.02, close 366.18 (tools/fixtures/tsla_daily_dec15.json).
+ - > 345.84 => 376.79, 397.30, 420.17: in force from the Tue 15 Dec close, the call's first
+   session, both closes being above 345.84. Tue's high 379.02 traded through 376.79 that same day,
+   which the script does not count, a target counting only on a day after the fire; the 16 Dec
+   review says the 3-5 d target was met on Tue. 397.30 & 420.17 not reached. The 16 Dec review
+   buys the 346.34-348.23 area on a 3-5 wk basis back into the 420s, so it stands there as
+   > 346.34 => 420s.
+ - > 376.79 => 397.30: not fired; Tue traded to 379.02 and closed 366.18 under it. The 16 Dec
+   review keeps it, now within 2-3 d.
+ - > 397.30 => 420s-430s: not fired. The 16 Dec review: a settlement above sets up a retest of
+   420.17-435.58, no time given.
+ - > 420.17 => 550s: not fired. Not given on 16 Dec, which says only that there is no reason to be
+   long long term until back over 420.17.
+ - < 345.84 => 321.96, 297.38, 269.49: not fired, Tue having closed 366.18. The 16 Dec review moves
+   the close to 346.34 for 297.38 in 2-3 wk & 269.49 by the end of Feb, and does not name 321.96.
+ - < 346.78 => 260s, 230s: not fired. The 16 Dec review keeps the 260s over the next few months,
+   adds 297.38 & 269.49 to the same close, and names no call to the 230s.
+ - 345.84, the rising two-thirds speed line, is read 346.34 on 16 Dec and is now the was line of
+   that reading; its own was line, 345.34 of 14 Dec, is kept here. 352.94 & 321.96, with 321.71
+   under it, are not given on 16 Dec. 435.58, 420.17, 397.30, 346.78, 297.38, 269.49 & 231.35 are
+   given again and stand in that block with its notes; 435.58 keeps 433.16 and 269.49 keeps 270.88
+   as their was lines, dated 9 Dec there, a week before that block's Wednesday, as 8 Dec was a
+   week before this block's Tuesday.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 28 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the first paste box before the 16 Dec block. The last bias line in a
+ ticker wins, so put it before that block to keep the 16 Dec bias the one read. Its levels would
+ draw beside the same prices of 16 Dec.)
+TSLA:
+from 2026-12-15
+bias Near-term strength. Fri made a new low & closed higher, a mini reversal, & Mon closed above Fri's high 352.94. Bottom pick 345.84–348.23 for 3–5 d & 3–5 wk swings. 420.17–435.58 is a short sale zone, 3–5 wk & 3–5 mo. Could trade 346.78–420.17 through Jan, but the likelier outcome is a close < 346.78, today, this wk or in the next mo or two, a sell signal ↓ the 260s & 230s by the end of Q1. No reason to be short unless a close today < 345.84 or Fri < 346.78. Long term not buying into later 2027 unless a wkly settle > 420.17
+435.58 -  Channel top, presently. Tested a few wk ago. Top of the 420.17–435.58 short sale zone, 3–5 wk & 3–5 mo, to exit longs or short back into the 340s
+was 433.16 on 2026-12-08
+420.17 -  Rising two-yr channel bottom. Closed below in Jul, a long-term sell signal yet to play out. Pushed through it substantially a few wk ago. A wkly settle above, the 550s within ~6 mo
+397.30 -  5/8 Fibonacci. Can place a wkly high there, top out through next wk & fall away
+352.94 -  Fri's high, an intraday support level. Mon closed above it, near-term strength
+346.78 -  Wkly support. A close this Fri below is a sell signal on weakness, the likelier outcome, now or in the next mo or two
+345.84 -  Rising two thirds speed line, captured last Fri's low. Bottom of the 345.84–348.23 buy area, 3–5 d & 3–5 wk
+was 345.34 on 2026-12-14
+321.96 -  Longer-term trend line on the daily chart. Attainable by Fri's close w/ present volatility after a close today < 345.84
+was 321.71 on 2026-12-14
+297.38 -  The Jul low, over the next 2–3 wk after a close today < 345.84
+269.49 -  Descending channel bottom, dropping wkly. Converges this spring w/ 231.35, narrowing into Apr–May into the 240s. 231.35–269.49 well suited to contain selling through all of 2027
+was 270.88 on 2026-12-08
+231.35 -  Horizontal channel bottom. Investment grade support, buy the 230s & 260s in the months ahead
+> 345.84 => 376.79 @3-5d  Bottom pick 345.84–348.23, maybe long already. 3–5 d swing traders hold out for 376.79
+> 345.84 => 397.30 @1-2w  1–2 wk swing traders, 397.30
+> 345.84 => 420.17 @3-5w  3–5 wk swing traders, 420.17, the start of a wide zone ↑ 435.58 to sell, exit longs or short back into the 340s
+> 376.79 => 397.30 @3-5d  A test today is an area to exit longs, & for day traders & 3–5 d swing traders a short back into the 340s. A close above is another 3–5 d swing trade ↑ 397.30
+> 397.30 => 420s-430s @1-2w  A settle above & the 420s–430s within another wk or two, the long-term resistance 420.17–435.58
+> 420.17 => 550s @6m  A wkly settle above, the 550s objective within ~6 mo
+< 345.84 => 321.96 @2026-12-18  Close below today, Tue 15 Dec. 321.96 attainable by Fri's close w/ present volatility
+< 345.84 => 297.38 @2-3w  The Jul low over the next 2–3 wk
+< 345.84 => 269.49 @2027-02-28  Over the next 1–2 mo, by the end of Feb or sooner
+< 346.78 => 260s @2027-03-31  A close this Fri below, a sell signal on weakness. 3–5 mo, the 260s by the end of Q1
+< 346.78 => 230s @2027-03-31  & the 230s by the end of Q1

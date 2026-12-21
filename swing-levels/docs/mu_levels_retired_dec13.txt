@@ -1,0 +1,25 @@
+(MU, two levels from the Wicked Market Leaders weekly of 6 Dec 2026, entered that day from the
+ commentary: 786.26 and 727.08, both spoken, neither on that week's chart.
+
+ RETIRED FROM swing-levels.pine ON 13 Dec 2026, at the owner's instruction, after the trading
+ video of the weekend of 12 Dec went into the second box as MU's block dated 2026-12-13. Each sat
+ within 3.57 of a line that block draws, so the chart drew two lines a few dollars or cents apart.
+ Every other 6 Dec MU level stays in the first box: 1255.00, 725, 720.69, 691.75, 538.38 and
+ 311.49.
+
+ Why each went, checked against Yahoo's daily candles:
+ - 786.26: "in reach this week", the week of 7 Dec, which topped at 776.73 on 10 Dec and fell
+   short. Its note names 996.38, retired on 12 Dec as last week's reading of 992.50. The video's
+   782.69, the 13 Nov open, sits 3.57 below it.
+ - 727.08: last week's close as said on 6 Dec, the close of Fri 4 Dec. Its note says Mon could go
+   either way, which was Mon 7 Dec. The video's fib 0.382 at 726.97 sits 0.11 below it.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ Both lines, exactly as they stood, under the header of the block they stood in, restorable by
+ pasting the block below back into the first paste box. Each would draw beside the video's line
+ that replaced it.)
+MU:
+786.26 -  In reach this week. A wkly close above brings 996.38 within 2–3 wk
+727.08 -  Last week's close, above the high of the low & the channel top by a hair. Mon could go either way

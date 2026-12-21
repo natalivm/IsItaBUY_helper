@@ -168,8 +168,14 @@ def brief_for(tk, b, win_from, rearm, near):
                                 % (tk, ("▼ " if dn else "▲ ") + px(tp), px(tg), " (%s)" % ww if ww else "",
                                    day_words(k['fire']), c, go, back))
         elif k['pending'] and thru:
-            out['next'].append("**%s** %s → %s%s: close %.2f is already %s it, so the call is in force from the next close if that holds"
-                               % (tk, ("▼ " if dn else "▲ ") + px(tp), px(tg), " (%s)" % k['win'][3] if k['win'][3] else "", c, side))
+            # A call dated after the next session waits for its own first one (a weekend rolls on).
+            nxt = _d(last) + dt.timedelta(days=3 if _d(last).weekday() == 4 else 1)
+            first = sp.roll_day(k['frm']) if k['frm'] else nxt
+            when = ("the next close" if first <= nxt
+                    else "the close of %s, the call's first session," % day_words(first.isoformat(), dow=True))
+            out['next'].append("**%s** %s → %s%s: close %.2f is already %s it, so the call is in force from %s if that holds"
+                               % (tk, ("▼ " if dn else "▲ ") + px(tp), px(tg), " (%s)" % k['win'][3] if k['win'][3] else "",
+                                  c, side, when))
     # triggers the next close could cross
     if atr:
         seen = []
@@ -179,7 +185,9 @@ def brief_for(tk, b, win_from, rearm, near):
                 continue
             d = abs(c - tp)
             if d <= near * atr:
-                quiet = "" if k['armed'] else ". Quiet since it last crossed: it fires again only after a close %.2g ATR away" % rearm
+                # A call whose day is still ahead is armed again on that day whatever its trigger did
+                # before (the Pine puts it aside), so only a call already running can be quiet.
+                quiet = "" if k['armed'] or k['pending'] else ". Quiet since it last crossed: it fires again only after a close %.2g ATR away" % rearm
                 seen.append((d / atr, "**%s** %s is %.2f away (%.2f ATR). Close %.2f → %s%s"
                              % (tk, arrow(k), d, d / atr, c, targets(calls, tp, dn), quiet)))
         out['near'] = seen

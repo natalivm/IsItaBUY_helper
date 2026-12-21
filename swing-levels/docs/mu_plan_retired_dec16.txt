@@ -1,0 +1,70 @@
+(MU, the user's trading plan of Mon 14 Dec 2026 as it stood in the second paste box, its date
+ line, bias, 28 levels & 12 calls.
+
+ RETIRED FROM swing-levels.pine ON 16 Dec 2026, at the owner's instruction (retire the whole 14
+ Dec plan), after the owner found too many levels on MU. It was MU's only dated block, so MU
+ keeps the 5 levels of the Market Leaders wkly of 6 Dec in the first box, 1255.00, 720.69,
+ 691.75, 538.38 & 311.49, & has no calls or bias left.
+
+ The plan played out on its day. On Yahoo's daily candles Mon 14 Dec opened 765.26, traded to
+ 806.34, through the 772 entry & every call target up to 798-800 (810-811 was 3.66 short), then
+ fell through 751-750 to 738.27, inside 743-738, & closed 739.65. Tue 15 Dec traded 742.00-776.59
+ & closed 743.26. 734-735, 721-719 & 711 were not reached.
+
+ Where each call stood on daily closes, as the script reads them
+ - > 772, all eight targets. No close above 772, 756.75 on Fri 11 Dec, 739.65 on Mon & 743.26 on
+   Tue, so none fired, though the session of 14 Dec traded through the entry & to 798-800.
+ - < 750 => 743-738 & 734-735. Fired on the 14 Dec close, 739.65, the calls' own day. Both are
+   zones in words, which the script does not test. Tue's low 742.00 was inside 743-738.
+ - < 734 => 721-719 & 711. No close below 734, so not fired.
+
+ Notes in docs/plan_notes.txt & the README that name these prices are left as written.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All 43 lines exactly as they stood, the header & date line included, restorable by pasting the
+ block below back into the second paste box. Its bias would be the last MU bias & so the one read.)
+MU:
+from 2026-12-14
+bias Calls ~772, the ideal entry, or 770, aggressive & higher risk. 776–778 is the first resistance, take some profits, & 784 the main target. If momentum stays strong, 787–789, 791–795, 798–800, 810–811, 822–827 & a stretch to 832. Scale out approaching 787–789, don't wait for the absolute top. Puts once it breaks < 751–750, entry 750–749, for 743–738 & minor support 734–735, & if 734 fails 721–719 & 711. Expect reactions in 758–745. ✕ to your own risk tolerance or below key support, no price given
+832 -  The stretch target
+827 -  Top of 822–827
+822 -  822–827, a target if momentum stays strong
+811 -  Top of 810–811
+810 -  810–811, a target if momentum stays strong
+800 -  Top of 798–800
+798 -  798–800, a target if momentum stays strong
+795 -  Top of 791–795
+791 -  791–795, a target if momentum stays strong
+789 -  Top of 787–789
+787 -  787–789, the 1st target if momentum stays strong. Scale out approaching it & lock in profits, don't wait for the absolute top
+784 -  The main target for calls
+778 -  Top of 776–778
+776 -  776–778, the first resistance. Consider taking some profits here
+772 -  Around here, the ideal entry for calls
+770 -  Around here, the aggressive entry for calls, higher risk
+758 -  Top of 758–745, where price may pause or bounce before continuing lower
+751 -  Top of 751–750. Below it the bears gain control
+750 -  Bottom of 751–750 & top of the 750–749 entry for puts
+749 -  Bottom of the 750–749 entry for puts
+745 -  Bottom of 758–745, where price may pause or bounce before continuing lower
+743 -  Top of 743–738, the 1st downside target
+738 -  Bottom of 743–738
+735 -  Top of 734–735, minor support
+734 -  734–735, minor support. If 734 fails, 721–719 & 711
+721 -  Top of 721–719
+719 -  721–719, a target if 734 fails
+711 -  The next target if 734 fails
+> 772 => 776-778  Calls ~772, the ideal entry, or 770, aggressive & higher risk. 776–778 is the first resistance, consider taking some profits
+> 772 => 784  The main target
+> 772 => 787-789  If momentum stays strong. Scale out approaching it & lock in profits, don't wait for the absolute top
+> 772 => 791-795  If momentum stays strong
+> 772 => 798-800  If momentum stays strong
+> 772 => 810-811  If momentum stays strong
+> 772 => 822-827  If momentum stays strong
+> 772 => 832  The stretch target
+< 750 => 743-738  The bears gain control < 751–750, puts entry 750–749. Expect reactions in 758–745, a pause or a bounce, before it continues lower
+< 750 => 734-735  Minor support
+< 734 => 721-719  If 734 fails
+< 734 => 711  Then 711

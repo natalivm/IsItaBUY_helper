@@ -1,0 +1,41 @@
+(Four levels, each an older reading beside a newer report's line for nearly the same price:
+ META 640.70 and MU 725 from the Wicked Market Leaders weekly of 6 Dec 2026 (first box), and
+ AMZN 239.5 and TSLA 352 from the trading video of Thu 10 Dec 2026 (second box).
+
+ RETIRED FROM swing-levels.pine ON 13 Dec 2026, at the owner's instruction, after a check of the
+ stocks that had bounced off their late-Nov lows for the same correction as MU's 727.08 and
+ 786.26 (docs/mu_levels_retired_dec13.txt). Each drew within 3.70 of a newer line, so the chart
+ drew two where the reports mean one, and the note of each described a day or a week now past.
+
+ Why each went, checked against Yahoo's daily candles:
+ - META 640.70: "▲ this week & 679.60 is likely next week", said for the week of 7 Dec. Mon 7 Dec
+   closed 650.60, above it, & 679.60 was reached on Fri 11 Dec, high 687.93, close 687.34. The
+   10 Dec video's 640 sits 0.70 below it & its trigger 637 3.70 below. META had bounced 23% off
+   its 20 Nov low.
+ - MU 725: the channel top as recalled from memory, "725 & change", not exact. "Last week closed
+   above it by a hair" was the week of 30 Nov, closed 727.08 on Fri 4 Dec. The weekend video's fib
+   726.97 sits 1.97 above it. MU had bounced 38% off its 25 Nov low.
+ - AMZN 239.5: the video's triangle bottom, 0.05 above 239.45, the channel bottom of the Market
+   Leaders weekly of 12 Dec and the trigger of its two calls. The video's call below 246.8 for
+   239.5 stays in the box, so its target stays too. AMZN had bounced 7% off its 25 Nov low.
+ - TSLA 352: the video's triangle breakdown, "< 352 TSLA stays in breakdown mode". TSLA has
+   closed below it since 9 Dec, & the 14 Dec block's trigger 352.94, Fri 11 Dec's high as the
+   commentary gives it (352.95 on Yahoo), sits 0.94 above it. It was the only line of its block, so the block's header went with it.
+
+ SCOPE: removed from swing-levels.pine only. No price has been lost from the project; this file
+ is the record of the removal.
+
+ All four lines, exactly as they stood, each under the header of the block it stood in, with the
+ box it stood in. Restorable by pasting each block back into its box, the TSLA and AMZN ones into
+ the second box, the AMZN line into the block dated 2026-12-10, after 248.)
+META:
+640.70 -  ▲ this week & 679.60 is likely next week
+
+MU:
+725 -  Channel top as recalled from memory, 725 & change, so not an exact price. Last week closed above it by a hair
+
+AMZN:
+239.5 -  The triangle bottom, where a lost 200 DMA should send it. Below it is breakdown mode
+
+TSLA:
+352 -  Broke down the triangle. < 352 TSLA stays in breakdown mode. Bullish again only back above it, a false breakdown & a bounce
