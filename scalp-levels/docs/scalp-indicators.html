@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1544 lines</span><span>105.2 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1598 lines</span><span>109.4 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -224,6 +224,8 @@ refSkip    = input.string(&quot;&quot;, &quot;Skip these tickers&quot;, group = 
 autoT1Dn   = input.float(1.27, &quot;T1: down − u ×&quot;, step = 0.01, group = GRP_AU, tooltip = &quot;How far T1 sits past its trigger on the bear ladder: 1.27, the median of GOAT&#x27;s ladders from 10 to 21 Dec 2026, against 1.35 up.&quot;)
 <span class="c">// Added 22 Dec 2026, last for the same reason.</span>
 autoBuf    = input.float(0.16, &quot;Triggers: pre-market high / low ± u ×&quot;, minval = 0, step = 0.01, group = GRP_AU, tooltip = &quot;The up trigger sits this far above the pre-market high and the down trigger this far below the pre-market low. The range runs from 04:00 ET over every 5m bar opening before 09:15, and is frozen from then on.\n\nOn GOAT&#x27;s ladders from 10 to 21 Dec 2026, 49 of 64 triggers sat 0 to 0.22 u outside that range, median 0.16. The other 15 sat inside it, by 0.1 to 7 u, and no rule found so far says when.&quot;)
+<span class="c">// Added 22 Dec 2026, last for the same reason.</span>
+premGap    = input.float(0.50, &quot;Within $ of each other, draw one line&quot;, minval = 0, step = 0.05, group = GRP_RF, tooltip = &quot;Two lines this close are one level on the chart, so only one is drawn.\n\nToday&#x27;s pre-market high or low takes priority over a ladder level, setup level or +extra beside it. The previous day&#x27;s high or low takes priority over the previous month&#x27;s.\n\nOnly the drawing gives way: alerts, the dashboard state and the setups still use every level. 0 draws both.&quot;)
 
 <span class="c">// Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the</span>
 <span class="c">// glyph opens its tooltip.</span>
@@ -714,6 +716,31 @@ refSkipped() =&gt;
     hit
 refOff = refSkipped()
 
+<span class="c">// The pre-market high and low take priority over a level close to them (the owner, 22 Dec 2026:</span>
+<span class="c">// within 50 cents they take priority and both need not be displayed). Within premGap dollars of a PreM line that is drawn,</span>
+<span class="c">// a ladder level, setup level or +extra is not drawn: the PreM line stands for both. With the</span>
+<span class="c">// computed ladder this is most days, since its triggers sit only autoBuf u outside the pre-market</span>
+<span class="c">// range - 0.19 on NVDA, 0.43 on TSLA. Only the drawing gives way; every check still uses the level.</span>
+bool premOn = showPreMkt and not refOff and premGap &gt; 0
+premFor(float v) =&gt;
+    na(v) or not premOn ? na : not na(preHigh) and math.abs(v - preHigh) &lt;= premGap ? preHigh : not na(preLow) and math.abs(v - preLow) &lt;= premGap ? preLow : na
+premOk(array&lt;float&gt; lv) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    for v in lv
+        if na(premFor(v))
+            out.push(v)
+    out
+<span class="c">// The same list with each level that gave way replaced by the PreM price drawn in its place, for</span>
+<span class="c">// the dashboard&#x27;s &quot;next up / next down&quot;, which reads what is on the chart.</span>
+premSwap(array&lt;float&gt; lv) =&gt;
+    array&lt;float&gt; out = array.new&lt;float&gt;()
+    for v in lv
+        float p = premFor(v)
+        float w = na(p) ? v : p
+        if not out.includes(w)
+            out.push(w)
+    out
+
 <span class="c">// Sort the queue high to low, then shift each label right of the one above it when they are closer</span>
 <span class="c">// together than gap. Selection sort: at most a few dozen levels, once per redraw.</span>
 <span class="c">//</span>
@@ -762,17 +789,19 @@ drawSetups(int x1, int x2, float gap) =&gt;
             color  c  = setupColor(st.kind)
             string mk = setupMark(st.kind) + (st.counter ? &quot;⚠️&quot; : &quot;&quot;)
             bool   rb = st.kind == &quot;Rejection&quot; or st.kind == &quot;Bounce&quot;
-            lvLines.push(line.new(x1, st.trig, x2, st.trig, color = c, width = lineWidth + 1))
-            marks.put(st.trig, marks.contains(st.trig) ? marks.get(st.trig) + mk : mk)
-            if not cols.contains(st.trig)
-                cols.put(st.trig, c)
+            if na(premFor(st.trig))
+                lvLines.push(line.new(x1, st.trig, x2, st.trig, color = c, width = lineWidth + 1))
+                marks.put(st.trig, marks.contains(st.trig) ? marks.get(st.trig) + mk : mk)
+                if not cols.contains(st.trig)
+                    cols.put(st.trig, c)
             if not rb or showRBtg
                 for t in st.tgts
-                    lvLines.push(line.new(x1, t, x2, t, color = rb ? color.new(c, 35) : c, width = lineWidth, style = rb ? line.style_dotted : line.style_solid))
-                    string m = setupMark(st.kind)
-                    marks.put(t, marks.contains(t) ? (str.contains(marks.get(t), m) ? marks.get(t) : marks.get(t) + m) : m)
-                    if not cols.contains(t)
-                        cols.put(t, c)
+                    if na(premFor(t))
+                        lvLines.push(line.new(x1, t, x2, t, color = rb ? color.new(c, 35) : c, width = lineWidth, style = rb ? line.style_dotted : line.style_solid))
+                        string m = setupMark(st.kind)
+                        marks.put(t, marks.contains(t) ? (str.contains(marks.get(t), m) ? marks.get(t) : marks.get(t) + m) : m)
+                        if not cols.contains(t)
+                            cols.put(t, c)
     array&lt;float&gt; pxs = marks.keys()
     pxs.sort(order.descending)
     float prev = na
@@ -839,15 +868,15 @@ if barstate.islast and (tfScalp or tfSwing)
             float e = autoTrigErr * bandU
             lvBoxes.push(box.new(x1, bulls.get(0) + e, x2, bulls.get(0) - e, border_color = color.new(autoBullCol, 80), bgcolor = color.new(autoBullCol, 90)))
             lvBoxes.push(box.new(x1, bears.get(0) + e, x2, bears.get(0) - e, border_color = color.new(autoBearCol, 80), bgcolor = color.new(autoBearCol, 90)))
-        drawLevels(bulls, isComputed ? autoBullCol : bullColor, &quot;▲&quot;, x1, x2, line.style_solid)
-        drawLevels(bears, isComputed ? autoBearCol : bearColor, &quot;▼&quot;, x1, x2, line.style_solid)
+        drawLevels(premOk(bulls), isComputed ? autoBullCol : bullColor, &quot;▲&quot;, x1, x2, line.style_solid)
+        drawLevels(premOk(bears), isComputed ? autoBearCol : bearColor, &quot;▼&quot;, x1, x2, line.style_solid)
         if showCtr and not na(ladderCtr)
             drawLevels(array.from(ladderCtr), ctrCol, &quot;○&quot;, x1, x2, line.style_dotted)
 <span class="c">    // Extras last and outside the if/else: they are additional to setups, pasted levels and the</span>
 <span class="c">    // computed ladder alike, never instead of any of them.</span>
     if tfScalp and pastedOn
-        drawLevels(extBull, extCol, &quot;▲&quot;, x1, x2, line.style_dashed)
-        drawLevels(extBear, extCol, &quot;▼&quot;, x1, x2, line.style_dashed)
+        drawLevels(premOk(extBull), extCol, &quot;▲&quot;, x1, x2, line.style_dashed)
+        drawLevels(premOk(extBear), extCol, &quot;▼&quot;, x1, x2, line.style_dashed)
     if tfSwing
         drawLevels(swgBull, swingCol, &quot;▲&quot;, x1, x2, line.style_dashed)
         drawLevels(swgBear, swingCol, &quot;▼&quot;, x1, x2, line.style_dashed)
@@ -888,6 +917,26 @@ if barstate.islast and (tfScalp or tfSwing)
         rfT.push(3)
         rfN.push(&quot;PrevM L&quot;)
         rfC.push(prevMCol)
+<span class="c">    // A previous-month high or low within premGap of a previous-day high or low is not drawn: the</span>
+<span class="c">    // day takes priority and one line stands for both (the owner, 22 Dec 2026). Taken out before</span>
+<span class="c">    // the cascade below picks, so it holds on fast charts too.</span>
+    if premGap &gt; 0 and rfV.size() &gt; 0
+        array&lt;int&gt; drop = array.new&lt;int&gt;()
+        for [mi, x] in rfV
+            if rfT.get(mi) == 3 and not na(x)
+                bool nearDay = false
+                for [dj, y] in rfV
+                    if rfT.get(dj) == 1 and not na(y) and math.abs(x - y) &lt;= premGap
+                        nearDay := true
+                if nearDay
+                    drop.push(mi)
+        if drop.size() &gt; 0
+            for k = drop.size() - 1 to 0
+                int di = drop.get(k)
+                rfV.remove(di)
+                rfT.remove(di)
+                rfN.remove(di)
+                rfC.remove(di)
     if refCascade and tfDense and not refOff
         int ia = refPick(rfV, rfT, true)
         int ib = refPick(rfV, rfT, false)
@@ -1517,10 +1566,12 @@ nearestLv(array&lt;float&gt; src, bool up) =&gt;
 
 var table dash = table.new(position.top_right, 3, 13, bgcolor = color.new(color.black, 18), border_color = color.new(color.gray, 60), border_width = 1)
 
-dRow(table t, int r, string k, string v, color vc, string note) =&gt;
-    table.cell(t, 0, r, k,    text_color = color.new(color.white, 35), text_size = size.small, text_halign = text.align_left)
-    table.cell(t, 1, r, v,    text_color = vc,                          text_size = size.small, text_halign = text.align_right)
-    table.cell(t, 2, r, note, text_color = color.new(color.white, 55), text_size = size.small, text_halign = text.align_left)
+<span class="c">// Kept narrow on purpose (22 Dec 2026, the owner: &quot;make the dashboard more narrow&quot;): short keys and</span>
+<span class="c">// a short third column. Anything longer goes in the row&#x27;s tooltip, shown on hover or tap.</span>
+dRow(table t, int r, string k, string v, color vc, string note, string tip) =&gt;
+    table.cell(t, 0, r, k,    text_color = color.new(color.white, 35), text_size = size.small, text_halign = text.align_left, tooltip = tip)
+    table.cell(t, 1, r, v,    text_color = vc,                          text_size = size.small, text_halign = text.align_right, tooltip = tip)
+    table.cell(t, 2, r, note, text_color = color.new(color.white, 55), text_size = size.small, text_halign = text.align_left, tooltip = tip)
 
 if showDash and barstate.islast
     table.clear(dash, 0, 0, 2, 12)
@@ -1529,9 +1580,10 @@ if showDash and barstate.islast
 <span class="c">    // every price currently drawn on this chart, so &quot;nearest&quot; matches what you can see</span>
     array&lt;float&gt; drawn = array.new&lt;float&gt;()
     if tfScalp
-        drawn.concat(allLv.copy())
-        drawn.concat(extBull.copy())
-        drawn.concat(extBear.copy())
+        drawn.concat(premSwap(allLv))
+        if pastedOn
+            drawn.concat(premSwap(extBull))
+            drawn.concat(premSwap(extBear))
     if tfSwing
         drawn.concat(swgBull.copy())
         drawn.concat(swgBear.copy())
@@ -1548,21 +1600,23 @@ if showDash and barstate.islast
     float  atrPc = na(uAtr) or na(close) or close == 0 ? na : uAtr / close * 100
 
     int r = 0
-    dRow(dash, r, syminfo.ticker, src, srcC, tfScalp and tfSwing ? &quot;scalp + swing&quot; : tfSwing ? &quot;swing only&quot; : tfScalp ? &quot;scalp&quot; : &quot;hidden here&quot;)
+    dRow(dash, r, syminfo.ticker, src, srcC, tfScalp and tfSwing ? &quot;both&quot; : tfSwing ? &quot;swing&quot; : tfScalp ? &quot;&quot; : &quot;hidden&quot;, &quot;Where this ticker&#x27;s levels come from: computed by this script, A+ setups or published levels pasted in the box. Third column: which levels this timeframe shows (blank = scalp levels).&quot;)
     r += 1
-    dRow(dash, r, &quot;daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;), simple&quot;, na(uAtr) ? &quot;n/a&quot; : str.tostring(uAtr, format.mintick), color.new(color.white, 0), na(atrPc) ? &quot;&quot; : str.tostring(atrPc, &quot;#.#&quot;) + &quot;% of price&quot;)
+    dRow(dash, r, &quot;ATR &quot; + str.tostring(autoAtrLen), na(uAtr) ? &quot;n/a&quot; : str.tostring(uAtr, format.mintick), color.new(color.white, 0), na(atrPc) ? &quot;&quot; : str.tostring(atrPc, &quot;#.#&quot;) + &quot;%&quot;, &quot;Daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;): the simple average of the last &quot; + str.tostring(autoAtrLen) + &quot; daily true ranges, through yesterday&#x27;s close. Third column: as a % of price.&quot;)
     r += 1
     float pdPc = na(pdClose) or na(close) or pdClose == 0 ? na : (close - pdClose) / pdClose * 100
-    dRow(dash, r, &quot;prior close (this chart)&quot;, na(pdClose) ? &quot;n/a&quot; : str.tostring(pdClose, format.mintick), color.new(color.white, 0), na(pdPc) ? &quot;&quot; : (pdPc &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(pdPc, &quot;#.##&quot;) + &quot;% today&quot;)
+    dRow(dash, r, &quot;prev close&quot;, na(pdClose) ? &quot;n/a&quot; : str.tostring(pdClose, format.mintick), color.new(color.white, 0), na(pdPc) ? &quot;&quot; : (pdPc &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(pdPc, &quot;#.##&quot;) + &quot;%&quot;, &quot;The previous session&#x27;s close on this chart, and how far price is from it today.&quot;)
     r += 1
-    dRow(dash, r, &quot;u  = ATR x &quot; + str.tostring(autoUnit, &quot;#.###&quot;), na(uNow) ? &quot;n/a&quot; : str.tostring(uNow, format.mintick), color.new(color.white, 0), na(lvU) or lvU &lt;= 0 ? &quot;1 ATR = &quot; + (na(uNow) or uNow == 0 ? &quot;n/a&quot; : str.tostring(uAtr / uNow, &quot;#.#&quot;)) + &quot; u&quot; : &quot;ladder&#x27;s own u &quot; + str.tostring(lvU, format.mintick) + (na(uAtr) or uAtr == 0 ? &quot;&quot; : &quot; = ATR x &quot; + str.tostring(lvU / uAtr, &quot;#.###&quot;)) + &quot;, used below&quot;)
+    bool   ownU = not na(lvU) and lvU &gt; 0
+    float  uShow = ownU ? lvU : uNow
+    dRow(dash, r, &quot;u&quot;, na(uShow) ? &quot;n/a&quot; : str.tostring(uShow, format.mintick), color.new(color.white, 0), na(uShow) or na(uAtr) or uAtr == 0 ? &quot;&quot; : str.tostring(uShow / uAtr, &quot;#.###&quot;) + &quot; ATR&quot;, ownU ? &quot;u, the drawn ladder&#x27;s own T2 - T1, which every distance below is measured in. The computed ladder&#x27;s u is &quot; + str.tostring(autoUnit, &quot;#.###&quot;) + &quot; x ATR&quot; + (na(uNow) ? &quot;&quot; : &quot; = &quot; + str.tostring(uNow, format.mintick)) + &quot;.&quot; : &quot;u = &quot; + str.tostring(autoUnit, &quot;#.###&quot;) + &quot; x ATR, the unit every level and distance is measured in.&quot;)
     r += 1
 
     float up = nearestLv(drawn, true)
     float dn = nearestLv(drawn, false)
-    dRow(dash, r, &quot;next level up&quot;, na(up) ? &quot;-&quot; : str.tostring(up, format.mintick), bullColor, na(up) or na(dU) or dU == 0 ? &quot;&quot; : &quot;+&quot; + str.tostring((up - close) / dU, &quot;#.##&quot;) + &quot; u&quot;)
+    dRow(dash, r, &quot;next up&quot;, na(up) ? &quot;-&quot; : str.tostring(up, format.mintick), bullColor, na(up) or na(dU) or dU == 0 ? &quot;&quot; : &quot;+&quot; + str.tostring((up - close) / dU, &quot;#.##&quot;) + &quot; u&quot;, &quot;The nearest drawn level above price, and how far away it is in u.&quot;)
     r += 1
-    dRow(dash, r, &quot;next level down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(dU) or dU == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / dU, &quot;#.##&quot;) + &quot; u&quot;)
+    dRow(dash, r, &quot;next down&quot;, na(dn) ? &quot;-&quot; : str.tostring(dn, format.mintick), bearColor, na(dn) or na(dU) or dU == 0 ? &quot;&quot; : &quot;-&quot; + str.tostring((close - dn) / dU, &quot;#.##&quot;) + &quot; u&quot;, &quot;The nearest drawn level below price, and how far away it is in u.&quot;)
     r += 1
 <span class="c">    // The centre is reported but deliberately kept out of nearestLv above: price sits closer to it</span>
 <span class="c">    // than to anything else most of the day, and it would push the trigger - the line you act on -</span>
@@ -1571,7 +1625,7 @@ if showDash and barstate.islast
     if not na(ladderCtr)
         float ctrU = na(ladderU) ? uNow : ladderU
         float cOff = na(ctrU) or ctrU == 0 ? na : (close - ladderCtr) / ctrU
-        dRow(dash, r, &quot;ladder centre&quot;, str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? &quot;&quot; : &quot;price &quot; + (cOff &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(cOff, &quot;#.##&quot;) + &quot; u off it&quot;)
+        dRow(dash, r, &quot;centre&quot;, str.tostring(ladderCtr, format.mintick), color.new(color.silver, 0), na(cOff) ? &quot;&quot; : (cOff &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + str.tostring(cOff, &quot;#.##&quot;) + &quot; u&quot;, &quot;The midpoint between the two triggers, and how far price is from it in u. Not a level.&quot;)
         r += 1
 
 <span class="c">    // Which state the ladder says price is in. The arrows cannot say this: a level gets its glyph</span>
@@ -1587,10 +1641,10 @@ if showDash and barstate.islast
         float dtrig = bears.get(0)
         bool  upOn  = close &gt; utrig
         bool  dnOn  = close &lt; dtrig
-        string stTx = upOn ? &quot;breakout in play&quot; : dnOn ? &quot;breakdown in play&quot; : &quot;between triggers&quot;
+        string stTx = upOn ? &quot;breakout&quot; : dnOn ? &quot;breakdown&quot; : &quot;between&quot;
         color  stCo = upOn ? bullColor : dnOn ? bearColor : color.new(color.white, 35)
-        string stNo = upOn or dnOn or utrig &lt;= dtrig ? &quot;&quot; : str.tostring(100 * (close - dtrig) / (utrig - dtrig), &quot;#&quot;) + &quot;% across the gap&quot;
-        dRow(dash, r, &quot;ladder state&quot;, stTx, stCo, stNo)
+        string stNo = upOn or dnOn or utrig &lt;= dtrig ? &quot;&quot; : str.tostring(100 * (close - dtrig) / (utrig - dtrig), &quot;#&quot;) + &quot;%&quot;
+        dRow(dash, r, &quot;state&quot;, stTx, stCo, stNo, &quot;Breakout: price above the up trigger. Breakdown: below the down trigger. Between: between the two, with how far up the gap price is (0% = on the down trigger, 100% = on the up trigger).&quot;)
         r += 1
 
     int nCtr = showCtr and tfScalp and not na(ladderCtr) ? 1 : 0
@@ -1604,7 +1658,7 @@ if showDash and barstate.islast
         dNote := dNote == &quot;&quot; ? rTx : dNote + &quot;, &quot; + rTx
     else if refOff
         dNote := dNote == &quot;&quot; ? &quot;reference levels off for &quot; + syminfo.ticker : dNote + &quot;, reference off&quot;
-    dRow(dash, r, &quot;levels drawn&quot;, str.tostring(drawn.size() + nCtr + nRef), color.new(color.white, 0), dNote)
+    dRow(dash, r, &quot;drawn&quot;, str.tostring(drawn.size() + nCtr + nRef), color.new(color.white, 0), nRef &gt; 0 ? str.tostring(nRef) + &quot; ref&quot; : &quot;&quot;, &quot;Lines on the chart&quot; + (dNote == &quot;&quot; ? &quot;.&quot; : &quot;: &quot; + dNote + &quot;.&quot;))
     r += 1
 
 <span class="c">    // which setups have fired today, and how many of their targets are in</span>
@@ -1615,17 +1669,17 @@ if showDash and barstate.islast
             if st.fired
                 fired := fired + (fired == &quot;&quot; ? &quot;&quot; : &quot; &quot;) + setupMark(st.kind)
                 hits  += st.hit
-        dRow(dash, r, &quot;fired today&quot;, fired == &quot;&quot; ? &quot;none yet&quot; : fired, fired == &quot;&quot; ? color.new(color.white, 45) : starColor, hits &gt; 0 ? str.tostring(hits) + &quot; target&quot; + (hits == 1 ? &quot;&quot; : &quot;s&quot;) + &quot; hit&quot; : &quot;&quot;)
+        dRow(dash, r, &quot;fired&quot;, fired == &quot;&quot; ? &quot;none yet&quot; : fired, fired == &quot;&quot; ? color.new(color.white, 45) : starColor, hits &gt; 0 ? str.tostring(hits) + &quot; hit&quot; : &quot;&quot;, &quot;The A+ setups that have fired today, and how many of their targets price has reached.&quot;)
         r += 1
 
     if dashWatch
-        dRow(dash, r, &quot;watchlist&quot;, &quot;ATR&quot;, color.new(color.white, 35), &quot;% of price&quot;)
+        dRow(dash, r, &quot;watchlist&quot;, &quot;ATR&quot;, color.new(color.white, 35), &quot;%&quot;, &quot;Each ticker&#x27;s daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;), and that ATR as a % of its price.&quot;)
         r += 1
         for [i, sym] in array.from(wl1, wl2, wl3, wl4, wl5, wl6)
             if sym != &quot;&quot; and r &lt; 13
                 float wa = i == 0 ? a1 : i == 1 ? a2 : i == 2 ? a3 : i == 3 ? a4 : i == 4 ? a5 : a6
                 float wp = i == 0 ? p1 : i == 1 ? p2 : i == 2 ? p3 : i == 3 ? p4 : i == 4 ? p5 : p6
-                dRow(dash, r, sym, na(wa) ? &quot;n/a&quot; : str.tostring(wa, &quot;#.##&quot;), color.new(color.white, 0), na(wa) or na(wp) or wp == 0 ? &quot;&quot; : str.tostring(wa / wp * 100, &quot;#.#&quot;) + &quot;%&quot;)
+                dRow(dash, r, sym, na(wa) ? &quot;n/a&quot; : str.tostring(wa, &quot;#.##&quot;), color.new(color.white, 0), na(wa) or na(wp) or wp == 0 ? &quot;&quot; : str.tostring(wa / wp * 100, &quot;#.#&quot;) + &quot;%&quot;, &quot;&quot;)
                 r += 1
 </code></pre>
   </article>

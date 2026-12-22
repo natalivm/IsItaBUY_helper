@@ -2436,3 +2436,30 @@ checks `autoBuf`):
 
 A chart that already carries the indicator keeps its saved inputs, so the new defaults only arrive
 with Settings -> Defaults -> Reset settings, or by adding the indicator again.
+
+### Tue 22 Dec: a narrower dashboard, and the pre-market high / low in place of a level beside it
+
+Two display changes, both from the owner, with no effect on any level or check.
+
+**The dashboard is narrower** (*"can you make the dashboard more narrow at the top?"*). Keys are
+short (`ATR 14`, `prev close`, `u`, `next up`, `centre`, `state`, `drawn`, `fired`) and the third
+column carries only a number - `7.7%`, `0.150 ATR`, `+0.71 u`, `65%`, `4 ref`. Everything that used
+to be spelled out there is in the row's tooltip. With MU's numbers the widest cells went from 86
+characters to 27.
+
+**The pre-market high and low take the place of a level within 50 cents of them** (*"when we
+have prev m high or low close to the level like within 50 cents they should take priority we
+don't need to display both"*, on an NVDA chart showing ▲ 136.67 beside PreM H 136.49 and ▼ 133.17
+beside PreM L 133.35). New input `premGap`, $0.50, declared last: any ladder level, A+ setup level
+or +extra within that of a drawn PreM line is not drawn, and the dashboard's next up / next down
+name the PreM price instead. Alerts, the ladder state and the setups still use the level itself.
+With the computed ladder this is most days, because its triggers sit only 0.16 u outside the
+pre-market range: 0.19 on NVDA, 0.29 on SPY, 0.43 on TSLA, but 1.47 on MU, where both stay. 0
+draws both.
+
+**And the previous day takes priority over the previous month** (the owner: *"if we have prev day
+low or high within month low or high it should also take priority we don't need to show both"*).
+On the same `premGap`, now labelled "Within $ of each other, draw one line": a PrevM H or L within
+$0.50 of a drawn PrevD H or L is not drawn. It is taken out before the fast-chart cascade picks
+the nearest level each side, so it holds on 5m as well. The previous week is not part of it: the
+owner named the day and the month.
