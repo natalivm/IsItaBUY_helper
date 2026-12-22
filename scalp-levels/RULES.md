@@ -2325,3 +2325,51 @@ same ladder itself (`Pasted, compute the rest` is the default), so a stock missi
 is not a stock without levels. Only a stale pasted line produces a blank chart. What is left of
 that shape is `+AMD` and `+GOOGL`, partial reads from 4 Dec at the top of their range, which
 draw beside a live ladder and suppress nothing.
+
+### Tue 22 Dec: which levels to day-trade - GOAT's; our computed ladder has no edge in any shape
+
+The owner: *"calibrate our levels and define which one to use for day trading"*, in the GOAT
+format - an up trigger with three targets and a down trigger with three. `tools/computed_test.py`
+rebuilds our computed ladder for every morning in Yahoo's 60-day 5m window from what was known
+before 09:15 (pre-market range midpoint, ATR14 at the prior close, the frozen constants) on 14
+stocks, and scores its break pair with the same test the A+ ladders passed on 21 Dec: from the
+firing close, T1 before an equal move against, against the same ladder shifted in half-u steps.
+
+| ladder | tickers | fired | T1 first | shifted | real minus shifted, date-clustered 95% |
+|---|---|---|---|---|---|
+| **A+ / GOAT break pair** (21 Dec) | SPY QQQ NVDA TSLA | 85 | **64%** | 50% | **+15 [+4, +27]** |
+| computed, pre-market mid | the same four | 271 | 50% | 53% | -3 [-11, +4] |
+| computed, pre-market mid | the other ten | 690 | 53% | 51% | +2 [-3, +7] |
+| computed, previous close | all 14 | 914 | 52% | 52% | -0 [-4, +4] |
+| computed, shape refitted (below) | all 14 | 766 | 52% | 50% | - |
+
+**GOAT's levels carry information about the next move and ours do not, whatever the anchor or
+shape.** On the same four tickers over the same weeks GOAT's ladder is 14 points clear of chance
+and ours sits on it. So the rule for day trading: **trade GOAT's ladder** - from an A+ message or
+read off GOAT Scalps Alpha - and treat a `~` line as a placeholder in the same format that marks
+where a ladder of the right size would sit, not as a level with an edge. Where a GOAT read is
+available it replaces the computed line, which the box already does by design.
+
+**Calibrated against GOAT's own ladders, ours is close in size and placement and still not the
+same levels.** Over 75 A+ ladders: u/ATR reads a median 0.1560 against the constant's 0.1569, so
+the unit is right. The centre sits a median 0.33 u from the pre-market range midpoint and 0.32 u
+from the last pre-market print, against 1.63 u from the previous close, so the anchor is right
+too - 0.06 u in the second half of December. The shape is where it differs: GOAT's medians are a
+trigger gap of 1.98 u and T1 1.38 / 1.14, T3 4.90 / 4.84, against our 2.33, 1.14 / 1.51, 3.95 /
+5.69. Refitted on the 43 ladders before 10 Dec and tested on the 32 after, the median rung miss
+falls from 0.80 u to 0.70 u, and the ladders whose rungs typically sit within 0.5 u of GOAT's from
+7 of 32 to 12. That is a real improvement in looking like GOAT and no improvement in trading
+like it: 52% against 50%. What is left is each ladder's own placement, which an ATR multiple
+cannot reproduce, and that placement is where the 14 points are. The constants are not changed.
+
+**Today was the anchor's worst day, and it was GOAT's ladder that moved, not price.** All four A+
+ladders and MU's read off the chart sat well above the pre-market range: centre minus pre-market
+mid +0.91 u SPY, +3.58 QQQ, +4.92 TSLA, +6.68 NVDA, +5.03 MU, where the previous four sessions
+read 0.00 to 0.94. SPY's sixteen prices were Monday's to the cent, and MU's centre at 809.74
+sits 1.06 u over Monday's 800.00 close. On a gap like today's, GOAT's ladder was drawn before the
+move and ours where price is. TSLA traded 382.68 to 393.13 under its 396.98 down trigger all day,
+so none of its setups could fire, and MU traded around its 772.25 second target.
+
+MU's ladder read off GOAT Scalps Alpha, Tue 22 Dec: `822.67, 833.00, 842.20, 866.00 | 796.80,
+781.45, 772.25, 751.25`, u 9.20 on both sides, u/ATR 0.1483, trigger gap 2.81 u. Not entered in the
+box: the owner sent it as the reference for today, after the close.
