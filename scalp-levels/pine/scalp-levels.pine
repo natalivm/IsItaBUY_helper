@@ -36,8 +36,9 @@ const int    autoAtrLen = 14
 
 const string M_MANUAL   = "Pasted only"
 const string M_FALLBACK = "Pasted, compute the rest"
+const string M_AUTO     = "Computed on every ticker"
 
-levelMode  = input.string(M_FALLBACK, "Levels source", options = [M_MANUAL, M_FALLBACK], group = GRP_LV)
+levelMode  = input.string(M_AUTO, "Levels source", options = [M_AUTO, M_FALLBACK, M_MANUAL], group = GRP_LV, tooltip = "Computed on every ticker: the script draws its own ladder on every chart, and the box below is read only by the calibration panel.\n\nPasted, compute the rest: a ticker in the box draws its pasted levels, any other the computed ladder.\n\nPasted only: nothing is computed.")
 levelsText = input.text_area("A+ Scalp Setups - Tues Dec 22\n\nSPY\n❌ Rejection 736.29 🔻 732.04, 729.92, 727.31\n🔻 Breakdown 729.51 🔻 727.61, 725.79, 722.59 ⚠️ counter-trend\n🔼 Breakout 732.04 🔼 734.73, 736.55, 742.71\n🔄 Bounce 729.80 🔼 732.37, 734.49, 739.90\nBias (before 10:00) Bullish — watch for rejection first\n(after 10:00) Bullish — watch for dips to be likely bought\n\nTSLA\n❌ Rejection 410.49 🔻 404.54, 402.04, 399.54\n🔻 Breakdown 396.98 🔻 394.04, 391.33, 386.42 ⚠️ counter-trend\n🔼 Breakout 404.54 🔼 408.62, 411.33, 417.19\n🔄 Bounce 397.52 🔼 402.60, 405.76, 409.28\nBias (before 10:00) Bullish — watch for bounce first\n(after 10:00) Bullish — watch for trend continuation likely\n\nNVDA\n❌ Rejection 146.66 🔻 144.30, 142.94, 141.17\n🔻 Breakdown 141.16 🔻 138.65, 137.48, 132.85\n🔼 Breakout 144.30 🔼 146.16, 147.33, 159.98\n🔄 Bounce 141.09 🔼 143.08, 144.44, 153.07\nBias (before 10:00) Neutral — watch for bounce first\n(after 10:00) Lean Bearish — watch for rips to be likely sold\n\nQQQ\n❌ Rejection 685.57 🔻 680.12, 677.39, 673.61\n🔻 Breakdown 675.54 🔻 672.06, 669.73, 663.33\n🔼 Breakout 680.12 🔼 695.57, 697.90, 705.75 ⚠️ counter-trend\n🔄 Bounce 676.41 🔼 681.60, 684.33, 695.57\nBias (before 10:00) Bearish — watch for rejection first\n(after 10:00) Bearish — watch for rips to be likely sold\n\n(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Tue 22 Dec, and\n they replace Monday's, archived in docs/levels_dec22_pre_aplus_archive.txt. Entered exactly\n as published. SPY's sixteen prices are Monday's to the cent; its bias text and the\n counter-trend tag on its down side are what changed. Every ladder gives the same u on both\n sides to the cent - SPY 1.82, TSLA 2.71, NVDA 1.17, QQQ 2.33 - and u/ATR14 at Monday's close\n reads NVDA 0.1275, QQQ 0.1361, SPY 0.1388, TSLA 0.1488, all under the generator's 0.1569.\n The overnight gap has already taken price under all four down triggers. At 09:23 ET SPY\n 728.54 was 0.97 under its 729.51; QQQ 670.07 was past its first target 672.06; TSLA 389.98\n and NVDA 134.70 were past their first two. None of the four has its triggers straddling the\n pre-market range, and all four sit off its midpoint, by 0.91 u on SPY, 3.58 on QQQ, 4.92 on\n TSLA and 6.68 on NVDA, while SPY's and QQQ's centres sit within 0.4 u of Monday's close: the\n message was built before most of the move. A down trigger fires on the first regular-session\n close under it, and where that close is already past the first target there is no first leg\n left to trade; the 21 Dec target test in RULES.md counts those apart for that reason.)\n\n(Seven computed, Tue 22 Dec, with tools/gen_pm.py. AMD, AVGO and NFLX at 09:23 ET, the only\n names on the board outside the A+ four with nothing pasted for them. MU, META, AMZN and PLTR\n at 11:47 ET on the owner's instruction: their chart reads of 6, 11 and 14 Dec sat entirely\n below price - PLTR 2.0 ATR over its highest rung, AMZN 1.7, META 0.9, MU 0.2 - and a pasted\n line keeps the indicator from computing one, so those charts drew nothing where price was.\n The four reads are archived word for word in docs/levels_dec22_intraday_archive.txt, and a\n fresh read off the chart replaces any of these. Anchored on the pre-market range midpoint\n over 5m bars dated today and stamped before 09:15 ET, no offset, so an 11:47 run draws the\n same ladder a 09:23 run would; u = 0.1569 x ATR14 at Monday's close; triggers 2.33 u apart;\n rungs 1.14 and 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws\n gray. Monday's three are archived in docs/levels_dec22_pre_aplus_archive.txt. Pre-market\n range as a fraction of ATR: NFLX 0.24, AMD 0.31, PLTR 0.31, AMZN 0.33, META 0.33, AVGO 0.37,\n MU 0.47. If the scheduled pre-market refresh has published its own three, those stand on the\n page and these should agree with them to within a cent or two of ATR rounding.)\n~AMD: 485.31, 491.65, 497.21, 507.27 | 472.36, 463.96, 458.40, 440.72\n~AVGO: 387.95, 391.26, 394.16, 399.40 | 381.20, 376.82, 373.92, 364.70\n~NFLX: 64.00, 64.36, 64.67, 65.23 | 63.28, 62.81, 62.50, 61.51\n~MU: 774.35, 785.45, 795.19, 812.80 | 751.68, 736.98, 727.24, 696.29\n~META: 730.20, 734.75, 738.74, 745.96 | 720.90, 714.88, 710.89, 698.20\n~AMZN: 270.65, 272.12, 273.41, 275.74 | 267.65, 265.70, 264.41, 260.31\n~PLTR: 203.68, 205.26, 206.65, 209.17 | 200.44, 198.34, 196.95, 192.53\n\n(GOOGL, AAPL and MSFT read off the GOAT indicator on the owner's 5m charts, Mon 21 Dec,\n between 10:20 and 10:50 ET. PUBLISHED. They replace GOOGL's and MSFT's computed ladders and\n AAPL's 14 Dec read, all archived in docs/levels_dec21_intraday_archive.txt. GOOGL's two\n sides give u = 1.28 and 1.27, a 0.8% split; AAPL's 1.02 and 1.02 and MSFT's 2.27 and 2.27,\n to the cent - the check that each was read correctly off the screen. Against ATR14 at\n Friday's close that is u/ATR 0.1268 for GOOGL, 0.1373 for AAPL and 0.1465 for MSFT, all\n under the generator's 0.1569 like the four A+ ladders.\n Centre against the pre-market midpoint the computed ladders anchored on: GOOGL 3.77 u above\n it, the worst miss on record, past META's 2.64 u on 11 Dec - it is the one 283.20 print at\n 08:05 the 09:22 note named, and without it the miss is 0.67 u. MSFT 1.38 u above, AAPL 0.45 u.\n None of the three has its triggers straddling its pre-market range, and on today's seven\n real ladders that condition has now told centred from off-centre seven times out of seven.)\nGOOGL: 294.40, 295.43, 296.71, 308.44 | 292.55, 291.00, 289.73, 283.34\nAAPL: 339.23, 341.55, 342.57, 344.57 | 336.40, 335.50, 334.48, 330.70\nMSFT: 461.48, 466.32, 468.59, 475.55 | 458.05, 453.28, 451.01, 446.13\n\n(AMD and GOOGL read off the GOAT indicator on Thu 4 Dec, partial ladders, on +lines beside\n their computed ones. Eleven sessions old, and both now sit entirely below price: AMD at\n 508.38 is 37.62 over the highest of them and GOOGL at 293.69 is 5.43 over. Left as read -\n these are published levels, not plans, so no rule retires them, but they are stale.)\n+AMD: 441.11, 462.21, 470.76 | 428.29, 418.76\n+GOOGL: 280.68, 282.59, 284.32, 288.26 |", "Pasted levels", tooltip = "Paste the A+ Scalp Setups message as it comes — the ticker, then ❌ Rejection / 🔻 Breakdown / 🔼 Breakout / 🔄 Bounce, each a trigger and its targets, then Bias. One line or many, emojis and commas are fine.\n\nThe simple format still works too, one ticker per line:\nTICKER: bull levels | bear levels\n\nBoth can sit in the same box; a ticker's setups win over its simple line.\n\nPut + in front of a simple line (+AMD: 538.81, 561.59 | ) to draw it dashed as an EXTRA set, alongside whatever that ticker already has. A ticker can carry its own levels and a + line at once, and the + line never suppresses the computed ladder.\n\nPut ^ in front of a simple line (^TSLA: 415, 428, ... | 380, 375, ...) to mark it as a SWING plan. It draws only from the timeframe set below upward (4h by default), so a hundred-point swing structure stays off your 5m chart. On a daily chart the swing levels are the only thing drawn.\n\nPut ~ in front of a simple line (~MU: 743.24, ... | 723.06, ...) to mark it as computed rather than published. It then draws gray with the uncertainty band, exactly like a ladder the script worked out itself, so a number you generated is never mistaken for one off the indicator.", group = GRP_LV)
 bullColor  = input.color(#00e676, "▲ Bull", group = GRP_LV, inline = "col")
 bearColor  = input.color(#ff7043, "▼ Bear", group = GRP_LV, inline = "col")
@@ -59,14 +60,14 @@ alertCross = input.bool(true, "alert() when a bar closes across a level", group 
 
 autoBullCol = input.color(#b0bec5, "Computed ▲", group = GRP_AU, inline = "ac")
 autoBearCol = input.color(#78909c, "Computed ▼", group = GRP_AU, inline = "ac", tooltip = "Computed levels are drawn in gray so they are never mistaken for the pasted ones. They appear only for a ticker with nothing pasted for it.")
-autoUnit   = input.float(0.1569, "× this = u", minval = 0.001, step = 0.005, group = GRP_AU, inline = "u", tooltip = "Every level is a multiple of one base unit u, and this sets its size.\n\nMeasured, not guessed: ten of the 23 Oct ladders were matched against real daily ATR(14) from the bar data in the isitabuy_helper repo, using the ATR as of the previous close since the levels are published pre-market. u / ATR came out at a median of 0.1496, range 0.138 to 0.158 — every ticker within 8% of the median.\n\nThat tightness did NOT hold. Re-measured 9 Dec 2026 over all 28 real A+ ladders on record - SPY, TSLA, NVDA and QQQ for each of 1, 2, 3, 4, 7, 8 and 9 Dec, both sides of every one - u / ATR has a median of 0.1591 and a range of 0.1275 to 0.1866. It clusters by date, not by ticker: the daily medians run 0.1493 to 0.1716, so no constant is right on any particular day.\n\nThe reason is that u is not a parameter of anything. The GOAT indicator reads its levels off volume clusters on the 1h chart, so the spacing between them is set by where people traded; it scales loosely with range, which is why ATR correlates at all. This input is a fallback that puts plausible levels near price, not a prediction of the real ones.\n\n0.1569 is the project's one number for u / ATR. tools/gen_close_yf.py and tools/gen_pm.py carry the same value, and both refuse to run if this input disagrees with it. This input read 0.165 until 9 Dec 2026, which is how two sessions came to generate ladders for the same tickers 5% apart in u - up to 0.6% apart on the outermost rungs, where the difference is multiplied by 5.69 - with whichever published last deciding what the chart showed. The 28-ladder median is 0.1591 and 0.1569 sits 1.4% under it, well inside a spread that runs 0.1275 to 0.1866. Having ONE number matters; which of the two it is does not. Changing it means changing all three.")
-autoTrigGap = input.float(2.33, "Trigger gap = u ×", minval = 0.1, step = 0.01, group = GRP_AU, tooltip = "Distance between the Breakout and Breakdown triggers, split evenly around the anchor. 2.33 is the median of the real ladders, the same constant tools/gen_pm.py and tools/gen_close_yf.py publish the ~computed lines with, and both refuse to run if this default disagrees. The range is 0.97 to 3.96, but the range is 0.97 to 3.96 and nothing observable predicts where in that range a given day lands — on 3 Nov alone, META came in at 1.96 u while AMD was 3.35 and MU 3.55.\n\nThis is the weakest part of the computed ladder and the reason its triggers can be a long way out. The rung spacing is sound; the placement of the pair is a median, not a prediction.")
-autoT1     = input.float(1.14, "T1: up + u ×", step = 0.01, group = GRP_AU, tooltip = "How far T1 sits past its trigger on the bull ladder. The bear ladder has its own input, \"T1: down − u ×\", at the bottom of this group, because the two sides are not the same distance: 1.14 up against 1.51 down, the generator's medians (tools/gen_pm.py). Until 21 Dec 2026 this one input served both sides at 1.2, a 23 Oct calibration, which put the bear T1 and T2 0.33 u too close to their trigger.\n\nT2 sits exactly one more u past T1 on both sides. That part is not a guess: the T1→T2 gap matches to the cent on both sides of nearly every real ladder on record.")
-autoT3     = input.float(3.95, "T3: up + u ×", step = 0.01, group = GRP_AU, inline = "t3")
-autoT3Dn   = input.float(5.69, "down −", step = 0.01, group = GRP_AU, inline = "t3", tooltip = "T3 is the weak input and it is not symmetric: the bear ladder reaches further than the bull. The generator's medians are 3.95 up against 5.69 down (4.2 and 5.8 until 21 Dec 2026, from the 23 Oct ladders). The spread is wide either way (3.66-8.77 up, 4.10-19.51 down) because T3 is a structural level rather than a multiple — SPY and QQQ both carry a deliberate flush target far below the rest.")
-anchorOff  = input.float(0.0, "Anchor = pre-market midpoint + u ×", step = 0.05, group = GRP_AU, tooltip = "Shifts the ladder centre off the anchor, which is the midpoint of today's pre-market range up to 09:15 ET. DEFAULT IS 0, deliberately.\n\nIt was +0.41 u between 25 Nov and 2 Dec 2026, fitted to six ladders from one morning. On 2 Dec all five real ladders came in BELOW the pre-market price - SPY -0.32 u, TSLA -0.20, NVDA -0.07, QQQ -0.29, AMD -0.24, median -0.24 - so the fitted value was 0.66 u wrong on every computed ladder that day, in the same direction.\n\nThe offset is not a constant: +0.41 one week, -0.24 the next. Zero is the honest setting, and the one tools/gen_pm.py uses.")
+autoUnit   = input.float(0.15, "× this = u", minval = 0.001, step = 0.005, group = GRP_AU, inline = "u", tooltip = "Every level is a multiple of one base unit, u = this × the daily ATR(14). The ATR here is the SIMPLE 14-day average of true range up to yesterday's close, not Wilder's.\n\nRead off GOAT's own ladders: on all 32 checked from 10 to 21 Dec 2026 (the A+ four and five chart reads), T2 − T1 equals 0.15 × that ATR to within 0.5%. Wilder's ATR at 0.1569, used until 22 Dec, was a median 12% off on the same ladders.")
+autoTrigGap = input.float(1.98, "Trigger gap = u × (no pre-market only)", minval = 0.1, step = 0.01, group = GRP_AU, tooltip = "Used only on a day with no pre-market bars: the two triggers are then split evenly around today's open, or the previous close before the open. 1.98 is the median gap of GOAT's ladders. With a pre-market, the triggers sit on its high and low instead (\"Triggers: pre-market high / low ± u ×\", at the bottom of this group).")
+autoT1     = input.float(1.35, "T1: up + u ×", step = 0.01, group = GRP_AU, tooltip = "How far T1 sits past its trigger on the bull ladder. T2 is always T1 + 1 u, which holds on every GOAT ladder. 1.35 is the median of GOAT's ladders from 10 to 21 Dec 2026; the bear side has its own input at the bottom of this group.\n\nGOAT's own T1 ranges from 0.8 to 5.7 u, so this is the typical spacing rather than GOAT's level: the triggers match GOAT's, the targets only roughly.")
+autoT3     = input.float(5.23, "T3: up + u ×", step = 0.01, group = GRP_AU, inline = "t3")
+autoT3Dn   = input.float(4.99, "down −", step = 0.01, group = GRP_AU, inline = "t3", tooltip = "T3, the medians of GOAT's ladders from 10 to 21 Dec 2026: 5.23 u up, 4.99 u down. The weakest input of the set: GOAT's own T3 runs from 2.9 to 13.4 u.")
+anchorOff  = input.float(0.0, "Shift the computed ladder by u ×", step = 0.05, group = GRP_AU, tooltip = "Moves the whole computed ladder up (positive) or down. Default 0: with the triggers on the pre-market high and low, there is nothing to correct.")
 autoTrigErr = input.float(0.0, "Shade the computed triggers ± u ×", minval = 0, step = 0.1, group = GRP_AU, tooltip = "Draws each computed trigger as a band rather than a line, because that is what it honestly is. Against 22 real ladders the predicted triggers land a root-mean-square 0.82 u out, and the band is that error made visible — about 7 points wide on MU, 1 on SPY.\n\nThe width comes from the trigger gap, which runs anywhere from 0.97 to 3.96 u with nothing observable predicting it, so the pair of triggers can sit well inside or well outside where the band is centred. The rungs within each ladder are far more reliable than the placement of the ladder itself.\n\nDEFAULT IS 0, so the triggers draw as plain lines: at 0.8 u the two bands are most of the height of a 5m chart and swamp the levels they qualify. Raise it when you want the error back on screen. Pasted levels are never banded — they are exact.")
-autoCal    = input.bool(false, "Calibration: read u and the multipliers off the pasted levels", group = GRP_AU, tooltip = "Works in any levels mode. Shows, top right, what u and which multipliers this ticker's pasted levels actually imply, so the settings above can be matched to them.")
+autoCal    = input.bool(false, "Calibration: compare the pasted levels with these settings", group = GRP_AU, tooltip = "Works in any levels mode. Shows, top right, what this ticker's pasted levels imply - u as a multiple of the ATR, where the triggers sit against the pre-market high and low, T1 and T3 - beside the settings above, so you can see whether the computed ladder lines up with the pasted one.")
 
 const string R_TRIG = "Setup triggers"
 const string R_ALL  = "Every drawn level"
@@ -134,7 +135,9 @@ refSkip    = input.string("", "Skip these tickers", group = GRP_RF, tooltip = "C
 // Declared here, after every other input, rather than beside autoT1 where it belongs: a chart
 // keeps its saved settings in declaration order, so an input inserted mid-list would hand each
 // later input the saved value of the one before it. It still shows in the Computed levels group.
-autoT1Dn   = input.float(1.51, "T1: down − u ×", step = 0.01, group = GRP_AU, tooltip = "How far T1 sits past its trigger on the bear ladder: 1.51, the generator's median (tools/gen_pm.py), against 1.14 up. Added 21 Dec 2026; before that the bear ladder used the bull side's 1.2.")
+autoT1Dn   = input.float(1.27, "T1: down − u ×", step = 0.01, group = GRP_AU, tooltip = "How far T1 sits past its trigger on the bear ladder: 1.27, the median of GOAT's ladders from 10 to 21 Dec 2026, against 1.35 up.")
+// Added 22 Dec 2026, last for the same reason.
+autoBuf    = input.float(0.16, "Triggers: pre-market high / low ± u ×", minval = 0, step = 0.01, group = GRP_AU, tooltip = "The up trigger sits this far above the pre-market high and the down trigger this far below the pre-market low. The range runs from 04:00 ET over every 5m bar opening before 09:15, and is frozen from then on.\n\nOn GOAT's ladders from 10 to 21 Dec 2026, 49 of 64 triggers sat 0 to 0.22 u outside that range, median 0.16. The other 15 sat inside it, by 0.1 to 7 u, and no rule found so far says when.")
 
 // Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the
 // glyph opens its tooltip.
@@ -322,8 +325,12 @@ if barstate.isfirst
                         setupPx.push(t)
 // Hard rule: a pasted level is never replaced, recomputed or dropped. Computed levels only ever
 // fill in a ticker that has nothing pasted for it, and are drawn in gray so the two never blur.
-bool useSetups = setups.size() > 0
-bool hasManual = manBull.size() + manBear.size() > 0 or useSetups
+// In "Computed on every ticker" nothing pasted is drawn. The box is still parsed, for the
+// calibration panel, which compares it with the computed ladder.
+bool pastedOn  = levelMode != M_AUTO
+bool hasSetups = setups.size() > 0
+bool useSetups = hasSetups and pastedOn
+bool hasManual = manBull.size() + manBear.size() > 0 or hasSetups
 
 // ───────────── Auto levels ─────────────
 // WHAT THIS IS. The GOAT indicator derives its levels from volume clusters on the 1h chart (the
@@ -362,11 +369,14 @@ bool hasManual = manBull.size() + manBear.size() > 0 or useSetups
 //   · AMD and META gapped on earnings and their ladders sat wholly outside the prior day's range,
 //     so the anchor follows the open, not yesterday's bar — the old prior-day-range model could
 //     not do that, and missed by 4-11% of the range even on the names that did not gap.
-float dAtr   = na
+// The daily ATR every u is built on is a SIMPLE 14-day average of true range up to yesterday's
+// close: GOAT's u is 0.15 of exactly that, to within 0.5% on every ladder checked from 10 to 21 Dec
+// 2026. Until 22 Dec this was Wilder's ta.atr, which sat a median 12% off on the same ladders.
+float uAtr   = na
 float dClose = na
 if levelMode != M_MANUAL or autoCal or showDash
-    [a, c] = request.security(syminfo.tickerid, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-    dAtr   := a
+    [sa, c] = request.security(syminfo.tickerid, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+    uAtr   := sa
     dClose := c
 
 // Today's pre-market range, from a 5m request on the EXTENDED-hours session rather than off this
@@ -374,7 +384,7 @@ if levelMode != M_MANUAL or autoCal or showDash
 // straddle the open (a 1h bar running 09:00-10:00 is market, so the last half hour of pre-market
 // would silently drop out of the range).
 // Two ranges come back. [h, l] is the whole pre-market, 04:00 ET to the open, for the PreM H / L
-// reference lines. [ah, al] stops at 09:15 ET and is the computed ladder's anchor, below.
+// reference lines. [ah, al] stops at 09:15 ET and places the computed ladder's triggers, below.
 // Both reset on the day change - which inside the extended session is 04:00 ET, not 09:30 - and
 // stop at the first regular bar, so the afternoon's post-market never reopens them.
 // The 09:15 cut is on each bar's OPEN time: the bar opening at 09:15 holds five minutes the A+
@@ -421,56 +431,50 @@ if timeframe.change("D")
 if session.isfirstbar_regular
     sessOpen := open
 
-// Anchor: the MIDPOINT of today's pre-market range, over every 5m bar opening before 09:15 ET.
-// It is the anchor tools/gen_pm.py publishes the ~computed lines on, so a gray ladder drawn here
-// and a ~line pasted from the generator are the same ladder. Measured over the 32 real A+ ladders
-// of 1-10 Dec, the range midpoint sat 0.241 u from the real ladder's centre against 0.528 u for
-// the 09:15 print (RULES.md has the workings), and the generator switched to it on 10 Dec.
+// The computed ladder's triggers, read off GOAT's own ladders (RULES.md, 22 Dec 2026). With a
+// pre-market today, the up trigger sits autoBuf u above its high and the down trigger autoBuf u
+// below its low, the range taken over every 5m bar opening before 09:15 ET. On the 32 GOAT ladders
+// of 10-21 Dec, 49 of the 64 triggers sat 0 to 0.22 u outside that range, median 0.16. The other
+// 15 sat inside it, and nothing found so far says when.
 //
-// Until 21 Dec 2026 this anchor was the last print before the bell instead, kept in a var that
-// was never cleared. So it disagreed with the generator - by up to 3.7 u on 21 Dec, GOOGL - and
-// through pre-market it still held the PREVIOUS session's print, paired with today's ATR: 1.6 to
-// 5.9 u under where the ladder belonged on 21 Dec, with the previous-close fallback never reached
-// after the chart's first day.
+// Until 22 Dec the triggers were the range MIDPOINT ± 1.165 u, a median 0.39 u from GOAT's
+// against 0.05 u now. The midpoint was the right centre only on the days when GOAT's triggers
+// bracketed the range, which is what this does directly.
 //
-// It is today's or nothing now. Between 04:00 and 09:15 it is the range so far and moves as the
-// range grows; from 09:15 it is frozen. With no pre-market bars today it falls back to today's
-// open, then to the previous close. No setting on the chart is needed for any of it.
+// Between 04:00 and 09:15 the range is the range so far and moves as it grows; from 09:15 it is
+// frozen. With no pre-market bars today, the triggers are split evenly around today's open, or the
+// previous close before the open, autoTrigGap u apart.
 //
-// Known weakness, shared with the generator: a midpoint of a high and a low moves with a single
-// spike in a thin pre-market. GOOGL on 21 Dec rested on one print at 283.20.
-//
-// Be aware of what this still cannot do. The triggers land roughly 0.8 u out, because the real
-// trigger gap varies from 0.97 to 4.79 u and nothing observable predicts it: prior-day range
-// correlates -0.42 with it, the overnight gap -0.05, and 5-day realised volatility 0.25, over 22
-// samples. The rung spacing is reliable; where the pair of triggers sits is not. For anything you
-// actually trade, paste the real levels.
-//
-float pmAnchor  = na(pmAncHi) or na(pmAncLo) ? na : (pmAncHi + pmAncLo) / 2
-float anchorRaw = not na(pmAnchor) ? pmAnchor : not na(sessOpen) ? sessOpen : dClose
-float autoU = na(dAtr) ? na : dAtr * autoUnit
-float anchorPx = na(anchorRaw) or na(autoU) ? anchorRaw : anchorRaw + anchorOff * autoU
+// The targets are the weak part. T2 = T1 + 1 u holds on every GOAT ladder, but GOAT's T1 runs
+// 0.8 to 5.7 u past its trigger and T3 2.9 to 13.4 u, so the inputs are medians. On held-out days
+// the computed targets land a median 0.88 u from GOAT's.
+float autoU      = na(uAtr) ? na : uAtr * autoUnit
+bool  pmOk       = not na(pmAncHi) and not na(pmAncLo)
+float fbCtr      = not na(sessOpen) ? sessOpen : dClose
+float shiftPx    = na(autoU) ? 0.0 : anchorOff * autoU
+float autoUpTrig = na(autoU) ? na : pmOk ? pmAncHi + autoBuf * autoU + shiftPx : na(fbCtr) ? na : fbCtr + autoTrigGap / 2 * autoU + shiftPx
+float autoDnTrig = na(autoU) ? na : pmOk ? pmAncLo - autoBuf * autoU + shiftPx : na(fbCtr) ? na : fbCtr - autoTrigGap / 2 * autoU + shiftPx
+float anchorPx   = na(autoUpTrig) or na(autoDnTrig) ? na : (autoUpTrig + autoDnTrig) / 2
 
-autoLadder(float ctr, float u, bool up) =>
+autoLadder(float trig, float u, bool up) =>
     array<float> out = array.new<float>()
-    if not na(ctr) and not na(u) and u > 0
-        float dir  = up ? 1.0 : -1.0
-        float t1   = up ? autoT1 : autoT1Dn
-        float t3   = up ? autoT3 : autoT3Dn
-        float trig = ctr + dir * (autoTrigGap / 2) * u
+    if not na(trig) and not na(u) and u > 0
+        float dir = up ? 1.0 : -1.0
+        float t1  = up ? autoT1 : autoT1Dn
+        float t3  = up ? autoT3 : autoT3Dn
         out.push(math.round_to_mintick(trig))
         for m in array.from(t1, t1 + 1.0, t3)
             out.push(math.round_to_mintick(trig + dir * m * u))
     out
 
-bool useAuto = levelMode == M_FALLBACK and not hasManual
-array<float> bulls = useAuto ? autoLadder(anchorPx, autoU, true) : manBull
-array<float> bears = useAuto ? autoLadder(anchorPx, autoU, false) : manBear
+bool useAuto = levelMode == M_AUTO or (levelMode == M_FALLBACK and not hasManual)
+array<float> bulls = useAuto ? autoLadder(autoUpTrig, autoU, true) : manBull
+array<float> bears = useAuto ? autoLadder(autoDnTrig, autoU, false) : manBear
 // The centre of the ladder: the midpoint of the two triggers. For a ladder this script computed
-// that is anchorPx back again, and it is a real anchor. For a PASTED ladder it is a midpoint and
+// that is the middle of the pre-market range, widened by autoBuf u either side. For a PASTED ladder it is a midpoint and
 // nothing more - the GOAT indicator reads its levels off volume clusters on the 1h chart, so a
 // published ladder was never built outward from a centre and has none to recover. Drawn anyway
-// because the triggers sit 2.33 u apart with nothing between them and price spends the session in
+// because the triggers sit about 2 u apart with nothing between them and price spends the session in
 // that gap on a wide name, which is worth seeing whatever produced the levels either side of it.
 // Not drawn under A+ setups: those carry four triggers of their own and no such gap. ladderU is
 // the pasted ladder's own T2 - T1, one u by construction in a ladder this script built.
@@ -486,7 +490,7 @@ if not useSetups
 array<float> rejLv = rejScope == R_TRIG and useSetups ? trigPx : allLv
 // Drawn gray, with an uncertainty band: either the script computed the ladder, or a pasted
 // line was marked ~computed. Published levels are exact and are never banded.
-bool isComputed = useAuto or manAuto
+bool isComputed = useAuto or (manAuto and pastedOn)
 
 // ───────────── Session start ─────────────
 bool newDay = timeframe.change("D")
@@ -755,7 +759,7 @@ if barstate.islast and (tfScalp or tfSwing)
             drawLevels(array.from(ladderCtr), ctrCol, "○", x1, x2, line.style_dotted)
     // Extras last and outside the if/else: they are additional to setups, pasted levels and the
     // computed ladder alike, never instead of any of them.
-    if tfScalp
+    if tfScalp and pastedOn
         drawLevels(extBull, extCol, "▲", x1, x2, line.style_dashed)
         drawLevels(extBear, extCol, "▼", x1, x2, line.style_dashed)
     if tfSwing
@@ -1343,7 +1347,7 @@ if debugSig and barstate.islast
 // from the T1→T2 gap, the one spacing that held across every ticker checked.
 pastedLadder(bool up) =>
     array<float> out = array.new<float>()
-    if useSetups
+    if hasSetups
         for st in setups
             if st.kind == (up ? "Breakout" : "Breakdown") and not na(st.trig)
                 out.push(st.trig)
@@ -1359,11 +1363,14 @@ pastedLadder(bool up) =>
         out := src
     out
 
-calRow(table t, int r, string k, string v) =>
+calRow(table t, int r, string k, string v, string w) =>
     t.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
     t.cell(1, r, v, text_color = color.white, text_size = size.small, text_halign = text.align_right)
+    t.cell(2, r, w, text_color = color.new(color.silver, 0), text_size = size.small, text_halign = text.align_right)
 
-var table cal = table.new(position.top_right, 2, 8, bgcolor = color.new(color.black, 25))
+calNum(float v, string f) => na(v) ? "n/a" : str.tostring(v, f)
+
+var table cal = table.new(position.top_right, 3, 12, bgcolor = color.new(color.black, 25))
 if autoCal and barstate.islast
     array<float> upL = pastedLadder(true)
     array<float> dnL = pastedLadder(false)
@@ -1371,14 +1378,18 @@ if autoCal and barstate.islast
     float uDn = dnL.size() > 2 ? math.abs(dnL.get(2) - dnL.get(1)) : na
     float u   = na(uUp) ? uDn : na(uDn) ? uUp : (uUp + uDn) / 2
     bool  ok  = not na(u) and u > 0
-    calRow(cal, 0, syminfo.ticker + " calibration", useSetups ? "from setups" : "from pasted list")
-    calRow(cal, 1, "anchor (pre-market mid to 09:15)", na(anchorPx) ? "n/a" : str.tostring(anchorPx, format.mintick))
-    calRow(cal, 2, "daily ATR(" + str.tostring(autoAtrLen) + ")", na(dAtr) ? "n/a" : str.tostring(dAtr, "#.##"))
-    calRow(cal, 3, "u implied (T1→T2 gap)", ok ? str.tostring(u, "#.##") : "needs 3+ levels")
-    calRow(cal, 4, "→ u = ATR ×", ok and not na(dAtr) and dAtr > 0 ? str.tostring(u / dAtr, "#.###") : "n/a")
-    calRow(cal, 5, "→ T1 = u ×", ok and upL.size() > 1 ? str.tostring(math.abs(upL.get(1) - upL.get(0)) / u, "#.##") : "n/a")
-    calRow(cal, 6, "→ T3 = u ×", ok and upL.size() > 3 ? str.tostring(math.abs(upL.get(3) - upL.get(0)) / u, "#.##") : "n/a")
-    calRow(cal, 7, "→ trigger gap = u ×", ok and upL.size() > 0 and dnL.size() > 0 ? str.tostring((upL.get(0) - dnL.get(0)) / u, "#.##") : "n/a")
+    calRow(cal, 0, syminfo.ticker + (hasSetups ? ": A+ setups" : ": pasted list"), "pasted", "setting")
+    calRow(cal, 1, "pre-market range to 09:15", pmOk ? str.tostring(pmAncLo, format.mintick) + " - " + str.tostring(pmAncHi, format.mintick) : "n/a", "")
+    calRow(cal, 2, "daily ATR(" + str.tostring(autoAtrLen) + "), simple average", calNum(uAtr, "#.##"), "")
+    calRow(cal, 3, "u (T2 - T1)", ok ? str.tostring(u, "#.##") : "needs 3+ levels", calNum(autoU, "#.##"))
+    calRow(cal, 4, "u = ATR ×", ok and not na(uAtr) and uAtr > 0 ? str.tostring(u / uAtr, "#.###") : "n/a", str.tostring(autoUnit, "#.###"))
+    calRow(cal, 5, "up trigger above pre-market high, u", ok and pmOk and upL.size() > 0 ? str.tostring((upL.get(0) - pmAncHi) / u, "#.##") : "n/a", str.tostring(autoBuf, "#.##"))
+    calRow(cal, 6, "down trigger below pre-market low, u", ok and pmOk and dnL.size() > 0 ? str.tostring((pmAncLo - dnL.get(0)) / u, "#.##") : "n/a", str.tostring(autoBuf, "#.##"))
+    calRow(cal, 7, "T1 up = trigger + u ×", ok and upL.size() > 1 ? str.tostring(math.abs(upL.get(1) - upL.get(0)) / u, "#.##") : "n/a", str.tostring(autoT1, "#.##"))
+    calRow(cal, 8, "T1 down = trigger − u ×", ok and dnL.size() > 1 ? str.tostring(math.abs(dnL.get(0) - dnL.get(1)) / u, "#.##") : "n/a", str.tostring(autoT1Dn, "#.##"))
+    calRow(cal, 9, "T3 up = trigger + u ×", ok and upL.size() > 3 ? str.tostring(math.abs(upL.get(3) - upL.get(0)) / u, "#.##") : "n/a", str.tostring(autoT3, "#.##"))
+    calRow(cal, 10, "T3 down = trigger − u ×", ok and dnL.size() > 3 ? str.tostring(math.abs(dnL.get(0) - dnL.get(3)) / u, "#.##") : "n/a", str.tostring(autoT3Dn, "#.##"))
+    calRow(cal, 11, "computed triggers", na(autoUpTrig) ? "n/a" : str.tostring(autoUpTrig, format.mintick) + " | " + str.tostring(autoDnTrig, format.mintick), "")
 
 // ───────────── Dashboard ─────────────
 // What this ticker's levels are actually built on, and how far the nearest ones are. Distance is
@@ -1398,12 +1409,12 @@ simple string s3 = wl3 == "" ? syminfo.tickerid : wl3
 simple string s4 = wl4 == "" ? syminfo.tickerid : wl4
 simple string s5 = wl5 == "" ? syminfo.tickerid : wl5
 simple string s6 = wl6 == "" ? syminfo.tickerid : wl6
-[a1, p1] = request.security(s1, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-[a2, p2] = request.security(s2, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-[a3, p3] = request.security(s3, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-[a4, p4] = request.security(s4, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-[a5, p5] = request.security(s5, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
-[a6, p6] = request.security(s6, "D", [ta.atr(autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a1, p1] = request.security(s1, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a2, p2] = request.security(s2, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a3, p3] = request.security(s3, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a4, p4] = request.security(s4, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a5, p5] = request.security(s5, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
+[a6, p6] = request.security(s6, "D", [ta.sma(ta.tr(true), autoAtrLen)[1], close[1]], lookahead = barmerge.lookahead_on)
 
 dashPosition(string p) =>
     p == "Top centre" ? position.top_center : p == "Middle right" ? position.middle_right : p == "Bottom left" ? position.bottom_left : position.top_right
@@ -1439,26 +1450,26 @@ if showDash and barstate.islast
         drawn.concat(swgBull.copy())
         drawn.concat(swgBear.copy())
 
-    string src = useSetups ? "A+ setups" : manAuto ? "computed" : hasManual ? "published" : useAuto ? "computed" : "none"
+    string src = useAuto ? "computed" : useSetups ? "A+ setups" : manAuto ? "computed" : hasManual ? "published" : "none"
     color  srcC = src == "computed" ? color.new(color.silver, 0) : src == "none" ? color.new(color.gray, 40) : bullColor
-    float  uNow = na(dAtr) ? na : dAtr * autoUnit
+    float  uNow = na(uAtr) ? na : uAtr * autoUnit
     // Distances are measured in the drawn ladder's OWN u, its T2 - T1, wherever it has one. The
     // ATR-derived u above is right for a computed ladder and can be well off a published one: the
     // 21 Dec A+ ladders ran at 0.124 to 0.147 x ATR against 0.1569, so ATR-u read their distances
     // 7-21% short. ATR-u stays the fallback - a ticker with only +extra or ^swing lines has no ladder.
     float  lvU  = tfScalp ? (useSetups ? setupU() : ladderU) : na
     float  dU   = na(lvU) or lvU <= 0 ? uNow : lvU
-    float  atrPc = na(dAtr) or na(close) or close == 0 ? na : dAtr / close * 100
+    float  atrPc = na(uAtr) or na(close) or close == 0 ? na : uAtr / close * 100
 
     int r = 0
     dRow(dash, r, syminfo.ticker, src, srcC, tfScalp and tfSwing ? "scalp + swing" : tfSwing ? "swing only" : tfScalp ? "scalp" : "hidden here")
     r += 1
-    dRow(dash, r, "daily ATR(" + str.tostring(autoAtrLen) + ")", na(dAtr) ? "n/a" : str.tostring(dAtr, format.mintick), color.new(color.white, 0), na(atrPc) ? "" : str.tostring(atrPc, "#.#") + "% of price")
+    dRow(dash, r, "daily ATR(" + str.tostring(autoAtrLen) + "), simple", na(uAtr) ? "n/a" : str.tostring(uAtr, format.mintick), color.new(color.white, 0), na(atrPc) ? "" : str.tostring(atrPc, "#.#") + "% of price")
     r += 1
     float pdPc = na(pdClose) or na(close) or pdClose == 0 ? na : (close - pdClose) / pdClose * 100
     dRow(dash, r, "prior close (this chart)", na(pdClose) ? "n/a" : str.tostring(pdClose, format.mintick), color.new(color.white, 0), na(pdPc) ? "" : (pdPc >= 0 ? "+" : "") + str.tostring(pdPc, "#.##") + "% today")
     r += 1
-    dRow(dash, r, "u  = ATR x " + str.tostring(autoUnit, "#.###"), na(uNow) ? "n/a" : str.tostring(uNow, format.mintick), color.new(color.white, 0), na(lvU) or lvU <= 0 ? "1 ATR = " + (na(uNow) or uNow == 0 ? "n/a" : str.tostring(dAtr / uNow, "#.#")) + " u" : "ladder's own u " + str.tostring(lvU, format.mintick) + (na(dAtr) or dAtr == 0 ? "" : " = ATR x " + str.tostring(lvU / dAtr, "#.###")) + ", used below")
+    dRow(dash, r, "u  = ATR x " + str.tostring(autoUnit, "#.###"), na(uNow) ? "n/a" : str.tostring(uNow, format.mintick), color.new(color.white, 0), na(lvU) or lvU <= 0 ? "1 ATR = " + (na(uNow) or uNow == 0 ? "n/a" : str.tostring(uAtr / uNow, "#.#")) + " u" : "ladder's own u " + str.tostring(lvU, format.mintick) + (na(uAtr) or uAtr == 0 ? "" : " = ATR x " + str.tostring(lvU / uAtr, "#.###")) + ", used below")
     r += 1
 
     float up = nearestLv(drawn, true)

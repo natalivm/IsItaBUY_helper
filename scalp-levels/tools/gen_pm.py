@@ -18,7 +18,11 @@
 import json, re, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
-UNIT,GAP,T1U,T1D,T3U,T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
+# Read off GOAT's own ladders, 10-21 Dec 2026 (RULES.md, 22 Dec): u = 0.15 x the SIMPLE 14-day
+# ATR, exact to 0.5% on all 32; triggers BUF u outside the pre-market high and low (gen_pm.py) or,
+# with no pre-market, GAP u apart around the close (gen_close_yf.py); T1/T3 are GOAT's medians.
+UNIT,GAP,T1U,T1D,T3U,T3D = 0.15, 1.98, 1.35, 1.27, 5.23, 4.99
+BUF = 0.16
 
 def check_constants():
     """u/ATR is written down three times: here, in the other generator, and as `autoUnit` in
@@ -49,7 +53,7 @@ def check_constants():
     # time - gap 2.3, T1 1.2 on both sides, T3 4.2 / 5.8 - so a gray ladder drawn on the chart
     # and a ~line from this file disagreed by up to 0.33 u on the same anchor.
     off=[]
-    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D)):
+    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D),('autoBuf',BUF)):
         m=re.search(r'\b%s\s*=\s*input\.float\(\s*([\d.]+)'%name,pine)
         if not m: off.append('%s not found'%name)
         elif abs(float(m.group(1))-want)>1e-9: off.append('%s %s there, %s here'%(name,m.group(1),want))
@@ -78,11 +82,11 @@ def daily(sym):
     return out
 
 def atr14(bars,n=14):
+    """SIMPLE average of the last n true ranges - Pine's ta.sma(ta.tr(true), 14), not Wilder's
+    ta.atr. GOAT's u is 0.15 of this to within 0.5%; Wilder's sat a median 12% off (22 Dec 2026)."""
     tr=[max(bars[i][1]-bars[i][2],abs(bars[i][1]-bars[i-1][3]),abs(bars[i][2]-bars[i-1][3]))
         for i in range(1,len(bars))]
-    a=sum(tr[:n])/n
-    for x in tr[n:]: a=(a*(n-1)+x)/n
-    return a
+    return sum(tr[-n:])/n
 
 def pm_mid(sym, day=None):
     """Pre-market RANGE MIDPOINT on `day`: (highest high + lowest low) / 2 over every 5m bar
@@ -135,12 +139,12 @@ def pm_mid(sym, day=None):
     return (hi+lo)/2.0, hi, lo, spot
 
 check_constants()
-print('pre-market range-mid anchor (bars before 09:15 ET), no offset: '
-      'u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'
-      %(UNIT,GAP,T1U,T1D,T3U,T3D), file=sys.stderr)
+print('triggers %.2fu outside the pre-market high / low (bars before 09:15 ET): '
+      'u = %.2f x simple ATR14  T1 %.2f/%.2f  T3 %.2f/%.2f'
+      %(BUF,UNIT,T1U,T1D,T3U,T3D), file=sys.stderr)
 for t in sys.argv[1:]:
     b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p,hi,lo,spot=pm_mid(t)
-    u=UNIT*a; bt,st=p+GAP/2*u, p-GAP/2*u
+    u=UNIT*a; bt,st=hi+BUF*u, lo-BUF*u
     f=lambda xs:', '.join('%.2f'%x for x in xs)
     print('~%s: %s | %s'%(t,f([bt]+[bt+k*u for k in (T1U,T1U+1,T3U)]),
                             f([st]+[st-k*u for k in (T1D,T1D+1,T3D)])))
