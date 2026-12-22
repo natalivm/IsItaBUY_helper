@@ -51,6 +51,7 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_plan_retired_dec16.txt` | TSLA's 15 Dec block, retired 16 Dec at the owner's instruction when the review of Wed 16 Dec replaced it: its date line, bias, 10 levels with their 4 `was` lines and 11 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
 | `docs/tsla_panel_minors_retired_dec16.txt` | the 16 one-star levels of TSLA's 4 Dec panel, retired 16 Dec at the owner's instruction when TSLA's labels overlapped: the 16 lines verbatim, under their header |
 | `docs/tsla_plan_retired_dec17.txt` | TSLA's 16 Dec block, retired 17 Dec at the owner's instruction when the review of Thu 17 Dec replaced it: its date line, bias, 9 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood on the candle of 16 Dec |
+| `docs/spy_call_retired_dec22.txt` | SPY's call below 696.49 for 687.63, retired 22 Dec at the owner's instruction: fired 15 Dec, missed 687.63 by 13 cents on 16 Dec, and SPY closed back above it from 17 Dec; with where each SPY call stood |
 | `docs/tsla_plan_retired_dec21.txt` | TSLA's 17 Dec block, retired 21 Dec at the owner's instruction when the commentary of Mon 21 Dec replaced it: its date line, bias, 9 levels with their 3 `was` lines and 9 calls verbatim, with where each call stood on the candles to Fri 18 Dec and Mon 21 Dec's morning |
 | `docs/qqq_nvda_sndk_retired_dec17.txt` | QQQ's and NVDA's blocks from the 10 Dec video and SNDK's two blocks of 8 Dec, retired 17 Dec at the owner's instruction once the user's Friday swing maps were in: 22 levels, 10 calls and 3 biases verbatim, with where each call stood on the candles to 16 Dec |
 | `docs/mu_plan_retired_dec16.txt` | MU's trading plan of 14 Dec, retired 16 Dec at the owner's instruction (too many levels on MU) after it played out on its day: its date line, bias, 28 levels and 12 calls verbatim, with where each call stood on the candles of 14 and 15 Dec |
@@ -853,7 +854,8 @@ of Fri 11 Dec:
 | VIX | 23.25 | 24, 26, 28.3, 31 | 22.8 |
 
 QQQ's and NVDA's rows are the 10 Dec video's lines, retired on 17 Dec when the user's Friday maps
-replaced them; the maps' lines take the same rule.
+replaced them; the maps' lines take the same rule. SPY's ▼696.49 went on 22 Dec with its call, the
+twenty-first retirement, and draws no line now.
 
 Until 11 Dec the colours meant the opposite, red resistance above and green support below.
 `Level colours` in the plan group (`Resistance above, support below`) restores that, and
@@ -1675,6 +1677,18 @@ fixed 399.46 would fire on a close inside the channel from Tuesday on. 437.79, 4
 and carry them as their `was` lines; 433.16, 346.34 and 270.88 went with the archive, and 322.47 and
 297.38 are not given. The replay checks the archive parses back whole, the channel fit against the
 candles, and runs the checks written on the 17 Dec calls on the plan as it stood before.
+
+**The twenty-first retirement, SPY's call below 696.49, 22 Dec.** After the close of Tue 22 Dec the
+user asked for SPY's short call to go: `< 696.49 => 687.63`, from the 10 Dec video. It fired on the
+15 Dec close, 688.57, and missed 687.63 by 13 cents on 16 Dec, low 687.76. SPY closed back above
+696.49 from 17 Dec and was 32.21 above it at the 22 Dec close, 728.70. Having no window, the call
+stayed in force with nothing to retire it, the morning brief listing it every day. It went to
+`docs/spy_call_retired_dec22.txt` first, verbatim, with where each SPY call stood. The other two had
+played out: below 702.38 reached 696.49 on 15 Dec, above 708.95 reached 713.97 on 18 Dec. Both
+stay, as do the eight levels and the bias. 696.49 drew only as this call's trigger, so it is no
+longer a line on SPY's chart; the 702.38 trigger still names it as its target, and 699's note
+still names it. The replay checks the archive holds the line to the character, that no call has
+696.49 as a trigger, and replays the plans before 17 and 19 Dec with the call back where it stood.
 
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments

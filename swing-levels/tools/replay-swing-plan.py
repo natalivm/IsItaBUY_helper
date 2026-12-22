@@ -1361,8 +1361,8 @@ check("a block cannot run on from the first box into the second: the Pine starts
       src.count("inBlock := false\n        curFrom := na") == 1)
 
 ticker_section("SPY", [732.71, 729.10, 725.55, 713.97, 708.87, 701, 699, 687.63],
-    [(702.38, True, 696.49), (696.49, True, 687.63), (708.95, False, 713.97)],
-    3, "Bearish < 702.38",
+    [(702.38, True, 696.49), (708.95, False, 713.97)],
+    2, "Bearish < 702.38",
     absent=(732.7, 729, 725.5, 714, 709, 702.4, 696.5, 687.6, 702.72, 781.86, 781.62, 763.04, 705.29))
 check("SPY: 732.71 is the 5 Nov low, 729.10 the 29 Jul low and 763.04 the 12 Nov high",
       (fbar("SPY", "2026-11-05", "l"), fbar("SPY", "2026-07-29", "l"), fbar("SPY", "2026-11-12", "h"))
@@ -1374,7 +1374,17 @@ check("SPY: the large ladder 729.10 to his chart's 781.86 prints 708.95, 696.49,
 check("SPY: Yahoo's 6 Oct high is 781.62, not his 781.86, so the levels are entered as his chart prints them",
       fbar("SPY", "2026-10-06", "h") == 781.62)
 check("SPY: no call has fired since 30 Nov; 11 Dec held 702.38 on the close and stayed under 708.95",
-      not any(fires("SPY", tp, dn) for tp, dn in ((702.38, True), (696.49, True), (708.95, False))))
+      not any(fires("SPY", tp, dn) for tp, dn in ((702.38, True), (708.95, False))))
+# On 22 Dec the call below 696.49 for 687.63 was retired at the owner's instruction, after the
+# close: it fired on 15 Dec, missed 687.63 by 13 cents on 16 Dec and SPY closed back above it from
+# 17 Dec. Archived first, verbatim, in docs/spy_call_retired_dec22.txt.
+_spy22 = open(DOCS / 'spy_call_retired_dec22.txt', encoding='utf-8').read()
+_spy22l = ("< 696.49 => 687.63  Large fib 1.618, the next fib. If 702.4 holds as resistance & 701 & 699 fail, "
+           "more downside, nothing until 687.6. Spoken 696.5")
+check("SPY: the call below 696.49 is retired, archived verbatim first, and no call in either box has it as a trigger",
+      _spy22.endswith("\n" + _spy22l + "\n") and _spy22.count(_spy22l) == 1
+      and _spy22l not in plan and "< 696.49 =>" not in plan and "< 696.49 =>" not in src
+      and "\n< 702.38 => 696.49  " in plan and "\n687.63 -  " in plan)
 
 # On 17 Dec the user's Friday swing map for 18 Dec went in after the video's block, dated that day.
 # 675.47 had been held out as the ladder's top; the map gives it as the stretch's bottom, so it is a
@@ -1846,8 +1856,9 @@ for sym in ("SPY", "QQQ", "NVDA", "IWM", "VIX", "TSLA", "META", "AMZN"):
     print("    %-5s close %-7g green %s\n          %-13s red   %s" % (sym, c, g or "-", "", r or "-"))
 _col = lambda sym: {v: col for v, _, col in colours(sym, fbar(sym, "2026-12-11", "c"))}
 _s, _n, _i = _col("SPY"), _col("NVDA"), _col("IWM")
-check("SPY at Friday's close: under the 702.38 breakdown, 701, 699, 696.49 and 687.63 are red",
-      all(_s[v] == "red" for v in (702.38, 701, 699, 696.49, 687.63)))
+check("SPY at Friday's close: under the 702.38 breakdown, 701, 699 and 687.63 are red; 696.49 draws no line\n"
+      "        since its call was retired on 22 Dec, the 702.38 trigger naming it as its target",
+      all(_s[v] == "red" for v in (702.38, 701, 699, 687.63)) and 696.49 not in _s)
 check("SPY: 708.95, 708.87, 713.97 and the lost 725.55, 729.10, 732.71, the bull case, are green",
       all(_s[v] == "green" for v in (708.95, 708.87, 713.97, 725.55, 729.10, 732.71)))
 # Until 17 Dec this read the video's 129, 131, 133 and 134.5 green and 124.5 and 113.4 red. They went with
@@ -2940,9 +2951,14 @@ _bf = _mb.build(_mb.fixtures())
 # of 19 Dec, with the 19 Dec archive after it, is that plan: the five first-box lines retired the same
 # day are at the archive's end under their tickers, and the parser reads a ticker across both boxes.
 # Both plans had TSLA's 17 Dec block in the first box, so it goes back in place of the 21 Dec one from
-# its archive (docs/tsla_plan_retired_dec21.txt).
+# its archive (docs/tsla_plan_retired_dec21.txt). Both had SPY's call below 696.49 too, retired on
+# 22 Dec, so it goes back after the call below 702.38 from its archive (docs/spy_call_retired_dec22.txt).
 _live_boxes = _mb.sp.BOXES
+_spy702 = next(l for l in plan2.split("\n") if l.startswith("< 702.38 => 696.49  "))
 _p2_pre19 = "\n\n".join(b for b in plan2.split("\n\n") if "\nfrom 2026-12-19\n" not in b) + "\n\n" + _a19_body.strip()
+_p2_pre19 = _p2_pre19.replace("\n" + _spy702 + "\n", "\n" + _spy702 + "\n" + _spy22l + "\n", 1)
+check("the plans before 19 and 17 Dec have SPY's call below 696.49 back, once, where it stood",
+      _p2_pre19.count("\n" + _spy702 + "\n" + _spy22l + "\n") == 1 and _spy22l not in plan2)
 _p1_pre21 = "\n\n".join(_t21_body.strip() if b.startswith("TSLA:\nfrom 2026-12-21\n") else b
                         for b in plan1.split("\n\n"))
 _mb.sp.BOXES = (_p1_pre21, _p2_pre19)
@@ -3045,8 +3061,9 @@ check("within reach is half a daily ATR unless asked, nearest first, and a quiet
       and len(_sec(_bfo, "Within reach")) == 8 and len(_sec(_bfo1, "Within reach")) == 20
       and sum("Quiet since it last crossed" in x for x in _sec(_bfo, "Within reach")) == 1
       and [x.split(" is ")[0] for x in _sec(_bf, "Within reach")][:1] == ["**TSLA** ▲ close above 349.25"]
-      and len(_sec(_bf, "Within reach")) == 5 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 10
+      and len(_sec(_bf, "Within reach")) == 5 and len(_sec(_mb.build(_mb.fixtures(), near=1.0), "Within reach")) == 9
       and not any("Quiet" in x for x in _sec(_bf, "Within reach")))
+# 10 within one ATR until 22 Dec, when SPY's call below 696.49 was retired: 0.68 ATR under 11 Dec's close.
 # 5 and 15 until 19 Dec. The 19 Dec blocks add two within half an ATR, AVGO's 348.07 at 0.14 and META's
 # 679.60 below at 0.30, and with the 12 Dec blocks gone there are 11 within one. 5 and 10 from 21 Dec:
 # TSLA's 17 Dec pair below, 346.84 and 346.78, went with its block, and the 21 Dec block's 349.25 above

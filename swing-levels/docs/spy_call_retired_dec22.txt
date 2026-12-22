@@ -1,0 +1,19 @@
+(SPY, one call of the 10 Dec video's block as it stood in the second paste box, verbatim.
+
+ RETIRED FROM swing-levels.pine ON 22 Dec 2026, at the owner's instruction (retire the SPY short
+ call), after the close of Tue 22 Dec. The rest of SPY's block stays: its 8 levels, 699 and 687.63
+ among them, the call below 702.38 for 696.49, the call above 708.95 for 713.97, and its bias.
+
+ Where it stood. Yahoo's daily candles: it fired on the Tue 15 Dec close, 688.57, Mon 14 Dec having
+ closed 697.43 above 696.49. 687.63 was not reached: the low after it was 687.76 on Wed 16 Dec, 13
+ cents short. SPY closed 696.15 that day, still under the trigger, then 719.14 on Thu 17 Dec, back
+ above it, and 728.70 on Tue 22 Dec, 32.21 above it, after a high of 733.45 on Mon 21 Dec. The call
+ had no window, so the plan held it in force with the close above its trigger from 17 Dec.
+ The other two SPY calls had already played out: below 702.38 fired on the 14 Dec close and 696.49
+ traded on 15 Dec, low 688.45; above 708.95 fired on the 17 Dec close and 713.97 traded on 18 Dec.
+
+ 696.49 drew only as this call's trigger, so it leaves the chart as a line. It stays named as the
+ target on the 702.38 trigger's label and in 699's note. To restore the call, paste the line below
+ back into the SPY block of the second box, after the call below 702.38.)
+
+< 696.49 => 687.63  Large fib 1.618, the next fib. If 702.4 holds as resistance & 701 & 699 fail, more downside, nothing until 687.6. Spoken 696.5
