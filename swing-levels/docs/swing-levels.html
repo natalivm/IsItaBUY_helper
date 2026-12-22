@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2284 lines</span><span>150.7 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2395 lines</span><span>156.0 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -146,6 +146,9 @@ showCh  = input.bool(true, &quot;Close the channel (parallel, dotted)&quot;, gro
 chLineW = input.int(3, &quot;Parallel line width&quot;, minval = 1, maxval = 5, group = GRP_TL)
 tlEvery = input.bool(true, &quot;Trendlines on every chart&quot;, group = GRP_TL)
 markBrk = input.bool(true, &quot;Mark closes through a trendline&quot;, group = GRP_TL)
+tlFb    = input.bool(true, &quot;On a fast chart, fall back to the nearest swings&quot;, group = GRP_TL, tooltip = &quot;No trendline on a side: one through nearer swings, never one a close broke. Thinner, tagged R near or S near.&quot;)
+tlFbLen = input.int(3, &quot;…their pivot strength&quot;, minval = 2, maxval = 10, group = GRP_TL, tooltip = &quot;Bars either side, for the fallback alone.&quot;)
+tlFbFar = input.float(3.0, &quot;…and their reach after a gap, × daily ATR&quot;, minval = 0.5, step = 0.5, group = GRP_TL, tooltip = &quot;Tried only when no near-swing line holds within the usual reach.&quot;)
 resCol  = input.color(#ef5350, &quot;Resistance&quot;, group = GRP_TL)
 supCol  = input.color(#26a69a, &quot;Support&quot;, group = GRP_TL)
 
@@ -233,6 +236,7 @@ txtSize(string s) =&gt;
 const color NO_BG = color.new(color.black, 100)
 const int   MAXPIV = 60     // pivots kept per side; older ones fall off the front
 const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
+const int   FB_ANCH = 10    // the latest near swings a fallback trendline may be anchored on
 
 float atrv = ta.atr(14)
 
@@ -361,6 +365,29 @@ if not na(pl)
         string tg = na(pl2) ? &quot;L&quot; : pl1 &gt; pl2 ? &quot;HL&quot; : &quot;LL&quot;
         label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == &quot;HL&quot; ? &quot;Higher low: a swing low above the one before it.&quot; : tg == &quot;LL&quot; ? &quot;Lower low: a swing low below the one before it.&quot; : &quot;Swing low&quot;)
 
+<span class="c">// The nearer swings a fast chart&#x27;s trendline falls back to (22 Dec, asked for on NVDA&#x27;s 5 and 15</span>
+<span class="c">// minute charts): pivots of tlFbLen bars either side, kept apart from the ones above. They are read</span>
+<span class="c">// only where no trendline holds on a side, and they tag no HH or LL.</span>
+bool fbOn = tlFb and isFast and showTl and tlOn
+float fph = ta.pivothigh(high, tlFbLen, tlFbLen)
+float fpl = ta.pivotlow(low, tlFbLen, tlFbLen)
+var array&lt;float&gt; fhPx = array.new&lt;float&gt;()
+var array&lt;int&gt;   fhBx = array.new&lt;int&gt;()
+var array&lt;float&gt; flPx = array.new&lt;float&gt;()
+var array&lt;int&gt;   flBx = array.new&lt;int&gt;()
+if fbOn and not na(fph)
+    fhPx.push(fph)
+    fhBx.push(bar_index - tlFbLen)
+    if fhPx.size() &gt; MAXPIV
+        fhPx.shift()
+        fhBx.shift()
+if fbOn and not na(fpl)
+    flPx.push(fpl)
+    flBx.push(bar_index - tlFbLen)
+    if flPx.size() &gt; MAXPIV
+        flPx.shift()
+        flBx.shift()
+
 <span class="c">// Trend is the two readings agreeing. Anything else is a range, including the common case of</span>
 <span class="c">// higher highs against lower lows — a broadening structure is not an uptrend.</span>
 string trendS = na(ph2) or na(pl2) ? &quot;forming&quot; : ph1 &gt; ph2 and pl1 &gt; pl2 ? &quot;up — HH and HL&quot; : ph1 &lt; ph2 and pl1 &lt; pl2 ? &quot;down — LH and LL&quot; : &quot;range — mixed&quot;
@@ -414,14 +441,14 @@ tlTouches(array&lt;float&gt; px, array&lt;int&gt; bx, float x1, float y1, float 
                 tc += 1
     tc
 
-findTl(array&lt;float&gt; px, array&lt;int&gt; bx, bool isHigh, float atrNow, float far, array&lt;float&gt; out) =&gt;
+findTl(array&lt;float&gt; px, array&lt;int&gt; bx, bool isHigh, float atrNow, float far, array&lt;float&gt; out, int anchors) =&gt;
     bool  had = not na(out.get(4)) and out.get(4) == 1.0
     float hx  = out.get(0)
     float hy  = out.get(1)
     float hs  = out.get(2)
     out.set(4, 0.0)
     int n = px.size()
-    if n &gt;= 2 and not na(atrNow) and atrNow &gt; 0
+    if n &gt;= 2 and anchors &gt; 0 and not na(atrNow) and atrNow &gt; 0
         float tol   = atrNow * tlTol
         float tTol  = atrNow * tlTouch
 <span class="c">        // Closed bars only. The bar still trading is judged once it closes.</span>
@@ -431,7 +458,7 @@ findTl(array&lt;float&gt; px, array&lt;int&gt; bx, bool isHigh, float atrNow, fl
             bestT := tlTouches(px, bx, hx, hy, hs, tTol)
             out.set(3, bestT)
             out.set(4, 1.0)
-        for jj = 0 to 2
+        for jj = 0 to anchors - 1
             int j = n - 1 - jj
             if j &gt;= 1
                 int iLo = math.max(0, j - tlLook)
@@ -463,13 +490,51 @@ var array&lt;float&gt; supOut = array.new&lt;float&gt;(5, na)
 <span class="c">// tlMaxDd of the day&#x27;s, whichever is wider.</span>
 float tlFar = math.max(atrv * tlMaxD, dayUnder and not na(dA1) ? dA1 * tlMaxDd : 0.0)
 if showTl and tlOn and (not na(ph) or not na(pl) or barstate.islast)
-    findTl(phPx, phBx, true, atrv, tlFar, resOut)
-    findTl(plPx, plBx, false, atrv, tlFar, supOut)
+    findTl(phPx, phBx, true, atrv, tlFar, resOut, 3)
+    findTl(plPx, plBx, false, atrv, tlFar, supOut, 3)
 
 bool  rHas = not na(resOut.get(4)) and resOut.get(4) == 1.0
 bool  sHas = not na(supOut.get(4)) and supOut.get(4) == 1.0
 float rNow = rHas ? resOut.get(1) + resOut.get(2) * (bar_index - resOut.get(0)) : na
 float sNow = sHas ? supOut.get(1) + supOut.get(2) * (bar_index - supOut.get(0)) : na
+
+<span class="c">// ── The fallback on a fast chart: the nearest swings ──</span>
+<span class="c">// Where no trendline holds on a side, the nearer swings are searched by the same rules, anchored on</span>
+<span class="c">// their FB_ANCH latest: within the usual reach first, then within tlFbFar daily ATR, for when a gap</span>
+<span class="c">// has left every line that holds further off than that. On NVDA&#x27;s 5 and 15 minute charts to 22 Dec</span>
+<span class="c">// a side had no line on 5% to 46% of the last 300 bars; with this, on none (tools/fast-check.py).</span>
+<span class="c">// Searched on the last bar alone, the one drawn, so it costs one search a tick. The break marks and</span>
+<span class="c">// the alerts stay on the trendline proper.</span>
+var array&lt;float&gt; resNr = array.new&lt;float&gt;(5, na)
+var array&lt;float&gt; resWd = array.new&lt;float&gt;(5, na)
+var array&lt;float&gt; supNr = array.new&lt;float&gt;(5, na)
+var array&lt;float&gt; supWd = array.new&lt;float&gt;(5, na)
+float tlFarW = math.max(tlFar, not na(dA1) ? dA1 * tlFbFar : 0.0)
+
+<span class="c">// 0: no fallback, 1: a line within the usual reach, 2: one within tlFbFar daily ATR.</span>
+fbFind(array&lt;float&gt; px, array&lt;int&gt; bx, bool isHigh, bool has, array&lt;float&gt; nr, array&lt;float&gt; wd) =&gt;
+    int got = 0
+    if has
+        nr.set(4, 0.0)
+        wd.set(4, 0.0)
+    else
+        findTl(px, bx, isHigh, atrv, tlFar, nr, FB_ANCH)
+        if nr.get(4) == 1.0
+            got := 1
+        else
+            findTl(px, bx, isHigh, atrv, tlFarW, wd, FB_ANCH)
+            got := wd.get(4) == 1.0 ? 2 : 0
+    got
+
+int rFb = 0
+int sFb = 0
+if fbOn and barstate.islast
+    rFb := fbFind(fhPx, fhBx, true, rHas, resNr, resWd)
+    sFb := fbFind(flPx, flBx, false, sHas, supNr, supWd)
+array&lt;float&gt; rFbL = rFb == 1 ? resNr : resWd
+array&lt;float&gt; sFbL = sFb == 1 ? supNr : supWd
+float rFbNow = rFb &gt; 0 ? rFbL.get(1) + rFbL.get(2) * (bar_index - rFbL.get(0)) : na
+float sFbNow = sFb &gt; 0 ? sFbL.get(1) + sFbL.get(2) * (bar_index - sFbL.get(0)) : na
 
 bool brkUp = markBrk and not na(rNow) and not na(rNow[1]) and close &gt; rNow and close[1] &lt;= rNow[1]
 bool brkDn = markBrk and not na(sNow) and not na(sNow[1]) and close &lt; sNow and close[1] &gt;= sNow[1]
@@ -666,6 +731,7 @@ const string FIB_SAYS = &quot;Fib: Fibonacci retracement. 0.618 is 61.8% of the 
 const string VP_SAYS  = &quot;VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year.&quot;
 const string MAP_SAYS = &quot;Map: the latest daily swing either way. Its fib nearest price is the decision. Holding above it the next two fibs up are the targets, a close below it the next two down.&quot;
 const string ATR_SAYS = &quot;ATR: average true range, the size of a typical bar on this chart.&quot;
+const string NEAR_SAYS = &quot;Near swings: no trendline holds on this side, so on a fast chart the line runs through the nearer swings instead. &quot; + ATR_SAYS
 
 <span class="c">// k: 0 VAH, 1 POC, 2 VAL. prev: the finished period&#x27;s.</span>
 vpMeans(int k, bool prev) =&gt;
@@ -1457,6 +1523,29 @@ addTag(float y, string suffix, color c) =&gt;
 setTip(string t) =&gt;
     qTip.set(qTip.size() - 1, t)
 
+<span class="c">// A fallback trendline from its search&#x27;s result o: thinner than a trendline, with its tag, and its</span>
+<span class="c">// channel offset to the furthest of the other side&#x27;s near swings since its first anchor. Returns</span>
+<span class="c">// the channel&#x27;s width, 0 for none.</span>
+tlDraw(array&lt;float&gt; o, bool isHigh, string tg, color c, array&lt;float&gt; opPx, array&lt;int&gt; opBx) =&gt;
+    float x1  = o.get(0)
+    float y1  = o.get(1)
+    float sl  = o.get(2)
+    float yr  = y1 + sl * (xr - x1)
+    addLine(int(x1), y1, xr, yr, c, 1, line.style_solid)
+    addTag(yr, tg, c)
+    float far = 0.0
+    if showCh and opPx.size() &gt; 0
+        for m = 0 to opPx.size() - 1
+            if opBx.get(m) &gt;= x1
+                float at = y1 + sl * (opBx.get(m) - x1)
+                float d  = isHigh ? at - opPx.get(m) : opPx.get(m) - at
+                if d &gt; far
+                    far := d
+        if far &gt; 0
+            float sg = isHigh ? -far : far
+            addLine(int(x1), y1 + sg, xr, yr + sg, color.new(c, 25), 1, line.style_dotted)
+    far
+
 <span class="c">// The lines a computed level can be named on instead of drawn, each with the index of its label:</span>
 <span class="c">// every pasted line, and with larger chunks every computed line drawn before it as well.</span>
 var array&lt;float&gt; pkPx = array.new&lt;float&gt;()
@@ -1807,6 +1896,18 @@ if barstate.islast
                 lvDrawn += 1
                 if na(chWidth)
                     chWidth := far
+
+<span class="c">    // A side with no trendline on a fast chart: the fallback through the nearest swings.</span>
+    if showTl and rFb &gt; 0
+        float far = tlDraw(rFbL, true, &quot;  R near&quot;, resCol, flPx, flBx)
+        lvDrawn += far &gt; 0 ? 2 : 1
+        if na(chWidth) and far &gt; 0
+            chWidth := far
+    if showTl and sFb &gt; 0
+        float far = tlDraw(sFbL, false, &quot;  S near&quot;, supCol, fhPx, fhBx)
+        lvDrawn += far &gt; 0 ? 2 : 1
+        if na(chWidth) and far &gt; 0
+            chWidth := far
 
 <span class="c">    // ── Pasted plan, exactly as given ──</span>
 <span class="c">    // Pasted lines run back far enough to read against real bars. A 21-bar stub beside computed</span>
@@ -2302,18 +2403,24 @@ if showDash and barstate.islast
     dash.cell(0, infoR, &quot;ⓘ&quot;, text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == &quot;&quot; ? &quot;none&quot; : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
-    string rTxt = na(rNow) ? &quot;none&quot; : str.tostring(rNow, format.mintick) + &quot;  &quot; + str.tostring((rNow - close) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
-    string sTxt = na(sNow) ? &quot;none&quot; : str.tostring(sNow, format.mintick) + &quot;  &quot; + str.tostring((close - sNow) / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
+    float  rD   = na(rNow) ? rFbNow : rNow
+    float  sD   = na(sNow) ? sFbNow : sNow
+    string rTxt = na(rD) ? &quot;none&quot; : str.tostring(rD, format.mintick) + &quot;  &quot; + str.tostring((rD - close) / atrv, &quot;#.0&quot;) + &quot; ATR&quot; + (na(rNow) ? &quot;, near swings&quot; : &quot;&quot;)
+    string sTxt = na(sD) ? &quot;none&quot; : str.tostring(sD, format.mintick) + &quot;  &quot; + str.tostring((close - sD) / atrv, &quot;#.0&quot;) + &quot; ATR&quot; + (na(sNow) ? &quot;, near swings&quot; : &quot;&quot;)
     string cTxt = na(chWidth) or na(atrv) or atrv &lt;= 0 ? &quot;—&quot; : str.tostring(chWidth, format.mintick) + &quot;  &quot; + str.tostring(chWidth / atrv, &quot;#.0&quot;) + &quot; ATR&quot;
     if not active
         string only = tlRows and fbRows ? &quot;: trendlines &amp; fib only&quot; : tlRows ? &quot;: trendlines only&quot; : fbRows ? &quot;: fib only&quot; : vpShown ? &quot;: VWAP &amp; value only&quot; : &quot;&quot;
         dRow(dash, 0, &quot;this chart&quot;, str.upper(syminfo.ticker) + &quot; not in the plan&quot; + only, #ffb300)
         if tlRows
-            dRow(dash, 1, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
-            dRow(dash, 2, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
+            dRow(dash, 1, &quot;resistance&quot;, rTxt, na(rD) ? color.gray : resCol)
+            dRow(dash, 2, &quot;support&quot;, sTxt, na(sD) ? color.gray : supCol)
             dRow(dash, 3, &quot;channel&quot;, cTxt, color.white)
             for r = 1 to 3
                 dTip(dash, r, ATR_SAYS)
+            if na(rNow) and not na(rD)
+                dTip(dash, 1, NEAR_SAYS)
+            if na(sNow) and not na(sD)
+                dTip(dash, 2, NEAR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
         if mpRows
@@ -2363,11 +2470,15 @@ if showDash and barstate.islast
 
         dRow(dash, 6, &quot;swing high&quot;, na(ph1) ? &quot;—&quot; : str.tostring(ph1, format.mintick), color.white)
         dRow(dash, 7, &quot;swing low&quot;, na(pl1) ? &quot;—&quot; : str.tostring(pl1, format.mintick), color.white)
-        dRow(dash, 8, &quot;resistance&quot;, rTxt, na(rNow) ? color.gray : resCol)
-        dRow(dash, 9, &quot;support&quot;, sTxt, na(sNow) ? color.gray : supCol)
+        dRow(dash, 8, &quot;resistance&quot;, rTxt, na(rD) ? color.gray : resCol)
+        dRow(dash, 9, &quot;support&quot;, sTxt, na(sD) ? color.gray : supCol)
         dRow(dash, 10, &quot;channel&quot;, cTxt, color.white)
         for r = 8 to 10
             dTip(dash, r, ATR_SAYS)
+        if na(rNow) and not na(rD)
+            dTip(dash, 8, NEAR_SAYS)
+        if na(sNow) and not na(sD)
+            dTip(dash, 9, NEAR_SAYS)
         dRow(dash, 11, &quot;drawn&quot;, str.tostring(lvDrawn) + (lvTicks &gt; 0 ? &quot; + &quot; + str.tostring(lvTicks) + &quot; ticks&quot; : &quot;&quot;) + (fibDrawn &gt; 0 ? &quot; + &quot; + str.tostring(fibDrawn) + &quot; fib&quot; : &quot;&quot;) + (fibOn &gt; 0 ? &quot; · &quot; + str.tostring(fibOn) + &quot; fib on levels&quot; : &quot;&quot;) + (mapDrawn &gt; 0 ? &quot; + &quot; + str.tostring(mapDrawn) + &quot; map&quot; : &quot;&quot;) + (mapOnN &gt; 0 ? &quot; · &quot; + str.tostring(mapOnN) + &quot; map on levels&quot; : &quot;&quot;) + (vpDrawn &gt; 0 ? &quot; + &quot; + str.tostring(vpDrawn) + &quot; value&quot; : &quot;&quot;) + (vpOn &gt; 0 ? &quot; · &quot; + str.tostring(vpOn) + &quot; value on levels&quot; : &quot;&quot;) + (swDrawn &gt; 0 ? &quot; + &quot; + str.tostring(swDrawn) + &quot; AVWAP&quot; : &quot;&quot;) + (lvDrawn &gt; 20 ? &quot;  crowded&quot; : &quot;&quot;), lvDrawn &gt; 20 ? #ffb300 : color.white)
         dTip(dash, 11, &quot;Lines on the chart: pasted levels, + short ticks, + fib lines, + swing-map lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within &quot; + str.tostring(fastGap) + &quot; daily ATR, not drawn twice.&quot;)
         fibRow(dash, 12)
@@ -2383,7 +2494,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2541 lines</span><span>194.6 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2594 lines</span><span>198.5 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -2414,6 +2525,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/tsla_daily_dec18.json` | the same to Fri 18 Dec, agreeing with the 16 Dec file on every candle it holds; the replay checks the 21 Dec calls, the steep daily channel drawn from the candles and how the 17 Dec calls stood on them |
 | `tools/fixtures/maps_daily_dec16.json` | Yahoo&#x27;s daily bars of QQQ, NVDA and SNDK, 1 to 16 Dec: the replay checks the swing each of the user&#x27;s Friday maps of 17 Dec draws on them |
 | `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fixtures/nvda_fast_dec22.json` | NVDA&#x27;s 5 and 15 minute bars to 14:17 ET on 22 Dec, regular hours and with extended hours, and its daily bars; `tools/fast-check.py` replays the trendline fallback on them |
 | `tools/fixtures/ext_bars_dec17.json` | TSLA&#x27;s 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo&#x27;s bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO&#x27;s 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
@@ -2511,7 +2623,9 @@ line at 6.2 ATR. Both are now rejected, and both symbols honestly report &quot;n
 side rather than drawing something unreachable.
 
 Reporting nothing is a real outcome here, not a failure. Across the four test symbols three of the
-eight line slots came back empty, each because the only valid candidates were too far away.
+eight line slots came back empty, each because the only valid candidates were too far away. **On a
+fast chart, since 22 Dec, an empty side falls back to the nearest swings instead**: see Fallback to
+the nearest swings, under Fast charts. A daily or 1h chart still reports nothing.
 
 ## The channel
 
@@ -2979,6 +3093,55 @@ place of the video&#x27;s block, 634 included, so the count is 16, and 7 were QQ
 and 640 then carry the recent 0.382 and 0.5, 649.02 and 640.85. The dashboard&#x27;s `drawn` row counts a folded level under
 `on levels` as before. The counts in the table take in the swing map of 17 Dec: before it they read
 13 and 5 for MU, 20 and 7 for TSLA, 16 and 7 for QQQ.
+
+### Fallback to the nearest swings, 22 Dec
+
+Asked for on Tue 22 Dec, on NVDA: *&quot;i need line on 5 min and 15 min intraday so it could fall back
+to nearest swing points&quot;*. NVDA fell from 243.37 on 6 Oct to 118.25 on 16 Dec and jumped 11.5% in
+the two sessions after, and its fast charts went without a trendline on one side for hours at a
+time: every line through the 10-bar swings had been closed through, or sat past the reach.
+
+**On a fast chart** (under `A fast chart is one under (minutes)`, 60 by default, so the 5 and 15
+minute charts and the 1, 3 and 30 as well), **where no trendline holds on a side**, the script
+searches the nearer swings, by the same rules:
+
+1. The swings are pivots of `…their pivot strength` bars either side, **3** by default, against the
+   10 of the trendlines proper, and a line is anchored on one of their **10** latest (`FB_ANCH`).
+2. **No line a closed body has gone through**, the same `Allow a breach of × ATR`, and scored by
+   touches. A line price has already broken would say the wrong thing about which way it is
+   going, so a side can still come up empty when every swing beyond price makes one.
+3. Within the usual reach first. Only if that finds nothing, within `…and their reach after a gap,
+   × daily ATR`, **3** by default: after an opening gap every line that holds can sit further off
+   than 1.5 daily ATR. Tried in that order so the line drawn is the nearest one that holds rather
+   than the one touching most swings. Searching the wide reach straight away put NVDA&#x27;s 5m line a
+   median 2.28 daily ATR from price against 0.82.
+
+The fallback line is **thinner** (width 1 against 2), tagged `R near` or `S near`, with its channel,
+offset to the furthest of the other side&#x27;s near swings since its first anchor, dotted at width 1.
+The dashboard&#x27;s resistance or support row reads `…, near swings` and says why on hover. **The break
+marks and the two trendline alerts stay on the trendline proper**: the fallback is searched on the
+last bar alone, the one drawn, so it costs one search a tick, and has no history to mark breaks on.
+It is let go the moment the side&#x27;s trendline holds again. Off with `On a fast chart, fall back to
+the nearest swings`.
+
+`tools/fast-check.py` replays it on NVDA&#x27;s 5 and 15 minute bars to 14:17 ET on 22 Dec, regular hours
+and with extended hours (`fixtures/nvda_fast_dec22.json`), and on the MU, TSLA and QQQ bars of 16 Dec.
+The last 300 bars of each, each in turn the bar still trading, bars per side:
+
+| chart | resistance: trendline / near / after a gap | support: trendline / near / after a gap | empty before | now |
+|---|---|---|---|---|
+| NVDA 5m | 281 / 19 / 0 | 198 / 102 / 0 | 6% / 34% | none |
+| NVDA 5m, extended hours | 285 / 15 / 0 | 239 / 61 / 0 | 5% / 20% | none |
+| NVDA 15m | 240 / 60 / 0 | 181 / 87 / 32 | 20% / 40% | none |
+| NVDA 15m, extended hours | 162 / 138 / 0 | 267 / 33 / 0 | 46% / 11% | none |
+| MU 5m | 290 / 10 / 0 | 291 / 9 / 0 | 3% / 3% | none |
+| TSLA 15m | 230 / 55 / 15 | 231 / 69 / 0 | 23% / 23% | none |
+| QQQ 15m | 237 / 63 / 0 | 244 / 56 / 0 | 21% / 19% | none |
+
+The trendline proper is drawn on exactly the bars it was before. The wider reach was needed on gap
+days alone: NVDA&#x27;s 15m on 17 Dec (open up 7.3%) and the morning after, and on 22 Dec (down 5.0%), and
+TSLA&#x27;s 15m on 7 Dec (down 9.7%). Over the seven charts, pivot strength 2 left a side empty on 4
+bars and 5 on 3, and 5 needed the wider reach on 179 against 3&#x27;s 47, so 3 is the default.
 
 ## Label collisions
 
@@ -4740,7 +4903,8 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond &quot;the size of the translated script&quot;, and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user&#x27;s Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO&#x27;s 14 Dec update and META&#x27;s and AMZN&#x27;s 10 Dec blocks, and 82,905 with TSLA&#x27;s 21 Dec block, in short notes, in place of its 17 Dec one. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA&#x27;s 14 Dec block, 84,313 with MU&#x27;s video, 84,126 after two of MU&#x27;s 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO&#x27;s 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU&#x27;s 14 Dec plan, 85,031 after MU&#x27;s video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA&#x27;s 15 Dec review in place of its 14 Dec block, 84,992 after TSLA&#x27;s 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA&#x27;s 16 Dec review in place of its 15 Dec block, 81,370 after TSLA&#x27;s 16 panel minors and MU&#x27;s 14 Dec plan were retired, 81,842 with TSLA&#x27;s 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib&#x27;s explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user&#x27;s Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO&#x27;s 14 Dec update and META&#x27;s and AMZN&#x27;s 10 Dec blocks, 82,905 with TSLA&#x27;s 21 Dec block, in short notes, in place of its 17 Dec one, and 85,890 with the
+fast charts&#x27; fallback to the nearest swings of 22 Dec. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
@@ -4928,7 +5092,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 9b621558, 21 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 0367287, 22 Dec 2026.</footer>
 </div>
 <script>
 {
