@@ -2305,3 +2305,23 @@ QQQ past its first target, TSLA and NVDA past their first two. A down trigger fi
 regular-session close under it, so on these the first leg was gone before the bell: the
 `past` case the 21 Dec target test counts apart. Nothing was raised with the owner; the levels
 are theirs as given.
+
+### Tue 22 Dec, 11:47 ET: four reads price had left, replaced by computed ladders
+
+The owner: *"we don't have levels for MU and many stocks it seems"*. The box did carry MU, META,
+AMZN and PLTR, as chart reads from 6, 11 and 14 Dec, and each sat entirely below price - PLTR 2.0
+ATR over its highest rung, AMZN 1.7, META 0.9, MU 0.2. A pasted line keeps the indicator from
+computing a ladder for its ticker, so on those four charts nothing was drawn where price was.
+That is the second-order cost the carried notes had been naming for a week.
+
+Asked rather than done, per the hard rule; the owner chose computed ladders for now. The four
+reads and their notes are archived word for word in `docs/levels_dec22_intraday_archive.txt`
+and today's `~MU`, `~META`, `~AMZN`, `~PLTR` from `tools/gen_pm.py` stand in their place,
+drawing gray. The anchor is the pre-market range before 09:15, so generating at 11:47 gives the
+same ladder as at 09:23. A fresh read off the GOAT indicator replaces any of them.
+
+Every other ticker on a chart is already covered: with nothing pasted the indicator computes the
+same ladder itself (`Pasted, compute the rest` is the default), so a stock missing from the box
+is not a stock without levels. Only a stale pasted line produces a blank chart. What is left of
+that shape is `+AMD` and `+GOOGL`, partial reads from 4 Dec at the top of their range, which
+draw beside a live ladder and suppress nothing.
