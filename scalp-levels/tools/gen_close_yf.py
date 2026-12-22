@@ -4,7 +4,11 @@
 import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
 H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
-UNIT,GAP,T1U,T1D,T3U,T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
+# Read off GOAT's own ladders, 10-21 Dec 2026 (RULES.md, 22 Dec): u = 0.15 x the SIMPLE 14-day
+# ATR, exact to 0.5% on all 32; triggers BUF u outside the pre-market high and low (gen_pm.py) or,
+# with no pre-market, GAP u apart around the close (gen_close_yf.py); T1/T3 are GOAT's medians.
+UNIT,GAP,T1U,T1D,T3U,T3D = 0.15, 1.98, 1.35, 1.27, 5.23, 4.99
+BUF = 0.16
 
 def check_constants():
     """Same three-way check gen_pm.py makes: this file, the other generator, and the
@@ -32,7 +36,7 @@ def check_constants():
     # time - gap 2.3, T1 1.2 on both sides, T3 4.2 / 5.8 - so a gray ladder drawn on the chart
     # and a ~line from this file disagreed by up to 0.33 u on the same anchor.
     off=[]
-    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D)):
+    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D),('autoBuf',BUF)):
         m=re.search(r'\b%s\s*=\s*input\.float\(\s*([\d.]+)'%name,pine)
         if not m: off.append('%s not found'%name)
         elif abs(float(m.group(1))-want)>1e-9: off.append('%s %s there, %s here'%(name,m.group(1),want))
@@ -54,11 +58,11 @@ def daily(sym):
     return out
 
 def atr14(bars,n=14):
+    """SIMPLE average of the last n true ranges - Pine's ta.sma(ta.tr(true), 14), not Wilder's
+    ta.atr. GOAT's u is 0.15 of this to within 0.5%; Wilder's sat a median 12% off (22 Dec 2026)."""
     tr=[max(bars[i][1]-bars[i][2],abs(bars[i][1]-bars[i-1][3]),abs(bars[i][2]-bars[i-1][3]))
         for i in range(1,len(bars))]
-    a=sum(tr[:n])/n
-    for x in tr[n:]: a=(a*(n-1)+x)/n
-    return a
+    return sum(tr[-n:])/n
 
 check_constants()
 print('last completed close anchor, no offset: u/ATR %.4f  gap %.2fu  T1 %.2f/%.2f  T3 %.2f/%.2f'

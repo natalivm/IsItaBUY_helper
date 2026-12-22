@@ -2373,3 +2373,66 @@ so none of its setups could fire, and MU traded around its 772.25 second target.
 MU's ladder read off GOAT Scalps Alpha, Tue 22 Dec: `822.67, 833.00, 842.20, 866.00 | 796.80,
 781.45, 772.25, 751.25`, u 9.20 on both sides, u/ATR 0.1483, trigger gap 2.81 u. Not entered in the
 box: the owner sent it as the reference for today, after the close.
+
+### Tue 22 Dec, evening: GOAT's u and triggers are rules, and the computed ladder now follows them
+
+The owner: *"i need the pine script that auto generates these levels"* and *"pasted levels are
+for you to calibrate the logic and check the math if we align with this levels"*. So the pasted
+GOAT ladders are the calibration set, and the indicator draws its own ladder on every chart.
+`tools/goat_calibrate.py` reruns all of this against 32 GOAT ladders from 10 to 21 Dec: the A+
+four plus four chart reads (META 14 Dec; GOOGL, AAPL and MSFT 21 Dec).
+
+**u is 0.15 x the simple 14-day ATR, exactly.** The ATR is the plain average of the last 14 daily
+true ranges up to yesterday's close, Pine's `ta.sma(ta.tr(true), 14)`, not Wilder's `ta.atr`. On
+every ladder from 10 Dec on, T2 - T1 is 0.15 of it to within 0.5%, which is cents rounding.
+Wilder's at 0.1569 was a median 12% off. Before 10 Dec the ratio wanders between 0.79 and 1.19, so
+GOAT changed something around then, and those ladders are left out. Of the ATR flavours tried
+(simple, Wilder and exponential, lengths 5 to 40), simple 14 is the only one that is exact.
+
+**The triggers sit on the pre-market high and low.** On 49 of 64 triggers the up trigger is 0 to
+0.22 u above the pre-market high and the down trigger the same below the low, median 0.16 u, the
+range taken over 5m bars opening 04:00 to before 09:15 ET. A 09:00 cut fits the same, a later one
+worse, and starting after 04:00 worse. The other 15 sit inside the range, by 0.1 to 7 u, and
+neither prior-day levels nor a width cap explains them. The old pre-market midpoint was the right
+centre only on the days GOAT's triggers bracketed the range, which is what this now does directly.
+
+**The targets are not a rule found yet.** T2 = T1 + 1 u holds on every ladder. T1 runs 0.8 to 5.7
+u past its trigger and T3 2.9 to 13.4 u, and about half of the T1s sit near a prior-day high, low
+or close, which is close to what chance gives with that many candidate levels. The medians are
+used: T1 1.35 u up and 1.27 u down, T3 5.23 u and 4.99 u. That would fit the note that GOAT reads
+volume clusters, but only for the targets: the unit and the triggers are arithmetic.
+
+| computed ladder against GOAT's, 10-21 Dec | u off | triggers off | triggers within 0.10 u | targets off |
+|---|---|---|---|---|
+| until 22 Dec: Wilder ATR x 0.1569, pre-market midpoint +/- 1.165 u | 12% | 0.39 u | 11 of 64 | 0.90 u |
+| **now** | **0.1%** | **0.05 u** | **45 of 64** | 0.64 u |
+| now, fitted on 10-15 Dec only, scored on 16-21 Dec | 0.1% | 0.05 u | 23 of 30 | 0.88 u |
+
+TSLA on 21 Dec reads 404.55 | 397.12 against GOAT's 404.54 | 396.98, and SPY on 18 Dec 716.32 |
+713.03, to the cent. **This is a match on GOAT's levels, not on GOAT's results.** Through the same
+target test, the new computed ladder reaches T1 first 54% of the time against 51% shifted, +2
+[-2, +7] over 14 stocks and 59 sessions, where GOAT's A+ break pairs scored 64% against 50%. What
+separates them is presumably the targets and the 15 triggers the rule does not place.
+
+**Today's GOAT ladders are not on today's data.** Every A+ u and MU's chart u equal 0.15 x the ATR
+through Fri 18 Dec, Monday's input; SPY's sixteen prices are Monday's to the cent, and none of the
+five centres sits on today's pre-market (+0.9 to +6.7 u off). So on 22 Dec GOAT published from
+Monday's state, and the computed ladder, which reads today's pre-market, cannot match it.
+
+What changed, in the indicator and in both generators together (`check_constants()` now also
+checks `autoBuf`):
+- `autoUnit` 0.1569 -> 0.15, on `ta.sma(ta.tr(true), 14)` instead of `ta.atr(14)`, in the ladder,
+  the dashboard and the watchlist rows;
+- triggers at pre-market high + `autoBuf` u and low - `autoBuf` u, `autoBuf` = 0.16, a new input
+  declared last; `autoTrigGap` (now 1.98, GOAT's median) is only the no-pre-market fallback, split
+  around today's open or the previous close;
+- T1 1.14 / 1.51 -> 1.35 / 1.27, T3 3.95 / 5.69 -> 5.23 / 4.99;
+- **Levels source defaults to "Computed on every ticker"**: the box is no longer drawn, only parsed,
+  and the calibration panel compares it with the settings (pasted value beside setting for u/ATR,
+  trigger offsets from the pre-market range, T1 and T3). "Pasted, compute the rest" and "Pasted
+  only" are still there. The box itself is unchanged.
+- `tools/computed_test.py` pins the old constants, so it still reproduces the 22 Dec afternoon
+  result above it.
+
+A chart that already carries the indicator keeps its saved inputs, so the new defaults only arrive
+with Settings -> Defaults -> Reset settings, or by adding the indicator again.

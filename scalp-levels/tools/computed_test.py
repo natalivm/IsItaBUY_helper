@@ -6,8 +6,9 @@ from datetime import datetime, timedelta
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..') + '/'
 tt = io.open(BASE + 'scalp-levels/tools/target_test.py', encoding='utf-8').read()
 exec(tt[:tt.index('L = ladders()')]); ROOT = BASE           # ladders(), get(), run(), score(), KINDS, ET
-gp = io.open(BASE + 'scalp-levels/tools/gen_pm.py', encoding='utf-8').read()
-exec(gp[gp.index('UNIT,GAP'):gp.index('\n', gp.index('UNIT,GAP'))])   # the frozen constants
+# The constants and Wilder ATR the generator used until 22 Dec 2026, pinned so this reproduces the
+# result recorded that day. The current method is checked by goat_calibrate.py.
+UNIT, GAP, T1U, T1D, T3U, T3D = 0.1569, 2.33, 1.14, 1.51, 3.95, 5.69
 def atr14(bars, n=14):
     tr = [max(bars[i][1]-bars[i][2], abs(bars[i][1]-bars[i-1][3]), abs(bars[i][2]-bars[i-1][3])) for i in range(1, len(bars))]
     a = sum(tr[:n])/n
