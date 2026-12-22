@@ -139,7 +139,7 @@ autoT1Dn   = input.float(1.27, "T1: down − u ×", step = 0.01, group = GRP_AU,
 // Added 22 Dec 2026, last for the same reason.
 autoBuf    = input.float(0.16, "Triggers: pre-market high / low ± u ×", minval = 0, step = 0.01, group = GRP_AU, tooltip = "The up trigger sits this far above the pre-market high and the down trigger this far below the pre-market low. The range runs from 04:00 ET over every 5m bar opening before 09:15, and is frozen from then on.\n\nOn GOAT's ladders from 10 to 21 Dec 2026, 49 of 64 triggers sat 0 to 0.22 u outside that range, median 0.16. The other 15 sat inside it, by 0.1 to 7 u, and no rule found so far says when.")
 // Added 22 Dec 2026, last for the same reason.
-premGap    = input.float(0.50, "Pre-market high / low replace a level within $", minval = 0, step = 0.05, group = GRP_RF, tooltip = "When today's pre-market high or low is drawn and a ladder level, setup level or +extra sits within this many dollars of it, only the PreM line is drawn: the two are one level on the chart. The level still counts for alerts, the dashboard state and the setups; only its line and label give way. 0 draws both.")
+premGap    = input.float(0.50, "Within $ of each other, draw one line", minval = 0, step = 0.05, group = GRP_RF, tooltip = "Two lines this close are one level on the chart, so only one is drawn.\n\nToday's pre-market high or low takes priority over a ladder level, setup level or +extra beside it. The previous day's high or low takes priority over the previous month's.\n\nOnly the drawing gives way: alerts, the dashboard state and the setups still use every level. 0 draws both.")
 
 // Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the
 // glyph opens its tooltip.
@@ -831,6 +831,26 @@ if barstate.islast and (tfScalp or tfSwing)
         rfT.push(3)
         rfN.push("PrevM L")
         rfC.push(prevMCol)
+    // A previous-month high or low within premGap of a previous-day high or low is not drawn: the
+    // day takes priority and one line stands for both (the owner, 22 Dec 2026). Taken out before
+    // the cascade below picks, so it holds on fast charts too.
+    if premGap > 0 and rfV.size() > 0
+        array<int> drop = array.new<int>()
+        for [mi, x] in rfV
+            if rfT.get(mi) == 3 and not na(x)
+                bool nearDay = false
+                for [dj, y] in rfV
+                    if rfT.get(dj) == 1 and not na(y) and math.abs(x - y) <= premGap
+                        nearDay := true
+                if nearDay
+                    drop.push(mi)
+        if drop.size() > 0
+            for k = drop.size() - 1 to 0
+                int di = drop.get(k)
+                rfV.remove(di)
+                rfT.remove(di)
+                rfN.remove(di)
+                rfC.remove(di)
     if refCascade and tfDense and not refOff
         int ia = refPick(rfV, rfT, true)
         int ib = refPick(rfV, rfT, false)

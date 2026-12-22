@@ -2456,3 +2456,10 @@ name the PreM price instead. Alerts, the ladder state and the setups still use t
 With the computed ladder this is most days, because its triggers sit only 0.16 u outside the
 pre-market range: 0.19 on NVDA, 0.29 on SPY, 0.43 on TSLA, but 1.47 on MU, where both stay. 0
 draws both.
+
+**And the previous day takes priority over the previous month** (the owner: *"if we have prev day
+low or high within month low or high it should also take priority we don't need to show both"*).
+On the same `premGap`, now labelled "Within $ of each other, draw one line": a PrevM H or L within
+$0.50 of a drawn PrevD H or L is not drawn. It is taken out before the fast-chart cascade picks
+the nearest level each side, so it holds on 5m as well. The previous week is not part of it: the
+owner named the day and the month.
