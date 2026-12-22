@@ -1,0 +1,41 @@
+Archived Tue 22 Dec 2026, 11:47 ET, on the owner's instruction: four chart reads that price had
+left entirely, replaced by today's computed ladders in the same box.
+
+WHY
+  A pasted line keeps the indicator from computing a ladder for its ticker, so a read that
+  price has left draws nothing where price is. At 11:46 ET each of these sat entirely below
+  price: PLTR 204.77, 2.0 ATR over its highest rung; AMZN 271.42, 1.7 ATR; META 732.63,
+  0.9 ATR; MU 770.39, 0.2 ATR. The owner chose computed ladders for now; a fresh read off the
+  GOAT indicator replaces any of them.
+
+REPLACED BY
+  ~MU: 774.35, 785.45, 795.19, 812.80 | 751.68, 736.98, 727.24, 696.29
+  ~META: 730.20, 734.75, 738.74, 745.96 | 720.90, 714.88, 710.89, 698.20
+  ~AMZN: 270.65, 272.12, 273.41, 275.74 | 267.65, 265.70, 264.41, 260.31
+  ~PLTR: 203.68, 205.26, 206.65, 209.17 | 200.44, 198.34, 196.95, 192.53
+
+========================= THE LINES AS THEY STOOD =========================
+
+(META read off the GOAT indicator on the owner's 15m chart, Mon 14 Dec, five sessions ago.
+ PUBLISHED. Its two sides give u = 4.08 and 4.09, a 0.24% split, which is the check that it
+ was read correctly off the screen. META at 725.71 this morning is 14.71 over its highest
+ rung, 3.61 u clear of the set. AAPL was read off the same day's charts; today's read above
+ replaces it.)
+META: 689.73, 697.90, 701.98, 711.00 | 681.48, 677.37, 673.28, 663.09
+
+(AMZN and PLTR read off the GOAT indicator on the owner's charts, Fri 11 Dec, six sessions
+ ago. PUBLISHED, and both are now a long way behind price: PLTR at 206.00 is 18.98 over its
+ highest rung = 13.75 u, and AMZN at 269.56 is 11.72 over = 8.55 u. PLTR's is the largest any
+ carried read has shown, past its own 6.17 u on Friday and AAPL's 5.26 u on 16 Dec, and the
+ cause is the market rather than the entry - PLTR has gone 172 to 206 since the read.
+ Left as read. The hard rule is that a stale line is named and not removed, and the fix is a
+ fresh read off the chart. The second-order cost applies to both: a pasted ladder suppresses
+ the computed one, so each draws its rungs where price is not and gets no gray ladder where
+ price is.)
+AMZN: 252.25, 253.55, 254.92, 257.84 | 250.26, 249.05, 247.67, 245.31
+PLTR: 180.18, 182.43, 183.81, 187.02 | 178.20, 176.50, 175.12, 172.34
+
+(MU read off the GOAT indicator on Sat 6 Dec, ten sessions ago. MU is 807.62 this morning,
+ 47.61 above the highest rung at 760.01 = 4.40 u, so the set sits entirely under price.
+ Left as read.)
+MU: 685.71, 715.98, 726.80, 760.01 | 645.33, 635.72, 624.91, 607.43
