@@ -5,10 +5,10 @@ export const P = defineStock({
   name: 'Everpure (formerly Pure Storage)',
   sector: 'Data Storage · All-Flash & Data Management',
   themeColor: '#fe5000',
-  updatedOn: '12/18',
+  updatedOn: '12/22',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 133.66,
+  currentPrice: 137.17,
   fairPriceRange: '$89 - $215',  // analyst range; average ~$151, "Moderate Buy" (Dec 2026)
   shares0: 351,           // Q3 FY27 diluted weighted-average 350.8M
   rev25: 3600,            // FY2026A (FYE ~Feb 1 2026), approximate; revGrowth[0] = FY27 (guide $5.20-5.21B)

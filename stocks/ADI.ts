@@ -5,10 +5,10 @@ export const ADI = defineStock({
   name: 'Analog Devices',
   sector: 'Semiconductors · Analog & Mixed-Signal',
   themeColor: '#0067b9',
-  updatedOn: '12/18',
+  updatedOn: '12/22',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 367.15,
+  currentPrice: 368.22,
   fairPriceRange: '$441 avg, $550 high',  // avg $441.34 (Dec 7 2026 note); Cantor $550, Goldman $450 (older). Seven firms cut targets after the Nov 24 print.
   shares0: 490,           // ~492M diluted in Q1 FY26, ~486M basic in Q3, net of buybacks
   rev25: 15200,           // FY2026A (FYE Oct 31 2026) $15.2B, +38% — base year; revGrowth[0] = FY27 (consensus $18.84B, FY28E $20.9B)

@@ -5,10 +5,10 @@ export const MTSI = defineStock({
   name: 'MACOM Technology Solutions',
   sector: 'Semiconductors · RF, Optical & Analog',
   themeColor: '#1d4f91',
-  updatedOn: '12/18',
+  updatedOn: '12/22',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 271.81,
+  currentPrice: 265.71,
   fairPriceRange: '$313 avg',  // consensus target ~$313.08, "Moderate Buy"; Truist $310, Needham $300 (Dec 2026). Low/high not gathered.
   shares0: 78,            // FY26 diluted ~78M
   rev25: 1330,            // FY2026A (FYE ~Oct 2 2026) ~$1.33B (+37%); revGrowth[0] = FY27
