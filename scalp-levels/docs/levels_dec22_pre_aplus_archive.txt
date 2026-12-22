@@ -1,0 +1,112 @@
+A+ Scalp Setups message for Tue Dec 22.
+
+WHAT THIS IS
+  The A+ block for Mon 21 Dec and the three computed ladders that stood with it, exactly as
+  they were in levelsText. Monday's four are replaced by today's message; the computed three
+  by this session's 09:23 ET run.
+
+WHAT WAS NOT REMOVED
+  GOOGL, AAPL, MSFT - read off the GOAT indicator Mon 21 Dec, still on the board
+  META              - read Mon 14 Dec, still on the board
+  AMZN, PLTR        - read Fri 11 Dec, still on the board
+  MU                - read Sat 6 Dec, still on the board
+  +AMD +GOOGL       - partial ladders read Thu 4 Dec, still on the board
+  Nothing pasted was edited, rounded, reordered or dropped.
+
+========================= THE BLOCK AS IT STOOD =========================
+
+A+ Scalp Setups - Mon Dec 21
+
+SPY
+❌ Rejection 736.29 🔻 732.04, 729.92, 727.31
+🔻 Breakdown 729.51 🔻 727.61, 725.79, 722.59 ⚠️ counter-trend
+🔼 Breakout 732.04 🔼 734.73, 736.55, 742.71
+🔄 Bounce 729.80 🔼 732.37, 734.49, 739.90
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Bullish — watch for dips to be likely bought
+
+TSLA
+❌ Rejection 410.61 🔻 404.54, 401.38, 397.19
+🔻 Breakdown 396.98 🔻 394.56, 391.85, 385.92 ⚠️ counter-trend
+🔼 Breakout 404.54 🔼 408.62, 411.33, 417.19
+🔄 Bounce 397.52 🔼 402.60, 405.76, 409.28
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Bullish — watch for trend continuation likely
+
+NVDA
+❌ Rejection 147.03 🔻 144.30, 142.94, 141.17
+🔻 Breakdown 142.24 🔻 141.17, 140.00, 135.20 ⚠️ counter-trend
+🔼 Breakout 144.30 🔼 146.16, 147.33, 159.98
+🔄 Bounce 142.50 🔼 146.16, 147.53, 154.17
+Bias (before 10:00) Bullish — watch for bounce first
+(after 10:00) Neutral — watch for two-way trade environment
+
+QQQ
+❌ Rejection 687.72 🔻 682.27, 679.56, 676.41
+🔻 Breakdown 677.02 🔻 673.61, 671.28, 663.33 ⚠️ counter-trend
+🔼 Breakout 682.27 🔼 695.57, 697.90, 705.75
+🔄 Bounce 677.39 🔼 681.90, 684.63, 695.57
+Bias (before 10:00) Bullish — watch for rejection first
+(after 10:00) Bullish — watch for dips to be likely bought
+
+(The four ladders above are PUBLISHED, from the A+ Scalp Setups message for Mon 21 Dec, and
+ they replace Friday's, archived in docs/levels_dec21_pre_aplus_archive.txt. Entered exactly
+ as published. At 09:22 ET all four sat between their two triggers: NVDA 144.10 at 90% across
+ the gap, SPY 731.48 at 78%, QQQ 680.05 at 58%, TSLA 399.17 at 29%. Every ladder gives the
+ same u on both sides to the cent - SPY 1.82, TSLA 2.71, NVDA 1.17, QQQ 2.33 - so T2 = T1 + 1u
+ holds on all four, for the fifth session running.
+ u/ATR14 reads a median 0.1321 over today's eight readings, the second lowest of the fourteen
+ dates on record after Friday's 0.1276. Per ticker NVDA 0.1238, QQQ 0.1311, SPY 0.1333, TSLA
+ 0.1467. Four sessions now read under the generator's 0.1569 where the four before them read
+ over it, so the streak test has fired both ways inside eight sessions. The whole-corpus
+ median over 112 readings is 0.1559 - the first time it has sat BELOW the constant, and still
+ within 0.6% of it, having read 0.1591, 0.1646, 0.1602, 0.1591 and 0.1578 as the sample grew
+ from 56 readings to 104. The constant is not moving.
+ Two of today's ladders carry a far-out rung on the up side: QQQ's first target sits 5.71 u
+ over its trigger and NVDA's third 13.40 u, against generator multiples of 1.14 and 3.95.
+ Measured before saying nothing, per the rule - SPY's 8.96 u first target on 23 Oct is the
+ recorded precedent, both sets ascend in order, and u is exact on both sides of each. The
+ trigger gaps are SPY 1.39 u, NVDA 1.76, QQQ 2.25, TSLA 2.79, all ordinary against the
+ 55-ladder distribution of 0.78 to 3.96. Entered as given, nothing raised.)
+
+(Five computed, Mon 21 Dec - three since 10:50 ET, when GOOGL's and MSFT's gave way to fresh
+ reads off the GOAT indicator, below; the rest of this note is as the 09:22 run wrote it. These are the scheduled pre-market refresh's own five, published
+ at 09:22:52 ET and carried here verbatim - recomputing a ladder already in the box is not
+ this merge's business. Anchored on the pre-market RANGE MIDPOINT over every 5m bar dated
+ today and stamped before 09:15 ET, with no offset, so the anchor is the ladder centre.
+ u = 0.1569 x ATR14 as of the Fri 18 Dec close; the two triggers 2.33 u apart; rungs 1.14 and
+ 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws gray with the
+ uncertainty band and the dashboard reads computed. These five are the only tickers on the
+ board with nothing pasted for them - every other name below carries levels the owner gave,
+ and a computed ladder never fills in behind those. They replace Friday's five, archived in
+ docs/levels_dec21_pre_aplus_archive.txt together with this session's own run.
+ This session generated the same five and 32 of the 40 prices match to the cent. Eight differ:
+ six on AMD by 0.01 to 0.02 and two on MSFT by 0.01. All ten triggers agree on all five
+ ladders, which is the test that says the anchor and the constant agree between the two runs
+ and what differs is ATR in its last decimals - AMD carries the largest u of the five at 5.75,
+ so a hundredth of a percent on its ATR moves its outermost rung two cents. Ninth collision,
+ fourth running where the two runs differ only this way.
+ GOOGL is the one to read twice, and the scheduled run picked it out first from the same
+ widths. Pre-market range as a fraction of ATR: AVGO 0.25, NFLX 0.29, AMD 0.37, MSFT 0.58,
+ GOOGL 1.09 - the widest on the board since META's 1.11 on 11 Dec, which produced the worst
+ anchor miss on record at 2.64 u. Checked against the bars rather than taken on trust, and it
+ is ONE print: GOOGL's lowest pre-market low is 283.20 at 08:05 and the next lowest is 291.10,
+ a gap of 7.90. Drop that single bar and the range falls to 0.30 ATR and the centre moves 3.96
+ = 2.5 u. So GOOGL's centre today rests on one tick, which is the weakness pm_mid's own
+ docstring names. MSFT is the milder version of the same shape and the scheduled run's note
+ overstates it: its low of 452.15 at 09:00 is Friday's close to the cent, but 453.28 sits just
+ above it, so dropping that print moves the centre 0.23 u rather than 2.5.
+ Today also gave the width rule its first out-of-sample test, and it failed. Friday's entry
+ recorded that a pre-market range under about 0.35 ATR predicts a ladder centred on the
+ pre-market midpoint - 19 of 20 with no false alarms over the 52 real ladders on record. On
+ today's four published ladders it scored 2 of 4: QQQ at 0.25 ATR and NVDA at 0.40 fell on the
+ right side, SPY at 0.32 was a false alarm and TSLA at 0.36 a miss. What DID hold is the
+ condition itself. The two ladders whose triggers sit outside the pre-market range are centred
+ on its midpoint to 0.004 u (QQQ) and 0.028 u (TSLA); the two that do not are out by 0.662 u
+ (SPY) and 0.944 u (NVDA). So the effect is real and the threshold is not a predictor of it.
+ Nothing was changed in the generator on any of this - a trimmed centre would steady GOOGL and
+ it reintroduces a free parameter, which is the trade the 10 Dec entry already declined.
+ RULES.md carries the numbers.)
+~AMD: 518.38, 524.93, 530.68, 541.08 | 504.99, 496.31, 490.57, 472.29
+~AVGO: 394.10, 397.48, 400.44, 405.80 | 387.20, 382.73, 379.76, 370.34
+~NFLX: 62.26, 62.62, 62.93, 63.49 | 61.54, 61.07, 60.76, 59.77

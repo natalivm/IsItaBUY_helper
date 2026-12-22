@@ -2282,3 +2282,26 @@ neutral 46% (13). The bias split is the one worth re-testing as blocks accumulat
 reason to skip a setup yet.
 
 Nothing in the levels box was changed by this.
+
+### Tue 22 Dec: the A+ ladders were drawn before the overnight gap
+
+Entered exactly as published; Monday's block and the three computed ladders archived in
+`docs/levels_dec22_pre_aplus_archive.txt`, and AMD, AVGO and NFLX regenerated at 09:23 ET.
+SPY's sixteen prices are Monday's to the cent, with new bias text and a counter-trend tag on the
+down side. u is exact on both sides of all four ladders, and u/ATR14 reads NVDA 0.1275, QQQ
+0.1361, SPY 0.1388, TSLA 0.1488, the fifth session running under the constant.
+
+| | prev close | 09:23 ET | centre | centre - pm mid | centre - prev close | straddles pm range |
+|---|---|---|---|---|---|---|
+| SPY | 731.48 | 728.54 | 730.78 | +0.91 u | -0.39 u | no |
+| QQQ | 677.99 | 670.07 | 677.83 | +3.58 u | -0.07 u | no |
+| TSLA | 391.54 | 389.98 | 400.76 | +4.92 u | +3.40 u | no |
+| NVDA | 141.44 | 134.70 | 142.73 | +6.68 u | +1.10 u | no |
+
+The bracketing condition holds again, four of four: no ladder straddles the pre-market range and
+every one is off its midpoint. SPY's and QQQ's centres sit on Monday's close, which says the
+message was built before most of the move. By 09:23 price was under all four down triggers,
+QQQ past its first target, TSLA and NVDA past their first two. A down trigger fires on the first
+regular-session close under it, so on these the first leg was gone before the bell: the
+`past` case the 21 Dec target test counts apart. Nothing was raised with the owner; the levels
+are theirs as given.
