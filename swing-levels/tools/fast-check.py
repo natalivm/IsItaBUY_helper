@@ -37,12 +37,20 @@ of the day before, its decision and two targets either way. A level is named on 
 fibConf daily ATR of it, or on a Fibonacci line drawn, the decision anywhere in its zone, and with
 larger chunks on any line drawn before it, so the spacing below counts it.
 
+On Tue 22 Dec, asked for on NVDA's 5 and 15 minute charts ("i need line on 5 min and 15 min intraday
+so it could fall back to nearest swing points"): where no trendline holds on a side of a fast chart,
+the nearer swings are searched by the same rules, pivots of 3 bars either side anchored on their 10
+latest, within the usual reach and then, for when a gap has left every line further off than that,
+within 3 daily ATR. fixtures/nvda_fast_dec22.json holds NVDA's 5 and 15 minute bars, regular and
+with extended hours, to 14:17 ET on 22 Dec, and its daily bars.
+
 Run from swing-levels/: python3 tools/fast-check.py. The replay runs it too.
 """
 import json, pathlib, importlib.util, datetime as dt, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 BARS = json.load(open(HERE / 'fixtures' / 'fast_bars_dec16.json', encoding='utf-8'))
+NVDA = json.load(open(HERE / 'fixtures' / 'nvda_fast_dec22.json', encoding='utf-8'))
 EXT = json.load(open(HERE / 'fixtures' / 'ext_bars_dec17.json', encoding='utf-8'))
 
 
@@ -61,6 +69,7 @@ import swing_plan as sp
 ET = dt.timezone(dt.timedelta(hours=-5))    # New York in December
 PIV, LOOK, TOL, TOUCH, CAP = 10, 5, 0.10, 0.30, 400     # pivLen, tlLook, tlTol, tlTouch, SCANCAP
 MAXD, MAXDD = 6.0, 1.5                                  # tlMaxD, tlMaxDd
+FB_LEN, FB_ANCH, FB_FAR = 3, 10, 3.0                    # tlFbLen, FB_ANCH, tlFbFar
 FAST_MIN, FAST_GAP = 60, 0.15                           # fastMin, fastGap
 FAST_SYMS = ('MU',)                                     # fastSyms
 WINDOW = 300
@@ -169,6 +178,50 @@ def find_tl(b, piv, is_high, last, atr, far, k_end, prev=None, anchors=3):
                 if tc > best_t:
                     best, best_t = ln, tc
     return best
+
+
+def ATR_AT(b, t, _c={}):
+    """The chart's ATR on bar t, cached per chart."""
+    key = id(b)
+    if key not in _c:
+        _c[key] = fc.atr14(b)
+    return _c[key][t]
+
+
+def replay_fb(b, dA, window=WINDOW):
+    """The fallback of 22 Dec as fbFind runs it on a live fast chart, each of the last window bars in
+    turn the bar still trading. Per side: bars with the trendline proper, with a fallback line within
+    the usual reach ('near'), with one within FB_FAR daily ATR ('wide'), and with none, plus every
+    fallback line drawn as (bar, side, tier, line, reach it was found within, daily ATR)."""
+    A = fc.atr14(b)
+    PH, PL = pivots(b)
+    QH, QL = pivots(b, FB_LEN)
+    got = [{'main': 0, 'near': 0, 'wide': 0, 'none': 0} for _ in (0, 1)]
+    drawn, kept, nr, wd = [], [None, None], [None, None], [None, None]
+    for t in range(len(b['c']) - window, len(b['c'])):
+        far = max(MAXD * A[t], MAXDD * dA[t] if dA[t] else 0.0)
+        farw = max(far, FB_FAR * dA[t] if dA[t] else 0.0)
+        for k, hi in ((0, True), (1, False)):
+            piv = [p for p in (PH if hi else PL) if p[0] + PIV <= t][-60:]
+            kept[k] = find_tl(b, piv, hi, t, A[t], far, t - 1, kept[k], 3)
+            if kept[k] is not None:
+                # the trendline holds, so the fallback's lines are let go, as fbFind does
+                got[k]['main'] += 1
+                nr[k] = wd[k] = None
+                continue
+            qv = [p for p in (QH if hi else QL) if p[0] + FB_LEN <= t][-60:]
+            nr[k] = find_tl(b, qv, hi, t, A[t], far, t - 1, nr[k], FB_ANCH)
+            if nr[k] is not None:
+                got[k]['near'] += 1
+                drawn.append((t, k, 'near', nr[k], far, dA[t]))
+                continue
+            wd[k] = find_tl(b, qv, hi, t, A[t], farw, t - 1, wd[k], FB_ANCH)
+            if wd[k] is not None:
+                got[k]['wide'] += 1
+                drawn.append((t, k, 'wide', wd[k], farw, dA[t]))
+            else:
+                got[k]['none'] += 1
+    return got, drawn
 
 
 def replay_tl(b, dA, new, window=WINDOW):
@@ -436,6 +489,40 @@ def run():
           % (reach, ", ".join("%.2f" % p for p in f0), ", ".join("%.2f" % p for p in f1)))
     check("so the pasted 376.79 carries one fib, the 0.236 at 376.89, where every bar folded four onto it",
           len(f0) == 4 and [round(p, 2) for p in f1] == [376.89])
+
+    # ── 22 Dec: the fallback to the nearest swings ──
+    print("\n Fallback to the nearest swings, the last 300 bars each as the bar still trading")
+    charts = [('NVDA 5m', NVDA['NVDA_5m']), ('NVDA 5m ext', NVDA['NVDA_5m_ext']),
+              ('NVDA 15m', NVDA['NVDA_15m']), ('NVDA 15m ext', NVDA['NVDA_15m_ext'])]
+    charts = [(n, b, day_atr(b, NVDA['NVDA_1d'])) for n, b in charts]
+    charts += [(key.replace('_', ' '), BARS[key], day_atr(BARS[key], BARS[key.split('_')[0] + '_1d']))
+               for key in ('MU_5m', 'TSLA_15m', 'QQQ_15m')]
+    fb = {}
+    for name, b, dA in charts:
+        got, drawn = replay_fb(b, dA)
+        fb[name] = (got, drawn, replay_tl(b, dA, True))
+        print("  %-12s  resistance: trendline %3d, near swings %3d, after a gap %3d, none %3d"
+              % (name, got[0]['main'], got[0]['near'], got[0]['wide'], got[0]['none']))
+        print("  %-12s  support:    trendline %3d, near swings %3d, after a gap %3d, none %3d"
+              % ('', got[1]['main'], got[1]['near'], got[1]['wide'], got[1]['none']))
+    gaps = [round(100 * (WINDOW - g[k]['main']) / WINDOW) for n, (g, _, _) in fb.items() if n.startswith('NVDA') for k in (0, 1)]
+    check("before it, each side of NVDA's 5 and 15 minute charts had no line on 5% to 46% of the bars",
+          min(gaps) == 5 and max(gaps) == 46)
+    check("now every fast chart has a line on each side on every one of the 300 bars",
+          all(g[0]['none'] == 0 and g[1]['none'] == 0 for g, _, _ in fb.values()))
+    check("the trendline proper is where it was: the fallback only fills a side that has none",
+          all(round(100 * g[0]['main'] / WINDOW) == tl[0] and round(100 * g[1]['main'] / WINDOW) == tl[1]
+              for g, _, tl in fb.values()))
+    holds_all = all(holds(b, ln, k == 0, ATR_AT(b, t) * TOL, reach, t - 1, t)
+                    for name, b, _ in charts for t, k, _, ln, reach, _ in fb[name][1])
+    check("no fallback line is one a closed body has gone through, and each is within the reach it was found in",
+          holds_all)
+    on = lambda b, t: dt.datetime.fromtimestamp(b['t'][t], ET).strftime('%d %b')
+    wide = sorted(set((n, on(b, t)) for n, b, _ in charts for t, _, tier, *_ in fb[n][1] if tier == 'wide'))
+    print("  the wider reach: " + ", ".join("%s on %s" % w for w in wide))
+    check("the wider reach is used only on gap days: NVDA's 15m on 17 Dec (open up 7.3%) and the morning after, "
+          "and 22 Dec (down 5.0%), and TSLA's 15m on 7 Dec (down 9.7%)",
+          wide == [('NVDA 15m', '17 Dec'), ('NVDA 15m', '18 Dec'), ('NVDA 15m', '22 Dec'), ('TSLA 15m', '07 Dec')])
 
     print("\nRESULT: " + ("PASS" if ok else "FAIL"))
     return ok

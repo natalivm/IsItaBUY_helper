@@ -55,6 +55,9 @@ showCh  = input.bool(true, "Close the channel (parallel, dotted)", group = GRP_T
 chLineW = input.int(3, "Parallel line width", minval = 1, maxval = 5, group = GRP_TL)
 tlEvery = input.bool(true, "Trendlines on every chart", group = GRP_TL)
 markBrk = input.bool(true, "Mark closes through a trendline", group = GRP_TL)
+tlFb    = input.bool(true, "On a fast chart, fall back to the nearest swings", group = GRP_TL, tooltip = "No trendline on a side: one through nearer swings, never one a close broke. Thinner, tagged R near or S near.")
+tlFbLen = input.int(3, "…their pivot strength", minval = 2, maxval = 10, group = GRP_TL, tooltip = "Bars either side, for the fallback alone.")
+tlFbFar = input.float(3.0, "…and their reach after a gap, × daily ATR", minval = 0.5, step = 0.5, group = GRP_TL, tooltip = "Tried only when no near-swing line holds within the usual reach.")
 resCol  = input.color(#ef5350, "Resistance", group = GRP_TL)
 supCol  = input.color(#26a69a, "Support", group = GRP_TL)
 
@@ -142,6 +145,7 @@ txtSize(string s) =>
 const color NO_BG = color.new(color.black, 100)
 const int   MAXPIV = 60     // pivots kept per side; older ones fall off the front
 const int   SCANCAP = 400   // how far back a candidate line is checked, in bars
+const int   FB_ANCH = 10    // the latest near swings a fallback trendline may be anchored on
 
 float atrv = ta.atr(14)
 
@@ -270,6 +274,29 @@ if not na(pl)
         string tg = na(pl2) ? "L" : pl1 > pl2 ? "HL" : "LL"
         label.new(bar_index - pivLen, pl, tg, style = label.style_label_up, color = NO_BG, textcolor = pivCol, size = txtSize(labSize), tooltip = tg == "HL" ? "Higher low: a swing low above the one before it." : tg == "LL" ? "Lower low: a swing low below the one before it." : "Swing low")
 
+// The nearer swings a fast chart's trendline falls back to (22 Dec, asked for on NVDA's 5 and 15
+// minute charts): pivots of tlFbLen bars either side, kept apart from the ones above. They are read
+// only where no trendline holds on a side, and they tag no HH or LL.
+bool fbOn = tlFb and isFast and showTl and tlOn
+float fph = ta.pivothigh(high, tlFbLen, tlFbLen)
+float fpl = ta.pivotlow(low, tlFbLen, tlFbLen)
+var array<float> fhPx = array.new<float>()
+var array<int>   fhBx = array.new<int>()
+var array<float> flPx = array.new<float>()
+var array<int>   flBx = array.new<int>()
+if fbOn and not na(fph)
+    fhPx.push(fph)
+    fhBx.push(bar_index - tlFbLen)
+    if fhPx.size() > MAXPIV
+        fhPx.shift()
+        fhBx.shift()
+if fbOn and not na(fpl)
+    flPx.push(fpl)
+    flBx.push(bar_index - tlFbLen)
+    if flPx.size() > MAXPIV
+        flPx.shift()
+        flBx.shift()
+
 // Trend is the two readings agreeing. Anything else is a range, including the common case of
 // higher highs against lower lows — a broadening structure is not an uptrend.
 string trendS = na(ph2) or na(pl2) ? "forming" : ph1 > ph2 and pl1 > pl2 ? "up — HH and HL" : ph1 < ph2 and pl1 < pl2 ? "down — LH and LL" : "range — mixed"
@@ -323,14 +350,14 @@ tlTouches(array<float> px, array<int> bx, float x1, float y1, float sl, float tT
                 tc += 1
     tc
 
-findTl(array<float> px, array<int> bx, bool isHigh, float atrNow, float far, array<float> out) =>
+findTl(array<float> px, array<int> bx, bool isHigh, float atrNow, float far, array<float> out, int anchors) =>
     bool  had = not na(out.get(4)) and out.get(4) == 1.0
     float hx  = out.get(0)
     float hy  = out.get(1)
     float hs  = out.get(2)
     out.set(4, 0.0)
     int n = px.size()
-    if n >= 2 and not na(atrNow) and atrNow > 0
+    if n >= 2 and anchors > 0 and not na(atrNow) and atrNow > 0
         float tol   = atrNow * tlTol
         float tTol  = atrNow * tlTouch
         // Closed bars only. The bar still trading is judged once it closes.
@@ -340,7 +367,7 @@ findTl(array<float> px, array<int> bx, bool isHigh, float atrNow, float far, arr
             bestT := tlTouches(px, bx, hx, hy, hs, tTol)
             out.set(3, bestT)
             out.set(4, 1.0)
-        for jj = 0 to 2
+        for jj = 0 to anchors - 1
             int j = n - 1 - jj
             if j >= 1
                 int iLo = math.max(0, j - tlLook)
@@ -372,13 +399,51 @@ var array<float> supOut = array.new<float>(5, na)
 // tlMaxDd of the day's, whichever is wider.
 float tlFar = math.max(atrv * tlMaxD, dayUnder and not na(dA1) ? dA1 * tlMaxDd : 0.0)
 if showTl and tlOn and (not na(ph) or not na(pl) or barstate.islast)
-    findTl(phPx, phBx, true, atrv, tlFar, resOut)
-    findTl(plPx, plBx, false, atrv, tlFar, supOut)
+    findTl(phPx, phBx, true, atrv, tlFar, resOut, 3)
+    findTl(plPx, plBx, false, atrv, tlFar, supOut, 3)
 
 bool  rHas = not na(resOut.get(4)) and resOut.get(4) == 1.0
 bool  sHas = not na(supOut.get(4)) and supOut.get(4) == 1.0
 float rNow = rHas ? resOut.get(1) + resOut.get(2) * (bar_index - resOut.get(0)) : na
 float sNow = sHas ? supOut.get(1) + supOut.get(2) * (bar_index - supOut.get(0)) : na
+
+// ── The fallback on a fast chart: the nearest swings ──
+// Where no trendline holds on a side, the nearer swings are searched by the same rules, anchored on
+// their FB_ANCH latest: within the usual reach first, then within tlFbFar daily ATR, for when a gap
+// has left every line that holds further off than that. On NVDA's 5 and 15 minute charts to 22 Dec
+// a side had no line on 5% to 46% of the last 300 bars; with this, on none (tools/fast-check.py).
+// Searched on the last bar alone, the one drawn, so it costs one search a tick. The break marks and
+// the alerts stay on the trendline proper.
+var array<float> resNr = array.new<float>(5, na)
+var array<float> resWd = array.new<float>(5, na)
+var array<float> supNr = array.new<float>(5, na)
+var array<float> supWd = array.new<float>(5, na)
+float tlFarW = math.max(tlFar, not na(dA1) ? dA1 * tlFbFar : 0.0)
+
+// 0: no fallback, 1: a line within the usual reach, 2: one within tlFbFar daily ATR.
+fbFind(array<float> px, array<int> bx, bool isHigh, bool has, array<float> nr, array<float> wd) =>
+    int got = 0
+    if has
+        nr.set(4, 0.0)
+        wd.set(4, 0.0)
+    else
+        findTl(px, bx, isHigh, atrv, tlFar, nr, FB_ANCH)
+        if nr.get(4) == 1.0
+            got := 1
+        else
+            findTl(px, bx, isHigh, atrv, tlFarW, wd, FB_ANCH)
+            got := wd.get(4) == 1.0 ? 2 : 0
+    got
+
+int rFb = 0
+int sFb = 0
+if fbOn and barstate.islast
+    rFb := fbFind(fhPx, fhBx, true, rHas, resNr, resWd)
+    sFb := fbFind(flPx, flBx, false, sHas, supNr, supWd)
+array<float> rFbL = rFb == 1 ? resNr : resWd
+array<float> sFbL = sFb == 1 ? supNr : supWd
+float rFbNow = rFb > 0 ? rFbL.get(1) + rFbL.get(2) * (bar_index - rFbL.get(0)) : na
+float sFbNow = sFb > 0 ? sFbL.get(1) + sFbL.get(2) * (bar_index - sFbL.get(0)) : na
 
 bool brkUp = markBrk and not na(rNow) and not na(rNow[1]) and close > rNow and close[1] <= rNow[1]
 bool brkDn = markBrk and not na(sNow) and not na(sNow[1]) and close < sNow and close[1] >= sNow[1]
@@ -575,6 +640,7 @@ const string FIB_SAYS = "Fib: Fibonacci retracement. 0.618 is 61.8% of the swing
 const string VP_SAYS  = "VWAP: volume-weighted average price. AVWAP: a VWAP anchored at a swing. VAH, VAL: value area high and low, the band that held most of the volume. POC: point of control, the price with the most volume. PD, PW, PM, PQ, PY: the previous day, week, month, quarter, year."
 const string MAP_SAYS = "Map: the latest daily swing either way. Its fib nearest price is the decision. Holding above it the next two fibs up are the targets, a close below it the next two down."
 const string ATR_SAYS = "ATR: average true range, the size of a typical bar on this chart."
+const string NEAR_SAYS = "Near swings: no trendline holds on this side, so on a fast chart the line runs through the nearer swings instead. " + ATR_SAYS
 
 // k: 0 VAH, 1 POC, 2 VAL. prev: the finished period's.
 vpMeans(int k, bool prev) =>
@@ -1366,6 +1432,29 @@ addTag(float y, string suffix, color c) =>
 setTip(string t) =>
     qTip.set(qTip.size() - 1, t)
 
+// A fallback trendline from its search's result o: thinner than a trendline, with its tag, and its
+// channel offset to the furthest of the other side's near swings since its first anchor. Returns
+// the channel's width, 0 for none.
+tlDraw(array<float> o, bool isHigh, string tg, color c, array<float> opPx, array<int> opBx) =>
+    float x1  = o.get(0)
+    float y1  = o.get(1)
+    float sl  = o.get(2)
+    float yr  = y1 + sl * (xr - x1)
+    addLine(int(x1), y1, xr, yr, c, 1, line.style_solid)
+    addTag(yr, tg, c)
+    float far = 0.0
+    if showCh and opPx.size() > 0
+        for m = 0 to opPx.size() - 1
+            if opBx.get(m) >= x1
+                float at = y1 + sl * (opBx.get(m) - x1)
+                float d  = isHigh ? at - opPx.get(m) : opPx.get(m) - at
+                if d > far
+                    far := d
+        if far > 0
+            float sg = isHigh ? -far : far
+            addLine(int(x1), y1 + sg, xr, yr + sg, color.new(c, 25), 1, line.style_dotted)
+    far
+
 // The lines a computed level can be named on instead of drawn, each with the index of its label:
 // every pasted line, and with larger chunks every computed line drawn before it as well.
 var array<float> pkPx = array.new<float>()
@@ -1716,6 +1805,18 @@ if barstate.islast
                 lvDrawn += 1
                 if na(chWidth)
                     chWidth := far
+
+    // A side with no trendline on a fast chart: the fallback through the nearest swings.
+    if showTl and rFb > 0
+        float far = tlDraw(rFbL, true, "  R near", resCol, flPx, flBx)
+        lvDrawn += far > 0 ? 2 : 1
+        if na(chWidth) and far > 0
+            chWidth := far
+    if showTl and sFb > 0
+        float far = tlDraw(sFbL, false, "  S near", supCol, fhPx, fhBx)
+        lvDrawn += far > 0 ? 2 : 1
+        if na(chWidth) and far > 0
+            chWidth := far
 
     // ── Pasted plan, exactly as given ──
     // Pasted lines run back far enough to read against real bars. A 21-bar stub beside computed
@@ -2211,18 +2312,24 @@ if showDash and barstate.islast
     dash.cell(0, infoR, "ⓘ", text_color = color.gray, text_size = txtSize(dashSize), text_halign = text.align_left, tooltip = covNote)
     dash.cell(1, infoR, clip(tkList == "" ? "none" : tkList), text_color = color.white, text_size = txtSize(dashSize), text_halign = text.align_right, tooltip = covNote)
 
-    string rTxt = na(rNow) ? "none" : str.tostring(rNow, format.mintick) + "  " + str.tostring((rNow - close) / atrv, "#.0") + " ATR"
-    string sTxt = na(sNow) ? "none" : str.tostring(sNow, format.mintick) + "  " + str.tostring((close - sNow) / atrv, "#.0") + " ATR"
+    float  rD   = na(rNow) ? rFbNow : rNow
+    float  sD   = na(sNow) ? sFbNow : sNow
+    string rTxt = na(rD) ? "none" : str.tostring(rD, format.mintick) + "  " + str.tostring((rD - close) / atrv, "#.0") + " ATR" + (na(rNow) ? ", near swings" : "")
+    string sTxt = na(sD) ? "none" : str.tostring(sD, format.mintick) + "  " + str.tostring((close - sD) / atrv, "#.0") + " ATR" + (na(sNow) ? ", near swings" : "")
     string cTxt = na(chWidth) or na(atrv) or atrv <= 0 ? "—" : str.tostring(chWidth, format.mintick) + "  " + str.tostring(chWidth / atrv, "#.0") + " ATR"
     if not active
         string only = tlRows and fbRows ? ": trendlines & fib only" : tlRows ? ": trendlines only" : fbRows ? ": fib only" : vpShown ? ": VWAP & value only" : ""
         dRow(dash, 0, "this chart", str.upper(syminfo.ticker) + " not in the plan" + only, #ffb300)
         if tlRows
-            dRow(dash, 1, "resistance", rTxt, na(rNow) ? color.gray : resCol)
-            dRow(dash, 2, "support", sTxt, na(sNow) ? color.gray : supCol)
+            dRow(dash, 1, "resistance", rTxt, na(rD) ? color.gray : resCol)
+            dRow(dash, 2, "support", sTxt, na(sD) ? color.gray : supCol)
             dRow(dash, 3, "channel", cTxt, color.white)
             for r = 1 to 3
                 dTip(dash, r, ATR_SAYS)
+            if na(rNow) and not na(rD)
+                dTip(dash, 1, NEAR_SAYS)
+            if na(sNow) and not na(sD)
+                dTip(dash, 2, NEAR_SAYS)
         if fbRows
             fibRow(dash, tlRows ? 4 : 1)
         if mpRows
@@ -2272,11 +2379,15 @@ if showDash and barstate.islast
 
         dRow(dash, 6, "swing high", na(ph1) ? "—" : str.tostring(ph1, format.mintick), color.white)
         dRow(dash, 7, "swing low", na(pl1) ? "—" : str.tostring(pl1, format.mintick), color.white)
-        dRow(dash, 8, "resistance", rTxt, na(rNow) ? color.gray : resCol)
-        dRow(dash, 9, "support", sTxt, na(sNow) ? color.gray : supCol)
+        dRow(dash, 8, "resistance", rTxt, na(rD) ? color.gray : resCol)
+        dRow(dash, 9, "support", sTxt, na(sD) ? color.gray : supCol)
         dRow(dash, 10, "channel", cTxt, color.white)
         for r = 8 to 10
             dTip(dash, r, ATR_SAYS)
+        if na(rNow) and not na(rD)
+            dTip(dash, 8, NEAR_SAYS)
+        if na(sNow) and not na(sD)
+            dTip(dash, 9, NEAR_SAYS)
         dRow(dash, 11, "drawn", str.tostring(lvDrawn) + (lvTicks > 0 ? " + " + str.tostring(lvTicks) + " ticks" : "") + (fibDrawn > 0 ? " + " + str.tostring(fibDrawn) + " fib" : "") + (fibOn > 0 ? " · " + str.tostring(fibOn) + " fib on levels" : "") + (mapDrawn > 0 ? " + " + str.tostring(mapDrawn) + " map" : "") + (mapOnN > 0 ? " · " + str.tostring(mapOnN) + " map on levels" : "") + (vpDrawn > 0 ? " + " + str.tostring(vpDrawn) + " value" : "") + (vpOn > 0 ? " · " + str.tostring(vpOn) + " value on levels" : "") + (swDrawn > 0 ? " + " + str.tostring(swDrawn) + " AVWAP" : "") + (lvDrawn > 20 ? "  crowded" : ""), lvDrawn > 20 ? #ffb300 : color.white)
         dTip(dash, 11, "Lines on the chart: pasted levels, + short ticks, + fib lines, + swing-map lines, + value lines (VAH, POC, VAL), + AVWAP. On levels: named on the label of a pasted level, or with larger chunks of any line within " + str.tostring(fastGap) + " daily ATR, not drawn twice.")
         fibRow(dash, 12)

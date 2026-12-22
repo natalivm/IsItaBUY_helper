@@ -27,6 +27,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/tsla_daily_dec18.json` | the same to Fri 18 Dec, agreeing with the 16 Dec file on every candle it holds; the replay checks the 21 Dec calls, the steep daily channel drawn from the candles and how the 17 Dec calls stood on them |
 | `tools/fixtures/maps_daily_dec16.json` | Yahoo's daily bars of QQQ, NVDA and SNDK, 1 to 16 Dec: the replay checks the swing each of the user's Friday maps of 17 Dec draws on them |
 | `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fixtures/nvda_fast_dec22.json` | NVDA's 5 and 15 minute bars to 14:17 ET on 22 Dec, regular hours and with extended hours, and its daily bars; `tools/fast-check.py` replays the trendline fallback on them |
 | `tools/fixtures/ext_bars_dec17.json` | TSLA's 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
 | `tools/vp-check.py` | the VWAP and volume profile ported to Python, checked on a profile worked by hand and on AVGO's 30 minute bars in `tools/fixtures/vp_bars_dec11.json`; the replay runs it |
@@ -124,7 +125,9 @@ line at 6.2 ATR. Both are now rejected, and both symbols honestly report "no val
 side rather than drawing something unreachable.
 
 Reporting nothing is a real outcome here, not a failure. Across the four test symbols three of the
-eight line slots came back empty, each because the only valid candidates were too far away.
+eight line slots came back empty, each because the only valid candidates were too far away. **On a
+fast chart, since 22 Dec, an empty side falls back to the nearest swings instead**: see Fallback to
+the nearest swings, under Fast charts. A daily or 1h chart still reports nothing.
 
 ## The channel
 
@@ -592,6 +595,55 @@ place of the video's block, 634 included, so the count is 16, and 7 were QQQ lis
 and 640 then carry the recent 0.382 and 0.5, 649.02 and 640.85. The dashboard's `drawn` row counts a folded level under
 `on levels` as before. The counts in the table take in the swing map of 17 Dec: before it they read
 13 and 5 for MU, 20 and 7 for TSLA, 16 and 7 for QQQ.
+
+### Fallback to the nearest swings, 22 Dec
+
+Asked for on Tue 22 Dec, on NVDA: *"i need line on 5 min and 15 min intraday so it could fall back
+to nearest swing points"*. NVDA fell from 243.37 on 6 Oct to 118.25 on 16 Dec and jumped 11.5% in
+the two sessions after, and its fast charts went without a trendline on one side for hours at a
+time: every line through the 10-bar swings had been closed through, or sat past the reach.
+
+**On a fast chart** (under `A fast chart is one under (minutes)`, 60 by default, so the 5 and 15
+minute charts and the 1, 3 and 30 as well), **where no trendline holds on a side**, the script
+searches the nearer swings, by the same rules:
+
+1. The swings are pivots of `…their pivot strength` bars either side, **3** by default, against the
+   10 of the trendlines proper, and a line is anchored on one of their **10** latest (`FB_ANCH`).
+2. **No line a closed body has gone through**, the same `Allow a breach of × ATR`, and scored by
+   touches. A line price has already broken would say the wrong thing about which way it is
+   going, so a side can still come up empty when every swing beyond price makes one.
+3. Within the usual reach first. Only if that finds nothing, within `…and their reach after a gap,
+   × daily ATR`, **3** by default: after an opening gap every line that holds can sit further off
+   than 1.5 daily ATR. Tried in that order so the line drawn is the nearest one that holds rather
+   than the one touching most swings. Searching the wide reach straight away put NVDA's 5m line a
+   median 2.28 daily ATR from price against 0.82.
+
+The fallback line is **thinner** (width 1 against 2), tagged `R near` or `S near`, with its channel,
+offset to the furthest of the other side's near swings since its first anchor, dotted at width 1.
+The dashboard's resistance or support row reads `…, near swings` and says why on hover. **The break
+marks and the two trendline alerts stay on the trendline proper**: the fallback is searched on the
+last bar alone, the one drawn, so it costs one search a tick, and has no history to mark breaks on.
+It is let go the moment the side's trendline holds again. Off with `On a fast chart, fall back to
+the nearest swings`.
+
+`tools/fast-check.py` replays it on NVDA's 5 and 15 minute bars to 14:17 ET on 22 Dec, regular hours
+and with extended hours (`fixtures/nvda_fast_dec22.json`), and on the MU, TSLA and QQQ bars of 16 Dec.
+The last 300 bars of each, each in turn the bar still trading, bars per side:
+
+| chart | resistance: trendline / near / after a gap | support: trendline / near / after a gap | empty before | now |
+|---|---|---|---|---|
+| NVDA 5m | 281 / 19 / 0 | 198 / 102 / 0 | 6% / 34% | none |
+| NVDA 5m, extended hours | 285 / 15 / 0 | 239 / 61 / 0 | 5% / 20% | none |
+| NVDA 15m | 240 / 60 / 0 | 181 / 87 / 32 | 20% / 40% | none |
+| NVDA 15m, extended hours | 162 / 138 / 0 | 267 / 33 / 0 | 46% / 11% | none |
+| MU 5m | 290 / 10 / 0 | 291 / 9 / 0 | 3% / 3% | none |
+| TSLA 15m | 230 / 55 / 15 | 231 / 69 / 0 | 23% / 23% | none |
+| QQQ 15m | 237 / 63 / 0 | 244 / 56 / 0 | 21% / 19% | none |
+
+The trendline proper is drawn on exactly the bars it was before. The wider reach was needed on gap
+days alone: NVDA's 15m on 17 Dec (open up 7.3%) and the morning after, and on 22 Dec (down 5.0%), and
+TSLA's 15m on 7 Dec (down 9.7%). Over the seven charts, pivot strength 2 left a side empty on 4
+bars and 5 on 3, and 5 needed the wider reach on 179 against 3's 47, so 3 is the default.
 
 ## Label collisions
 
@@ -2353,7 +2405,8 @@ only what the script reads, and the rule is in `RULES.md`. The colour inputs tha
 How TradingView counts is not published beyond "the size of the translated script", and it shows
 the count only when the limit is broken. The replay carries an estimate, code characters plus
 text characters, and fails at 90,000; the script that broke the limit reads 117,899 by it, the
-slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, and 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one. **The script cannot be compiled from here**, so each build is checked by
+slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one, and 85,890 with the
+fast charts' fallback to the nearest swings of 22 Dec. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

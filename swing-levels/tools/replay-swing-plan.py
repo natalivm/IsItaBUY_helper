@@ -1705,7 +1705,8 @@ check("tools/fast-check.py passes: steadier trendlines, and on MU the daily char
       _kc.run())
 for name, val, kind in (("pivLen", _kc.PIV, "int"), ("tlLook", _kc.LOOK, "int"), ("tlTol", _kc.TOL, "float"),
                         ("tlTouch", _kc.TOUCH, "float"), ("tlMaxD", _kc.MAXD, "float"), ("tlMaxDd", _kc.MAXDD, "float"),
-                        ("fastMin", _kc.FAST_MIN, "int"), ("fastGap", _kc.FAST_GAP, "float")):
+                        ("fastMin", _kc.FAST_MIN, "int"), ("fastGap", _kc.FAST_GAP, "float"),
+                        ("tlFbLen", _kc.FB_LEN, "int"), ("tlFbFar", _kc.FB_FAR, "float")):
     mm = re.search(r'^%s\s*=\s*input\.%s\(([\d.]+)' % (name, kind), src, re.M)
     check("the Pine's %s is the %g the port replays" % (name, val), bool(mm) and float(mm.group(1)) == val)
 check("SCANCAP is the %d bars the port checks back" % _kc.CAP, re.search(r'const int\s+SCANCAP = %d\b' % _kc.CAP, src) is not None)
@@ -1717,11 +1718,35 @@ check("a trendline: closed bars only, the line drawn kept while it holds, three 
       "int   kEnd  = barstate.isconfirmed ? bar_index : bar_index - 1" in _tb
       and "if had and tlHolds(hx, hy, hs, isHigh, tol, far, kEnd)" in _tb
       and "bestT := tlTouches(px, bx, hx, hy, hs, tTol)" in _tb
-      and "for jj = 0 to 2\n" in _tb and "if tc > bestT" in _tb and "for jj = 0 to 1" not in src)
+      and "for jj = 0 to anchors - 1\n" in _tb and "if n >= 2 and anchors > 0 and" in _tb and "if tc > bestT" in _tb
+      and "for jj = 0 to 1" not in src and "for jj = 0 to 2" not in src)
 check("and in play within tlMaxD of the chart's ATR or, under 1D, tlMaxDd of the day's, whichever is wider",
       "float tlFar = math.max(atrv * tlMaxD, dayUnder and not na(dA1) ? dA1 * tlMaxDd : 0.0)" in src
-      and "findTl(phPx, phBx, true, atrv, tlFar, resOut)" in src and "findTl(plPx, plBx, false, atrv, tlFar, supOut)" in src
+      and "findTl(phPx, phBx, true, atrv, tlFar, resOut, 3)" in src and "findTl(plPx, plBx, false, atrv, tlFar, supOut, 3)" in src
       and "if ok and math.abs(y1 + sl * (bar_index - x1) - close) > far" in _tb)
+# 22 Dec, asked for on NVDA's 5 and 15 minute charts: where no trendline holds on a side of a fast
+# chart, one through the nearer swings. tools/fast-check.py replays it; these hold the Pine to it.
+_fb = src[src.index("fbFind(array<float> px"):src.index("float sFbNow")]
+check("the fallback is on by default, on a fast chart alone, with the trendlines' own switches, anchored on %d swings"
+      % _kc.FB_ANCH,
+      re.search(r'^tlFb    = input\.bool\(true,', src, re.M) is not None
+      and "bool fbOn = tlFb and isFast and showTl and tlOn" in src
+      and re.search(r'const int\s+FB_ANCH = %d\b' % _kc.FB_ANCH, src) is not None
+      and "float fph = ta.pivothigh(high, tlFbLen, tlFbLen)" in src and "float fpl = ta.pivotlow(low, tlFbLen, tlFbLen)" in src)
+check("it searches only a side with no trendline, within the usual reach first and tlFbFar daily ATR after, on the last bar",
+      "float tlFarW = math.max(tlFar, not na(dA1) ? dA1 * tlFbFar : 0.0)" in src
+      and "findTl(px, bx, isHigh, atrv, tlFar, nr, FB_ANCH)" in _fb and "findTl(px, bx, isHigh, atrv, tlFarW, wd, FB_ANCH)" in _fb
+      and _fb.index("tlFar, nr, FB_ANCH") < _fb.index("tlFarW, wd, FB_ANCH")
+      and "    if has\n        nr.set(4, 0.0)\n        wd.set(4, 0.0)\n" in _fb
+      and "if fbOn and barstate.islast\n    rFb := fbFind(fhPx, fhBx, true, rHas, resNr, resWd)\n    sFb := fbFind(flPx, flBx, false, sHas, supNr, supWd)" in _fb)
+check("drawn thinner than a trendline, tagged R near and S near, its channel off the other side's near swings",
+      'addLine(int(x1), y1, xr, yr, c, 1, line.style_solid)' in src
+      and 'tlDraw(rFbL, true, "  R near", resCol, flPx, flBx)' in src and 'tlDraw(sFbL, false, "  S near", supCol, fhPx, fhBx)' in src
+      and "if showTl and rFb > 0" in src and "if showTl and sFb > 0" in src)
+check("the break marks and alerts stay on the trendline proper; the dashboard names a fallback line near swings",
+      "bool brkUp = markBrk and not na(rNow) and not na(rNow[1])" in src
+      and 'float  rD   = na(rNow) ? rFbNow : rNow' in src and '(na(rNow) ? ", near swings" : "")' in src
+      and src.count("dTip(dash, 8, NEAR_SAYS)") == 1 and src.count("dTip(dash, 1, NEAR_SAYS)") == 1)
 # 17 Dec, reported from the chart: "The requested historical offset (695) is beyond the historical
 # buffer's limit (694)", at addLine from vpMark, the previous day's value area begun 695 bars back.
 check("a drawing never starts further back than the 5000 bars of time kept: addLine stops at 4999, on its own line",
@@ -1741,9 +1766,11 @@ check("a fast chart is one under fastMin, and its lines fold only on a ticker in
       "bool isFast   = timeframe.in_seconds(timeframe.period) < fastMin * 60" in src
       and 'bool chunky   = str.contains("," + str.replace_all(str.upper(fastSyms), " ", "") + ",", "," + str.upper(syminfo.ticker) + ",")' in src
       and "bool fastFold = isFast and chunky and fastGap > 0" in src)
-check("every level rule of 17 Dec reads fastFold or fibFast, and both need the ticker in fastSyms",
+check("every level rule of 17 Dec reads fastFold or fibFast, and both need the ticker in fastSyms; the trendline\n"
+      "        fallback of 22 Dec reads isFast itself, since the trendline rules hold on every ticker",
       all(sum(ln.count(w) for ln in src.split("\n") if not ln.lstrip().startswith("//")) == n
-          for w, n in (("isFast", 3), ("chunky", 3), ("fastSyms", 2))))
+          for w, n in (("isFast", 4), ("chunky", 3), ("fastSyms", 2)))
+      and "bool fbOn = tlFb and isFast and showTl and tlOn" in src)
 check("the fold distance: fibConf daily ATR, or on a fast chart fastGap if wider",
       "float foldD = (fastFold ? math.max(fibConf, fastGap) : fibConf) * (na(dAtrL) ? atrv : dAtrL)" in src
       and src.count("float foldD =") == 1)
@@ -2890,8 +2917,9 @@ check("trendlines draw on every chart by default, built from its own pivots",
 # 11 Dec, when it was asked to stay apart from the trendlines: it now draws on any chart while its own
 # switch is on, whatever the trendline settings say. Both are built from the chart's own swings, so
 # neither is a level filled in for a ticker the plan covers.
-check("only the trendlines are on the trendline switch: pivot tags and computed levels still need\n"
-      "        the plan, and the Fibonacci layer answers to its own", src.count("tlOn") == 2)
+check("only the trendlines and their fallback are on the trendline switch: pivot tags and computed levels\n"
+      "        still need the plan, and the Fibonacci layer answers to its own", src.count("tlOn") == 3
+      and "bool fbOn = tlFb and isFast and showTl and tlOn" in src)
 for gate, n in (("if showPiv and active", 2), ("if showTl and tlOn and", 1), ("if showFib and not na(atrv)", 1),
                 ("bool fbRows = not active and showFib", 1),
                 ("useAuto   = showLv and active and", 1), ("if not active", 1)):
@@ -3177,9 +3205,11 @@ check("the dashboard's fib, value, ATR, last-signal and drawn rows explain thems
       'tooltip = FIB_SAYS + (fibTip == "" ? "" : "\\n" + fibTip)' in src and 'tooltip = VP_SAYS + (vpTip == "" ? "" : "\\n" + vpTip)' in src
       and all(w in _pine_str("VP_SAYS") for w in ("VWAP:", "AVWAP:", "VAH, VAL:", "POC:", "PD, PW, PM, PQ, PY:"))
       and _pine_str("ATR_SAYS").startswith("ATR: average true range") and src.count("dTip(dash, r, ATR_SAYS)") == 2
-      and 'table.cell_set_tooltip(tb, 0, r, t)' in src and src.count("dTip(dash, ") == 4)
+      and 'table.cell_set_tooltip(tb, 0, r, t)' in src and src.count("dTip(dash, ") == 8
+      and src.count("NEAR_SAYS)") == 4 and 'const string NEAR_SAYS = "Near swings: ' in src)
 check("every explanation is one line of at most 300 characters",
-      all(0 < len(_pine_str(n)) <= 300 for n in ("FIB_SAYS", "VP_SAYS", "ATR_SAYS")))
+      all(0 < len(_pine_str(n)) <= 300 for n in ("FIB_SAYS", "VP_SAYS", "ATR_SAYS"))
+      and len(_pine_str("NEAR_SAYS")) + len(_pine_str("ATR_SAYS")) <= 300)
 
 print("\nRESULT:", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
