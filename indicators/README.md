@@ -117,3 +117,16 @@ its signals are not expected to land on the original's bars until they are tuned
 It follows TradingView's own guidance: signals, exits and alerts are decided on closed bars only, the 1H trend a
 signal leans on is the last closed 1H bar's, and the file is laid out in the style guide's order. This version has
 not been through the Pine compiler: paste it into the Pine Editor to check it.
+
+**M/W, candle color on the retest (Dec 23).** The retest needs a green candle for a W and a red one for an M. META's
+daily W dipped to its neckline on Dec 9 and 10, closed back above it on red candles both days and ran to its target, so
+the rule was tested on 77 stocks: entries with a reward of 2x or more, held to target 2 or the stop, after costs.
+
+| Chart | Matching color only | Any color | Difference per trade, 95% |
+|---|---|---|---|
+| 15m, 60 days | 492 trades, 31% win, +0.44R | 815 trades, 28% win, +0.43R | -0.18 to +0.18 |
+| 5m, 60 days | 1,553 trades, 24% win, +0.04R | 2,393 trades, 21% win, +0.07R | -0.09 to +0.17 |
+| Daily, 5 years | 534 trades, 20% win, 0.00R | 804 trades, 18% win, +0.08R | -0.12 to +0.27 |
+
+More entries, not better ones, so it is a switch ("any candle color counts"), off by default. On the daily chart
+the shorts lost 0.31R on average and the buys made 0.35R, in five years that mostly rose.
