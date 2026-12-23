@@ -135,3 +135,10 @@ the shorts lost 0.31R on average and the buys made 0.35R, in five years that mos
 (1,553 trades, 95% range -0.23 to 0.00), 5m with "15m broken too" -0.12R (434, -0.31 to +0.09), 15m 0.00R (492, -0.15 to
 +0.17). The gains above, the 15m label's included, need trades that can stay open overnight. For a day trade the
 indicator gives levels, not a reason to enter.
+
+**M/W, finished patterns and charts below 5 minutes (Dec 23).** The last finished pattern (target reached, failed, or out
+of time) stays on the chart in pale lines until a newer one has both of its tops or bottoms. Below 5 minutes the average
+range is scaled by the square root of time and the candle counts by time, so the same shapes are found as on 5 minutes:
+on 26 stocks the 1m chart finds 67% of the 5m breakouts (39% before) with 1.3 breakouts per stock-day instead of 6.7, and
+2m finds 77%. Entries there don't pay after costs, closed the same day: 1m -0.34R (132 trades), 2m -0.20R (445). A 5m
+swing size of 1.5 instead of 2.0 forms about 50% more patterns, -0.15R against -0.11R. The 5m signals are unchanged.

@@ -1,6 +1,8 @@
 //@version=6
 // M & W Patterns — shows the double top (M) or double bottom (W) that is forming NOW, and what has to happen next.
-// Old patterns are not drawn. Works on any timeframe; the swing size is set finer for 5 and 15 minute charts.
+// Older patterns are not drawn, except the last finished one: it stays, in pale lines, until a newer one has both of its
+// tops or bottoms. Works on any timeframe. The swing size is set finer for 5 and 15 minute charts, and below 5 minutes
+// everything is scaled so that the same shapes are found as on the 5 minute chart.
 //
 //   1. Building    first top and the low after it are in, price is climbing back. The second top is expected near the first.
 //   2. Two tops    the second top is in too. Now it needs a BREAK: a candle that closes past the neckline. A wick is not enough.
@@ -21,7 +23,7 @@
 // The dotted path ahead is the textbook route, not a forecast: its price levels come from the rules, its timing is only
 // a guess from how long the pattern has taken so far.
 // Steps are decided on closed candles. A second top is only known once price has turned away from it.
-indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 600, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10, behind_chart = false)
+indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 1500, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10, behind_chart = false)
 
 // ───────────── Inputs ─────────────
 const string GRP_S = "Sensitivity"
@@ -35,8 +37,8 @@ const string S_HIGH = "High"
 const string S_NORM = "Normal"
 const string S_LOW  = "Low"
 
-sens     = input.string(S_NORM, "Sensitivity", options = [S_HIGH, S_NORM, S_LOW], group = GRP_S, tooltip = "High finds more and smaller patterns, Low only the big clear ones. It scales the swing size below.")
-sw5      = input.float(2.0, "Swing size, 5 minutes and faster (ATR)", minval = 0.5, step = 0.25, group = GRP_S, tooltip = "How far price has to turn, in average candle ranges, before a top or a low counts as one. Smaller is more sensitive. On 20 US stocks these defaults gave about one breakout per stock per day on 5 minutes and one every two days on 15.")
+sens     = input.string(S_NORM, "Sensitivity", options = [S_HIGH, S_NORM, S_LOW], group = GRP_S, tooltip = "High finds more and smaller patterns (about 50% more on 5 minutes), Low only the big clear ones. It scales the swing size below.")
+sw5      = input.float(2.0, "Swing size, 5 minutes and faster (ATR)", minval = 0.5, step = 0.25, group = GRP_S, tooltip = "How far price has to turn, in average candle ranges, before a top or a low counts as one. Smaller is more sensitive. Charts below 5 minutes use the size of a 5 minute candle. On 20 US stocks these defaults gave about one breakout per stock per day on 5 minutes and one every two days on 15.")
 sw15     = input.float(1.5, "Swing size, 10 to 45 minutes (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
 swSlow   = input.float(2.5, "Swing size, 1 hour and slower (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
 
@@ -82,6 +84,7 @@ const string V_BOTH = "Both, if there are two"
 showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
 showSoon = input.bool(true, "Show it early, before the second top", group = GRP_V, tooltip = "Draws the pattern once price has come at least half way back to the first top. Many of these never finish.")
 showPath = input.bool(true, "Show the path ahead", group = GRP_V)
+showDone = input.bool(true, "Keep the last finished pattern", group = GRP_V, tooltip = "Once a pattern has reached its target or failed, it stays on the chart in pale lines until a newer one has both of its tops or bottoms.")
 showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
 mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
 wCol     = input.color(#089981, "W", group = GRP_V, inline = "c")
@@ -121,6 +124,9 @@ type Pat
     float t2
     bool  over = false
     int   stops = 0
+    // how a broken pattern ended: 1 target reached, 2 cancelled by a close, 3 out of time. 0 while it runs
+    int   why = 0
+    int   fin
     // head and shoulders only: b1 and b2 are the shoulders, bn the first low of the neckline
     bool  hs = false
     int   bh
@@ -130,6 +136,9 @@ type Pat
     float sl = 0.0
 
 float sensX = sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
+// Below 5 minutes the same shape is made of more and smaller candles. Distances grow with the square root of time, so
+// the average range is scaled up to a 5 minute one, and the candle counts to the same number of minutes.
+faster(int sec) => sec < 300 ? 300.0 / sec : 1.0
 swingSize(int sec) => sensX * (sec <= 300 ? sw5 : sec < 3600 ? sw15 : swSlow)
 
 // The neckline at bar b. It is flat for an M, and can slope for a head and shoulders.
@@ -138,7 +147,7 @@ nk(Pat p, int b) => p.pn + p.sl * (b - p.bn)
 isHs(Pat p) => na(p) ? false : p.hs
 
 // What came before the first top: the swing low just before it, and the lowest low with no higher peak in between
-leadIn(array<float> hp, array<int> hb, array<float> lp, array<int> lb, int nh, int x1, float h1) =>
+leadIn(array<float> hp, array<int> hb, array<float> lp, array<int> lb, int nh, int x1, float h1, int mx) =>
     int   x0   = na
     float leg0 = na
     float low0 = na
@@ -150,7 +159,7 @@ leadIn(array<float> hp, array<int> hb, array<float> lp, array<int> lb, int nh, i
             // drawn from the swing just before the first top
             x0 := xl
             leg0 := pl
-        if xl < x1 and x1 - xl <= maxBars
+        if xl < x1 and x1 - xl <= mx
             for q = nh - 1 to 0
                 int xq = hb.get(q)
                 if xq > xl and xq < x1
@@ -171,7 +180,9 @@ lowBetween(array<float> lp, array<int> lb, int xa, int xb) =>
 
 // Looks back from a second top (h2 at bar x2) for the tallest valid M. nh is how many older tops to look through.
 // soon = the second top is still being made, so it only has to be at least half way back up.
-findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h2, int x2, bool soon) =>
+findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h2, int x2, bool soon, float mul) =>
+    int mn = math.round(minBars * mul)
+    int mx = math.round(maxBars * mul)
     Pat best = na
     int nl = lp.size()
     if nh >= 1 and nl >= 2
@@ -182,9 +193,9 @@ findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr,
             // a higher peak between the two tops means they are not the two tops
             bool clear = na(midHi) or midHi < (soon ? h1 : math.min(h1, h2))
             midHi := na(midHi) ? h1 : math.max(midHi, h1)
-            if clear and x2 - x1 >= minBars and x2 - x1 <= maxBars
+            if clear and x2 - x1 >= mn and x2 - x1 <= mx
                 [xn, neck] = lowBetween(lp, lb, x1, x2)
-                [x0, leg0, low0] = leadIn(hp, hb, lp, lb, nh, x1, h1)
+                [x0, leg0, low0] = leadIn(hp, hb, lp, lb, nh, x1, h1, mx)
                 if not na(neck) and not na(low0)
                     float top = math.max(h1, h2)
                     float ht  = top - neck
@@ -195,7 +206,9 @@ findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr,
     best
 
 // Head and shoulders ending in a right shoulder of height h3 at bar x3. Same arguments as findM.
-findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h3, int x3, bool soon) =>
+findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h3, int x3, bool soon, float mul) =>
+    int mn = math.round(minBars * mul)
+    int mx = math.round(maxBars * mul)
     Pat best = na
     if hsOn and nh >= 2 and lp.size() >= 3
         float midR = na
@@ -216,9 +229,9 @@ findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr
                     int left  = xh - x1
                     int right = x3 - xh
                     bool even = left <= 3 * right and (soon or right <= 3 * left)
-                    if clear and even and x3 - x1 >= 2 * minBars and x3 - x1 <= maxBars and not na(pm)
+                    if clear and even and x3 - x1 >= 2 * mn and x3 - x1 <= mx and not na(pm)
                         [xn, pn] = lowBetween(lp, lb, x1, xh)
-                        [x0, leg0, low0] = leadIn(hp, hb, lp, lb, nh, x1, h1)
+                        [x0, leg0, low0] = leadIn(hp, hb, lp, lb, nh, x1, h1, mx)
                         if not na(pn) and not na(low0)
                             float sl  = (pm - pn) / (xm - xn)
                             float ht  = ph - (pn + sl * (xh - xn))
@@ -240,7 +253,8 @@ findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr
 
 // Returns the pattern still being built, the one with two tops, the broken one, and what happened on this
 // candle: second top in, breakout, retest.
-trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
+trackM(float o, float h, float l, float c, float atr, float k, bool ready, float mul) =>
+    int mx = math.round(maxBars * mul)
     var array<float> hp = array.new<float>()
     var array<int>   hb = array.new<int>()
     var array<float> lp = array.new<float>()
@@ -308,7 +322,7 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
                     live.t1 := live.ext
                     live.stop := math.max(hiNow, ln) + stPad * live.atr
                     evRet := true
-                else if bar_index - live.bb > maxBars
+                else if bar_index - live.bb > mx
                     live.st := FAILED
                     live.over := true
                 if l < live.ext
@@ -331,16 +345,19 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
                 else if l <= live.t2
                     live.st := HIT2
                     live.over := true
-                else if bar_index - live.br > maxBars
+                else if bar_index - live.br > mx
                     live.over := true
                 else if l <= live.t1
                     live.st := HIT1
                 live.ext := math.min(live.ext, l)
+            if live.over
+                live.why := c > ln + failTol * live.atr ? 2 : l <= live.t2 ? 1 : 3
+                live.fin := bar_index
 
         // a new pattern, and the wait for its breakout
         if newTop
-            Pat q = findHs(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false)
-            Pat p = na(q) ? findM(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false) : q
+            Pat q = findHs(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul)
+            Pat p = na(q) ? findM(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul) : q
             // two tops that belong to a head and shoulders still waiting for its break are not an M of their own
             bool inside = not na(p) and isHs(cand) and not isHs(p) and p.b1 < cand.b2
             if not na(p) and not inside
@@ -360,22 +377,24 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
                 live := cand
                 cand := na
                 evBrk := true
-            else if c > cand.top or bar_index - cand.b2 > maxBars
+            else if c > cand.top or bar_index - cand.b2 > mx
                 cand := na
         // still lacking its last top: price is on the way up from the neckline
-        soon := dir == 1 ? findHs(hp, hb, lp, lb, atr, hp.size(), ex, exb, true) : na
+        soon := dir == 1 ? findHs(hp, hb, lp, lb, atr, hp.size(), ex, exb, true, mul) : na
         if dir == 1 and na(soon)
-            soon := findM(hp, hb, lp, lb, atr, hp.size(), ex, exb, true)
+            soon := findM(hp, hb, lp, lb, atr, hp.size(), ex, exb, true, mul)
         if not na(soon)
             if c < nk(soon, bar_index)
                 soon := na
     [soon, cand, live, evForm, evBrk, evRet]
 
 // ───────────── This chart ─────────────
-float atrNow = ta.atr(14)
+float mulNow = faster(timeframe.in_seconds())
+float atrRaw = ta.atr(14)
+float atrNow = atrRaw * math.sqrt(mulNow)
 float kNow   = swingSize(timeframe.in_seconds())
-[mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed)
-[wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed)
+[mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed, mulNow)
+[wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed, mulNow)
 
 // The current pattern in one direction: the one furthest along. One that has reached target 1 gives way to a new one.
 pick(Pat soon, Pat cand, Pat live) =>
@@ -439,7 +458,7 @@ if rthOnly and session.ismarket
     else
         rthA := (rthA * 13 + tr1) / 14
     rthC1 := close
-[fLo, fHi] = fibZig(rthOnly ? rthA : atrNow, fibBar and barstate.isconfirmed)
+[fLo, fHi] = fibZig(rthOnly ? rthA : atrRaw, fibBar and barstate.isconfirmed)
 
 fibDaily() =>
     float a = ta.atr(14)
@@ -482,8 +501,8 @@ code(Pat p) => stage(p) + (isHs(p) ? 10 : 0)
 scan(int sec) =>
     float a = ta.atr(14)
     float k = swingSize(sec)
-    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true)
-    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true)
+    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true, faster(sec))
+    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true, faster(sec))
     Pat  p1 = pick(s1, c1, l1)
     Pat  p2 = pick(s2, c2, l2)
     int   m  = code(p1)
@@ -520,7 +539,8 @@ if wRet
     wEntry := wBehind
 
 // ───────────── Drawing ─────────────
-// Everything is deleted and drawn again on the last candle, so only the current shape is ever on the chart.
+// Everything is deleted and drawn again on the last candle, so only the current shape and the last finished one are ever
+// on the chart.
 var array<line>  lns = array.new<line>()
 var array<label> lbs = array.new<label>()
 var array<box>   bxs = array.new<box>()
@@ -739,8 +759,46 @@ draw(Pat p, int s) =>
                 l.set_y(s * math.max(s * l.get_y(), nz(edge, s * l.get_y())))
     true
 
+// A pattern that is over: pale, with where it was entered and how it ended. alone: nothing else is on the chart.
+drawDone(Pat p, int s, bool alone) =>
+    bool   isM = s == 1
+    color  col = color.new(isM ? mCol : wCol, alone ? 30 : 55)
+    color  dim = color.new(color.gray, alone ? 10 : 35)
+    string nm  = p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
+    string out = isM ? label.style_label_down : label.style_label_up
+    seg(p.b0, s * p.p0, p.b1, s * p.p1, col, line.style_solid, 2)
+    seg(p.b1, s * p.p1, p.bn, s * p.pn, col, line.style_solid, 2)
+    if p.hs
+        seg(p.bn, s * p.pn, p.bh, s * p.ph, col, line.style_solid, 2)
+        seg(p.bh, s * p.ph, p.bm, s * p.pm, col, line.style_solid, 2)
+        note(p.bh, s * p.ph, "HEAD", col, color.white, out, "Head " + fmt(s * p.ph))
+    seg(p.hs ? p.bm : p.bn, s * (p.hs ? p.pm : p.pn), p.b2, s * p.p2, col, line.style_solid, 2)
+    seg(p.b2, s * p.p2, p.bb, s * nk(p, p.bb), col, line.style_solid, 2)
+    note(p.b1, s * p.p1, p.hs ? "S" : "1", col, color.white, out, fmt(s * p.p1))
+    note(p.b2, s * p.p2, p.hs ? "S" : "2", col, color.white, out, fmt(s * p.p2))
+    seg(p.bn, s * p.pn, p.fin, s * nk(p, p.fin), col, line.style_solid, 1)
+    if p.why == 1
+        seg(p.bb, s * p.t2, p.fin, s * p.t2, color.new(#089981, alone ? 30 : 55), line.style_dashed, 1)
+    if not na(p.br)
+        float risk = p.stop - p.entry
+        bool  good = risk > 0 and (p.entry - p.t2) / risk >= minRR
+        note(p.br, s * (math.max(p.stop, nk(p, p.br)) + 0.3 * p.atr), (good ? (isM ? "sell" : "buy") : "skip") + " " + fmt(s * p.entry), dim, color.white, out, "The last retest, entry " + fmt(s * p.entry) + ", stop " + fmt(s * p.stop) + (p.stops > 0 ? ".\nStopped out " + str.tostring(p.stops) + " time(s) before the pattern ended." : ""))
+    string txt = p.why == 1 ? nm + " done: target " + fmt(s * p.t2) : p.why == 2 ? nm + " failed" : nm + " ran out of time"
+    note(p.why == 1 ? p.bb : p.fin, s * (p.why == 1 ? p.t2 : nk(p, p.fin)), txt, p.why == 1 ? col : dim, color.white, p.why == 1 ? label.style_label_right : isM ? label.style_label_up : label.style_label_down, (p.why == 1 ? "Price reached the target of this pattern." : p.why == 2 ? "A candle closed back past the neckline." : "Neither the target nor a cancel for " + str.tostring(math.round(maxBars * mulNow)) + " candles.") + (na(p.br) ? "\nThere was no retest, so no entry." : "") + "\nIt stays here until a newer pattern has both of its " + (isM ? "tops." : "bottoms."))
+    true
+
 Pat mNow = pick(mSoon, mCand, mLive)
 Pat wNow = pick(wSoon, wCand, wLive)
+
+// The pattern that ended last, until a newer one has both of its tops or bottoms
+ended(Pat p) => na(p) ? false : p.over and p.why > 0
+newer(Pat p, int b) => na(p) ? false : p.st >= FORM and p.b2 > b
+bool mOver = ended(mLive) and (not ended(wLive) or mLive.fin >= wLive.fin)
+bool wOver = ended(wLive) and not mOver
+int  overB = mOver ? mLive.b2 : wOver ? wLive.b2 : na
+bool keep  = showDone and not na(overB) and not newer(mNow, overB) and not newer(wNow, overB)
+bool mDone = keep and mOver
+bool wDone = keep and wOver
 
 if barstate.islast
     for x in lns
@@ -756,6 +814,10 @@ if barstate.islast
     int ms = stage(mNow)
     int ws = stage(wNow)
     bool both = showWhat == V_BOTH
+    if mDone
+        drawDone(mLive, 1, ms == NONE and ws == NONE)
+    if wDone
+        drawDone(wLive, -1, ms == NONE and ws == NONE)
     // level: the one whose neckline is closer to price
     bool mWins = rank(ms) > rank(ws) or (ms == ws and ms > NONE and math.abs(close - neckNow(mNow)) <= math.abs(close + neckNow(wNow)))
     if ms > NONE and (both or mWins)
@@ -789,6 +851,11 @@ row(table t, int r, string tf, int m, int w, float mn, float wn) =>
     t.cell(0, r, tfName(tf), text_color = here ? chart.fg_color : color.gray, bgcolor = color.new(chart.bg_color, 10), text_size = size.small, text_halign = text.align_left)
     cellOf(t, 1, r, here ? code(mNow) : can ? nz(m) : NONE, here ? neckNow(mNow) : mn, true)
     cellOf(t, 2, r, here ? code(wNow) : can ? nz(w) : NONE, here ? -neckNow(wNow) : wn, false)
+    // the finished pattern that is still on the chart
+    if here and mDone and code(mNow) == NONE
+        t.cell_set_text(1, r, (isHs(mLive) ? "H&S" : "M") + (mLive.why == 1 ? " done, target reached" : " over, no target"))
+    if here and wDone and code(wNow) == NONE
+        t.cell_set_text(2, r, (isHs(wLive) ? "inv. H&S" : "W") + (wLive.why == 1 ? " done, target reached" : " over, no target"))
 
 if barstate.islast and showTbl
     var table t = table.new(position.bottom_left, 3, 6, border_width = 1)
