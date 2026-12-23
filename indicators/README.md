@@ -142,3 +142,11 @@ range is scaled by the square root of time and the candle counts by time, so the
 on 26 stocks the 1m chart finds 67% of the 5m breakouts (39% before) with 1.3 breakouts per stock-day instead of 6.7, and
 2m finds 77%. Entries there don't pay after costs, closed the same day: 1m -0.34R (132 trades), 2m -0.20R (445). A 5m
 swing size of 1.5 instead of 2.0 forms about 50% more patterns, -0.15R against -0.11R. The 5m signals are unchanged.
+
+**M/W, when the target is reached (Dec 23).** The dotted path used to be timed by half the width of the pattern. It is now
+timed by the distance to the target in average daily ranges: trading days = k x distance / sqrt(candles per day), with k
+by stage (quartiles: possible 1.4/2.5/3.9, forming 1.5/3.0/5.1, broken 1.4/2.8/5.5, retested 1.5/2.5/4.9). Fitted on half
+the stocks and checked on the other half (5m, 15m, 1h, daily), the window holds 35-62% of the arrivals, 50% being the aim;
+it is weakest on 5m. After a break the middle estimate is typically off by 1.8-2.3 times, against 2.3-3.0 for one fixed
+number. The dates only cover patterns that did reach the target: about 1 in 10 possible ones, 1 in 6 forming, 1 in 3
+broken. Weekends and US market holidays (to the end of 2028) are skipped; half days are not shortened.

@@ -20,8 +20,9 @@
 // Fibonacci zones: the major ladder of swing-levels.pine on this chart, and the same ladder from the daily chart.
 // A top, a neckline or a target that lands on one of those levels has it named on its label.
 //
-// The dotted path ahead is the textbook route, not a forecast: its price levels come from the rules, its timing is only
-// a guess from how long the pattern has taken so far.
+// The dotted path ahead is the textbook route, not a forecast. Its price levels come from the rules. Its timing comes from
+// the distance to the target in average daily ranges, and how long that took in past patterns that did get there: half of
+// them arrived inside the dates shown, a quarter earlier and a quarter later. Most patterns never reach the target.
 // Steps are decided on closed candles. A second top is only known once price has turned away from it.
 indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 1500, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10, behind_chart = false)
 
@@ -84,6 +85,7 @@ const string V_BOTH = "Both, if there are two"
 showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
 showSoon = input.bool(true, "Show it early, before the second top", group = GRP_V, tooltip = "Draws the pattern once price has come at least half way back to the first top. Many of these never finish.")
 showPath = input.bool(true, "Show the path ahead", group = GRP_V)
+showWhen = input.bool(true, "Show when the target is usually reached", group = GRP_V, tooltip = "Up to the daily chart. From the distance to the target, measured in average daily ranges. The dates only hold if the target is reached at all.")
 showDone = input.bool(true, "Keep the last finished pattern", group = GRP_V, tooltip = "Once a pattern has reached its target or failed, it stays on the chart in pale lines until a newer one has both of its tops or bottoms.")
 showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
 mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
@@ -538,6 +540,77 @@ if mRet
 if wRet
     wEntry := wBehind
 
+// ───────────── When ─────────────
+// Trading days to the target = k x (distance in average daily ranges) / sqrt(candles per trading day). The k values are the
+// quartiles measured on 5m, 15m, 1h and daily candles of up to 77 US stocks, for patterns that did reach the target.
+float dayAtr = request.security(syminfo.tickerid, "1D", ta.atr(14)[1], lookahead = barmerge.lookahead_on)
+bool  isUS   = syminfo.timezone == "America/New_York" and syminfo.type != "crypto" and syminfo.type != "forex"
+bool  allDay = syminfo.type == "crypto" or syminfo.type == "forex"
+bool  newDay = timeframe.change("1D")
+var int dayBars = 0
+var array<int> lastDays = array.new<int>()
+var int perDay  = 1
+if newDay
+    // the longest of the last days, so that a half day does not count
+    lastDays.push(dayBars)
+    if lastDays.size() > 5
+        lastDays.shift()
+    perDay  := math.max(1, lastDays.max())
+    dayBars := 0
+dayBars += 1
+
+// Days the US market is closed, checked up to the end of 2028
+const string SHUT = "20261225 20270101 20270118 20270215 20270326 20270531 20270618 20270705 20270906 20271125 20271224 20280117 20280221 20280414 20280529 20280619 20280704 20280904 20281123 20281225"
+
+// Noon of the trading day n days ahead
+dayAhead(int n) =>
+    string tz = syminfo.timezone
+    int t    = timestamp(tz, year(time, tz), month(time, tz), dayofmonth(time, tz), 12, 0)
+    int left = n
+    int tries = 0
+    while left > 0 and tries < 1000
+        t += 86400000
+        tries += 1
+        int wd = dayofweek(t, tz)
+        bool shut = syminfo.type != "crypto" and (wd == dayofweek.saturday or wd == dayofweek.sunday) or (isUS and str.contains(SHUT, str.format_time(t, "yyyyMMdd", tz)))
+        if not shut
+            left -= 1
+    t
+
+// Candles to the target for each stage: early, middle and late quartile
+timing(int st, float dist) =>
+    float perSec = (allDay ? 86400.0 : 23400.0) / timeframe.in_seconds()
+    float perD   = timeframe.isintraday ? perSec : 1.0
+    bool  ok     = showWhen and timeframe.in_seconds() <= 86400 and dayAtr > 0 and dist > 0
+    float base   = ok ? dist / dayAtr / math.sqrt(perD) : na
+    float lo = base * (st == SOON ? 1.4 : st == FORM ? 1.5 : st == BROKE ? 1.4 : 1.5)
+    float md = base * (st == SOON ? 2.5 : st == FORM ? 3.0 : st == BROKE ? 2.8 : 2.5)
+    float hi = base * (st == SOON ? 3.9 : st == FORM ? 5.1 : st == BROKE ? 5.5 : 4.9)
+    [lo, md, hi]
+
+// Trading days ahead as a number of candles on this chart
+barsOf(float days) => int(math.max(1, math.min(480, math.round(days * (timeframe.isintraday ? perDay : 1)))))
+
+whenTxt(float lo, float hi) =>
+    string tz  = syminfo.timezone
+    float gone = timeframe.isintraday ? math.min(1.0, dayBars / float(perDay)) : 1.0
+    // an arrival exactly at the close still belongs to that day
+    int   n1   = math.max(0, math.ceil(gone + lo - 0.0001) - 1)
+    int   n2   = math.max(0, math.ceil(gone + hi - 0.0001) - 1)
+    int   t1   = dayAhead(n1)
+    int   t2   = dayAhead(n2)
+    string d1  = str.format_time(t1, "MMM d", tz)
+    string d2  = str.format_time(t2, "MMM d", tz)
+    string out = d1
+    if n1 == n2 and n1 == 0
+        int sec = timeframe.in_seconds() * 1000
+        string h1 = str.format_time(time_close + barsOf(lo) * sec, "HH:mm", tz)
+        string h2 = str.format_time(time_close + barsOf(hi) * sec, "HH:mm", tz)
+        out := "today " + h1 + (h1 == h2 ? "" : "–" + h2)
+    else if n1 != n2
+        out := d1 + (month(t1, tz) == month(t2, tz) ? "–" + str.format_time(t2, "d", tz) : " – " + d2)
+    out
+
 // ───────────── Drawing ─────────────
 // Everything is deleted and drawn again on the last candle, so only the current shape and the last finished one are ever
 // on the chart.
@@ -605,15 +678,21 @@ draw(Pat p, int s) =>
     string side = label.style_label_left
     int    now  = bar_index
     float  px   = s * close
-    int    leg  = math.max(4, math.min(30, math.round((p.b2 - p.b1) / (p.hs ? 4 : 2))))
     bool   real = p.st >= BROKE
+    // how long it usually takes from here
+    float  way  = p.st == SOON ? math.max(0, math.max(p.p1, p.p2) - px) + math.max(p.p1, p.p2) - (nk(p, now) - p.ht) : px - (real ? p.t2 : nk(p, now) - p.ht)
+    [dLow, dMid, dHigh] = timing(p.st, way)
+    bool   timed = not na(dMid)
+    float  legs = p.st == SOON ? 4 : p.st == FORM ? 3 : p.st == BROKE ? 1.5 : 1
+    int    leg  = timed ? math.max(1, math.round(barsOf(dMid) / legs)) : math.max(4, math.min(30, math.round((p.b2 - p.b1) / (p.hs ? 4 : 2))))
     // where the break, the retest and the end of the move are drawn
     int    xTop = p.st == SOON ? now + leg : now
     int    xBrk = p.st <= FORM ? xTop + leg : now
-    int    xDip = p.st <= FORM ? xBrk + math.round(leg / 2) : now
-    int    xRet = p.st <= BROKE ? xDip + math.max(2, math.round(leg / 2)) : now
-    int    xEnd = xRet + leg
-    int    xLab = math.max(xEnd + 4, now + 16)
+    int    xDip = p.st <= FORM ? xBrk + math.max(1, math.round(leg / 2)) : now
+    int    xRet = p.st <= BROKE ? xDip + math.max(timed ? 1 : 2, math.round(leg / 2)) : now
+    int    xEnd = timed ? math.max(xRet + 1, now + barsOf(dMid)) : xRet + leg
+    int    xLate = timed ? math.max(xEnd, now + barsOf(dHigh)) : xEnd
+    int    xLab = math.max(xEnd + 4, now + 16, xLate + 3)
     // the neckline now, and where the drawings meet it
     float  nNow = nk(p, now)
     float  nBrk = nk(p, xBrk)
@@ -708,7 +787,7 @@ draw(Pat p, int s) =>
             // the other route: back to the neckline first
             int xDown = now + math.max(2, math.round(leg / 2))
             seg(now, close, xDown, s * nk(p, xDown), color.new(pCol, 20), line.style_dotted, 2)
-            seg(xDown, s * nk(p, xDown), xLab, s * goal, color.new(pCol, 20), line.style_dotted, 2)
+            seg(xDown, s * nk(p, xDown), math.max(xDown + 1, xLate), s * goal, color.new(pCol, 20), line.style_dotted, 2)
         if p.st >= RETEST and not one
             note(xLab, s * fail, fTxt, color.new(pCol, 100), pCol, side, fTip)
     if p.st >= RETEST
@@ -731,7 +810,12 @@ draw(Pat p, int s) =>
         seg(p.st == SOON ? xBrk : now, s * deadAt, xLab, s * deadAt, color.gray, line.style_dotted, 1)
         note(xLab, s * deadAt, "no " + nm + " " + over + " " + fmt(s * deadAt), color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern")
     seg(xEnd - math.round(leg / 2), s * goal, xLab, s * goal, #089981, line.style_dashed, 1)
-    note(xLab, s * goal, (p.st >= RETEST ? "target 2  " : "target  ") + fmt(s * goal) + (ng == "" ? "" : "\n" + ng), color.new(#089981, 100), #089981, side, "The height of the pattern, " + fmt(p.ht) + ", measured from the neckline")
+    string when = timed ? whenTxt(dLow, dHigh) : ""
+    string odds = p.st == SOON ? "1 in 10" : p.st == FORM ? "1 in 6" : "1 in 3"
+    if timed
+        // the thick part of the target line is the usual time of arrival
+        seg(now + barsOf(dLow), s * goal, math.max(xLate, now + barsOf(dLow) + 1), s * goal, #089981, line.style_solid, 3)
+    note(xLab, s * goal, (p.st >= RETEST ? "target 2  " : "target  ") + fmt(s * goal) + (ng == "" ? "" : timed ? "  " + ng : "\n" + ng) + (timed ? "\nif reached: " + when : ""), color.new(#089981, 100), #089981, side, "The height of the pattern, " + fmt(p.ht) + ", measured from the neckline" + (timed ? ".\n\nTiming: the target is " + str.tostring(way / dayAtr, "#.#") + " average daily ranges of travel away. Of the past patterns that got there from this stage, half did it in this window, a quarter earlier and a quarter later. About " + odds + " got there at all." : ""))
 
     // Fibonacci levels between the neckline and the target: the first two are where the move may pause
     float from = nRet - 0.2 * p.ht
