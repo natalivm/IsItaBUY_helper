@@ -21,7 +21,7 @@
 // The dotted path ahead is the textbook route, not a forecast: its price levels come from the rules, its timing is only
 // a guess from how long the pattern has taken so far.
 // Steps are decided on closed candles. A second top is only known once price has turned away from it.
-indicator("M & W Patterns", "M/W", overlay = true, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10)
+indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 600, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10)
 
 // ───────────── Inputs ─────────────
 const string GRP_S = "Sensitivity"
@@ -651,7 +651,11 @@ draw(Pat p, int s) =>
         float risk = p.stop - p.entry
         float rr   = risk > 0 ? (p.entry - p.t2) / risk : 0
         bool  good = rr >= minRR
-        note(p.br, s * nk(p, p.br), (good ? act : "skip") + " " + fmt(s * p.entry) + bTxt, good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk") + bTip)
+        // the entry label stands clear of the candles around it and of the stop line
+        float yAct = math.max(p.stop, nk(p, p.br))
+        for b = math.max(p.br - 7, p.b2 + 2) to math.min(p.br + 7, now)
+            yAct := math.max(yAct, isM ? high[now - b] : -low[now - b])
+        note(p.br, s * (yAct + 0.3 * p.atr), (good ? act : "skip") + " " + fmt(s * p.entry) + bTxt, good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk") + bTip)
         seg(p.br, s * p.stop, xLab, s * p.stop, #f23645, line.style_dashed, 1)
         note(xLab, s * p.stop, "stop " + fmt(s * p.stop) + (one and showPull ? "\n" + fTxt : ""), color.new(#f23645, 100), #f23645, side, "Just past the retest" + (one and showPull ? "\n" + fTip : ""))
         [ft, nt] = fibNear(s * p.t1, reach, p, s)

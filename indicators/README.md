@@ -37,6 +37,13 @@ The entry label says "15m broken too" for that first group (23 Dec, on request; 
 a 5m candle only knows the 15m candle that had closed before it opened. Measured that way the gap is +0.33R (434 trades)
 against -0.08R (1,119), 95% range -0.01 to +0.82, so it is a hint, not a filter: entries without it are still shown.
 
+Exits, tested 23 Dec on the same 77 stocks (18 of them were used to choose the swing sizes), after costs, entries with a
+reward of at least 2. On 15m, 492 trades: all at target 2 or the stop +0.44R (95% range +0.10 to +0.84, +0.42R on the 59
+other stocks), the same plus out when the pattern is cancelled +0.42R, half at target 1 with the stop moved to the entry
++0.10R, everything closed at the end of the day 0.00R, all at target 1 -0.02R. On 5m, 1,553 trades, the first gives
++0.04R. The gain depends on holding overnight, and 8% of the 15m trades lost more than 1.2 times the planned risk, the
+worst 8.6 times.
+
 ## What a Python port could reproduce
 
 Our candles (`public/bars/TICKER_{daily,weekly,monthly}.json`) carry `t/o/h/l/c` and **no
