@@ -158,3 +158,10 @@ to the full target or the stop. Order resting at the first top, stop just past t
 entering once the second top is confirmed all land between -0.21R and +0.05R. Holding for up to 20 days without a target
 doesn't help either. Daily buys at a projected second bottom made +0.49R and daily shorts -0.32R, in five mostly rising
 years. Note the retest edge on 15m comes from one 60-day window and does not show on 1h over 18 months.
+
+**M/W, the early exit shared with Swing Levels (Dec 23).** While a pattern still waits for its second top, the "no M above"
+label also says where an entry at the first top is given up: 0.15 daily ATR past that top, the far edge of Swing Levels'
+decision zone when the zone sits on it (PLTR: 210.97 + 0.15 x 8.86 = 212.30). Early 1h shorts on 77 stocks over 18 months
+(1,975, to the neckline, after costs, risk counted to the cancel level): stop at the cancel level -0.13R, out on a close
+past the zone -0.08R. A resting stop on the zone edge won 9% and lost 0.35R of its own, smaller risk. Swing's R trendline
+as the stop did no better (761 trades). All of them lose a little, so the label is a limit, not a reason to enter early.

@@ -85,6 +85,7 @@ const string V_BOTH = "Both, if there are two"
 showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
 showSoon = input.bool(true, "Show it early, before the second top", group = GRP_V, tooltip = "Draws the pattern once price has come at least half way back to the first top. Many of these never finish.")
 showPath = input.bool(true, "Show the path ahead", group = GRP_V)
+showEarly = input.bool(true, "Show where an early entry is wrong", group = GRP_V, tooltip = "For an entry at the first top, before there is a pattern: a close 0.15 daily ATR past it. The same edge as the decision zone of Swing Levels when that zone sits on this top. Up to the daily chart.")
 showWhen = input.bool(true, "Show when the target is usually reached", group = GRP_V, tooltip = "Up to the daily chart. From the distance to the target, measured in average daily ranges. The dates only hold if the target is reached at all.")
 showDone = input.bool(true, "Keep the last finished pattern", group = GRP_V, tooltip = "Once a pattern has reached its target or failed, it stays on the chart in pale lines until a newer one has both of its tops or bottoms.")
 showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
@@ -808,7 +809,11 @@ draw(Pat p, int s) =>
         note(xLab, s * p.t1, "target 1  " + fmt(s * p.t1) + (p.st == HIT1 ? " reached" : "") + (nt == "" ? "" : "\n" + nt), color.new(#089981, 100), #089981, side, "Where price turned before the retest")
     else if p.st != BROKE
         seg(p.st == SOON ? xBrk : now, s * deadAt, xLab, s * deadAt, color.gray, line.style_dotted, 1)
-        note(xLab, s * deadAt, "no " + nm + " " + over + " " + fmt(s * deadAt), color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern")
+        // an entry at the first top is given up sooner: at the far edge of the zone Swing Levels draws around that top
+        float  early = p.p1 + 0.15 * dayAtr
+        bool   eOn   = showEarly and p.st == SOON and not p.hs and timeframe.in_seconds() <= 86400 and early > px and early < deadAt
+        string eTxt  = eOn ? "\nearly " + (isM ? "short" : "buy") + ": out " + over + " " + fmt(s * early) : ""
+        note(xLab, s * deadAt, "no " + nm + " " + over + " " + fmt(s * deadAt) + eTxt, color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern" + (eOn ? ".\n\nAn entry at the first " + top + ", before there is a pattern, is wrong sooner: when a candle closes " + over + " " + fmt(s * early) + ", 0.15 daily ATR past it. Swing Levels draws its decision zone to the same price. Size the trade for " + fmt(s * deadAt) + ". In past data early entries like this lost a little on average, whichever stop was used." : ""))
     seg(xEnd - math.round(leg / 2), s * goal, xLab, s * goal, #089981, line.style_dashed, 1)
     string when = timed ? whenTxt(dLow, dHigh) : ""
     string odds = p.st == SOON ? "1 in 10" : p.st == FORM ? "1 in 6" : "1 in 3"
