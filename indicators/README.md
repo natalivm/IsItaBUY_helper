@@ -130,3 +130,8 @@ the rule was tested on 77 stocks: entries with a reward of 2x or more, held to t
 
 More entries, not better ones, so it is a switch ("any candle color counts"), off by default. On the daily chart
 the shorts lost 0.31R on average and the buys made 0.35R, in five years that mostly rose.
+
+**M/W, day trading (Dec 23).** The same entries with everything closed by the end of the day, after costs: 5m -0.12R
+(1,553 trades, 95% range -0.23 to 0.00), 5m with "15m broken too" -0.12R (434, -0.31 to +0.09), 15m 0.00R (492, -0.15 to
++0.17). The gains above, the 15m label's included, need trades that can stay open overnight. For a day trade the
+indicator gives levels, not a reason to enter.
