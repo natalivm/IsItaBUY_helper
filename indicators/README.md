@@ -16,8 +16,9 @@ read off a screenshot — nothing in this repo runs them yet.
 `fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
 US stocks over 60 days of Yahoo candles: about one breakout per stock per day on 5m and one every two days on 15m, and
 only about 37% (5m) and 35% (15m) of finished two-top shapes went on to break the neckline. A second top on a Fibonacci
-level broke no more often than one off it, so the levels are labels, not a filter. It was run in PineTS, not in the
-TradingView compiler.
+level broke no more often than one off it, so the levels are labels, not a filter. A stop taken out by a wick
+sends the pattern back to waiting for a retest; only a close back past the neckline ends it (23 Dec, TSLA 15m: a 2 cent
+wick through the stop had hidden a W that was still holding). It runs in TradingView, and was tested in PineTS.
 
 ## What a Python port could reproduce
 

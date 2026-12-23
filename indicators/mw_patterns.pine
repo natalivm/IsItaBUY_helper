@@ -6,6 +6,7 @@
 //   2. Two tops    the second top is in too. Now it needs a BREAK: a candle that closes past the neckline. A wick is not enough.
 //   3. Broken      it is a real M. Now wait for the RETEST: price comes back to the neckline and closes on the right side.
 //   4. Retest      the entry. Stop just past the retest, target 1 at the low before it, target 2 at the pattern height.
+//                  A wick through the stop ends the trade, not the pattern: that takes a close back past the neckline.
 //
 // W is the same thing upside down, and is found by the same code run on mirrored prices.
 // Fibonacci zones: the major ladder of swing-levels.pine on this chart, and the same ladder from the daily chart.
@@ -99,6 +100,7 @@ type Pat
     float t1
     float t2
     bool  over = false
+    int   stops = 0
 
 float sensX = sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
 swingSize(int sec) => sensX * (sec <= 300 ? sw5 : sec < 3600 ? sw15 : swSlow)
@@ -229,9 +231,16 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
                     live.bounce := hiNow
             else if live.st == RETEST or live.st == HIT1
                 // when one candle reaches both the stop and a target, the stop is assumed to come first
-                if h >= live.stop
+                if c > live.pn + failTol * live.atr
                     live.over := true
                     live.st := FAILED
+                else if h >= live.stop
+                    // only the trade is stopped. The pattern stands until a candle closes back past the neckline,
+                    // so it goes back to waiting for a retest
+                    live.st := BROKE
+                    live.stops += 1
+                    live.bounce := h
+                    live.over := l <= live.t2
                 else if l <= live.t2
                     live.st := HIT2
                     live.over := true
@@ -239,6 +248,7 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
                     live.over := true
                 else if l <= live.t1
                     live.st := HIT1
+                live.ext := math.min(live.ext, l)
 
         // a new pattern, and the wait for its breakout
         if newTop
@@ -458,7 +468,7 @@ draw(Pat p, int s) =>
         note(xLab, s * p.pn, "BREAK: close " + past + " " + fmt(s * p.pn) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The neckline. Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended."))
     if p.st <= BROKE
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (p.pn + pad), xRet + 2, s * (p.pn - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
-        note(xRet, s * (p.pn + pad), "retest, then " + act, color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry.")
+        note(xRet, s * (p.pn + pad), (p.stops > 0 ? "new retest, then " : "retest, then ") + act, color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : ""))
     if p.st == BROKE
         note(xLab, s * p.pn, "Broken. Wait for " + fmt(s * p.pn) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (p.pn + failTol * p.atr)) + " cancels the pattern.")
     if p.st >= RETEST
