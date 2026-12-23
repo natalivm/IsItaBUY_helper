@@ -5,10 +5,10 @@ export const NTAP = defineStock({
   name: 'NetApp',
   sector: 'Data Storage · Enterprise & Hybrid Cloud',
   themeColor: '#0067c5',
-  updatedOn: '12/22',
+  updatedOn: '12/23',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 198.4,
+  currentPrice: 200.26,
   fairPriceRange: '$170 - $220',  // 28 analysts, median ~$198, consensus Hold (Dec 2026)
   shares0: 200,           // Q2 FY27 diluted ~200M
   rev25: 6800,            // FY2026A (FYE late Apr 2026), approximate; revGrowth[0] = FY27 (guide $8.925-9.175B)

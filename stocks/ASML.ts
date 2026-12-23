@@ -5,8 +5,8 @@ export const ASML = defineStock({
   name: 'ASML Holding',
   sector: 'Semiconductor Equipment · EUV Lithography',
   themeColor: '#0064d2',
-  updatedOn: '12/22',
-  currentPrice: 1408.56,
+  updatedOn: '12/23',
+  currentPrice: 1350,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-19',
   fairPriceRange: '$868 - $2,902',  // stockanalysis.com analyst target range (Oct 9 2026)
