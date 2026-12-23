@@ -5,6 +5,7 @@
 //   1. Building    first top and the low after it are in, price is climbing back. The second top is expected near the first.
 //   2. Two tops    the second top is in too. Now it needs a BREAK: a candle that closes past the neckline. A wick is not enough.
 //   3. Broken      it is a real M. Now wait for the RETEST: price comes back to the neckline and closes on the right side.
+//                  The orange zone is how far price may pull back past the neckline without cancelling the pattern.
 //   4. Retest      the entry. Stop just past the retest, target 1 at the low before it, target 2 at the pattern height.
 //                  A wick through the stop ends the trade, not the pattern: that takes a close back past the neckline.
 //
@@ -71,6 +72,7 @@ const string V_BOTH = "Both, if there are two"
 showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
 showSoon = input.bool(true, "Show it early, before the second top", group = GRP_V, tooltip = "Draws the pattern once price has come at least half way back to the first top. Many of these never finish.")
 showPath = input.bool(true, "Show the path ahead", group = GRP_V)
+showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
 mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
 wCol     = input.color(#089981, "W", group = GRP_V, inline = "c")
 
@@ -570,14 +572,34 @@ draw(Pat p, int s) =>
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (nRet + pad), xRet + 2, s * (nRet - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
         note(xRet, s * (nRet + pad), (p.stops > 0 ? "new retest, then " : "retest, then ") + act, color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : ""))
     if p.st == BROKE
-        note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
+        note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + fmt(s * (nNow + failTol * p.atr)) : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
+    // how far price may come back after the break before a close cancels the pattern
+    float fail  = nNow + failTol * p.atr
+    string fTip = "A candle that closes " + over + " " + fmt(s * fail) + " cancels the " + nm + ". A wick past it does not."
+    [fc, nc] = fibNear(s * fail, reach, p, s)
+    string fTxt = nm + " fails: close " + over + " " + fmt(s * fail)
+    if nc != ""
+        fTip += "\nIt is next to " + nc + "  " + fmt(fc) + "."
+    // close to the stop, both go on one label
+    bool  one   = p.st >= RETEST and math.abs(p.stop - fail) < 0.12 * p.ht
+    if real and showPull
+        color pCol = color.orange
+        bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = "pullback zone", text_size = size.small, text_color = pCol, text_halign = text.align_right))
+        seg(now, s * fail, xLab, s * fail, pCol, line.style_solid, 1)
+        if p.st >= RETEST and nNow - px > pad
+            // the other route: back to the neckline first
+            int xDown = now + math.max(2, math.round(leg / 2))
+            seg(now, close, xDown, s * nk(p, xDown), color.new(pCol, 20), line.style_dotted, 2)
+            seg(xDown, s * nk(p, xDown), xLab, s * goal, color.new(pCol, 20), line.style_dotted, 2)
+        if p.st >= RETEST and not one
+            note(xLab, s * fail, fTxt, color.new(pCol, 100), pCol, side, fTip)
     if p.st >= RETEST
         float risk = p.stop - p.entry
         float rr   = risk > 0 ? (p.entry - p.t2) / risk : 0
         bool  good = rr >= minRR
         note(p.br, s * nk(p, p.br), (good ? act : "skip") + " " + fmt(s * p.entry), good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk"))
         seg(p.br, s * p.stop, xLab, s * p.stop, #f23645, line.style_dashed, 1)
-        note(xLab, s * p.stop, "stop " + fmt(s * p.stop), color.new(#f23645, 100), #f23645, side, "Just past the retest")
+        note(xLab, s * p.stop, "stop " + fmt(s * p.stop) + (one and showPull ? "\n" + fTxt : ""), color.new(#f23645, 100), #f23645, side, "Just past the retest" + (one and showPull ? "\n" + fTip : ""))
         [ft, nt] = fibNear(s * p.t1, reach, p, s)
         seg(p.br, s * p.t1, xLab, s * p.t1, #089981, line.style_dashed, 1)
         note(xLab, s * p.t1, "target 1  " + fmt(s * p.t1) + (p.st == HIT1 ? " reached" : "") + (nt == "" ? "" : "\n" + nt), color.new(#089981, 100), #089981, side, "Where price turned before the retest")
