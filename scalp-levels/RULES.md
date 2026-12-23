@@ -2463,3 +2463,37 @@ On the same `premGap`, now labelled "Within $ of each other, draw one line": a P
 $0.50 of a drawn PrevD H or L is not drawn. It is taken out before the fast-chart cascade picks
 the nearest level each side, so it holds on 5m as well. The previous week is not part of it: the
 owner named the day and the month.
+
+### Wed 23 Dec: the week joins the rule, the A+ message repeats Tuesday's, the computed seven refreshed
+
+**The previous week takes part in the one-line rule** (the owner: *"also apply it to prev week
+high or low"*). Among the previous day, week and month highs and lows, two within `premGap`
+($0.50) of each other draw as one line, the shorter period's: the day over the week and the
+month, the week over the month. Each line is compared only with lines still standing, so a
+month line $0.80 from the day's stays even when a week line between them gave way.
+
+**The A+ Scalp Setups message for Wed 23 Dec is Tuesday's again**, word for word: the same
+sixteen prices on SPY, TSLA, NVDA and QQQ, the same tags and bias lines, only the date changed.
+Entered as published, Tuesday's block archived in `docs/levels_dec23_archive.txt`. It adds
+nothing to calibrate against, since Tuesday's ladders were built on Monday's data (u = 0.15 x
+ATR through 18 Dec) and do not sit on today's pre-market. At 09:15 ET SPY 728.83 was 0.68 under
+its down trigger and TSLA, NVDA and QQQ were already past the second level under theirs.
+
+**The seven computed lines were refreshed** (AMD, AVGO, NFLX, MU, META, AMZN, PLTR) on the
+constants merged 22 Dec. The GOAT reads for GOOGL, AAPL and MSFT (21 Dec) were left as read: all
+three still bracket price, MSFT between its triggers.
+
+**Yahoo's daily feed can hold yesterday's bar with no close the next morning.** At 09:18 ET its
+22 Dec bar was still null, so `atr14` silently stopped at 21 Dec and a ~line disagreed with the
+chart, whose daily bar was complete. `gen_pm.py` and `gen_close_yf.py` now rebuild any completed
+session missing from the daily feed from its regular-hours 5m bars (a whole session, 70 bars or
+more), and say so on stderr.
+
+**One bad print can move a computed trigger a long way.** SPY's 08:30 bar today ran 730.05,
+730.78, **718.35**, 729.58: a low 9.76 (5.3 u) under the next lowest pre-market low, in a five
+minutes when QQQ moved 0.2%. With it the computed SPY down trigger reads 718.06 instead of about
+727.8. GOAT ignored the same shape on GOOGL on 21 Dec (283.20 at 08:05, 6.2 u under the next low,
+recorded in that day's box note). No guard has been added: across the 72 calibration triggers
+every other extreme bar sits within 1.52 u of the next, so any cut between about 2 u and 5 u
+changes only these two cases, and whether TradingView's feed carries a print Yahoo does is not
+something this sandbox can see.

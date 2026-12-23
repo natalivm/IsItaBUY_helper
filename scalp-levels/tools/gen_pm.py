@@ -70,6 +70,28 @@ def get(url,tries=5):
             if i==tries-1: raise
             time.sleep(2*(i+1))          # Yahoo 429s under a burst of symbols
 
+def fill_last_session(sym, out):
+    """Yahoo's daily feed can hold the last session with a null close well into the next morning:
+    on 23 Dec 2026 at 09:18 ET its 22 Dec bar was still None, so the ATR silently stopped at 21 Dec
+    and a ~line drawn from it disagreed with the chart, whose daily bar was complete. Rebuild any
+    completed session the daily feed is missing from its regular-hours 5m bars instead."""
+    r=get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=5m&includePrePost=false"%sym)
+    res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]
+    today=datetime.now(ET).date(); last=out[-1][0] if out else None; days={}
+    for ts,h,l,c in zip(res["timestamp"],q["high"],q["low"],q["close"]):
+        if None in (h,l,c): continue
+        t=datetime.fromtimestamp(ts,tz=ET)
+        if not (9,30)<=(t.hour,t.minute)<(16,0): continue
+        d=t.date()
+        if d>=today or (last is not None and d<=last): continue
+        days.setdefault(d,[]).append((float(h),float(l),float(c)))
+    for d in sorted(days):
+        b=days[d]
+        if len(b)>=70:                    # a whole session: 78 five-minute bars, a half day 42
+            out.append((d,max(x[0] for x in b),min(x[1] for x in b),b[-1][2]))
+            print('   # %s: daily bar for %s missing from the feed, rebuilt from 5m bars'%(sym,d), file=sys.stderr)
+    return out
+
 def daily(sym):
     r=get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=3mo&interval=1d"%sym)
     res=r["chart"]["result"][0]; q=res["indicators"]["quote"][0]
@@ -79,7 +101,7 @@ def daily(sym):
         d=datetime.fromtimestamp(ts,tz=ET).date()
         if d>=today: continue             # never let today's partial bar in
         out.append((d,float(h),float(l),float(c)))
-    return out
+    return fill_last_session(sym, out)
 
 def atr14(bars,n=14):
     """SIMPLE average of the last n true ranges - Pine's ta.sma(ta.tr(true), 14), not Wilder's

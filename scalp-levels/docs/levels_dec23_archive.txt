@@ -1,0 +1,75 @@
+Archived Wed 23 Dec 2026, 09:20 ET: Tuesday's A+ block and Tuesday's seven computed ladders,
+replaced in the same box by Wednesday's A+ message and today's computed ladders.
+
+WHY
+  The A+ Scalp Setups message for Wed 23 Dec repeats Tuesday's sixteen prices per ticker, its
+  tags and its bias lines word for word; only the title's date changed, so the block below
+  differs from the one now in the box by its first line alone. The seven computed ladders were
+  Tuesday's, on the constants before the 22 Dec calibration; today's are on the new ones.
+
+TUESDAY'S A+ BLOCK, AS PUBLISHED
+  A+ Scalp Setups - Tues Dec 22
+
+  SPY
+  ❌ Rejection 736.29 🔻 732.04, 729.92, 727.31
+  🔻 Breakdown 729.51 🔻 727.61, 725.79, 722.59 ⚠️ counter-trend
+  🔼 Breakout 732.04 🔼 734.73, 736.55, 742.71
+  🔄 Bounce 729.80 🔼 732.37, 734.49, 739.90
+  Bias (before 10:00) Bullish — watch for rejection first
+  (after 10:00) Bullish — watch for dips to be likely bought
+
+  TSLA
+  ❌ Rejection 410.49 🔻 404.54, 402.04, 399.54
+  🔻 Breakdown 396.98 🔻 394.04, 391.33, 386.42 ⚠️ counter-trend
+  🔼 Breakout 404.54 🔼 408.62, 411.33, 417.19
+  🔄 Bounce 397.52 🔼 402.60, 405.76, 409.28
+  Bias (before 10:00) Bullish — watch for bounce first
+  (after 10:00) Bullish — watch for trend continuation likely
+
+  NVDA
+  ❌ Rejection 146.66 🔻 144.30, 142.94, 141.17
+  🔻 Breakdown 141.16 🔻 138.65, 137.48, 132.85
+  🔼 Breakout 144.30 🔼 146.16, 147.33, 159.98
+  🔄 Bounce 141.09 🔼 143.08, 144.44, 153.07
+  Bias (before 10:00) Neutral — watch for bounce first
+  (after 10:00) Lean Bearish — watch for rips to be likely sold
+
+  QQQ
+  ❌ Rejection 685.57 🔻 680.12, 677.39, 673.61
+  🔻 Breakdown 675.54 🔻 672.06, 669.73, 663.33
+  🔼 Breakout 680.12 🔼 695.57, 697.90, 705.75 ⚠️ counter-trend
+  🔄 Bounce 676.41 🔼 681.60, 684.33, 695.57
+  Bias (before 10:00) Bearish — watch for rejection first
+  (after 10:00) Bearish — watch for rips to be likely sold
+
+TUESDAY'S SEVEN COMPUTED LADDERS, WITH THEIR NOTE
+  (Seven computed, Tue 22 Dec, with tools/gen_pm.py. AMD, AVGO and NFLX at 09:23 ET, the only
+   names on the board outside the A+ four with nothing pasted for them. MU, META, AMZN and PLTR
+   at 11:47 ET on the owner's instruction: their chart reads of 6, 11 and 14 Dec sat entirely
+   below price - PLTR 2.0 ATR over its highest rung, AMZN 1.7, META 0.9, MU 0.2 - and a pasted
+   line keeps the indicator from computing one, so those charts drew nothing where price was.
+   The four reads are archived word for word in docs/levels_dec22_intraday_archive.txt, and a
+   fresh read off the chart replaces any of these. Anchored on the pre-market range midpoint
+   over 5m bars dated today and stamped before 09:15 ET, no offset, so an 11:47 run draws the
+   same ladder a 09:23 run would; u = 0.1569 x ATR14 at Monday's close; triggers 2.33 u apart;
+   rungs 1.14 and 3.95 u above and 1.51 and 5.69 u below. Every line carries ~, so each draws
+   gray. Monday's three are archived in docs/levels_dec22_pre_aplus_archive.txt. Pre-market
+   range as a fraction of ATR: NFLX 0.24, AMD 0.31, PLTR 0.31, AMZN 0.33, META 0.33, AVGO 0.37,
+   MU 0.47. If the scheduled pre-market refresh has published its own three, those stand on the
+   page and these should agree with them to within a cent or two of ATR rounding.)
+  ~AMD: 485.31, 491.65, 497.21, 507.27 | 472.36, 463.96, 458.40, 440.72
+  ~AVGO: 387.95, 391.26, 394.16, 399.40 | 381.20, 376.82, 373.92, 364.70
+  ~NFLX: 64.00, 64.36, 64.67, 65.23 | 63.28, 62.81, 62.50, 61.51
+  ~MU: 774.35, 785.45, 795.19, 812.80 | 751.68, 736.98, 727.24, 696.29
+  ~META: 730.20, 734.75, 738.74, 745.96 | 720.90, 714.88, 710.89, 698.20
+  ~AMZN: 270.65, 272.12, 273.41, 275.74 | 267.65, 265.70, 264.41, 260.31
+  ~PLTR: 203.68, 205.26, 206.65, 209.17 | 200.44, 198.34, 196.95, 192.53
+
+REPLACED BY
+  ~AMD: 475.10, 481.81, 486.78, 501.09 | 465.20, 458.89, 453.92, 440.40
+  ~AVGO: 388.62, 392.38, 395.17, 403.21 | 382.81, 379.27, 376.48, 368.89
+  ~NFLX: 63.65, 64.05, 64.35, 65.22 | 63.13, 62.75, 62.45, 61.64
+  ~MU: 779.42, 791.54, 800.52, 826.38 | 760.96, 749.56, 740.58, 716.16
+  ~META: 736.81, 742.00, 745.83, 756.89 | 730.64, 725.76, 721.92, 711.48
+  ~AMZN: 274.39, 275.75, 276.76, 279.67 | 271.99, 270.70, 269.69, 266.95
+  ~PLTR: 206.09, 207.72, 208.93, 212.41 | 203.93, 202.39, 201.18, 197.90
