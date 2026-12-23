@@ -10,7 +10,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
-| `mw_patterns.pine` | M/W: the double top or double bottom forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
+| `mw_patterns.pine` | M/W: the double top, double bottom or head and shoulders (and inverse) forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
 
 `mw_patterns.pine` draws only the current pattern and deletes it once it finishes or fails. Its Fibonacci ladder is
 `fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
@@ -18,7 +18,11 @@ US stocks over 60 days of Yahoo candles: about one breakout per stock per day on
 only about 37% (5m) and 35% (15m) of finished two-top shapes went on to break the neckline. A second top on a Fibonacci
 level broke no more often than one off it, so the levels are labels, not a filter. A stop taken out by a wick
 sends the pattern back to waiting for a retest; only a close back past the neckline ends it (23 Dec, TSLA 15m: a 2 cent
-wick through the stop had hidden a W that was still holding). It runs in TradingView, and was tested in PineTS.
+wick through the stop had hidden a W that was still holding). It runs in TradingView, and was tested in PineTS. Head and shoulders (23 Dec, on
+request) follows the lesson: a higher second top that breaks at once is an M, one that bounces at the neckline and makes
+a third, lower top is a head and shoulders. Its neckline runs through the two swing lows, as the M's does, not their
+closes as in PATTERN_RULES.md. It is rare: 41 of 1,192 breaks on 5m and 25 of 491 on 15m, 18 stocks over 60 days. The
+head and shoulders version has not been through the TradingView compiler yet.
 
 ## What a Python port could reproduce
 
