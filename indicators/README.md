@@ -22,7 +22,7 @@ wick through the stop had hidden a W that was still holding). It runs in Trading
 request) follows the lesson: a higher second top that breaks at once is an M, one that bounces at the neckline and makes
 a third, lower top is a head and shoulders. Its neckline runs through the two swing lows, as the M's does, not their
 closes as in PATTERN_RULES.md. It is rare: 41 of 1,192 breaks on 5m and 25 of 491 on 15m, 18 stocks over 60 days. The
-head and shoulders and pullback zone versions have not been through the TradingView compiler yet.
+head and shoulders, pullback zone and 15m label versions have not been through the TradingView compiler yet.
 
 The orange pullback zone (23 Dec, on request) runs from the neckline to the level where a close cancels the pattern, 0.5
 ATR past it, the ATR being the one when the pattern formed.
@@ -32,6 +32,10 @@ ATR past it, the ATR being the one when the pattern formed.
 all others -0.10R (1,064). The 95% range of that gap is +0.02 to +0.83, it was one of three readings of "direction"
 tried, and it rests on a few large winners. The other two, the 15m pattern furthest along and the 15m close against its
 50 EMA, made no measurable difference.
+
+The entry label says "15m broken too" for that first group (23 Dec, on request; the timeframe is a setting). On the chart
+a 5m candle only knows the 15m candle that had closed before it opened. Measured that way the gap is +0.33R (434 trades)
+against -0.08R (1,119), 95% range -0.01 to +0.82, so it is a hint, not a filter: entries without it are still shown.
 
 ## What a Python port could reproduce
 

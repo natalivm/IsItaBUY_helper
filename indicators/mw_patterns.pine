@@ -67,6 +67,9 @@ tf3      = input.timeframe("60", "", group = GRP_M, inline = "tf")
 tf4      = input.timeframe("240", "", group = GRP_M, inline = "tf2")
 tf5      = input.timeframe("D", "", group = GRP_M, inline = "tf2", tooltip = "TradingView cannot look down from a slower chart, so timeframes faster than the chart show a dash. Open the 5 minute chart to see all of them.")
 
+confOn   = input.bool(true, "Mark entries backed by", group = GRP_M, inline = "cf")
+confTf   = input.timeframe("15", "", group = GRP_M, inline = "cf", tooltip = "On a faster chart, the entry label says so when this timeframe's pattern has already broken the same way. On 77 US stocks over 60 days those 5 minute entries did better on average than the rest, mostly thanks to a few big winners.")
+
 const string V_ONE  = "The one furthest along"
 const string V_BOTH = "Both, if there are two"
 showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
@@ -463,6 +466,52 @@ fibNear(float price, float reach, Pat p, int s) =>
                     nm   := nm + (nm == "" ? (gr == 0 or gr == 1 ? "" : "fib ") : " + ") + (day ? "daily " : "") + (gr == 0 ? "swing high" : gr == 1 ? "swing low" : str.tostring(gr, "#.###"))
     [best, nm]
 
+// ───────────── Other timeframes ─────────────
+// One number per direction: how far along its current pattern is, 10 more for a head and shoulders, and the
+// neckline that goes with it.
+// The last CLOSED candle of the other timeframe: one candle back with lookahead on, so nothing repaints.
+code(Pat p) => stage(p) + (isHs(p) ? 10 : 0)
+
+scan(int sec) =>
+    float a = ta.atr(14)
+    float k = swingSize(sec)
+    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true)
+    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true)
+    Pat  p1 = pick(s1, c1, l1)
+    Pat  p2 = pick(s2, c2, l2)
+    int   m  = code(p1)
+    int   w  = code(p2)
+    float mn = neckNow(p1)
+    float wn = -neckNow(p2)
+    [m[1], w[1], mn[1], wn[1]]
+
+int chartSec = timeframe.in_seconds()
+useTf(simple string tf) => timeframe.in_seconds(tf) > timeframe.in_seconds() ? tf : timeframe.period
+[a1, z1, an1, zn1] = request.security(syminfo.tickerid, useTf(tf1), scan(timeframe.in_seconds(tf1)), lookahead = barmerge.lookahead_on)
+[a2, z2, an2, zn2] = request.security(syminfo.tickerid, useTf(tf2), scan(timeframe.in_seconds(tf2)), lookahead = barmerge.lookahead_on)
+[a3, z3, an3, zn3] = request.security(syminfo.tickerid, useTf(tf3), scan(timeframe.in_seconds(tf3)), lookahead = barmerge.lookahead_on)
+[a4, z4, an4, zn4] = request.security(syminfo.tickerid, useTf(tf4), scan(timeframe.in_seconds(tf4)), lookahead = barmerge.lookahead_on)
+[a5, z5, an5, zn5] = request.security(syminfo.tickerid, useTf(tf5), scan(timeframe.in_seconds(tf5)), lookahead = barmerge.lookahead_on)
+
+tfName(string tf) =>
+    int sec = timeframe.in_seconds(tf)
+    sec < 3600 ? str.tostring(sec / 60) + "m" : sec < 86400 ? str.tostring(sec / 3600) + "h" : sec < 604800 ? "D" : sec < 2592000 ? "W" : "M"
+
+// The timeframe that stands behind an entry on a faster chart: its pattern has already broken the same way, and none has
+// broken the other way.
+[cM, cW, cMn, cWn] = request.security(syminfo.tickerid, useTf(confTf), scan(timeframe.in_seconds(confTf)), lookahead = barmerge.lookahead_on)
+bool confUse = confOn and timeframe.in_seconds(confTf) > chartSec
+hasBroken(int cd) => cd % 10 >= BROKE and cd % 10 <= HIT1
+bool mBehind = confUse and hasBroken(nz(cM)) and not hasBroken(nz(cW))
+bool wBehind = confUse and hasBroken(nz(cW)) and not hasBroken(nz(cM))
+// kept as it stood on the entry candle
+var bool mEntry = false
+var bool wEntry = false
+if mRet
+    mEntry := mBehind
+if wRet
+    wEntry := wBehind
+
 // ───────────── Drawing ─────────────
 // Everything is deleted and drawn again on the last candle, so only the current shape is ever on the chart.
 var array<line>  lns = array.new<line>()
@@ -513,6 +562,11 @@ draw(Pat p, int s) =>
     [f2, n2] = fibNear(s * p.p2, reach, p, s)
     [fn, nn] = fibNear(s * nNow, reach, p, s)
     [fg, ng] = fibNear(s * goal, reach, p, s)
+
+    // the slower timeframe, as it stood on the entry candle, or as it stands now while the entry is still to come
+    bool   bOn   = p.st >= RETEST ? (isM ? mEntry : wEntry) : (isM ? mBehind : wBehind)
+    string bTxt  = bOn ? "\n" + tfName(confTf) + " broken too" : ""
+    string bTip  = not confUse ? "" : "\n" + tfName(confTf) + (bOn ? ": its pattern has already broken the same way." : ": no pattern broken the same way.")
 
     // the part that is already on the chart
     string ls = real ? line.style_solid : line.style_dashed
@@ -570,7 +624,7 @@ draw(Pat p, int s) =>
         note(xLab, s * nLab, (p.hs ? nm + "  " : "") + "BREAK: close " + past + " " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The neckline. Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended.") + more)
     if p.st <= BROKE
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (nRet + pad), xRet + 2, s * (nRet - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
-        note(xRet, s * (nRet + pad), (p.stops > 0 ? "new retest, then " : "retest, then ") + act, color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : ""))
+        note(xRet, s * (nRet + pad), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
     if p.st == BROKE
         note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + fmt(s * (nNow + failTol * p.atr)) : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
     // how far price may come back after the break before a close cancels the pattern
@@ -597,7 +651,7 @@ draw(Pat p, int s) =>
         float risk = p.stop - p.entry
         float rr   = risk > 0 ? (p.entry - p.t2) / risk : 0
         bool  good = rr >= minRR
-        note(p.br, s * nk(p, p.br), (good ? act : "skip") + " " + fmt(s * p.entry), good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk"))
+        note(p.br, s * nk(p, p.br), (good ? act : "skip") + " " + fmt(s * p.entry) + bTxt, good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk") + bTip)
         seg(p.br, s * p.stop, xLab, s * p.stop, #f23645, line.style_dashed, 1)
         note(xLab, s * p.stop, "stop " + fmt(s * p.stop) + (one and showPull ? "\n" + fTxt : ""), color.new(#f23645, 100), #f23645, side, "Just past the retest" + (one and showPull ? "\n" + fTip : ""))
         [ft, nt] = fibNear(s * p.t1, reach, p, s)
@@ -645,38 +699,7 @@ if barstate.islast
     if ws > NONE and (both or not mWins)
         draw(wNow, -1)
 
-// ───────────── Other timeframes ─────────────
-// One number per direction: how far along its current pattern is, 10 more for a head and shoulders, and the
-// neckline that goes with it.
-// The last CLOSED candle of the other timeframe: one candle back with lookahead on, so nothing repaints.
-code(Pat p) => stage(p) + (isHs(p) ? 10 : 0)
-
-scan(int sec) =>
-    float a = ta.atr(14)
-    float k = swingSize(sec)
-    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true)
-    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true)
-    Pat  p1 = pick(s1, c1, l1)
-    Pat  p2 = pick(s2, c2, l2)
-    int   m  = code(p1)
-    int   w  = code(p2)
-    float mn = neckNow(p1)
-    float wn = -neckNow(p2)
-    [m[1], w[1], mn[1], wn[1]]
-
-int chartSec = timeframe.in_seconds()
-useTf(simple string tf) => timeframe.in_seconds(tf) > timeframe.in_seconds() ? tf : timeframe.period
-[a1, z1, an1, zn1] = request.security(syminfo.tickerid, useTf(tf1), scan(timeframe.in_seconds(tf1)), lookahead = barmerge.lookahead_on)
-[a2, z2, an2, zn2] = request.security(syminfo.tickerid, useTf(tf2), scan(timeframe.in_seconds(tf2)), lookahead = barmerge.lookahead_on)
-[a3, z3, an3, zn3] = request.security(syminfo.tickerid, useTf(tf3), scan(timeframe.in_seconds(tf3)), lookahead = barmerge.lookahead_on)
-[a4, z4, an4, zn4] = request.security(syminfo.tickerid, useTf(tf4), scan(timeframe.in_seconds(tf4)), lookahead = barmerge.lookahead_on)
-[a5, z5, an5, zn5] = request.security(syminfo.tickerid, useTf(tf5), scan(timeframe.in_seconds(tf5)), lookahead = barmerge.lookahead_on)
-
 // ───────────── Table ─────────────
-tfName(string tf) =>
-    int sec = timeframe.in_seconds(tf)
-    sec < 3600 ? str.tostring(sec / 60) + "m" : sec < 86400 ? str.tostring(sec / 3600) + "h" : sec < 604800 ? "D" : sec < 2592000 ? "W" : "M"
-
 stName(int cd, float lv, bool isM) =>
     string at = (isM ? " < " : " > ") + fmt(lv)
     bool   hs = cd >= 10
@@ -733,3 +756,4 @@ alertcondition(mRet and mHL, "H&S retest (sell)", "Head and shoulders retest on 
 alertcondition(wHF, "Inverse H&S forming", "Inverse head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
 alertcondition(wBrk and wHL, "Inverse H&S breakout", "Inverse head and shoulders breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
 alertcondition(wRet and wHL, "Inverse H&S retest (buy)", "Inverse head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
+alertcondition((mRet and mEntry) or (wRet and wEntry), "Retest backed by the slower timeframe", "Retest on {{ticker}} {{interval}} at {{close}}, and the slower timeframe has already broken the same way")
