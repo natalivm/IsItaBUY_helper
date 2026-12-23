@@ -10,6 +10,14 @@ read off a screenshot — nothing in this repo runs them yet.
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
+| `mw_patterns.pine` | M/W: the double top or double bottom forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
+
+`mw_patterns.pine` draws only the current pattern and deletes it once it finishes or fails. Its Fibonacci ladder is
+`fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
+US stocks over 60 days of Yahoo candles: about one breakout per stock per day on 5m and one every two days on 15m, and
+only about 37% (5m) and 35% (15m) of finished two-top shapes went on to break the neckline. A second top on a Fibonacci
+level broke no more often than one off it, so the levels are labels, not a filter. It was run in PineTS, not in the
+TradingView compiler.
 
 ## What a Python port could reproduce
 

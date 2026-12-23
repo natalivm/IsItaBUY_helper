@@ -1,0 +1,589 @@
+//@version=6
+// M & W Patterns — shows the double top (M) or double bottom (W) that is forming NOW, and what has to happen next.
+// Old patterns are not drawn. Works on any timeframe; the swing size is set finer for 5 and 15 minute charts.
+//
+//   1. Building    first top and the low after it are in, price is climbing back. The second top is expected near the first.
+//   2. Two tops    the second top is in too. Now it needs a BREAK: a candle that closes past the neckline. A wick is not enough.
+//   3. Broken      it is a real M. Now wait for the RETEST: price comes back to the neckline and closes on the right side.
+//   4. Retest      the entry. Stop just past the retest, target 1 at the low before it, target 2 at the pattern height.
+//
+// W is the same thing upside down, and is found by the same code run on mirrored prices.
+// Fibonacci zones: the major ladder of swing-levels.pine on this chart, and the same ladder from the daily chart.
+// A top, a neckline or a target that lands on one of those levels has it named on its label.
+//
+// The dotted path ahead is the textbook route, not a forecast: its price levels come from the rules, its timing is only
+// a guess from how long the pattern has taken so far.
+// Steps are decided on closed candles. A second top is only known once price has turned away from it.
+indicator("M & W Patterns", "M/W", overlay = true, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10)
+
+// ───────────── Inputs ─────────────
+const string GRP_S = "Sensitivity"
+const string GRP_P = "Pattern shape"
+const string GRP_T = "Breakout, retest, stop"
+const string GRP_F = "Fibonacci zones"
+const string GRP_M = "Other timeframes"
+const string GRP_V = "Look"
+
+const string S_HIGH = "High"
+const string S_NORM = "Normal"
+const string S_LOW  = "Low"
+
+sens     = input.string(S_NORM, "Sensitivity", options = [S_HIGH, S_NORM, S_LOW], group = GRP_S, tooltip = "High finds more and smaller patterns, Low only the big clear ones. It scales the swing size below.")
+sw5      = input.float(2.0, "Swing size, 5 minutes and faster (ATR)", minval = 0.5, step = 0.25, group = GRP_S, tooltip = "How far price has to turn, in average candle ranges, before a top or a low counts as one. Smaller is more sensitive. On 20 US stocks these defaults gave about one breakout per stock per day on 5 minutes and one every two days on 15.")
+sw15     = input.float(1.5, "Swing size, 10 to 45 minutes (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
+swSlow   = input.float(2.5, "Swing size, 1 hour and slower (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
+
+tolPct   = input.float(35, "Tops may differ by (% of the height)", minval = 1, maxval = 80, group = GRP_P, tooltip = "Covers all three types: equal tops, a lower second top and a higher second top.")
+minDepth = input.float(1.5, "Smallest depth (ATR)", minval = 0.5, step = 0.25, group = GRP_P, tooltip = "From the lower top down to the neckline. Shallow patterns are usually just a pause in the trend.")
+trendMul = input.float(1.0, "Move before the pattern (x height)", minval = 0, step = 0.25, group = GRP_P, tooltip = "An M needs a rise before it, a W a fall. 1 means that move was at least as tall as the pattern itself.")
+minBars  = input.int(5, "Fewest candles between the tops", minval = 2, group = GRP_P)
+maxBars  = input.int(120, "Most candles between the tops", minval = 10, maxval = 500, group = GRP_P)
+
+rtTol    = input.float(0.25, "Retest: how close to the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T, tooltip = "The retest counts when a candle gets this close to the neckline, or touches it, and closes back on the right side.")
+stPad    = input.float(0.25, "Stop: how far past the retest (ATR)", minval = 0, step = 0.05, group = GRP_T)
+failTol  = input.float(0.5, "Cancelled when a candle closes this far back past the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T)
+minRR    = input.float(2.0, "Smallest reward for the risk", minval = 0, step = 0.5, group = GRP_T, tooltip = "Measured to the second target. Below this the entry label says \"skip\".")
+
+fibOn    = input.bool(true, "Use the swing indicator's Fibonacci levels", group = GRP_F)
+fibRev   = input.float(5.0, "Swing: a turn of at least (ATR)", minval = 1, step = 0.5, group = GRP_F, tooltip = "The major swing setting of the Swing Levels indicator. Keep both the same and the levels are the same.")
+fibDay   = input.bool(true, "Daily levels on faster charts", group = GRP_F, tooltip = "The ladder the daily chart draws, as of the last closed day.")
+fibRth   = input.bool(true, "With extended hours, swings from regular hours", group = GRP_F)
+fibTol   = input.float(0.25, "A level counts within (ATR)", minval = 0.05, step = 0.05, group = GRP_F, tooltip = "The levels are named on the chart, they do not filter patterns. On 20 US stocks a second top at one of them broke the neckline no more often than any other.")
+
+showTbl  = input.bool(true, "Table", group = GRP_M)
+tf1      = input.timeframe("5", "Timeframes", group = GRP_M, inline = "tf")
+tf2      = input.timeframe("15", "", group = GRP_M, inline = "tf")
+tf3      = input.timeframe("60", "", group = GRP_M, inline = "tf")
+tf4      = input.timeframe("240", "", group = GRP_M, inline = "tf2")
+tf5      = input.timeframe("D", "", group = GRP_M, inline = "tf2", tooltip = "TradingView cannot look down from a slower chart, so timeframes faster than the chart show a dash. Open the 5 minute chart to see all of them.")
+
+const string V_ONE  = "The one furthest along"
+const string V_BOTH = "Both, if there are two"
+showWhat = input.string(V_ONE, "When an M and a W are both possible, show", options = [V_ONE, V_BOTH], group = GRP_V, tooltip = "Sideways price is often half an M and half a W at once. The table always lists both.")
+showSoon = input.bool(true, "Show it early, before the second top", group = GRP_V, tooltip = "Draws the pattern once price has come at least half way back to the first top. Many of these never finish.")
+showPath = input.bool(true, "Show the path ahead", group = GRP_V)
+mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
+wCol     = input.color(#089981, "W", group = GRP_V, inline = "c")
+
+// ───────────── Pattern engine ─────────────
+// Written for M only. For W it is given mirrored prices (minus the low as the high, and so on), so the
+// numbers inside a W pattern are negative until they are drawn.
+const int NONE   = 0
+const int SOON   = 1
+const int FORM   = 2
+const int BROKE  = 3
+const int RETEST = 4
+const int HIT1   = 5
+const int HIT2   = 6
+const int FAILED = 7
+
+type Pat
+    int   st = 0
+    int   b0
+    int   b1
+    int   bn
+    int   b2
+    float p0
+    float p1
+    float pn
+    float p2
+    float top
+    float ht
+    float atr
+    int   bb
+    int   br
+    float ext
+    float bounce
+    float entry
+    float stop
+    float t1
+    float t2
+    bool  over = false
+
+float sensX = sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
+swingSize(int sec) => sensX * (sec <= 300 ? sw5 : sec < 3600 ? sw15 : swSlow)
+
+// Looks back from a second top (h2 at bar x2) for the tallest valid M. nh is how many older tops to look through.
+// soon = the second top is still being made, so it only has to be at least half way back up.
+findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h2, int x2, bool soon) =>
+    Pat best = na
+    int nl = lp.size()
+    if nh >= 1 and nl >= 2
+        float midHi = na
+        for j = 1 to math.min(4, nh)
+            float h1 = hp.get(nh - j)
+            int   x1 = hb.get(nh - j)
+            // a higher peak between the two tops means they are not the two tops
+            bool clear = na(midHi) or midHi < (soon ? h1 : math.min(h1, h2))
+            midHi := na(midHi) ? h1 : math.max(midHi, h1)
+            if clear and x2 - x1 >= minBars and x2 - x1 <= maxBars
+                float neck = na
+                int   xn   = na
+                float low0 = na
+                float leg0 = na
+                int   x0   = na
+                float hiAfter = na
+                for m = nl - 1 to 0
+                    int xl = lb.get(m)
+                    float pl = lp.get(m)
+                    if xl > x1 and xl < x2 and (na(neck) or pl < neck)
+                        neck := pl
+                        xn := xl
+                    if xl < x1 and na(x0)
+                        // drawn from the swing just before the first top
+                        x0 := xl
+                        leg0 := pl
+                    if xl < x1 and x1 - xl <= maxBars
+                        // the lowest low before the first top, with no higher peak in between
+                        for q = nh - 1 to 0
+                            int xq = hb.get(q)
+                            if xq > xl and xq < x1
+                                hiAfter := na(hiAfter) ? hp.get(q) : math.max(hiAfter, hp.get(q))
+                        if (na(hiAfter) or hiAfter <= h1) and (na(low0) or pl < low0)
+                            low0 := pl
+                if not na(neck) and not na(low0)
+                    float top = math.max(h1, h2)
+                    float ht  = top - neck
+                    bool near = math.abs(h1 - h2) <= ht * tolPct / 100 or (soon and h2 < h1 and h2 - neck >= 0.5 * (h1 - neck))
+                    bool ok = near and (soon ? h1 : math.min(h1, h2)) - neck >= minDepth * sensX * atr and h1 - low0 >= trendMul * ht
+                    if ok and (na(best) or ht > best.ht)
+                        best := Pat.new(soon ? SOON : FORM, x0, x1, xn, x2, leg0, h1, neck, h2, top, ht, atr)
+    best
+
+// Returns the pattern still being built, the one with two tops, the broken one, and what happened on this
+// candle: second top in, breakout, retest.
+trackM(float o, float h, float l, float c, float atr, float k, bool ready) =>
+    var array<float> hp = array.new<float>()
+    var array<int>   hb = array.new<int>()
+    var array<float> lp = array.new<float>()
+    var array<int>   lb = array.new<int>()
+    var int   dir  = 1
+    var float ex   = na
+    var int   exb  = na
+    var Pat   cand = na
+    var Pat   live = na
+    var Pat   soon = na
+    bool evForm = false
+    bool evBrk  = false
+    bool evRet  = false
+    if ready and not na(atr)
+        // swings: a top is a top once price has turned k ATR away from it
+        bool newTop = false
+        if na(ex)
+            ex := h
+            exb := bar_index
+        else if dir == 1
+            if h >= ex
+                ex := h
+                exb := bar_index
+            else if ex - l >= k * atr
+                hp.push(ex)
+                hb.push(exb)
+                newTop := true
+                dir := -1
+                ex := l
+                exb := bar_index
+        else
+            if l <= ex
+                ex := l
+                exb := bar_index
+            else if h - ex >= k * atr
+                lp.push(ex)
+                lb.push(exb)
+                dir := 1
+                ex := h
+                exb := bar_index
+        if hp.size() > 12
+            hp.shift()
+            hb.shift()
+        if lp.size() > 12
+            lp.shift()
+            lb.shift()
+
+        // the pattern that already broke
+        if not na(live) and not live.over
+            if live.st == BROKE and bar_index > live.bb
+                bool away = live.pn - live.ext >= 0.5 * live.atr
+                bool touch = h >= live.pn - rtTol * live.atr
+                float hiNow = math.max(live.bounce, h)
+                if c > live.pn + failTol * live.atr
+                    live.st := FAILED
+                    live.over := true
+                else if l <= live.t2
+                    live.st := HIT2
+                    live.over := true
+                else if away and touch and c < live.pn and c < o and c > live.ext
+                    live.st := RETEST
+                    live.br := bar_index
+                    live.entry := c
+                    live.t1 := live.ext
+                    live.stop := math.max(hiNow, live.pn) + stPad * live.atr
+                    evRet := true
+                else if bar_index - live.bb > maxBars
+                    live.st := FAILED
+                    live.over := true
+                if l < live.ext
+                    live.ext := l
+                    live.bounce := h
+                else
+                    live.bounce := hiNow
+            else if live.st == RETEST or live.st == HIT1
+                // when one candle reaches both the stop and a target, the stop is assumed to come first
+                if h >= live.stop
+                    live.over := true
+                    live.st := FAILED
+                else if l <= live.t2
+                    live.st := HIT2
+                    live.over := true
+                else if bar_index - live.br > maxBars
+                    live.over := true
+                else if l <= live.t1
+                    live.st := HIT1
+
+        // a new pattern, and the wait for its breakout
+        if newTop
+            Pat p = findM(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false)
+            if not na(p)
+                cand := p
+                evForm := true
+        if not na(cand)
+            if c < cand.pn
+                cand.st := BROKE
+                cand.bb := bar_index
+                cand.ext := l
+                cand.bounce := c
+                cand.t2 := cand.pn - cand.ht
+                live := cand
+                cand := na
+                evBrk := true
+            else if c > cand.top or bar_index - cand.b2 > maxBars
+                cand := na
+        // an M that still lacks its second top: price is on the way up from the neckline
+        soon := dir == 1 and c <= ex ? findM(hp, hb, lp, lb, atr, hp.size(), ex, exb, true) : na
+        if not na(soon)
+            if c < soon.pn
+                soon := na
+    [soon, cand, live, evForm, evBrk, evRet]
+
+// ───────────── This chart ─────────────
+float atrNow = ta.atr(14)
+float kNow   = swingSize(timeframe.in_seconds())
+[mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed)
+[wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed)
+
+// The current pattern in one direction: the one furthest along. One that has reached target 1 gives way to a new one.
+pick(Pat soon, Pat cand, Pat live) =>
+    bool alive = not na(live) and not live.over and not (live.st == HIT1 and not na(cand))
+    alive ? live : not na(cand) ? cand : showSoon ? soon : na
+
+stage(Pat p) => na(p) ? NONE : p.st
+
+// Past target 1 most of the move is done, so a break or a retest the other way matters more
+rank(int st) => st == HIT1 ? 2.5 : float(st)
+
+// ───────────── Fibonacci zones ─────────────
+// fibZig of swing-levels.pine: a ladder runs from the last confirmed swing low to the high after it. 0 is the high,
+// 1 the low, and the levels past 1 are where a breakdown is expected to run to.
+var array<float> FIB_R = array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0, 1.236, 1.382, 1.5, 1.618, 1.786, 2.0)
+
+fibZig(float unit, bool on) =>
+    var int   zD   = 0
+    var float zExt = na
+    var float zLo  = na
+    var float zHi  = na
+    if on and not na(unit)
+        float zR = fibRev * unit
+        if zD == 0
+            zD   := 1
+            zExt := high
+        else if zD == 1
+            if high > zExt
+                zExt := high
+            else if zExt - low >= zR
+                zHi  := zExt
+                zD   := -1
+                zExt := low
+        else
+            if low < zExt
+                zExt := low
+            else if high - zExt >= zR
+                zLo  := zExt
+                zD   := 1
+                zExt := high
+    [zLo, zD == 1 ? zExt : zHi]
+
+// On a chart with extended hours the swings and their ATR come from the regular session, as in the swing indicator
+bool  rthOnly = fibRth and timeframe.isintraday and syminfo.session == session.extended
+bool  fibBar  = not rthOnly or session.ismarket
+var float rthA  = na
+var float rthS  = 0.0
+var int   rthN  = 0
+var float rthC1 = na
+if rthOnly and session.ismarket
+    float tr1 = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))
+    rthN += 1
+    if rthN <= 14
+        rthS += tr1
+        rthA := rthN == 14 ? rthS / 14 : na
+    else
+        rthA := (rthA * 13 + tr1) / 14
+    rthC1 := close
+[fLo, fHi] = fibZig(rthOnly ? rthA : atrNow, fibBar and barstate.isconfirmed)
+
+fibDaily() =>
+    float a = ta.atr(14)
+    [lo, hi] = fibZig(a, true)
+    [lo[1], hi[1]]
+[dLo, dHi] = request.security(syminfo.tickerid, "1D", fibDaily(), lookahead = barmerge.lookahead_on)
+
+// The level nearest to a price within reach of it, as [price, name], both ladders searched, the daily one first.
+// The pattern's own tops and neckline can be the ends of a ladder. That is the pattern matching itself, so it is skipped.
+fibNear(float price, float reach, Pat p, int s) =>
+    float best = na
+    string nm  = ""
+    if fibOn and not na(price)
+        for k = 0 to 1
+            bool  day = k == 0
+            float lo  = day ? dLo : fLo
+            float hi  = day ? dHi : fHi
+            bool  use = day ? fibDay and timeframe.isintraday : true
+            if use and not na(lo) and not na(hi) and hi > lo
+                float got = na
+                float gr  = na
+                for r in FIB_R
+                    float v = hi - r * (hi - lo)
+                    float eps = 0.02 * p.atr
+                    bool own = (r == 0 or r == 1) and (math.abs(v - s * p.p1) <= eps or math.abs(v - s * p.p2) <= eps or math.abs(v - s * p.pn) <= eps)
+                    if not own and v > 0 and math.abs(v - price) <= reach and (na(got) or math.abs(v - price) < math.abs(got - price))
+                        got := v
+                        gr  := r
+                if not na(got)
+                    best := na(best) ? got : best
+                    nm   := nm + (nm == "" ? (gr == 0 or gr == 1 ? "" : "fib ") : " + ") + (day ? "daily " : "") + (gr == 0 ? "swing high" : gr == 1 ? "swing low" : str.tostring(gr, "#.###"))
+    [best, nm]
+
+// ───────────── Drawing ─────────────
+// Everything is deleted and drawn again on the last candle, so only the current shape is ever on the chart.
+var array<line>  lns = array.new<line>()
+var array<label> lbs = array.new<label>()
+var array<box>   bxs = array.new<box>()
+
+fmt(float p) => str.tostring(p, format.mintick)
+
+seg(int x1, float y1, int x2, float y2, color col, string style, int w) =>
+    lns.push(line.new(x1, y1, x2, y2, color = col, style = style, width = w))
+
+note(int x, float y, string txt, color bg, color fg, string style, string tip) =>
+    lbs.push(label.new(x, y, txt, color = bg, textcolor = fg, style = style, size = size.small, tooltip = tip))
+
+// s is 1 for M and -1 for W: it turns the mirrored prices of a W back into real ones
+draw(Pat p, int s) =>
+    bool   isM  = s == 1
+    color  col  = isM ? mCol : wCol
+    color  soft = color.new(col, 35)
+    string nm   = isM ? "M" : "W"
+    string top  = isM ? "top" : "bottom"
+    string past = isM ? "below" : "above"
+    string over = isM ? "above" : "below"
+    string act  = isM ? "sell" : "buy"
+    string away = isM ? label.style_label_down : label.style_label_up
+    string back = isM ? label.style_label_up : label.style_label_down
+    string side = label.style_label_left
+    int    now  = bar_index
+    float  px   = s * close
+    int    leg  = math.max(4, math.min(30, math.round((p.b2 - p.b1) / 2)))
+    float  goal = p.pn - p.ht
+    float  half = p.pn - 0.5 * p.ht
+    bool   real = p.st >= BROKE
+
+    float reach = fibTol * p.atr
+    [f1, n1] = fibNear(s * p.p1, reach, p, s)
+    [f2, n2] = fibNear(s * p.p2, reach, p, s)
+    [fn, nn] = fibNear(s * p.pn, reach, p, s)
+    [fg, ng] = fibNear(s * goal, reach, p, s)
+
+    // the part that is already on the chart
+    string ls = real ? line.style_solid : line.style_dashed
+    seg(p.b0, s * p.p0, p.b1, s * p.p1, soft, ls, 2)
+    seg(p.b1, s * p.p1, p.bn, s * p.pn, col, ls, 2)
+    seg(p.bn, s * p.pn, p.b2, s * p.p2, col, ls, 2)
+    note(p.b1, s * p.p1, "1", col, color.white, away, "First " + top + " " + fmt(s * p.p1) + (n1 == "" ? "" : "\nAt " + n1 + "  " + fmt(f1)))
+    if p.st != SOON
+        note(p.b2, s * p.p2, "2" + (n2 == "" ? "" : "  " + n2), col, color.white, away, "Second " + top + " " + fmt(s * p.p2) + (n2 == "" ? "" : "\nAt " + n2 + "  " + fmt(f2)))
+    if real
+        seg(p.b2, s * p.p2, p.bb, s * p.pn, col, ls, 2)
+
+    // the path ahead: x and y of each point still to come, in order
+    array<int>   xs = array.from(now)
+    array<float> ys = array.from(px)
+    int xTop = now
+    int xBrk = now
+    int xRet = now
+    if p.st == SOON
+        xTop := now + leg
+        xs.push(xTop)
+        ys.push(math.max(p.p1, p.p2))
+    if p.st <= FORM
+        xBrk := xTop + leg
+        xs.push(xBrk)
+        ys.push(p.pn)
+        xs.push(xBrk + math.round(leg / 2))
+        ys.push(half)
+    if p.st <= BROKE
+        xRet := (p.st == BROKE ? now : xBrk + math.round(leg / 2)) + math.max(2, math.round(leg / 2))
+        xs.push(xRet)
+        ys.push(p.pn)
+    int xEnd = xRet + leg
+    xs.push(xEnd)
+    ys.push(goal)
+    if showPath
+        for i = 1 to xs.size() - 1
+            seg(xs.get(i - 1), s * ys.get(i - 1), xs.get(i), s * ys.get(i), color.new(col, 20), line.style_dotted, 2)
+
+    // neckline: the level everything depends on
+    int xLab = xEnd + 2
+    seg(p.bn, s * p.pn, xLab, s * p.pn, col, real ? line.style_solid : line.style_dashed, 1)
+    float pad = rtTol * p.atr
+    if p.st == SOON
+        // the second top is looked for at the first one, stretched to a Fibonacci level if there is one close by
+        float yTop = math.max(p.p1, p.p2)
+        [fz, nz1] = fibNear(s * yTop, 0.2 * p.ht, p, s)
+        bool  inz = nz1 != "" and s * fz <= p.p1 + p.ht * tolPct / 100
+        float yf  = inz ? s * fz : yTop
+        float yHi = math.max(yTop, yf) + 0.05 * p.ht
+        float yLo = math.min(yTop, yf) - 0.05 * p.ht
+        bxs.push(box.new(now, s * yHi, xTop + 2, s * yLo, border_color = color.new(col, 100), bgcolor = color.new(col, 82)))
+        note(xTop, s * yHi, "2nd " + top + " here? " + fmt(s * yTop) + (not inz ? "" : "\n" + nz1 + "  " + fmt(fz)), color.new(col, 75), chart.fg_color, away, "Price should stall around here and turn. Without that there is no " + nm + ".")
+    if p.st <= FORM
+        note(xLab, s * p.pn, "BREAK: close " + past + " " + fmt(s * p.pn) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The neckline. Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended."))
+    if p.st <= BROKE
+        bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (p.pn + pad), xRet + 2, s * (p.pn - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
+        note(xRet, s * (p.pn + pad), "retest, then " + act, color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry.")
+    if p.st == BROKE
+        note(xLab, s * p.pn, "Broken. Wait for " + fmt(s * p.pn) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (p.pn + failTol * p.atr)) + " cancels the pattern.")
+    if p.st >= RETEST
+        float risk = p.stop - p.entry
+        float rr   = risk > 0 ? (p.entry - p.t2) / risk : 0
+        bool  good = rr >= minRR
+        note(p.br, s * p.pn, (good ? act : "skip") + " " + fmt(s * p.entry), good ? color.blue : color.gray, color.white, away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk"))
+        seg(p.br, s * p.stop, xLab, s * p.stop, #f23645, line.style_dashed, 1)
+        note(xLab, s * p.stop, "stop " + fmt(s * p.stop), color.new(#f23645, 100), #f23645, side, "Just past the retest")
+        [ft, nt] = fibNear(s * p.t1, reach, p, s)
+        seg(p.br, s * p.t1, xLab, s * p.t1, #089981, line.style_dashed, 1)
+        note(xLab, s * p.t1, "target 1  " + fmt(s * p.t1) + (p.st == HIT1 ? " reached" : "") + (nt == "" ? "" : "\n" + nt), color.new(#089981, 100), #089981, side, "Where price turned before the retest")
+    else if p.st != BROKE
+        // closing past this level kills the pattern
+        float dead = p.st == FORM ? p.top : p.p1 + p.ht * tolPct / 100
+        seg(p.st == SOON ? xBrk : now, s * dead, xLab, s * dead, color.gray, line.style_dotted, 1)
+        note(xLab, s * dead, "no " + nm + " " + over + " " + fmt(s * dead), color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern")
+    seg(xEnd - math.round(leg / 2), s * goal, xLab, s * goal, #089981, line.style_dashed, 1)
+    note(xLab, s * goal, (p.st >= RETEST ? "target 2  " : "target  ") + fmt(s * goal) + (ng == "" ? "" : "\n" + ng), color.new(#089981, 100), #089981, side, "The height of the pattern, " + fmt(p.ht) + ", measured from the neckline")
+
+    // Fibonacci levels between the neckline and the target: the first two are where the move may pause
+    float from = p.pn - 0.2 * p.ht
+    int shown = 0
+    for i = 0 to 6
+        float a = from - i * 0.1 * p.ht
+        [fw, nw] = fibNear(s * a, 0.05 * p.ht, p, s)
+        bool free = p.st < RETEST or math.abs(s * fw - p.t1) > 0.15 * p.ht
+        if nw != "" and shown < 2 and free and s * fw > goal + 0.15 * p.ht
+            shown += 1
+            seg(xRet, fw, xLab, fw, color.new(color.blue, 40), line.style_dotted, 1)
+            note(xLab, fw, nw + "  " + fmt(fw), color.new(color.blue, 100), color.blue, side, "A Fibonacci level on the way to the target. The move may pause or turn here.")
+    true
+
+Pat mNow = pick(mSoon, mCand, mLive)
+Pat wNow = pick(wSoon, wCand, wLive)
+
+if barstate.islast
+    for x in lns
+        x.delete()
+    for x in lbs
+        x.delete()
+    for x in bxs
+        x.delete()
+    lns.clear()
+    lbs.clear()
+    bxs.clear()
+    int ms = stage(mNow)
+    int ws = stage(wNow)
+    bool both = showWhat == V_BOTH
+    // level: the one whose neckline is closer to price
+    bool mWins = rank(ms) > rank(ws) or (ms == ws and ms > NONE and math.abs(close - mNow.pn) <= math.abs(close + wNow.pn))
+    if ms > NONE and (both or mWins)
+        draw(mNow, 1)
+    if ws > NONE and (both or not mWins)
+        draw(wNow, -1)
+
+// ───────────── Other timeframes ─────────────
+// One number per direction: how far along its current pattern is, and the neckline that goes with it.
+// The last CLOSED candle of the other timeframe: one candle back with lookahead on, so nothing repaints.
+scan(int sec) =>
+    float a = ta.atr(14)
+    float k = swingSize(sec)
+    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true)
+    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true)
+    Pat  p1 = pick(s1, c1, l1)
+    Pat  p2 = pick(s2, c2, l2)
+    int   m  = stage(p1)
+    int   w  = stage(p2)
+    float mn = m > NONE ? p1.pn : na
+    float wn = w > NONE ? -p2.pn : na
+    [m[1], w[1], mn[1], wn[1]]
+
+int chartSec = timeframe.in_seconds()
+useTf(simple string tf) => timeframe.in_seconds(tf) > timeframe.in_seconds() ? tf : timeframe.period
+[a1, z1, an1, zn1] = request.security(syminfo.tickerid, useTf(tf1), scan(timeframe.in_seconds(tf1)), lookahead = barmerge.lookahead_on)
+[a2, z2, an2, zn2] = request.security(syminfo.tickerid, useTf(tf2), scan(timeframe.in_seconds(tf2)), lookahead = barmerge.lookahead_on)
+[a3, z3, an3, zn3] = request.security(syminfo.tickerid, useTf(tf3), scan(timeframe.in_seconds(tf3)), lookahead = barmerge.lookahead_on)
+[a4, z4, an4, zn4] = request.security(syminfo.tickerid, useTf(tf4), scan(timeframe.in_seconds(tf4)), lookahead = barmerge.lookahead_on)
+[a5, z5, an5, zn5] = request.security(syminfo.tickerid, useTf(tf5), scan(timeframe.in_seconds(tf5)), lookahead = barmerge.lookahead_on)
+
+// ───────────── Table ─────────────
+tfName(string tf) =>
+    int sec = timeframe.in_seconds(tf)
+    sec < 3600 ? str.tostring(sec / 60) + "m" : sec < 86400 ? str.tostring(sec / 3600) + "h" : sec < 604800 ? "D" : sec < 2592000 ? "W" : "M"
+
+stName(int st, float lv, bool isM) =>
+    string side = isM ? " < " : " > "
+    switch st
+        SOON   => (isM ? "1 top, break" : "1 bottom, break") + side + fmt(lv)
+        FORM   => (isM ? "2 tops, break" : "2 bottoms, break") + side + fmt(lv)
+        BROKE  => "broken, retest " + fmt(lv)
+        RETEST => "retest done " + fmt(lv)
+        HIT1   => "target 1 reached"
+        => "–"
+
+cellOf(table t, int c, int r, int st, float lv, bool isM) =>
+    color col = isM ? mCol : wCol
+    color bg  = color.new(chart.bg_color, 10)
+    t.cell(c, r, stName(st, lv, isM), text_color = st >= BROKE ? color.white : st == FORM ? col : color.gray, bgcolor = st >= BROKE ? col : bg, text_size = size.small, text_halign = text.align_left)
+
+row(table t, int r, string tf, int m, int w, float mn, float wn) =>
+    int  sec  = timeframe.in_seconds(tf)
+    bool here = sec == chartSec
+    bool can  = sec >= chartSec
+    t.cell(0, r, tfName(tf), text_color = here ? chart.fg_color : color.gray, bgcolor = color.new(chart.bg_color, 10), text_size = size.small, text_halign = text.align_left)
+    cellOf(t, 1, r, here ? stage(mNow) : can ? nz(m) : NONE, here and not na(mNow) ? mNow.pn : mn, true)
+    cellOf(t, 2, r, here ? stage(wNow) : can ? nz(w) : NONE, here and not na(wNow) ? -wNow.pn : wn, false)
+
+if barstate.islast and showTbl
+    var table t = table.new(position.top_right, 3, 6, border_width = 1)
+    color bg = color.new(chart.bg_color, 10)
+    t.cell(0, 0, "", bgcolor = bg)
+    t.cell(1, 0, "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
+    t.cell(2, 0, "W  (buy)", text_color = wCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
+    row(t, 1, tf1, a1, z1, an1, zn1)
+    row(t, 2, tf2, a2, z2, an2, zn2)
+    row(t, 3, tf3, a3, z3, an3, zn3)
+    row(t, 4, tf4, a4, z4, an4, zn4)
+    row(t, 5, tf5, a5, z5, an5, zn5)
+
+// ───────────── Alerts ─────────────
+alertcondition(mForm and not mBrk, "M forming", "M forming on {{ticker}} {{interval}}: two tops, waiting for the break")
+alertcondition(mBrk, "M breakout", "M breakout on {{ticker}} {{interval}}: closed below the neckline at {{close}}")
+alertcondition(mRet, "M retest (sell)", "M retest on {{ticker}} {{interval}} at {{close}}")
+alertcondition(wForm and not wBrk, "W forming", "W forming on {{ticker}} {{interval}}: two bottoms, waiting for the break")
+alertcondition(wBrk, "W breakout", "W breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
+alertcondition(wRet, "W retest (buy)", "W retest on {{ticker}} {{interval}} at {{close}}")
+alertcondition(mBrk or wBrk or mRet or wRet, "Any M or W breakout or retest", "M/W signal on {{ticker}} {{interval}} at {{close}}")
