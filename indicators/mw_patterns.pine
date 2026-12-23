@@ -17,6 +17,9 @@
 //   price breaks the neckline straight away                          → M
 //   price bounces there, makes a third, lower top, and then breaks   → head and shoulders
 // Its neckline runs through the two lows, so it can slope. The steps after that are the same. Inverse for W.
+// Cup with handle: a round bottom between two rims at about the same price, then a small dip in the upper half, the handle.
+// The entry is the BREAK itself, a close above the right rim, not a retest. The stop goes past the handle. Target 2 is the
+// depth of the cup, target 1 is 61% of it. Upside down it breaks down. It is found on its own and changes no M or W.
 // Fibonacci zones: the major ladder of swing-levels.pine on this chart, and the same ladder from the daily chart.
 // A top, a neckline or a target that lands on one of those levels has it named on its label.
 //
@@ -24,11 +27,12 @@
 // the distance to the target in average daily ranges, and how long that took in past patterns that did get there: half of
 // them arrived inside the dates shown, a quarter earlier and a quarter later. Most patterns never reach the target.
 // Steps are decided on closed candles. A second top is only known once price has turned away from it.
-indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 1500, max_lines_count = 60, max_labels_count = 40, max_boxes_count = 10, behind_chart = false)
+indicator("M & W Patterns", "M/W", overlay = true, max_bars_back = 1500, max_lines_count = 100, max_labels_count = 40, max_boxes_count = 10, behind_chart = false)
 
 // ───────────── Inputs ─────────────
 const string GRP_S = "Sensitivity"
 const string GRP_P = "Pattern shape"
+const string GRP_C = "Cup with handle"
 const string GRP_T = "Breakout, retest, stop"
 const string GRP_F = "Fibonacci zones"
 const string GRP_M = "Other timeframes"
@@ -51,6 +55,16 @@ maxBars  = input.int(120, "Most candles between the tops", minval = 10, maxval =
 
 hsOn     = input.bool(true, "Tell head and shoulders apart", group = GRP_P, tooltip = "Three tops with the middle one highest are drawn as a head and shoulders instead of an M, and the inverse instead of a W.")
 hsHead   = input.float(20, "Head stands out by at least (% of the height)", minval = 1, maxval = 80, group = GRP_P, tooltip = "How far the head has to rise above the higher shoulder. Less than that is closer to a flat triple top. The shoulders may differ by as much as the tops of an M, and the neckline may rise or fall by that much from one shoulder to the other.")
+
+cupOn    = input.bool(true, "Find cup with handle", group = GRP_C, tooltip = "On this chart's timeframe. The table shows it in the row of the chart, not for the other timeframes.")
+cupMin   = input.int(35, "Fewest candles from rim to rim", minval = 10, group = GRP_C, tooltip = "35 daily candles are the 7 weeks of the classic definition, and the 325 below its 65 weeks.")
+cupMax   = input.int(325, "Most candles from rim to rim", minval = 30, maxval = 600, group = GRP_C)
+cupRim   = input.float(25, "Rims may differ by (% of the depth)", minval = 1, maxval = 60, group = GRP_C)
+cupRound = input.float(55, "How round (%)", minval = 40, maxval = 75, group = GRP_C, tooltip = "How deep the closes are on average, as a share of the full depth. A sharp V gives 50 or less, a smooth bowl about 65.")
+cupFit   = input.float(60, "How smooth (%)", minval = 0, maxval = 95, step = 5, group = GRP_C, tooltip = "How closely the closes follow a bowl. Higher finds fewer and cleaner cups.")
+cupLead  = input.float(1.0, "Move before it (x depth)", minval = 0, step = 0.25, group = GRP_C, tooltip = "A cup needs a rise before it. At 1 that rise was at least as tall as the cup is deep. Strict definitions ask for 2 to 3, which leaves very few cups.")
+cupHand  = input.float(50, "Handle: at most this deep (% of the cup)", minval = 10, maxval = 60, group = GRP_C, tooltip = "The handle has to stay in the upper half. Up to a third is the classic shape.")
+cupHLen  = input.int(5, "Handle: fewest candles", minval = 1, group = GRP_C, tooltip = "From the right rim to the breakout. 5 daily candles are the classic one week.")
 
 rtTol    = input.float(0.25, "Retest: how close to the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T, tooltip = "The retest counts when a candle gets this close to the neckline, or touches it, and closes back on the right side.")
 anyCol   = input.bool(false, "Retest: any candle color counts", group = GRP_T, tooltip = "Off: a W needs a green retest candle, an M a red one. On: the color doesn't matter, only the close on the right side of the neckline. On past data this gave about 60% more entries, with the same average result and a lower share of winners.")
@@ -137,6 +151,9 @@ type Pat
     int   bm
     float pm
     float sl = 0.0
+    // cup with handle only: b0 is the left rim, b1 the bottom of the cup, bn the right rim, b2 the end of the handle,
+    // and top the level the handle may not pass
+    bool  cup = false
 
 float sensX = sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
 // Below 5 minutes the same shape is made of more and smaller candles. Distances grow with the square root of time, so
@@ -148,6 +165,7 @@ swingSize(int sec) => sensX * (sec <= 300 ? sw5 : sec < 3600 ? sw15 : swSlow)
 nk(Pat p, int b) => p.pn + p.sl * (b - p.bn)
 
 isHs(Pat p) => na(p) ? false : p.hs
+isCup(Pat p) => na(p) ? false : p.cup
 
 // What came before the first top: the swing low just before it, and the lowest low with no higher peak in between
 leadIn(array<float> hp, array<int> hb, array<float> lp, array<int> lb, int nh, int x1, float h1, int mx) =>
@@ -391,6 +409,209 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready, float
                 soon := na
     [soon, cand, live, evForm, evBrk, evRet]
 
+// The highest swing high between two bars
+topBetween(array<float> hp, array<int> hb, int xa, int xb) =>
+    float p = na
+    int   x = na
+    for m = hp.size() - 1 to 0
+        if hb.get(m) > xa and hb.get(m) < xb and (na(p) or hp.get(m) > p)
+            p := hp.get(m)
+            x := hb.get(m)
+    [x, p]
+
+// How closely the closes from bar xl to bar xr follow a smooth bowl, 0 to 100: the share of their movement it explains
+bowl(array<float> cl, int xl, int xr) =>
+    int   last = cl.size() - 1
+    int   len  = xr - xl
+    float sx  = 0.0
+    float sy  = 0.0
+    float sxx = 0.0
+    float syy = 0.0
+    float sxy = 0.0
+    float r2  = 0.0
+    if last - (bar_index - xl) >= 0
+        float y0 = cl.get(last - (bar_index - xl))
+        for q = 0 to len
+            float u = 2.0 * q / len - 1
+            float t = 1 - u * u
+            float y = cl.get(last - (bar_index - xl) + q) - y0
+            sx  += t
+            sy  += y
+            sxx += t * t
+            syy += y * y
+            sxy += t * y
+        float m  = len + 1
+        float cv = m * sxy - sx * sy
+        float dv = (m * sxx - sx * sx) * (m * syy - sy * sy)
+        r2 := cv > 0 and dv > 0 ? 100 * cv * cv / dv : 0
+    r2
+
+// Cup with handle, written upside down like the rest: here the rims are lows and the bottom of the cup is a high.
+// rr, xr, cr: price, bar and running sum of closes at the right rim. n: how many older lows to search for the left rim.
+findCup(array<float> hp, array<int> hb, array<float> lp, array<int> lb, array<float> lc, array<float> cl, float atr, int n, float rr, int xr, float cr, float h2, int x2, int st, float mul) =>
+    Pat best = na
+    float mid = na
+    int i = n - 1
+    bool go = true
+    while go and i >= 0
+        float rl = lp.get(i)
+        int   xl = lb.get(i)
+        int   len = xr - xl
+        if len > cupMax * mul
+            go := false
+        else
+            // nothing between the rims may stick out past either of them
+            if len >= cupMin * mul and (na(mid) or mid > math.max(rl, rr))
+                [xb, pb] = topBetween(hp, hb, xl, xr)
+                if not na(pb)
+                    float rim = (rl + rr) / 2
+                    float ht  = pb - rr
+                    float at  = (xb - xl) / float(len)
+                    float rnd = 100 * ((cr - lc.get(i)) / len - rim) / (pb - rim)
+                    bool shape = ht > 0 and math.abs(rl - rr) <= ht * cupRim / 100 and at >= 0.2 and at <= 0.8 and rnd >= cupRound
+                    float lim = rr + ht * cupHand / 100
+                    bool hand = na(h2) or (h2 <= lim and x2 - xr <= 0.5 * len)
+                    if shape and hand and ht >= minDepth * sensX * atr and (na(best) or ht > best.ht)
+                        // the move that came before the cup
+                        float hi0 = na
+                        float lo1 = na
+                        for m = hp.size() - 1 to 0
+                            int xq = hb.get(m)
+                            if xq < xl and xl - xq <= cupMax * mul
+                                for q = lp.size() - 1 to 0
+                                    if lb.get(q) > xq and lb.get(q) < xl
+                                        lo1 := na(lo1) ? lp.get(q) : math.min(lo1, lp.get(q))
+                                if na(lo1) or lo1 >= rl
+                                    hi0 := na(hi0) ? hp.get(m) : math.max(hi0, hp.get(m))
+                        if not na(hi0) and hi0 - rl >= cupLead * ht and bowl(cl, xl, xr) >= cupFit
+                            float ph2 = na(h2) ? rr + 0.3 * ht : h2
+                            best := Pat.new(st, xl, xb, xr, na(h2) ? xr : x2, rl, pb, rr, ph2, lim, ht, atr)
+                            best.cup := true
+            mid := na(mid) ? rl : math.min(mid, rl)
+            i -= 1
+    best
+
+// The same steps as trackM, for a cup with handle only. It runs beside trackM and changes nothing there.
+trackCup(float h, float l, float c, float atr, float k, bool ready, float mul) =>
+    int mx = math.round(maxBars * mul)
+    var array<float> hp = array.new<float>()
+    var array<int>   hb = array.new<int>()
+    var array<float> lp = array.new<float>()
+    var array<int>   lb = array.new<int>()
+    var array<float> lc = array.new<float>()
+    var float sum  = 0.0
+    // the last closes, newest last
+    var array<float> cl = array.new<float>()
+    var int   dir  = 1
+    var float ex   = na
+    var int   exb  = na
+    var float exc  = na
+    var Pat   cand = na
+    var Pat   live = na
+    var Pat   soon = na
+    bool evForm = false
+    bool evBrk  = false
+    if cupOn and ready and not na(atr)
+        sum += c
+        cl.push(c)
+        if cl.size() > 2500
+            cl.shift()
+        bool newTop = false
+        if na(ex)
+            ex := h
+            exb := bar_index
+        else if dir == 1
+            if h >= ex
+                ex := h
+                exb := bar_index
+            else if ex - l >= k * atr
+                hp.push(ex)
+                hb.push(exb)
+                newTop := true
+                dir := -1
+                ex := l
+                exb := bar_index
+                exc := sum
+        else
+            if l <= ex
+                ex := l
+                exb := bar_index
+                exc := sum
+            else if h - ex >= k * atr
+                lp.push(ex)
+                lb.push(exb)
+                lc.push(exc)
+                dir := 1
+                ex := h
+                exb := bar_index
+        if hp.size() > 30
+            hp.shift()
+            hb.shift()
+        if lp.size() > 30
+            lp.shift()
+            lb.shift()
+            lc.shift()
+        // after the breakout. When one candle reaches both the stop and a target, the stop is assumed to come first
+        if not na(live) and not live.over
+            if h >= live.stop
+                live.st := FAILED
+                live.why := 2
+            else if l <= live.t2
+                live.st := HIT2
+                live.why := 1
+            else if bar_index - live.br > math.max(mx, live.bn - live.b0)
+                live.why := 3
+            else if l <= live.t1
+                live.st := HIT1
+            if live.why > 0
+                live.over := true
+                live.fin := bar_index
+        int n = lp.size()
+        // the right rim is one of the last three lows, with nothing past it since. The handle is everything after it
+        Pat found = na
+        if n >= 2 and (newTop or dir == 1)
+            float h2 = newTop ? hp.last() : ex
+            int   x2 = newTop ? hb.last() : exb
+            float past = na
+            for j = 1 to math.min(3, n - 1)
+                float rr = lp.get(n - j)
+                int   xr = lb.get(n - j)
+                if j > 1
+                    // tops between this rim and the later one belong to the handle
+                    [xq, pq] = topBetween(hp, hb, xr, lb.get(n - j + 1))
+                    if not na(pq) and pq > h2
+                        h2 := pq
+                        x2 := xq
+                if na(past) or past >= rr
+                    Pat p = findCup(hp, hb, lp, lb, lc, cl, atr, n - j, rr, xr, lc.get(n - j), h2, x2, newTop ? FORM : SOON, mul)
+                    if not na(p) and (na(found) or p.ht > found.ht)
+                        found := p
+                past := na(past) ? rr : math.min(past, rr)
+        if newTop and not na(found)
+            cand := found
+            evForm := true
+        if not na(cand)
+            if c < cand.pn and bar_index - cand.bn >= cupHLen * mul
+                // the breakout is the entry
+                cand.st := RETEST
+                cand.bb := bar_index
+                cand.br := bar_index
+                cand.entry := c
+                cand.stop := cand.p2 + stPad * cand.atr
+                cand.t1 := cand.pn - 0.61 * cand.ht
+                cand.t2 := cand.pn - cand.ht
+                live := cand
+                cand := na
+                evBrk := true
+            else if c < cand.pn or c > cand.top or bar_index - cand.bn > 0.5 * (cand.bn - cand.b0) + mx / 4
+                cand := na
+        // the handle is still being made, or the cup is back at its rim and the handle is still to come
+        soon := newTop ? na : dir == 1 ? found : n >= 1 ? findCup(hp, hb, lp, lb, lc, cl, atr, n, ex, exb, exc, na, na, SOON, mul) : na
+        if not na(soon)
+            if c < soon.pn or c > soon.top
+                soon := na
+    [soon, cand, live, evForm, evBrk]
+
 // ───────────── This chart ─────────────
 float mulNow = faster(timeframe.in_seconds())
 float atrRaw = ta.atr(14)
@@ -398,6 +619,10 @@ float atrNow = atrRaw * math.sqrt(mulNow)
 float kNow   = swingSize(timeframe.in_seconds())
 [mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed, mulNow)
 [wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed, mulNow)
+// d: a cup with handle upside down, which breaks down. u: the usual one, which breaks up. A handle is small, so the swings
+// are taken a fifth finer.
+[dSoon, dCand, dLive, dForm, dBrk] = trackCup(high, low, close, atrNow, 0.8 * kNow, barstate.isconfirmed, mulNow)
+[uSoon, uCand, uLive, uForm, uBrk] = trackCup(-low, -high, -close, atrNow, 0.8 * kNow, barstate.isconfirmed, mulNow)
 
 // The current pattern in one direction: the one furthest along. One that has reached target 1 gives way to a new one.
 pick(Pat soon, Pat cand, Pat live) =>
@@ -499,7 +724,7 @@ fibNear(float price, float reach, Pat p, int s) =>
 // One number per direction: how far along its current pattern is, 10 more for a head and shoulders, and the
 // neckline that goes with it.
 // The last CLOSED candle of the other timeframe: one candle back with lookahead on, so nothing repaints.
-code(Pat p) => stage(p) + (isHs(p) ? 10 : 0)
+code(Pat p) => stage(p) + (isHs(p) ? 10 : isCup(p) ? 20 : 0)
 
 scan(int sec) =>
     float a = ta.atr(14)
@@ -579,14 +804,14 @@ dayAhead(int n) =>
     t
 
 // Candles to the target for each stage: early, middle and late quartile
-timing(int st, float dist) =>
+timing(int st, float dist, bool cup) =>
     float perSec = (allDay ? 86400.0 : 23400.0) / timeframe.in_seconds()
     float perD   = timeframe.isintraday ? perSec : 1.0
     bool  ok     = showWhen and timeframe.in_seconds() <= 86400 and dayAtr > 0 and dist > 0
     float base   = ok ? dist / dayAtr / math.sqrt(perD) : na
-    float lo = base * (st == SOON ? 1.4 : st == FORM ? 1.5 : st == BROKE ? 1.4 : 1.5)
-    float md = base * (st == SOON ? 2.5 : st == FORM ? 3.0 : st == BROKE ? 2.8 : 2.5)
-    float hi = base * (st == SOON ? 3.9 : st == FORM ? 5.1 : st == BROKE ? 5.5 : 4.9)
+    float lo = base * (cup ? 2.3 : st == SOON ? 1.4 : st == FORM ? 1.5 : st == BROKE ? 1.4 : 1.5)
+    float md = base * (cup ? 4.8 : st == SOON ? 2.5 : st == FORM ? 3.0 : st == BROKE ? 2.8 : 2.5)
+    float hi = base * (cup ? 9.0 : st == SOON ? 3.9 : st == FORM ? 5.1 : st == BROKE ? 5.5 : 4.9)
     [lo, md, hi]
 
 // Trading days ahead as a number of candles on this chart
@@ -664,12 +889,29 @@ spread(float range_) =>
             l.set_y(ys.get(i))
     true
 
+// A cup drawn as a bowl from rim to rim, then its handle is drawn by the caller
+bowlLine(Pat p, int s, color col, string ls) =>
+    int N = 7
+    for side = 0 to 1
+        int   xr = side == 0 ? p.b0 : p.bn
+        float yr = side == 0 ? p.p0 : p.pn
+        int   xp = xr
+        float yp = yr
+        for i = 1 to N
+            float t = i / float(N)
+            int   x = math.round(xr + (p.b1 - xr) * t)
+            float y = p.p1 + (yr - p.p1) * (1 - t) * (1 - t)
+            seg(xp, s * yp, x, s * y, col, ls, 2)
+            xp := x
+            yp := y
+    true
+
 // s is 1 for M and -1 for W: it turns the mirrored prices of a W back into real ones
 draw(Pat p, int s) =>
     bool   isM  = s == 1
     color  col  = isM ? mCol : wCol
     color  soft = color.new(col, 35)
-    string nm   = p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
+    string nm   = p.cup ? (isM ? "inv. cup" : "cup") : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
     string top  = isM ? "top" : "bottom"
     string past = isM ? "below" : "above"
     string over = isM ? "above" : "below"
@@ -681,16 +923,17 @@ draw(Pat p, int s) =>
     float  px   = s * close
     bool   real = p.st >= BROKE
     // how long it usually takes from here
-    float  way  = p.st == SOON ? math.max(0, math.max(p.p1, p.p2) - px) + math.max(p.p1, p.p2) - (nk(p, now) - p.ht) : px - (real ? p.t2 : nk(p, now) - p.ht)
-    [dLow, dMid, dHigh] = timing(p.st, way)
+    float  last = p.cup ? p.p2 : math.max(p.p1, p.p2)
+    float  way  = p.st == SOON ? math.max(0, last - px) + last - (nk(p, now) - p.ht) : px - (real ? p.t2 : nk(p, now) - p.ht)
+    [dLow, dMid, dHigh] = timing(p.st, way, p.cup)
     bool   timed = not na(dMid)
-    float  legs = p.st == SOON ? 4 : p.st == FORM ? 3 : p.st == BROKE ? 1.5 : 1
-    int    leg  = timed ? math.max(1, math.round(barsOf(dMid) / legs)) : math.max(4, math.min(30, math.round((p.b2 - p.b1) / (p.hs ? 4 : 2))))
+    float  legs = p.cup ? (p.st == SOON ? 4 : p.st == FORM ? 3 : 1) : p.st == SOON ? 4 : p.st == FORM ? 3 : p.st == BROKE ? 1.5 : 1
+    int    leg  = timed ? math.max(1, math.round(barsOf(dMid) / legs)) : math.max(4, math.min(30, math.round((p.cup ? p.bn - p.b0 : p.b2 - p.b1) / (p.cup ? 6 : p.hs ? 4 : 2))))
     // where the break, the retest and the end of the move are drawn
     int    xTop = p.st == SOON ? now + leg : now
     int    xBrk = p.st <= FORM ? xTop + leg : now
-    int    xDip = p.st <= FORM ? xBrk + math.max(1, math.round(leg / 2)) : now
-    int    xRet = p.st <= BROKE ? xDip + math.max(timed ? 1 : 2, math.round(leg / 2)) : now
+    int    xDip = p.cup ? xBrk : p.st <= FORM ? xBrk + math.max(1, math.round(leg / 2)) : now
+    int    xRet = p.cup ? xBrk : p.st <= BROKE ? xDip + math.max(timed ? 1 : 2, math.round(leg / 2)) : now
     int    xEnd = timed ? math.max(xRet + 1, now + barsOf(dMid)) : xRet + leg
     int    xLate = timed ? math.max(xEnd, now + barsOf(dHigh)) : xEnd
     int    xLab = math.max(xEnd + 4, now + 16, xLate + 3)
@@ -708,22 +951,26 @@ draw(Pat p, int s) =>
     [fg, ng] = fibNear(s * goal, reach, p, s)
 
     // the slower timeframe, as it stood on the entry candle, or as it stands now while the entry is still to come
-    bool   bOn   = p.st >= RETEST ? (isM ? mEntry : wEntry) : (isM ? mBehind : wBehind)
+    bool   bOn   = p.cup ? false : p.st >= RETEST ? (isM ? mEntry : wEntry) : (isM ? mBehind : wBehind)
     string bTxt  = bOn ? "\n" + tfName(confTf) + " broken too" : ""
-    string bTip  = not confUse ? "" : "\n" + tfName(confTf) + (bOn ? ": its pattern has already broken the same way." : ": no pattern broken the same way.")
+    string bTip  = not confUse or p.cup ? "" : "\n" + tfName(confTf) + (bOn ? ": its pattern has already broken the same way." : ": no pattern broken the same way.")
 
     // the part that is already on the chart
     string ls = real ? line.style_solid : line.style_dashed
-    seg(p.b0, s * p.p0, p.b1, s * p.p1, soft, ls, 2)
-    seg(p.b1, s * p.p1, p.bn, s * p.pn, col, ls, 2)
+    if p.cup
+        bowlLine(p, s, col, ls)
+    else
+        seg(p.b0, s * p.p0, p.b1, s * p.p1, soft, ls, 2)
+        seg(p.b1, s * p.p1, p.bn, s * p.pn, col, ls, 2)
     if p.hs
         seg(p.bn, s * p.pn, p.bh, s * p.ph, col, ls, 2)
         seg(p.bh, s * p.ph, p.bm, s * p.pm, col, ls, 2)
         note(p.bh, s * p.ph, "HEAD", col, color.white, away, "Head " + fmt(s * p.ph))
-    seg(p.hs ? p.bm : p.bn, s * (p.hs ? p.pm : p.pn), p.b2, s * p.p2, col, ls, 2)
-    note(p.b1, s * p.p1, p.hs ? "S" : "1", col, color.white, away, (p.hs ? "Left shoulder " : "First " + top + " ") + fmt(s * p.p1) + (n1 == "" ? "" : "\nAt " + n1 + "  " + fmt(f1)))
+    if not p.cup or p.b2 > p.bn
+        seg(p.hs ? p.bm : p.bn, s * (p.hs ? p.pm : p.pn), p.b2, s * p.p2, col, ls, 2)
+    note(p.b1, s * p.p1, p.cup ? "CUP" : p.hs ? "S" : "1", col, color.white, away, (p.cup ? (isM ? "Top" : "Bottom") + " of the cup " : p.hs ? "Left shoulder " : "First " + top + " ") + fmt(s * p.p1) + (n1 == "" ? "" : "\nAt " + n1 + "  " + fmt(f1)))
     if p.st != SOON
-        note(p.b2, s * p.p2, (p.hs ? "S" : "2") + (n2 == "" ? "" : "  " + n2), col, color.white, away, (p.hs ? "Right shoulder " : "Second " + top + " ") + fmt(s * p.p2) + (n2 == "" ? "" : "\nAt " + n2 + "  " + fmt(f2)))
+        note(p.b2, s * p.p2, (p.cup ? "HANDLE" : p.hs ? "S" : "2") + (n2 == "" ? "" : "  " + n2), col, color.white, away, (p.cup ? "End of the handle " : p.hs ? "Right shoulder " : "Second " + top + " ") + fmt(s * p.p2) + (n2 == "" ? "" : "\nAt " + n2 + "  " + fmt(f2)))
     if real
         seg(p.b2, s * p.p2, p.bb, s * nk(p, p.bb), col, ls, 2)
 
@@ -732,13 +979,14 @@ draw(Pat p, int s) =>
     array<float> ys = array.from(px)
     if p.st == SOON
         xs.push(xTop)
-        ys.push(math.max(p.p1, p.p2))
+        ys.push(last)
     if p.st <= FORM
         xs.push(xBrk)
         ys.push(nBrk)
-        xs.push(xDip)
-        ys.push(nBrk - 0.5 * p.ht)
-    if p.st <= BROKE
+        if not p.cup
+            xs.push(xDip)
+            ys.push(nBrk - 0.5 * p.ht)
+    if p.st <= BROKE and not p.cup
         xs.push(xRet)
         ys.push(nRet)
     xs.push(xEnd)
@@ -748,11 +996,17 @@ draw(Pat p, int s) =>
             seg(xs.get(i - 1), s * ys.get(i - 1), xs.get(i), s * ys.get(i), color.new(col, 20), line.style_dotted, 2)
 
     // neckline: the level everything depends on
-    seg(p.bn, s * p.pn, xLab, s * nLab, col, real ? line.style_solid : line.style_dashed, 1)
+    seg(p.cup ? p.b0 : p.bn, s * p.pn, xLab, s * nLab, col, real ? line.style_solid : line.style_dashed, 1)
     float pad = rtTol * p.atr
     // closing past this level kills the pattern
-    float deadAt = p.st == FORM ? p.top : p.hs ? math.min(p.p1 + p.ht * tolPct / 100, p.ph - p.ht * hsHead / 100) : p.p1 + p.ht * tolPct / 100
-    if p.st == SOON
+    float deadAt = p.st == FORM or p.cup ? p.top : p.hs ? math.min(p.p1 + p.ht * tolPct / 100, p.ph - p.ht * hsHead / 100) : p.p1 + p.ht * tolPct / 100
+    if p.st == SOON and p.cup
+        // the handle usually gives back between a tenth and a third of the cup
+        float hA = p.pn + 0.1 * p.ht
+        float hB = math.max(p.pn + p.ht / 3, p.p2)
+        bxs.push(box.new(now, s * hA, xTop + 2, s * hB, border_color = color.new(col, 100), bgcolor = color.new(col, 82)))
+        note(xTop, s * hB, "handle here? " + fmt(math.min(s * hA, s * hB)) + "–" + fmt(math.max(s * hA, s * hB)), color.new(col, 75), chart.fg_color, away, "The cup is complete. Now price should make a small " + (isM ? "bounce" : "dip") + ", the handle, and turn back. A good handle gives back no more than a third of the cup.")
+    if p.st == SOON and not p.cup
         // the second top is looked for at the first one, stretched to a Fibonacci level if there is one close by
         float yTop = math.max(p.p1, p.p2)
         [fz, nz1] = fibNear(s * yTop, 0.2 * p.ht, p, s)
@@ -764,9 +1018,9 @@ draw(Pat p, int s) =>
         bxs.push(box.new(now, s * yHi, xTop + 2, s * yLo, border_color = color.new(col, 100), bgcolor = color.new(col, 82)))
         note(xTop, s * yHi, (p.hs ? "2nd shoulder here? " : "2nd " + top + " here? ") + fmt(s * yTop) + (not inz ? "" : "\n" + nz1 + "  " + fmt(fz)), color.new(col, 75), chart.fg_color, away, "Price should stall around here and turn. Without that there is no " + nm + ".")
     if p.st <= FORM
-        string more = not p.hs ? (hsOn and p.st == FORM and p.p2 > p.p1 ? "\nIf price bounces here instead and makes a lower " + top + ", it is turning into " + (isM ? "a" : "an inverse") + " head and shoulders." : "") : p.sl != 0 ? "\nThe neckline slopes, so this price moves a little with every candle." : ""
-        note(xLab, s * nLab, (p.hs ? nm + "  " : "") + "BREAK: close " + past + " " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The neckline. Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended.") + more)
-    if p.st <= BROKE
+        string more = p.cup ? "\nThis is the right rim of the cup. The close " + past + " it is the entry, there is no need to wait for a retest. The stop goes just past the handle." : not p.hs ? (hsOn and p.st == FORM and p.p2 > p.p1 ? "\nIf price bounces here instead and makes a lower " + top + ", it is turning into " + (isM ? "a" : "an inverse") + " head and shoulders." : "") : p.sl != 0 ? "\nThe neckline slopes, so this price moves a little with every candle." : ""
+        note(xLab, s * nLab, (p.hs or p.cup ? nm + "  " : "") + "BREAK: close " + past + " " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, (p.cup ? "The rim" : "The neckline") + ". Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended.") + more)
+    if p.st <= BROKE and not p.cup
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (nRet + pad), xRet + 2, s * (nRet - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
         note(xRet, s * (nRet + (p.st == BROKE and showPull ? math.max(pad, failTol * p.atr) : pad)), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
     if p.st == BROKE
@@ -780,7 +1034,7 @@ draw(Pat p, int s) =>
         fTip += "\nIt is next to " + nc + "  " + fmt(fc) + "."
     // close to the stop, both go on one label
     bool  one   = p.st >= RETEST and math.abs(p.stop - fail) < 0.12 * p.ht
-    if real and showPull
+    if real and showPull and not p.cup
         color pCol = color.orange
         bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = math.abs(fail - nNow) > 0.05 * (p.top - goal) ? "pullback zone" : "", text_size = size.small, text_color = pCol, text_halign = text.align_right))
         seg(now, s * fail, xLab, s * fail, pCol, line.style_solid, 1)
@@ -801,26 +1055,26 @@ draw(Pat p, int s) =>
         bool  soonIn = p.br - p.b2 < 9
         for b = (soonIn ? p.br : p.br - 7) to math.min(p.br + (soonIn ? 12 : 7), now)
             yAct := math.max(yAct, isM ? high[now - b] : -low[now - b])
-        note(p.br, s * (yAct + 0.3 * p.atr), (good ? act : "skip") + " " + fmt(s * p.entry) + bTxt, good ? color.blue : color.gray, color.white, soonIn ? (isM ? label.style_label_lower_left : label.style_label_upper_left) : away, "Retest done at " + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk") + bTip)
+        note(p.br, s * (yAct + 0.3 * p.atr + (p.cup ? 0.14 * p.ht : 0)), (good ? act : "skip") + " " + fmt(s * p.entry) + bTxt, good ? color.blue : color.gray, color.white, soonIn ? (isM ? label.style_label_lower_left : label.style_label_upper_left) : away, (p.cup ? "The close past the rim, " : "Retest done at ") + fmt(s * p.entry) + "\nReward for the risk, to target 2:  " + str.tostring(rr, "#.#") + (good ? "" : "\nToo little for the risk") + bTip)
         seg(p.br, s * p.stop, xLab, s * p.stop, #f23645, line.style_dashed, 1)
-        note(xLab, s * p.stop, "stop " + fmt(s * p.stop) + (one and showPull ? "\n" + fTxt : ""), color.new(#f23645, 100), #f23645, side, "Just past the retest" + (one and showPull ? "\n" + fTip : ""))
+        note(xLab, s * p.stop, "stop " + fmt(s * p.stop) + (one and showPull and not p.cup ? "\n" + fTxt : ""), color.new(#f23645, 100), #f23645, side, "Just past the " + (p.cup ? "handle" : "retest") + (one and showPull and not p.cup ? "\n" + fTip : ""))
         [ft, nt] = fibNear(s * p.t1, reach, p, s)
         seg(p.br, s * p.t1, xLab, s * p.t1, #089981, line.style_dashed, 1)
-        note(xLab, s * p.t1, "target 1  " + fmt(s * p.t1) + (p.st == HIT1 ? " reached" : "") + (nt == "" ? "" : "\n" + nt), color.new(#089981, 100), #089981, side, "Where price turned before the retest")
+        note(xLab, s * p.t1, "target 1  " + fmt(s * p.t1) + (p.st == HIT1 ? " reached" : "") + (nt == "" ? "" : "\n" + nt), color.new(#089981, 100), #089981, side, p.cup ? "61% of the depth of the cup, the careful target" : "Where price turned before the retest")
     else if p.st != BROKE
         seg(p.st == SOON ? xBrk : now, s * deadAt, xLab, s * deadAt, color.gray, line.style_dotted, 1)
         // an entry at the first top is given up sooner: at the far edge of the zone Swing Levels draws around that top
         float  early = p.p1 + 0.15 * dayAtr
-        bool   eOn   = showEarly and p.st == SOON and not p.hs and timeframe.in_seconds() <= 86400 and early > px and early < deadAt
+        bool   eOn   = showEarly and p.st == SOON and not p.hs and not p.cup and timeframe.in_seconds() <= 86400 and early > px and early < deadAt
         string eTxt  = eOn ? "\nearly " + (isM ? "short" : "buy") + ": out " + over + " " + fmt(s * early) : ""
-        note(xLab, s * deadAt, "no " + nm + " " + over + " " + fmt(s * deadAt) + eTxt, color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern" + (eOn ? ".\n\nAn entry at the first " + top + ", before there is a pattern, is wrong sooner: when a candle closes " + over + " " + fmt(s * early) + ", 0.15 daily ATR past it. Swing Levels draws its decision zone to the same price. Size the trade for " + fmt(s * deadAt) + ". In past data early entries like this lost a little on average, whichever stop was used." : ""))
+        note(xLab, s * deadAt, "no " + nm + " " + over + " " + fmt(s * deadAt) + eTxt, color.new(color.gray, 100), color.gray, side, "A candle that closes " + over + " here cancels the pattern" + (p.cup ? ": the handle has to stay in the outer half of the cup" : "") + (eOn ? ".\n\nAn entry at the first " + top + ", before there is a pattern, is wrong sooner: when a candle closes " + over + " " + fmt(s * early) + ", 0.15 daily ATR past it. Swing Levels draws its decision zone to the same price. Size the trade for " + fmt(s * deadAt) + ". In past data early entries like this lost a little on average, whichever stop was used." : ""))
     seg(xEnd - math.round(leg / 2), s * goal, xLab, s * goal, #089981, line.style_dashed, 1)
     string when = timed ? whenTxt(dLow, dHigh) : ""
-    string odds = p.st == SOON ? "1 in 10" : p.st == FORM ? "1 in 6" : "1 in 3"
+    string odds = p.cup ? (p.st == SOON ? "1 in 10" : p.st == FORM ? "1 in 6" : "1 in 4") : p.st == SOON ? "1 in 10" : p.st == FORM ? "1 in 6" : "1 in 3"
     if timed
         // the thick part of the target line is the usual time of arrival
         seg(now + barsOf(dLow), s * goal, math.max(xLate, now + barsOf(dLow) + 1), s * goal, #089981, line.style_solid, 3)
-    note(xLab, s * goal, (p.st >= RETEST ? "target 2  " : "target  ") + fmt(s * goal) + (ng == "" ? "" : timed ? "  " + ng : "\n" + ng) + (timed ? "\nif reached: " + when : ""), color.new(#089981, 100), #089981, side, "The height of the pattern, " + fmt(p.ht) + ", measured from the neckline" + (timed ? ".\n\nTiming: the target is " + str.tostring(way / dayAtr, "#.#") + " average daily ranges of travel away. Of the past patterns that got there from this stage, half did it in this window, a quarter earlier and a quarter later. About " + odds + " got there at all." : ""))
+    note(xLab, s * goal, (p.st >= RETEST ? "target 2  " : "target  ") + fmt(s * goal) + (ng == "" ? "" : timed ? "  " + ng : "\n" + ng) + (timed ? "\nif reached: " + when : ""), color.new(#089981, 100), #089981, side, (p.cup ? "The depth of the cup, " : "The height of the pattern, ") + fmt(p.ht) + ", measured from the " + (p.cup ? "rim" : "neckline") + (timed ? ".\n\nTiming: the target is " + str.tostring(way / dayAtr, "#.#") + " average daily ranges of travel away. Of the past patterns that got there from this stage, half did it in this window, a quarter earlier and a quarter later. About " + odds + " got there at all." : ""))
 
     // Fibonacci levels between the neckline and the target: the first two are where the move may pause
     float from = nRet - 0.2 * p.ht
@@ -853,38 +1107,66 @@ drawDone(Pat p, int s, bool alone) =>
     bool   isM = s == 1
     color  col = color.new(isM ? mCol : wCol, alone ? 30 : 55)
     color  dim = color.new(color.gray, alone ? 10 : 35)
-    string nm  = p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
+    string nm  = p.cup ? (isM ? "inv. cup" : "cup") : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
     string out = isM ? label.style_label_down : label.style_label_up
-    seg(p.b0, s * p.p0, p.b1, s * p.p1, col, line.style_solid, 2)
-    seg(p.b1, s * p.p1, p.bn, s * p.pn, col, line.style_solid, 2)
+    if p.cup
+        bowlLine(p, s, col, line.style_solid)
+    else
+        seg(p.b0, s * p.p0, p.b1, s * p.p1, col, line.style_solid, 2)
+        seg(p.b1, s * p.p1, p.bn, s * p.pn, col, line.style_solid, 2)
     if p.hs
         seg(p.bn, s * p.pn, p.bh, s * p.ph, col, line.style_solid, 2)
         seg(p.bh, s * p.ph, p.bm, s * p.pm, col, line.style_solid, 2)
         note(p.bh, s * p.ph, "HEAD", col, color.white, out, "Head " + fmt(s * p.ph))
     seg(p.hs ? p.bm : p.bn, s * (p.hs ? p.pm : p.pn), p.b2, s * p.p2, col, line.style_solid, 2)
     seg(p.b2, s * p.p2, p.bb, s * nk(p, p.bb), col, line.style_solid, 2)
-    note(p.b1, s * p.p1, p.hs ? "S" : "1", col, color.white, out, fmt(s * p.p1))
-    note(p.b2, s * p.p2, p.hs ? "S" : "2", col, color.white, out, fmt(s * p.p2))
-    seg(p.bn, s * p.pn, p.fin, s * nk(p, p.fin), col, line.style_solid, 1)
+    note(p.b1, s * p.p1, p.cup ? "CUP" : p.hs ? "S" : "1", col, color.white, out, fmt(s * p.p1))
+    note(p.b2, s * p.p2, p.cup ? "HANDLE" : p.hs ? "S" : "2", col, color.white, out, fmt(s * p.p2))
+    seg(p.cup ? p.b0 : p.bn, s * p.pn, p.fin, s * nk(p, p.fin), col, line.style_solid, 1)
     if p.why == 1
         seg(p.bb, s * p.t2, p.fin, s * p.t2, color.new(#089981, alone ? 30 : 55), line.style_dashed, 1)
     if not na(p.br)
         float risk = p.stop - p.entry
         bool  good = risk > 0 and (p.entry - p.t2) / risk >= minRR
-        note(p.br, s * (math.max(p.stop, nk(p, p.br)) + 0.3 * p.atr), (good ? (isM ? "sell" : "buy") : "skip") + " " + fmt(s * p.entry), dim, color.white, out, "The last retest, entry " + fmt(s * p.entry) + ", stop " + fmt(s * p.stop) + (p.stops > 0 ? ".\nStopped out " + str.tostring(p.stops) + " time(s) before the pattern ended." : ""))
+        note(p.br, s * (math.max(p.stop, nk(p, p.br)) + 0.3 * p.atr + (p.cup ? 0.14 * p.ht : 0)), (good ? (isM ? "sell" : "buy") : "skip") + " " + fmt(s * p.entry), dim, color.white, out, (p.cup ? "The breakout, entry " : "The last retest, entry ") + fmt(s * p.entry) + ", stop " + fmt(s * p.stop) + (p.stops > 0 ? ".\nStopped out " + str.tostring(p.stops) + " time(s) before the pattern ended." : ""))
     string txt = p.why == 1 ? nm + " done: target " + fmt(s * p.t2) : p.why == 2 ? nm + " failed" : nm + " ran out of time"
-    note(p.why == 1 ? p.bb : p.fin, s * (p.why == 1 ? p.t2 : nk(p, p.fin)), txt, p.why == 1 ? col : dim, color.white, p.why == 1 ? label.style_label_right : isM ? label.style_label_up : label.style_label_down, (p.why == 1 ? "Price reached the target of this pattern." : p.why == 2 ? "A candle closed back past the neckline." : "Neither the target nor a cancel for " + str.tostring(math.round(maxBars * mulNow)) + " candles.") + (na(p.br) ? "\nThere was no retest, so no entry." : "") + "\nIt stays here until a newer pattern has both of its " + (isM ? "tops." : "bottoms."))
+    note(p.why == 1 ? p.bb : p.fin, s * (p.why == 1 ? p.t2 : nk(p, p.fin)), txt, p.why == 1 ? col : dim, color.white, p.why == 1 ? label.style_label_right : isM ? label.style_label_up : label.style_label_down, (p.why == 1 ? "Price reached the target of this pattern." : p.why == 2 ? (p.cup ? "Price went back past the handle, to the stop." : "A candle closed back past the neckline.") : "Neither the target nor a cancel for " + str.tostring(math.max(math.round(maxBars * mulNow), p.cup ? p.bn - p.b0 : 0)) + " candles.") + (na(p.br) ? "\nThere was no retest, so no entry." : "") + "\nIt stays here until a newer pattern has both of its " + (isM ? "tops." : "bottoms."))
     true
 
-Pat mNow = pick(mSoon, mCand, mLive)
-Pat wNow = pick(wSoon, wCand, wLive)
+Pat dNow = pick(dSoon, dCand, dLive)
+Pat uNow = pick(uSoon, uCand, uLive)
+
+// A cup with its handle in place has two tops at the same price, the rims. Until one side breaks, that is not also an M.
+rims(Pat q, Pat cup) => na(q) or na(cup) ? false : q.st <= FORM and cup.st >= FORM and q.bn == cup.b1
+Pat mPlain = pick(mSoon, mCand, mLive)
+Pat wPlain = pick(wSoon, wCand, wLive)
+if rims(mPlain, uNow)
+    mPlain := na
+if rims(wPlain, dNow)
+    wPlain := na
+
+// One pattern per direction: the cup when it is further along, or when both only wait for their break.
+// A cup still without a handle is only shown when there is nothing else.
+better(Pat cup, Pat base, float near) =>
+    float rc = stage(cup) == SOON ? 0.5 : rank(stage(cup))
+    float rb = rank(stage(base))
+    bool  tie = rc == rb and rc > 0 and rc <= FORM
+    // an M or W that broke long ago and still waits for a far away retest gives way to a cup about to break
+    bool  far = rb == BROKE and rc == FORM and math.abs(near - nk(cup, bar_index)) < math.abs(near - nk(base, bar_index))
+    rc > rb or tie or far ? cup : base
+Pat mNow = better(dNow, mPlain, close)
+Pat wNow = better(uNow, wPlain, -close)
 
 // The pattern that ended last, until a newer one has both of its tops or bottoms
 ended(Pat p) => na(p) ? false : p.over and p.why > 0
-newer(Pat p, int b) => na(p) ? false : p.st >= FORM and p.b2 > b
-bool mOver = ended(mLive) and (not ended(wLive) or mLive.fin >= wLive.fin)
-bool wOver = ended(wLive) and not mOver
-int  overB = mOver ? mLive.b2 : wOver ? wLive.b2 : na
+// A cup also takes the place of a smaller pattern that ended inside it
+newer(Pat p, int b) => na(p) ? false : (p.st >= FORM and p.b2 > b) or (p.cup and b >= p.b0)
+later(Pat a, Pat b) => not ended(a) ? b : not ended(b) ? a : a.fin >= b.fin ? a : b
+Pat mPast = later(mLive, dLive)
+Pat wPast = later(wLive, uLive)
+bool mOver = ended(mPast) and (not ended(wPast) or mPast.fin >= wPast.fin)
+bool wOver = ended(wPast) and not mOver
+int  overB = mOver ? mPast.b2 : wOver ? wPast.b2 : na
 bool keep  = showDone and not na(overB) and not newer(mNow, overB) and not newer(wNow, overB)
 bool mDone = keep and mOver
 bool wDone = keep and wOver
@@ -904,9 +1186,9 @@ if barstate.islast
     int ws = stage(wNow)
     bool both = showWhat == V_BOTH
     if mDone
-        drawDone(mLive, 1, ms == NONE and ws == NONE)
+        drawDone(mPast, 1, ms == NONE and ws == NONE)
     if wDone
-        drawDone(wLive, -1, ms == NONE and ws == NONE)
+        drawDone(wPast, -1, ms == NONE and ws == NONE)
     // level: the one whose neckline is closer to price
     bool mWins = rank(ms) > rank(ws) or (ms == ws and ms > NONE and math.abs(close - neckNow(mNow)) <= math.abs(close + neckNow(wNow)))
     if ms > NONE and (both or mWins)
@@ -917,15 +1199,18 @@ if barstate.islast
 // ───────────── Table ─────────────
 stName(int cd, float lv, bool isM) =>
     string at = (isM ? " < " : " > ") + fmt(lv)
-    bool   hs = cd >= 10
+    bool   hs = cd >= 10 and cd < 20
+    string cn = isM ? "inv. cup" : "cup"
     string nm = hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
-    switch cd % 10
+    int    st = cd % 10
+    string base = switch st
         SOON   => (hs ? nm + ", 1 shoulder" : isM ? "1 top" : "1 bottom") + ", break" + at
         FORM   => (hs ? nm : isM ? "2 tops" : "2 bottoms") + ", break" + at
         BROKE  => nm + " broken, retest " + fmt(lv)
         RETEST => nm + " retest done " + fmt(lv)
         HIT1   => nm + " target 1 reached"
         => "–"
+    cd >= 20 ? (st == SOON ? cn + ", handle next, break" + at : st == FORM ? cn + " + handle, break" + at : st == HIT1 ? cn + " target 1 reached" : cn + " broken" + at) : base
 
 cellOf(table t, int c, int r, int cd, float lv, bool isM) =>
     int   st  = cd % 10
@@ -942,9 +1227,9 @@ row(table t, int r, string tf, int m, int w, float mn, float wn) =>
     cellOf(t, 2, r, here ? code(wNow) : can ? nz(w) : NONE, here ? -neckNow(wNow) : wn, false)
     // the finished pattern that is still on the chart
     if here and mDone and code(mNow) == NONE
-        t.cell_set_text(1, r, (isHs(mLive) ? "H&S" : "M") + (mLive.why == 1 ? " done, target reached" : " over, no target"))
+        t.cell_set_text(1, r, (isCup(mPast) ? "inv. cup" : isHs(mPast) ? "H&S" : "M") + (mPast.why == 1 ? " done, target reached" : " over, no target"))
     if here and wDone and code(wNow) == NONE
-        t.cell_set_text(2, r, (isHs(wLive) ? "inv. H&S" : "W") + (wLive.why == 1 ? " done, target reached" : " over, no target"))
+        t.cell_set_text(2, r, (isCup(wPast) ? "cup" : isHs(wPast) ? "inv. H&S" : "W") + (wPast.why == 1 ? " done, target reached" : " over, no target"))
 
 if barstate.islast and showTbl
     var table t = table.new(position.bottom_left, 3, 6, border_width = 1)
@@ -953,8 +1238,8 @@ if barstate.islast and showTbl
         t.set_position(tblPos == P_AU ? (mDrawn ? position.top_right : position.bottom_right) : tblPos == P_BL ? position.bottom_left : tblPos == P_BR ? position.bottom_right : tblPos == P_TC ? position.top_center : position.top_right)
     color bg = color.new(chart.bg_color, 10)
     t.cell(0, 0, "", bgcolor = bg)
-    t.cell(1, 0, hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
-    t.cell(2, 0, hsOn ? "W or inv. H&S  (buy)" : "W  (buy)", text_color = wCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
+    t.cell(1, 0, cupOn ? "M, H&S, inv. cup  (sell)" : hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
+    t.cell(2, 0, cupOn ? "W, inv. H&S, cup  (buy)" : hsOn ? "W or inv. H&S  (buy)" : "W  (buy)", text_color = wCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
     row(t, 1, tf1, a1, z1, an1, zn1)
     row(t, 2, tf2, a2, z2, an2, zn2)
     row(t, 3, tf3, a3, z3, an3, zn3)
@@ -972,7 +1257,7 @@ alertcondition(mRet and not mHL, "M retest (sell)", "M retest on {{ticker}} {{in
 alertcondition(wForm and not wBrk and not wHF, "W forming", "W forming on {{ticker}} {{interval}}: two bottoms, waiting for the break")
 alertcondition(wBrk and not wHL, "W breakout", "W breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
 alertcondition(wRet and not wHL, "W retest (buy)", "W retest on {{ticker}} {{interval}} at {{close}}")
-alertcondition(mBrk or wBrk or mRet or wRet, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
+alertcondition(mBrk or wBrk or mRet or wRet or uBrk or dBrk, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
 alertcondition(mHF, "H&S forming", "Head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
 alertcondition(mBrk and mHL, "H&S breakout", "Head and shoulders breakout on {{ticker}} {{interval}}: closed below the neckline at {{close}}")
 alertcondition(mRet and mHL, "H&S retest (sell)", "Head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
@@ -980,3 +1265,7 @@ alertcondition(wHF, "Inverse H&S forming", "Inverse head and shoulders forming o
 alertcondition(wBrk and wHL, "Inverse H&S breakout", "Inverse head and shoulders breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
 alertcondition(wRet and wHL, "Inverse H&S retest (buy)", "Inverse head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
 alertcondition((mRet and mEntry) or (wRet and wEntry), "Retest backed by the slower timeframe", "Retest on {{ticker}} {{interval}} at {{close}}, and the slower timeframe has already broken the same way")
+alertcondition(uForm and not uBrk, "Cup with handle forming", "Cup with handle on {{ticker}} {{interval}}: the handle is in, waiting for the break")
+alertcondition(uBrk, "Cup with handle breakout (buy)", "Cup with handle breakout on {{ticker}} {{interval}}: closed above the rim at {{close}}")
+alertcondition(dForm and not dBrk, "Inverse cup forming", "Inverse cup with handle on {{ticker}} {{interval}}: the handle is in, waiting for the break")
+alertcondition(dBrk, "Inverse cup breakout (sell)", "Inverse cup with handle breakout on {{ticker}} {{interval}}: closed below the rim at {{close}}")

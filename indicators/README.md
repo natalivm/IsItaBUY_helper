@@ -10,7 +10,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
-| `mw_patterns.pine` | M/W: the double top, double bottom or head and shoulders (and inverse) forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
+| `mw_patterns.pine` | M/W: the double top, double bottom, head and shoulders or cup with handle (and inverse) forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
 
 `mw_patterns.pine` draws only the current pattern, and keeps the last finished one in pale lines until a newer one forms. Its Fibonacci ladder is
 `fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
@@ -165,3 +165,27 @@ decision zone when the zone sits on it (PLTR: 210.97 + 0.15 x 8.86 = 212.30). Ea
 (1,975, to the neckline, after costs, risk counted to the cancel level): stop at the cancel level -0.13R, out on a close
 past the zone -0.08R. A resting stop on the zone edge won 9% and lost 0.35R of its own, smaller risk. Swing's R trendline
 as the stop did no better (761 trades). All of them lose a little, so the label is a limit, not a reason to enter early.
+
+**M/W, cup with handle (Dec 23, on request).** Found by its own tracker, so M, W and head and shoulders signals are the same
+as before (AMD 5m, NVDA 15m, BA 1h, TSLA daily: 0 values differ). The definition follows O'Neil, StockCharts and Bulkowski
+as quoted in search results (their pages are blocked from this environment): a U and not a V, 35 to 325 candles from rim to
+rim (7 to 65 weeks on daily), rims within 25% of the depth, a handle of at least 5 candles in the upper half, and a close
+above the right rim as the entry. Two measures stand for "round": the average depth of the closes (55% or more, a V gives
+about 50) and how much of their movement a smooth bowl explains (60% or more). The rise before the cup has to be as tall as
+the cup is deep. StockCharts asks for 2 to 3 times that, which leaves about one daily cup per 7 stocks in five years.
+Target 2 is the full depth and target 1 is 61% of it, Bulkowski's scaling. The stop goes past the handle.
+Tested on 77 stocks, both directions, after costs, held to target 2 or the stop:
+
+| Chart | Trades | Won | Average |
+|---|---|---|---|
+| Daily, 5 years | 23 | 30% | -0.04R |
+| 1h, 18 months | 85 | 31% | -0.07R |
+| 15m, 60 days | 27 | 48% | +0.41R |
+| 5m, 60 days | 86 | 40% | 0.00R |
+| All | 221 | 36% | +0.02R, 95% range -0.27 to +0.29 |
+
+60% of finished handles broke out, and 27% of those breaks reached the full depth. Waiting for a retest, as for an M or W,
+did worse (a slightly looser cup: 1h -0.40R on 86, 15m -0.64R on 53), so the break is the entry. Inverse cups on daily won
+18% of 22 trades with the looser cup, in years that mostly rose. Cups take about twice as long as an M or W to get to the
+target, so their dates use k = 2.3/4.8/9.0. Only the chart's own timeframe is searched. Not yet through the TradingView
+compiler.
