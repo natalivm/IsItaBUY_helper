@@ -60,7 +60,12 @@ fibDay   = input.bool(true, "Daily levels on faster charts", group = GRP_F, tool
 fibRth   = input.bool(true, "With extended hours, swings from regular hours", group = GRP_F)
 fibTol   = input.float(0.25, "A level counts within (ATR)", minval = 0.05, step = 0.05, group = GRP_F, tooltip = "The levels are named on the chart, they do not filter patterns. On 20 US stocks a second top at one of them broke the neckline no more often than any other.")
 
-showTbl  = input.bool(true, "Table", group = GRP_M)
+showTbl  = input.bool(true, "Table", group = GRP_M, inline = "tb")
+const string P_BL = "Bottom left"
+const string P_BR = "Bottom right"
+const string P_TR = "Top right"
+const string P_TC = "Top center"
+tblPos   = input.string(P_BL, "", options = [P_BL, P_BR, P_TR, P_TC], group = GRP_M, inline = "tb", tooltip = "The levels and targets are written on the right, so the table stands on the left to keep them readable.")
 tf1      = input.timeframe("5", "Timeframes", group = GRP_M, inline = "tf")
 tf2      = input.timeframe("15", "", group = GRP_M, inline = "tf")
 tf3      = input.timeframe("60", "", group = GRP_M, inline = "tf")
@@ -517,6 +522,7 @@ if wRet
 var array<line>  lns = array.new<line>()
 var array<label> lbs = array.new<label>()
 var array<box>   bxs = array.new<box>()
+var array<string> sideTags = array.new<string>()
 
 fmt(float p) => str.tostring(p, format.mintick)
 
@@ -524,7 +530,43 @@ seg(int x1, float y1, int x2, float y2, color col, string style, int w) =>
     lns.push(line.new(x1, y1, x2, y2, color = col, style = style, width = w))
 
 note(int x, float y, string txt, color bg, color fg, string style, string tip) =>
+    if style == label.style_label_left
+        sideTags.push(txt)
     lbs.push(label.new(x, y, txt, color = bg, textcolor = fg, style = style, size = size.small, tooltip = tip))
+
+// Moves the price labels on the right apart where they would overlap. How tall a line of text is in prices depends on the
+// chart's height, which a script cannot know, so it is taken as a share of the range the drawing covers.
+// The label with a solid background marks the neckline and stays where it is.
+spread(float range_) =>
+    array<label> side = array.new<label>()
+    array<float> ys   = array.new<float>()
+    array<float> half = array.new<float>()
+    array<bool>  pin  = array.new<bool>()
+    for l in lbs
+        if l.get_text() != "" and sideTags.includes(l.get_text())
+            string tx = l.get_text()
+            int    n  = str.split(tx, "\n").size()
+            // keep them in order from high to low
+            int at = 0
+            while at < ys.size() and ys.get(math.min(at, ys.size() - 1)) >= l.get_y()
+                at += 1
+            side.insert(at, l)
+            ys.insert(at, l.get_y())
+            half.insert(at, (n * 0.032 + 0.024) * range_ / 2)
+            pin.insert(at, str.startswith(tx, "Broken") or str.contains(tx, "BREAK") or str.contains(tx, " broken. Wait"))
+    if ys.size() > 1
+        for k = 1 to 30
+            for i = 1 to ys.size() - 1
+                float lack = half.get(i - 1) + half.get(i) - (ys.get(i - 1) - ys.get(i))
+                if lack > 0
+                    bool pu = pin.get(i - 1)
+                    bool pd = pin.get(i)
+                    ys.set(i - 1, ys.get(i - 1) + (pu ? 0 : pd ? lack : lack / 2))
+                    ys.set(i, ys.get(i) - (pd ? 0 : pu ? lack : lack / 2))
+        for i = 0 to ys.size() - 1
+            label l = side.get(i)
+            l.set_y(ys.get(i))
+    true
 
 // s is 1 for M and -1 for W: it turns the mirrored prices of a W back into real ones
 draw(Pat p, int s) =>
@@ -549,7 +591,7 @@ draw(Pat p, int s) =>
     int    xDip = p.st <= FORM ? xBrk + math.round(leg / 2) : now
     int    xRet = p.st <= BROKE ? xDip + math.max(2, math.round(leg / 2)) : now
     int    xEnd = xRet + leg
-    int    xLab = xEnd + 2
+    int    xLab = math.max(xEnd + 4, now + 16)
     // the neckline now, and where the drawings meet it
     float  nNow = nk(p, now)
     float  nBrk = nk(p, xBrk)
@@ -624,7 +666,7 @@ draw(Pat p, int s) =>
         note(xLab, s * nLab, (p.hs ? nm + "  " : "") + "BREAK: close " + past + " " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, "The neckline. Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended.") + more)
     if p.st <= BROKE
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (nRet + pad), xRet + 2, s * (nRet - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
-        note(xRet, s * (nRet + pad), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
+        note(xRet, s * (nRet + (p.st == BROKE and showPull ? math.max(pad, failTol * p.atr) : pad)), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
     if p.st == BROKE
         note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + fmt(s * (nNow + failTol * p.atr)) : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
     // how far price may come back after the break before a close cancels the pattern
@@ -638,7 +680,7 @@ draw(Pat p, int s) =>
     bool  one   = p.st >= RETEST and math.abs(p.stop - fail) < 0.12 * p.ht
     if real and showPull
         color pCol = color.orange
-        bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = "pullback zone", text_size = size.small, text_color = pCol, text_halign = text.align_right))
+        bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = math.abs(fail - nNow) > 0.05 * (p.top - goal) ? "pullback zone" : "", text_size = size.small, text_color = pCol, text_halign = text.align_right))
         seg(now, s * fail, xLab, s * fail, pCol, line.style_solid, 1)
         if p.st >= RETEST and nNow - px > pad
             // the other route: back to the neckline first
@@ -680,6 +722,19 @@ draw(Pat p, int s) =>
             shown += 1
             seg(xRet, fw, xLab, fw, color.new(color.blue, 40), line.style_dotted, 1)
             note(xLab, fw, nw + "  " + fmt(fw), color.new(color.blue, 100), color.blue, side, "A Fibonacci level on the way to the target. The move may pause or turn here.")
+    float hiAll = math.max(p.top, p.p1, p.p2, px, nNow)
+    float loAll = math.min(p.p0, goal, px)
+    float range_ = 1.25 * (hiAll - loAll)
+    spread(range_)
+    // an entry label drawn to the right would run into the stop text: put it past that text
+    if p.st >= RETEST and p.br - p.b2 < 9
+        float edge = na
+        for l in lbs
+            if str.startswith(l.get_text(), "stop ")
+                edge := s * l.get_y() + 0.055 * range_
+        for l in lbs
+            if l.get_x() == p.br and (str.startswith(l.get_text(), act + " ") or str.startswith(l.get_text(), "skip "))
+                l.set_y(s * math.max(s * l.get_y(), nz(edge, s * l.get_y())))
     true
 
 Pat mNow = pick(mSoon, mCand, mLive)
@@ -695,6 +750,7 @@ if barstate.islast
     lns.clear()
     lbs.clear()
     bxs.clear()
+    sideTags.clear()
     int ms = stage(mNow)
     int ws = stage(wNow)
     bool both = showWhat == V_BOTH
@@ -733,7 +789,9 @@ row(table t, int r, string tf, int m, int w, float mn, float wn) =>
     cellOf(t, 2, r, here ? code(wNow) : can ? nz(w) : NONE, here ? -neckNow(wNow) : wn, false)
 
 if barstate.islast and showTbl
-    var table t = table.new(position.top_right, 3, 6, border_width = 1)
+    var table t = table.new(position.bottom_left, 3, 6, border_width = 1)
+    if barstate.islast
+        t.set_position(tblPos == P_BL ? position.bottom_left : tblPos == P_BR ? position.bottom_right : tblPos == P_TC ? position.top_center : position.top_right)
     color bg = color.new(chart.bg_color, 10)
     t.cell(0, 0, "", bgcolor = bg)
     t.cell(1, 0, hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
