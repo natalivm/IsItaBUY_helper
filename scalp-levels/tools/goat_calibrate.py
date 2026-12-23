@@ -19,7 +19,7 @@ ROOT = os.path.join(HERE, '..', '..') + '/'
 exec(tt[:tt.index('L = ladders()')])          # ladders(), get(), run(), ET
 ROOT = os.path.join(HERE, '..', '..') + '/'
 gp = io.open(os.path.join(HERE, 'gen_pm.py'), encoding='utf-8').read()
-i = gp.index('UNIT,GAP'); exec(gp[i:gp.index('\n', gp.index('BUF', i))])
+i = gp.index('UNIT,GAP'); exec(gp[i:gp.index('\n', gp.index('SPIKE =', i))])
 SINCE = date(2026, 12, 10)
 READS = {  # read off GOAT Scalps Alpha on the owner's charts
     (date(2026, 12, 14), 'META'): (689.73, 697.90, 701.98, 711.00, 681.48, 677.37, 673.28, 663.09),
@@ -42,13 +42,18 @@ def satr(sym, d, n=14):
     db = [b for b in daily(sym) if b[0] < d]
     tr = [max(db[i][1]-db[i][2], abs(db[i][1]-db[i-1][3]), abs(db[i][2]-db[i-1][3])) for i in range(1, len(db))]
     return sum(tr[-n:])/n
-def pm(sym, d):
+def pm(sym, d, u=None):
+    # with u, a high or low more than SPIKE u past the next bar's is skipped, as gen_pm.py does
     b = [x for x in ext(sym) if x[0].date() == d and (x[0].hour, x[0].minute) < (9, 15)]
-    return (max(x[2] for x in b), min(x[3] for x in b)) if b else (None, None)
+    if not b: return (None, None)
+    hs = sorted((x[2] for x in b), reverse=True); ls = sorted(x[3] for x in b)
+    hi, lo = hs[0], ls[0]
+    if u and SPIKE > 0 and len(hs) > 1 and hs[0] - hs[1] > SPIKE*u: hi = hs[1]
+    if u and SPIKE > 0 and len(ls) > 1 and ls[1] - ls[0] > SPIKE*u: lo = ls[1]
+    return hi, lo
 def ladder(sym, d):
-    hi, lo = pm(sym, d)
-    if hi is None: return None
-    u = UNIT*satr(sym, d); up, dn = hi + BUF*u, lo - BUF*u
+    if pm(sym, d)[0] is None: return None
+    u = UNIT*satr(sym, d); hi, lo = pm(sym, d, u); up, dn = hi + BUF*u, lo - BUF*u
     return [up, up+T1U*u, up+(T1U+1)*u, up+T3U*u, dn, dn-T1D*u, dn-(T1D+1)*u, dn-T3D*u], u
 G = dict(READS)
 for (d, s), A in ladders().items():

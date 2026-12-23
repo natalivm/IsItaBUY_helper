@@ -83,7 +83,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>scalp-levels.pine</span><span>1601 lines</span><span>110.0 KB</span></p>
+    <p class="meta"><span>scalp-levels.pine</span><span>1655 lines</span><span>112.7 KB</span></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Scalp Levels — rebuilt from observed behaviour (not the original source).</span>
 <span class="c">// Levels: paste the published levels per ticker (or use the experimental auto formula).</span>
@@ -226,6 +226,8 @@ autoT1Dn   = input.float(1.27, &quot;T1: down − u ×&quot;, step = 0.01, group
 autoBuf    = input.float(0.16, &quot;Triggers: pre-market high / low ± u ×&quot;, minval = 0, step = 0.01, group = GRP_AU, tooltip = &quot;The up trigger sits this far above the pre-market high and the down trigger this far below the pre-market low. The range runs from 04:00 ET over every 5m bar opening before 09:15, and is frozen from then on.\n\nOn GOAT&#x27;s ladders from 10 to 21 Dec 2026, 49 of 64 triggers sat 0 to 0.22 u outside that range, median 0.16. The other 15 sat inside it, by 0.1 to 7 u, and no rule found so far says when.&quot;)
 <span class="c">// Added 22 Dec 2026, last for the same reason.</span>
 premGap    = input.float(0.50, &quot;Within $ of each other, draw one line&quot;, minval = 0, step = 0.05, group = GRP_RF, tooltip = &quot;Two lines this close are one level on the chart, so only one is drawn.\n\nToday&#x27;s pre-market high or low takes priority over a ladder level, setup level or +extra beside it. Among the previous day, week and month highs and lows, the shorter period takes priority: the day over the week and the month, the week over the month.\n\nOnly the drawing gives way: alerts, the dashboard state and the setups still use every level. 0 draws both.&quot;)
+<span class="c">// Added 23 Dec 2026, last for the same reason.</span>
+spikeCut   = input.float(3.0, &quot;Skip a pre-market print more than u × past the next&quot;, minval = 0, step = 0.5, group = GRP_AU, tooltip = &quot;A pre-market high or low this many u beyond the next highest high or lowest low, from another 5m bar, is taken as one bad print: the range comes from the next bar instead, for the computed triggers and the PreM lines, which are then marked *.\n\n3 u: on the GOAT ladders of 10-21 Dec every extreme bar but one sat within 1.52 u of the next, and that one, GOOGL&#x27;s 283.20 on 21 Dec at 6.2 u, GOAT left out too. 0 keeps every print.&quot;)
 
 <span class="c">// Markers (stars, ⚠, ▼/▲) are labels with an invisible box rather than style_none, so hovering the</span>
 <span class="c">// glyph opens its tooltip.</span>
@@ -478,38 +480,69 @@ if levelMode != M_MANUAL or autoCal or showDash
 <span class="c">// The 09:15 cut is on each bar&#x27;s OPEN time: the bar opening at 09:15 holds five minutes the A+</span>
 <span class="c">// message had not seen when it was published, so the last bar counted is 09:10-09:15. That is the</span>
 <span class="c">// cut tools/gen_pm.py makes with `&lt; (9,15)` on Yahoo&#x27;s bar-start stamps.</span>
+<span class="c">// The two most extreme values so far, a the extreme and b the next, with x from a new bar. Kept so</span>
+<span class="c">// a single bad print can be told from the range (spikeCut).</span>
+top2(float a, float b, float x, bool up) =&gt;
+    bool past = na(a) or (up ? x &gt; a : x &lt; a)
+    bool nxt  = not past and (na(b) or (up ? x &gt; b : x &lt; b))
+    [past ? x : a, past ? a : nxt ? x : b]
+
 preHL() =&gt;
-    var float h  = na
-    var float l  = na
-    var float ah = na
-    var float al = na
+    var float h   = na
+    var float h2  = na
+    var float l   = na
+    var float l2  = na
+    var float ah  = na
+    var float ah2 = na
+    var float al  = na
+    var float al2 = na
     var bool  shut = false
     if timeframe.change(&quot;D&quot;)
-        h := na
-        l := na
-        ah := na
-        al := na
+        h   := na
+        h2  := na
+        l   := na
+        l2  := na
+        ah  := na
+        ah2 := na
+        al  := na
+        al2 := na
         shut := false
     if session.ismarket
         shut := true
     if not session.ismarket and not shut
-        h := na(h) ? high : math.max(h, high)
-        l := na(l) ? low  : math.min(l, low)
+        [nh, nh2] = top2(h, h2, high, true)
+        [nl, nl2] = top2(l, l2, low, false)
+        h  := nh
+        h2 := nh2
+        l  := nl
+        l2 := nl2
         if hour(time, &quot;America/New_York&quot;) * 60 + minute(time, &quot;America/New_York&quot;) &lt; 9 * 60 + 15
-            ah := na(ah) ? high : math.max(ah, high)
-            al := na(al) ? low  : math.min(al, low)
-    [h, l, ah, al]
+            [nah, nah2] = top2(ah, ah2, high, true)
+            [nal, nal2] = top2(al, al2, low, false)
+            ah  := nah
+            ah2 := nah2
+            al  := nal
+            al2 := nal2
+    [h, h2, l, l2, ah, ah2, al, al2]
 
-float preHigh = na
-float preLow  = na
-float pmAncHi = na
-float pmAncLo = na
+float preHigh  = na
+float preHigh2 = na
+float preLow   = na
+float preLow2  = na
+float pmAncHi  = na
+float pmAncHi2 = na
+float pmAncLo  = na
+float pmAncLo2 = na
 if showPreMkt or levelMode != M_MANUAL or autoCal
-    [prh, prl, pah, pal] = request.security(ticker.new(syminfo.prefix, syminfo.ticker, session = session.extended), &quot;5&quot;, preHL())
-    preHigh := prh
-    preLow  := prl
-    pmAncHi := pah
-    pmAncLo := pal
+    [prh, prh2, prl, prl2, pah, pah2, pal, pal2] = request.security(ticker.new(syminfo.prefix, syminfo.ticker, session = session.extended), &quot;5&quot;, preHL())
+    preHigh  := prh
+    preHigh2 := prh2
+    preLow   := prl
+    preLow2  := prl2
+    pmAncHi  := pah
+    pmAncHi2 := pah2
+    pmAncLo  := pal
+    pmAncLo2 := pal2
 
 <span class="c">// Today&#x27;s open, the fallback when there is no pre-market. Cleared at every day change, so it is</span>
 <span class="c">// today&#x27;s open or nothing.</span>
@@ -537,6 +570,27 @@ if session.isfirstbar_regular
 <span class="c">// 0.8 to 5.7 u past its trigger and T3 2.9 to 13.4 u, so the inputs are medians. On held-out days</span>
 <span class="c">// the computed targets land a median 0.88 u from GOAT&#x27;s.</span>
 float autoU      = na(uAtr) ? na : uAtr * autoUnit
+
+<span class="c">// One bad print is not the range (the owner, 23 Dec 2026). SPY&#x27;s 08:30 bar that morning ran</span>
+<span class="c">// 730.05 / 730.78 / 718.35 / 729.58 while QQQ moved 0.2%: a low 5.3 u under every other bar&#x27;s,</span>
+<span class="c">// which put the computed down trigger 9.7 points from where it belonged. Where the most extreme</span>
+<span class="c">// high or low sits more than spikeCut u past the next bar&#x27;s, the next bar&#x27;s is used, for the</span>
+<span class="c">// triggers and the PreM lines alike, and the PreM label says so with a *. Needs a u, so with</span>
+<span class="c">// Levels source on Pasted only and the dashboard and calibration off, every print is kept.</span>
+spikeOff(float x1, float x2, float u, bool up) =&gt;
+    spikeCut &gt; 0 and not na(x1) and not na(x2) and not na(u) and u &gt; 0 and (up ? x1 - x2 : x2 - x1) &gt; spikeCut * u
+bool preHiCut = spikeOff(preHigh, preHigh2, autoU, true)
+bool preLoCut = spikeOff(preLow, preLow2, autoU, false)
+bool ancHiCut = spikeOff(pmAncHi, pmAncHi2, autoU, true)
+bool ancLoCut = spikeOff(pmAncLo, pmAncLo2, autoU, false)
+if preHiCut
+    preHigh := preHigh2
+if preLoCut
+    preLow := preLow2
+if ancHiCut
+    pmAncHi := pmAncHi2
+if ancLoCut
+    pmAncLo := pmAncLo2
 bool  pmOk       = not na(pmAncHi) and not na(pmAncLo)
 float fbCtr      = not na(sessOpen) ? sessOpen : dClose
 float shiftPx    = na(autoU) ? 0.0 : anchorOff * autoU
@@ -954,8 +1008,8 @@ if barstate.islast and (tfScalp or tfSwing)
     if showPrevDC and not refOff
         nRef += drawRef(pdClose, prevDCol, &quot;PrevD C&quot;, x1, x2)
     if showPreMkt and not refOff
-        nRef += drawRef(preHigh, preMktCol, &quot;PreM H&quot;, x1, x2)
-        nRef += drawRef(preLow, preMktCol, &quot;PreM L&quot;, x1, x2)
+        nRef += drawRef(preHigh, preMktCol, preHiCut ? &quot;PreM H*&quot; : &quot;PreM H&quot;, x1, x2)
+        nRef += drawRef(preLow, preMktCol, preLoCut ? &quot;PreM L*&quot; : &quot;PreM L&quot;, x1, x2)
     emitLabels(x2, labelGap, tfDense)
     if allLv.size() == 0 and extBull.size() + extBear.size() + swgBull.size() + swgBear.size() == 0
         table.cell(note, 0, 0, &quot;No levels for &quot; + syminfo.ticker + &quot; — paste them in settings&quot;, text_color = color.gray, text_size = size.small)
@@ -1517,7 +1571,7 @@ if autoCal and barstate.islast
     float u   = na(uUp) ? uDn : na(uDn) ? uUp : (uUp + uDn) / 2
     bool  ok  = not na(u) and u &gt; 0
     calRow(cal, 0, syminfo.ticker + (hasSetups ? &quot;: A+ setups&quot; : &quot;: pasted list&quot;), &quot;pasted&quot;, &quot;setting&quot;)
-    calRow(cal, 1, &quot;pre-market range to 09:15&quot;, pmOk ? str.tostring(pmAncLo, format.mintick) + &quot; - &quot; + str.tostring(pmAncHi, format.mintick) : &quot;n/a&quot;, &quot;&quot;)
+    calRow(cal, 1, &quot;pre-market range to 09:15&quot;, pmOk ? str.tostring(pmAncLo, format.mintick) + (ancLoCut ? &quot;*&quot; : &quot;&quot;) + &quot; - &quot; + str.tostring(pmAncHi, format.mintick) + (ancHiCut ? &quot;*&quot; : &quot;&quot;) : &quot;n/a&quot;, ancHiCut or ancLoCut ? &quot;* one print skipped&quot; : &quot;&quot;)
     calRow(cal, 2, &quot;daily ATR(&quot; + str.tostring(autoAtrLen) + &quot;), simple average&quot;, calNum(uAtr, &quot;#.##&quot;), &quot;&quot;)
     calRow(cal, 3, &quot;u (T2 - T1)&quot;, ok ? str.tostring(u, &quot;#.##&quot;) : &quot;needs 3+ levels&quot;, calNum(autoU, &quot;#.##&quot;))
     calRow(cal, 4, &quot;u = ATR ×&quot;, ok and not na(uAtr) and uAtr &gt; 0 ? str.tostring(u / uAtr, &quot;#.###&quot;) : &quot;n/a&quot;, str.tostring(autoUnit, &quot;#.###&quot;))

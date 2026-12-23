@@ -2493,7 +2493,24 @@ more), and say so on stderr.
 730.78, **718.35**, 729.58: a low 9.76 (5.3 u) under the next lowest pre-market low, in a five
 minutes when QQQ moved 0.2%. With it the computed SPY down trigger reads 718.06 instead of about
 727.8. GOAT ignored the same shape on GOOGL on 21 Dec (283.20 at 08:05, 6.2 u under the next low,
-recorded in that day's box note). No guard has been added: across the 72 calibration triggers
-every other extreme bar sits within 1.52 u of the next, so any cut between about 2 u and 5 u
-changes only these two cases, and whether TradingView's feed carries a print Yahoo does is not
-something this sandbox can see.
+recorded in that day's box note). Across the 72 calibration triggers every other extreme bar sits
+within 1.52 u of the next, so any cut between about 2 u and 5 u changes only these two cases.
+Whether TradingView's feed carries a print Yahoo does is not something this sandbox can see. The
+owner asked for a guard the same morning; it is the next section.
+
+### Wed 23 Dec: one bad pre-market print is skipped (`spikeCut`, 3 u)
+
+The owner: *"Add the spike guard"*. Where the most extreme pre-market high or low sits more than
+`spikeCut` u (3.0, declared last) past the next one from another 5m bar, the next one is used.
+That holds for the computed triggers and for the PreM H / L lines, which are then labelled
+`PreM H*` / `PreM L*`; the calibration panel marks the range the same way. `gen_pm.py` (`SPIKE`,
+checked against the Pine by `check_constants`) and `goat_calibrate.py` make the same cut. The
+guard needs a u, so with Levels source on Pasted only and the dashboard and calibration panel
+both off it does nothing.
+
+3 u is not fitted. The cut changes nothing between about 2 u and 5 u on the calibration data,
+and 3 sits in that gap with room either side. Rerun on the 36 GOAT ladders of 10-22 Dec, it moves
+exactly one trigger: GOOGL's 21 Dec down trigger, from a 7.47 u miss to 1.29 u. GOAT's trigger
+there sits above the next low, so it skipped the print too. The other 71 triggers are unchanged
+(45 of 72 within 0.10 u, as before), and so is the target test: 54% against 51% shifted, +3
+[-1, +7]. Today's SPY down trigger moves from 718.06 to 727.95.

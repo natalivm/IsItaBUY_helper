@@ -23,6 +23,9 @@ H={"User-Agent":"Mozilla/5.0"}; ET=timezone(timedelta(hours=-5))
 # with no pre-market, GAP u apart around the close (gen_close_yf.py); T1/T3 are GOAT's medians.
 UNIT,GAP,T1U,T1D,T3U,T3D = 0.15, 1.98, 1.35, 1.27, 5.23, 4.99
 BUF = 0.16
+# A pre-market high or low more than SPIKE u past the next bar's is one bad print and is skipped
+# (23 Dec 2026: SPY's 718.35 at 08:30, 5.3 u under every other bar). `spikeCut` in the Pine.
+SPIKE = 3.0
 
 def check_constants():
     """u/ATR is written down three times: here, in the other generator, and as `autoUnit` in
@@ -53,7 +56,7 @@ def check_constants():
     # time - gap 2.3, T1 1.2 on both sides, T3 4.2 / 5.8 - so a gray ladder drawn on the chart
     # and a ~line from this file disagreed by up to 0.33 u on the same anchor.
     off=[]
-    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D),('autoBuf',BUF)):
+    for name,want in (('autoTrigGap',GAP),('autoT1',T1U),('autoT1Dn',T1D),('autoT3',T3U),('autoT3Dn',T3D),('autoBuf',BUF),('spikeCut',SPIKE)):
         m=re.search(r'\b%s\s*=\s*input\.float\(\s*([\d.]+)'%name,pine)
         if not m: off.append('%s not found'%name)
         elif abs(float(m.group(1))-want)>1e-9: off.append('%s %s there, %s here'%(name,m.group(1),want))
@@ -157,16 +160,26 @@ def pm_mid(sym, day=None):
         raise SystemExit("%s: no pre-market bar before 09:15 ET for %s (newest bar the feed has "
                          "is %s). Refusing to anchor on an older session."
                          % (sym, day, newest.strftime('%Y-%m-%d %H:%M ET') if newest else 'none'))
-    hi, lo = max(his), min(los)
-    return (hi+lo)/2.0, hi, lo, spot
+    hs, ls = sorted(his, reverse=True), sorted(los)
+    hi, lo = hs[0], ls[0]
+    # the second value of each is the next bar's, for the SPIKE cut the caller makes with its u
+    return (hi+lo)/2.0, hi, lo, spot, (hs[1] if len(hs)>1 else None), (ls[1] if len(ls)>1 else None)
 
 check_constants()
 print('triggers %.2fu outside the pre-market high / low (bars before 09:15 ET): '
       'u = %.2f x simple ATR14  T1 %.2f/%.2f  T3 %.2f/%.2f'
       %(BUF,UNIT,T1U,T1D,T3U,T3D), file=sys.stderr)
 for t in sys.argv[1:]:
-    b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p,hi,lo,spot=pm_mid(t)
-    u=UNIT*a; bt,st=hi+BUF*u, lo-BUF*u
+    b=daily(t); a=atr14(b); d,_,_,c=b[-1]; p,hi,lo,spot,hi2,lo2=pm_mid(t)
+    u=UNIT*a
+    if SPIKE>0 and hi2 is not None and hi-hi2>SPIKE*u:
+        print('   # %s: pre-market high %.2f is %.1f u over the next bar\'s %.2f, skipped as one print'%(t,hi,(hi-hi2)/u,hi2), file=sys.stderr)
+        hi=hi2
+    if SPIKE>0 and lo2 is not None and lo2-lo>SPIKE*u:
+        print('   # %s: pre-market low %.2f is %.1f u under the next bar\'s %.2f, skipped as one print'%(t,lo,(lo2-lo)/u,lo2), file=sys.stderr)
+        lo=lo2
+    p=(hi+lo)/2.0
+    bt,st=hi+BUF*u, lo-BUF*u
     f=lambda xs:', '.join('%.2f'%x for x in xs)
     print('~%s: %s | %s'%(t,f([bt]+[bt+k*u for k in (T1U,T1U+1,T3U)]),
                             f([st]+[st-k*u for k in (T1D,T1D+1,T3D)])))
