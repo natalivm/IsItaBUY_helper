@@ -150,3 +150,11 @@ the stocks and checked on the other half (5m, 15m, 1h, daily), the window holds 
 it is weakest on 5m. After a break the middle estimate is typically off by 1.8-2.3 times, against 2.3-3.0 for one fixed
 number. The dates only cover patterns that did reach the target: about 1 in 10 possible ones, 1 in 6 forming, 1 in 3
 broken. Weekends and US market holidays (to the end of 2028) are skipped; half days are not shortened.
+
+**M/W, selling at the projected second top (Dec 23, tested, not adopted).** 77 stocks, both directions, after costs, held
+to the full target or the stop. Order resting at the first top, stop just past the level that cancels the shape: 5m -0.28R
+(7,634 trades), 15m -0.07R (3,498), 1h -0.02R (3,935), daily +0.03R (1,912). The retest entry on the same stocks: +0.04R,
++0.45R, +0.01R (1,100), +0.01R. Waiting for a red candle there, selling a little earlier, a stop one full height away, or
+entering once the second top is confirmed all land between -0.21R and +0.05R. Holding for up to 20 days without a target
+doesn't help either. Daily buys at a projected second bottom made +0.49R and daily shorts -0.32R, in five mostly rising
+years. Note the retest edge on 15m comes from one 60-day window and does not show on 1h over 18 months.
