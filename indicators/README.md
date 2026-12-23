@@ -12,7 +12,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
 | `mw_patterns.pine` | M/W: the double top, double bottom or head and shoulders (and inverse) forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
 
-`mw_patterns.pine` draws only the current pattern and deletes it once it finishes or fails. Its Fibonacci ladder is
+`mw_patterns.pine` draws only the current pattern, and keeps the last finished one in pale lines until a newer one forms. Its Fibonacci ladder is
 `fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
 US stocks over 60 days of Yahoo candles: about one breakout per stock per day on 5m and one every two days on 15m, and
 only about 37% (5m) and 35% (15m) of finished two-top shapes went on to break the neckline. A second top on a Fibonacci
