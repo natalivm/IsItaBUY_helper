@@ -60,9 +60,9 @@ for v, st, tag in sr:
     print("    %8.2f  %-4s %s" % (v, "*" * st if st else "-", tag))
 # The panel's 16 one-star minors were retired on 16 Dec at the owner's instruction, when TSLA's labels
 # overlapped: 29 of its 33 level labels sat between 297 and 453 (docs/tsla_panel_minors_retired_dec16.txt).
-check("16 levels parsed (3 left of the 19-level panel + 2 unrated from the Mon report + 1 left of the\n"
-      "        11 Dec one + 10 from the 21 Dec commentary), 352 from the 10 Dec video retired 13 Dec, 433.16\n"
-      "        15 Dec, the panel's 16 minors 16 Dec", len(sr) == 16)
+check("15 levels parsed (3 left of the 19-level panel + 2 unrated from the Mon report + 1 left of the\n"
+      "        11 Dec one + 9 from the 23 Dec report), 352 from the 10 Dec video retired 13 Dec, 433.16\n"
+      "        15 Dec, the panel's 16 minors 16 Dec", len(sr) == 15)
 panel = sr[:3]
 check("the 3 panel prices left come first and descend, as printed",
       [v for v, _, _ in panel] == [428.14, 417.83, 350.13])
@@ -86,11 +86,11 @@ if ARCHM.exists():
           len(_am_lines) == 16 and not any(l in plan for l in _am_lines)
           and not any(tp == v or tg == v for v, _, _ in _amsr for tp, _, tg, _ in rules))
 unrated = [v for v, st, _ in sr if st == 0]
-TSLA_21 = [437.79, 422.51, 399.46, 397.30, 376.79, 373.20, 349.25, 347.83, 268.09, 231.55]
-check("13 unrated levels, none given a star rating here",
+TSLA_23 = [437.79, 422.51, 408.35, 397.30, 382.29, 367.51, 349.25, 348.83, 268.09]
+check("12 unrated levels, none given a star rating here",
       unrated == [557.42, 498.83,
-                  348.23] + TSLA_21
-      and [f for (v, _, _), f in zip(sr, sr.froms) if v in TSLA_21] == ["2026-12-21"] * 10)
+                  348.23] + TSLA_23
+      and [f for (v, _, _), f in zip(sr, sr.froms) if v in TSLA_23] == ["2026-12-23"] * 9)
 # The 10 Dec video's TSLA level stood in the second box: 352, his triangle breakdown, a whole number
 # as spoken. His 344.3, the fib 1 at the 20 Nov low 344.33, was entered beside it and removed on 11 Dec
 # at the user's request, the Wicked trigger 344.31 a cent away marking the same low. 352 went on 13 Dec
@@ -128,11 +128,14 @@ check("297.83, spoken on 11 Dec, is retired, not rewritten, and 297.38, spoken 1
 # and the owner retired the flat line it also drew (docs/tsla_levels_retired_dec15.txt, below). On 21 Dec
 # the 17 Dec readings 435.58, 420.17, 346.78, 346.84, 269.49 and 231.35 became the was lines of the same
 # lines read again, and 374.79 and 348.53 are the steep daily channel's own values a week before, worked
-# out from the candles: none of them is listed.
-check("417.83 & 348.23 each listed once, no 21 Dec price twice, and none of the older readings at all",
-      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 348.23) + tuple(TSLA_21))
+# out from the candles: none of them is listed. On 22 Dec, for the 23 Dec report, 435.58, 420.17, 346.78
+# and 269.49 are the 16 Dec readings under the same weekly lines given again, and 346.84 of 17 Dec the
+# daily speed line's, 347.83 of 21 Dec going to the archive: none of them is listed, and 348.23 stays
+# in the notes beside 348.83.
+check("417.83 & 348.23 each listed once, no 23 Dec price twice, and none of the older readings at all",
+      all(sum(1 for v, _, _ in sr if v == p) == 1 for p in (417.83, 348.23) + tuple(TSLA_23))
       and not any(p in stars for p in (270.88, 433.16, 435.58, 420.17, 374.79, 348.53, 346.78, 346.84,
-                                       269.49, 231.35)))
+                                       269.49, 231.35, 347.83, 399.46, 373.20, 376.79, 231.55)))
 check("417.83 matches the line drawn on the chart; 453.40, the other, went with the minors",
       417.83 in stars and 453.40 not in stars and ARCHM.exists() and "\n453.40 *  session containment\n" in _am)
 check("the label on 432.42 is archived whole",
@@ -336,9 +339,12 @@ _a16_lines = [l for l in _a16_body.split("\n") if l and l not in ("TSLA:", "from
 check("22 lines archived, none still in the box, nor the 16 Dec date line",
       len(_a16_lines) == 22 and not any(l in plan.split("\n") for l in _a16_lines)
       and "\nfrom 2026-12-16\n" not in plan1)
+# The 260s came back on 22 Dec, as the 23 Dec report's target for a settlement below 349.25 in 1-2 mo,
+# not the 16 Dec call below 346.78 for the 260s in 3-5 mo.
 check("no 16 Dec call is left: 357.13 is no level and no trigger, 346.34 no level, no trigger and, since\n"
-      "        21 Dec, no was line, and the 420s, 346.34-348.23 and the 260s no target",
-      not any(tp in (357.13, 346.34) or tg in ("420s", "346.34-348.23", "260s") for tp, _, tg, _ in rules)
+      "        21 Dec, no was line, the 420s and 346.34-348.23 no target, and the 260s only 23 Dec's below 349.25",
+      not any(tp in (357.13, 346.34) or tg in ("420s", "346.34-348.23") for tp, _, tg, _ in rules)
+      and [(tp, dn, f) for (tp, dn, tg, _), f in zip(rules, rules.froms) if tg == "260s"] == [(349.25, True, "2026-12-23")]
       and not any(v in (357.13, 346.34) for v in stars) and not any(w and w[0] == 346.34 for w in sr.was))
 # --- the 21 Dec retirement ---
 # The commentary of Mon 21 Dec replaced the 17 Dec block. At the owner's word its date line, bias,
@@ -368,11 +374,56 @@ _t21_lines = [l for l in _t21_body.split("\n") if l and l not in ("TSLA:", "from
 check("22 lines archived, none still in the box, nor the 17 Dec date line",
       len(_t21_lines) == 22 and not any(l in plan.split("\n") for l in _t21_lines)
       and "\nTSLA:\nfrom 2026-12-17\n" not in "\n" + plan1)
-check("no 17 Dec call is left: 376.79, 397.30, 435.58, 346.84 and 346.78 trigger nothing, and 397.30,\n"
-      "        420.17-435.58, 420.17, 322.47, 297.38 and 269.49 are no target",
-      not any(tp in (376.79, 397.30, 435.58, 346.84, 346.78) for tp, _, _, _ in rules)
+# 397.30 triggers again from 22 Dec: the 23 Dec report's daily close above it for 422.51 in 3-5 d, not the
+# 17 Dec call above it for 420.17-435.58.
+check("no 17 Dec call is left: 376.79, 435.58, 346.84 and 346.78 trigger nothing, 397.30 only 23 Dec's for\n"
+      "        422.51, and 397.30, 420.17-435.58, 420.17, 322.47, 297.38 and 269.49 are no target",
+      not any(tp in (376.79, 435.58, 346.84, 346.78) for tp, _, _, _ in rules)
+      and [(dn, tg, f) for (tp, dn, tg, _), f in zip(rules, rules.froms) if tp == 397.30] == [(False, 422.51, "2026-12-23")]
       and not any(tg in (397.30, "420.17-435.58", 420.17, 322.47, 297.38, 269.49) for _, _, tg, _ in rules)
       and not any(v in stars for v in (435.58, 420.17, 346.84, 346.78, 322.47, 297.38, 269.49, 231.35)))
+# --- the 22 Dec retirement ---
+# The Wicked Stocks daily Tesla report for Wed 23 Dec replaced the 21 Dec block on the evening of 22 Dec,
+# at the owner's word (yes, to replacing the 21 Dec block with the new review). Its date line, bias,
+# 10 levels with their 8 was lines and 4 calls went to the archive first, verbatim, and the 23 Dec block
+# took its place in the first box, written as short trading notes as on 21 Dec.
+ARCHT22 = DOCS / 'tsla_plan_retired_dec22.txt'
+print("\nTSLA: the 22 Dec retirement")
+check("the 22 Dec archive exists", ARCHT22.exists())
+_t22 = open(ARCHT22, encoding='utf-8').read() if ARCHT22.exists() else ""
+_t22_body = _t22[_t22.index("\nTSLA:\n") + 1:] if ARCHT22.exists() else ""
+_, _, t22sr, t22rules, t22bias = parse(_t22_body, "TSLA")
+check("it holds the 21 Dec block's 10 levels, unrated with their notes, and the 8 was lines under them",
+      [(v, st) for v, st, _ in t22sr] == [(v, 0) for v in (437.79, 422.51, 399.46, 397.30, 376.79, 373.20, 349.25,
+                                                           347.83, 268.09, 231.55)]
+      and all(t for _, _, t in t22sr) and set(t22sr.froms) == {"2026-12-21"}
+      and [w for w in t22sr.was if w] == [(435.58, "2026-12-14"), (420.17, "2026-12-14"), (374.79, "2026-12-14"),
+                                          (348.53, "2026-12-14"), (346.78, "2026-12-14"), (346.84, "2026-12-17"),
+                                          (269.49, "2026-12-14"), (231.35, "2026-12-14")])
+check("it holds the 4 calls of 21 Dec, in order, each with its time, and the 21 Dec bias",
+      [(a, b, c) for a, b, c, _ in t22rules] == [(349.25, False, 422.51), (349.25, True, 268.09),
+                                                 (437.79, False, 498.83), (437.79, False, "550s")]
+      and t22rules.froms == ["2026-12-21"] * 4
+      and [w[3] for w in t22rules.wins] == ["2–3 wk", "by 28 Feb", "≤2 mo", "3–5 mo"]
+      and t22bias.startswith("Day, buy the steep channel bottom, 373.20 today"))
+# 437.79's line is the one the 23 Dec report gives again in the same words, the range top with a close
+# above it for 498.83, so it is in both, and 346.84 of 17 Dec, 347.83's was line, is 348.83's now.
+_t22_lines = [l for l in _t22_body.split("\n") if l and l not in ("TSLA:", "from 2026-12-21")]
+check("23 lines archived, none still in the box but 437.79's, given again in the same words, and the was\n"
+      "        line 346.84, now 348.83's, nor the 21 Dec date line",
+      len(_t22_lines) == 23
+      and [l for l in _t22_lines if l in plan.split("\n")] == ["437.79 -  Range top. ▲ → 498.83",
+                                                               "was 346.84 on 2026-12-17"]
+      and "\nTSLA:\nfrom 2026-12-21\n" not in "\n" + plan1)
+check("no 21 Dec call is left: 373.20, 399.46, 376.79, 347.83 and 231.55 are no level, no trigger and no\n"
+      "        target, 268.09 no target, and the calls above 349.25 and 437.79 for 422.51 and 498.83 are 23 Dec's,\n"
+      "        in 3-5 wk and 1-2 mo",
+      not any(v in stars for v in (373.20, 399.46, 376.79, 347.83, 231.55))
+      and not any(tp in (373.20, 399.46, 376.79, 347.83, 231.55) or tg in (373.20, 399.46, 376.79, 347.83, 231.55,
+                                                                           268.09) for tp, _, tg, _ in rules)
+      and [(w[3], f) for (tp, dn, tg, _), w, f in zip(rules, rules.wins, rules.froms)
+           if (tp, dn, tg) in ((349.25, False, 422.51), (437.79, False, 498.83))]
+      == [("3–5 wk", "2026-12-23"), ("1–2 mo", "2026-12-23")])
 # The lines read again are drawn at the new reading, sloped from the old one: the price given is never
 # changed, and the older reading is its was line. On 21 Dec the daily speed line read 347.83, two
 # sessions after 346.84 of 17 Dec. The weekly lines, 437.79, 422.51, 349.25, 268.09 and 231.55, date
@@ -381,17 +432,19 @@ check("no 17 Dec call is left: 376.79, 397.30, 435.58, 346.84 and 346.78 trigger
 # (yes replace it, slope them from the candles) its older reading is its value on Mon 14 Dec worked out
 # from the candles, the bottom through the 11 Dec low 343.60 and 373.20, 4.93 a session, the top
 # parallel. A Monday a week back is the steepest real reading the calendar-day count allows.
-check("437.79, 422.51, 399.46, 373.20, 349.25, 347.83, 268.09 and 231.55 carry the readings before them\n"
-      "        as was lines",
+# On 22 Dec the 23 Dec report gave the weekly lines again at the same prices, 437.79, 422.51, 349.25
+# and 268.09. Each keeps the reading before it, now dated a weekly bar before the block's Wednesday,
+# 16 Dec, so each steps the same weekly move as on 21 Dec. 348.83 is the daily speed line read a third
+# time; its was line is 346.84 of Thu 17 Dec, the reading that spans a weekend (see TSLA_WAS below).
+check("437.79, 422.51, 349.25, 348.83 and 268.09 carry the readings before them as was lines",
       [(v, w) for (v, _, _), w in zip(sr, sr.was) if w] ==
-      [(437.79, (435.58, "2026-12-14")), (422.51, (420.17, "2026-12-14")), (399.46, (374.79, "2026-12-14")),
-       (373.20, (348.53, "2026-12-14")), (349.25, (346.78, "2026-12-14")), (347.83, (346.84, "2026-12-17")),
-       (268.09, (269.49, "2026-12-14")), (231.55, (231.35, "2026-12-14"))])
+      [(437.79, (435.58, "2026-12-16")), (422.51, (420.17, "2026-12-16")), (349.25, (346.78, "2026-12-16")),
+       (348.83, (346.84, "2026-12-17")), (268.09, (269.49, "2026-12-16"))])
 # Every note of the block shows on the chart: the label prints a note up to labNote characters, 26 by
 # default, and a longer one as … with the words on hover (21 Dec, at the owner's word: tradable and
 # visible, not his words copied).
-check("every 21 Dec note is 26 characters or fewer, so it shows on the chart at the default",
-      all(len(n) <= 26 for (v, _, n), f in zip(sr, sr.froms) if f == "2026-12-21")
+check("every 23 Dec note is 26 characters or fewer, so it shows on the chart at the default",
+      all(len(n) <= 26 for (v, _, n), f in zip(sr, sr.froms) if f == "2026-12-23")
       and 'labNote  = input.int(26, "Notes on the chart up to (characters)"' in src)
 
 # --- nothing leaks between tickers ---
@@ -415,36 +468,39 @@ check("and it is the failure it guards against: a colon in the second of three c
 print("\nif-then rules")
 for tp, dn, tg, note in rules:
     print("    %s %-7s =>  %-7s  %s" % ("<" if dn else ">", tp, tg, note[:58]))
-# The 21 Dec commentary's four calls, entered 21 Dec. Every one answers to 21 Dec, the day they were made.
-check("4 rules parsed, all from 21 Dec", len(rules) == 4 and all(f == "2026-12-21" for f in rules.froms))
-check("1 down and 3 up", sum(1 for _, d, _, _ in rules if d) == 1)
+# The 23 Dec report's six calls, entered 22 Dec. Every one answers to 23 Dec, the day they were made for.
+check("6 rules parsed, all from 23 Dec", len(rules) == 6 and all(f == "2026-12-23" for f in rules.froms))
+check("2 down and 4 up", sum(1 for _, d, _, _ in rules if d) == 2)
 check("every rule's note survives", all(n for _, _, _, n in rules))
 _trip = [(a, b, c) for a, b, c, _ in rules]
-check("holding above 349.25, the upper 340s, leads to 422.51 in 2–3 wk", (349.25, False, 422.51) in _trip)
-check("a close this week under 349.25 leads to 268.09 by the end of Feb", (349.25, True, 268.09) in _trip)
+check("a daily close above 397.30 leads to 422.51 in 3–5 d, below 367.51 to the upper 340s in 3–5 d",
+      _trip[:2] == [(397.30, False, 422.51), (367.51, True, "348.23-349.25")]
+      and [w[3] for w in rules.wins[:2]] == ["3–5 d", "3–5 d"])
+check("holding above 349.25, the upper 340s, leads to 422.51 in 3–5 wk", (349.25, False, 422.51) in _trip)
+check("a settlement under 349.25 leads to the 260s in 1–2 mo", (349.25, True, "260s") in _trip)
 check("437.79 above leads to 498.83 and the 550s, the last a zone in words as said",
       [(a, b, c) for a, b, c in _trip if a == 437.79] == [(437.79, False, 498.83), (437.79, False, "550s")])
-# The day trade is the steep daily channel, 373.20 to 399.46 today and rising. A call fires on a close
-# through a fixed price, and a level on a trigger's price draws as the flat trigger, its note on hover,
-# so the two channel lines would lose both their slope and their words. They are plain sloped levels,
-# the close through each said in its note, and there is no call on either: a fixed 399.46 would fire on
-# a close inside the channel from Tuesday on.
-check("373.20 and 399.46 are sloped levels and no trigger, so each draws its slope with its note on the chart",
-      all(p in stars and not any(tp == p or tg == p for tp, _, tg, _ in rules) for p in (373.20, 399.46))
-      and all(w for (v, _, _), w in zip(sr, sr.was) if v in (373.20, 399.46)))
-check("437.79 and 349.25 are listed and are triggers, so each draws once with its note in the hover",
-      all(p in stars and any(tp == p for tp, _, _, _ in rules) for p in (437.79, 349.25))
+# The day trade, buy 382.29 and sell 397.30, and the fall to 367.51 on a break or open below 382.29, are
+# for the session: a call fires on a close, so they are in the notes and the bias. 422.51 is the swing
+# sell, also in the bias, and the target of both longs.
+check("397.30, 367.51, 437.79 and 349.25 are listed and are triggers, so each draws once with its note in\n"
+      "        the hover",
+      all(p in stars and any(tp == p for tp, _, _, _ in rules) for p in (397.30, 367.51, 437.79, 349.25))
       and "not (showTrig and isTrigger(srPx.get(i)))" in src)
-check("the day trade and the swing sells are in the bias and the notes, not calls",
-      not any(tp in (373.20, 399.46, 397.30, 376.79, 422.51) for tp, _, _, _ in rules)
-      and "Day, buy the steep channel bottom, 373.20 today, sell its top, 399.46 today" in bias
+check("the day trade and the swing sell are in the bias and the notes, not calls",
+      not any(tp in (382.29, 408.35, 422.51) for tp, _, _, _ in rules)
+      and "Day, buy 382.29, sell 397.30; < 382.29 → 367.51" in bias
       and "sell 422.51–437.79" in bias)
-check("bias captured, the 21 Dec one", bias.startswith("Day, buy the steep channel bottom, 373.20 today"))
-# 437.79 and 349.25 draw flat as their triggers, their was lines kept for the hover; 422.51 and 268.09
-# are levels and targets, and draw sloped with their windows on the label.
-check("422.51 and 268.09 are levels and targets, no trigger, so each draws sloped with its window",
-      all(p in stars and any(tg == p for _, _, tg, _ in rules) and not any(tp == p for tp, _, _, _ in rules)
-          for p in (422.51, 268.09)))
+check("bias captured, the 23 Dec one", bias.startswith("Momentum neutral. Day, buy 382.29, sell 397.30"))
+# 437.79 and 349.25 draw flat as their triggers, their was lines kept for the hover. 422.51 is a level
+# and a target and draws sloped with its window on the label; 348.83 and 268.09 draw sloped with their
+# notes, 268.09 no target now, the call below 349.25 naming the 260s in words.
+check("422.51 is a level and a target, no trigger, so it draws sloped with its window",
+      422.51 in stars and any(tg == 422.51 for _, _, tg, _ in rules) and not any(tp == 422.51 for tp, _, _, _ in rules)
+      and any(w for (v, _, _), w in zip(sr, sr.was) if v == 422.51))
+check("348.83 and 268.09 are sloped levels and no trigger, so each draws its slope with its note on the chart",
+      all(p in stars and not any(tp == p or tg == p for tp, _, tg, _ in rules) for p in (348.83, 268.09))
+      and all(w for (v, _, _), w in zip(sr, sr.was) if v in (348.83, 268.09)))
 print("    bias: " + bias)
 
 # --- MSFT, added 6 Dec from the Wicked Market Leaders weekly report ---
@@ -521,13 +577,15 @@ check("no target is lost in the collapse",
       sorted(re.sub(r" \(.*?\)", "", x) for tp, dn in drawn
              for x in trig_targets(mrules, tp, dn).split(" / "))
       == sorted(tg if isinstance(tg, str) else "%g" % tg for _, _, tg, _ in mrules))
-# TSLA's 21 Dec rules hang off three triggers: 349.25 above and below with one target each, and 437.79
-# above with two.
+# TSLA's 23 Dec rules hang off five triggers: 397.30 above and 367.51 below with one target each, 349.25
+# above and below with one each, and 437.79 above with two.
 tdrawn = [i for i in range(len(rules)) if first_trig(rules, i)]
-check("TSLA's 4 rules draw as 3 triggers", len(tdrawn) == 3)
+check("TSLA's 6 rules draw as 5 triggers", len(tdrawn) == 5)
+check("397.30 above and 367.51 below list one target each, with its time",
+      trig_targets(rules, 397.30, False) == "422.51 (3–5 d)" and trig_targets(rules, 367.51, True) == "348.23-349.25 (3–5 d)")
 check("349.25 above and below list one target each, with its time",
-      trig_targets(rules, 349.25, False) == "422.51 (2–3 wk)" and trig_targets(rules, 349.25, True) == "268.09 (by 28 Feb)")
-check("437.79 above lists its two", trig_targets(rules, 437.79, False) == "498.83 (≤2 mo) / 550s (3–5 mo)")
+      trig_targets(rules, 349.25, False) == "422.51 (3–5 wk)" and trig_targets(rules, 349.25, True) == "260s (1–2 mo)")
+check("437.79 above lists its two", trig_targets(rules, 437.79, False) == "498.83 (1–2 mo) / 550s (3–5 mo)")
 
 # --- META, added 6 Dec from a weekly chart and the commentary read over it ---
 # Like MSFT, no star panel came with it, so every level must come back unrated. Two things are
@@ -1874,8 +1932,8 @@ check("IWM: 265, lost on 10 Dec, and 266 are green, to recapture; 260 under them
 # window must be the one the words say. Calls that name no time carry no tag.
 print("\ntime windows")
 WINDOWS = {
-    "TSLA":  {(349.25, False): "2–3 wk", (349.25, True): "by 28 Feb", (437.79, False, 498.83): "≤2 mo",
-              (437.79, False, "550s"): "3–5 mo"},
+    "TSLA":  {(397.30, False): "3–5 d", (367.51, True): "3–5 d", (349.25, False): "3–5 wk", (349.25, True): "1–2 mo",
+              (437.79, False, 498.83): "1–2 mo", (437.79, False, "550s"): "3–5 mo"},
     "MSFT":  {(457.30, False, 505.49): "", (457.30, False, "540s-550s"): "2–3 mo", (457.30, True): "by 31 Mar"},
     "META":  {(679.60, False): "2–3 mo"},
     "MU":    {(720.69, False): "2–3 mo"},
@@ -1917,8 +1975,10 @@ for tk, want in WINDOWS.items():
 # without a time name none: MSFT > 457.30 for 505.49, META > 807.59 for 1000 and < 679.60 for 547.84
 # (the two to three months are for bottom picking it), AMZN > 262.48 for 309.78 and < 240.12 for 200-212,
 # TSM > 318.48 for the mid 380s, and AVGO < 348.07 for 289.96, "within several weeks". 26 from 21 Dec,
-# when TSLA's 17 Dec block went with its eight for the 21 Dec block's four, every call timed.
-check("26 tags in the plan, each one entered on purpose", ntag == 26)
+# when TSLA's 17 Dec block went with its eight for the 21 Dec block's four, every call timed. 28 from
+# 22 Dec, when the 23 Dec TSLA report's six replaced those four, every call timed again. SPY's call below
+# 696.49, retired the same day, named no time.
+check("28 tags in the plan, each one entered on purpose", ntag == 28)
 spcx = parse(BOXES, "SPCX")[3]
 by = [w[2] for w in spcx.wins if w[2]]
 check("SPCX's by-the-end-of-January call is a deadline of 31 Jan 2027", by == [(2027, 1, 31)])
@@ -2018,7 +2078,7 @@ check("357.13 is 61.8% of Fri's low 343.60 to Tue's high 379.02, taken off the h
       "        and Tue's high met 376.79, the 3–5 d target",
       _TB["l"][_t11] == 343.60 and _TB["h"][_t15] == 379.02
       and round(379.02 - 0.618 * (379.02 - 343.60), 2) == 357.13 and _TB["h"][_t15] >= 376.79)
-# The 21 Dec block runs on Yahoo's candles to Fri 18 Dec (tools/fixtures/tsla_daily_dec18.json, which
+# The 21 Dec block ran on Yahoo's candles to Fri 18 Dec (tools/fixtures/tsla_daily_dec18.json, which
 # agrees with tsla_daily_dec16.json on every candle of 1 to 16 Dec). Thu 17 Dec closed 376.03, just
 # under 376.79, and Fri 18 Dec 393.33, so the 17 Dec call above 376.79 for 397.30 fired on Friday's close.
 _T18 = _json.load(open(pathlib.Path(__file__).resolve().parent / "fixtures" / "tsla_daily_dec18.json"))["TSLA"]
@@ -2030,7 +2090,8 @@ check("the 1 to 18 Dec candles agree with the 16 Dec block's on every day they h
       and _TC["t"][:len(_TB["t"])] == _TB["t"])
 check("the 17 Dec call above 376.79 fired on Fri 18 Dec's close, 393.33, and on no other since 30 Nov",
       day_fires("TSLA", 376.79, False, bars=_TC) == ["2026-12-18"] and _TC["c"][-2] < 376.79 < _TC["c"][-1])
-# The steep daily channel of 21 Dec, its bottom 373.20 and top 399.46 today. Not given before; drawn from
+# The steep daily channel of 21 Dec, its bottom 373.20 and top 399.46 that day, archived 22 Dec with its
+# block (docs/tsla_plan_retired_dec22.txt). Not given before; drawn from
 # the candles at the owner's word (yes replace it, slope them from the candles). The bottom runs through
 # the 11 Dec low, 343.60, and 373.20 six sessions on, 4.93 a session, and the top is parallel. Every
 # candle from 11 to 18 Dec sits inside it: the 16 Dec low 0.53 over the bottom, the 15 and 18 Dec highs
@@ -2150,11 +2211,11 @@ check("TSLA: the two **** containments keep full lines", 428.14 in full and 417.
 check("TSLA: no tick left, the 16 single-star minors retired 16 Dec, every one of them a tick if restored",
       tick == [] and len(_amsr) == 16 and all(0 < st < FULL for _, st, _ in _amsr))
 check("TSLA: the *** weekly containment draws full", 350.13 in full)
-check("TSLA: the 11 unrated levels off a trigger are not made ticks",
+check("TSLA: the 8 unrated levels off a trigger are not made ticks",
       all(v in full for v in (557.42, 498.83, 348.23,
-                              422.51, 399.46, 397.30, 376.79, 373.20, 347.83, 268.09, 231.55)))
-check("TSLA: 437.79 and 349.25, levels on a trigger, draw as the trigger",
-      all(p in trig and p not in full for p in (437.79, 349.25)))
+                              422.51, 408.35, 382.29, 348.83, 268.09)))
+check("TSLA: 437.79, 397.30, 367.51 and 349.25, levels on a trigger, draw as the trigger",
+      all(p in trig and p not in full for p in (437.79, 397.30, 367.51, 349.25)))
 for tk in ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AVGO", "AMD", "SNDK", "AKAM",
            "SPY", "QQQ", "NVDA", "IWM", "VIX"):
     check("%s: every level unrated, so no tick and no line lost" % tk, split_levels(tk)[0] == [])
@@ -2467,22 +2528,22 @@ LEADERS19 = ("MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC
 check("sixteen blocks in the second box carry a from line, two for the 10 Dec video (SPY, IWM), the\n"
       "        user's three Friday maps for 17 Dec and eleven for the Market Leaders weekly of 19 Dec; the\n"
       "        12 Dec blocks, AVGO's of 14 Dec and META's and AMZN's of 10 Dec all gone; in the first, TSLA's\n"
-      "        21 Dec commentary, AMD's of 6 Dec and AKAM's of 8 Dec",
+      "        23 Dec report, AMD's of 6 Dec and AKAM's of 8 Dec",
       plan2.count("\nfrom 2026-12-10\n") == 2 and plan2.count("\nfrom 2026-12-17\n") == 3
       and plan2.count("\nfrom 2026-12-19\n") == 11
       and all(plan2.count("\n%s:\nfrom 2026-12-19\n" % tk) == 1 for tk in LEADERS19)
       and all(d not in plan for d in ("\nfrom 2026-12-11\n", "\nfrom 2026-12-12\n", "\nfrom 2026-12-13\n",
                                       "\nfrom 2026-12-14\n", "\nfrom 2026-12-15\n", "\nfrom 2026-12-16\n"))
-      and plan1.count("\nfrom 2026-12-06\n") == 1 and plan1.count("\nfrom 2026-12-21\n") == 1
-      and "\nfrom 2026-12-17\n" not in plan1
+      and plan1.count("\nfrom 2026-12-06\n") == 1 and plan1.count("\nfrom 2026-12-23\n") == 1
+      and "\nfrom 2026-12-17\n" not in plan1 and "\nfrom 2026-12-21\n" not in plan1
       and plan1.count("\nfrom 2026-12-08\n") == 1 and plan1.count("\nfrom 2026-") == 3
       and plan.count("\nfrom 2026-") == 19)
 check("every 19 Dec call answers to 19 Dec, SPY's and IWM's to 10 Dec, every map's to 17 Dec and TSLA's\n"
-      "        to 21 Dec",
+      "        to 23 Dec",
       all(_fr[tk] == ["2026-12-19"] for tk in LEADERS19 if tk != "AMD")
       and _fr["AMD"] == ["2026-12-06", "2026-12-19"]
       and _fr["SPY"] == ["2026-12-10"] and _fr["IWM"] == ["2026-12-10"]
-      and _fr["TSLA"] == ["2026-12-21"] and _fr["AKAM"] == ["2026-12-08"]
+      and _fr["TSLA"] == ["2026-12-23"] and _fr["AKAM"] == ["2026-12-08"]
       and _fr["QQQ"] == ["2026-12-17"] and _fr["NVDA"] == ["2026-12-17"] and _fr["SNDK"] == ["2026-12-17"]
       and all(f for tk in TICKERS for f in parse(BOXES, tk)[3].froms))
 check("the Pine reads the line, keeps the day with each call and starts no clock before it",
@@ -2554,9 +2615,10 @@ def lbar(sym, day, k):
 # the 14 Dec one above 345.34 with its block on 15 Dec, the 15 Dec one above 345.84 with its block on
 # 16 Dec, and the 16 Dec one above 346.34, in force from Wednesday's close, with its block on 17 Dec.
 # The 17 Dec one above 346.84, in force from Thursday's close, went with its block on 21 Dec, and the
-# 21 Dec one above 349.25 starts its clock at Monday's close and no earlier. These run on TSLA's candles
+# 21 Dec one above 349.25 started its clock at Monday's close and no earlier. These run on TSLA's candles
 # to Fri 18 Dec (_TC, the fixtures with 14 to 18 Dec added; every other check keeps the fixtures to
-# 11 Dec), so Monday is put where Friday closed, then under 349.25. The 17 Dec calls run on their archive.
+# 11 Dec), so Monday is put where Friday closed, then under 349.25. The 17 Dec calls run on their archive,
+# and since 22 Dec the 21 Dec calls on theirs (docs/tsla_plan_retired_dec22.txt).
 def tcall(tp, dn, tg=None, extra=(), rules=None, bars=None):
     return [r for r in _swp.run_calls(parse(BOXES, "TSLA")[3] if rules is None else rules,
                                       _TC if bars is None else bars, extra, "2026-11-30", 0.75)
@@ -2565,18 +2627,56 @@ def mon21(c=None):
     return (("2026-12-21", _TC['c'][-1] if c is None else c),)
 # 349.25 was crossed both ways before the call was made, down on the 9 Dec close and up on the 14 Dec
 # one: the chart draws those arrows and they start no clock.
-_th, _thw = tcall(349.25, False, 422.51), tcall(349.25, False, 422.51, mon21())
+_th, _thw = tcall(349.25, False, 422.51, rules=t22rules), tcall(349.25, False, 422.51, mon21(), rules=t22rules)
 check("TSLA's holding call above 349.25 waits for 21 Dec, the day it was made, and is in force from that\n"
       "        close if it holds where Friday's did, the 14 Dec cross up starting nothing; the closes below\n"
       "        349.25 and above 437.79 fire nothing",
       _th['frm'] == "2026-12-21" and _th['pending'] and _th['fire'] is None and _th['arrows'] == ["2026-12-14"]
       and _thw['fire'] == "2026-12-21" and _thw['held'] and _thw['arrows'] == ["2026-12-14"]
-      and all(tcall(tp, dn, extra=mon21())['fire'] is None for tp, dn in ((349.25, True), (437.79, False))))
-_tdn = tcall(349.25, True, 268.09, mon21(345.00))
+      and all(tcall(tp, dn, extra=mon21(), rules=t22rules)['fire'] is None for tp, dn in ((349.25, True), (437.79, False))))
+_tdn = tcall(349.25, True, 268.09, mon21(345.00), rules=t22rules)
 check("a close today under 349.25 fires the call for 268.09 by 28 Feb on 21 Dec, a daily close being all the\n"
       "        script reads, and the holding call above it is not in force",
       _tdn['fire'] == "2026-12-21" and not _tdn['held'] and _tdn['arrows'] == ["2026-12-09", "2026-12-21"]
-      and tcall(349.25, False, 422.51, mon21(345.00))['fire'] is None)
+      and tcall(349.25, False, 422.51, mon21(345.00), rules=t22rules)['fire'] is None)
+# Mon 21 and Tue 22 Dec, from Yahoo, the regular session: tools/fixtures/tsla_daily_dec22.json holds
+# 1 to 22 Dec and agrees with tsla_daily_dec18.json on every candle of 1 to 18 Dec.
+_T22 = _json.load(open(pathlib.Path(__file__).resolve().parent / "fixtures" / "tsla_daily_dec22.json"))["TSLA"]
+_TD = {k: FB["TSLA"][k] + [_T22[k][i] for i, d in enumerate(_T22["t"]) if d > FB["TSLA"]["t"][-1]]
+       for k in ("t", "o", "h", "l", "c")}
+check("the 1 to 22 Dec candles agree with the 18 Dec ones on every day they hold, and add Mon and Tue",
+      all(_T22[k][:len(_T18["t"])] == _T18[k] for k in ("t", "o", "h", "l", "c"))
+      and _TD["t"][-2:] == ["2026-12-21", "2026-12-22"] and _TD["c"][-2:] == [391.54, 392.16]
+      and _TD["h"][-2:] == [406.20, 393.13] and _TD["l"][-2:] == [391.31, 382.68]
+      and _TD["t"][:len(_TC["t"])] == _TC["t"])
+# How the 21 Dec calls stood when they went: the one above 349.25 in force from Monday's close, 391.54,
+# its first session, 422.51 not reached; nothing else fired.
+check("on the candles to Tue 22 Dec the 21 Dec call above 349.25 was in force from Monday's close, 422.51\n"
+      "        not reached, the high 406.20; the calls below 349.25 and above 437.79 fired nothing",
+      tcall(349.25, False, 422.51, rules=t22rules, bars=_TD)['fire'] == "2026-12-21"
+      and tcall(349.25, False, 422.51, rules=t22rules, bars=_TD)['held'] and max(_TD["h"][-2:]) < 422.51
+      and all(tcall(tp, dn, rules=t22rules, bars=_TD)['fire'] is None for tp, dn in ((349.25, True), (437.79, False))))
+# The 23 Dec calls start their clocks at Wednesday's close and no earlier. 349.25 and 367.51 were
+# crossed before they were made, the chart's arrows starting nothing; 397.30 has not been closed above
+# since 4 Dec's 410.65, before the gap down.
+def wed23(c):
+    return (("2026-12-23", c),)
+_t23 = lambda tp, dn, extra=(): tcall(tp, dn, extra=extra, bars=_TD)
+check("the six 23 Dec calls wait for Wed 23 Dec, none fired, 397.30 never closed above since the gap",
+      all(r['frm'] == "2026-12-23" and r['pending'] and r['fire'] is None
+          for r in _swp.run_calls(rules, _TD, (), "2026-11-30", 0.75))
+      and _t23(397.30, False)['arrows'] == [] and _t23(367.51, True)['arrows'] == ["2026-12-08"]
+      and _TD["c"][_TD["t"].index("2026-12-04")] == 410.65 > 397.30 > max(_TD["c"][_TD["t"].index("2026-12-07"):]))
+check("Wed closing where Tue did puts the holding call above 349.25 in force, for 422.51 in 3-5 wk, and fires\n"
+      "        neither 3-5 d call",
+      _t23(349.25, False, wed23(392.16))['fire'] == "2026-12-23" and _t23(349.25, False, wed23(392.16))['held']
+      and _t23(397.30, False, wed23(392.16))['fire'] is None and _t23(367.51, True, wed23(392.16))['fire'] is None)
+check("a Wed close above 397.30 fires the 3-5 d buy for 422.51, one below 367.51 the 3-5 d sell for the\n"
+      "        upper 340s, the holding call above 349.25 in force either way",
+      _t23(397.30, False, wed23(400.00))['fire'] == "2026-12-23"
+      and _t23(367.51, True, wed23(365.00))['fire'] == "2026-12-23"
+      and all(_t23(349.25, False, wed23(c))['held'] for c in (400.00, 365.00))
+      and _t23(349.25, True, wed23(365.00))['fire'] is None)
 # How the 17 Dec calls stood when they went (docs/tsla_plan_retired_dec21.txt): the one above 346.84 in
 # force from Thursday's close, 376.03, its first session, and the one above 376.79 fired on Friday's.
 _f17, _h17 = tcall(376.79, False, rules=t21rules), tcall(346.84, False, 420.17, rules=t21rules)
@@ -2661,18 +2761,19 @@ print("    %d levels draw as a trigger and had their own note nowhere on the cha
 # triggers are levels with words, 16 in their own blocks and 4 in the first box, the 6 Dec levels
 # META 679.60, MU 720.69, TSM 318.48 and PLTR 209.58, not entered twice. 34 from 21 Dec, TSLA's two now
 # 349.25 and 437.79: the 21 Dec block's day trade lines, 373.20 and 399.46, are sloped levels and no
-# trigger, so their notes are on the chart.
+# trigger, so their notes are on the chart. 36 from 22 Dec, TSLA's four now 349.25, 367.51, 397.30 and
+# 437.79: the 23 Dec report's 3-5 d calls hang off a level each.
 _h19 = [(tk, v) for tk, v in _hid if tk in LEADERS19 and v in [p for p, _, _ in parse(plan2, tk)[2]]]
 check("a level that draws as a trigger keeps its own words, on the trigger's hover",
-      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 34
+      "levelWords(float v) =>" in src and "string lw = levelWords(tp)" in src and len(_hid) == 36
       and {("NVDA", 132), ("NVDA", 138), ("QQQ", 659), ("QQQ", 666), ("SNDK", 92), ("SNDK", 95), ("SNDK", 98.50)}
       <= set(_hid)
       and len(_h19) == 16 and ("AMD", 382.61) in _hid
       and {("META", 679.60), ("MU", 720.69), ("TSM", 318.48), ("PLTR", 209.58)} <= set(_hid)
-      and [v for tk, v in _hid if tk == "TSLA"] == [349.25, 437.79]
+      and [v for tk, v in _hid if tk == "TSLA"] == [349.25, 367.51, 397.30, 437.79]
       and level_words("MSFT", 457.30).startswith("Channel bottom. A settlement this wk above it & 453.76")
       and level_words("MSFT", 453.14, A19["MSFT"][2]).startswith("Ceiling of the broken support")
-      and level_words("TSLA", 349.25) == "Swing buy. Wkly ▼ → 268.09")
+      and level_words("TSLA", 349.25) == "Swing buy. ▼ → the 260s")
 
 # --- a line read twice draws sloped (12 Dec, on request) ---
 # The 23 readings retired on 12 Dec were last week's readings of lines the 12 Dec weekly read again.
@@ -2696,8 +2797,15 @@ _was = sorted((tk, lv.was[i][0], lv[i][0]) for tk, lv in _lv.items() for i in ra
 # so 435.58, 420.17, 346.78, 346.84, 269.49 and 231.35 are the was lines of 437.79, 422.51, 349.25,
 # 347.83, 268.09 and 231.55, and 433.16, 346.34 and 270.88 are archived (docs/tsla_plan_retired_dec21.txt).
 # The steep daily channel's two lines take their 14 Dec values from the candles, at the owner's word.
-TSLA_WAS = [("TSLA", 231.35, 231.55), ("TSLA", 269.49, 268.09), ("TSLA", 346.78, 349.25), ("TSLA", 346.84, 347.83),
-            ("TSLA", 348.53, 373.20), ("TSLA", 374.79, 399.46), ("TSLA", 420.17, 422.51), ("TSLA", 435.58, 437.79)]
+# The 23 Dec report reads four of the weekly lines again at the same prices, so 435.58, 420.17, 346.78
+# and 269.49 stay the was lines of 437.79, 422.51, 349.25 and 268.09, dated a weekly bar before the
+# block's Wednesday, 16 Dec, and the daily speed line a third time, 348.83. Its was line is 346.84 of
+# Thu 17 Dec, not 347.83 of Mon 21: the steps are 0.50 a session, and over two calendar days the script
+# would climb 3.50 a week, 4.00 over the chart by 12 Jan with the weekends and holidays; over six, the
+# reading that spans a weekend, it stays within 0.81. The channel, 231.55 and 347.83 went to the archive
+# (docs/tsla_plan_retired_dec22.txt), where the checks below still read them.
+TSLA_WAS = [("TSLA", 269.49, 268.09), ("TSLA", 346.78, 349.25), ("TSLA", 346.84, 348.83), ("TSLA", 420.17, 422.51),
+            ("TSLA", 435.58, 437.79)]
 # The 22 pairs of 12 Dec went with their blocks on 19 Dec (docs/market_leaders_retired_dec19.txt). The
 # Market Leaders weekly of 19 Dec read 24 of its lines again: 19 last read on 12 Dec, whose readings
 # are their was lines now, and 5 last read on 6 Dec, the first-box lines retired the same day.
@@ -2712,10 +2820,10 @@ WAS19 = sorted([
     ("TSM", 291.48, 292.13), ("TSM", 384.82, 385.43), ("TSM", 453.57, 450.18)])
 FIVE6 = [("GOOGL", 181.70), ("META", 509.77), ("META", 543.58), ("MU", 538.38), ("SPCX", 180.97)]
 _was19 = [w for w in _was if w[0] != "TSLA"]
-check("32 levels carry a was line: 24 in the eleven blocks of 19 Dec and TSLA's 8 of 21 Dec",
-      len(_was) == 32 and _was19 == WAS19
+check("29 levels carry a was line: 24 in the eleven blocks of 19 Dec and TSLA's 5 of 23 Dec",
+      len(_was) == 29 and _was19 == WAS19
       and [w for w in _was if w[0] == "TSLA"] == TSLA_WAS
-      and plan2.count("\nwas ") == 24 and plan1.count("\nwas ") == 8)
+      and plan2.count("\nwas ") == 24 and plan1.count("\nwas ") == 5)
 check("every older reading is in the 19 Dec archive, as it stood, and in neither box but as a was line",
       all(o in [v for v, _, _ in A19[tk][2]] and o not in [v for v, _, _ in parse(BOXES, tk)[2]] for tk, o, _ in WAS19))
 check("the 24 stand in blocks dated 19 Dec; 19 date their older reading 12 Dec, and the five first-box\n"
@@ -2725,13 +2833,21 @@ check("the 24 stand in blocks dated 19 Dec; 19 date their older reading 12 Dec, 
                  if lv.was[i] and lv.was[i][1] == "2026-12-06") == FIVE6
       and sum(1 for tk, lv in _lv.items() if tk != "TSLA" for i in range(len(lv))
               if lv.was[i] and lv.was[i][1] == "2026-12-12") == 19)
-check("TSLA's 8 stand in the block dated 21 Dec, the daily speed line read 17 Dec before and the other seven\n"
-      "        a weekly bar before, 14 Dec",
+check("TSLA's 5 stand in the block dated 23 Dec, the daily speed line read 17 Dec before and the other four\n"
+      "        a weekly bar before, 16 Dec",
       [(lv[i][0], lv.froms[i], lv.was[i][1]) for lv in (_lv["TSLA"],) for i in range(len(lv)) if lv.was[i]]
-      == [(437.79, "2026-12-21", "2026-12-14"), (422.51, "2026-12-21", "2026-12-14"),
-          (399.46, "2026-12-21", "2026-12-14"), (373.20, "2026-12-21", "2026-12-14"),
-          (349.25, "2026-12-21", "2026-12-14"), (347.83, "2026-12-21", "2026-12-17"),
-          (268.09, "2026-12-21", "2026-12-14"), (231.55, "2026-12-21", "2026-12-14")])
+      == [(437.79, "2026-12-23", "2026-12-16"), (422.51, "2026-12-23", "2026-12-16"),
+          (349.25, "2026-12-23", "2026-12-16"), (348.83, "2026-12-23", "2026-12-17"),
+          (268.09, "2026-12-23", "2026-12-16")])
+_s83 = _lv["TSLA"], [v for v, _, _ in _lv["TSLA"]].index(348.83)
+_chart83 = {"2026-12-24": 1, "2026-12-28": 2, "2026-12-31": 5, "2027-01-05": 7, "2027-01-12": 12}
+_d23 = _dt.date(2026, 12, 23)
+_off83 = lambda at: max(abs(at(d) - (348.83 + 0.5 * k)) for d, k in _chart83.items())
+check("348.83 slopes 0.33 a calendar day from 346.84, within 0.81 of the speed line's 0.50 a session through\n"
+      "        12 Jan, Christmas and New Year's Day closed; from 347.83 of 21 Dec it would be 4.00 over by then",
+      round((348.83 - 346.84) / 6, 4) == 0.3317
+      and round(_off83(lambda d: lv_at(*_s83, d)), 2) == 0.81
+      and round(_off83(lambda d: 348.83 + 0.5 * (_dt.date.fromisoformat(d) - _d23).days), 2) == 4.00)
 check("a reading made at a weekend holds from the Monday after: 19 Dec from 21 Dec, 12 Dec from 14 Dec,\n"
       "        6 Dec from 7 Dec",
       str(roll_day("2026-12-19")) == "2026-12-21"
@@ -2749,7 +2865,7 @@ for tk, o, n in _was:
         _wk = 1.0 if lv.was[i][1] == "2026-12-12" else 0.5
         _ok_next = _ok_next and abs(lv_at(lv, i, "2026-12-28") - (n + (n - o) * _wk)) < 1e-9
 check("on its own day each reads the price given, to the cent, Mon 21 Dec for the 19 Dec readings and\n"
-      "        for TSLA's of 21 Dec, and on its older day the older one", _ok_new and _ok_old)
+      "        Wed 23 Dec for TSLA's, and on its older day the older one", _ok_new and _ok_old)
 check("a week on, Mon 28 Dec, each of the 19 read a week before has moved by the week's difference again,\n"
       "        and each of the five read two weeks before by half of it", _ok_next)
 # Fourteen lines have now been read three times, on 6, 12 and 19 Dec. A line drawn through the first
@@ -2766,19 +2882,22 @@ check("of the 14 lines read on 6, 12 and 19 Dec, each 19 Dec reading is within a
 # The steep daily channel steps a seventh of its week's move a day, 24.67, five sessions of 4.93. The
 # script counts calendar days, so it is exact Monday to Monday and lags the chart midweek, by 1.41 a
 # session: on Thu 24 Dec its two lines read 383.77 and 410.03 where the channel stands at 388.00 and
-# 414.26 (plan_notes.txt). The labels say the move, ↗ 24.67/wk.
+# 414.26 (plan_notes.txt). The labels said the move, ↗ 24.67/wk. The channel went with the 21 Dec block
+# on 22 Dec, so this and the meeting below read the archive.
 _ts = {n: _line("TSLA", n) for _, _, n in TSLA_WAS}
+_ts = {n: (t22sr, [v for v, _, _ in t22sr].index(n)) for n in (373.20, 399.46, 268.09, 231.55)}
 print("    TSLA on Thu 24 Dec: 373.20 reads %.2f, 399.46 reads %.2f; on Mon 28 Dec %.2f and %.2f"
       % tuple(lv_at(*_ts[n], d) for d in ("2026-12-24", "2026-12-28") for n in (373.20, 399.46)))
-check("TSLA's channel lines on Mon 28 Dec, five sessions on, read 397.87 and 424.13, where the candle fit\n"
-      "        puts them, and on Thu 24 Dec 383.77 and 410.03, 4.23 under it",
+check("TSLA's archived channel lines on Mon 28 Dec, five sessions on, read 397.87 and 424.13, where the\n"
+      "        candle fit puts them, and on Thu 24 Dec 383.77 and 410.03, 4.23 under it",
       [round(lv_at(*_ts[n], "2026-12-28"), 2) for n in (373.20, 399.46)] == [397.87, 424.13]
       and [round(lv_at(*_ts[n], "2026-12-24"), 2) for n in (373.20, 399.46)] == [383.77, 410.03]
       and [round(v + 3 * _cs, 2) for v in (373.20, 399.46)] == [388.00, 414.26]
       and [round(v + 5 * _cs, 2) for v in (373.20, 399.46)] == [397.87, 424.13])
 # He has 268.09, the falling channel bottom, converging with 231.55 later this spring, in the 240s by
 # then. Drawn from the two weekly readings each, they meet at the end of May 2027 at about 236, so
-# the script puts the meeting a little lower than he does.
+# the script puts the meeting a little lower than he does. The 23 Dec report does not give 231.55, so the
+# meeting is the 21 Dec block's, from the archive; 268.09 keeps the same weekly step in the live block.
 _cb, _cf = _ts[268.09], _ts[231.55]
 _meet = next(d for d in (_dt.date(2026, 12, 21) + _dt.timedelta(days=k) for k in range(400))
              if lv_at(*_cb, d) <= lv_at(*_cf, d))
@@ -2950,8 +3069,8 @@ _bf = _mb.build(_mb.fixtures())
 # 292.63, ...) were the cases for a call that waits for its day. The second box less its eleven blocks
 # of 19 Dec, with the 19 Dec archive after it, is that plan: the five first-box lines retired the same
 # day are at the archive's end under their tickers, and the parser reads a ticker across both boxes.
-# Both plans had TSLA's 17 Dec block in the first box, so it goes back in place of the 21 Dec one from
-# its archive (docs/tsla_plan_retired_dec21.txt). Both had SPY's call below 696.49 too, retired on
+# Both plans had TSLA's 17 Dec block in the first box, so it goes back in place of the live one, the
+# 23 Dec report's since 22 Dec, from its archive (docs/tsla_plan_retired_dec21.txt). Both had SPY's call below 696.49 too, retired on
 # 22 Dec, so it goes back after the call below 702.38 from its archive (docs/spy_call_retired_dec22.txt).
 _live_boxes = _mb.sp.BOXES
 _spy702 = next(l for l in plan2.split("\n") if l.startswith("< 702.38 => 696.49  "))
@@ -2959,7 +3078,7 @@ _p2_pre19 = "\n\n".join(b for b in plan2.split("\n\n") if "\nfrom 2026-12-19\n" 
 _p2_pre19 = _p2_pre19.replace("\n" + _spy702 + "\n", "\n" + _spy702 + "\n" + _spy22l + "\n", 1)
 check("the plans before 19 and 17 Dec have SPY's call below 696.49 back, once, where it stood",
       _p2_pre19.count("\n" + _spy702 + "\n" + _spy22l + "\n") == 1 and _spy22l not in plan2)
-_p1_pre21 = "\n\n".join(_t21_body.strip() if b.startswith("TSLA:\nfrom 2026-12-21\n") else b
+_p1_pre21 = "\n\n".join(_t21_body.strip() if b.startswith("TSLA:\nfrom 2026-12-23\n") else b
                         for b in plan1.split("\n\n"))
 _mb.sp.BOXES = (_p1_pre21, _p2_pre19)
 _bfp, _bfp1 = _mb.build(_mb.fixtures()), _mb.build(_mb.fixtures(), near=1.0)
@@ -3030,13 +3149,18 @@ check("before 19 Dec, nineteen calls started when the close held: nine of 12 Dec
 # On the 11 Dec closes, five calls of 19 Dec are already through and wait for Mon 21 Dec, its first
 # session: MSFT's below 457.30, META's above 679.60, MU's above 720.69, TSM's above 318.48 and AVGO's
 # below 386.69. The Friday maps' six wait for Thursday's as before. TSLA's 17 Dec call above 346.84
-# went with its block on 21 Dec, and the 21 Dec block's below 349.25 is through on 11 Dec's close,
-# 349.17, so it waits for Mon 21 Dec with the five.
+# went with its block on 21 Dec, and the 21 Dec block's below 349.25, through on 11 Dec's close, 349.17,
+# waited for Mon 21 Dec with the five until it went with its block on 22 Dec. The 23 Dec report's two
+# below, 367.51 for the upper 340s and 349.25 for the 260s, are through on that close, so they wait for
+# Wed 23 Dec, their first session.
 _nl = _sec(_bf, "Start at the next close")
-check("twelve: six at Mon 21 Dec's close, TSLA ▼ 349.25 of 21 Dec and five of 19 Dec, MSFT ▼ 457.30,\n"
-      "        META ▲ 679.60, MU ▲ 720.69, TSM ▲ 318.48 and AVGO ▼ 386.69, and the maps' six at Thursday's",
-      len(_nl) == 12 and [x.split(":")[0] for x in _nl if "from the close of Mon 21 Dec, the call's first session" in x]
-      == ["**TSLA** ▼ 349.25 → 268.09 (by 28 Feb)", "**MSFT** ▼ 457.30 → 350.66 (by 31 Mar)",
+check("thirteen: TSLA's two of 23 Dec, ▼ 367.51 and ▼ 349.25, at Wed 23 Dec's close, five of 19 Dec at\n"
+      "        Mon 21 Dec's, MSFT ▼ 457.30, META ▲ 679.60, MU ▲ 720.69, TSM ▲ 318.48 and AVGO ▼ 386.69, and the\n"
+      "        maps' six at Thursday's",
+      len(_nl) == 13 and [x.split(":")[0] for x in _nl if "from the close of Wed 23 Dec, the call's first session" in x]
+      == ["**TSLA** ▼ 367.51 → 348.23-349.25 (3–5 d)", "**TSLA** ▼ 349.25 → 260s (1–2 mo)"]
+      and [x.split(":")[0] for x in _nl if "from the close of Mon 21 Dec, the call's first session" in x]
+      == ["**MSFT** ▼ 457.30 → 350.66 (by 31 Mar)",
           "**META** ▲ 679.60 → 807.59 (2–3 mo)", "**MU** ▲ 720.69 → 974.06 (2–3 mo)", "**TSM** ▲ 318.48 → 385.43",
           "**AVGO** ▼ 386.69 → 349.66 (3–5 d)"]
       and [x for x in _nl if "Thu 17 Dec" in x] == _nx_wed[1:])
@@ -3067,7 +3191,8 @@ check("within reach is half a daily ATR unless asked, nearest first, and a quiet
 # 5 and 15 until 19 Dec. The 19 Dec blocks add two within half an ATR, AVGO's 348.07 at 0.14 and META's
 # 679.60 below at 0.30, and with the 12 Dec blocks gone there are 11 within one. 5 and 10 from 21 Dec:
 # TSLA's 17 Dec pair below, 346.84 and 346.78, went with its block, and the 21 Dec block's 349.25 above
-# is 0.08 over the 11 Dec close, first.
+# is 0.08 over the 11 Dec close, first. Still 5 and 9 from 22 Dec: the 23 Dec report keeps 349.25 above,
+# first, its 367.51 below is over that close, so it starts at the next close, and 397.30 is 2.54 ATR off.
 check("the 19 Dec triggers within reach: AVGO ▼ 348.07 second, META ▼ 679.60 fifth; within one ATR SPCX ▲ 149.06,\n"
       "        TSM ▼ 318.48 and AMD ▼ 393.15 too",
       [x.split(" is ")[0] for x in _sec(_bf, "Within reach")][1] == "**AVGO** ▼ close below 348.07"
