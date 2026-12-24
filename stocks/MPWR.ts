@@ -5,10 +5,10 @@ export const MPWR = defineStock({
   name: 'Monolithic Power Systems',
   sector: 'Semiconductors · Power Management',
   themeColor: '#e2231a',
-  updatedOn: '12/23',
+  updatedOn: '12/24',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 1418.26,
+  currentPrice: 1449.62,
   fairPriceRange: '$1,500 - $2,163',  // 17 analysts, median ~$1,831, consensus Strong Buy (Dec 2026)
   shares0: 49.2,          // Q3 2026 diluted weighted-average
   rev25: 2790,            // FY2025A ~$2.79B (approximate); revGrowth[0] = FY26 (~+57%: Q3 $1.20B, Q4 guide $1.315-1.385B)

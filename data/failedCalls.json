@@ -564,6 +564,18 @@
     "lastPrice": 179.04
   },
   {
+    "ticker": "DDOG",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-22",
+    "confirm": 202.47,
+    "invalidation": 165.6,
+    "target": 232.01,
+    "lastPrice": 195.2
+  },
+  {
     "ticker": "DE",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -670,6 +682,18 @@
     "invalidation": 54.01,
     "target": 65.92,
     "lastPrice": 52.33
+  },
+  {
+    "ticker": "FLEX",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-22",
+    "confirm": 87.86,
+    "invalidation": 84.22,
+    "target": 99.08,
+    "lastPrice": 85.27
   },
   {
     "ticker": "FLYW",
@@ -790,6 +814,18 @@
     "invalidation": 250.62,
     "target": 205.41,
     "lastPrice": 274.86
+  },
+  {
+    "ticker": "JPM",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-22",
+    "confirm": 303.02,
+    "invalidation": 307.38,
+    "target": 264.61,
+    "lastPrice": 308.99
   },
   {
     "ticker": "KKR",
@@ -1198,6 +1234,18 @@
     "invalidation": 51.0,
     "target": 88.29,
     "lastPrice": 50.11
+  },
+  {
+    "ticker": "OXY",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-22",
+    "confirm": 49.74,
+    "invalidation": 51.38,
+    "target": 41.23,
+    "lastPrice": 51.93
   },
   {
     "ticker": "PAAS",
