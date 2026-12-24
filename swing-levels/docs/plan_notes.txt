@@ -409,8 +409,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  437.79, "397.3058" 397.30, "82.29" & "97.30" 382.29 & 397.30, "67.51" & "6751" 367.51. 5.8 & 3.8
  are 5/8 & 3/8. Checked on Yahoo's candles: 408.35 is the Fri 4 Dec low to the cent, the top of
  the 7 Dec gap, which he ties to SpaceX & Tesla not merging soon; Mon's high 406.20 stopped 2.15
- under it. 382.29 & 367.51 sit within 45¢ of the 3/8 & 5/8 pullbacks of 343.60 (11 Dec low) to
- 406.20 (Mon high), 382.73 & 367.08 on Yahoo's candles. Tue's low was 382.68.
+ under it. 382.29 & 367.51 are the 0.382 & 0.618 pullbacks of 343.60 (11 Dec low) to 406.20 (Mon
+ high) on Yahoo's candles, to the cent. Tue's low was 382.68. (Corrected 24 Dec: this said within
+ 45¢ of them, at 382.73 & 367.08, taken at 0.375 & 0.625.)
 
  His 3-5 d signals are calls, both on a fixed price, so a daily close fires them. Above 397.30 is
  a 3-5 d buy for 422.51, by the end of next wk, 408.35 intraday on the way. Below 367.51 is a 3-5 d
@@ -439,6 +440,54 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
 
  Not given this time, so not entered: the steep daily channel, 373.20 & 399.46, 376.79 & 231.55.
  348.23, his 5/8 Fibonacci, stays as listed from 11 Dec.)
+
+[TSLA, the 23 Dec block retired 24 Dec]
+(At the owner's word, "Replace TSLA block", it went whole to docs/tsla_plan_retired_dec24.txt w/
+ where each call stood on Yahoo's candles to the 23 Dec close. The call above 349.25 was in force
+ from Wed's close, 394.02, 422.51 not reached; nothing else fired, Wed inside 385.16 to 394.99. The
+ note above on the 23 Dec block is left as written, but for its Fibonacci line, corrected.)
+
+[TSLA, the block dated 2026-12-24, entered 24 Dec]
+(Wicked Stocks Tesla review for Thu 24 Dec 2026, the last session of the wk, from the transcript &
+ weekly chart the user pasted before the open. "Today" in it is Thu 24 Dec: 382.29 was tested Tue &
+ came off nicely Wed. The prices are his. The notes are not: as before each is a short trading
+ instruction in Claude's words, 26 characters or fewer so it shows on the chart, & the bias is the
+ plan in a few lines.
+
+ The transcript runs prices together. "349 and a quarter" is 349.25, "34933" 349.33, "4823" 348.23,
+ "67.51" 367.51, & 5.8 & 3.8 are 5/8 & 3/8. Checked on Yahoo's candles, to the cent: 397.30 is the
+ 0.618 of 343.60 (11 Dec low) to 430.50 (3 Dec high), "the early December high against that early
+ December low"; 382.29 & 367.51 the 0.382 & 0.618 pullbacks of 343.60 to 406.20 (Mon 21 high).
+
+ His 3-5 d signals are calls. A daily close above 397.30 is the buy for 422.51 by the end of next
+ wk, 408.35 on the way; below 367.51 the sell for the upper 340s, the zone 348.23-349.25 as before.
+ New: a settlement below 382.29 for 367.51 Mon or Tue next wk, written @2026-12-29, Tue; a break
+ early in the session can reach it by the close, which is in the call's note. Until one fires he
+ sells 397.30 for 367.51 over 3-5 d, maybe 382.29 within a day or two first, so 367.51 reads cover
+ rather than buy. Those are in the notes & the bias: a call fires on a close. 397.30, 382.29,
+ 367.51, 349.25 & 437.79 are triggers, so they draw flat w/ the note on hover.
+
+ The swing is as before: buy the upper 340s, sell 422.51, the holding call above 349.25 for 422.51
+ in 3-5 wk. "This three to five week timeframe is more like one to two weeks" is ambiguous & is not
+ read into the window; his daily chart still says 3-5 wk into the 420s. 422.51-437.79 can cap buying
+ through Jan & Q1: scale into a short, some at 422.51 & the rest at 437.79, or sell on weakness if
+ 422.51 never comes. Long term, below 422.51, 230s-260s over ~6 mo. A close below 349.25 in the next
+ few wk names 268.09 in 1-2 mo, the top of a range to 231.55 that can absorb selling through 2027, so
+ the call's target is 268.09 now, not the 260s. A close above 437.79 by the end of next wk or in the
+ next few names 498.83, the Dec '25 ATH, in a couple, two, three mo, written @2-3m, & a wkly
+ settlement above it the 550s, the six-yr channel top, 557.42, in 6 mo or sooner, written @6m.
+
+ The wkly lines given again keep their 17 Dec readings as was lines, now dated 17 Dec, a wkly bar
+ before this block's Thu: 437.79 was 435.58, 422.51 was 420.17, 349.25 was 346.78, 268.09 was 269.49
+ & 231.55, back, was 231.35. Measured on his wkly chart: 349.25 +2.51/wk, 268.09 -1.39, 231.55 +0.20,
+ against +2.47, -1.40 & +0.20 drawn. His 422.51 line looks flat on that chart, at ~420.2; his
+ readings of it rise ~2.3 a wk, so it stays sloped. 349.33 is the daily speed line read a fourth time
+ (346.84 Thu 17, 347.83 Mon 21, 348.83 Wed 23, 349.33 Thu 24), 0.50 a session. Its was line stays
+ 346.84 of 17 Dec, the earliest: the script counts calendar days, & that runs within 1.27 of the line
+ through 12 Jan w/ Christmas & New Year's Day closed, against 4.00 over from 348.83 a day back.
+
+ Not given this time, so not entered: "momentum neutral" & 348.83, read again as 349.33. 348.23, his
+ 5/8 Fibonacci, stays as listed from 11 Dec.)
 
 ==================== Second box, planText2 ====================
 
