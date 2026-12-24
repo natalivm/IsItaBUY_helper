@@ -19,7 +19,7 @@
 // Its neckline runs through the two lows, so it can slope. The steps after that are the same. Inverse for W.
 // Cup with handle: a round bottom between two rims at about the same price, then a small dip in the upper half, the handle.
 // The entry is the BREAK itself, a close above the right rim, not a retest. The stop goes past the handle. Target 2 is the
-// depth of the cup, target 1 is 61% of it. Upside down it breaks down. It is found on its own and changes no M or W.
+// depth of the cup, target 1 is 61% of it. Only the bullish one: upside down it lost money on past data. It is found on its own and changes no M or W.
 // Fibonacci zones: the major ladder of swing-levels.pine on this chart, and the same ladder from the daily chart.
 // A top, a neckline or a target that lands on one of those levels has it named on its label.
 //
@@ -622,7 +622,6 @@ float kNow   = swingSize(timeframe.in_seconds())
 [wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed, mulNow)
 // d: a cup with handle upside down, which breaks down. u: the usual one, which breaks up. A handle is small, so the swings
 // are taken a fifth finer.
-[dSoon, dCand, dLive, dForm, dBrk] = trackCup(high, low, close, atrNow, 0.8 * kNow, barstate.isconfirmed, mulNow)
 [uSoon, uCand, uLive, uForm, uBrk] = trackCup(-low, -high, -close, atrNow, 0.8 * kNow, barstate.isconfirmed, mulNow)
 
 // The current pattern in one direction: the one furthest along. One that has reached target 1 gives way to a new one.
@@ -964,7 +963,7 @@ draw(Pat p, int s, Pat q) =>
     bool   isM  = s == 1
     color  col  = isM ? mCol : wCol
     color  soft = color.new(col, 35)
-    string nm   = p.cup ? (isM ? "inv. cup" : "cup") : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
+    string nm   = p.cup ? "cup" : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
     string top  = isM ? "top" : "bottom"
     string past = isM ? "below" : "above"
     string over = isM ? "above" : "below"
@@ -1082,7 +1081,7 @@ draw(Pat p, int s, Pat q) =>
     [aKind, aTrig, aGoal, aName, aX, aY, bX, bY] = otherWay(p, q, deadAt, px)
     if aKind > 0
         color  aCol = isM ? wCol : mCol
-        string aNm  = aName == "cup" ? (isM ? "cup" : "inv. cup") : aName == "H&S" ? (isM ? "inv. H&S" : "H&S") : isM ? "W" : "M"
+        string aNm  = aName == "cup" ? "cup" : aName == "H&S" ? (isM ? "inv. H&S" : "H&S") : isM ? "W" : "M"
         string aDir = isM ? "up" : "down"
         bool   aBrk = px > aTrig
         [oLow, oMid, oHigh] = timing(aBrk ? BROKE : FORM, aGoal - px, false)
@@ -1183,7 +1182,7 @@ drawDone(Pat p, int s, bool alone) =>
     bool   isM = s == 1
     color  col = color.new(isM ? mCol : wCol, alone ? 30 : 55)
     color  dim = color.new(color.gray, alone ? 10 : 35)
-    string nm  = p.cup ? (isM ? "inv. cup" : "cup") : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
+    string nm  = p.cup ? "cup" : p.hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
     string out = isM ? label.style_label_down : label.style_label_up
     if p.cup
         bowlLine(p, s, col, line.style_solid)
@@ -1209,7 +1208,6 @@ drawDone(Pat p, int s, bool alone) =>
     note(p.why == 1 ? p.bb : p.fin, s * (p.why == 1 ? p.t2 : nk(p, p.fin)), txt, p.why == 1 ? col : dim, color.white, p.why == 1 ? label.style_label_right : isM ? label.style_label_up : label.style_label_down, (p.why == 1 ? "Price reached the target of this pattern." : p.why == 2 ? (p.cup ? "Price went back past the handle, to the stop." : "A candle closed back past the neckline.") : "Neither the target nor a cancel for " + str.tostring(math.max(math.round(maxBars * mulNow), p.cup ? p.bn - p.b0 : 0)) + " candles.") + (na(p.br) ? "\nThere was no retest, so no entry." : "") + "\nIt stays here until a newer pattern has both of its " + (isM ? "tops." : "bottoms."))
     true
 
-Pat dNow = pick(dSoon, dCand, dLive)
 Pat uNow = pick(uSoon, uCand, uLive)
 
 // A cup with its handle in place has two tops at the same price, the rims. Until one side breaks, that is not also an M.
@@ -1218,8 +1216,6 @@ Pat mPlain = pick(mSoon, mCand, mLive)
 Pat wPlain = pick(wSoon, wCand, wLive)
 if rims(mPlain, uNow)
     mPlain := na
-if rims(wPlain, dNow)
-    wPlain := na
 
 // One pattern per direction: the cup when it is further along, or when both only wait for their break.
 // A cup still without a handle is only shown when there is nothing else.
@@ -1230,7 +1226,7 @@ better(Pat cup, Pat base, float near) =>
     // an M or W that broke long ago and still waits for a far away retest gives way to a cup about to break
     bool  far = rb == BROKE and rc == FORM and math.abs(near - nk(cup, bar_index)) < math.abs(near - nk(base, bar_index))
     rc > rb or tie or far ? cup : base
-Pat mNow = better(dNow, mPlain, close)
+Pat mNow = mPlain
 Pat wNow = better(uNow, wPlain, -close)
 
 // The pattern that ended last, until a newer one has both of its tops or bottoms
@@ -1238,7 +1234,7 @@ ended(Pat p) => na(p) ? false : p.over and p.why > 0
 // A cup also takes the place of a smaller pattern that ended inside it
 newer(Pat p, int b) => na(p) ? false : (p.st >= FORM and p.b2 > b) or (p.cup and b >= p.b0)
 later(Pat a, Pat b) => not ended(a) ? b : not ended(b) ? a : a.fin >= b.fin ? a : b
-Pat mPast = later(mLive, dLive)
+Pat mPast = mLive
 Pat wPast = later(wLive, uLive)
 bool mOver = ended(mPast) and (not ended(wPast) or mPast.fin >= wPast.fin)
 bool wOver = ended(wPast) and not mOver
@@ -1276,7 +1272,7 @@ if barstate.islast
 stName(int cd, float lv, bool isM) =>
     string at = (isM ? " < " : " > ") + fmt(lv)
     bool   hs = cd >= 10 and cd < 20
-    string cn = isM ? "inv. cup" : "cup"
+    string cn = "cup"
     string nm = hs ? (isM ? "H&S" : "inv. H&S") : isM ? "M" : "W"
     int    st = cd % 10
     string base = switch st
@@ -1303,7 +1299,7 @@ row(table t, int r, string tf, int m, int w, float mn, float wn) =>
     cellOf(t, 2, r, here ? code(wNow) : can ? nz(w) : NONE, here ? -neckNow(wNow) : wn, false)
     // the finished pattern that is still on the chart
     if here and mDone and code(mNow) == NONE
-        t.cell_set_text(1, r, (isCup(mPast) ? "inv. cup" : isHs(mPast) ? "H&S" : "M") + (mPast.why == 1 ? " done, target reached" : " over, no target"))
+        t.cell_set_text(1, r, (isHs(mPast) ? "H&S" : "M") + (mPast.why == 1 ? " done, target reached" : " over, no target"))
     if here and wDone and code(wNow) == NONE
         t.cell_set_text(2, r, (isCup(wPast) ? "cup" : isHs(wPast) ? "inv. H&S" : "W") + (wPast.why == 1 ? " done, target reached" : " over, no target"))
 
@@ -1314,7 +1310,7 @@ if barstate.islast and showTbl
         t.set_position(tblPos == P_AU ? (mDrawn ? position.top_right : position.bottom_right) : tblPos == P_BL ? position.bottom_left : tblPos == P_BR ? position.bottom_right : tblPos == P_TC ? position.top_center : position.top_right)
     color bg = color.new(chart.bg_color, 10)
     t.cell(0, 0, "", bgcolor = bg)
-    t.cell(1, 0, cupOn ? "M, H&S, inv. cup  (sell)" : hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
+    t.cell(1, 0, hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
     t.cell(2, 0, cupOn ? "W, inv. H&S, cup  (buy)" : hsOn ? "W or inv. H&S  (buy)" : "W  (buy)", text_color = wCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
     row(t, 1, tf1, a1, z1, an1, zn1)
     row(t, 2, tf2, a2, z2, an2, zn2)
@@ -1333,7 +1329,7 @@ alertcondition(mRet and not mHL, "M retest (sell)", "M retest on {{ticker}} {{in
 alertcondition(wForm and not wBrk and not wHF, "W forming", "W forming on {{ticker}} {{interval}}: two bottoms, waiting for the break")
 alertcondition(wBrk and not wHL, "W breakout", "W breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
 alertcondition(wRet and not wHL, "W retest (buy)", "W retest on {{ticker}} {{interval}} at {{close}}")
-alertcondition(mBrk or wBrk or mRet or wRet or uBrk or dBrk, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
+alertcondition(mBrk or wBrk or mRet or wRet or uBrk, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
 alertcondition(mHF, "H&S forming", "Head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
 alertcondition(mBrk and mHL, "H&S breakout", "Head and shoulders breakout on {{ticker}} {{interval}}: closed below the neckline at {{close}}")
 alertcondition(mRet and mHL, "H&S retest (sell)", "Head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
@@ -1343,5 +1339,3 @@ alertcondition(wRet and wHL, "Inverse H&S retest (buy)", "Inverse head and shoul
 alertcondition((mRet and mEntry) or (wRet and wEntry), "Retest backed by the slower timeframe", "Retest on {{ticker}} {{interval}} at {{close}}, and the slower timeframe has already broken the same way")
 alertcondition(uForm and not uBrk, "Cup with handle forming", "Cup with handle on {{ticker}} {{interval}}: the handle is in, waiting for the break")
 alertcondition(uBrk, "Cup with handle breakout (buy)", "Cup with handle breakout on {{ticker}} {{interval}}: closed above the rim at {{close}}")
-alertcondition(dForm and not dBrk, "Inverse cup forming", "Inverse cup with handle on {{ticker}} {{interval}}: the handle is in, waiting for the break")
-alertcondition(dBrk, "Inverse cup breakout (sell)", "Inverse cup with handle breakout on {{ticker}} {{interval}}: closed below the rim at {{close}}")

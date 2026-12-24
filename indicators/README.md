@@ -10,7 +10,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
-| `mw_patterns.pine` | M/W: the double top, double bottom, head and shoulders or cup with handle (and inverse) forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
+| `mw_patterns.pine` | M/W: the double top, double bottom, head and shoulders (and inverse) or cup with handle forming now, with its break level, retest zone, targets and stop, the Fibonacci levels it sits on, and a 5m / 15m / 1h / 4h / D table |
 
 `mw_patterns.pine` draws only the current pattern, and keeps the last finished one in pale lines until a newer one forms. Its Fibonacci ladder is
 `fibZig` from `swing-levels/pine/swing-levels.pine` at the major setting (5 ATR); change both together. Measured on 20
@@ -214,3 +214,14 @@ appears; head and shoulders left out:
 Entering on the close that starts it, stop at the other side, reward at least the risk, after costs: between -0.18R and
 +0.01R on every timeframe and stage (15m, 1h, daily; 100 to 984 trades each). So it is a warning and a map, not an entry.
 Not yet through the TradingView compiler.
+
+**M/W, no inverse cup (Dec 24, on request).** Only the bullish cup with handle is left. Split by direction, the test above
+gives +0.10R for cups (99 trades, 38% won, 95% range -0.29 to +0.54; 56% of finished handles broke out, 31% of the breaks
+reached the full depth) and -0.05R for inverse cups (122 trades). M and W signals are unchanged.
+
+**M/W, a head and shoulders with a messy head (Dec 24, tested, not adopted).** MU's daily inverse head and shoulders
+(650.00, 548.13, 653.88, broke its falling neckline on Dec 11) isn't found: the dip to its right shoulder is 1.9 ATR where
+a daily swing needs 2.5, and a low of 585.25 on the way to the head is taken for the left shoulder's end. It is found with
+Sensitivity on High and a left shoulder that may be followed by any low above the head. On 77 daily charts over five years
+that second rule alone gives 133 instead of 92 head and shoulders breaks and +0.02R instead of -0.02R per entry (all
+patterns); with a daily swing of 1.75 as well, 222 breaks and 0.00R. All within luck.
