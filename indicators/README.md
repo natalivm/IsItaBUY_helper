@@ -194,3 +194,23 @@ compiler.
 320.08, broke 349.15 on Dec 21) isn't drawn at the default 1.0, because the fall before it was 0.87 of its height; it is at
 0.85. On 77 daily charts over five years, 0.75 instead of 1.0 changes the average from -0.02R (528 trades) to -0.01R (655);
 the 152 added trades made +0.02R, 95% range -0.36 to +0.49. No measurable difference, so the default stays.
+
+**M/W, the other outcome (Dec 24, on request).** While a pattern is unfinished or freshly broken, a dashed path in the
+color of the other direction shows what price is likely to draw if it doesn't work. An unfinished M whose lows on both
+sides of the first top are close enough (the same 35% rule) is a W with that top as its neckline: GE daily, neckline 349.15,
+target 392.28. Without that, price just goes on past the "no M above" level by the height of the pattern. After a break it
+is the failed break: past the pullback zone and back to the outer edge of the pattern. It is hidden once a break has gone
+half way to its target, for cups, and when both an M and a W are drawn. It ignores the "move before the pattern" rule, and
+it changes no signal, alert or table cell (AMD 5m, BA 1h, TSLA daily: 0 values differ).
+How often it happens, 77 stocks (15m 60 days, 1h 18 months, daily 5 years), M and W, counted from the candle a pattern first
+appears; head and shoulders left out:
+
+| Stage | Neckline (or target) first | Other way first | Other target reached, of all |
+|---|---|---|---|
+| Before the second top | 37-50% | 49-62% | 30-42% |
+| Two tops in | 48-58% | 39-50% | 20-33% |
+| Broken | 30-51% | 48-68% | 27-32% |
+
+Entering on the close that starts it, stop at the other side, reward at least the risk, after costs: between -0.18R and
++0.01R on every timeframe and stage (15m, 1h, daily; 100 to 984 trades each). So it is a warning and a map, not an entry.
+Not yet through the TradingView compiler.

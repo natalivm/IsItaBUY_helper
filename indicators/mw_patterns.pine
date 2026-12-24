@@ -102,6 +102,7 @@ showPath = input.bool(true, "Show the path ahead", group = GRP_V)
 showEarly = input.bool(true, "Show where an early entry is wrong", group = GRP_V, tooltip = "For an entry at the first top, before there is a pattern: a close 0.15 daily ATR past it. The same edge as the decision zone of Swing Levels when that zone sits on this top. Up to the daily chart.")
 showWhen = input.bool(true, "Show when the target is usually reached", group = GRP_V, tooltip = "Up to the daily chart. From the distance to the target, measured in average daily ranges. The dates only hold if the target is reached at all.")
 showDone = input.bool(true, "Keep the last finished pattern", group = GRP_V, tooltip = "Once a pattern has reached its target or failed, it stays on the chart in pale lines until a newer one has both of its tops or bottoms.")
+showAlt  = input.bool(true, "Show the other outcome (dashed)", group = GRP_V, tooltip = "What price is likely to draw if this pattern doesn't work: an M that never breaks down is often a W, and a break that fails often goes back across the whole pattern. In the color of the other direction.")
 showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
 mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
 wCol     = input.color(#089981, "W", group = GRP_V, inline = "c")
@@ -906,8 +907,60 @@ bowlLine(Pat p, int s, color col, string ls) =>
             yp := y
     true
 
-// s is 1 for M and -1 for W: it turns the mirrored prices of a W back into real ones
-draw(Pat p, int s) =>
+// The other outcome of an unfinished or freshly broken pattern, in the same mirrored prices as p: the close that starts it,
+// where it would go, its kind, and the two lows it stands on. q is the pattern of the other direction, if there is one.
+// Kinds: 0 none, 1 the opposite pattern, 2 price just goes on, 3 the break fails.
+otherWay(Pat p, Pat q, float dead, float px) =>
+    float trig = na
+    float goal = na
+    int   kind = 0
+    int   xa   = na
+    int   xb   = na
+    float ya   = na
+    float yb   = na
+    string nm  = ""
+    if showAlt and not p.cup and p.st >= SOON and p.st <= RETEST
+        if p.st >= BROKE
+            // a failed break: back to the outer edge of the pattern
+            kind := 3
+            trig := nk(p, bar_index) + failTol * p.atr
+            goal := p.hs ? p.ph : p.top
+        else if stage(q) == FORM
+            kind := 1
+            trig := -nk(q, bar_index)
+            goal := trig + q.ht
+            nm   := q.cup ? "cup" : q.hs ? "H&S" : ""
+            xa   := q.b1
+            ya   := -q.p1
+            xb   := q.b2
+            yb   := -q.p2
+        else if p.hs
+            kind := 2
+            trig := dead
+            goal := p.ph
+        else
+            // the first top is the neckline of the opposite pattern, the lows on both sides of it are its two ends
+            float hW = p.p1 - math.min(p.p0, p.pn)
+            if math.abs(p.p0 - p.pn) <= hW * tolPct / 100 and p.bn - p.b0 >= minBars
+                kind := 1
+                trig := p.st == SOON ? p.p1 : p.top
+                goal := p.p1 + hW
+                xa   := p.b0
+                ya   := p.p0
+                xb   := p.bn
+                yb   := p.pn
+            else
+                kind := 2
+                trig := dead
+                goal := math.max(p.p1, p.p2) + p.ht
+        // nothing left to show once price is there, or once a break is well on its way
+        if goal <= math.max(trig, px) or (kind == 3 and nk(p, bar_index) - px > 0.5 * p.ht)
+            kind := 0
+    [kind, trig, goal, nm, xa, ya, xb, yb]
+
+// s is 1 for M and -1 for W: it turns the mirrored prices of a W back into real ones. q: the pattern of the other
+// direction, for the dashed other outcome, or na when that one is drawn as well
+draw(Pat p, int s, Pat q) =>
     bool   isM  = s == 1
     color  col  = isM ? mCol : wCol
     color  soft = color.new(col, 35)
@@ -1025,6 +1078,29 @@ draw(Pat p, int s) =>
         note(xRet, s * (nRet + (p.st == BROKE and showPull ? math.max(pad, failTol * p.atr) : pad)), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
     if p.st == BROKE
         note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + fmt(s * (nNow + failTol * p.atr)) : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
+    // the other outcome, dashed, in the color of the other direction
+    [aKind, aTrig, aGoal, aName, aX, aY, bX, bY] = otherWay(p, q, deadAt, px)
+    if aKind > 0
+        color  aCol = isM ? wCol : mCol
+        string aNm  = aName == "cup" ? (isM ? "cup" : "inv. cup") : aName == "H&S" ? (isM ? "inv. H&S" : "H&S") : isM ? "W" : "M"
+        string aDir = isM ? "up" : "down"
+        bool   aBrk = px > aTrig
+        [oLow, oMid, oHigh] = timing(aBrk ? BROKE : FORM, aGoal - px, false)
+        int    oLeg = na(oMid) ? leg : math.max(2, math.round(barsOf(oMid) / 3))
+        // a W that has already broken comes back to its neckline first, the others go through their level and then on
+        int    x1   = math.min(xLab - 4, now + oLeg)
+        int    x2   = math.max(x1 + 1, math.min(xLab - 3, math.max(x1 + oLeg, na(oMid) ? 0 : now + barsOf(oMid))))
+        seg(now, close, x1, s * aTrig, color.new(aCol, 10), line.style_dashed, 2)
+        seg(x1, s * aTrig, x2, s * aGoal, color.new(aCol, 10), line.style_dashed, 2)
+        seg(x2 - math.round(oLeg / 2), s * aGoal, xLab, s * aGoal, aCol, line.style_dashed, 1)
+        string aOdds = aKind == 3 ? "\n\nOn past charts half to two thirds of the breaks failed before they reached the target, and 3 in 10 went all the way to this level." : p.st == SOON ? "\n\nOn past charts price took this way at least as often as it broke the neckline, and about 1 in 3 reached this level." : "\n\nOn past charts price took this way in 4 to 5 of 10 cases, and about 1 in 4 reached this level."
+        if aKind == 1
+            note(aX, s * aY, "1", color.new(aCol, 45), color.white, back, "If this turns into " + (isM ? "a W" : "an M") + " instead, this is its first " + (isM ? "bottom" : "top") + ".")
+            note(bX, s * bY, "2", color.new(aCol, 45), color.white, back, "If this turns into " + (isM ? "a W" : "an M") + " instead, this is its second " + (isM ? "bottom" : "top") + ".")
+            if aTrig != deadAt
+                seg(now, s * aTrig, xLab, s * aTrig, aCol, line.style_dashed, 1)
+                note(xLab, s * aTrig, "or " + aNm + ": " + (aBrk ? "holds " : "close ") + over + " " + fmt(s * aTrig), color.new(aCol, 100), aCol, side, "The neckline of the " + aNm + " price would draw instead." + (aBrk ? " It is already past it, so the best entry is a return to this level that holds." : " Until a candle closes " + over + " it, the " + aNm + " has not broken out."))
+        note(xLab, s * aGoal, (aKind == 1 ? "or " + aNm + ": target " : aKind == 2 ? "or " + aDir + " to " : "or break fails: " + aDir + " to ") + fmt(s * aGoal), color.new(aCol, 100), aCol, side, "The other outcome. It starts with a close " + over + " " + fmt(s * aTrig) + "." + aOdds)
     // how far price may come back after the break before a close cancels the pattern
     float fail  = nNow + failTol * p.atr
     string fTip = "A candle that closes " + over + " " + fmt(s * fail) + " cancels the " + nm + ". A wick past it does not."
@@ -1087,7 +1163,7 @@ draw(Pat p, int s) =>
             shown += 1
             seg(xRet, fw, xLab, fw, color.new(color.blue, 40), line.style_dotted, 1)
             note(xLab, fw, nw + "  " + fmt(fw), color.new(color.blue, 100), color.blue, side, "A Fibonacci level on the way to the target. The move may pause or turn here.")
-    float hiAll = math.max(p.top, p.p1, p.p2, px, nNow)
+    float hiAll = math.max(p.top, p.p1, p.p2, px, nNow, aKind > 0 ? aGoal : px)
     float loAll = math.min(p.p0, goal, px)
     float range_ = 1.25 * (hiAll - loAll)
     spread(range_)
@@ -1192,9 +1268,9 @@ if barstate.islast
     // level: the one whose neckline is closer to price
     bool mWins = rank(ms) > rank(ws) or (ms == ws and ms > NONE and math.abs(close - neckNow(mNow)) <= math.abs(close + neckNow(wNow)))
     if ms > NONE and (both or mWins)
-        draw(mNow, 1)
+        draw(mNow, 1, both ? na : wNow)
     if ws > NONE and (both or not mWins)
-        draw(wNow, -1)
+        draw(wNow, -1, both ? na : mNow)
 
 // ───────────── Table ─────────────
 stName(int cd, float lv, bool isM) =>
