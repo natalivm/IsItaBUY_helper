@@ -189,3 +189,8 @@ did worse (a slightly looser cup: 1h -0.40R on 86, 15m -0.64R on 53), so the bre
 18% of 22 trades with the looser cup, in years that mostly rose. Cups take about twice as long as an M or W to get to the
 target, so their dates use k = 2.3/4.8/9.0. Only the chart's own timeframe is searched. Not yet through the TradingView
 compiler.
+
+**M/W, how big the move before the pattern has to be (Dec 24, tested, not adopted).** GE's daily W (bottoms 306.02 and
+320.08, broke 349.15 on Dec 21) isn't drawn at the default 1.0, because the fall before it was 0.87 of its height; it is at
+0.85. On 77 daily charts over five years, 0.75 instead of 1.0 changes the average from -0.02R (528 trades) to -0.01R (655);
+the 152 added trades made +0.02R, 95% range -0.36 to +0.49. No measurable difference, so the default stays.
