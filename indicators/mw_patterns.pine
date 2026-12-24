@@ -38,11 +38,12 @@ const string GRP_F = "Fibonacci zones"
 const string GRP_M = "Other timeframes"
 const string GRP_V = "Look"
 
+const string S_VERY = "Very high"
 const string S_HIGH = "High"
 const string S_NORM = "Normal"
 const string S_LOW  = "Low"
 
-sens     = input.string(S_NORM, "Sensitivity", options = [S_HIGH, S_NORM, S_LOW], group = GRP_S, tooltip = "High finds more and smaller patterns (about 50% more on 5 minutes), Low only the big clear ones. It scales the swing size below.")
+sens     = input.string(S_NORM, "Sensitivity", options = [S_VERY, S_HIGH, S_NORM, S_LOW], group = GRP_S, tooltip = "How easily a shape counts. Higher finds more and smaller patterns, and accepts a smaller move before them. Lower keeps only the big clear ones. More patterns are not better ones: in tests the average result stayed about the same or got worse. It scales the swing sizes below.")
 sw5      = input.float(2.0, "Swing size, 5 minutes and faster (ATR)", minval = 0.5, step = 0.25, group = GRP_S, tooltip = "How far price has to turn, in average candle ranges, before a top or a low counts as one. Smaller is more sensitive. Charts below 5 minutes use the size of a 5 minute candle. On 20 US stocks these defaults gave about one breakout per stock per day on 5 minutes and one every two days on 15.")
 sw15     = input.float(1.5, "Swing size, 10 to 45 minutes (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
 swSlow   = input.float(2.5, "Swing size, 1 hour and slower (ATR)", minval = 0.5, step = 0.25, group = GRP_S)
@@ -54,6 +55,7 @@ minBars  = input.int(5, "Fewest candles between the tops", minval = 2, group = G
 maxBars  = input.int(120, "Most candles between the tops", minval = 10, maxval = 500, group = GRP_P)
 
 hsOn     = input.bool(true, "Tell head and shoulders apart", group = GRP_P, tooltip = "Three tops with the middle one highest are drawn as a head and shoulders instead of an M, and the inverse instead of a W.")
+hsSmall  = input.bool(true, "Also find less tidy head and shoulders", group = GRP_P, tooltip = "On charts of 1 hour and slower: shoulders on smaller swings, three quarters of the swing size, and a head that may have more than one low (or high). M and W stay as they are.")
 hsHead   = input.float(20, "Head stands out by at least (% of the height)", minval = 1, maxval = 80, group = GRP_P, tooltip = "How far the head has to rise above the higher shoulder. Less than that is closer to a flat triple top. The shoulders may differ by as much as the tops of an M, and the neckline may rise or fall by that much from one shoulder to the other.")
 
 cupOn    = input.bool(true, "Find cup with handle", group = GRP_C, tooltip = "On this chart's timeframe. The table shows it in the row of the chart, not for the other timeframes.")
@@ -152,11 +154,15 @@ type Pat
     int   bm
     float pm
     float sl = 0.0
+    // the slower timeframe had broken the same way on the entry candle
+    bool  backed = false
     // cup with handle only: b0 is the left rim, b1 the bottom of the cup, bn the right rim, b2 the end of the handle,
     // and top the level the handle may not pass
     bool  cup = false
 
-float sensX = sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
+float sensX = sens == S_VERY ? 0.55 : sens == S_HIGH ? 0.75 : sens == S_LOW ? 1.5 : 1.0
+// a more sensitive setting also accepts a smaller move before the pattern
+float leadMul = trendMul * (sens == S_VERY ? 0.5 : sens == S_HIGH ? 0.75 : 1.0)
 // Below 5 minutes the same shape is made of more and smaller candles. Distances grow with the square root of time, so
 // the average range is scaled up to a 5 minute one, and the candle counts to the same number of minutes.
 faster(int sec) => sec < 300 ? 300.0 / sec : 1.0
@@ -222,13 +228,14 @@ findM(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr,
                     float top = math.max(h1, h2)
                     float ht  = top - neck
                     bool near = math.abs(h1 - h2) <= ht * tolPct / 100 or (soon and h2 < h1 and h2 - neck >= 0.5 * (h1 - neck))
-                    bool ok = near and (soon ? h1 : math.min(h1, h2)) - neck >= minDepth * sensX * atr and h1 - low0 >= trendMul * ht
+                    bool ok = near and (soon ? h1 : math.min(h1, h2)) - neck >= minDepth * sensX * atr and h1 - low0 >= leadMul * ht
                     if ok and (na(best) or ht > best.ht)
                         best := Pat.new(soon ? SOON : FORM, x0, x1, xn, x2, leg0, h1, neck, h2, top, ht, atr)
     best
 
-// Head and shoulders ending in a right shoulder of height h3 at bar x3. Same arguments as findM.
-findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h3, int x3, bool soon, float mul) =>
+// Head and shoulders ending in a right shoulder of height h3 at bar x3. Same arguments as findM. loose: there may be other
+// tops between the left shoulder and the head, higher than the shoulder. They count as part of the head.
+findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr, int nh, float h3, int x3, bool soon, float mul, bool loose) =>
     int mn = math.round(minBars * mul)
     int mx = math.round(maxBars * mul)
     Pat best = na
@@ -246,7 +253,7 @@ findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr
                 for i = 1 to math.min(4, nh - j)
                     float h1 = hp.get(nh - j - i)
                     int   x1 = hb.get(nh - j - i)
-                    bool clear = h1 < ph and (na(midL) or midL < h1)
+                    bool clear = h1 < ph and (na(midL) or midL < h1 or loose)
                     midL := na(midL) ? h1 : math.max(midL, h1)
                     int left  = xh - x1
                     int right = x3 - xh
@@ -263,7 +270,7 @@ findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr
                             bool out  = ph - math.max(h1, h3) >= ht * hsHead / 100
                             bool near = math.abs(h1 - h3) <= tol or (soon and h3 < h1 and up3 >= 0.5 * up1)
                             bool deep = (soon ? up1 : math.min(up1, up3)) >= minDepth * sensX * atr
-                            if out and near and deep and math.abs(sl) * (x3 - x1) <= tol and h1 - low0 >= trendMul * ht and (na(best) or ht > best.ht)
+                            if out and near and deep and math.abs(sl) * (x3 - x1) <= tol and h1 - low0 >= leadMul * ht and (na(best) or ht > best.ht)
                                 best := Pat.new(soon ? SOON : FORM, x0, x1, xn, x3, leg0, h1, pn, h3, math.max(h1, h3), ht, atr)
                                 best.hs := true
                                 best.bh := xh
@@ -275,7 +282,7 @@ findHs(array<float> hp, array<int> hb, array<float> lp, array<int> lb, float atr
 
 // Returns the pattern still being built, the one with two tops, the broken one, and what happened on this
 // candle: second top in, breakout, retest.
-trackM(float o, float h, float l, float c, float atr, float k, bool ready, float mul) =>
+trackM(float o, float h, float l, float c, float atr, float k, bool ready, float mul, bool hsOnly) =>
     int mx = math.round(maxBars * mul)
     var array<float> hp = array.new<float>()
     var array<int>   hb = array.new<int>()
@@ -378,8 +385,8 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready, float
 
         // a new pattern, and the wait for its breakout
         if newTop
-            Pat q = findHs(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul)
-            Pat p = na(q) ? findM(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul) : q
+            Pat q = findHs(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul, hsOnly)
+            Pat p = na(q) and not hsOnly ? findM(hp, hb, lp, lb, atr, hp.size() - 1, hp.last(), hb.last(), false, mul) : q
             // two tops that belong to a head and shoulders still waiting for its break are not an M of their own
             bool inside = not na(p) and isHs(cand) and not isHs(p) and p.b1 < cand.b2
             if not na(p) and not inside
@@ -402,8 +409,8 @@ trackM(float o, float h, float l, float c, float atr, float k, bool ready, float
             else if c > cand.top or bar_index - cand.b2 > mx
                 cand := na
         // still lacking its last top: price is on the way up from the neckline
-        soon := dir == 1 ? findHs(hp, hb, lp, lb, atr, hp.size(), ex, exb, true, mul) : na
-        if dir == 1 and na(soon)
+        soon := dir == 1 ? findHs(hp, hb, lp, lb, atr, hp.size(), ex, exb, true, mul, hsOnly) : na
+        if dir == 1 and na(soon) and not hsOnly
             soon := findM(hp, hb, lp, lb, atr, hp.size(), ex, exb, true, mul)
         if not na(soon)
             if c < nk(soon, bar_index)
@@ -618,8 +625,12 @@ float mulNow = faster(timeframe.in_seconds())
 float atrRaw = ta.atr(14)
 float atrNow = atrRaw * math.sqrt(mulNow)
 float kNow   = swingSize(timeframe.in_seconds())
-[mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed, mulNow)
-[wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed, mulNow)
+[mSoon, mCand, mLive, mForm, mBrk, mRet] = trackM(open, high, low, close, atrNow, kNow, barstate.isconfirmed, mulNow, false)
+[wSoon, wCand, wLive, wForm, wBrk, wRet] = trackM(-open, -low, -high, -close, atrNow, kNow, barstate.isconfirmed, mulNow, false)
+// the less tidy head and shoulders, found on their own so that no M or W changes
+bool hsReady = hsOn and hsSmall and timeframe.in_seconds() >= 3600 and barstate.isconfirmed
+[hmSoon, hmCand, hmLive, hmForm, hmBrk, hmRet] = trackM(open, high, low, close, atrNow, 0.75 * kNow, hsReady, mulNow, true)
+[hwSoon, hwCand, hwLive, hwForm, hwBrk, hwRet] = trackM(-open, -low, -high, -close, atrNow, 0.75 * kNow, hsReady, mulNow, true)
 // d: a cup with handle upside down, which breaks down. u: the usual one, which breaks up. A handle is small, so the swings
 // are taken a fifth finer.
 [uSoon, uCand, uLive, uForm, uBrk] = trackCup(-low, -high, -close, atrNow, 0.8 * kNow, barstate.isconfirmed, mulNow)
@@ -729,8 +740,8 @@ code(Pat p) => stage(p) + (isHs(p) ? 10 : isCup(p) ? 20 : 0)
 scan(int sec) =>
     float a = ta.atr(14)
     float k = swingSize(sec)
-    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true, faster(sec))
-    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true, faster(sec))
+    [s1, c1, l1, f1, b1, r1] = trackM(open, high, low, close, a, k, true, faster(sec), false)
+    [s2, c2, l2, f2, b2, r2] = trackM(-open, -low, -high, -close, a, k, true, faster(sec), false)
     Pat  p1 = pick(s1, c1, l1)
     Pat  p2 = pick(s2, c2, l2)
     int   m  = code(p1)
@@ -763,8 +774,14 @@ var bool mEntry = false
 var bool wEntry = false
 if mRet
     mEntry := mBehind
+    mLive.backed := mBehind
 if wRet
     wEntry := wBehind
+    wLive.backed := wBehind
+if hmRet
+    hmLive.backed := mBehind
+if hwRet
+    hwLive.backed := wBehind
 
 // ───────────── When ─────────────
 // Trading days to the target = k x (distance in average daily ranges) / sqrt(candles per trading day). The k values are the
@@ -1003,7 +1020,7 @@ draw(Pat p, int s, Pat q) =>
     [fg, ng] = fibNear(s * goal, reach, p, s)
 
     // the slower timeframe, as it stood on the entry candle, or as it stands now while the entry is still to come
-    bool   bOn   = p.cup ? false : p.st >= RETEST ? (isM ? mEntry : wEntry) : (isM ? mBehind : wBehind)
+    bool   bOn   = p.cup ? false : p.st >= RETEST ? p.backed : (isM ? mBehind : wBehind)
     string bTxt  = bOn ? "\n" + tfName(confTf) + " broken too" : ""
     string bTip  = not confUse or p.cup ? "" : "\n" + tfName(confTf) + (bOn ? ": its pattern has already broken the same way." : ": no pattern broken the same way.")
 
@@ -1212,8 +1229,16 @@ Pat uNow = pick(uSoon, uCand, uLive)
 
 // A cup with its handle in place has two tops at the same price, the rims. Until one side breaks, that is not also an M.
 rims(Pat q, Pat cup) => na(q) or na(cup) ? false : q.st <= FORM and cup.st >= FORM and q.bn == cup.b1
-Pat mPlain = pick(mSoon, mCand, mLive)
-Pat wPlain = pick(wSoon, wCand, wLive)
+// The less tidy head and shoulders takes the place of an M or W that is less far along, or as far along but older
+Pat nothing = na
+orHs(Pat q, Pat base) =>
+    float rq = rank(stage(q))
+    float rb = rank(stage(base))
+    bool  same = isHs(q) and isHs(base) ? q.bh == base.bh : false
+    bool  last = na(q) or na(base) ? false : q.b2 > base.b2
+    not same and (rq > rb or (rq > 0 and rq == rb and last)) ? q : base
+Pat mPlain = orHs(pick(nothing, hmCand, hmLive), pick(mSoon, mCand, mLive))
+Pat wPlain = orHs(pick(nothing, hwCand, hwLive), pick(wSoon, wCand, wLive))
 if rims(mPlain, uNow)
     mPlain := na
 
@@ -1234,8 +1259,8 @@ ended(Pat p) => na(p) ? false : p.over and p.why > 0
 // A cup also takes the place of a smaller pattern that ended inside it
 newer(Pat p, int b) => na(p) ? false : (p.st >= FORM and p.b2 > b) or (p.cup and b >= p.b0)
 later(Pat a, Pat b) => not ended(a) ? b : not ended(b) ? a : a.fin >= b.fin ? a : b
-Pat mPast = mLive
-Pat wPast = later(wLive, uLive)
+Pat mPast = later(mLive, hmLive)
+Pat wPast = later(later(wLive, hwLive), uLive)
 bool mOver = ended(mPast) and (not ended(wPast) or mPast.fin >= wPast.fin)
 bool wOver = ended(wPast) and not mOver
 int  overB = mOver ? mPast.b2 : wOver ? wPast.b2 : na
@@ -1309,7 +1334,7 @@ if barstate.islast and showTbl
         bool mDrawn = stage(mNow) > NONE and (stage(wNow) == NONE or rank(stage(mNow)) > rank(stage(wNow)) or (stage(mNow) == stage(wNow) and math.abs(close - neckNow(mNow)) <= math.abs(close + neckNow(wNow))))
         t.set_position(tblPos == P_AU ? (mDrawn ? position.top_right : position.bottom_right) : tblPos == P_BL ? position.bottom_left : tblPos == P_BR ? position.bottom_right : tblPos == P_TC ? position.top_center : position.top_right)
     color bg = color.new(chart.bg_color, 10)
-    t.cell(0, 0, "", bgcolor = bg)
+    t.cell(0, 0, sens, text_color = color.gray, bgcolor = bg, text_size = size.small, text_halign = text.align_left, tooltip = "Sensitivity. Change it at the top of the settings.")
     t.cell(1, 0, hsOn ? "M or H&S  (sell)" : "M  (sell)", text_color = mCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
     t.cell(2, 0, cupOn ? "W, inv. H&S, cup  (buy)" : hsOn ? "W or inv. H&S  (buy)" : "W  (buy)", text_color = wCol, bgcolor = bg, text_size = size.small, text_halign = text.align_left)
     row(t, 1, tf1, a1, z1, an1, zn1)
@@ -1321,6 +1346,8 @@ if barstate.islast and showTbl
 // ───────────── Alerts ─────────────
 bool mHF = mForm and not mBrk and isHs(mCand)
 bool wHF = wForm and not wBrk and isHs(wCand)
+bool mHF2 = mHF or (hmForm and not hmBrk)
+bool wHF2 = wHF or (hwForm and not hwBrk)
 bool mHL = isHs(mLive)
 bool wHL = isHs(wLive)
 alertcondition(mForm and not mBrk and not mHF, "M forming", "M forming on {{ticker}} {{interval}}: two tops, waiting for the break")
@@ -1329,13 +1356,13 @@ alertcondition(mRet and not mHL, "M retest (sell)", "M retest on {{ticker}} {{in
 alertcondition(wForm and not wBrk and not wHF, "W forming", "W forming on {{ticker}} {{interval}}: two bottoms, waiting for the break")
 alertcondition(wBrk and not wHL, "W breakout", "W breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
 alertcondition(wRet and not wHL, "W retest (buy)", "W retest on {{ticker}} {{interval}} at {{close}}")
-alertcondition(mBrk or wBrk or mRet or wRet or uBrk, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
-alertcondition(mHF, "H&S forming", "Head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
-alertcondition(mBrk and mHL, "H&S breakout", "Head and shoulders breakout on {{ticker}} {{interval}}: closed below the neckline at {{close}}")
-alertcondition(mRet and mHL, "H&S retest (sell)", "Head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
-alertcondition(wHF, "Inverse H&S forming", "Inverse head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
-alertcondition(wBrk and wHL, "Inverse H&S breakout", "Inverse head and shoulders breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
-alertcondition(wRet and wHL, "Inverse H&S retest (buy)", "Inverse head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
-alertcondition((mRet and mEntry) or (wRet and wEntry), "Retest backed by the slower timeframe", "Retest on {{ticker}} {{interval}} at {{close}}, and the slower timeframe has already broken the same way")
+alertcondition(mBrk or wBrk or mRet or wRet or uBrk or hmBrk or hwBrk or hmRet or hwRet, "Any breakout or retest", "Pattern signal on {{ticker}} {{interval}} at {{close}}")
+alertcondition(mHF2, "H&S forming", "Head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
+alertcondition((mBrk and mHL) or hmBrk, "H&S breakout", "Head and shoulders breakout on {{ticker}} {{interval}}: closed below the neckline at {{close}}")
+alertcondition((mRet and mHL) or hmRet, "H&S retest (sell)", "Head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
+alertcondition(wHF2, "Inverse H&S forming", "Inverse head and shoulders forming on {{ticker}} {{interval}}, waiting for the break")
+alertcondition((wBrk and wHL) or hwBrk, "Inverse H&S breakout", "Inverse head and shoulders breakout on {{ticker}} {{interval}}: closed above the neckline at {{close}}")
+alertcondition((wRet and wHL) or hwRet, "Inverse H&S retest (buy)", "Inverse head and shoulders retest on {{ticker}} {{interval}} at {{close}}")
+alertcondition((mRet and mEntry) or (wRet and wEntry) or (hmRet and mBehind) or (hwRet and wBehind), "Retest backed by the slower timeframe", "Retest on {{ticker}} {{interval}} at {{close}}, and the slower timeframe has already broken the same way")
 alertcondition(uForm and not uBrk, "Cup with handle forming", "Cup with handle on {{ticker}} {{interval}}: the handle is in, waiting for the break")
 alertcondition(uBrk, "Cup with handle breakout (buy)", "Cup with handle breakout on {{ticker}} {{interval}}: closed above the rim at {{close}}")

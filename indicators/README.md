@@ -219,9 +219,29 @@ Not yet through the TradingView compiler.
 gives +0.10R for cups (99 trades, 38% won, 95% range -0.29 to +0.54; 56% of finished handles broke out, 31% of the breaks
 reached the full depth) and -0.05R for inverse cups (122 trades). M and W signals are unchanged.
 
-**M/W, a head and shoulders with a messy head (Dec 24, tested, not adopted).** MU's daily inverse head and shoulders
+**M/W, a head and shoulders with a messy head (Dec 24, first test, see below for what was built).** MU's daily inverse head and shoulders
 (650.00, 548.13, 653.88, broke its falling neckline on Dec 11) isn't found: the dip to its right shoulder is 1.9 ATR where
 a daily swing needs 2.5, and a low of 585.25 on the way to the head is taken for the left shoulder's end. It is found with
 Sensitivity on High and a left shoulder that may be followed by any low above the head. On 77 daily charts over five years
 that second rule alone gives 133 instead of 92 head and shoulders breaks and +0.02R instead of -0.02R per entry (all
 patterns); with a daily swing of 1.75 as well, 222 breaks and 0.00R. All within luck.
+
+**M/W, less tidy head and shoulders (Dec 24, on request).** A second search, for head and shoulders only, on charts of 1 hour
+and slower: three quarters of the swing size, and lows between the shoulder and the head count as part of the head. It finds
+MU's. It runs on its own, so M and W signals don't change (AMD 5m, BA 1h, TSLA daily: 0 values differ), and its finds don't
+show in the other-timeframe rows of the table. 77 stocks, after costs, reward of 2 or more, breaks and entries it adds:
+daily 219 breaks, +0.09R (106 entries, 95% range -0.37 to +0.70), 1h 450 breaks, -0.05R (217, -0.43 to +0.40). The tidy ones
+in the same data: daily -0.36R (48), 1h -0.50R (87). On 15m it added 114 breaks at -0.60R (45), so it is off there.
+
+**M/W, sensitivity (Dec 24, on request).** The setting has a "Very high" step now, and High and Very high also accept a
+smaller move before the pattern (0.75 and 0.5 of the setting), so GE's daily W shows on High. The table's corner shows the
+level in use. 26 stocks, the last 1,600 candles at most (5m is about 20 days), M, W and tidy head and shoulders:
+
+| Sensitivity | Daily: breaks, average | 15m | 5m |
+|---|---|---|---|
+| Low | 195, -0.18R | 441, +0.12R | 263, +1.07R (89 trades) |
+| Normal | 424, +0.04R | 733, +0.26R | 552, +0.43R |
+| High | 796, +0.04R | 1,145, +0.27R | 1,024, -0.15R |
+| Very high | 1,263, 0.00R | 1,574, +0.02R | 1,629, -0.14R |
+
+Every 95% range includes zero except Low on 5m (+0.05 to +2.19). More patterns, not better ones.
