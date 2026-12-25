@@ -51,7 +51,7 @@ export interface WeeklyFeature {
 export const WEEKLY_FEATURE: WeeklyFeature = {
   weekOf: "2026-12-21",
   weekEnd: "2026-12-25",
-  generatedOn: "2026-12-24",
+  generatedOn: "2026-12-25",
   hot: [
     {
       ticker: "TSLA",
@@ -111,25 +111,6 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       ]
     },
     {
-      ticker: "COIN",
-      name: "Coinbase Global, Inc.",
-      pattern: "Descending Channel",
-      timeframe: "daily",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-11-16",
-      price: 101.72,
-      priceDate: "2026-12-24",
-      target: 63.28,
-      invalidation: 125.69,
-      rsi: 46.1,
-      score: 44,
-      why: [
-        "The stock's own trend is down",
-        "37.8% from here to the target"
-      ]
-    },
-    {
       ticker: "APH",
       name: "Amphenol Corp",
       pattern: "Rising Wedge",
@@ -149,21 +130,40 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       ]
     },
     {
-      ticker: "STRL",
-      name: "Sterling Infrastructure, Inc.",
+      ticker: "NOW",
+      name: "ServiceNow, Inc.",
       pattern: "Ascending Channel",
-      timeframe: "daily",
+      timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-10-14",
-      price: 292.81,
+      stageDate: "2026-11-06",
+      price: 80.26,
       priceDate: "2026-12-24",
-      target: 159.34,
-      invalidation: 626.17,
-      rsi: 46.8,
-      score: 37,
+      target: 55.16,
+      invalidation: 127.03,
+      rsi: 37.6,
+      score: 35,
       why: [
-        "45.6% from here to the target"
+        "Daily RSI 38 backs the downside",
+        "The stock's own trend is down"
+      ]
+    },
+    {
+      ticker: "GEV",
+      name: "GE Vernova Inc.",
+      pattern: "Rising Wedge",
+      timeframe: "weekly",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-10-19",
+      price: 813.74,
+      priceDate: "2026-12-24",
+      target: 568.09,
+      invalidation: 1215.02,
+      rsi: 55.1,
+      score: 34.8,
+      why: [
+        "30.2% from here to the target"
       ]
     }
   ],

@@ -326,6 +326,9 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
 
         best = None
         for _, s, pos, auto in shown:
+            # A row holding shelved hand-written setups cannot carry the entry flag, so a
+            # machine drawing in its main slot has none. The setup's own note still says so.
+            auto = auto or (pos.get('note', (0, 0, ''))[2] or '').startswith('Auto-detected')
             if auto and not include_auto:
                 continue
             if not s.get('pattern') or s['pattern'].lower().startswith('no clear pattern'):
