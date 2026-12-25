@@ -6,22 +6,40 @@ export const AGCO = defineStock({
   sector: 'Agriculture',
   themeColor: '#00d4aa',
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   currentPrice: 98.91,
   fairPriceRange: '$98 - $151',  // stockanalysis.com analyst target range, Oct 9 2026
-  shares0: 71.2,       // Q2 2026 diluted (after a $345M buyback in Q2)
-  rev25: 10080,        // FY2025; FY26 guide $10.1-10.2B (cut at Q2), FY27E consensus $10.72B
+  shares0: 69.5,       // Q3 2026 diluted ($404M of buybacks in nine months)
+  rev25: 10080,        // FY2025; FY26 guide $9.8-10.0B (cut again at Q3); pre-Q3 FY27E consensus $10.72B
   fcfMargin25: 0.073,
   taxRate: 0.23,
-  cash: 573,           // Jun 30 2026 (seasonal working-capital low point; $862M at YE25)
-  debt: 2727,          // Jun 30 2026: $547M current + $2,180M long-term
+  cash: 415,           // Sep 30 2026 (seasonally low; $862M at YE25)
+  debt: 2677,          // Sep 30 2026: $536M current + $2,141M long-term
   beta: 1.16,
   costDebt: 0.06,
   rsRating: 44,         // IBD RS per user, 10/10/2026 (was 40)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // Q2 2026: model screens BUY/STRONG BUY on a recovery-weighted DCF, but the narrative is a timing bet that just got pushed out — FY26 EPS guide CUT to $5.50-5.75 (from ~$6), NA and LatAm still loss-making, H1 FCF negative. Hold until the cycle turn shows up in orders. (Q1 2026 had reaffirmed the HOLD thesis as a confirming quarter, not an inflection.)
+  // Q3 2026 UPDATE (Oct 29, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Second straight guide cut. Net sales $2,262M (-8.6%; -8.7% cc), adj. op margin
+  // 6.1% (7.5%), adj. EPS $1.05 ($1.35), GAAP $0.75. The regions swapped roles: Europe/
+  // Middle East -18% cc with margin down to 10.5% (15.0% in Q2), while North America
+  // +35% cc returned to profit (2.8% margin), Latin America -19% cc but 2.5% margin,
+  // APA +9% cc, 13.9%. 9M: sales -2.7% cc, adj. EPS $3.42, FCF about -$381M;
+  // $404M of buybacks. Cash $415M vs debt $2.68B.
+  // 9M industry retail: NA tractors -9% / combines -10%; Brazil tractors -17% /
+  // combines -38%; W. Europe tractors -1% (Q3 alone -9%).
+  // FY26 OUTLOOK CUT: net sales $9.8-10.0B (from $10.1-10.2B), adj. op margin ~7.0%
+  // (from ~7.5%), adj. EPS ~$5.50 (from $5.50-5.75).
+  // BEAR POINT: Europe, the profit engine, is now the region that is falling.
+  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // MODEL: FY26 revGrowth [-1,-1,0] -> [-3,-2,-1]% (new guide low / mid / high); cash,
+  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29).
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Jul 30, 2026)
   // ─────────────────────────────────────────────────────────────────────────
   // Guide cut. Net sales $2.61B (-1.0%, -3.7% cc). By region: EME $1.73B
@@ -73,9 +91,9 @@ export const AGCO = defineStock({
 
   analystConsensus: { rating: 'Buy', targetLow: 98, targetMedian: 123, targetHigh: 151, numAnalysts: 16 },  // stockanalysis.com, Oct 9 2026
   revGrowth: [
-    [-0.01, -0.02, 0.01, 0.02, 0.02],   // Bear: FY26 at low end of cut guide; 2027 recovery fails
-    [-0.01, 0.04, 0.02, 0.02, 0.03],    // Base (+1%/yr revPrem): FY26 ≈ $10.15B guide mid, FY27 ≈ consensus $10.7B
-    [0.00, 0.05, 0.06, 0.07, 0.06],     // Bull: 2027+ upcycle
+    [-0.03, -0.02, 0.01, 0.02, 0.02],   // Bear: FY26 at low end of cut guide; 2027 recovery fails
+    [-0.02, 0.04, 0.02, 0.02, 0.03],    // Base: FY26 ≈ $9.9B guide mid, then a slow recovery
+    [-0.01, 0.05, 0.06, 0.07, 0.06],     // Bull: 2027+ upcycle
   ],
   fcfMargin: [
     [0.055, 0.06, 0.065, 0.065, 0.07],
@@ -84,8 +102,8 @@ export const AGCO = defineStock({
   ],
   exitMultiple: [7, 8, 8],
   desc: [
-    'Cycle stalls, NA + LatAm stay loss-making on tariffs and weak Brazil demand — EPS stuck around the ~$5.60 2026 level, multiple compresses. Bear 5yr target {target} ({cagr} annualized).',
-    'Slow cycle normalization off a ~$5.60 2026 trough (guide cut at Q2) — EPS ~$10 by the end of the decade as NA and LatAm return to profit. Base 5yr target {target} ({cagr} annualized) — the model leans on a recovery the company keeps pushing out.',
+    'Cycle stalls: Europe keeps weakening, NA + LatAm hover near breakeven on tariffs and weak Brazil demand — EPS stuck around the ~$5.50 2026 level, multiple compresses. Bear 5yr target {target} ({cagr} annualized).',
+    'Slow cycle normalization off a ~$5.50 2026 trough (guide cut at both Q2 and Q3) — EPS ~$10 by the end of the decade as Europe steadies and the NA and LatAm margins, just back above zero in Q3 2026, rebuild. Base 5yr target {target} ({cagr} annualized) — the model leans on a recovery the company keeps pushing out.',
     'Full ag upcycle + PTx scaling to $2B — EPS ~$15, share gains + buybacks. Bull 5yr target {target} ({cagr} annualized).',
   ],
 
@@ -93,10 +111,11 @@ export const AGCO = defineStock({
   ebitdaProxy: [0.075, 0.10, 0.10],
 
   debtSafety: {
-    netDebt: 1940,         // approx. FY25 year-end (cash $862M vs ~$2.8B debt); June 2026 seasonal peak ~$2.15B
-    ebitda: 1070,          // approx. FY26E: adj. op income (~7.5% × $10.15B ≈ $0.76B) + D&A (~$0.3B)
-    fy: 'FY25/FY26E',
-    note: 'GREEN but borderline (~1.8× at year-end, ~2.0× at the June working-capital peak). Step-3 checks would likely fail (CapEx/OCF ~30%), so any further EBITDA erosion tips it toward RED. Partly offset by the Rabobank sale of 49% of the AGCO Finance US/Canada JVs (~$190M). Figures approximate.',
+    netDebt: 2262,         // Sep 30 2026: $2,677M debt − $415M cash (seasonally high; ~$1.94B at YE25)
+    ebitda: 990,           // approx. FY26E: adj. op income (~7.0% × $9.9B ≈ $0.69B) + D&A (~$0.3B)
+    capexToOcf: 0.30,      // approximate
+    fy: 'Q3 2026/FY26E',
+    note: 'RED: ~2.3× EBITDA at September, up from ~1.8× at year-end, and the CapEx/OCF check (~30%) fails. Part of it is seasonal: working capital normally releases cash in Q4, which could bring it back near 2×, but two guidance cuts and heavy buybacks have removed the cushion. Partly offset by the Rabobank sale of 49% of the AGCO Finance US/Canada JVs (~$190M). Figures approximate.',
   },
   bullMaOptVal: 123.88 * 72.4 * 0.07,
 

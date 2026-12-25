@@ -2,26 +2,46 @@ import { defineStock } from './defineStock';
 
 export const ARRY = defineStock({
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   ticker: 'ARRY',
   name: 'Array Technologies',
   sector: 'Solar / Industrial Equipment',
   themeColor: '#f59e0b',
   currentPrice: 3.85,
   fairPriceRange: '$4 - $13',  // stockanalysis.com analyst target range (Sep 30 2026)
-  shares0: 156,        // Q2 2026 diluted 155.7M
-  rev25: 1280,         // FY2025; FY26 guide $1.4-1.5B (consensus $1.43B), FY27E $1.62B
+  shares0: 155,        // Q3 2026 diluted 155.1M (adjusted EPS basis)
+  rev25: 1280,         // FY2025; FY26 guide $1.34-1.40B (cut at Q3 from $1.4-1.5B); pre-Q3 FY27E consensus $1.62B
   fcfMargin25: 0.063,
   taxRate: 0.22,
-  cash: 307,           // Jun 30 2026
-  debt: 1164,          // Jun 30 2026: $658M debt + $506M Series A perpetual preferred (liquidation pref., senior to common — treated as debt; previously ignored)
+  cash: 143,           // Sep 30 2026 (after $161M for AWM)
+  debt: 1172,          // Sep 30 2026: $662M debt + $510M Series A perpetual preferred (liquidation pref., senior to common — treated as debt; previously ignored)
   beta: 1.90,
   costDebt: 0.065,
   rsRating: 3,          // IBD RS per user, 10/10/2026 (was 58) — ~-30% since July
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Q2 2026: model screens STRONG BUY (~5× EPS, base DCF ~$16) but the bear case wipes out the common entirely once the $506M preferred + $658M debt are counted — a binary bet on solar policy (OBBBA credit changes) with a stockholders' deficit and RS 3. Speculative: HOLD until policy clarity or momentum returns.
+  // Q3 2026 UPDATE (Nov 4, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Guidance cut. Revenue $330M (-16% y/y), adj. GM 22.8% (28.1%), adj. EBITDA $32M
+  // (vs $72M), adj. EPS $0.06, GAAP -$0.05; FCF -$1M; $10.9M provision on non-trade
+  // receivables. Revenue beat, EPS missed. Record $2.6B orderbook (+42%), TTM
+  // book-to-bill 1.6x.
+  // FY26 GUIDE CUT: revenue $1.34-1.40B (from $1.4-1.5B), adj. EBITDA $190-210M (from
+  // $210-230M), adj. EPS $0.57-0.69 (from $0.68-0.75), adj. GM ~27%. Management blames
+  // delivery timing, not demand. Q4 needs $445-505M, a ~44% jump on Q3 at midpoint.
+  // AWM CLOSED ($161M cash): wire management, entry into storage and data centers.
+  // Cash $143M vs $662M debt + $510M preferred; stockholders' deficit $(208)M.
+  // SAME DAY: agreed an ALL-STOCK MERGER WITH SHOALS (S-4 since filed). Terms not
+  // read; nothing here models the combined company.
+  // BEAR POINT: half the cash went on AWM just as margins fell and deliveries slipped.
+  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // MODEL: FY26 revGrowth [10,13,16] -> [5,7,9]% (new guide low / mid / high); cash,
+  // debt, shares to Sep 30. Analyst targets were NOT refreshed.
+  // Sources: Array 8-K (Nov 4); 247wallst (vs consensus).
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $342M (-6% y/y, +53% q/q incl. APA Solar); adj. GM 30.8%; adj.
@@ -41,9 +61,9 @@ export const ARRY = defineStock({
 
   analystConsensus: { rating: 'Buy', targetLow: 4, targetMedian: 7.5, targetHigh: 13, numAnalysts: 24 },  // stockanalysis.com (Sep 30 2026)
   revGrowth: [
-    [0.10, -0.05, -0.05, 0.00, -0.02],  // Bear: FY26 at low end ($1.4B); policy/credit changes cut 2027-28 demand
-    [0.13, 0.12, 0.06, 0.04, 0.03],     // Base: FY26 ≈ $1.43B consensus, FY27 ≈ $1.62B, then normalizes
-    [0.16, 0.15, 0.10, 0.08, 0.06],     // Bull: orderbook converts fast, AWM/APA synergies
+    [0.05, -0.05, -0.05, 0.00, -0.02],  // Bear: FY26 at low end of cut guide ($1.34B); policy/credit changes cut 2027-28 demand
+    [0.07, 0.12, 0.06, 0.04, 0.03],     // Base: FY26 ≈ $1.37B guide mid, FY27 picks up delayed projects + AWM, then normalizes
+    [0.09, 0.15, 0.10, 0.08, 0.06],     // Bull: orderbook converts fast, AWM/APA synergies
   ],
   fcfMargin: [
     [0.05, 0.05, 0.04, 0.04, 0.04],
@@ -54,18 +74,18 @@ export const ARRY = defineStock({
   ebitdaProxy: [0.08, 0.13, 0.16],
 
   debtSafety: {
-    netDebt: 351,          // Jun 30 2026: $658M debt − $307M cash (excludes the $506M preferred)
-    ebitda: 220,           // FY26 adj. EBITDA guide midpoint ($210-230M)
+    netDebt: 519,          // Sep 30 2026: $662M debt − $143M cash (excludes the $510M preferred)
+    ebitda: 200,           // FY26 adj. EBITDA guide midpoint ($190-210M, cut at Q3)
     capexToOcf: 0.15,      // approx.
     interestCoverage: 3,   // approx. — not verified
     altmanZ: 1.5,          // approx. — stockholders' deficit makes Z weak
     fy: 'FY26E',
-    note: 'Net debt ~1.6× EBITDA looks GREEN on its own, but add the $506M perpetual preferred and the senior claims reach ~3.9× EBITDA with a stockholders\' deficit. Step-3 fields approximate.',
+    note: 'Net debt rose to ~2.6× EBITDA after the AWM purchase and the guidance cut; add the $510M perpetual preferred and the senior claims reach ~5.1× EBITDA with a stockholders\' deficit. Step-3 fields approximate.',
   },
   desc: [
-    'Solar cycle weakens on policy/credit changes, pricing pressure eats margins, FCF stays weak; the debt + preferred stack absorbs most enterprise value. 5yr target {target} ({cagr} annualized). Prob ~25%.',
-    'Record $2.5B orderbook converts normally, gross margin settles ~28%, FCF conversion mediocre, growth normalizes. 5yr target {target} ({cagr} annualized). Prob ~50%.',
-    'Share gains hold, APA/AWM synergies deliver, software/services grow, EBITDA margin mid-teens. 5yr target {target} ({cagr} annualized). Prob ~25%.',
+    'Solar cycle weakens on policy/credit changes, the project delays behind the Q3 2026 guidance cut become cancellations, pricing pressure eats margins, FCF stays weak; the debt + preferred stack absorbs most enterprise value. 5yr target {target} ({cagr} annualized). Prob ~25%.',
+    'Record $2.6B orderbook converts, but later than planned after 2026 guidance was cut; gross margin settles ~28%, FCF conversion mediocre, growth normalizes. 5yr target {target} ({cagr} annualized). Prob ~50%.',
+    'Share gains hold, delayed projects land in 2027, APA/AWM and the pending all-stock Shoals merger deliver synergies, software/services grow, EBITDA margin mid-teens. 5yr target {target} ({cagr} annualized). Prob ~25%.',
   ],
 
   termGrowth: [0.010, 0.020, 0.025],

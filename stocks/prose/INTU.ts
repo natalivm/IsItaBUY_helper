@@ -4,8 +4,8 @@ export const prose = {
   reasonsToBuy: [
     'Dominant SMB finance and tax platform with deeply embedded workflows that create high switching costs for customers',
     'Agentic AI initiative positions Intuit as the autonomous financial back-office for small businesses if it monetizes successfully',
-    'Durable double-digit revenue compounding driven by QuickBooks ecosystem lock-in and recurring subscription model',
-    'Ongoing buyback program and remaining authorization provide meaningful EPS accretion support through the drawdown',
+    'QuickBooks online revenue is still growing at a strong double-digit pace, with mid-market customers growing faster still',
+    'Heavy buybacks keep shrinking the share count, and the cash from selling Mailchimp is earmarked for more',
     'After a deep de-rating the stock trades at a low multiple of guided earnings that already prices in heavy AI disruption',
   ],
   risksToBuy: [
@@ -13,6 +13,6 @@ export const prose = {
     'TurboTax growth has slowed to low single digits, the clearest sign of AI and free-filing pressure on the consumer franchise',
     'Heavy SBC burden means non-GAAP earnings significantly flatter the true owner economics of the business',
     'IRS Direct File expansion and free alternatives directly threaten the consumer tax segment that anchors the brand',
-    'Mailchimp cross-sell has underdelivered and Credit Karma growth has slowed, dimming the platform narrative',
+    'Credit Karma growth guidance was cut sharply, with management citing higher rates and shoppers moving to AI tools',
   ],
 };

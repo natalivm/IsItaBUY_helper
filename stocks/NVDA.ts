@@ -6,13 +6,13 @@ export const NVDA = defineStock({
   sector: 'Semiconductors / AI Infrastructure',
   themeColor: '#76b900',
   currentPrice: 140.81,
-  fairPriceRange: '$180 - $515',  // stockanalysis.com analyst target range, Oct 9 2026
-  shares0: 24400,
-  rev25: 215900,       // FY26A (Jan 2026); FY27E consensus $411.7B (+91%), FY28E $692.2B (+68%; CFO reportedly guided ~70%)
+  fairPriceRange: '$135 - $350',  // stockanalysis.com analyst target range, Dec 21 2026
+  shares0: 24186,      // Q3 FY27 diluted
+  rev25: 215900,       // FY26A (Jan 2026); reported quarters + the Q4 guide put FY27 at ~$423.6B (+96%)
   fcfMargin25: 0.41,
   taxRate: 0.17,
-  cash: 60600,
-  debt: 10800,
+  cash: 53500,         // Oct 25 2026: $29.1B cash + $24.4B marketable debt securities; excludes $44.2B of marketable equity stakes
+  debt: 32400,         // Oct 25 2026, all long-term
   beta: 1.65,
   costDebt: 0.035,
   rsRating: 96,         // IBD RS per user, 10/10/2026 (was 76)
@@ -21,8 +21,35 @@ export const NVDA = defineStock({
 
 
   updatedOn: '12/24',
-  lastReportTag: 'Q2 FY27',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 FY27',
+  dataReviewedOn: '2026-12-25',
+
+  // Q3 FY27 UPDATE (Nov 17, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $115.8B (+103% y/y, +20% q/q), above the $108B guide. Data Center
+  // $107.6B (+110%), Edge Computing $8.2B (+42%). Non-GAAP GM 74.9%, EPS $2.68
+  // (GAAP $2.70). FCF $43.8B (38% of revenue); $28.1B returned, $227.3B buyback
+  // authorization left. Q4 GUIDE: revenue $130.0B ±3% (includes an extra week),
+  // GM 71-72%, no China data-center compute. BEAR POINT: ~3 pts of gross-margin
+  // compression in one quarter, FCF conversion well below net income, and debt
+  // up to $32.4B.
+  // CALL (company transcript read): hyperscale $60B, AI clouds/industrial/
+  // enterprise $47B, networking >$21B; Vera Rubin ~$20B in its first quarter.
+  // FY28 growth outlook raised to ~75% (from ~70%); GM troughs in Q4, FY28 at
+  // 72-73%. $390B of purchase commitments and $118B of guarantees, $105B of it
+  // credit support for one campus leased to OpenAI. New US export controls were
+  // still being assessed.
+  // LEADERSHIP: Jensen Huang resigned in mid-November (Kress interim CEO) and
+  // was reinstated on Nov 23 with a new national-security oversight committee;
+  // a probe is reported to be continuing. The stock fell ~14% on Nov 20 and
+  // rose ~31% on Nov 23.
+  // MODEL: FY27 growth lifted to actuals + guide (base 0.88 -> 0.96); balance
+  // sheet and share count refreshed; FY27 FCF margin cut (base 0.50 -> 0.43). FY28
+  // onward unchanged: +48% was already well under management's outlook. Street:
+  // Buy (65), PT $135-350, median $230 (was $315); FY27E EPS $9.65 / rev $423.2B.
+  // Sources: NVIDIA press release and call transcript; NVIDIA 8-Ks (Nov 11, 23);
+  // stockanalysis.
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 FY27 UPDATE (Aug 26, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
@@ -35,22 +62,22 @@ export const NVDA = defineStock({
   // Street: Strong Buy (62), PT $180-515 (median $315); FY27E EPS $9.31 /
   // rev $411.7B, FY28E $15.91 / $692.2B. Stock $229 — ~25× FY27E, ~14× FY28E.
   // ─────────────────────────────────────────────────────────────────────────
-  analystConsensus: { rating: 'Strong Buy', targetLow: 180, targetMedian: 315, targetHigh: 515, numAnalysts: 62 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetLow: 135, targetMedian: 230, targetHigh: 350, numAnalysts: 65 },  // stockanalysis.com, Dec 21 2026
   revGrowth: [
-    [0.85, 0.05, -0.05, 0.02, 0.01],  // Bear: FY27 ~locked (H1 + Q3 guide); AI capex digests from FY28
-    [0.88, 0.48, 0.15, 0.10, 0.08],   // Base (+2%/yr revPrem): FY27 ≈ consensus $411B, FY28 +50% (haircut vs +68%), then normalizes
-    [0.88, 0.65, 0.24, 0.18, 0.13],   // Bull (+2-3%/yr revPrem): FY28 at/above consensus, Rubin super-cycle
+    [0.94, 0.05, -0.05, 0.02, 0.01],  // Bear: FY27 = 9M actuals + low end of the Q4 guide (was 0.85); AI capex digests from FY28
+    [0.96, 0.48, 0.15, 0.10, 0.08],   // Base: FY27 = 9M actuals + Q4 guide midpoint, ~$424B (was 0.88); FY28 +48%, then normalizes
+    [0.94, 0.65, 0.24, 0.18, 0.13],   // Bull (+2-3%/yr revPrem): FY27 at the top of the Q4 guide; FY28 at/above the Oct consensus, Rubin super-cycle
   ],
   fcfMargin: [
     [0.42, 0.38, 0.34, 0.32, 0.30],
-    [0.50, 0.49, 0.48, 0.47, 0.46],
-    [0.54, 0.53, 0.52, 0.52, 0.52],
+    [0.43, 0.49, 0.48, 0.47, 0.46],  // FY27 0.50 -> 0.43: Q3 ran at 38%, consensus is ~$179B on ~$423B
+    [0.44, 0.53, 0.52, 0.52, 0.52],  // FY27 0.54 -> 0.44 for the same reason (+1pt fcfUplift)
   ],
   exitMultiple: [16, 24, 30],
   desc: [
-    'FY27 delivers (~$410B), but hyperscaler AI capex digests from FY28, sovereign/enterprise AI fails to compensate, and the market re-rates NVDA as cyclical at ~16× EBITDA. 5yr target {target} ({cagr} annualized).',
-    'FY27 lands near the ~$411B consensus (Q3 guided to $108B ex-China) and FY28 grows ~50% on the Vera Rubin ramp; FCF margin holds near 50%, then growth normalizes. P/E compresses through earnings growth. 5yr target {target} ({cagr} annualized).',
-    'Rubin super-cycle in H2 FY27 accelerates content/GW expansion, sovereign AI + inference wave broadens TAM beyond hyperscalers, agentic AI / RL drive new CPU (Grace) growth, networking becomes second growth engine — FCF far exceeds $200B by FY28. 5yr target {target} ({cagr} annualized).',
+    'FY27 delivers (~$420B), but hyperscaler AI capex digests from FY28, sovereign/enterprise AI fails to compensate, and the market re-rates NVDA as cyclical at ~16× EBITDA. 5yr target {target} ({cagr} annualized).',
+    'Q3 FY27 revenue was $115.8B (+103%) and Q4 is guided to ~$130B with no China data-center compute, which puts FY27 near $424B; FY28 then grows ~48% on the Vera Rubin ramp. Management expects ~75% FY28 growth and calls the 71-72% Q4 gross margin the low point. The case needs FCF margin to recover to the high 40s from ~43% this year. P/E compresses through earnings growth. 5yr target {target} ({cagr} annualized).',
+    'Rubin super-cycle accelerates content/GW expansion, sovereign AI + inference wave broadens TAM beyond hyperscalers, agentic AI / RL drive new CPU (Grace) growth, networking becomes second growth engine — FCF far exceeds $200B by FY28. 5yr target {target} ({cagr} annualized).',
   ],
 
   termGrowth: [0.020, 0.030, 0.035],
@@ -78,9 +105,9 @@ export const NVDA = defineStock({
     note: 'Elevated per Burry — real owner profit ~71% of GAAP. FY26 actuals (TIKR): SBC $6,386M, GAAP NI $120,067M, buybacks $48,035M (+18% YoY from $40,638M FY25). Naive SBC/NI is only 5.3%, but with NVDA stock 6.7× since 2022 grants, the true MTM economic cost is ~$43B/yr — buybacks ($48B) more than cover it on a cash basis, but Burry still recognizes the SBC adjustment because the dilution is real regardless of how the buybacks are spent. Calibrated 4y-MTM formula reproduces 30.5% from these inputs, within 1.5pp of Burry\'s 29%.',
   },
   debtSafety: {
-    netDebt: -49800,
-    ebitda: 90000,
-    fy: 'FY26',
-    note: 'Massive net cash position ($60.6B cash vs $10.8B debt). Zero leverage concern.',
+    netDebt: -21100,
+    ebitda: 300000,        // Q3 FY27 GAAP operating income (~$77B) annualized — approximate, before D&A
+    fy: 'Q3 FY27',
+    note: 'Net cash of ~$21B ($53.5B cash and marketable debt securities vs $32.4B long-term debt), plus $44.2B of marketable equity stakes not counted here. Debt has roughly tripled from $10.8B, but it is a small fraction of one year of operating income.',
   },
 });

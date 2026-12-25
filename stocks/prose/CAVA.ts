@@ -11,8 +11,8 @@ export const prose = {
   risksToBuy: [
     'Even after the sell-off the earnings multiple is very high, and a food-safety scare showed how quickly traffic can wobble',
     'Tax rate normalization from a very low base will hit reported EPS hard even if operations execute on plan',
-    'Salmon menu addition adds margin headwind before traffic lift materializes, compressing near-term restaurant profitability',
+    'Higher wages, added managers and delivery mix are squeezing restaurant margins, so profit lags sales growth',
     'FCF already heavily consumed by expansion capex — the business generates minimal owner cash at this stage',
-    'Guidance implies flat-to-negative comparable sales in the back half, leaving little room for another traffic shock',
+    'Comparable sales have slowed sharply and now rest on price and mix, with traffic barely growing',
   ],
 };

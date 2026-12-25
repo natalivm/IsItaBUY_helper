@@ -7,19 +7,39 @@ export const PINS = defineStock({
   sector: 'Social Commerce',
   themeColor: '#e60023',
   currentPrice: 20.46,
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   fairPriceRange: '$22 - $42',  // stockanalysis.com analyst target range (Aug 20 2026)
   shares0: 566.3,      // 566.31M (stockanalysis, Oct 2026) — down from ~676M after heavy repurchases
-  rev25: 4222,         // FY2025A; revGrowth[0] = FY26 (consensus $4.91B, +16%), FY27E $5.55B (+13%)
+  rev25: 4222,         // FY2025A; revGrowth[0] = FY26 (~+14% on 9M actuals + Q4 guide; the Oct consensus of $4.91B, +16%, is out of reach)
   fcfMargin25: 0.297,
   taxRate: 0.21,
-  cash: 1270,          // stockanalysis (Oct 2026)
-  debt: 1200,          // new borrowings alongside the buyback (was debt-free)
+  cash: 1500,          // Sep 30 2026 cash + marketable securities (Q3 call)
+  debt: 1200,          // Jun 2026 figure, NOT refreshed (Q3 balance sheet not read); new borrowings alongside the buyback (was debt-free)
   beta: 1.58,
   rsRating: 78,        // IBD RS per user, 10/11/2026 (was 33)
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
+  // Q3 2026 UPDATE (Oct 29, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // A miss. Revenue $1.174B (+12%, from +18%), BELOW the company's own $1.19-1.21B
+  // guide. UCAN $894M (+14%), Europe $193M (flat), RoW $87M (+24%). MAU 661M (+10%,
+  // record). Ad impressions +17% but price per ad -4%. Adj. EBITDA $339M (29%,
+  // guide $335-355M), FCF $300M (~$1.26B TTM), non-GAAP EPS $0.46 (vs $0.38). Stock
+  // fell ~14%. CALL: ~3 points of the slowdown came from the EU ending its de
+  // minimis exemption, which pulled cross-border sellers out faster than expected
+  // (an ~11-point drag on Europe); ~2 points from Prime Day / World Cup timing. New
+  // international sales leaders are still ramping. Google DV360 and Amazon DSP
+  // are now plugged in, but demand takes time to build.
+  // Q4 GUIDE: revenue $1.425-1.475B (+8-12%, range widened), adj. EBITDA $538-588M;
+  // FY26 margin ~30% held. Mgmt aims to get back to mid-to-high teens growth, no
+  // date given; cross-border spend is not expected back for the holidays.
+  // Model: FY26 +16%→+14%, FY27 +12%→+10% (the Q4 guide midpoint), bear and bull
+  // FY26 to the same range. Margins HELD: the ~30% EBITDA guide did not move.
+  // Street targets below pre-date the print.
+  // Sources: Motley Fool Q3 2026 transcript (via Mitrade); StockStory.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Aug 4, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $1.18B (+18%, +17% cc; beat), MAU 640M (+11%, record), adj.
@@ -32,11 +52,11 @@ export const PINS = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 22, targetMedian: 29, targetHigh: 42.36, numAnalysts: 38 },  // stockanalysis.com (Aug 20 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 22, targetMedian: 29, targetHigh: 42.36, numAnalysts: 38 },  // stockanalysis.com (Aug 20 2026) — pre-Q3 print
   revGrowth: [
-    [0.14, 0.06, 0.05, 0.04, 0.04],   // Bear: FY26 near guide, then GenAI search erodes discovery
-    [0.16, 0.12, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $4.91B consensus, FY27 ≈ $5.5B
-    [0.17, 0.15, 0.14, 0.13, 0.12],   // Bull: GenAI-enhanced shopping layer sustains low-teens growth
+    [0.13, 0.06, 0.05, 0.04, 0.04],   // Bear: FY26 at the low end of the Q4 guide, then GenAI search erodes discovery
+    [0.14, 0.10, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $4.8B (9M + Q4 guide), FY27 at the Q4 2026 guided pace
+    [0.145, 0.15, 0.14, 0.13, 0.12],   // Bull: GenAI-enhanced shopping layer sustains low-teens growth
   ],
   // Recalibrated 10/11/2026 (targets too high): reported FCF (~30% margin) adds back ~9% of revenue in stock-based pay,
   // so the DCF now uses SBC-adjusted FCF, and ebitdaProxy is set explicitly (it was on the generic default).
@@ -51,18 +71,18 @@ export const PINS = defineStock({
   desc: [
     'GenAI-powered search (Google SGE, Perplexity) erodes Pinterest\'s visual discovery moat — users bypass visual search for LLM-generated recommendations. Advertiser ROAS deteriorates as engagement declines. ' +
       'Revenue growth falls to mid-single digits. FCF margins after stock-based pay compress to ~14% on defensive R&D spend. Multiple compresses to 8x EBITDA as market prices in structural decline. 5yr target {target} ({cagr} annualized).',
-    'Pinterest defends its visual discovery niche alongside GenAI search — advertisers value high-intent shopping signals that LLMs can\'t replicate. Revenue grows at high-single to low-double digits. ' +
+    'Growth slowed to 12% in Q3 2026 as cross-border sellers left Europe, and Q4 is guided to 8-12%. Pinterest still defends its visual discovery niche: users are at a record and advertisers value high-intent shopping signals. Revenue grows at high-single to low-double digits. ' +
       'FCF margins after stock-based pay hold in the low 20s on ad tech maturation, with buybacks offsetting dilution. Multiple stays near the current ~12x EBITDA, reflecting an uncertainty discount. 5yr target {target} ({cagr} annualized).',
     'Pinterest integrates GenAI into its discovery platform, enhancing personalization and advertiser targeting. Social commerce conversions accelerate as the platform becomes the default visual shopping layer. ' +
-      'Revenue sustains low-teens growth. FCF margins after stock-based pay expand toward ~28% on operating leverage. Market re-rates to 15x EBITDA as a GenAI-enhanced commerce platform. 5yr target {target} ({cagr} annualized).',
+      'Growth returns to the mid-teens as Europe recovers, then eases to low-teens. FCF margins after stock-based pay expand toward ~28% on operating leverage. Market re-rates to 15x EBITDA as a GenAI-enhanced commerce platform. 5yr target {target} ({cagr} annualized).',
   ],
 
   bullMaOptVal: 15.42 * 676.0 * 0.07,
 
   debtSafety: {
-    netDebt: -78,          // Jun 2026 (stockanalysis): ~$1.27B cash − ~$1.20B debt
+    netDebt: -300,         // ~$1.5B cash and securities (Sep 2026) − ~$1.20B debt (Jun 2026, not refreshed)
     ebitda: 1400,          // FY26E adj. EBITDA (~30% × ~$4.9B); GAAP TTM EBITDA only ~$0.3B (SBC-heavy)
     fy: 'FY26E',
-    note: 'Roughly net-neutral after debt-funded buybacks. Step 1 GREEN — but no longer the cash-rich, debt-free balance sheet of 2025.',
+    note: 'Slightly net cash after debt-funded buybacks. Step 1 GREEN — but no longer the cash-rich, debt-free balance sheet of 2025.',
   },
 });

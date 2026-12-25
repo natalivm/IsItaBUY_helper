@@ -7,22 +7,41 @@ export const DUOL = defineStock({
   themeColor: '#58cc02',
   currentPrice: 168.79,
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   fairPriceRange: '$80 - $210',  // stockanalysis.com analyst target range (Oct 2026)
-  shares0: 46.79,
-  rev25: 1040,         // FY2025A; revGrowth[0] = FY26 (guide +15-18%; consensus $1.21B), FY27E $1.37B (+13%)
+  shares0: 47.1,       // Sep 30 2026 shares outstanding (50.8M fully diluted)
+  rev25: 1040,         // FY2025A; revGrowth[0] = FY26 (guide raised to $1,221M, +18%), FY27E $1.37B (Oct 2026 consensus)
   fcfMargin25: 0.35,
-  taxRate: 0.15,
-  cash: 1310,
+  taxRate: 0.24,       // company guide 23-25%
+  cash: 1484,          // Sep 30 2026: $1,240M cash + $134M short-term + $110M long-term investments
   debt: 86,
   beta: 0.85,
   costDebt: 0,
   modelType: 'EPS_PE',
-  baseEps: 3.40,       // FY26E GAAP-equivalent recurring EPS (~$320M adj. EBITDA less ~$150M SBC, D&A, tax ≈ $3.30-3.40). Street non-GAAP FY26E $6.61 adds back SBC; FY25 GAAP $11.77 was inflated by a one-time tax benefit.
+  baseEps: 2.65,       // FY26E GAAP-equivalent EPS, DERIVED from the Q3 2026 guide: $323M adj. EBITDA − ~$171M SBC (14% of revenue) − ~$17M D&A + ~$40M interest income (Q3 run-rate, est.) = ~$175M pre-tax, 24% tax, ~50.5M diluted shares. Q3 actual was $0.54. Prior $3.40 assumed ~$150M SBC and a lower tax rate. Street non-GAAP FY26E $6.61 adds back SBC; FY25 GAAP $11.77 was inflated by a one-time tax benefit.
   rsRating: 69,        // IBD RS per user, 10/11/2026 (was 33)
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
+  // Q3 2026 UPDATE (Nov 3, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Users re-accelerated hard: DAU 64.9M (+29%, from +23%), MAU 153.1M (+13%), paid
+  // subs 13.1M (+14%). Revenue $309.0M (+14%; guide ~$302M), bookings $316.1M (+12%;
+  // guide ~$307M), subscription bookings +16%. Adj. EBITDA $78.7M (25.5%, down from
+  // 29.5%), FCF $75.3M. Net income $27.2M, GAAP EPS $0.54 — an EPS miss; the
+  // $5.95 a year ago held a $222.7M one-time tax benefit. Stock jumped ~25%.
+  // GUIDE RAISED: FY26 bookings $1,296M (+12%, top of the old +10-12%), revenue
+  // $1,221M (+18%), adj. EBITDA $323M (26.5%), SBC ~14% of revenue, tax 23-25%. Q4
+  // bookings $382M (+13%), revenue $322M (+14%). 2027 outlook comes in February.
+  // Bear point: users grow twice as fast as revenue, and margins fell 4 points.
+  // $82M spent so far of the $400M buyback; ~$1.5B cash and investments.
+  // Model: FY26 growth now locked near +17-18% in every case; baseEps 3.40→2.65
+  // because the guide's own SBC and tax rate do not support the old figure.
+  // epsCagr / exitPE HELD until the 2027 margin outlook. Street targets below are
+  // still the Oct 2026 set (pre-print). Call transcript NOT read; shareholder
+  // letter only. Sources: Duolingo 8-K letter (Q3 2026); Zacks.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // DAUs +23% (accelerating 2pts q/q), revenue $298.5M (+18%), bookings
@@ -39,11 +58,11 @@ export const DUOL = defineStock({
   exitPE: [12, 22, 30],
   prob: [35, 40, 25],
 
-  analystConsensus: { rating: 'Hold', targetLow: 80, targetMedian: 137.5, targetHigh: 210, numAnalysts: 24 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Hold', targetLow: 80, targetMedian: 137.5, targetHigh: 210, numAnalysts: 24 },  // stockanalysis.com (Oct 2026) — pre-Q3 print
   revGrowth: [
-    [0.15, 0.08, 0.05, 0.04, 0.02],   // Bear: bookings slowdown flows into revenue; AI tutors substitute
-    [0.16, 0.14, 0.15, 0.14, 0.12],   // Base: FY26 ≈ $1.21B, FY27 ≈ consensus, DAU gains monetize from FY28
-    [0.17, 0.20, 0.22, 0.20, 0.18],   // Bull: 100M DAUs, ARPU recovers, new subjects scale
+    [0.17, 0.08, 0.05, 0.04, 0.02],   // Bear: bookings slowdown flows into revenue; AI tutors substitute
+    [0.174, 0.14, 0.15, 0.14, 0.12],   // Base: FY26 ≈ $1.22B guide, FY27 ≈ consensus, DAU gains monetize from FY28
+    [0.18, 0.20, 0.22, 0.20, 0.18],   // Bull: 100M DAUs, ARPU recovers, new subjects scale
   ],
   fcfMargin: [
     [0.22, 0.20, 0.18, 0.16, 0.14],
@@ -52,12 +71,12 @@ export const DUOL = defineStock({
   ],
   exitMultiple: [8, 18, 25],
   desc: [
-    'Strategic reset fails: reinvestment does not reignite DAU growth and the 100M DAU target slips well beyond 2028. ' +
+    'The user surge does not pay: daily users grew 29% in Q3 2026 but revenue only 14%, and the gap never closes as free users fail to convert. ' +
       'AI-native tutors from ChatGPT, Apple, and Meta accelerate substitution of casual learners. ' +
-      'Bookings growth keeps sliding and revenue growth stalls at mid-single digits. ' +
+      'Bookings growth slides again and revenue growth stalls at mid-single digits. ' +
       'Margins stay compressed with no payoff, and the stock re-rates to 12x on deteriorating earnings power. 5yr target {target} ({cagr} annualized).',
-    'The deliberate 2026 slowdown proves temporary: DAU growth already re-accelerated to 23% in Q2, and bookings follow in 2027-2028 as conversion improves on the larger base. ' +
-      'Earnings compound at 15% annually from the recurring ~$3.40 GAAP base and the stock settles at 22x. 5yr target {target} ({cagr} annualized).',
+    'The deliberate 2026 slowdown proves temporary: DAU growth re-accelerated to 29% in Q3 and bookings to 12%, with more to follow in 2027-2028 as conversion improves on the larger base. ' +
+      'Earnings compound at 15% annually from the recurring ~$2.65 GAAP base and the stock settles at 22x. 5yr target {target} ({cagr} annualized).',
     'Duolingo hits 100M DAUs ahead of schedule, unlocking a massive monetization base as ARPU recovers post-friction-removal. ' +
       'Subject expansion into math, test prep, and corporate training adds premium revenue streams, while Max tier and Video Call prove AI is a tailwind not a threat. ' +
       'Platform re-rating as a dominant AI-native education company drives 30x earnings multiples and 25% EPS compounding. 5yr target {target} ({cagr} annualized).',
@@ -85,10 +104,10 @@ export const DUOL = defineStock({
   ],
 
   debtSafety: {
-    netDebt: -1230,        // Jun 2026 (stockanalysis): ~$1.31B cash − ~$0.09B debt
-    ebitda: 320,           // FY26E adj. EBITDA (26.5% margin guide)
+    netDebt: -1398,        // Sep 30 2026: ~$1.48B cash and investments − ~$0.09B leases/debt (Jun 2026)
+    ebitda: 323,           // FY26E adj. EBITDA (26.5% margin guide)
     fy: 'FY26E',
-    note: 'Net cash ~$1.2B, essentially debt-free. Step 1 GREEN.',
+    note: 'Net cash ~$1.4B, essentially debt-free. Step 1 GREEN.',
   },
 
   burry: {

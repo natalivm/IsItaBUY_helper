@@ -2,7 +2,7 @@
 // Loaded on demand by stocks/prose/index.ts when a detail page opens.
 export const prose = {
   reasonsToBuy: [
-    'Sales growth has held in the low-to-high teens through mid-2026, with July accelerating further',
+    'Sales growth accelerated in the latest quarter, with both REVOLVE and FWRD growing equally fast',
     'Debt-free balance sheet with a substantial net-cash cushion provides rare downside protection',
     'Owned brand penetration still in early innings with room to more than double mix share',
     'FWRD positioned to capture luxury market abandoned by Farfetch bankruptcy at a global scale',
@@ -11,8 +11,8 @@ export const prose = {
   risksToBuy: [
     'Elevated marketing investment may fail to convert — brand launches could disappoint after heavy spend',
     'Gen Z loyalty to TikTok Shop, Shein, and resale platforms poses a secular demand threat',
-    'Tariff exposure on sourced inventory could reverse recent gross margin progress',
-    'Marketing and overhead guidance keeps rising, so sales gains are not yet translating into much higher earnings',
+    'Markdowns, freight costs and a fast-growing inventory are pulling gross margin and cash flow down',
+    'Overhead guidance keeps rising, and profit fell even as sales accelerated',
     'Physical retail expansion is unproven at scale and adds execution risk to an already crowded strategy',
   ],
 };

@@ -2,16 +2,16 @@
 // Loaded on demand by stocks/prose/index.ts when a detail page opens.
 export const prose = {
   reasonsToBuy: [
-    'First positive GAAP operating profit marks a genuine inflection after years of losses, validating the path to profitability',
+    'Revenue growth has nearly doubled in pace and the company has posted its first GAAP net profit since its IPO',
     'Clean balance sheet with net cash and no funded debt provides runway even if growth disappoints',
-    'Enterprise cohort at large-customer tier showing positive net revenue retention, signaling improving stickiness',
+    'Existing customers are spending more again, with the largest accounts expanding fastest',
     'Multiyear contract mix has risen sharply, locking in revenue and reducing near-term churn exposure',
-    'Institutional accumulation and improving industry group rank signal early-stage demand recovery',
+    'AI-related customers are buying its web data, and those deals now drive most new recurring revenue',
   ],
   risksToBuy: [
     'LLM-first browsing structurally threatens URL-based web traffic measurement — the company\'s core data asset',
-    'Overall NRR below one hundred percent means the existing base is still shrinking in aggregate spend',
-    'CEO transition injects leadership uncertainty at a critical moment in the profitability pivot',
+    'Growth leans on a young stream of AI data deals, while the number of mid-sized customers is shrinking',
+    'The founder has just handed over to a new CEO, adding leadership uncertainty in the middle of the pivot',
     'Thin FCF margins leave little room for reinvestment, limiting the ability to compete or pivot quickly',
     'Speculative-grade stock with small scale — any macro or competitive setback could threaten the entire thesis',
   ],

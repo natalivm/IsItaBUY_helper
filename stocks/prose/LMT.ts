@@ -6,16 +6,16 @@ export const prose = {
     'Sustained geopolitical tailwinds — NATO expansion and Indo-Pacific buildup drive multi-decade budget growth',
     'Best-in-class SBC profile among large-cap defense primes with minimal earnings dilution',
     'Low beta and highly visible multi-year government contract cash flows offer defensive positioning',
-    'Record backlog after a massive multiyear interceptor award gives unusual multi-year revenue visibility',
+    'Record backlog after back-to-back multiyear interceptor awards gives unusual multi-year revenue visibility',
   ],
   risksToBuy: [
     'F-35 procurement timing and Pentagon cost scrutiny keep program margins under pressure',
-    'Earnings growth is modest, so returns depend heavily on dividends and buybacks rather than expansion',
+    'Earnings growth is modest, so and buybacks have paused while cash goes into munitions capacity',
     'Capital rotating into faster-growing missile, drone, and AI-defense names ahead of LMT',
     'Large fixed-price development programs have produced repeated charges in recent years',
     'Elevated debt load relative to peers limits financial flexibility if defense budgets shift',
   ],
   verdictNarrative: "Lockheed Martin currently looks materially more attractive on a risk-adjusted basis than many speculative defense names that have rallied over the past year. Unlike KRMN or ONDS, the valuation is supported by enormous existing cash flows, entrenched defense programs, and decades-long government relationships. The company also benefits from some of the strongest geopolitical tailwinds in the industrial sector — NATO spending acceleration, Indo-Pacific buildup, and sustained US missile defense investment. " +
-    "The fundamental case is solid — a record $230B backlog anchored by the THAAD multiyear award, ~$7B of FCF, low beta and Pristine SBC — and Q2 2026 brought a beat-and-raise. But at ~17x earnings with mid-to-high single-digit EPS growth, the expected return is modest, and relative strength has only just recovered into the low 50s after a long stretch of weakness as capital rotated into faster-growing defense-tech names. " +
-    "HOLD. The valuation is reasonable, the geopolitical tailwinds are real and momentum is turning, but the model's ~6% base-case return keeps this a HOLD. Upgrade trigger: RS sustaining above 50 plus a higher earnings trajectory (e.g. FY27 guidance well above consensus).",
+    "The fundamental case is solid — a record $292B backlog anchored by the THAAD and PAC-3 multiyear awards, nearly $8B of guided FCF, low beta and Pristine SBC — and Q3 2026 brought another guidance raise, with management pointing to high-single-digit sales growth in 2027. But the stock has re-rated since the summer, so mid-to-high single-digit EPS growth now has to work against a multiple above the one the base case assumes. " +
+    "A strong business at a full price. The geopolitical tailwinds are real, but the model's base case leaves little return beyond the dividend after the rally. Upgrade trigger: a pullback, or a higher earnings trajectory (e.g. FY27 guidance well above consensus and an F-35 Lot 20 agreement).",
 };

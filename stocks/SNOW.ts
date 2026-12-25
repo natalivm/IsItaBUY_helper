@@ -7,22 +7,41 @@ export const SNOW = defineStock({
   themeColor: '#29B5E8',
   currentPrice: 292.95,
   fairPriceRange: '$110 - $525',  // stockanalysis.com analyst target range, Oct 7 2026
-  shares0: 344,           // 343.9M shares outstanding at Jan 31, 2026 (10-K)
-  rev25: 4684,            // FY26 total revenue ($4.684B, ended Jan 31, 2026); FY27E consensus $6.32B (+35%), FY28E $8.10B (+28%)
+  shares0: 354,           // Q3 FY27 GAAP weighted average 353.5M (FY27 non-GAAP diluted guide 383M)
+  rev25: 4684,            // FY26 total revenue ($4.684B, ended Jan 31, 2026); FY27 product revenue guide $6.232B (+39%); ~$6.45B total incl. services at the 9M run-rate
   fcfMargin25: 0.23,      // TTM FCF margin ~23% (P/FCF 51.93 at $175.26 pre-earnings)
   taxRate: 0.20,
-  cash: 4030,             // Cash $2,828M + short-term investments $1,202M (10-K, Jan 31, 2026)
-  debt: 2645,             // Long-term debt / convertible notes (MacroTrends, Q3 FY26)
+  cash: 7561,             // Oct 31 2026: $4.85B cash + $0.54B ST + $2.17B LT investments
+  debt: 6271,             // Oct 31 2026: convertible notes ($4.3B of new 2029/2031 notes issued Oct 2026)
   beta: 1.15,
   costDebt: 0.035,
   modelType: 'EPS_PE',
-  baseEps: 2.22,          // FY27E non-GAAP EPS — stockanalysis consensus (Oct 7 2026; FY28E $3.01, +36%). Q2 FY27 raised FY27 product revenue to $6.07B and op margin to 14.5%. Earlier (post-Q1): Q1 actuals $0.39 vs $0.32 (+22% beat). FY27 guided $5.84B product revenue + 13.5% non-GAAP op margin (raised from 12.5%); at ~20% non-GAAP tax + ~$180M interest income on $4B liquid ÷ ~348M diluted shares ≈ $2.20 full year.
+  baseEps: 2.22,          // FY27E non-GAAP EPS — stockanalysis consensus from Oct 7 2026 (FY28E $3.01, +36%); PRE-DATES the Q3 raise and is probably low, no post-Q3 figure was readable. Q2 FY27 raised FY27 product revenue to $6.07B and op margin to 14.5%. Earlier (post-Q1): Q1 actuals $0.39 vs $0.32 (+22% beat). FY27 guided $5.84B product revenue + 13.5% non-GAAP op margin (raised from 12.5%); at ~20% non-GAAP tax + ~$180M interest income on $4B liquid ÷ ~348M diluted shares ≈ $2.20 full year.
   rsRating: 98,          // IBD RS per user, 10/10/2026 (was 72)
   rsTrend: 'rising',      // +24% post-Q1, +23% post-Q2; ~$218 (late May) → ~$369
   aiImpact: 'TAILWIND',
   updatedOn: '12/24',
-  lastReportTag: 'Q2 FY27',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 FY27',
+  dataReviewedOn: '2026-12-25',
+
+  // Q3 FY27 EARNINGS (Dec 2, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Fourth straight quarter of acceleration. Revenue $1.735B (+43%); product revenue
+  // $1.682B (+45%, vs $1.588-1.593B guide). NRR 129% (126% last quarter). $1M+
+  // customers 906 (+32%, 78 added). RPO $9.57B, +21% — well below revenue growth.
+  // Non-GAAP op margin 16.6%; GAAP op margin -12.9%, net loss $229M. Adj. FCF $182M
+  // (10.5%). SBC $439M, 25% of revenue. Non-GAAP product gross margin 72.6%.
+  // Raised $4.3B of convertibles in October; capped calls cost $440M; no Q3 buyback.
+  // FY27 GUIDE RAISED: product revenue $6.232B (+39%, from $6.07B), op margin 15.0%
+  // (from 14.5%), product gross margin 73.5%, adj. FCF margin 23%. Q4: product
+  // revenue $1.719-1.724B (+40-41%), op margin 15.5%. Bear point: converts more than
+  // doubled debt, and RPO growth has halved since Q1 (+38%).
+  // Model: FY27 growth moved to the guide in every case; shares, cash and debt
+  // refreshed. baseEps left at 2.22 (see its comment).
+  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
+  // the call. Analyst targets below are still the October set, not refreshed.
+  // Sources: SNOW 8-K press release (sec.gov, Dec 2 2026).
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 FY27 EARNINGS (Sep 2, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
@@ -59,9 +78,9 @@ export const SNOW = defineStock({
   analystConsensus: { rating: 'Buy', targetLow: 110, targetMedian: 443.5, targetHigh: 525, numAnalysts: 52 },  // stockanalysis.com, Oct 7 2026
 
   revGrowth: [
-    [0.32, 0.15, 0.13, 0.11, 0.09], // Bear: FY27 ~locked by H1 + Q3 guide; Databricks + hyperscaler competition erodes growth after
-    [0.35, 0.28, 0.22, 0.18, 0.15], // Base: FY27/FY28 ≈ consensus $6.32B / $8.10B; gradual normalization
-    [0.37, 0.32, 0.26, 0.22, 0.18], // Bull: AI agent/data platform supercycle; SNOW = enterprise control plane
+    [0.375, 0.15, 0.13, 0.11, 0.09], // Bear: FY27 locked by 9M + Q4 guide; Databricks + hyperscaler competition erodes growth after
+    [0.377, 0.28, 0.22, 0.18, 0.15], // Base: FY27 ≈ $6.45B (product guide + services); gradual normalization
+    [0.38, 0.32, 0.26, 0.22, 0.18], // Bull: AI agent/data platform supercycle; SNOW = enterprise control plane
   ],
 
   fcfMargin: [
@@ -74,12 +93,12 @@ export const SNOW = defineStock({
 
   desc: [
     'Databricks expands aggressively into the structured data warehouse with Delta Sharing + Apache Iceberg, eroding SNOW\'s core positioning in mid-market and enterprise. ' +
-      'Google BigQuery\'s $0 data-ingress pricing and hyperscaler-native AI integrations make SNOW hard to justify in mixed-cloud environments. Revenue growth decelerates from ~35% to high-teens by FY29, then high-single-digits by FY31. ' +
+      'Google BigQuery\'s $0 data-ingress pricing and hyperscaler-native AI integrations make SNOW hard to justify in mixed-cloud environments. Revenue growth decelerates from ~38% to high-teens by FY29, then high-single-digits by FY31. ' +
       'FCF margin stalls at 20-22% as competitive pressure limits pricing; SBC ratio stays elevated at 28-30% of slowing revenue. ' +
-      'Multiple compresses ~166× → 18× as the market reprices SNOW as a decelerating database vendor. EPS compounds ~14% from the $2.22 FY27E base. 5yr target {target} ({cagr} annualized).',
-    'Enterprise data gravity holds: once petabytes of production data live in Snowflake, migration costs (people, time, risk) exceed hyperscaler price advantages. AI consumption via Cortex and Intelligence drives incremental spend above what the core warehouse generates. ' +
-      '$6B AWS deal locks in hyperscaler distribution; NRR sustains 125%+ as $1M+ customers deepen platform adoption from warehouse → AI platform. SBC ratio falls from 34% → 20% of revenue over 5 years, delivering real operating leverage. ' +
-      'Non-GAAP EPS compounds at ~26% from the $2.22 base. Multiple compresses ~166× → 30× through earnings growth. 5yr target {target} ({cagr} annualized) — after the run to {spot}, the base case no longer covers the price.',
+      'Multiple compresses ~132× → 18× as the market reprices SNOW as a decelerating database vendor. EPS compounds ~14% from the $2.22 FY27E base. 5yr target {target} ({cagr} annualized).',
+    'Q3 FY27 accelerated again: product revenue grew 45% and the full-year guide rose. Enterprise data gravity holds: once petabytes of production data live in Snowflake, migration costs (people, time, risk) exceed hyperscaler price advantages. AI consumption via Cortex and Intelligence drives incremental spend above what the core warehouse generates. ' +
+      '$6B AWS deal locks in hyperscaler distribution; NRR (129% in Q3 FY27) sustains 125%+ as $1M+ customers deepen platform adoption from warehouse → AI platform. SBC ratio falls from 34% → 20% of revenue over 5 years, delivering real operating leverage. ' +
+      'Non-GAAP EPS compounds at ~26% from the $2.22 base. Multiple compresses ~132× → 30× through earnings growth. 5yr target {target} ({cagr} annualized) — at {spot}, the base case does not cover the price.',
     'Snowflake becomes the enterprise AI control plane: Intelligence handles enterprise UX, Cortex executes AI workflows, Natoma governs AI agents, Iceberg provides the open storage layer. ' +
       'RPO doubles to $18B by FY29; NRR accelerates to 132%; $1M+ customers reach 1,200+. AWS $6B deal seeds $15B+ in total hyperscaler AI-data partnerships. SBC ratio falls below 15% as revenue sustains 30%+ compound; GAAP profitability arrives by FY30. ' +
       'Multiple holds premium 44× as the market awards SNOW the AI enterprise infrastructure label. EPS compounds ~32% from $2.22. 5yr target {target} ({cagr} annualized).',
@@ -88,15 +107,15 @@ export const SNOW = defineStock({
   thesis: [
     'The AI consumption risk re-emerges from a different angle: enterprises build LLM-native query layers directly over Databricks lakehouses using Delta Sharing + Apache Iceberg, bypassing the proprietary Snowflake storage format. ' +
       'Databricks exploits open-standard positioning to win net-new enterprise data stack deals. Google BigQuery\'s $0 data ingress and native Vertex AI integration make SNOW a harder sell in GCP shops; Redshift Serverless competes in AWS accounts despite the $6B partnership. ' +
-      'Revenue growth decelerates faster than the market models. SBC ratio stays sticky at 25-30% of slowing revenue — the CEO\'s 27% FY27 target is missed as headcount is maintained to defend growth. ' +
-      'Multiple compression from ~166× to 18× is severe as the market accepts SNOW as a mature database vendor, not an AI platform. At {spot}, this scenario delivers {cagr} annualized.',
+      'Revenue growth decelerates faster than the market models. SBC ratio, about 25% in Q3 FY27, stops falling as headcount is maintained to defend growth. RPO growth, already down to 21%, proves an early warning. ' +
+      'Multiple compression from ~132× to 18× is severe as the market accepts SNOW as a mature database vendor, not an AI platform. At {spot}, this scenario delivers {cagr} annualized.',
     'Enterprise data gravity is a real moat: the cost of migrating petabytes of production data, rewriting SQL, retraining teams, and losing Snowflake\'s data collaboration features (Data Sharing, Marketplace) exceeds hyperscaler price advantages for most enterprises. ' +
       'AI consumption drives incremental workload expansion: Cortex inference and Snowflake Intelligence queries monetize existing data without requiring new ingestion, extending LTV per customer. ' +
-      '$6B AWS deal confirms SNOW\'s multi-cloud neutral positioning is commercially valued — enterprises prefer a data layer that doesn\'t preference any one hyperscaler. $1M+ customer expansion accelerating (46 new in Q1 vs 26 a year ago) signals the high-end enterprise base is still growing. ' +
-      'SBC ratio declining ~7pp/year (41% → 34% → 27% target) creates real operating leverage as the top line outgrows comp. At {spot} (~166× FY27E EPS) the base case returns {cagr} annualized — quality platform, priced beyond the base case.',
+      '$6B AWS deal confirms SNOW\'s multi-cloud neutral positioning is commercially valued — enterprises prefer a data layer that doesn\'t preference any one hyperscaler. $1M+ customer expansion accelerating (78 added in Q3 FY27) signals the high-end enterprise base is still growing. ' +
+      'SBC ratio declining ~7pp/year (41% → 34% → 27% target) creates real operating leverage as the top line outgrows comp. At {spot} (~132× FY27E EPS) the base case returns {cagr} annualized — quality platform, priced beyond the base case.',
     'The enterprise AI control plane thesis plays out in full: Snowflake is positioned at the intersection of every major enterprise AI investment theme — data infrastructure for training/RAG/retrieval context, inference execution via Cortex, AI workflow UX via Intelligence, and AI agent governance via Natoma (MCP platform, May 2026). ' +
       '$6B AWS commitment is the opening move of a hyperscaler-distribution flywheel — Azure and GCP must follow with similar multi-year commitments to keep SNOW neutral, expanding the addressable market beyond what any single cloud could offer. ' +
-      'RPO of $9.21B growing 38% YoY implies contracted revenue visibility far above the current run-rate; as that RPO converts, it supports the $18B target. NRR accelerates to 132% as $1M+ enterprise customers expand from warehouse → AI platform. ' +
+      'RPO stands at $9.57B and grew 21% in Q3 FY27, so this case needs bookings to pick up again to reach the $18B target. NRR accelerates to 132% as $1M+ enterprise customers expand from warehouse → AI platform. ' +
       'SBC ratio below 15% by FY30 as $8B+ revenue outgrows the comp structure; GAAP profitability becomes the investor story. Market awards 44× exit — 5yr target {target}, {cagr} annualized from {spot}.',
   ],
 
@@ -110,10 +129,10 @@ export const SNOW = defineStock({
   prob: [20, 50, 30],
 
   debtSafety: {
-    netDebt: -1385,        // $2.645B converts − $4.03B cash & ST investments (Jan 31 2026; not refreshed)
-    ebitda: 1000,          // FY27E: non-GAAP op margin 14.5% × ~$6.3B + D&A — approximate
+    netDebt: -1290,        // Oct 31 2026: $6.27B converts − $7.56B cash & investments (incl. $2.17B LT)
+    ebitda: 1000,          // FY27E: non-GAAP op margin 15% × ~$6.45B + D&A — approximate
     fy: 'FY27E',
-    note: 'GREEN by Step 1 — net cash. The balance-sheet issue is SBC dilution (Tragic Burry tier), not leverage.',
+    note: 'GREEN by Step 1 — net cash, though gross converts more than doubled to ~$6.3B in Oct 2026. The balance-sheet issue is SBC dilution (Tragic Burry tier), not leverage.',
   },
 
   burry: {

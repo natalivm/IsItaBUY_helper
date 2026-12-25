@@ -8,8 +8,8 @@ export const prose = {
     'Elite free cash flow margins make PANW one of the most capital-efficient cybersecurity businesses at scale',
   ],
   risksToBuy: [
-    'CyberArk and Chronosphere integration costs have already cut near-term EPS guidance and may drag further',
-    'Stock trades at a very rich multiple of earnings, at the median analyst target, with little margin of safety',
+    'CyberArk integration is still in progress and another AI acquisition is planned, so execution risk is stacking up',
+    'Stock trades at a very rich multiple of earnings after a sharp run, with little margin of safety',
     'The CyberArk stock deal expanded the share count meaningfully, diluting per-share growth for existing holders',
     'Cybersecurity platform consolidation is intensifying from Microsoft, CrowdStrike, and other scaled competitors',
     'SBC remains large in absolute terms and buybacks have not yet scaled to meaningfully offset dilution',

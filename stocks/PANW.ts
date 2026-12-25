@@ -2,8 +2,8 @@ import { defineStock } from './defineStock';
 
 export const PANW = defineStock({
   updatedOn: '12/24',
-  lastReportTag: 'Q4 FY26',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q1 FY27',
+  dataReviewedOn: '2026-12-25',
   ticker: 'PANW',
   name: 'Palo Alto Networks',
   sector: 'Cybersecurity',
@@ -11,16 +11,35 @@ export const PANW = defineStock({
   currentPrice: 496.6,
   fairPriceRange: '$190 - $475',  // stockanalysis.com analyst target range, Oct 7 2026
   shares0: 845,        // FY27 guide 844-847M non-GAAP diluted (post CyberArk stock deal; was 770)
-  rev25: 11480,        // FY26A (Jul 2026) $11.48B (+24.5%) — base year; revGrowth[0] = FY27 (guide $14.10-14.20B), FY28E $16.23B
+  rev25: 11480,        // FY26A (Jul 2026) $11.48B (+24.5%) — base year; revGrowth[0] = FY27 (guide raised to $14.52-14.57B)
   fcfMargin25: 0.384,  // FY26 adj. FCF $4.41B; FY27 guide 38%
   taxRate: 0.20,
-  cash: 7906,          // Jul 31 2026: $2.51B cash + $0.56B ST + $4.84B LT investments
-  debt: 1774,          // Jul 31 2026: convertible notes (incl. those assumed from CyberArk)
+  cash: 9135,          // Oct 31 2026: $2.59B cash + $0.46B ST + $6.08B LT investments
+  debt: 1930,          // Oct 31 2026: convertible notes (incl. those assumed from CyberArk)
   beta: 1.20,
   costDebt: 0.05,
   rsRating: 99,         // IBD RS per user, 10/10/2026 (was 90)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
+  // Q1 FY27 UPDATE (Nov 18, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $3.445B (+39%, CyberArk included; the release gives no organic split).
+  // NGS ARR $9.73B (+66%), RPO $21.0B (+35%). Non-GAAP op margin 30.7%; non-GAAP
+  // EPS $1.05 (from $0.93), GAAP $0.57. Adj. FCF $1.94B (56%, seasonally high).
+  // SBC-related charges $622M, 18% of revenue. Cash and investments $9.1B vs $1.93B
+  // converts. Plans to buy Applied Compute (open-weight AI post-training platform).
+  // FY27 GUIDE RAISED: revenue $14.52-14.57B (+26-27%, from $14.10-14.20B), NGS ARR
+  // $11.475-11.525B (from $11.08-11.18B), EPS $4.26-4.30 (from $4.16-4.19). Op
+  // margin 29.5% and adj. FCF margin 38% unchanged. Q2: revenue $3.53-3.55B, EPS
+  // $1.01-1.03. Bear point: ~116× FY27E EPS, and the higher revenue brought no
+  // higher margin guide.
+  // Model: FY27 growth moved to the new guide (base +26.7%); cash/debt refreshed.
+  // FY28+ growth and margins unchanged.
+  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
+  // the call. Analyst targets below are still the October set, not refreshed.
+  // Sources: PANW press release (paloaltonetworks.com, Nov 18 2026).
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q4 FY26 UPDATE (Aug 2026) — first data review since Q2 FY26
   // ─────────────────────────────────────────────────────────────────────────
   // Q4 revenue $3.41B (+34%, incl. CyberArk); NGS ARR $9.10B (+63%); RPO
@@ -39,9 +58,9 @@ export const PANW = defineStock({
 
   analystConsensus: { rating: 'Buy', targetLow: 190, targetMedian: 412.5, targetHigh: 475, numAnalysts: 55 },  // stockanalysis.com, Oct 7 2026
   revGrowth: [
-    [0.20, 0.08, 0.06, 0.05, 0.05],   // Bear: FY27 below guide; integration friction, organic decel
-    [0.235, 0.145, 0.12, 0.10, 0.10], // Base: FY27 guide mid ~$14.15B, FY28 ≈ consensus $16.2B
-    [0.25, 0.20, 0.17, 0.13, 0.13],   // Bull: agentic AI security + platformization
+    [0.24, 0.08, 0.06, 0.05, 0.05],   // Bear: FY27 below guide; integration friction, organic decel
+    [0.267, 0.145, 0.12, 0.10, 0.10], // Base: FY27 guide mid ~$14.55B
+    [0.28, 0.20, 0.17, 0.13, 0.13],   // Bull: agentic AI security + platformization
   ],
   fcfMargin: [
     [0.28, 0.29, 0.30, 0.30, 0.30],
@@ -51,7 +70,7 @@ export const PANW = defineStock({
   exitMultiple: [12, 16, 20],
   desc: [
     'CyberArk/Chronosphere integration friction drags margins; SaaS rotation persists. Organic NGS ARR deceleration masked by M&A contribution. 5yr target {target} ({cagr} annualized).',
-    'Consensus path: FY27 at guide (revenue +23-24%, NGS ARR +22-23%), integration on track, FCF margins ~38-40%. 5yr target {target} ({cagr} annualized) — from ~100× FY27E EPS, the base case does not cover the price.',
+    'Q1 FY27 beat and raised: FY27 lands at the new guide (revenue and NGS ARR both +26-27%), CyberArk integration on track, FCF margins ~38-40%. 5yr target {target} ({cagr} annualized) — from ~116× FY27E EPS, the base case does not cover the price.',
     'Agentic AI security becomes enterprise standard; 4-pillar platform drives consolidation wins at scale; NGS ARR $20B FY2030 target achieved early. 5yr target {target} ({cagr} annualized).',
   ],
 
@@ -60,10 +79,10 @@ export const PANW = defineStock({
   bullMaOptVal: 149.0 * 770.0 * 0.07,
 
   debtSafety: {
-    netDebt: -6132,        // Jul 31 2026: $1.77B converts − $7.91B cash & investments
-    ebitda: 4500,          // FY27E: non-GAAP op margin 29.5% × ~$14.15B + D&A — approximate
+    netDebt: -7205,        // Oct 31 2026: $1.93B converts − $9.14B cash & investments
+    ebitda: 4500,          // FY27E: non-GAAP op margin 29.5% × ~$14.55B + D&A — approximate
     fy: 'FY27E',
-    note: 'GREEN by Step 1 — net cash (~$6.1B) even after the CyberArk deal (largely stock-funded).',
+    note: 'GREEN by Step 1 — net cash (~$7.2B) even after the CyberArk deal (largely stock-funded).',
   },
 
   burry: {

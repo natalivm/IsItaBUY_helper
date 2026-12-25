@@ -7,22 +7,41 @@ export const NOW = defineStock({
   themeColor: '#62D84E',
   currentPrice: 78.08,
   fairPriceRange: '$72 - $248',  // stockanalysis.com analyst target range, Oct 7 2026
-  shares0: 1030,
-  rev25: 13240,          // FY2025 total revenue ≈ $13.2B (approx.; was set to a $14.0B LTM figure); FY26E consensus $16.22B, FY27E $19.26B
-  fcfMargin25: 0.35,     // FY2026 FCF margin guide 35% (Q1 2026 was 44%)
+  shares0: 1043,         // Q3 2026 diluted
+  rev25: 13240,          // FY2025 total revenue ≈ $13.2B (approx.; was set to a $14.0B LTM figure); FY26 ≈ $16.2B at the Q4 guide
+  fcfMargin25: 0.35,    // FY2026 FCF margin guide 36%
   taxRate: 0.20,
-  cash: 7906,            // Q1 2026: cash & investments ~$7.906B
-  debt: 1491,            // Q1 2026: long-term debt ~$1.491B
+  cash: 6961,            // Sep 30 2026: $2.39B cash + $2.21B current + $2.35B LT securities (excl. $2.05B strategic stakes)
+  debt: 7524,            // Sep 30 2026: $2.09B short-term + $5.44B long-term, raised to fund $9.2B of 2026 acquisitions
   beta: 0.82,
   costDebt: 0.045,
   modelType: 'EPS_PE',
-  baseEps: 4.07,         // FY2026E non-GAAP EPS — stockanalysis consensus (Oct 7 2026; FY27E $5.01, +23%). Prior $4.85 overstated the base (split-adjusted FY26 consensus is ~$4.07).
+  baseEps: 4.07,         // FY2026E non-GAAP EPS — stockanalysis consensus from Oct 7 2026 (FY27E $5.01, +23%); PRE-DATES the Q3 print, whose EPS was reported as a miss, so it may be high. No post-Q3 figure was readable. Prior $4.85 overstated the base (split-adjusted FY26 consensus is ~$4.07).
   rsRating: 97,          // IBD RS per user, 10/10/2026 (was 12) — rebounded ~+40% from the ~$95 AI-fear low
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
+
+  // Q3 2026 UPDATE (Oct 28, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Stock fell ~17-19% the next day. Subscription revenue $3.988B (+21%, +20.5% cc),
+  // just above the $3.975-3.980B guide; total $4.106B (+20.5%). cRPO $13.65B (+20.5%),
+  // RPO $29.7B (+22%). Non-GAAP op margin 32.5%, EPS $1.00 (press reports called it an
+  // EPS miss). GAAP op margin 9.5%, down from 17%; GAAP EPS $0.27. SBC $633M, 15.5%
+  // of revenue. FCF $822M (20%). No buyback in the quarter ($2.2B over 9M).
+  // BALANCE SHEET: $9.2B of acquisitions in 9M took debt from $1.5B to $7.5B; net cash
+  // is gone (~$0.6B net debt before strategic stakes).
+  // GUIDE: FY26 subscription $15.78-15.79B (+22.5%), op margin 31.5%, FCF margin 36%.
+  // Q4 subscription $4.245-4.255B, cRPO growth 18.5% (20.5% in Q3) — the bear point.
+  // AI net new ACV target for the year raised to $1.7B (from $1B).
+  // Model: shares, cash and debt refreshed. EPS path unchanged: the FY26 revenue guide
+  // did not move. Note base exit P/E 22× is now ABOVE the ~19× the market pays.
+  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
+  // the call. Analyst targets below are still the October set, not refreshed.
+  // Sources: NOW 8-K press release (sec.gov, Oct 28 2026); SiliconANGLE, StockStory, TIKR headlines.
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 22, 2026) — first data review since Q1
   // ─────────────────────────────────────────────────────────────────────────
@@ -42,7 +61,7 @@ export const NOW = defineStock({
 
   revGrowth: [
     [0.21, 0.12, 0.11, 0.10, 0.09], // Bear: FY26 ~locked at guide; enterprise SaaS consolidation, growth halves after
-    [0.215, 0.18, 0.15, 0.13, 0.12], // Base (+1%/yr revPrem): FY26 ≈ guide (+22.5%), FY27 ≈ consensus $19.3B, normalizes
+    [0.215, 0.18, 0.15, 0.13, 0.12], // Base (+1%/yr revPrem): FY26 ≈ guide (+22.5%), then normalizes
     [0.225, 0.21, 0.18, 0.16, 0.14], // Bull: Now Assist / agentic AI accelerates platform expansion
   ],
 
@@ -55,12 +74,12 @@ export const NOW = defineStock({
   exitMultiple: [22, 32, 42],
 
   desc: [
-    'Enterprise SaaS consolidation pressures NOW pricing power as Microsoft Power Platform + Salesforce + SAP all bundle workflow/automation capabilities. Now Assist gets commoditized by hyperscaler-native GenAI — the live AI-disruption risk that crushed the stock. Growth halves to high-single-digits. ' +
+    'Enterprise SaaS consolidation pressures NOW pricing power as Microsoft Power Platform + Salesforce + SAP all bundle workflow/automation capabilities. Now Assist gets commoditized by hyperscaler-native GenAI — the live AI-disruption risk that has crushed the stock, again after Q3 2026. Growth halves to high-single-digits. ' +
       'GAAP operating margin expansion stalls. SBC stays elevated at ~14% of revenue. Buybacks continue but slow on cash-flow pressure. ' +
       'Multiple compresses to ~15×. EPS grows only ~6% from the $4.07 FY26E base. 5yr target {target} ({cagr} annualized).',
     'NOW continues executing as enterprise platform of choice for IT + employee + customer workflow. Now Assist drives meaningful ARPU expansion. Industry Cloud adds verticals — but AI commoditization caps the upside vs the pre-crash thesis. ' +
-      'Revenue compounds mid-teens. Operating margins expand gradually. Buybacks at ~$3B/yr keep share count roughly flat. ' +
-      'EPS compounds ~15% from $4.07 (FY27E +23%, then mid-teens) at a ~22× exit. 5yr target {target} ({cagr} annualized) — after the rebound to ~35× FY26E, fair value rather than cheap.',
+      'Revenue compounds mid-teens. Operating margins expand gradually. Q3 2026 subscription revenue grew 21%, but the company guided its contracted backlog to slow in Q4 and borrowed to fund acquisitions. ' +
+      'EPS compounds ~15% from $4.07 at a ~22× exit, slightly above the ~19× FY26E the stock trades on. 5yr target {target} ({cagr} annualized) — the return depends on the market regaining confidence in growth.',
     'Now Assist + Workforce + Industry Cloud + Customer Service combine into the dominant enterprise AI workflow platform; the May 2026 Analyst Day vision ($30–32B 2030 subscription, Rule of 60+) plays out. GenAI-native agents drive new pricing tiers. ' +
       'Operating leverage compounds; buyback program accelerates and share count shrinks. ' +
       'EPS compounds ~20% at a ~26× exit (tempered for AI risk vs the old 42× framing). 5yr target {target} ({cagr} annualized).',
@@ -71,8 +90,8 @@ export const NOW = defineStock({
       'Now Assist faces commoditization as every SaaS vendor adds GenAI features at minimal cost. Net retention drifts from 120% to 110%. ' +
       'Growth halves to high-single-digits and the market keeps NOW de-rated as a mature SaaS rather than a premium platform. ~30% probability — weighted above consensus because AI commoditization is unresolved.',
     'NOW remains the de-facto enterprise workflow platform. Now Assist drives 5-7% net incremental ARR per customer. Industry Cloud expansion to financial services, healthcare, public sector adds another growth vector. ' +
-      'Operating margin expansion compounds. Buyback program (~$3B/yr) keeps diluted share count flat or slightly shrinking. ' +
-      'Quality enterprise compounder — ~15% EPS CAGR at a ~22× exit gives {cagr} annualized from {spot}; the ~$95 AI-fear entry is gone.',
+      'Operating margin expansion compounds. Buybacks have paused while the 2026 acquisitions are digested. ' +
+      'Quality enterprise compounder — ~15% EPS CAGR at a ~22× exit gives {cagr} annualized from {spot}.',
     'AI workflow super-cycle for the enterprise — the May 2026 Analyst Day vision. NOW becomes the orchestration layer for Fortune 500 autonomous IT/employee/customer workflows. ' +
       'Now Assist evolves from co-pilot to agents that complete entire workflows autonomously, each commanding its own pricing tier. ' +
       'Operating leverage compounds; buybacks accelerate and share count shrinks. ' +
@@ -85,7 +104,7 @@ export const NOW = defineStock({
   bullMaOptVal: false,
 
   epsCagr: [6, 15, 20],   // Q2 2026: base 12→15, bull 18→20 (FY27E EPS +23%)
-  exitPE: [15, 22, 26],   // Was [13, 17, 18], set at the ~$95 AI-fear low (~20× P/E); market now pays ~35× — base assumes compression to 22×
+  exitPE: [15, 22, 26],   // Was [13, 17, 18], set at the ~$95 AI-fear low (~20× P/E); market then paid ~35×. After the Q3 2026 sell-off it pays ~19×, so 22× is now a mild re-rating, not compression
   prob: [30, 45, 25],
 
   driverOverrides: [
@@ -101,10 +120,10 @@ export const NOW = defineStock({
   ],
 
   debtSafety: {
-    netDebt: -6415,        // Q1 2026: $1.49B debt − $7.91B cash & investments (not refreshed for Q2)
-    ebitda: 5500,          // FY26E: non-GAAP op margin ~31% × $16.2B + D&A — approximate
+    netDebt: 563,          // Sep 30 2026: $7.52B debt − $6.96B cash & securities (excl. $2.05B strategic investments)
+    ebitda: 5500,          // FY26E: non-GAAP op margin ~31.5% × $16.2B + D&A — approximate
     fy: 'FY26E',
-    note: 'GREEN by Step 1 — net cash. The balance-sheet question is SBC, not leverage (and buybacks cover it ~2×).',
+    note: 'GREEN by Step 2 — about 0.1× EBITDA. Net cash was spent on $9.2B of 2026 acquisitions, part-funded with ~$6B of new debt.',
   },
 
   burry: {
@@ -115,6 +134,6 @@ export const NOW = defineStock({
     fy: "LTM Q1'26",
     overstatementPct: 35,
     overstatementSource: 'estimated',
-    note: "Critical per Burry — explicitly cited in Cassandra Unchained list. But uniquely among Burry-cited names, NOW has a GENUINE and now-stronger buyback offset: LTM Q1'26 SBC ~$1,976M (Q1'26 $494M annualized, ~14.2% of revenue) vs LTM gross buybacks ~$4,500M (FY25 $2,610M + Q1'26 ~$2B ASR + Q4'25 $597M, less Q1'25) = ~2.3× coverage, up from FY25's 1.3×. Board added a fresh $5B authorization in Jan 2026. Diluted share count essentially flat: 1,015.84M (FY21) → 1,044.95M (LTM) = +2.9% over 5 years (~+0.6%/yr) vs +24-34% for PLTR/AXON. GAAP NI ~$1,748M LTM (GAAP suppressed by SBC; non-GAAP economics far higher). The 35% estimate already credits the buyback offset; with coverage now ~2.3× and dilution still ~nil, an OK-tier (sub-30%) read is defensible — revisit if the $5B authorization is exercised as expected. NOW deserves to be ranked separately from the broken-SBC-cohort cybersecurity names.",
+    note: "Critical per Burry — explicitly cited in Cassandra Unchained list. But uniquely among Burry-cited names, NOW has a GENUINE and now-stronger buyback offset: LTM Q1'26 SBC ~$1,976M (Q1'26 $494M annualized, ~14.2% of revenue) vs LTM gross buybacks ~$4,500M (FY25 $2,610M + Q1'26 ~$2B ASR + Q4'25 $597M, less Q1'25) = ~2.3× coverage, up from FY25's 1.3×. Q3 2026 update: SBC jumped to $633M in the quarter (15.5% of revenue) with no repurchases, so the coverage below is weakening. Board added a fresh $5B authorization in Jan 2026. Diluted share count essentially flat: 1,015.84M (FY21) → 1,044.95M (LTM) = +2.9% over 5 years (~+0.6%/yr) vs +24-34% for PLTR/AXON. GAAP NI ~$1,748M LTM (GAAP suppressed by SBC; non-GAAP economics far higher). The 35% estimate already credits the buyback offset; with coverage now ~2.3× and dilution still ~nil, an OK-tier (sub-30%) read is defensible — revisit if the $5B authorization is exercised as expected. NOW deserves to be ranked separately from the broken-SBC-cohort cybersecurity names.",
   },
 });

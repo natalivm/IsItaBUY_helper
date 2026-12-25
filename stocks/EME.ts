@@ -4,26 +4,43 @@ export const EME = defineStock({
   ticker: 'EME',
   name: 'EMCOR Group, Inc.',
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   sector: 'Facilities Services · Data Center Infrastructure',
   themeColor: '#22d3ee',
   currentPrice: 691.94,
   fairPriceRange: '$885 - $1,200',  // stockanalysis.com analyst target range (Aug 8 2026)
   shares0: 44.11,
-  rev25: 16990,             // FY2025A; revGrowth[0] = FY26 (guide $20.0-20.5B raised; consensus $20.3B, +19.6%), FY27E $22.3B (+10%)
+  rev25: 16990,             // FY2025A; revGrowth[0] = FY26 (guide $20.6-21.0B raised at Q3, +22%); pre-Q3 FY27E consensus $22.3B
   fcfMargin25: 0.058,       // ~5.8% FCF margin; OCF $1.3B / $16.99B rev
   taxRate: 0.245,
-  cash: 924,                // Jun 2026 (stockanalysis)
-  debt: 548,
+  cash: 775,                // Sep 30 2026 (8-K)
+  debt: 548,                // Jun 2026 (stockanalysis, likely leases): the Q3 balance sheet shows no borrowings, revolver repaid
   beta: 1.08,
   costDebt: 0.052,
-  baseEps: 32.86,           // FY26E EPS consensus (guide raised at Q2 to $32.00-33.25; FY25A $25.87; FY27E $36.75 +12%)
+  baseEps: 35.00,           // FY26E non-GAAP EPS = guide midpoint $34.50-35.50 (raised at Q3 from $32.00-33.25; was consensus $32.86; FY25A $25.87). FY27E consensus not refreshed ($36.75 before the raise)
   modelType: 'EPS_PE',
   rsRating: 88,             // IBD RS per user, 10/11/2026 (was 83)
   rsTrend: 'rising',
   // ratingOverride 'HOLD' dropped per user 10/11/2026 — RS 88 rising met the upgrade trigger; the model's BUY (~9% base CAGR, quality-boosted) stands.
   aiImpact: 'TAILWIND',
+  // Q3 2026 UPDATE (Oct 29, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Record revenue $5.54B (+28.8%, organic +25.5%); GAAP EPS $9.04 (+37.6%),
+  // non-GAAP $9.60 (+46.1%); op margin 9.8%, non-GAAP 10.5% (9.4%). US Electrical
+  // +44%, margin 13.3% (11.3%); US Mechanical +43%, margin 12.1% (12.9%); Building
+  // Services +4.7%, 7.8%; Industrial flat, 1.8%. RPO $18.57B (+47%). 9M OCF $1.09B,
+  // $797M of acquisitions, $457M of buybacks; authorization +$500M. Cash $775M.
+  // FY26 GUIDE RAISED: revenue $20.6-21.0B (from $20.0-20.5B), non-GAAP margin ~10%
+  // (from 9.5-9.8%), non-GAAP EPS $34.50-35.50 (from $32.00-33.25).
+  // BEAR POINT: Mechanical margin fell 80bps while its revenue rose 43%, and all the
+  // growth is in the two data-center-exposed construction segments.
+  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // MODEL: baseEps 32.86 -> 35.00 (guide mid, same fiscal year). epsCagr held at
+  // [5,11,16]: RPO is growing faster than the path assumes. FY26 revGrowth to guide.
+  // Analyst targets and FY27E consensus were NOT refreshed. Sources: EMCOR 8-K (Oct 29).
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Jul 30, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Record revenue $5.15B (+19.8%; organic +19.6%), diluted EPS $9.06
@@ -38,7 +55,7 @@ export const EME = defineStock({
 
 
   // ── Scenarios ──
-  epsCagr: [5, 11, 16],        // From the FY26E $32.86 base (re-based Oct 2026; was [7,13,17] off
+  epsCagr: [5, 11, 16],        // From the FY26E $35.00 base (Q3 2026; the notes below were written on $32.86; was [7,13,17] off
                                // FY25A $25.87). Cut to 9 on Oct 27 and put back the same day — the
                                // cut rested on the target clearing the $1,200 analyst high, and a
                                // 12-month price target is not a ceiling on a 5-year model (see
@@ -69,9 +86,9 @@ export const EME = defineStock({
 
   analystConsensus: { rating: 'Buy', targetLow: 885, targetMedian: 1047, targetHigh: 1200, numAnalysts: 10 },  // stockanalysis.com (Aug 8 2026)
   revGrowth: [
-    [0.17, 0.02, 0.00, -0.02, 0.03],  // Bear: FY26 near guide, then data-center digestion
-    [0.20, 0.10, 0.08, 0.08, 0.07],   // Base: FY26 ≈ $20.3B, FY27 ≈ consensus, then HSD
-    [0.21, 0.14, 0.12, 0.10, 0.10],   // Bull: AI data-center supercycle + M&A
+    [0.21, 0.02, 0.00, -0.02, 0.03],  // Bear: FY26 near guide, then data-center digestion
+    [0.22, 0.10, 0.08, 0.08, 0.07],   // Base: FY26 ≈ $20.8B, FY27 ≈ consensus, then HSD
+    [0.235, 0.14, 0.12, 0.10, 0.10],   // Bull: AI data-center supercycle + M&A
   ],
   fcfMargin: [
     [0.048, 0.045, 0.042, 0.040, 0.042],
@@ -86,18 +103,18 @@ export const EME = defineStock({
 
   desc: [
     'Data center demand drops sharply after the 2026 surge, and margins drift back toward the 8-8.5% range as variable union labor absorbs only part of the pain. ' +
-      'The market re-rates EMCOR as an ordinary industrial at 16x; earnings grow only ~5% annually from the FY26E $32.86. The downside is a valuation reset, not bankruptcy risk. 5yr target {target} ({cagr} annualized).',
-    'Data center demand normalizes but holds at healthy levels; the record $17B RPO converts and organic growth runs high-single digits, supported by tuck-in M&A and buybacks. ' +
-      'Earnings compound ~11% from $32.86 and the market values EMCOR as a quality cyclical at 22x. 5yr target {target} ({cagr} annualized).',
+      'The market re-rates EMCOR as an ordinary industrial at 16x; earnings grow only ~5% annually from the FY26E $35.00. The downside is a valuation reset, not bankruptcy risk. 5yr target {target} ({cagr} annualized).',
+    'Data center demand normalizes but holds at healthy levels; the record $18.6B RPO (up 47% at Q3 2026) converts and organic growth runs high-single digits, supported by tuck-in M&A and buybacks. ' +
+      'Earnings compound ~11% from $35.00 and the market values EMCOR as a quality cyclical at 22x. 5yr target {target} ({cagr} annualized).',
     'The AI data center supercycle extends through 2031; the larger mechanical/electrical scope on AI builds drives disproportionate growth, prefab/VDC productivity pushes margins higher, and acquisitions execute well. ' +
       'Earnings compound ~16% and the market pays a 27x premium for execution and visibility. 5yr target {target} ({cagr} annualized).',
   ],
 
   debtSafety: {
-    netDebt: -376,         // Jun 2026 (stockanalysis): ~$924M cash − ~$548M debt
+    netDebt: -227,         // Sep 2026 cash $775M − ~$548M debt (Jun 2026, stockanalysis)
     ebitda: 1990,          // TTM EBITDA
-    fy: 'TTM Q2 2026',
-    note: 'Net cash ~$0.4B. Strong FCF supports the M&A pipeline (five electrical contractors being acquired) and ongoing buybacks.',
+    fy: 'Q3 2026',
+    note: 'Net cash ~$0.2B after ~$0.8B of acquisitions in nine months. Strong FCF supports the M&A pipeline and ongoing buybacks.',
   },
 
   burry: {

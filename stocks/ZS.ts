@@ -7,23 +7,40 @@ export const ZS = defineStock({
   themeColor: '#0067D9',
   currentPrice: 287.24,
   fairPriceRange: '$165 - $298',  // stockanalysis.com analyst target range, Oct 9 2026
-  shares0: 173,        // FY27 guide: ~173M non-GAAP diluted shares
+  shares0: 170,        // Q1 FY27 non-GAAP diluted 169.7M
   rev25: 3352.5,       // FY26A (FYE Jul 31, 2026) — base year; revGrowth[0] = FY27
   fcfMargin25: 0.23,
   taxRate: 0.20,
-  cash: 3474,          // Jul 31, 2026: $928M cash + $2.55B ST investments
-  debt: 1696,          // convertible senior notes (carrying value)
+  cash: 3891,          // Oct 31, 2026: $1.20B cash + $2.70B ST investments
+  debt: 1697,          // convertible senior notes (carrying value)
   beta: 0.98,
   costDebt: 0.045,
   modelType: 'EPS_PE',
-  baseEps: 4.88,       // FY27E non-GAAP EPS = FY27 guide midpoint $4.86-$4.90 (Sep 3 2026; consensus $4.91, FY28E $5.62). FY26A $4.21. Prior: $4.40 forward (06/26 spot-check). Q3 FY26 (reported May 26): rev $850.5M +25% YoY, non-GAAP EPS $1.08, ARR $3.525B +25%.
+  baseEps: 4.88,       // FY27E non-GAAP EPS = the Sep 3 2026 FY27 guide midpoint $4.86-$4.90. That guide was WITHDRAWN Nov 23 2026 on the CrowdStrike deal, so nothing current from the company stands behind it. FY26A $4.21. Prior: $4.40 forward (06/26 spot-check). Q3 FY26 (reported May 26): rev $850.5M +25% YoY, non-GAAP EPS $1.08, ARR $3.525B +25%.
   rsRating: 97,         // IBD RS per user, 10/10/2026 (was 8)
   rsTrend: 'rising',
   ratingOverride: 'HOLD',  // Post-Q4 FY26 the base case sits at ~8.0% CAGR — a hair over the 8% soft-BUY line (TAILWIND/RS boost), so the model flips BUY↔HOLD on ~$1 price moves. HOLD is the real read: stock at the analyst mean target, ~48× FY27E EPS, growth guided down from 25% to ~17%, SBC > FCF. Revisit on a pullback or an FY27 beat-and-raise.
   aiImpact: 'TAILWIND',
   updatedOn: '12/24',
-  lastReportTag: 'Q4 FY26',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q1 FY27',
+  dataReviewedOn: '2026-12-25',
+
+  // Q1 FY27 UPDATE (Nov 23, 2026) — BEING ACQUIRED BY CROWDSTRIKE
+  // ─────────────────────────────────────────────────────────────────────────
+  // DEAL: definitive agreement for CrowdStrike to buy Zscaler, all stock, 1.135 CRWD
+  // shares per ZS share (~$43.9B at announcement), subject to regulatory approval
+  // and other closing conditions. At the Dec 24 closes that is worth ~$291.8 a share
+  // (1.135 × $257.07) against ZS at $287.24. ZS now trades as CRWD stock less a deal
+  // discount; the standalone model below only matters if the deal breaks.
+  // Q1: revenue $949.3M (+20%), ARR $3.882B (+21%), net new ARR $111M (+22% adjusted
+  // for Red Canary), RPO $7.29B (+23%). Non-GAAP op margin 24.3% (21.8% y/y);
+  // non-GAAP EPS $1.23 vs $1.15-1.16 guide; GAAP -$0.17. FCF $417M (44%, seasonal).
+  // SBC $238M incl. payroll taxes, 25% of revenue. Cash $3.89B vs $1.70B converts.
+  // GUIDANCE WITHDRAWN and the earnings call was CANCELLED, so no transcript exists.
+  // Model: shares, cash and debt refreshed; EPS path left at the withdrawn guide.
+  // Analyst targets below are the October, pre-deal set; not refreshed.
+  // Sources: ZS press release (via finviz.com); CRWD 8-K (sec.gov), both Nov 23 2026.
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q4 FY26 UPDATE (Sep 3, 2026)
   // ─────────────────────────────────────────────────────────────────────────
@@ -64,24 +81,24 @@ export const ZS = defineStock({
   exitMultiple: [20, 33, 50],
 
   desc: [
-    'FY27 guide of ~17% is the ceiling, not the floor. Red Canary churn (MDR businesses have structurally higher churn than core ZS) hits net new ARR harder than expected. PANW Cortex + MSFT Entra bundle attacks mid-market pricing power. ' +
+    'Zscaler has agreed to be bought by CrowdStrike for 1.135 CRWD shares per share, so the price now follows CrowdStrike; this case is what is left if the deal breaks. Growth of ~17% in FY27 is the ceiling, not the floor. Red Canary churn (MDR businesses have structurally higher churn than core ZS) hits net new ARR harder than expected. PANW Cortex + MSFT Entra bundle attacks mid-market pricing power. ' +
       'Capex pressure proves permanent: data center + branch appliance inflation keeps capex at high single-digits % of revenue indefinitely. FCF margin stays sub-22%. SBC stays 25%+ of revenue; GAAP profitability remains years away. ' +
-      'Multiple compresses from ~48× to 22× as growth rerates toward low-teens. EPS CAGR ~8% from $4.88. 5yr target {target}, {cagr} annualized.',
-    'ZS delivers on FY27 guide of ~17%. AI Protect crosses $250M ARR by FY28, Data Security sustains 25%+ growth. Z-Flex deepens multi-year customer relationships and reduces churn. ' +
+      'Multiple compresses from ~59× to 22× as growth rerates toward low-teens. EPS CAGR ~8% from $4.88. 5yr target {target}, {cagr} annualized.',
+    'Standalone case: the pending all-stock sale to CrowdStrike is not modeled, and the company withdrew its FY27 guidance when it signed. Q1 FY27 was solid (revenue +20%, ARR +21%). ZS delivers ~17% growth in FY27. AI Protect crosses $250M ARR by FY28, Data Security sustains 25%+ growth. Z-Flex deepens multi-year customer relationships and reduces churn. ' +
       'Capex pull-forward proves temporary; FCF margin recovers to 28-31% by FY29-30. Non-GAAP operating margin expands to 25-26% by FY28. SBC ratio gradually falls from 25% to 20% as revenue base scales. ' +
       'Multiple settles ~35× — ZS re-rates as a stable compounder. EPS CAGR ~15% from $4.88. 5yr target {target}, {cagr} annualized.',
-    'AI agent security super-cycle: every AI agent, model deployment, and agentic workflow needs zero-trust identity + policy enforcement. ZS becomes the de-facto AI-security infrastructure. Symmetry acquisition + Anthropic/OpenAI partnerships create durable moat. ' +
-      'FY27 reaccelerates above guidance: AI Protect → $500M+ ARR by FY28. Capex pull-forward was one-time; FCF margins recover to 36-40%. SBC ratio falls to 18% by FY28 as revenue scales faster than comp. ' +
+    'Standalone upside if the CrowdStrike sale does not close. AI agent security super-cycle: every AI agent, model deployment, and agentic workflow needs zero-trust identity + policy enforcement. ZS becomes the de-facto AI-security infrastructure. Symmetry acquisition + Anthropic/OpenAI partnerships create durable moat. ' +
+      'FY27 growth reaccelerates past the ~17% once guided: AI Protect → $500M+ ARR by FY28. Capex pull-forward was one-time; FCF margins recover to 36-40%. SBC ratio falls to 18% by FY28 as revenue scales faster than comp. ' +
       'Premium multiple holds ~52× on AI platform position. EPS CAGR ~25% from $4.88. 5yr target {target}, {cagr} annualized.',
   ],
 
   thesis: [
-    'FY27 guide of ~17% disappoints in execution. Red Canary MDR churn is higher than modeled; net new ARR ex-Red Canary stays at 10-12%. PANW Cortex bundling + MSFT Entra compress ZS pricing in mid-market. ' +
+    'The CrowdStrike deal breaks and standalone growth falls short of the ~17% guided before it was withdrawn. Red Canary MDR churn is higher than modeled; net new ARR ex-Red Canary stays at 10-12%. PANW Cortex bundling + MSFT Entra compress ZS pricing in mid-market. ' +
       'Capex stays structurally elevated (tariffs + data center inflation); FCF margin never recovers above 22%. SBC at 25%+ of revenue means true owner FCF is roughly zero (FY26 FCF $779M vs SBC $842M) on a ~$40B market cap. ' +
-      'At ~48× FY27E P/E for a decelerating 12-13% grower, multiple compression to 20-22× is the dominant return driver. Flat-to-negative annualized return over 5 years.',
-    'ZS executes on FY27 guidance. Zero Trust Everywhere momentum (700+ enterprises, growing ~27% QoQ) shows platform stickiness. Z-Flex locks customers into multi-year terms, smoothing revenue and reducing churn. ' +
+      'At a high-50s FY27E P/E for a decelerating 12-13% grower, multiple compression to 20-22× is the dominant return driver. Flat-to-negative annualized return over 5 years.',
+    'Standalone, ZS executes on the FY27 plan it had guided to. Zero Trust Everywhere momentum (700+ enterprises, growing ~27% QoQ) shows platform stickiness. Z-Flex locks customers into multi-year terms, smoothing revenue and reducing churn. ' +
       'AI Protect + Data Security add $150-200M ARR by FY28 — incremental but meaningful. Operating leverage delivers: non-GAAP operating margin to 25%+ by FY28. Capex normalizes after FY26-27 pull-forward. ' +
-      'SBC ratio gradually improves; GAAP operating margin approaches breakeven by FY28. Multiple holds as ZS re-rates from hyperscale to large-scale compounder. Fair return at current price.',
+      'SBC ratio gradually improves; GAAP operating margin approaches breakeven by FY28. At {spot} the standalone case returns {cagr} annualized, so today\'s price rests on the CrowdStrike deal closing.',
     'AI agents become the dominant security threat vector (CEO Jay Chaudhry: "soon AI agents will be the weakest link"). ZS is architecturally positioned — hide applications, eliminate lateral movement — and is the only platform with network + cloud + endpoint vantage points simultaneously. ' +
       'Anthropic Glasswing + OpenAI Daybreak + Symmetry identity graph = compound AI moat. AI Protect crosses $500M ARR by FY28, drives FY27 reacceleration above 17%. ' +
       'Operating leverage + SBC compression (to 18% by FY28) + possible buyback initiation drives 25%+ EPS CAGR. Premium multiple sustained at 50-55×. {cagr} annualized returns ({target}).',
@@ -109,10 +126,10 @@ export const ZS = defineStock({
   ],
 
   debtSafety: {
-    netDebt: -1778,        // $1.70B converts − $3.47B cash & ST investments (Jul 31, 2026)
+    netDebt: -2194,        // $1.70B converts − $3.89B cash & ST investments (Oct 31, 2026)
     ebitda: 950,           // FY26 non-GAAP op income $767M + D&A — approximate
     fy: 'FY26',
-    note: 'Net cash ~$1.8B; only debt is convertible notes. Leverage is a non-issue — the balance-sheet question is SBC dilution, not debt.',
+    note: 'Net cash ~$2.2B; only debt is convertible notes. Leverage is a non-issue — the balance-sheet question is SBC dilution, not debt.',
   },
 
   burry: {
