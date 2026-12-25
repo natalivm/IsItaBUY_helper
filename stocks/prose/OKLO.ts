@@ -9,7 +9,7 @@ export const prose = {
   ],
   risksToBuy: [
     'No commercial reactor is running, so the whole business plan is still unproven',
-    'The schedule for its first plant has slipped again',
+    'The schedule for its first plant has slipped, with startup now framed as a range',
     'Cash burn climbs steeply as construction ramps, making more share sales likely',
     'Licensing decisions sit with regulators and are outside its control',
     'Valuation rests on sales that are still years away',

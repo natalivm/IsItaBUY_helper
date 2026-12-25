@@ -11,7 +11,7 @@ export const MP = defineStock({
   currentPrice: 41.56,
   fairPriceRange: '$40 - $100',  // stockanalysis.com, 19 analysts (Nov 21 2026)
   analystConsensus: { rating: 'Strong Buy', targetLow: 40, targetMedian: 62.5, targetHigh: 100, numAnalysts: 19 },  // stockanalysis.com (Nov 21 2026)
-  shares0: 205,           // 178.27M outstanding (stockanalysis, Dec 22 2026) + ~15% allowance (est.) for preferred, warrants and converts; diluted count not found
+  shares0: 205,           // Q3 adjusted diluted 197.8M (178.2M outstanding + preferred, warrant, awards) + ~4% allowance (est.) for notes and new stock
   rev25: 275.46,          // FY2025 revenue; revGrowth[0] = FY26 (consensus $467.1M, +70%)
   fcfMargin25: -1.04,     // TTM: -$537.3M FCF / $518.5M revenue. FY25 alone not found
   taxRate: 0.21,          // est. statutory
@@ -24,11 +24,11 @@ export const MP = defineStock({
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
-  // Q3 2026 (reported Nov 5, 2026): press headlines say revenue rose 176% and GM
-  // magnet sales begin in Q4; NdPr production was 1,018 metric tons (+41% YoY). The
-  // release could not be opened, so capex guidance and segment results are NOT recorded
-  // here. TTM (stockanalysis, Dec 22 2026): revenue $518M, net loss $39.6M, EBITDA
-  // $62M, OCF -$55M, capex -$483M. FY26 consensus EPS -$0.05; FY27 is paywalled.
+  // Q3 2026 (reported Nov 5, 2026): revenue $147.7M (+176%) plus $8.1M of price-
+  // protection income, adjusted EBITDA $41.1M (vs -$12.6M), net loss $20.7M, adjusted
+  // EPS $0.04. NdPr output 1,018 tonnes (+41%). GM magnet revenue begins in Q4. No
+  // numeric guidance in the release. Nine-month capex $420M; cash and short-term
+  // investments $1,338M, down from $1,830M at year-end. FY26 consensus EPS -$0.05.
 
   // Paths past FY26 are assumptions. Year one's margin charges only the rest of FY26's
   // burn, since the cash balance above already reflects the first nine months.
@@ -54,7 +54,16 @@ export const MP = defineStock({
   bbRate: [0, 0, 0],
   bullMaOptVal: false,
 
-  // burry block omitted: SBC and buyback figures were not found (cash-flow page not read), so no estimate is shown.
+  burry: {
+    sbc: 48,                // est.: nine-month SBC of $35.7M annualized
+    gaapNi: -39.55,
+    buyback: 0,
+    epsBasis: 'NON_GAAP',
+    fy: 'TTM Q3 2026',
+    overstatementPct: 100,
+    overstatementSource: 'estimated',
+    note: 'Still a GAAP loss, so the ratio breaks down and 100% is a placeholder. Stock pay itself is modest next to revenue.',
+  },
 
   debtSafety: {
     netDebt: -356.38,

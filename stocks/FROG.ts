@@ -9,14 +9,14 @@ export const FROG = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 117.46,
-  fairPriceRange: 'n/a',  // analyst targets not found (source could not be read)
-  shares0: 131,           // company guide for Q4 2026 diluted shares; market cap not cross-checked
-  rev25: 532,             // est.: FY2025 figure not found. Set so revGrowth[0] lands on the FY26 guide ($680-682M)
+  fairPriceRange: '$112.68 avg',  // 23 analysts, Strong Buy; stockanalysis Oct 26 2026, BEFORE the Nov 5 report; low/high not found
+  shares0: 131,           // company guide for Q4 2026 diluted shares; 123.3M outstanding (Oct 2026)
+  rev25: 532,             // est.: FY2025 total not found; consistent with TTM Jun 2026 $600.0M. revGrowth[0] = FY26 guide ($680-682M)
   fcfMargin25: 0.25,      // est., not found
   taxRate: 0.21,          // est.
   cash: 880.9,            // Sep 30 2026: cash + short-term investments
   debt: 0,                // no debt line in the Q3 2026 release
-  beta: 1.1,              // est., not found
+  beta: 1.24,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
   rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
@@ -56,19 +56,19 @@ export const FROG = defineStock({
 
   burry: {
     sbc: 161,               // est.: 9M 2026 $121.0M annualized
-    gaapNi: -5.9,           // 9M 2026 actual, not a full year
+    gaapNi: -44.1,          // TTM Jun 2026; 9M 2026 was -$5.9M
     buyback: 2,             // 9M 2026
     epsBasis: 'NON_GAAP',
-    fy: '9M 2026',
+    fy: 'TTM / 9M 2026',
     overstatementPct: 100,
     overstatementSource: 'estimated',
-    note: 'GAAP loss over nine months, so the ratio breaks down and is set to its cap. SBC runs near a quarter of revenue and buybacks are negligible. Q3 alone was GAAP profitable.',
+    note: 'GAAP loss, so the ratio breaks down and is set to its cap. SBC runs near a quarter of revenue and buybacks are negligible. Q3 alone was GAAP profitable.',
   },
 
   debtSafety: {
     netDebt: -880.9,        // Sep 30 2026
-    ebitda: 143.5,          // proxy: FY26 non-GAAP operating income guide; GAAP EBITDA not found
-    fy: 'FY26E',
-    note: 'Net cash of about $0.9B with no debt line in the Q3 release. GREEN. EBITDA shown is the non-GAAP operating income guide.',
+    ebitda: -40.6,          // TTM Jun 2026 GAAP EBITDA (SBC-driven loss); FCF is positive
+    fy: 'TTM Q2 2026',
+    note: 'Net cash of about $0.9B with no debt line in the Q3 release. GREEN. GAAP EBITDA is negative only because of heavy SBC; free cash flow is strongly positive.',
   },
 });

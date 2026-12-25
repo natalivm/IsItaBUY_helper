@@ -9,14 +9,14 @@ export const APPN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 56.74,
-  fairPriceRange: 'n/a',  // analyst targets not found (source could not be read)
-  shares0: 73.4,          // company guide for Q4 2026 weighted shares; ~71.5M outstanding (issued less treasury)
-  rev25: 726,             // derived: FY26 guide midpoint $875M / +20.5%; revGrowth[0] = FY26
+  fairPriceRange: '$34.80 avg',  // 7 analysts, Hold; stockanalysis Oct 22 2026, BEFORE the Nov 5 report, so likely stale; low/high not found
+  shares0: 73.4,          // company guide for Q4 2026 weighted shares; 71.6M outstanding (Oct 2026)
+  rev25: 727,             // FY25, derived: TTM Jun 2026 $795.3M - H1 2026 $405.5M + H1 2025 $337.1M; revGrowth[0] = FY26
   fcfMargin25: 0.08,      // est.; 9M 2025 OCF less capex was ~11% of revenue
   taxRate: 0.21,          // est.
   cash: 88.9,             // Sep 30 2026: cash + short-term investments
   debt: 199.5,            // Sep 30 2026
-  beta: 1.1,              // est., not found
+  beta: 0.92,
   costDebt: 0.07,         // est. from $11.3M of interest in nine months
   modelType: 'DCF_ADVANCED',
   rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number

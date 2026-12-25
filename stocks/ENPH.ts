@@ -20,19 +20,19 @@ export const ENPH = defineStock({
   beta: 1.45,
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
-  baseEps: 1.98,          // FY26E adjusted EPS (range $1.63-2.42), read Oct 27 before Q3 missed: probably a little high now
+  baseEps: 1.5,           // est. FY26E: nine-month non-GAAP $1.33 + ~$0.17 at the Q4 guide midpoint. The $1.98 consensus (Oct 27) predates that guide
   rsRating: 25,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
-  // Q3 2026 (reported Oct 27, 2026): press headlines say revenue fell 29% YoY and
-  // met guidance, and EPS missed estimates. The release could not be opened, so Q4
-  // guidance is NOT recorded here. TTM (stockanalysis, Nov 21 2026): revenue $1.21B,
-  // GAAP net income $90.8M, EPS $0.68, EBITDA $84M, FCF $135M.
-  // FY27 consensus is paywalled. The page's forward P/E of 19.1 at ~$19.65 implies
-  // only ~$1.03 for the next twelve months (est.), roughly half of FY26E.
+  // Q3 2026 (reported Oct 27, 2026): revenue $293.3M (-29%), non-GAAP gross margin
+  // 45.0%, EPS $0.41 non-GAAP / $0.17 GAAP, FCF -$11.4M. Q4 GUIDE: revenue $225-255M
+  // incl. ~$51M safe harbor, non-GAAP gross margin 40-43%, opex $76-80M, sell-through
+  // down 10%. Nine-month non-GAAP net income $177.8M, FCF $97.5M, no buybacks.
+  // FY27 consensus is paywalled. The forward P/E of 19.1 at ~$19.65 (Nov 21) implies
+  // only ~$1.03 for the next twelve months (est.), about a third below FY26E.
 
-  epsCagr: [-14, -3, 6],  // Base: ~$1.03 in FY27 as implied, then a recovery to ~$1.70 by year five, still below FY26E
+  epsCagr: [-9, 3, 12],   // Base: ~$1.03 in FY27 as implied, then a recovery to ~$1.74 by year five
   exitPE: [12, 17, 20],   // 17x for a cyclical hardware maker in recovery
   prob: [30, 50, 20],
 
@@ -48,16 +48,25 @@ export const ENPH = defineStock({
   ],
   exitMultiple: [7, 11, 14],
   desc: [
-    'US residential solar resets to a smaller market and cheaper rivals take share. Earnings halve and never properly recover, and the multiple stays low. 5yr target {target} ({cagr} annualized).',
-    'Earnings fall by about half next year, then rebuild slowly as the market finds a floor and batteries add content per home. Year-five profit is still below this year\'s estimate. 5yr target {target} ({cagr} annualized).',
-    'High power prices bring homeowners back sooner, and new products widen the market beyond rooftops. Margins recover and earnings pass this year\'s level. 5yr target {target} ({cagr} annualized).',
+    'US residential solar resets to a smaller market and cheaper rivals take share. Earnings drop sharply and never properly recover, and the multiple stays low. 5yr target {target} ({cagr} annualized).',
+    'Earnings fall by about a third next year, then rebuild slowly as the market finds a floor and batteries add content per home. Year-five profit ends only modestly above this year. 5yr target {target} ({cagr} annualized).',
+    'High power prices bring homeowners back sooner, and new products widen the market beyond rooftops. Margins recover and earnings clearly pass this year\'s level. 5yr target {target} ({cagr} annualized).',
   ],
   termGrowth: [0.01, 0.02, 0.025],
   bbRate: [0, 0, 0],
   ebitdaProxy: [0.10, 0.18, 0.24],
   bullMaOptVal: false,
 
-  // burry block omitted: SBC and buyback figures were not found (cash-flow page not read), so no estimate is shown.
+  burry: {
+    sbc: 181,               // est.: nine-month SBC of $135.6M annualized
+    gaapNi: 91,             // TTM (stockanalysis, Nov 21 2026)
+    buyback: 0,
+    epsBasis: 'NON_GAAP',
+    fy: 'TTM Q3 2026',
+    overstatementPct: 100,
+    overstatementSource: 'estimated',
+    note: 'Stock pay is about twice GAAP net income, and there were no buybacks this year to offset it. Adjusted EPS leaves all of this out.',
+  },
 
   debtSafety: {
     netDebt: -317.29,

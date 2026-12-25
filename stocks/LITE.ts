@@ -25,8 +25,8 @@ export const LITE = defineStock({
   aiImpact: 'TAILWIND',   // AI optics is what is more than doubling revenue
 
   // PENDING TAKEOVER: Marvell agreed on Nov 2 2026 to buy Lumentum in an
-  // all-stock deal at a fixed 4.500 MRVL shares per LITE share. At MRVL $164.58
-  // that is ~$740.6, so LITE trades ~13% below it; headlines cite a China
+  // all-stock deal at a fixed 4.500 MRVL shares per LITE share. At MRVL $160.61
+  // that is ~$722.7, so LITE trades ~12.5% below it; headlines cite a China
   // review as the open question. Terms come from headlines of the 8-K, S-4 and
   // 424B3 coverage; the filings themselves were not read, closing date not found.
   // The rating is pinned to HOLD: a holder owns Marvell stock at a discount plus

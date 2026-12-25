@@ -14,22 +14,21 @@ export const CSCO = defineStock({
   rev25: 63330,           // FY26A (Jul 25 2026) $63.33B; revGrowth[0] = FY27 (consensus $75.2B, +19%)
   fcfMargin25: 0.205,     // TTM to Oct 2026: FCF $13.73B on $66.96B
   taxRate: 0.19,          // est.
-  cash: 15850,            // as shown by stockanalysis; assumed to include short-term investments (not verified)
-  debt: 31460,
+  cash: 15800,            // cash and investments, Oct 2026 (Q1 FY27 release)
+  debt: 29800,            // Oct 2026 (Q1 FY27 release)
   beta: 1.01,
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',
-  baseEps: 5.48,          // FY27E consensus, taken as non-GAAP (range 5.10-5.66) vs FY26 $4.33 (+27%). FY28E is paywalled: not found
+  baseEps: 5.48,          // FY27E non-GAAP consensus (range 5.10-5.66; guide 5.47-5.53) vs FY26 $4.33 (+27%). FY28E is paywalled: not found
   rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // networking growth and a raised AI infrastructure outlook in the Q1 FY27 report
 
   // Q1 FY27 (reported Nov 12, 2026), first data review
-  // From article HEADLINES only (release and call not read): revenue $18.5B,
-  // a record, +24% YoY; networking +43%; AI infrastructure outlook raised to
-  // $9B; FY27 outlook raised (guidance range not found). TTM: NI $14.96B, EBITDA
-  // $20.7B, OCF $15.3B, capex $1.6B. No burry block: SBC and buyback
-  // figures were NOT FOUND, so the panel is left out rather than guessed.
+  // Revenue $18,517M (+24% YoY), networking +43%, non-GAAP EPS $1.40 (+40%), GAAP
+  // NI $4,552M. FY27 GUIDE: revenue $74.8-75.8B, non-GAAP EPS $5.47-5.53. AI
+  // infrastructure outlook raised to $9B (article headline). FY26: OCF $14,177M,
+  // capex $1,410M, buybacks $7,979M, SBC $3,830M.
 
   analystConsensus: { rating: 'Buy', targetLow: 109, targetMedian: 130, targetHigh: 160, numAnalysts: 28 },  // stockanalysis.com (Nov 24 2026)
 
@@ -60,12 +59,23 @@ export const CSCO = defineStock({
   ebitdaProxy: [0.28, 0.32, 0.35],   // TTM EBITDA margin ~31%
   bullMaOptVal: false,
 
+  burry: {
+    sbc: 3830,
+    gaapNi: 14960,          // TTM to Oct 2026; SBC and buyback are FY26
+    buyback: 7979,
+    epsBasis: 'NON_GAAP',
+    fy: 'FY26 / TTM',
+    overstatementPct: 55,
+    overstatementSource: 'estimated',
+    note: 'SBC is ~26% of GAAP net income. The ~2.5x multi-year return amplifier less an ~11-point buyback offset (buybacks ~2x SBC) gives ~55%.',
+  },
+
   debtSafety: {
-    netDebt: 15610,
+    netDebt: 14000,
     ebitda: 20700,
     interestCoverage: 12.23,
     altmanZ: 3.9,
     fy: 'TTM Q1 FY27',
-    note: 'Net debt ~$15.6B against ~$20.7B EBITDA (~0.75x). Step 2 GREEN, with interest covered about 12 times.',
+    note: 'Net debt ~$14B against ~$20.7B EBITDA (~0.7x). Step 2 GREEN, with interest covered about 12 times.',
   },
 });
