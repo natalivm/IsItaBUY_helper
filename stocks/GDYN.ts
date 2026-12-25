@@ -9,7 +9,8 @@ export const GDYN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 15.37,
-  fairPriceRange: 'n/a',  // analyst targets not found
+  fairPriceRange: '$12.83 avg',  // 6 analysts, MarketBeat, Dec 18 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 12.83, numAnalysts: 6, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy / 1 Hold, after the latest report.
   shares0: 82.5,          // Q4 2026 diluted guide 82-83M; market cap not cross-checked
   rev25: 412,             // est.: 9M 2025 $305.7M actual + ~$106M for Q4 2025 (not found). revGrowth[0] = FY26 (~$441M on Q4 guide)
   fcfMargin25: 0.07,      // est., not found

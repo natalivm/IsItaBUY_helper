@@ -9,7 +9,8 @@ export const FROG = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 117.46,
-  fairPriceRange: '$113.10 avg',  // MarketBeat consensus, Nov 23 2026 (headline figure), after the latest report
+  fairPriceRange: '$115.85 avg',  // 21 analysts, MarketBeat, Dec 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 115.85, numAnalysts: 21, asOf: 'Dec 9, 2026' },  // MarketBeat, 19 Buy / 2 Hold, after the latest report.
   shares0: 131,           // company guide for Q4 2026 diluted shares; 123.3M outstanding (Oct 2026)
   rev25: 532,             // est.: FY2025 total not found; consistent with TTM Jun 2026 $600.0M. revGrowth[0] = FY26 guide ($680-682M)
   fcfMargin25: 0.25,      // est., not found

@@ -9,7 +9,8 @@ export const ADBE = defineStock({
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   currentPrice: 209.3,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$237.96 avg',  // 34 analysts, MarketBeat, Dec 16 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 237.96, numAnalysts: 34, asOf: 'Dec 16, 2026' },  // MarketBeat, 6 Buy / 22 Hold / 6 Sell, after the latest report.
   shares0: 380,  // Q1 FY27 guided diluted count; period-end count and market cap not verified
   rev25: 26642,  // FY26A (Nov 27 2026); revGrowth[0] = FY27 (guide $27.9-28.1B, +5%)
   fcfMargin25: 0.385,  // est.: FY26 OCF $10.45B less ~$0.2B capex

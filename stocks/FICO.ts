@@ -9,7 +9,7 @@ export const FICO = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$490 - $1,750',  // stockanalysis.com analyst target range, Oct 7 2026 (post-FHFA cuts still filtering in; BofA $700)
+  fairPriceRange: '$908.46 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   shares0: 21.56,       // Q4 FY26 diluted (FY26 average 22.99M)
   rev25: 2535,         // FY26A (Sep 2026) $2,534.9M (+27%) — base year; revGrowth[0] = FY27. Was FY25A $1,990M
   fcfMargin25: 0.408,  // FY26 FCF $1,034M
@@ -81,7 +81,7 @@ export const FICO = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 490, targetMedian: 1100, targetHigh: 1750, numAnalysts: 21 },  // stockanalysis.com, Oct 7 2026 — several PTs not yet reset after Sep 29
+  analystConsensus: { rating: 'Buy', targetAvg: 908.46, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, 8 Buy / 5 Hold / 1 Sell, after the latest report. Before it: $490-1,750, median $1,100
   // Rebuilt Oct 2026 for the FHFA monopoly break; rolled forward Dec 2026 so year 1 = FY27 (FY26A $2.535B is the base).
   // FY27+ reflects mortgage-score price cuts / share loss to VantageScore.
   revGrowth: [

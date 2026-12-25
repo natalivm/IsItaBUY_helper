@@ -9,7 +9,7 @@ export const FLYW = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 22.22,
-  fairPriceRange: '$22.58 avg',  // MarketBeat consensus, Nov 17 2026 (headline figure), after the latest report
+  fairPriceRange: '$23.66 avg',  // 13 analysts, MarketBeat, Dec 16 2026
   shares0: 130.7,         // Q3 diluted, implied by $74.5M net income / $0.57; 122.5M basic at Sep 30 2026 (~$2.72B market cap)
   rev25: 623,             // FY2025A; revGrowth[0] = FY26 (~$790M est.: nine months ~$606M plus Q4 on the guided growth)
   fcfMargin25: 0.12,      // est., after stock comp. Reported TTM FCF of $165M (~23%) includes swings in client funds
@@ -30,7 +30,7 @@ export const FLYW = defineStock({
   // adjusted EBITDA margin +300-360 bps. Q4 guide slows to +14-20%.
   // Consensus (Oct): FY26E revenue $761M, adjusted EPS $1.08. FY27 not found.
 
-  analystConsensus: { rating: 'Buy', targetLow: 18, targetMedian: 21, targetHigh: 25, numAnalysts: 15 },  // stockanalysis.com, Oct 15 2026, before the latest report. After it: average $22.58 (MarketBeat, Nov 17); rating not seen
+  analystConsensus: { rating: 'Hold', targetAvg: 23.66, numAnalysts: 13, asOf: 'Dec 16, 2026' },  // MarketBeat, 6 Buy / 7 Hold, after the latest report. Before it: $18-25, median $21
 
   // Margins below are AFTER stock comp (~9% of revenue today), so they sit under the
   // adjusted figures the company reports.

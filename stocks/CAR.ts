@@ -9,8 +9,8 @@ export const CAR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 144.66,
-  fairPriceRange: '$94 - $160',  // stockanalysis.com (Oct 8 2026, before Q3 results): median $130
-  analystConsensus: { rating: 'Hold', targetLow: 94, targetMedian: 130, targetHigh: 160, numAnalysts: 8 },  // stockanalysis.com (Oct 8 2026, before Q3 results)
+  fairPriceRange: '$119.71 avg',  // 7 analysts, MarketBeat, Dec 21 2026
+  analystConsensus: { rating: 'Sell', targetAvg: 119.71, numAnalysts: 7, asOf: 'Dec 21, 2026' },  // MarketBeat, "Reduce": 5 Hold / 2 Sell, after the latest report. Before it: $94-160, median $130
   shares0: 35.33,
   rev25: 11650,  // FY2025A; revGrowth[0] = FY26 (consensus $11.6B)
   fcfMargin25: 0.015,  // TTM FCF $173M

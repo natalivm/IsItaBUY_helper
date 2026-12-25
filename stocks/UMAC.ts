@@ -9,8 +9,8 @@ export const UMAC = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 12.21,
-  fairPriceRange: '$31.83 avg',  // MarketBeat consensus, Dec 15 2026 (headline figure); the last full range was $30-45 on Oct 23, before Q3
-  analystConsensus: { rating: 'Strong Buy', targetLow: 30, targetMedian: 40, targetHigh: 45, numAnalysts: 8 },  // S&P Global, Oct 23 2026, before Q3, so too high. After it: average $31.83 (MarketBeat, Dec 15)
+  fairPriceRange: '$28.17 avg',  // 9 analysts, MarketBeat, Dec 23 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 28.17, numAnalysts: 9, asOf: 'Dec 23, 2026' },  // MarketBeat, 1 Strong Buy / 8 Buy, after the latest report. Before it: $30-45, median $40
   shares0: 55,  // 49.98M on Sep 30 2026 plus ~10% est. for awards and a further raise
   rev25: 11.2,  // FY2025; revGrowth[0] = FY26 (consensus $56.4M), then FY27E $112M
   fcfMargin25: -1.5,  // est.; FY25 cash flow not fetched
@@ -29,7 +29,7 @@ export const UMAC = defineStock({
   // Inventory and prepaid inventory $65.9M. Nine-month operating cash use $73.6M, mostly stock-building.
   // Upgrade Energy acquired around quarter end (~$3.3M of Q3 revenue). No numeric guidance; aims for
   // positive adj. EBITDA in 2027 and a 40% gross margin. FY26 cash flow below covers Q4 only.
-  // Street after the print (Dec 15): average target $31.83.
+  // Street after the print (Dec 23): average target $28.17, down from $31.83 on Dec 15.
 
   prob: [30, 45, 25],
   revGrowth: [

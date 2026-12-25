@@ -9,7 +9,7 @@ export const FN = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 348.47,
-  fairPriceRange: '$431 - $800',  // stockanalysis.com, Oct 21 2026 (before Q1): median $739, average $688
+  fairPriceRange: '$548.88 avg',  // 10 analysts, MarketBeat, Dec 4 2026
   shares0: 35.72,  // stockanalysis, Dec 24 2026
   rev25: 4640,  // FY2026 (Jun 2026); revGrowth[0] = FY2027
   fcfMargin25: -0.01,  // est.; TTM Sep 2026 FCF is -$190M
@@ -29,7 +29,7 @@ export const FN = defineStock({
   // securities revaluation. Non-GAAP operating margin 10.8%. OCF $21M, capex
   // $159M, buyback $29M. Q2 GUIDE: revenue $1.60-1.65B, non-GAAP EPS $4.77-4.92.
 
-  analystConsensus: { rating: 'Buy', targetLow: 431, targetMedian: 739, targetHigh: 800, numAnalysts: 9 },  // stockanalysis.com, Oct 21 2026, before the Q1 report
+  analystConsensus: { rating: 'Buy', targetAvg: 548.88, numAnalysts: 10, asOf: 'Dec 4, 2026' },  // MarketBeat, 1 Strong Buy / 6 Buy / 3 Hold, after the latest report. Before it: $431-800, median $739
   epsCagr: [2, 13, 19],  // Base: ~+20% in FY28, fading to high single digits
   exitPE: [13, 18, 24],  // a premium to ordinary contract manufacturers, below optics designers
   prob: [25, 50, 25],

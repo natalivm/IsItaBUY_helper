@@ -9,7 +9,8 @@ export const CRM = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 156.67,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$250.43 avg',  // 46 analysts, MarketBeat, Dec 21 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 250.43, numAnalysts: 46, asOf: 'Dec 21, 2026' },  // MarketBeat, 2 Strong Buy / 31 Buy / 11 Hold / 2 Sell, after the latest report.
   shares0: 796,  // Dec 2026, after the $25B accelerated buyback
   rev25: 41500,  // FY26A (Jan 2026) ~$41.5B; revGrowth[0] = FY27 (guide $46.25-46.40B, +12% incl. Informatica)
   fcfMargin25: 0.32,  // TTM FCF $14.44B on $45.31B

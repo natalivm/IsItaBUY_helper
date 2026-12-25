@@ -9,7 +9,8 @@ export const BB = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 13.06,
-  fairPriceRange: '$9.80 avg',  // 8 analysts, stockanalysis Oct 26 2026, BEFORE the Dec 17 report; low/high not found
+  fairPriceRange: '$11.81 avg',  // 8 analysts, MarketBeat, Dec 22 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 11.81, numAnalysts: 8, asOf: 'Dec 22, 2026' },  // MarketBeat, 4 Buy / 4 Hold, after the latest report. Before it: average $9.80
   shares0: 596.8,         // Q3 FY27 diluted average; 584.0M outstanding Nov 30 2026
   rev25: 549,             // FY26 (Feb 2026), derived: TTM $614.0M - H1 FY27 $316.2M + H1 FY26 $251.3M. revGrowth[0] = FY27
   fcfMargin25: 0.08,      // est., not found

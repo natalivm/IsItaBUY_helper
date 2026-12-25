@@ -9,8 +9,8 @@ export const CAKE = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 94.29,
-  fairPriceRange: '$74 - $128',  // stockanalysis.com (Oct 26 2026, before Q3 results): median $110
-  analystConsensus: { rating: 'Hold', targetLow: 74, targetMedian: 110, targetHigh: 128, numAnalysts: 19 },  // stockanalysis.com (Oct 26 2026, before Q3 results)
+  fairPriceRange: '$95.07 avg',  // 18 analysts, MarketBeat, Dec 12 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 95.07, numAnalysts: 18, asOf: 'Dec 12, 2026' },  // MarketBeat, 1 Strong Buy / 4 Buy / 11 Hold / 2 Sell, after the latest report. Before it: $74-128, median $110
   shares0: 49.86,  // 51.5M diluted including convertibles
   rev25: 3750,  // FY2025A; revGrowth[0] = FY26 (consensus $4.05B)
   fcfMargin25: 0.041,  // FY25A FCF $155M

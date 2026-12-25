@@ -9,7 +9,7 @@ export const GMAB = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 53.05,
-  fairPriceRange: '$53.50 avg',  // MarketBeat consensus, Nov 20 2026 (headline figure), after the latest report
+  fairPriceRange: '$54.81 avg',  // 13 analysts, MarketBeat, Dec 19 2026
   shares0: 597,  // ADS equivalents: 59.7M ordinary shares x 10 ADS
   rev25: 3720,  // FY2025A, reported in USD; revGrowth[0] = FY26 (consensus ~$4.7B), [1] = FY27 (~$5.63B)
   fcfMargin25: 0.31,  // FY2025 FCF $1,149M; TTM down to ~20% on Merus costs
@@ -31,7 +31,7 @@ export const GMAB = defineStock({
   // 2026 guidance maintained (figures not in the page read). Net debt ~$3.8B
   // after buying Merus. Stock up sharply over three months on pipeline news.
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 33.5, targetMedian: 48.5, targetHigh: 60, numAnalysts: 12 },  // stockanalysis.com, Oct 26 2026, before the latest report. After it: average $53.50 (MarketBeat, Nov 20); rating not seen
+  analystConsensus: { rating: 'Buy', targetAvg: 54.81, numAnalysts: 13, asOf: 'Dec 19, 2026' },  // MarketBeat, 1 Strong Buy / 10 Buy / 2 Hold, after the latest report. Before it: $33.50-60, median $48.50
   epsCagr: [6, 17, 25],  // Base: FY27 ~+44% consensus, then slowing as DARZALEX royalties near expiry; ~$2.85 in 2031
   exitPE: [12, 18, 22],  // ~41x FY26E and ~28x FY27E today; 18x for a pipeline business replacing an expiring royalty
   prob: [25, 50, 25],

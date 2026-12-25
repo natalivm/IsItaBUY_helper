@@ -9,8 +9,8 @@ export const EXPO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 94.36,
-  fairPriceRange: '$72 - $90',  // STALE: 4 analysts, avg $84, page stored Oct 17 2026, before Q3; newer targets not found
-  analystConsensus: { rating: 'Buy', targetLow: 72, targetMedian: 90, targetHigh: 90, numAnalysts: 4 },  // same source and date
+  fairPriceRange: '$101.00 avg',  // 2 analysts, MarketBeat, Dec 24 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 101, numAnalysts: 2, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Buy / 1 Hold, after the latest report. Before it: $72-90, average $84
   shares0: 47.55,  // stockanalysis, Oct 2026; Q3 diluted average 48.4M
   rev25: 536.8,  // FY2025 revenue BEFORE reimbursements $536.8M; revGrowth[0] = FY26 (guide +10-11% on that basis)
   fcfMargin25: 0.19,  // TTM FCF $108.6M on $567.1M (page stored Oct 27 2026)

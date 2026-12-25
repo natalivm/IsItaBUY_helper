@@ -10,7 +10,7 @@ export const CVLT = defineStock({
   dataReviewedOn: '2026-12-25',
   currentPrice: 184.79,
   fairPriceRange: '$178.06 avg',  // MarketBeat consensus, Dec 22 2026 (headline figure); the last full range was $130-200 on Oct 19, before Q2
-  analystConsensus: { rating: 'Buy', targetLow: 130, targetMedian: 160, targetHigh: 200, numAnalysts: 19 },  // stockanalysis.com / S&P Global, Oct 19 2026, before Q2. After it: average $178.06 (MarketBeat, Dec 22)
+  analystConsensus: { rating: 'Buy', targetAvg: 178.06, numAnalysts: 18, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Before it: rating: 'Buy', targetLow: 130, targetMedian: 160, targetHigh: 200, numAnalysts: 19 
   shares0: 42.2,  // diluted, Q2 FY27; basic 41.3M
   rev25: 1180,  // FY26 (Mar 2026); revGrowth[0] = FY27E, consensus $1.31B
   fcfMargin25: 0.2,  // est.; FY27 guide $255-265M is ~20%

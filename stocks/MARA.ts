@@ -9,7 +9,7 @@ export const MARA = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 4.9,
-  fairPriceRange: '$10 - $30, median $17',  // 15 analysts, stockanalysis.com, Oct 20 2026; bitcoin has since fallen sharply
+  fairPriceRange: '$13.90 avg',  // 11 analysts, MarketBeat, Dec 24 2026
   shares0: 400,  // 386.3M (Nov 2026) + ~4% est. for RSUs; converts are counted as debt, not shares
   rev25: 907.09,  // FY2025A; revGrowth[0] = FY26
   fcfMargin25: -1.5,  // FY2025: FCF -$1,363M; mined bitcoin is not counted as cash inflow
@@ -22,7 +22,7 @@ export const MARA = defineStock({
   rsRating: 3,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // no data center lease signed yet
-  analystConsensus: { rating: 'Buy', targetLow: 10, targetMedian: 17, targetHigh: 30, numAnalysts: 15 },  // stockanalysis.com, Oct 20 2026, likely stale
+  analystConsensus: { rating: 'Hold', targetAvg: 13.9, numAnalysts: 11, asOf: 'Dec 24, 2026' },  // MarketBeat, 6 Buy / 2 Hold / 3 Sell, after the latest report. Before it: $10-30, median $17
 
   // Q3 2026 (reported Nov 9, 2026): revenue $164.2M (-35%); net income $632.1M came from an
   // $885.3M bitcoin gain that has since reversed. Mined 2,247 BTC at a purchased energy cost

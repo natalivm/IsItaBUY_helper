@@ -9,7 +9,7 @@ export const ON = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 68.99,
-  fairPriceRange: '$95.03 avg',  // MarketBeat consensus, Nov 18 2026 (headline figure), after the latest report
+  fairPriceRange: '$94.34 avg',  // 32 analysts, MarketBeat, Dec 3 2026
   shares0: 389.3,  // stockanalysis, Oct 27 2026; non-GAAP diluted ~392M
   rev25: 6000,  // FY2025; revGrowth[0] = FY2026
   fcfMargin25: 0.24,  // TTM $1.50B on $6.20B
@@ -30,7 +30,7 @@ export const ON = defineStock({
   // buybacks $710M. Q4 GUIDE: revenue $1.715-1.815B, GM 41.5-43.5%,
   // EPS $0.95-1.07.
 
-  analystConsensus: { rating: 'Buy', targetLow: 75, targetMedian: 100, targetHigh: 137, numAnalysts: 31 },  // stockanalysis.com, Oct 22 2026, before the latest report. After it: average $95.03 (MarketBeat, Nov 18); rating not seen
+  analystConsensus: { rating: 'Buy', targetAvg: 94.34, numAnalysts: 32, asOf: 'Dec 3, 2026' },  // MarketBeat, 2 Strong Buy / 15 Buy / 14 Hold / 1 Sell, after the latest report. Before it: $75-137, median $100
   epsCagr: [4, 13, 19],  // recovery year, then mid-to-high single digits
   exitPE: [13, 17, 21],  // mid-cycle multiple
   prob: [25, 50, 25],

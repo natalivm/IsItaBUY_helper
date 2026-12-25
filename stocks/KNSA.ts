@@ -9,8 +9,8 @@ export const KNSA = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 105.38,
-  fairPriceRange: '$100.57 avg',  // MarketBeat consensus, Nov 14 2026 (headline figure), after the latest report
-  analystConsensus: { rating: 'Strong Buy', targetLow: 87, targetMedian: 98.5, targetHigh: 108, numAnalysts: 8 },  // stockanalysis.com, Oct 19 2026, before the latest report. After it: average $100.57 (MarketBeat, Nov 14); rating not seen
+  fairPriceRange: '$102.38 avg',  // 8 analysts, MarketBeat, Dec 10 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 102.38, numAnalysts: 8, asOf: 'Dec 10, 2026' },  // MarketBeat, 8 Buy, after the latest report. Before it: $87-108, median $98.50
   shares0: 78.2,  // Q3 basic weighted; diluted 84.9M, which is what EPS uses
   rev25: 677.56,  // FY2025A; revGrowth[0] = FY26 (guide $1,045-1,050M)
   fcfMargin25: 0.2,  // $136.4M FCF

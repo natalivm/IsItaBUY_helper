@@ -9,7 +9,7 @@ export const AGCO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 100.16,
-  fairPriceRange: '$98 - $151',  // stockanalysis.com analyst target range, Oct 9 2026
+  fairPriceRange: '$124.33 avg',  // 12 analysts, MarketBeat, Dec 21 2026
   shares0: 69.5,       // Q3 2026 diluted ($404M of buybacks in nine months)
   rev25: 10080,        // FY2025; FY26 guide $9.8-10.0B (cut again at Q3); pre-Q3 FY27E consensus $10.72B
   fcfMargin25: 0.073,
@@ -43,7 +43,7 @@ export const AGCO = defineStock({
   // Bear point: Latin American dealer stock is just under 5 months against a 3-month target,
   // so 2027 output there will run below retail; NA stock is near 7 months against 6.
   // MODEL: FY26 revGrowth [-1,-1,0] -> [-3,-2,-1]% (new guide low / mid / high); cash,
-  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29); Benzinga transcript.
+  // debt, shares to Sep 30. Analyst targets below are post-print (Dec 21). Sources: AGCO 8-K (Oct 29); Benzinga transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 30, 2026)
@@ -95,7 +95,7 @@ export const AGCO = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 98, targetMedian: 123, targetHigh: 151, numAnalysts: 16 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 124.33, numAnalysts: 12, asOf: 'Dec 21, 2026' },  // MarketBeat, 5 Buy / 5 Hold / 2 Sell, after the latest report. Before it: $98-151, median $123
   revGrowth: [
     [-0.03, -0.02, 0.01, 0.02, 0.02],   // Bear: FY26 at low end of cut guide; 2027 recovery fails
     [-0.02, 0.04, 0.02, 0.02, 0.03],    // Base: FY26 ≈ $9.9B guide mid, then a slow recovery

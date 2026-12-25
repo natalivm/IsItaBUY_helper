@@ -9,8 +9,8 @@ export const HAE = defineStock({
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 134.65,
-  fairPriceRange: '$86 - $142',  // 11 analysts, stockanalysis, Oct 19 2026 (before Q2 FY27)
-  analystConsensus: { rating: 'Buy', targetLow: 86, targetMedian: 127.5, targetHigh: 142, numAnalysts: 11 },  // stockanalysis.com, same date
+  fairPriceRange: '$138.40 avg',  // 10 analysts, MarketBeat, Dec 23 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 138.4, numAnalysts: 10, asOf: 'Dec 23, 2026' },  // MarketBeat, 10 Buy, after the latest report. Before it: $86-142, median $127.50
   shares0: 45.5,  // Oct 2026; diluted 46.5M
   rev25: 1334,  // FY26A (Mar 28 2026), ~$1.33B; revGrowth[0] = FY27 (guide +8-11%)
   fcfMargin25: 0.195,  // $260M FCF

@@ -9,8 +9,8 @@ export const MGNI = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 33.27,
-  fairPriceRange: '$31.00 avg',  // MarketBeat consensus, Nov 22 2026 (headline figure), after the latest report
-  analystConsensus: { rating: 'Strong Buy', targetLow: 21, targetMedian: 28, targetHigh: 43, numAnalysts: 15 },  // stockanalysis.com, Oct 21 2026, before the latest report. After it: average $31.00 (MarketBeat, Nov 22); rating not seen
+  fairPriceRange: '$31.82 avg',  // 11 analysts, MarketBeat, Dec 24 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 31.82, numAnalysts: 11, asOf: 'Dec 24, 2026' },  // MarketBeat, 10 Buy / 1 Hold, after the latest report. Before it: $21-43, median $28
   shares0: 143.42,  // basic (stockanalysis, Oct 2026); Q3 diluted average 150.8M
   rev25: 713.95,  // FY2025 GAAP revenue $714.0M; revGrowth[0] = FY26 (est. +11%; pre-Q3 consensus $761M is below the new guide)
   fcfMargin25: 0.22,  // est.; TTM FCF $215.8M on $742.0M was flattered by working capital

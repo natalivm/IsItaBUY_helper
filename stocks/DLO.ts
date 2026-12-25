@@ -9,7 +9,7 @@ export const DLO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 12.94,
-  fairPriceRange: '$18.80 avg',  // MarketBeat consensus, Nov 29 2026 (headline figure), after the latest report
+  fairPriceRange: '$18.25 avg',  // 5 analysts, MarketBeat, Dec 18 2026
   shares0: 296,           // Class A + B diluted, est. from Q3 net income $68.0M / $0.23; count not in the release. Ordinary shares, not ADSs; reports in USD
   rev25: 1090,            // FY2025A; revGrowth[0] = FY26 (consensus $1.59B, +46%; nine months $1,133.6M, +50%)
   fcfMargin25: 0.14,      // est.; FY25 figure not found
@@ -32,7 +32,7 @@ export const DLO = defineStock({
   // far faster than gross profit. Bought back $120.1M under a $300M program and paid
   // $57.2M of dividends in nine months.
 
-  analystConsensus: { rating: 'Buy', targetLow: 15, targetMedian: 19, targetHigh: 21, numAnalysts: 10 },  // stockanalysis.com, Oct 23 2026, before the latest report. After it: average $18.80 (MarketBeat, Nov 29); rating not seen
+  analystConsensus: { rating: 'Buy', targetAvg: 18.25, numAnalysts: 5, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy, after the latest report. Before it: $15-21, median $19
 
   epsCagr: [4, 15, 22],   // Base: FY27 +22%, below the +33% consensus because operating profit is tracking low in its range, fading to ~10%
   exitPE: [9, 14, 18],    // now ~15x; emerging-market risk and a shrinking take rate cap the multiple

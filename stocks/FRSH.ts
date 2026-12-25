@@ -9,7 +9,7 @@ export const FRSH = defineStock({
   sector: 'Enterprise SaaS / ITSM & CX',
   themeColor: '#00B89C',
   currentPrice: 10.45,
-  fairPriceRange: '$10 - $25',  // stockanalysis.com analyst target range (Sep 14 2026)
+  fairPriceRange: '$15.86 avg',  // 14 analysts, MarketBeat, Dec 18 2026
   shares0: 262,        // ~262M basic at Sep 30 2026 (Q3 call), down >7% YTD on buybacks; ~293M fully diluted
   rev25: 838.8,        // FY2025A; revGrowth[0] = FY26 (guide $965-966M, +15%), FY27E $1.10B (+14%)
   fcfMargin25: 0.28,
@@ -52,7 +52,7 @@ export const FRSH = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 10, targetMedian: 14.5, targetHigh: 25, numAnalysts: 17 },  // stockanalysis.com (Sep 14 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 15.86, numAnalysts: 14, asOf: 'Dec 18, 2026' },  // MarketBeat, 1 Strong Buy / 8 Buy / 5 Hold, after the latest report. Before it: $10-25, median $14.50
 
   // Targets are engine-computed from these inputs (see scenario cards); narrative uses {tokens} so it never drifts off the live price.
   // Bear: CX declines (worse than guided low-SD growth), EX decelerates below ~20%, NO re-rating — Rev CAGR ~5%, FCF margin ~22%, 6× exit

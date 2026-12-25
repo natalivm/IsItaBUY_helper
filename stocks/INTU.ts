@@ -6,7 +6,7 @@ export const INTU = defineStock({
   sector: 'Software / SMB Finance & Tax',
   themeColor: '#0077c5',
   currentPrice: 284.41,
-  fairPriceRange: '$384.29 avg',  // MarketBeat consensus, Dec 15 2026 (headline figure), after the latest report
+  fairPriceRange: '$383.46 avg',  // 32 analysts, MarketBeat, Dec 24 2026
   shares0: 268,        // Q1 FY27 diluted 268M (281M a year earlier)
   rev25: 21400,        // FY26A (Jul 2026) $21.4B (+14%) — base year; revGrowth[0] = FY27 (guide cut Nov 2026 to $23.08-23.37B, +8-9%; still includes Mailchimp)
   fcfMargin25: 0.40,   // FY26 OCF $8.84B − capex $0.22B ≈ $8.6B FCF
@@ -69,7 +69,7 @@ export const INTU = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 290, targetMedian: 400, targetHigh: 732, numAnalysts: 34 },  // stockanalysis.com, Oct 7 2026, before the latest report. After it: average $384.29 (MarketBeat, Dec 15); rating not seen
+  analystConsensus: { rating: 'Hold', targetAvg: 383.46, numAnalysts: 32, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Strong Buy / 15 Buy / 14 Hold / 2 Sell, after the latest report. Before it: $290-732, median $400
 
   revGrowth: [
     [0.07, 0.02, 0.00, 0.00, 0.01],   // Bear: AI disruption — TurboTax shrinks, QuickBooks pricing erodes

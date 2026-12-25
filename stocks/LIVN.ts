@@ -9,8 +9,8 @@ export const LIVN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 96.04,
-  fairPriceRange: '$75 - $100',  // 10 analysts, stockanalysis, Sep 2 2026 (before Q3)
-  analystConsensus: { rating: 'Buy', targetLow: 75, targetMedian: 91.5, targetHigh: 100, numAnalysts: 10 },  // stockanalysis.com, same date
+  fairPriceRange: '$101.89 avg',  // 11 analysts, MarketBeat, Dec 22 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 101.89, numAnalysts: 11, asOf: 'Dec 22, 2026' },  // MarketBeat, 9 Buy / 2 Hold, after the latest report. Before it: $75-100, median $91.50
   shares0: 55.1,  // Oct 2026; diluted ~56M
   rev25: 1387,  // FY2025A ~$1.39B; revGrowth[0] = FY26 (guide +9-10% constant currency, ~+1% FX)
   fcfMargin25: 0.125,  // $173M FCF
