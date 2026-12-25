@@ -5,10 +5,10 @@ export const TXN = defineStock({
   name: 'Texas Instruments',
   sector: 'Semiconductors · Analog & Embedded',
   themeColor: '#c8102e',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 293.7,
+  currentPrice: 293.69,
   fairPriceRange: '$342 avg, $385 high',  // 35 analysts, avg $341.55; Baird and Cantor at $385 (Dec 2026 coverage). Low not found.
   shares0: 911,           // ~910M shares on the Apr 15 2026 10-Q cover; buybacks were small this year ($636M TTM)
   rev25: 17680,           // FY2025 revenue ~$17.7B (Q3'25 $4.73B implied by Q3'26 +28%); revGrowth[0] = FY26 (~$22.3B: Q2 +23%, Q3 $6.06B, Q4 guide $5.8-6.3B)
