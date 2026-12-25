@@ -51,7 +51,7 @@ export interface WeeklyFeature {
 export const WEEKLY_FEATURE: WeeklyFeature = {
   weekOf: "2026-12-21",
   weekEnd: "2026-12-25",
-  generatedOn: "2026-12-24",
+  generatedOn: "2026-12-25",
   hot: [
     {
       ticker: "TSLA",
@@ -65,10 +65,10 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 520.83,
       invalidation: 382.99,
-      rsi: 55.4,
+      rsi: 55.5,
       score: 87.3,
       why: [
-        "Turning up \u2014 pivot confirmed 9 bars ago",
+        "Turning up \u2014 pivot confirmed 8 bars ago",
         "32.4% from here to the target"
       ]
     },
@@ -83,31 +83,50 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       price: 138.6,
       priceDate: "2026-12-24",
       target: 169.99,
-      invalidation: 96.04,
-      rsi: 45.9,
+      invalidation: 97.97,
+      rsi: 47.2,
       score: 84.2,
       why: [
-        "Turning up \u2014 pivot confirmed 7 bars ago",
+        "Turning up \u2014 pivot confirmed 6 bars ago",
         "22.6% from here to the target"
       ]
     },
     {
-      ticker: "D",
-      name: "Dominion Energy, Inc.",
+      ticker: "DASH",
+      name: "DoorDash, Inc.",
       pattern: "Falling Wedge",
-      timeframe: "weekly",
+      timeframe: "daily",
       direction: "up",
       stage: "confirmed",
-      stageDate: "2026-10-30",
-      price: 66.98,
+      stageDate: "2026-10-09",
+      price: 177.34,
       priceDate: "2026-12-24",
-      target: 75.49,
-      invalidation: 59.21,
-      rsi: 54.8,
-      score: 81.7,
+      target: 248.22,
+      invalidation: 132.37,
+      rsi: 52.4,
+      score: 84,
       why: [
-        "Turning up \u2014 pivot confirmed 6 bars ago",
-        "The stock's own trend is up"
+        "Turning up \u2014 pivot confirmed 5 bars ago",
+        "40.0% from here to the target"
+      ]
+    },
+    {
+      ticker: "META",
+      name: "Meta Platforms, Inc.",
+      pattern: "Rising Wedge",
+      timeframe: "daily",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-10-08",
+      price: 736.89,
+      priceDate: "2026-12-24",
+      target: 519.93,
+      invalidation: 1106.81,
+      rsi: 67.1,
+      score: 49,
+      why: [
+        "29.4% from here to the target",
+        "Only 0% of the move is spent"
       ]
     },
     {
@@ -122,7 +141,7 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 50.95,
       invalidation: 90.03,
-      rsi: 52.5,
+      rsi: 52.3,
       score: 42,
       why: [
         "35.1% from here to the target",
@@ -130,40 +149,22 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       ]
     },
     {
-      ticker: "NOW",
-      name: "ServiceNow, Inc.",
+      ticker: "SPY",
+      name: "SPDR S&P 500 ETF Trust",
       pattern: "Ascending Channel",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-11-06",
-      price: 80.26,
-      priceDate: "2026-12-24",
-      target: 55.16,
-      invalidation: 127.03,
-      rsi: 37.6,
-      score: 35,
-      why: [
-        "Daily RSI 38 backs the downside",
-        "The stock's own trend is down"
-      ]
-    },
-    {
-      ticker: "GEV",
-      name: "GE Vernova Inc.",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
-      direction: "down",
-      stage: "confirmed",
       stageDate: "2026-10-19",
-      price: 813.74,
+      price: 740.23,
       priceDate: "2026-12-24",
-      target: 568.09,
-      invalidation: 1215.02,
-      rsi: 55.1,
-      score: 34.8,
+      target: 679.48,
+      invalidation: 814.77,
+      rsi: 54.3,
+      score: 40.2,
       why: [
-        "30.2% from here to the target"
+        "The stock's own trend is down",
+        "8.2% from here to the target"
       ]
     }
   ],
