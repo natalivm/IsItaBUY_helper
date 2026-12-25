@@ -25,13 +25,26 @@ export const KMB = defineStock({
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
-  // KENVUE CLOSED Nov 2, 2026: $3.50 cash + 0.14625 KMB share per Kenvue share,
-  // ~$2.1B net run-rate synergies within 3-4 years. No post-close balance sheet
-  // was found, so debt, cash and EBITDA are sums of the two companies' last
-  // pages. Post-close guidance was not found.
-  // Q3 2026 (reported Nov 5, KMB alone): sales $4.13B (-0.4%, organic -1.3%),
-  // adjusted EPS from continuing operations $1.70 (+17%). FY26 reaffirmed:
-  // continuing EPS up high single digits; attributable down low single digits.
+  // KENVUE CLOSED Nov 2, 2026: $3.50 cash + 0.14625 KMB share per Kenvue share.
+  // $1.9B of cost synergies within three years (~80% in the first two); the
+  // earlier net run-rate figure was ~$2.1B.
+  // Q3 2026 (reported Nov 5, KMB alone): sales $4.13B (-0.4%, organic -1.3%, of which
+  // China diapers cost 2.7 points), adjusted EPS from continuing operations $1.70
+  // (+17%), adjusted gross margin 35.5% (-130 bps), operating profit $677M (-0.9%).
+  // North America $2.7B (organic +0.4%, volume/mix +2.1%); International Personal Care
+  // $1.4B (organic -4.6%). Nine-month operating cash flow $2.4B. Debt $6.5B, cash $1.9B
+  // before the deal.
+  // GUIDE, standalone 2026 reaffirmed: continuing EPS up high single digits,
+  // attributable EPS down low single digits. 2027 combined: "no more than mid-single-
+  // digit dilution" to standalone 2026 adjusted EPS (repeated in December), i.e. about
+  // $7.0, which supports the $6.94 baseEps. Full 2027 guide due in February.
+  // Bear point: China diaper volume fell 70% after a social-media scare, a drag through
+  // the first half of 2027; promotions are rising in North America; and Kenvue skin
+  // and oral care need repair.
+  // Still missing: no combined balance sheet has been published. Pro forma statements
+  // are due by mid-February and Q4 with combined figures by the end of February, so
+  // debt, cash and EBITDA here remain sums of the two companies.
+  // Sources: Benzinga Q3 report (Nov 5), Defense World conference summary (Dec 7).
 
   epsCagr: [1, 6, 9],  // Base: low organic growth plus most of the synergy target, itself worth ~$2.6/share after tax if fully kept
   exitPE: [12, 16, 18],  // today ~15x; 16x is an ordinary multiple for a slow-growing staple
@@ -53,7 +66,7 @@ export const KMB = defineStock({
   bullMaOptVal: false,
   desc: [
     'Integration distracts both companies, organic sales stay flat to down, and synergies are spent on promotions and litigation. The heavier debt load rules out buybacks. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
-    'Growth stays low, but most of the promised cost savings arrive by the end of the decade and debt falls steadily. EPS compounds at a mid single-digit rate and the multiple barely changes. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
+    'Management expects no more than mid single-digit dilution to EPS in 2027, and a diaper slump in China drags on sales until mid-year. Growth stays low, but most of the promised cost savings arrive by the end of the decade and debt falls steadily. EPS compounds at a mid single-digit rate and the multiple barely changes. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
     'Synergies land in full and health brands lift the growth rate of the combined portfolio. Faster debt paydown allows buybacks to resume and earns a better multiple. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
   ],
   burry: {
@@ -73,6 +86,6 @@ export const KMB = defineStock({
     interestCoverage: 6.0,  // est.: combined EBIT over both interest bills plus new debt
     altmanZ: 3.72,  // KMB alone, pre-deal
     fy: 'est. pro forma',
-    note: 'Estimated net debt is about 2.7x combined EBITDA. RED on the rule because capex takes about a third of operating cash flow. Refresh with the first post-close balance sheet.',
+    note: 'Estimated net debt is about 2.7x combined EBITDA. RED on the rule because capex takes about a third of operating cash flow. Refresh when combined figures are published in February 2027.',
   },
 });

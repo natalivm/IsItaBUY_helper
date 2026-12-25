@@ -9,8 +9,8 @@ export const OSW = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 30.34,
-  fairPriceRange: '$29 - $36',  // 6 analysts, stockanalysis.com, Oct 2026, before Q3
-  analystConsensus: { rating: 'Strong Buy', targetLow: 29, targetMedian: 30, targetHigh: 36, numAnalysts: 6 },  // stockanalysis.com, Oct 2026, pre-Q3
+  fairPriceRange: '$34.00 avg',  // MarketBeat consensus, Nov 10 2026; TD Cowen and Truist raised targets in December
+  analystConsensus: { rating: 'Strong Buy', targetLow: 29, targetMedian: 30, targetHigh: 36, numAnalysts: 6, asOf: 'Oct 2026' },  // before the latest report. After it: average $34.00 (MarketBeat, Nov 10), rating not found
   shares0: 101.0,  // est.: Q3 weighted basic 101.4M less late-quarter buybacks
   rev25: 961,  // FY2025 actual; revGrowth[0] = FY26 (guide $1,033-1,038M)
   fcfMargin25: 0.077,  // TTM Oct 2026 page

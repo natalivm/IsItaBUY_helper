@@ -9,7 +9,8 @@ export const LIFE = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 46.43,
-  fairPriceRange: '$37.5 avg',  // stockanalysis.com, Oct 27 2026, 9 analysts, Strong Buy; before the Q3 report. Low, median and high not found
+  fairPriceRange: '$46.43 avg',  // 7 analysts, MarketBeat, Dec 18 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 46.43, numAnalysts: 7, asOf: 'Dec 18, 2026' },  // MarketBeat, 6 Buy / 1 Hold. Before the latest report: average $37.50 in Oct
   shares0: 74.7,          // 69.2M Q3 diluted plus ~8% allowance for stock grants; 64.4M basic (~$3.0B market cap), all share classes
   rev25: 387,             // est. FY2025, backed out of the FY26 guide midpoint ($840M) and +117% growth; revGrowth[0] = FY26
   fcfMargin25: 0.05,      // est., after stock comp
@@ -29,7 +30,7 @@ export const LIFE = defineStock({
   // margin 28% vs 39%, both from the shift to third-party agents. Net income $4.7M,
   // adjusted EBITDA $34.9M (15%), non-GAAP EPS $0.49. Q4 guide: revenue $220-224M,
   // adjusted EBITDA $30-32M, both below Q3. FY26: $838-842M and $134-136M. Buyback of
-  // up to $100M authorized, unused at the release. FY27 consensus not found; a 43%
+  // up to $100M authorized, unused at the release. Average target $46.43 (Dec 18), up from $37.50. FY27 consensus not found; a 43%
   // three-year revenue growth forecast (Oct) implies only mid-teens after 2026.
 
   // Margins below are AFTER stock comp (~12% of Q3 revenue on the non-GAAP gap).

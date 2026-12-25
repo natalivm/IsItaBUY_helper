@@ -9,7 +9,7 @@ export const prose = {
     'Aggressive buyback program returning the majority of FCF annually, compounding EPS growth beyond revenue',
   ],
   risksToBuy: [
-    'China represents over a third of revenue — a single export-control policy shift could erase a quarter of sales overnight',
+    'China was over a third of revenue last quarter; management expects a smaller share, and an export-control shift could cut it abruptly',
     'Reaching the base case needs the earnings multiple to recover as well as profits to keep growing',
     'WFE cycles typically pause after two to three strong years — memory capex normalization could create a sharp air pocket',
     'The stock has de-rated sharply even as estimates rose, a sign the market expects memory spending to peak',

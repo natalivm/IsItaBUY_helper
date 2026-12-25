@@ -9,8 +9,8 @@ export const QNST = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 20.99,
-  fairPriceRange: '$21 - $24',  // 6 analysts, avg $22.80 (Oct 1 2026, before the Q1 print); newer targets not found
-  analystConsensus: { rating: 'Strong Buy', targetLow: 21, targetMedian: 23, targetHigh: 24, numAnalysts: 6 },  // same source and date
+  fairPriceRange: '$23.20 avg',  // 5 analysts, MarketBeat, Dec 24 2026 (after Q1); Stephens $22. Full range not found
+  analystConsensus: { rating: 'Buy', targetAvg: 23.2, numAnalysts: 5, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Before it: $21-24, median $23
   shares0: 57.29,  // stockanalysis, Dec 2026; Q1 diluted average 58.85M
   rev25: 1293,  // FY26 (Jun 2026) revenue ~$1.29B; revGrowth[0] = FY27 (guide raised to $1.5-1.6B, +20% at midpoint, partly the HomeBuddy acquisition)
   fcfMargin25: 0.093,  // TTM FCF $132.6M on $1.42B (Dec 2026)
@@ -31,7 +31,10 @@ export const QNST = defineStock({
   // $0.29 vs $0.08, adjusted EBITDA $42.7M (10.2% margin vs 7.2%). GUIDE raised:
   // FY27 revenue $1.5-1.6B, adjusted EBITDA $155-165M; Q2 revenue $360-380M,
   // EBITDA $32-33M. A forward P/E of 16.4x on one data site implies EPS nearer
-  // $1.20, so estimate bases differ; $1.59 is the figure published as consensus.
+  // $1.20, so estimate bases differ; $1.59 is the figure published as adjusted consensus.
+  // Street after the print (Dec 24): Moderate Buy (5), average target $23.20. Q1
+  // beat the $0.39 consensus by $0.11. MarketBeat's $1.09 for the year is on a
+  // different basis (two more quarters like Q1 would exceed it), so it is not used.
 
   epsCagr: [-3, 9, 14],  // FY28 consensus is +17.6%, then a fade from 8% to 5%, as carrier ad budgets are cyclical
   exitPE: [9, 13, 16],  // ~13x today; adjusted EPS leaves out ~$44M/yr of SBC, so 13x is already near 20x on GAAP-like earnings

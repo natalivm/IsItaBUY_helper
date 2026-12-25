@@ -9,7 +9,8 @@ export const D = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 66.98,
-  fairPriceRange: 'n/a',  // average target $70.83 from 16 analysts, consensus Hold (stockanalysis, Dec 2026); low/high not found
+  fairPriceRange: '$70.83 avg',  // 16 analysts, stockanalysis.com, Dec 2026; low and high not found
+  analystConsensus: { rating: 'Hold', targetAvg: 70.83, numAnalysts: 16, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 880,  // 879.6M outstanding (stockanalysis, Dec 2026)
   rev25: 19210,  // TTM to Sep 30 2026, used as the base because the FY2025 figure was not found; revGrowth[0] = next 12 months
   fcfMargin25: -0.33,

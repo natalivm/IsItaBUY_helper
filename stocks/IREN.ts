@@ -9,7 +9,8 @@ export const IREN = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 13.74,
-  fairPriceRange: 'n/a',  // only target range found ($29-82) dates from Feb 2026, before the collapse
+  fairPriceRange: '$62.25 avg',  // 16 analysts, MarketBeat, Dec 21 2026; over four times the price, so some targets likely predate the collapse
+  analystConsensus: { rating: 'Buy', targetAvg: 62.25, numAnalysts: 16, asOf: 'Dec 21, 2026' },  // MarketBeat, after the latest report.
   shares0: 540,  // 424.4M outstanding (Dec 2026) + ~27% est. for converts and equity issuance (share sales raised $498M last quarter)
   rev25: 707,  // FY2026A (June year-end); revGrowth[0] = FY27
   fcfMargin25: -3.16,  // FY2026: FCF -$2,233M
@@ -27,7 +28,7 @@ export const IREN = defineStock({
   // $200M (nearly tripled), bitcoin mining $28M. Adj. EBITDA $66M (29%), net loss $263M
   // after $684M. Operating ARR ~$1B; the $4B+ target is contracted and funded but slipped
   // from Dec 2026 to Jan 31, 2027, possibly end February. Remaining FY27 capex ~$15B, of
-  // which ~$6B rests on market-dependent financing. Current consensus not found: the only
+  // which ~$6B rests on market-dependent financing. Revenue consensus not found: the only
   // estimates seen were from March. FCF paths are my estimates, starting from the Sep 30
   // balance sheet. Base FY27 ~$2.3B, FY28 ~$5.2B.
 

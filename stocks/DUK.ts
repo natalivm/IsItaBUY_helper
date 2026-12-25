@@ -9,7 +9,8 @@ export const DUK = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 129.14,
-  fairPriceRange: 'n/a',  // average target $135.39 from 23 analysts, consensus Buy (stockanalysis, Dec 2026); low/high not found
+  fairPriceRange: '$135.39 avg',  // 23 analysts, stockanalysis.com, Dec 2026; low and high not found
+  analystConsensus: { rating: 'Buy', targetAvg: 135.39, numAnalysts: 23, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 780,  // Sep 30 2026
   rev25: 31795,  // FY2025, derived: TTM $33.37B less the 9M 2026 increase ($25,874M vs $24,299M). revGrowth[0] = FY26
   fcfMargin25: -0.155,  // TTM

@@ -9,8 +9,8 @@ export const QLYS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 237.87,
-  fairPriceRange: '$130 - $220',
-  analystConsensus: { rating: 'Hold', targetLow: 130, targetMedian: 181.27, targetHigh: 220, numAnalysts: 22 },  // stockanalysis.com / S&P Global, Oct 13 2026, before the Q3 report; stale
+  fairPriceRange: '$197.00 avg',  // MarketBeat, Nov 29 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 197, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Hold on Dec 21; targets raised since (Canaccord $265, Wedbush $245). Before it: $130-220, median $181.27
   shares0: 35.3,  // diluted, Q3 2026; basic 34.8M
   rev25: 669.1,  // FY2025; revGrowth[0] = FY26, guided $736.9-738.9M
   fcfMargin25: 0.41,  // est.; nine-month 2025 was 46%, full year not found
@@ -20,7 +20,7 @@ export const QLYS = defineStock({
   beta: 0.8,  // est., not found
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
-  baseEps: 8.1,  // FY26 guide midpoint, non-GAAP (FY25 $7.07; October consensus was $7.81). FY+1 consensus: not found (paywalled)
+  baseEps: 8.1,  // FY26 guide midpoint, non-GAAP (FY25 $7.07; October consensus was $7.81). FY27E $8.45 (+8%) dates from Oct 13, before the raise
   rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release

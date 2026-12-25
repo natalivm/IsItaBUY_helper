@@ -26,10 +26,23 @@ export const V = defineStock({
   aiImpact: 'NEUTRAL',
 
   // Q4 FY26 (reported Oct 27, 2026)
+  // Quarter: net revenue $12.1B (+13%), non-GAAP EPS $3.48 (+17%); the beat came
+  // mainly from a lower tax rate. Payments volume +9% (US +10%: credit +11%,
+  // debit +9%), transactions +10%, cross-border ex intra-Europe +14% (more than
+  // 2 points faster than Q3; e-commerce +17%, travel +13%). Value-added services
+  // +31% to $4B ($14B for FY26, +30%); commercial and money movement +16%.
   // Full year: revenue $45.90B (+14.8%), non-GAAP EPS $13.27 (+15.7%), GAAP net
-  // income $23.50B, FCF $22.06B, buybacks $20.74B (stockanalysis annual tables).
-  // The release and call were not read (fetch budget ran out), so the Q4-only
-  // figures and management's FY27 outlook are not found.
+  // income $23.50B, FCF $22.06B, buybacks $20.74B. $24.4B of buyback authorization
+  // left; dividend raised 16%.
+  // CALL, FY27 guide: revenue growth low double digits, opex slightly below that,
+  // EPS growth low double digits to low teens; value-added services slow to the
+  // low-to-mid 20s. Q1: revenue low double digits, EPS low end of mid-teens.
+  // Bear point: about 25% of payments volume is up for renewal in FY27 (20% in
+  // FY26), which can lift client incentives, and FY26 had FIFA. FY27 consensus of
+  // $15.03 is +13%, the upper part of the guided range, so there is little cushion.
+  // Sources: call summary (MarketBeat via Daily Political), stockanalysis annual
+  // tables. The 8-K exhibit itself could not be opened, so the revenue lines and
+  // GAAP quarter are not recorded.
 
   analystConsensus: { rating: 'Strong Buy', targetLow: 330, targetMedian: 462.5, targetHigh: 500, numAnalysts: 42 },  // stockanalysis.com, read Dec 5 2026
 
@@ -51,7 +64,7 @@ export const V = defineStock({
 
   desc: [
     'Regulation and litigation take a bite out of US debit and credit economics while account-to-account payments win share abroad. Earnings growth drops to about 6% a year and the multiple settles at 19x. 5-yr target {target} ({cagr} annualized).',
-    'Payments keep moving to cards and tokens, cross-border and services revenue grow faster than the core, and buybacks retire about 2% of shares a year. EPS compounds near 11% from the FY27 estimate and the multiple eases to 25x as growth slows. 5-yr target {target} ({cagr} annualized).',
+    'Visa guides FY27 to low double-digit revenue growth after a 15% year. Payments keep moving to cards and tokens, cross-border and value-added services (up about 30% in FY26) grow faster than the core, and buybacks retire about 2% of shares a year. EPS compounds near 11% from the FY27 estimate and the multiple eases to 25x as growth slows. 5-yr target {target} ({cagr} annualized).',
     'Services and new payment flows hold revenue growth in double digits, margins edge up and no regulatory change bites. EPS compounds near 14% at a 28x multiple. 5-yr target {target} ({cagr} annualized).',
   ],
 

@@ -9,7 +9,7 @@ export const VLO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 365.52,
-  fairPriceRange: '$238 - $530',  // stockanalysis, Oct 23 2026; average $423.53, $413.47 by late November
+  fairPriceRange: '$415.32 avg',  // MarketBeat, Dec 15 2026
   shares0: 278.9,  // stockanalysis, Nov 2026
   rev25: 115940,  // FY2025; revGrowth[0] = FY26 (consensus $162.3B)
   fcfMargin25: 0.1,
@@ -23,13 +23,23 @@ export const VLO = defineStock({
   rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
-  analystConsensus: { rating: 'Hold', targetLow: 238, targetMedian: 435, targetHigh: 530, numAnalysts: 20 },  // stockanalysis, Oct 23 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 415.32, asOf: 'Dec 15, 2026' },  // MarketBeat, after the latest report. Several targets were cut and two ratings raised in the days after. Before it: $238-530, median $435
 
   // Q3 2026 (reported Oct 22, 2026)
-  // Net income $6.83B, about six times the year-ago quarter (headlines; full release
-  // not opened, so margin per barrel and guidance are not recorded here).
-  // TTM to Sep 30: revenue $146.5B, net income $12.9B, EPS $43.73, EBITDA $20.8B,
-  // OCF $16.0B, FCF $15.1B. These are peak-cycle margins: do not compound them.
+  // Net income $6.83B, EPS $23.89 vs $3.53; adjusted $23.90 vs $3.66.
+  // Refining operating income $8.78B (vs $1.61B) on a margin of $39.24 a barrel
+  // (vs $13.14) and throughput of 2.97 Mb/d (vs 3.09). Renewable diesel $353M (vs a
+  // $28M loss), ethanol $272M (vs $183M).
+  // Operating cash flow $6.9B, capex $0.4B, 52% of adjusted cash flow paid out,
+  // dividend $1.20. Cash $9.8B, borrowings $8.6B, finance leases $2.4B.
+  // TTM: revenue $146.5B, net income $12.9B, EPS $43.73, EBITDA $20.8B, FCF $15.1B.
+  // CALL (summary): Q4 throughput 2.88-2.98 Mb/d, refining cash cost ~$4.85/bbl; 2026
+  // capex ~$2B; no real demand loss (gasoline +4%, distillate +2%); cash is being
+  // held above the $4-5B target; Port Arthur unit repair (~$250M) due by year-end,
+  // mostly insured.
+  // Bear point: margin per barrel is three times last year's and is the whole story;
+  // volumes were down. These are peak-cycle margins: do not compound them.
+  // Sources: 8-K Ex. 99.01 (SEC), call highlights (MarketBeat), stockanalysis for TTM.
 
   epsCagr: [0, 7, 11],  // Mostly buybacks funded by boom cash
   exitPE: [8, 11, 13],  // 11 = mid-cycle refiner multiple
@@ -50,7 +60,7 @@ export const VLO = defineStock({
 
   desc: [
     'Refining margins collapse as disrupted supply returns and new plants start up abroad. Normalized EPS does not grow and the market pays 8x. 5yr target {target} ({cagr} annualized before the dividend).',
-    'Record margins fade over two years to a level above 2025, and cash from the boom retires a large share of the stock. Normalized EPS grows ~7% a year at an 11x multiple. 5yr target {target} ({cagr} annualized before the dividend).',
+    'Refining margin reached about $39 a barrel last quarter, three times the year before. Record margins fade over two years to a level above 2025, and cash from the boom retires a large share of the stock. Normalized EPS grows ~7% a year at an 11x multiple. 5yr target {target} ({cagr} annualized before the dividend).',
     'Refining capacity stays short for several years, export demand is strong and buybacks run at boom levels. Normalized EPS grows ~11% a year and earns 13x. 5yr target {target} ({cagr} annualized before the dividend).',
   ],
 

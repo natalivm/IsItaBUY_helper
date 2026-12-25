@@ -9,7 +9,7 @@ export const MPC = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 366.14,
-  fairPriceRange: '$236 - $560',  // stockanalysis, Oct 27 2026 (before Q3); average $458.72, $460.94 by mid-November
+  fairPriceRange: '$437.75 avg',  // 17 analysts, MarketBeat, Dec 22 2026
   shares0: 272.3,  // stockanalysis, Nov 2026
   rev25: 133170,  // FY2025; revGrowth[0] = FY26 (consensus $172.4B)
   fcfMargin25: 0.12,
@@ -23,7 +23,7 @@ export const MPC = defineStock({
   rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
-  analystConsensus: { rating: 'Buy', targetLow: 236, targetMedian: 470, targetHigh: 560, numAnalysts: 19 },  // stockanalysis, Oct 27 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 437.75, numAnalysts: 17, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $236-560, median $470 (Oct 27)
 
   // Q3 2026 (reported Nov 3, 2026)
   // Net income $7.45B (vs $1.37B), adjusted EPS $26.93 (vs $3.01), adjusted EBITDA

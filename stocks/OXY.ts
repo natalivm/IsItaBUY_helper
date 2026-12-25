@@ -9,7 +9,7 @@ export const OXY = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 52.54,
-  fairPriceRange: '$60 - $82',  // stockanalysis, Oct 21 2026 (before Q3); average $70.54
+  fairPriceRange: '$67.71 avg',  // MarketBeat, Nov 15 2026
   shares0: 1000,  // 999.6M (stockanalysis, Oct 2026); basic, Berkshire warrants not included
   rev25: 21590,  // FY2025; revGrowth[0] = FY26 (consensus $27.9B, Oct 2026)
   fcfMargin25: 0.17,
@@ -23,7 +23,7 @@ export const OXY = defineStock({
   rsRating: 80,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
-  analystConsensus: { rating: 'Buy', targetLow: 60, targetMedian: 70, targetHigh: 82, numAnalysts: 27 },  // stockanalysis, Oct 21 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 67.71, asOf: 'Nov 15, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Dec 10. Before it: Buy, $60-82, median $70
 
   // Q3 2026 (reported Nov 9 2026): net sales $6.57B, adjusted EPS $1.91, GAAP $1.61.
   // Nine months: adjusted EPS $5.37, GAAP $7.49 (asset-sale gains), so the FY26E

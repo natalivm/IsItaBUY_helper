@@ -11,7 +11,7 @@ export const PLTR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
   currentPrice: 208.16,
-  fairPriceRange: '$80 - $265',  // stockanalysis.com analyst target range, Oct 8 2026
+  fairPriceRange: '$216.00 avg',  // MarketBeat, Dec 25 2026
   shares0: 2409.5,     // Shares outstanding, TIKR Nov 6 2026 ($160.38 x 2,409.5 gives the $386,435M cap).
                        // Was 2300, which was simply stale -- NOT dilution. Diluted share count is FLAT:
                        // 2,573.50 -> 2,570.92 -> 2,568.69 -> 2,573.93 over the last four quarters, +0.02%,
@@ -166,10 +166,8 @@ export const PLTR = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  // The median is TIKR's street target of Nov 6; low/high are still the Oct 8 range. Note the direction:
-  // the street target went UP (215 -> 222.25) while the stock fell, the exact opposite of STRL, where every
-  // target was cut through a quarter that beat. Analysts are raising PLTR's numbers and selling the stock.
-  analystConsensus: { rating: 'Buy', targetLow: 80, targetMedian: 222.25, targetHigh: 265, numAnalysts: 32 },
+  // TIKR's street target rose from $215 to $222.25 (Nov 6) through the Q3 print while the stock fell.
+  analystConsensus: { rating: 'Buy', targetAvg: 216, asOf: 'Dec 25, 2026' },  // MarketBeat, after the latest report. Rating Moderate Buy as of Nov 30. Before it: $80-265 (Oct 8), median $222.25
 
   revGrowth: [
     [0.90, 0.30, 0.18, 0.14, 0.12], // Bear: FY26 locked at the Q3 guide; enterprise AI hype cools, growth falls fast

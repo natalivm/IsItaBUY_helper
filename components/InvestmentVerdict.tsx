@@ -319,35 +319,44 @@ const InvestmentVerdict: React.FC<Props> = ({
                 const diff = Math.abs((ourScale[ourLabel] || 3) - analystScale[ac.rating]);
                 const agreement = diff === 0 ? 'Aligned' : diff === 1 ? 'Close' : 'Divergent';
                 const agreementColor = diff === 0 ? 'text-green-600' : diff === 1 ? 'text-yellow-400' : 'text-red-400';
-                const spotMedianUpside = ((ac.targetMedian - tickerDef.currentPrice) / tickerDef.currentPrice * 100).toFixed(1);
+                const mid = ac.targetAvg ?? ac.targetMedian;
+                const midLabel = ac.targetAvg != null ? 'Average' : 'Median';
+                const midUpside = mid == null ? null : ((mid - tickerDef.currentPrice) / tickerDef.currentPrice * 100).toFixed(1);
                 return (
                   <div className="pt-4 border-t border-slate-800/80">
                     <div className="text-xs font-bold text-slate-500 uppercase tracking-[0.16em] mb-4 flex items-center gap-2">
                       <span className="w-5 h-[2px] bg-slate-600" />
                       Wall Street Consensus
+                      {ac.asOf && <span className="normal-case tracking-normal font-medium">as of {ac.asOf}</span>}
                     </div>
                     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                       <div className={cn('px-4 py-2 rounded-lg border text-sm font-black', analystBg[ac.rating])}>
                         <span className={analystColor[ac.rating]}>{ac.rating}</span>
-                        <span className="text-slate-500 font-medium ml-2">({ac.numAnalysts} analysts)</span>
+                        {ac.numAnalysts != null && <span className="text-slate-500 font-medium ml-2">({ac.numAnalysts} {ac.numAnalysts === 1 ? 'analyst' : 'analysts'})</span>}
                       </div>
                       <div className="w-px h-8 bg-slate-800 hidden sm:block" />
                       <div className="flex gap-5 text-sm">
-                        <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Low</span>
-                          <span className="text-slate-400 font-semibold">{usd(ac.targetLow)}</span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Median</span>
-                          <span className="text-white font-black">{usd(ac.targetMedian)}</span>
-                          <span className="text-[10px] text-slate-500" title="Median analyst price target vs current spot — not our model vs the Street.">
-                            {Number(spotMedianUpside) >= 0 ? '+' : ''}{spotMedianUpside}% vs spot
-                          </span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">High</span>
-                          <span className="text-slate-400 font-semibold">{usd(ac.targetHigh)}</span>
-                        </div>
+                        {ac.targetLow != null && (
+                          <div className="flex flex-col">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Low</span>
+                            <span className="text-slate-400 font-semibold">{usd(ac.targetLow)}</span>
+                          </div>
+                        )}
+                        {mid != null && (
+                          <div className="flex flex-col">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{midLabel} target</span>
+                            <span className="text-white font-black">{usd(mid)}</span>
+                            <span className="text-[10px] text-slate-500" title={`${midLabel} analyst price target vs current spot — not our model vs the Street.`}>
+                              {Number(midUpside) >= 0 ? '+' : ''}{midUpside}% vs spot
+                            </span>
+                          </div>
+                        )}
+                        {ac.targetHigh != null && (
+                          <div className="flex flex-col">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">High</span>
+                            <span className="text-slate-400 font-semibold">{usd(ac.targetHigh)}</span>
+                          </div>
+                        )}
                       </div>
                       <div className="w-px h-8 bg-slate-800 hidden sm:block" />
                       <div

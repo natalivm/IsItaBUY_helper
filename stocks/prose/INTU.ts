@@ -12,7 +12,7 @@ export const prose = {
     'AI-native tax and accounting tools from ChatGPT-era competitors could erode TurboTax and QuickBooks pricing power',
     'TurboTax growth has slowed to low single digits, the clearest sign of AI and free-filing pressure on the consumer franchise',
     'Heavy SBC burden means non-GAAP earnings significantly flatter the true owner economics of the business',
-    'IRS Direct File expansion and free alternatives directly threaten the consumer tax segment that anchors the brand',
+    'Free and AI-first filing alternatives threaten the consumer tax segment that anchors the brand',
     'Credit Karma growth guidance was cut sharply, with management citing higher rates and shoppers moving to AI tools',
   ],
 };

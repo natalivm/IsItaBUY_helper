@@ -9,7 +9,7 @@ export const SMWB = defineStock({
   sector: 'Web Analytics',
   themeColor: '#3b82f6',
   currentPrice: 8.73,
-  fairPriceRange: '$9 - $12',  // stockanalysis.com analyst target range (Sep 25 2026)
+  fairPriceRange: '$10.00 avg',  // MarketBeat, Dec 5 2026
   shares0: 89.63,      // Sep 30 2026 shares outstanding (6-K)
   rev25: 282.6,        // FY2025A $282.6M (was 286.5); revGrowth[0] = FY26 (guide raised to $318-320M, +13%), FY27E $351M (+11%)
   fcfMargin25: 0.05,   // TTM FCF $14.9M / $295.6M (normalized FCF higher)
@@ -36,7 +36,7 @@ export const SMWB = defineStock({
   // Offer has handed over to Michael Akkerman; shekel costs. No customer above 10%.
   // Model: FY26 growth locked to the guide in all three cases. FY27+ HELD: the
   // exit rate (~16%) is above the base +11%, but no post-print FY27 consensus was
-  // checked. Street targets below pre-date the print.
+  // found. Street target below is the MarketBeat average of Dec 5.
   // Sources: Similarweb 6-K (Q3 2026); Motley Fool transcript (via Webull).
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -51,7 +51,7 @@ export const SMWB = defineStock({
   aiImpact: 'DISRUPTION_RISK',
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 9, targetMedian: 11, targetHigh: 12, numAnalysts: 8 },  // stockanalysis.com (Sep 25 2026) — pre-Q3 print
+  analystConsensus: { rating: 'Buy', targetAvg: 10, asOf: 'Dec 5, 2026' },  // MarketBeat, after the latest report. Moderate Buy. Before it: $9-12, median $11 (Sep 25)
   revGrowth: [
     [0.125, 0.05, 0.05, 0.04, 0.04],  // FY26 locked by 9M actuals + Q4 guide
     [0.13, 0.11, 0.10, 0.09, 0.08],

@@ -22,7 +22,7 @@ export const RIOT = defineStock({
   rsRating: 66,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // a $38B lease book, but data centers were only $18M of $181M Q3 revenue
-  analystConsensus: { rating: 'Strong Buy', targetLow: 22, targetMedian: 30, targetHigh: 42, numAnalysts: 22 },  // stockanalysis.com, Oct 2026
+  analystConsensus: { rating: 'Strong Buy', targetLow: 22, targetMedian: 30, targetHigh: 42, numAnalysts: 22 },  // stockanalysis.com, Oct 2026, before Q3 and the Corsicana lease; newer average not found
 
   // Q3 2026 (release Nov 4, 2026): revenue $181.4M (mining $116.0M, engineering $47.0M, data
   // center $18.4M), net income $4.0M, adj. EBITDA $191.3M. New Corsicana lease: 910 MW

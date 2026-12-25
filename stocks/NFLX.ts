@@ -10,7 +10,7 @@ export const NFLX = defineStock({
   sector: 'Entertainment',
   themeColor: '#ff007f',
   currentPrice: 65.59,
-  fairPriceRange: '$57 - $135',  // stockanalysis.com analyst target range, Oct 8 2026
+  fairPriceRange: '$57 - $126',  // stockanalysis.com analyst target range, Dec 11 2026
   shares0: 4195,       // Q3 2026 diluted average (-3% YoY)
   rev25: 45180,
   fcfMargin25: 0.209,
@@ -39,7 +39,10 @@ export const NFLX = defineStock({
   // main reason to expect faster, is now behind its own target.
   // Model: baseEps 3.05→3.03 (reported EPS + Q4 guide, less the WBD fee); shares,
   // cash, debt refreshed; FY26 growth +13% in every case. epsCagr / exitPE HELD.
-  // Street targets below pre-date the print.
+  // Street after the print (Dec 11): Buy (52), PT $57-126, median $81.50 (from $90).
+  // FY26E revenue $51.1B, EPS $3.56; FY27E $56.5B and $3.76 (from $57.0B and $3.81).
+  // Piper Sandler cut to Hold on Dec 11. baseEps is unchanged: $3.56 less the WBD fee is
+  // $3.02, in line with the stored $3.03.
   // CALL (transcript): the 2027 guide comes in January; goals are unchanged (double-digit revenue
   // growth, wider margins, more FCF). Ads are still growing over 80% this year; the shortfall is
   // put on delayed rollouts and partner integration. Churn improved y/y, better than forecast.
@@ -64,10 +67,10 @@ export const NFLX = defineStock({
 
   // 2026 guide $51.1B (+13%), op margin 31.5%. Ads ~$2.7B (cut from ~$3B).
 
-  analystConsensus: { rating: 'Buy', targetLow: 57, targetMedian: 90, targetHigh: 135, numAnalysts: 51 },  // stockanalysis.com, Oct 8 2026 — pre-Q3 print
+  analystConsensus: { rating: 'Buy', targetLow: 57, targetMedian: 81.5, targetHigh: 126, numAnalysts: 52 },  // stockanalysis.com, Dec 11 2026
   revGrowth: [
     [0.13, 0.05, 0.05, 0.05, 0.04], // Bear: FY26 ~locked at guide; growth halves after, ads cyclical hit
-    [0.131, 0.11, 0.10, 0.09, 0.08], // Base: FY26 ≈ $51.1B guide, FY27 ≈ $57.0B, natural deceleration
+    [0.131, 0.11, 0.10, 0.09, 0.08], // Base: FY26 ≈ $51.1B guide, FY27 ≈ $56.7B (consensus $56.5B), natural deceleration
     [0.132, 0.15, 0.14, 0.13, 0.12], // Bull: ads momentum + pricing + live
   ],
 
@@ -98,7 +101,7 @@ export const NFLX = defineStock({
   // Terminal growth aligned with DCF analysis: conservative 2%, base 3%, bull 3.5%
   termGrowth: [0.02, 0.03, 0.035],
 
-  baseEps: 3.03,        // FY26E UNDERLYING EPS: $2.90 reported for 9M + ~$0.67 Q4 guide = $3.57, less ~$0.54/sh for the one-time $2.8B WBD termination fee (after tax, ~4.2B shares). FY27E $3.81 (Oct consensus) ≈ +26% on this base. Prior: $3.05.
+  baseEps: 3.03,        // FY26E UNDERLYING EPS: $2.90 reported for 9M + ~$0.67 Q4 guide = $3.57, less ~$0.54/sh for the one-time $2.8B WBD termination fee (after tax, ~4.2B shares). Checked against the Dec 11 consensus: $3.56 less the fee = $3.02. FY27E $3.76 ≈ +24% on this base. Prior: $3.05.
   epsCagr: [8, 15, 18],
   exitPE: [18, 23, 28],
   prob: [25, 45, 30],

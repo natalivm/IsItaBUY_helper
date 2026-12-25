@@ -6,10 +6,10 @@ export const META = defineStock({
   sector: 'Social Media / Digital Advertising / AI',
   themeColor: '#1877F2',
   currentPrice: 736.89,
-  fairPriceRange: '$580 - $1,050',  // stockanalysis.com analyst target range (Oct 8 2026 — PRE-Q3, needs a refresh)
+  fairPriceRange: '$685 - $1,050',  // stockanalysis.com analyst target range (Dec 11 2026)
   shares0: 2556.24,     // TIKR, Nov 6 2026 ($610.15 x 2,556.24 gives the $1,559,691M cap)
-  rev25: 256200,         // FY2026E $256.2B (+26%): Q1 $56.3B + Q2 $60.8B + Q3A $64.6B + Q4 guide $73-76B (mid $74.5B); FY27E $306.5B (+21%)
-  fcfMargin25: 0.02,     // FY2026E: capex raised to $135-145B; FCF now tracking ~zero (Q2 +$0.8B, Q3 -$2.1B)
+  rev25: 256910,         // FY2026E consensus $256.9B (+28%, Dec 11 2026): Q1 $56.3B + Q2 $60.8B + Q3A $64.6B + Q4 guide $73-76B; FY27E $313.3B (+22%)
+  fcfMargin25: 0.02,     // FY2026E: capex raised to $135-145B; FCF near zero (Q2 +$0.8B, Q3 -$2.1B); Dec 11 consensus has the full year at -$9.6B
   taxRate: 0.14,         // Normalized FY2026 rate: 13-16% guided (Q1 was -23% including $8B one-time benefit)
   cash: 82400,           // Q3 2026 per the call: cash and marketable securities. No longer stale.
   debt: 114793,          // Q3: $83.7B of stated debt plus ~$31.1B of leases, derived from TIKR's LTM net debt
@@ -17,7 +17,7 @@ export const META = defineStock({
   beta: 1.18,            // TIKR 5-yr beta, Nov 6 2026 (was 1.23)
   costDebt: 0.045,
   modelType: 'EPS_PE',
-  baseEps: 29.80,        // FY2026E GAAP EPS consensus post-Q3 (Oct 23 2026): Zacks $29.94, Yahoo $29.38, MarketBeat $30.01. FY27E $33.83 (was $34.55). Absorbs Q3's $9.89B legal charge. Prior: $30.40 (pre-Q3).
+  baseEps: 29.36,        // FY2026E EPS consensus (58 analysts, range $26.50-30.58, stockanalysis Dec 11 2026). FY27E $35.56 (+21%, was $33.83 in October). Absorbs Q3's $9.89B legal charge. Prior: $29.80 (Oct 23).
   rsRating: 81,          // IBD RS per user, 10/24/2026 (was 97 on 10/11) — the Q3 reaction and the -16% Oct 13->23 drawdown cost it 16 points
   rsTrend: 'falling',    // 97 -> 81 in under two weeks
   aiImpact: 'TAILWIND',
@@ -47,7 +47,9 @@ export const META = defineStock({
   // $175-179B (was $165-169B). Q3 capex $34.9B, FCF -$2.1B. Reality Labs
   // loss guided $18-19B in 2026, ~$15B in 2027. Announced a 2-for-1
   // equivalent Class C stock dividend (see warning above).
-  // Street FY26E EPS cut to ~$29.8 (Zacks -7% over 60d), FY27E to $33.83.
+  // Street FY26E EPS was cut to ~$29.8 right after the print. As of Dec 11: FY26E
+  // revenue $256.9B / EPS $29.36, FY27E $313.3B / $35.56 (up from $33.83). Strong Buy
+  // (63), PT $685-1,050, median $850. baseEps 29.80 -> 29.36; growth paths held.
   // MARKET REACTION: popped ~4% after hours on the beat, then reversed hard
   // — closed -6.98% Oct 22 ($697.52 -> $648.85), -8.9% on the week and
   // -15.7% from Oct 13 ($762.50). The AI-spend/FCF story outweighed the beat.
@@ -81,15 +83,13 @@ export const META = defineStock({
 
 
 
-  // Median is TIKR's street target of Nov 6; low/high/count still Oct 8. Note the direction: the target went
-  // UP, $800 -> $850.10, while the stock fell from ~$762 to $610. Analysts are raising numbers into a falling
-  // tape here, the same shape as PLTR and the opposite of STRL, where every target was cut through a beat.
-  analystConsensus: { rating: 'Strong Buy', targetLow: 580, targetMedian: 850.1, targetHigh: 1050, numAnalysts: 63 },
+  // stockanalysis.com, Dec 11 2026. The median rose from $800 (Oct 8) and the low from $580.
+  analystConsensus: { rating: 'Strong Buy', targetLow: 685, targetMedian: 850, targetHigh: 1050, numAnalysts: 63 },
 
   // rev25 = FY2026 estimate; year-1 = FY2027 growth rate
   revGrowth: [
     [0.13, 0.09, 0.07, 0.06, 0.05], // Bear: ad growth cools, AI capex doesn't ROI
-    [0.19, 0.15, 0.12, 0.10, 0.09], // Base: FY27 ≈ $302B (slight haircut vs $306.5B), AI ad flywheel + WhatsApp
+    [0.19, 0.15, 0.12, 0.10, 0.09], // Base: FY27 ≈ $306B (slight haircut vs $313.3B consensus), AI ad flywheel + WhatsApp
     [0.23, 0.19, 0.16, 0.13, 0.11], // Bull: Muse Spark + agentic commerce scale
   ],
 
@@ -104,9 +104,9 @@ export const META = defineStock({
 
   desc: [
     '$130B+/yr CapEx generates insufficient incremental ROI and business AIs plateau without a monetization model. Revenue decelerates to mid-single digits by FY30 as the ad market matures, and FCF stays depressed. ' +
-      'EPS compounds ~6% from the FY26E $30.40 base; multiple compresses to ~14x as the market re-rates Meta to a capex-heavy ad utility. 5yr target {target} ({cagr} annualized).',
-    'The ad flywheel keeps compounding (Q2 revenue +28%), but AI capex keeps FCF well below the historical 30%+ for years. WhatsApp paid messaging and business AIs become a meaningful third revenue line; capex moderates only gradually. ' +
-      'EPS compounds ~13% from $30.40 as FY26 legal/severance charges roll off; share count shrinks ~2%/yr; ~18x exit. 5yr target {target} ({cagr} annualized).',
+      'EPS compounds ~6% from the FY26E $29.36 base; multiple compresses to ~14x as the market re-rates Meta to a capex-heavy ad utility. 5yr target {target} ({cagr} annualized).',
+    'The ad flywheel keeps compounding (Q3 revenue +26%), but AI capex keeps FCF well below the historical 30%+ for years. WhatsApp paid messaging and business AIs become a meaningful third revenue line; capex moderates only gradually. ' +
+      'EPS compounds ~13% from $29.36 as FY26 legal/severance charges roll off; share count shrinks ~2%/yr; ~18x exit. 5yr target {target} ({cagr} annualized).',
     'Muse Spark and personal/business agents create new monetizable categories for billions of people; agentic commerce expands the ad TAM and AI glasses scale toward a second platform. ' +
       'CapEx ROI materializes and FCF leverage kicks in. EPS compounds ~17%; ~21x exit. 5yr target {target} ({cagr} annualized).',
   ],
@@ -125,7 +125,7 @@ export const META = defineStock({
   ebitdaProxy: [0.42, 0.48, 0.54],
   bullMaOptVal: false,
 
-  epsCagr: [6, 13, 17],   // From the FY26E $30.40 base (depressed by one-time charges + D&A ramp)
+  epsCagr: [6, 13, 17],   // From the FY26E $29.36 base (depressed by one-time charges + D&A ramp)
   exitPE: [14, 18, 21],   // Was [13,16,19]; Meta's 10-yr median P/E is low-20s — 18x base still bakes in capex anxiety
   prob: [35, 45, 20],
 

@@ -10,12 +10,12 @@ export const LITE = defineStock({
   dataReviewedOn: '2026-12-25',
   currentPrice: 632.33,
   fairPriceRange: '$638 - $1,400',  // stockanalysis.com, Dec 2026: median $1,066, 26 analysts
-  shares0: 90.68,         // stockanalysis, Dec 2026 (+11% YoY); excludes further convertible dilution (count not found)
+  shares0: 90.68,         // stockanalysis, Dec 2026 (+11% YoY); non-GAAP diluted count is 101.0M (Q1 FY27)
   rev25: 3010,            // FY2026 (ended Jun 27 2026); revGrowth[0] = FY2027
   fcfMargin25: 0.10,      // FY26 FCF $300M
   taxRate: 0.165,         // est.
-  cash: 1980,             // stockanalysis, Dec 2026
-  debt: 1430,
+  cash: 1980,             // cash and short-term investments, Sep 26 2026 (release)
+  debt: 1400,             // $1,360M current plus $39M long-term (release)
   beta: 1.76,
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net loss $6.58B against $874M of operating income)
@@ -24,17 +24,28 @@ export const LITE = defineStock({
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // AI optics is what is more than doubling revenue
 
-  // PENDING TAKEOVER: Marvell agreed on Nov 2 2026 to buy Lumentum in an
-  // all-stock deal at a fixed 4.500 MRVL shares per LITE share. At MRVL $160.61
-  // that is ~$722.7, so LITE trades ~12.5% below it; headlines cite a China
-  // review as the open question. Terms come from headlines of the 8-K, S-4 and
-  // 424B3 coverage; the filings themselves were not read, closing date not found.
+  // PENDING TAKEOVER: Marvell agreed on Nov 2 2026 to buy Lumentum in an all-stock
+  // deal at a fixed 4.500 MRVL shares per LITE share, with no collar. At MRVL $160.61
+  // that is ~$722.7, so LITE trades ~12.5% below it. It was ~$1,132 on MRVL's Oct 28
+  // close, so the payout has already shrunk by about a third. Both shareholder votes
+  // are on Feb 9 2027; the deal still needs regulators (headlines cite China) and the
+  // outside date is Nov 1 2027, extendable to Aug 2028. LITE holders would own ~33%.
+  // Expected closing date and break fees not found in the part of the proxy read.
   // The rating is pinned to HOLD: a holder owns Marvell stock at a discount plus
   // deal risk, not Lumentum's own five years. The scenarios are STANDALONE value,
   // which is what matters if the deal breaks.
   //
-  // Q1 FY27 (reported Nov 2026): revenue $1.26B, +136.5% YoY (8-K headline).
-  // EPS, margins and guidance not found (release not read).
+  // Q1 FY27 (quarter to Sep 26, 2026)
+  // Revenue $1.263B (+136.5% YoY, +25.5% QoQ): components $754M, systems $508M (more
+  // than tripled). Non-GAAP EPS $4.57 vs $1.10, gross margin 53.2% (39.4%), operating
+  // margin 42.3% (18.7%). GAAP EPS $3.54.
+  // GUIDE Q2: revenue $1.575-1.625B, operating margin 45-46%, EPS $5.90-6.20. The
+  // $25.04 consensus then needs ~$7.2 a quarter in the second half; model unchanged.
+  // Management cites a second large co-packaged optics win, with purchase commitments
+  // above $5B. The FY26 GAAP loss was a $7.76B loss on debt extinguishment in Q4.
+  // Bear point: earnings sit on peak-tight laser supply, and the share count has gone
+  // from 70M to 92M basic in a year.
+  // Sources: company press release, merger proxy (SEC DEFM14A). Call not read.
   ratingOverride: 'HOLD',
 
   analystConsensus: { rating: 'Buy', targetLow: 638, targetMedian: 1066, targetHigh: 1400, numAnalysts: 26 },  // stockanalysis.com, Dec 2026
@@ -61,7 +72,7 @@ export const LITE = defineStock({
 
   desc: [
     'The Marvell deal breaks and the AI optics cycle rolls over: laser supply catches up, pricing normalizes and earnings go nowhere from this year\'s level. The multiple falls to a cyclical one. 5-yr standalone target {target} ({return} from current), {cagr} annualized.',
-    'On its own, Lumentum posts another strong year on lasers, optical switches and co-packaged optics, then growth fades quickly as supply catches up. Earnings compound in the low teens and the multiple eases. 5-yr standalone target {target} ({return} from current), {cagr} annualized.',
+    'Sales more than doubled last quarter and the next one is guided to about $1.6B. On its own, Lumentum posts another strong year on lasers, optical switches and co-packaged optics, then growth fades quickly as supply catches up. Earnings compound in the low teens and the multiple eases. 5-yr standalone target {target} ({return} from current), {cagr} annualized.',
     'Optical switching and co-packaged optics become large new businesses, laser supply stays tight and margins hold. The market keeps paying a premium for scarce optics capacity. 5-yr standalone target {target} ({return} from current), {cagr} annualized.',
   ],
 
@@ -73,13 +84,13 @@ export const LITE = defineStock({
     fy: 'FY26',
     overstatementPct: 100,
     overstatementSource: 'estimated',
-    note: 'GAAP loss, so 100% is a placeholder. Operating income was positive, so the loss sits below the operating line (cause not verified). SBC is modest at ~6% of FY26 sales.',
+    note: 'GAAP loss, so 100% is a placeholder. Operating income was positive, and the loss comes from a $7.76B charge on retiring debt in Q4. SBC is modest at ~6% of FY26 sales.',
   },
 
   debtSafety: {
-    netDebt: -550,          // stockanalysis, Dec 2026: $1.98B cash less $1.43B debt
+    netDebt: -580,          // $1.98B cash less $1.40B debt, Sep 26 2026
     ebitda: 1150,           // TTM
     fy: 'TTM Q1 FY27',
-    note: 'Net cash of ~$0.55B with interest covered many times over. Step 1 GREEN.',
+    note: 'Net cash of ~$0.58B with interest covered many times over. Step 1 GREEN.',
   },
 });

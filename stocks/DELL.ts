@@ -7,7 +7,7 @@ export const DELL = defineStock({
   themeColor: '#007DB8',
 
   currentPrice: 369.71,
-  fairPriceRange: '$480 - $735',  // stockanalysis.com analyst target range, Oct 9 2026
+  fairPriceRange: '$524.75 avg',  // 27 analysts, MarketBeat, Dec 22 2026
   shares0: 634,        // Q4 FY27 guided diluted shares (Q3 actual 643M, -5% y/y)
   rev25: 113500,
   fcfMargin25: 0.10,
@@ -60,7 +60,7 @@ export const DELL = defineStock({
   // mean target, ~23× FY27E / ~20× FY28E EPS. Net: earnings power reset far
   // higher; the debate is now peak-cycle risk and cash conversion, not demand.
   // ─────────────────────────────────────────────────────────────────────────
-  analystConsensus: { rating: 'Buy', targetLow: 480, targetMedian: 600, targetHigh: 735, numAnalysts: 29 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 524.75, numAnalysts: 27, asOf: 'Dec 22, 2026' },  // MarketBeat, 19 Buy / 8 Hold. Before the latest report: $480-735, median $600
 
 
 

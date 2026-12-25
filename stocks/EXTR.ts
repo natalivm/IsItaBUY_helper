@@ -9,7 +9,7 @@ export const EXTR = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 32.99,
-  fairPriceRange: '$28 - $38',  // stockanalysis.com, Sep 21 2026 (before Q1): median $34, average $33.50
+  fairPriceRange: '$33.86 avg',  // MarketBeat consensus, Nov 9 2026 (headline figure), after the latest report
   shares0: 134.7,  // Q1 FY27 diluted; 130.5M outstanding
   rev25: 1280,  // FY2026 (Jun 2026); revGrowth[0] = FY2027
   fcfMargin25: 0.075,  // FY26 FCF $95M
@@ -30,7 +30,7 @@ export const EXTR = defineStock({
   // $345.8-350.8M, EPS $0.32-0.34. FY27: revenue $1,402-1,412M, EPS $1.35-1.39,
   // GAAP EPS $0.77-0.83.
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 28, targetMedian: 34, targetHigh: 38, numAnalysts: 8 },  // stockanalysis.com, Sep 21 2026, before the Q1 report
+  analystConsensus: { rating: 'Strong Buy', targetLow: 28, targetMedian: 34, targetHigh: 38, numAnalysts: 8 },  // stockanalysis.com, Sep 21 2026, before the latest report. After it: average $33.86 (MarketBeat, Nov 9); rating not seen
   epsCagr: [1, 10, 15],  // Base: ~+12% in FY28, then high single digits as recurring revenue grows
   exitPE: [12, 18, 22],  // mature networking vendor with a growing subscription base
   prob: [25, 50, 25],

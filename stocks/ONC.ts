@@ -9,7 +9,7 @@ export const ONC = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 452.53,
-  fairPriceRange: '$370 - $528',  // 27 analysts, avg $436.46 (stockanalysis, Oct 17 2026, before the Q3 raise)
+  fairPriceRange: '$452.35 avg',  // MarketBeat consensus, Dec 18 2026
   shares0: 121,  // ADS (1 ADS = 13 shares): 117.3M diluted in Q3, plus ~3% allowance for stock compensation
   rev25: 5340,  // FY2025A; revGrowth[0] = FY26 (guide $6.9-7.0B), [1] = FY27 (consensus $7.78B before the raise)
   fcfMargin25: 0.17,  // est.; TTM FCF $1.33B on $6.13B revenue is ~22%
@@ -32,7 +32,7 @@ export const ONC = defineStock({
   // met its Phase 2 endpoint. Consensus EPS (Oct) equals ~$8.06 FY26 and ~$11.31
   // FY27 per ADS after converting from ordinary shares.
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 370, targetMedian: 439.41, targetHigh: 528, numAnalysts: 27 },  // stockanalysis.com (Oct 17 2026)
+  analystConsensus: { rating: 'Strong Buy', targetLow: 370, targetMedian: 439.41, targetHigh: 528, numAnalysts: 27, asOf: 'Oct 17, 2026' },  // before the latest report. After it: average $452.35 (MarketBeat, Dec 18), rating not found
   prob: [25, 50, 25],
   revGrowth: [
     [0.29, 0.11, 0.07, 0.04, 0.02],  // Bear: pirtobrutinib and fixed-duration rivals cap BRUKINSA

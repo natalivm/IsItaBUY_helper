@@ -9,7 +9,7 @@ export const PFE = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 26.71,
-  fairPriceRange: '$25 - $36',  // stockanalysis, 28 analysts, Oct 2026: predates the Dec 15 2027 guide, so likely stale-high
+  fairPriceRange: '$30.32 avg',  // MarketBeat, Dec 4 2026
   shares0: 5700,          // 5.70B (stockanalysis, Dec 2026)
   rev25: 62580,           // FY2025A; revGrowth[0] = FY26 (consensus ~$62.2B)
   fcfMargin25: 0.145,     // FY2025 FCF $9.08B
@@ -26,16 +26,27 @@ export const PFE = defineStock({
 
   // Q3 2026 (reported Nov 3, 2026) and 2027 guide (Dec 15, 2026)
   // ─────────────────────────────────────────────────────────────────────────
-  // Q3 revenue $16.6B, newer medicines +32%, guidance raised (headlines).
+  // Q3 revenue $16.58B (flat), +7% without the COVID products; launched and acquired
+  // medicines +32%. Adjusted EPS $0.87 (flat), GAAP $0.56 (vs $0.62). Eliquis +25%,
+  // Padcev +55%, Vyndaqel +12%, Nurtec +33%; Paxlovid -63%, Comirnaty -29%, Prevnar
+  // -10%. R&D +18%. Guide raised: revenue $62-64B (was $60.5-62.5B), adjusted EPS
+  // $2.95-3.05 (was $2.80-3.00).
+  // CALL: $7.2B of net savings nearly done by end of 2026, another $2.5B over 2027-29;
+  // patent losses squeeze margins through 2029; leverage 2.6x, staying there or a bit
+  // higher; first obesity approval targeted for 2028; high-single-digit revenue
+  // growth is an aspiration for 2028-33; buybacks only after the patent cliff.
+  // Bear point: the largest Q3 gain came from Eliquis, which starts losing
+  // exclusivity abroad at the end of 2026, while COVID sales keep shrinking.
   // Dec 15 release: 2026 reaffirmed, revenue $62-64B, adjusted EPS
   // $2.95-3.05. 2027 GUIDE: revenue $58-61B, adjusted EPS $2.70-2.90, ~$5B of
   // patent losses, ~5.79B weighted shares, no buybacks. A further ~$7.5B
   // patent hit in 2028 (TIKR headline); CEO sees growth "toward the end of
   // the decade".
+  // Sources: Q3 press release (BioSpace), call transcript (The Singju Post).
   // TTM Sep 2026: revenue $63.62B, EBITDA $24.94B, OCF $14.17B, FCF $11.79B.
   // ─────────────────────────────────────────────────────────────────────────
 
-  analystConsensus: { rating: 'Hold', targetLow: 25, targetMedian: 28.5, targetHigh: 36, numAnalysts: 28 },  // stockanalysis.com (Oct 25 2026), before the 2027 guide
+  analystConsensus: { rating: 'Hold', targetAvg: 30.32, asOf: 'Dec 4, 2026' },  // MarketBeat, after the latest report. But before the Dec 15 2027 guide, after which several targets were cut. Before Q3: $25-36, median $28.50
 
   epsCagr: [-7, -2, 4],   // Base (est.): EPS falls through the 2027-28 patent losses, then partly recovers by 2031
   exitPE: [8, 10.5, 13],  // ~9x today; a flat-to-low-growth pharma past its cliff earns ~10-11x
@@ -56,7 +67,7 @@ export const PFE = defineStock({
   desc: [
     'Patent losses in 2027 and 2028 land in full while newer medicines and the acquired oncology and obesity programs fall short of replacing them. Cost cuts slow the decline but do not stop it. ' +
       'Adjusted EPS shrinks about 7% a year and the market pays 8x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized before the dividend.',
-    'Revenue follows the 2027 guide lower, takes the larger 2028 patent hit, then steadies as newer medicines fill the gap toward the end of the decade. Cost savings absorb part of the lost margin. ' +
+    'Newer medicines grew 32% last quarter, yet total sales were flat as COVID products shrank. Revenue follows the 2027 guide lower, takes the larger 2028 patent hit, then steadies as newer medicines fill the gap toward the end of the decade. Cost savings absorb part of the lost margin. ' +
       'Adjusted EPS ends slightly below today and holds a 10.5x multiple. 5-yr target: {target} ({return} from current), roughly {cagr} annualized; most of the return is the dividend.',
     'Newer medicines keep growing fast enough to cover the patent losses by 2029, and late-stage obesity and oncology readouts give investors a second leg to believe in. ' +
       'Adjusted EPS compounds at about 4% and the multiple recovers to 13x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized before the dividend.',

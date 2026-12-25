@@ -47,11 +47,14 @@ export const NVO = defineStock({
   // MODEL: baseEps 3.32 → 3.46; epsCagr cut 1pt each so FY31 EPS is unchanged:
   // a better 2026 raises the base the 2027 price cut lands on, not the end point.
   // FY26 revGrowth to the new guide. exitPE / prob held.
-  // Sources: company 6-K (Nov 4); stockanalysis.com (Nov 2026; Glemway news).
-  // CALL (Fierce Pharma report only, not the transcript): no 2027 guide. The CEO listed the pill, the
-  // Medicare bridge and 2027 launches as positives; against them, patent losses, China and a
-  // likely one-off gross-to-net effect in 2026. GLP-1 volume rose ~20% q/q, "largely" from the
-  // bridge program. The CFO leaves at year-end.
+  // Sources: company 6-K (Nov 4); stockanalysis.com (Nov 2026; Glemway news); Motley Fool transcript.
+  // CALL (full transcript): no 2027 guide, but the CEO kept the 2030 ambition of mid-single-
+  // digit yearly sales growth. For 2027 he listed the pill, the Medicare bridge and launches
+  // as positives; against them, patent losses abroad, China and less favorable gross-to-net.
+  // US head: Ozempic prices erode 10-15% a year, Wegovy fell 30-35% in Q3. The pill goes
+  // from 7 markets to 20+ by mid-2027. The CFO leaves at year-end (Fierce Pharma).
+  // Bear point: without the bridge program the US obesity market was roughly flat from May
+  // to October.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — figures DKK

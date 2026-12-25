@@ -9,7 +9,7 @@ export const RBRK = defineStock({
   currentPrice: 142.82,
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$110 - $139',  // stockanalysis.com analyst target range (Oct 7 2026)
+  fairPriceRange: '$110 - $150',  // stockanalysis.com analyst target range (Dec 17 2026)
   shares0: 207.8,      // Q3 FY27 basic weighted average (non-GAAP diluted is 232.2M)
   rev25: 1320,         // FY26A (Jan 2026) $1.32B — base year; revGrowth[0] = FY27 (guide $1,732-1,734M, +31%)
   fcfMargin25: 0.155,
@@ -38,8 +38,10 @@ export const RBRK = defineStock({
   // material rights fade (~$4M); management denied pull-forward. FY28: reported revenue should grow a few
   // points slower than ARR, with only some added leverage. Rubrik Agent Cloud adds very little ARR yet.
   // Bear point: ~62% of FY27 net new ARR falls in the second half, so FY28 starts against a harder base.
-  // Targets below are still the October set, from before the print.
-  // Sources: RBRK 8-K press release (sec.gov, Nov 30 2026); Bullfincher transcript.
+  // Street after the print (Dec 17): Strong Buy (29), PT $110-150, median $123 (from $120),
+  // still below the stock. FY27E revenue $1.73B / EPS $0.71, FY28E $2.10B (+21%) / $0.87,
+  // which matches the base case.
+  // Sources: RBRK 8-K press release (sec.gov, Nov 30 2026); Bullfincher transcript; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 FY27 UPDATE (Aug 27, 2026) — first data review
@@ -58,10 +60,10 @@ export const RBRK = defineStock({
   // Revenue growth: starts elevated (ARR +34% momentum) then decelerates
   // Bear CAGR ~12%, Base ~18%, Bull ~24%
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 110, targetMedian: 120, targetHigh: 139, numAnalysts: 28 },  // stockanalysis.com (Oct 7 2026)
+  analystConsensus: { rating: 'Strong Buy', targetLow: 110, targetMedian: 123, targetHigh: 150, numAnalysts: 29 },  // stockanalysis.com (Dec 17 2026)
   revGrowth: [
     [0.31, 0.14, 0.12, 0.10, 0.08],      // Bear: FY27 locked by guide; NRR normalizes, net new ARR disappoints
-    [0.313, 0.21, 0.18, 0.15, 0.12],     // Base: FY27 = $1.733B guide, then ~20% and teens
+    [0.313, 0.21, 0.18, 0.15, 0.12],     // Base: FY27 = $1.733B guide, FY28 in line with the $2.10B consensus, then teens
     [0.315, 0.26, 0.24, 0.21, 0.18],      // Bull: ARR sustains mid-20s then 20%+
   ],
 

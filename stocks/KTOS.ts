@@ -9,8 +9,8 @@ export const KTOS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 33.6,
-  fairPriceRange: '$55 - $150',  // S&P Global via stockanalysis.com, average $98.33, page dated Oct 22 2026, before the Q3 report
-  analystConsensus: { rating: 'Strong Buy', targetLow: 55, targetMedian: 95, targetHigh: 150, numAnalysts: 24 },  // same source, Oct 22 2026, before the Q3 report
+  fairPriceRange: '$74.26 avg',  // MarketBeat, Dec 23 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 74.26, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Earlier: $55-150, median $95 (Oct 22)
   shares0: 197,  // 188.3M outstanding (Dec 2026) plus ~4.5% est. for stock awards
   rev25: 1350,  // FY2025; revGrowth[0] = FY26 (guide $1.78-1.81B), then FY27 outlook $2.1-2.2B
   fcfMargin25: -0.09,  // est.; FY25 cash flow not fetched

@@ -9,8 +9,8 @@ export const HTFL = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 44.22,
-  fairPriceRange: '$39 - $64',  // 9 analysts (stockanalysis, Oct 27 2026, before the Q3 report)
-  analystConsensus: { rating: 'Strong Buy', targetLow: 39, targetMedian: 50, targetHigh: 64, numAnalysts: 9 },  // stockanalysis.com, Oct 27 2026 (pre-Q3)
+  fairPriceRange: '$60.50 avg',  // 10 analysts, MarketBeat, Dec 21 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 60.5, numAnalysts: 10, asOf: 'Dec 21, 2026' },  // MarketBeat, after the latest report. Earlier: $39-64, median $50 (Oct 27)
   shares0: 96,            // 87.2M basic weighted Q3 + ~10% est. for options, RSUs and future issuance (option count not found)
   rev25: 176.03,          // FY2025A revenue; revGrowth[0] = FY26 (guide $262-264M, +49-50%)
   fcfMargin25: -0.28,     // proxy: TTM FCF -$59.2M on $212.1M revenue at Jun 30 2026

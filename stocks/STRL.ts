@@ -216,7 +216,7 @@ export const STRL = defineStock({
   // that beat and raised: Cantor $742 -> $565 (Overweight), Oppenheimer $950 -> $775, Stifel $804 -> $742,
   // DA Davidson $700 -> $680, Argus $700 -> $500 — all of them still Buy-equivalent. That is analysts
   // marking the multiple, not the earnings, which is the same move the Oct note described the market making.
-  analystConsensus: { rating: 'Buy', targetLow: 565, targetMedian: 693.43, targetHigh: 834, numAnalysts: 8 },
+  analystConsensus: { rating: 'Buy', targetLow: 565, targetMedian: 693.43, targetHigh: 834, numAnalysts: 8 },  // MarketBeat average $671.86 on Dec 13; Stifel cut to $481 on Dec 8
   revGrowth: [
     [0.86, 0.05, 0.02, 0.02, 0.02],   // Bear: FY26 at the low end of the Q3 guide, then DC capex digests
     [0.88, 0.18, 0.10, 0.08, 0.07],   // Base: FY26 ≈ $4.68B (guide midpoint), FY27 ≈ consensus, then fade

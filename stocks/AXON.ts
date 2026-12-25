@@ -32,16 +32,19 @@ export const AXON = defineStock({
   // Adj. GM 59.2% (62.7% a year ago); FCF −$19M. FY26 GUIDE CUT: revenue
   // $3.61-3.63B (~+30%, from +32-34%), FCF $350-400M (from ~$450M); EBITDA
   // margin ~25.6%. Q4 revenue $0.99-1.01B vs $1.07B expected.
-  // CALL (StockStory summary, not the transcript): ~$130M of federal Dedrone
-  // deployments slipped and are now out of guidance; memory costs weigh on
-  // margins into 2027-28; inventory build eases after Q1 2027.
-  // SKYDIO: additional $1.2B for a 37% stake and exclusive US/Canada public-
+  // CALL (full transcript): ~$130M of federal Dedrone revenue slipped ($30M out of Q3,
+  // ~$100M out of Q4) and is now out of guidance; management blames election and procurement
+  // timing. The CFO put memory costs at ~50 bps of margin in 2026 and MORE THAN FOUR TIMES
+  // that in 2027, continuing into 2028. Inventory reaches target in Q1 or early Q2 2027;
+  // ~60% FCF conversion by 2028, "not a firm guide". Formal 2027 outlook comes in February.
+  // BEAR POINT: the 2027 memory hit (200+ bps) is larger than anything in the FY26 numbers.
+  // SKYDIO: additional $1.2B (~60% cash, ~40% stock) for a 37% stake and exclusive US/Canada public-
   // safety distribution. The stock fell ~18% on the print.
   // Street (Dec 14): Buy (22), PT $380-700 (median $503.50, was $700); FY26E
   // rev $3.63B / EPS $7.09, FY27E $4.61B / $9.33.
   // MODEL: baseEps 7.65 → 7.09; FY26 base revenue and FCF margin to the cut
   // guide; FY27 growth 27% → 25%. epsCagr unchanged (FY27E is +32%).
-  // Sources: SEC 8-K, StockStory, stockanalysis.com.
+  // Sources: SEC 8-K, Motley Fool transcript, stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

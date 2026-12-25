@@ -9,8 +9,8 @@ export const TEM = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 66.57,
-  fairPriceRange: '$35 - $100',  // 20 analysts, stockanalysis, Oct 27 2026 (before Q3; average was $89.56 on Nov 22)
-  analystConsensus: { rating: 'Buy', targetLow: 35, targetMedian: 75, targetHigh: 100, numAnalysts: 20 },  // stockanalysis.com, same date
+  fairPriceRange: '$79.37 avg',  // MarketBeat, Nov 6 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 79.37, asOf: 'Nov 6, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Dec 1. Before it: Buy, $35-100, median $75 (Oct 27)
   shares0: 206,  // 182.2M + ~14.4M issued for Personalis (Dec 1) + ~5% est. for RSUs and future issuance
   rev25: 1272,  // FY2025A; revGrowth[0] = FY26 (guide $1,600-1,605M, plus one month of Personalis)
   fcfMargin25: -0.19,  // -$239M FCF

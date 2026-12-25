@@ -9,7 +9,7 @@ export const PAAS = defineStock({
   currentPrice: 33.92,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$51 - $80',  // stockanalysis.com analyst target range (Oct 14 2026, pre-Q3)
+  fairPriceRange: '$67.71 avg',  // 8 analysts, MarketBeat, Dec 23 2026; the last full range was $51-80 on Oct 14, before Q3 (a different analyst set)
   shares0: 412.3,     // outstanding at Sep 30 2026 (Q3 release) — buybacks
   rev25: 3620,        // FY2025A; revGrowth[0] = FY26 (consensus $4.5B, +24%), FY27E $4.80B (+7%, Sep 2026)
   fcfMargin25: 0.331,
@@ -20,7 +20,7 @@ export const PAAS = defineStock({
   costDebt: 0.05,
 
   modelType: 'EPS_PE',
-  baseEps: 3.35,      // FY26E adj. EPS consensus (stockanalysis, Oct 14 2026, pre-Q3; range $3.13-3.55; FY25A ~$2.54). Prior $3.67.
+  baseEps: 3.13,      // FY26E EPS consensus after Q3 (MarketBeat, Dec 23 2026), the low end of the Oct range ($3.13-3.55, average $3.35); FY25A ~$2.54
 
   rsRating: 78,       // IBD RS per user, 10/11/2026 (was 54)
   rsTrend: 'rising',
@@ -38,10 +38,11 @@ export const PAAS = defineStock({
   // into early 2027 still being assessed (2027 outlook due early January); El
   // Penon stopes less continuous than modelled; wages and fuel up; no Escobal
   // date. The bear point is gold volume and cost, not the balance sheet.
-  // Consensus found is from Oct 14, BEFORE the print and the gold cut: FY26E
-  // EPS $3.35 (3.13-3.55), rev $4.5B. baseEps cut $3.67 -> $3.35; growth and
-  // multiples unchanged. No post-print consensus found, so risk is lower.
-  // Sources: SEC 6-K release; roic.ai transcript; stockanalysis.com.
+  // Street after the print (Dec 23): 3 Buy / 5 Hold, average target $67.71, FY26E
+  // EPS $3.13 (was $3.35 on Oct 14, before the gold cut). National Bank models
+  // only ~$1.91 for 2027 (sum of its quarters), then $4.41 for FY28.
+  // Model: baseEps cut to $3.13; growth and multiples unchanged.
+  // Sources: SEC 6-K release; roic.ai transcript; MarketBeat; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 12, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
@@ -54,12 +55,12 @@ export const PAAS = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  epsCagr: [-10, 6, 15],   // From the FY26E $3.35 base at high metal prices (path unchanged from Oct 2026)
+  epsCagr: [-10, 6, 15],   // From the FY26E $3.13 base at high metal prices (path unchanged from Oct 2026)
   exitPE: [12, 15, 20],    // Miner multiples: trough / mid-cycle / bull-market premium (was [14,17,22])
   prob: [30, 40, 30],
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 51, targetMedian: 57, targetHigh: 80, numAnalysts: 8 },  // stockanalysis.com (Oct 14 2026, pre-Q3)
+  analystConsensus: { rating: 'Hold', targetAvg: 67.71, numAnalysts: 8, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Before it: $51-80, median $57
   revGrowth: [
     [0.20, -0.15, -0.08, 0.00, 0.02],  // Bear: FY26 near consensus, then silver corrects
     [0.24, 0.06, 0.03, 0.03, 0.03],    // Base: FY26 ≈ $4.5B, prices plateau, modest volume growth
@@ -74,7 +75,7 @@ export const PAAS = defineStock({
 
   desc: [
     'Silver and gold correct sharply from 2026 levels. Fully unhedged, operating leverage works in reverse: revenue falls 15-20%, operating income drops far more and FCF normalizes well below the current level. ' +
-      'Juanicipio grades decline and Escobal stays suspended. EPS shrinks ~10%/yr from the FY26E $3.35 and the stock trades at a trough 12x. 5yr target {target} ({cagr} annualized).',
+      'Juanicipio grades decline and Escobal stays suspended. EPS shrinks ~10%/yr from the FY26E $3.13 and the stock trades at a trough 12x. 5yr target {target} ({cagr} annualized).',
     'Metal prices plateau near Q3 2026 levels, when attributable FCF was $377M even as gold guidance was cut and gold costs rose. Jacobina recovers during 2027, Juanicipio keeps contributing at declining grades and Skarn Phase 1 adds moderate value; Escobal remains optionality only. ' +
       'Buybacks and dividends continue. EPS grows ~6% annually and the market pays a mid-cycle 15x. 5yr target {target} ({cagr} annualized).',
     'A silver bull market pushes prices materially higher and the unhedged exposure amplifies gains; Juanicipio and Skarn deliver strong FCF and an Escobal restart adds significant earnings uplift. ' +

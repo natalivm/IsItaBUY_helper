@@ -9,8 +9,8 @@ export const GM = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 91.67,
-  fairPriceRange: '$75 - $132',  // stockanalysis.com (Oct 2026): median $100
-  analystConsensus: { rating: 'Buy', targetLow: 75, targetMedian: 100, targetHigh: 132, numAnalysts: 24 },  // stockanalysis.com (Oct 2026)
+  fairPriceRange: '$101.44 avg',  // MarketBeat, Dec 2 2026; rating from its Nov 7 headline
+  analystConsensus: { rating: 'Buy', targetAvg: 101.44, asOf: 'Dec 2, 2026' },  // MarketBeat, after the latest report. Earlier: $75-132, median $100 (Oct)
   shares0: 843.55,  // stockanalysis.com (Nov 29 2026); was 904M at the end of 2025
   rev25: 185020,  // FY2025A; revGrowth[0] = FY26 (consensus $186.4B)
   fcfMargin25: 0.06,  // est.: adjusted automotive FCF guide $11.5-12.5B on ~$186B

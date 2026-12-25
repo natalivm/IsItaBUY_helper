@@ -9,8 +9,8 @@ export const NET = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 396.92,
-  fairPriceRange: '$160 - $430',
-  analystConsensus: { rating: 'Buy', targetLow: 160, targetMedian: 370, targetHigh: 430, numAnalysts: 34 },  // stockanalysis.com / S&P Global, Oct 22 2026, before the Q3 report
+  fairPriceRange: '$382.50 avg',  // 27 analysts, MarketBeat, Dec 17 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 382.5, numAnalysts: 27, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report. Earlier: $160-430, median $370 (Oct 22)
   nextEarningsOn: '2027-02-09',  // stockanalysis.com, Dec 20 2026
   shares0: 376,  // non-GAAP diluted, Q3 2026; basic 357.1M
   rev25: 2170,  // FY2025; revGrowth[0] = FY26, guided $2,963-2,964M. FY27E ~$3.70B before the raise

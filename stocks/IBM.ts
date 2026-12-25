@@ -9,7 +9,8 @@ export const IBM = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 284.53,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$274.16 avg',  // 27 analysts, MarketBeat, Dec 24 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 274.16, numAnalysts: 27, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report.
   shares0: 945.12,  // Dec 2026
   rev25: 69870,  // TTM to Sep 2026, FY25 not fetched; revGrowth[0] = next 12 months
   fcfMargin25: 0.21,  // TTM FCF $14.66B
@@ -19,7 +20,7 @@ export const IBM = defineStock({
   beta: 0.78,
   costDebt: 0.04,  // est.
   modelType: 'EPS_PE',
-  baseEps: 13.08,  // operating (non-GAAP) EPS implied by a 21.05x forward P/E at $275.30 (stockanalysis, Dec 11), taken as next 12 months. FY26E/FY27E not fetched. TTM GAAP EPS $11.72
+  baseEps: 13.08,  // operating (non-GAAP) EPS implied by a 21.05x forward P/E at $275.30 (stockanalysis, Dec 11), taken as next 12 months. FY26E is $12.42 (MarketBeat, Dec 24); FY27E not fetched. TTM GAAP EPS $11.72
   rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no separate AI revenue in the figures reviewed

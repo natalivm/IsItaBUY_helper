@@ -10,8 +10,8 @@ export const GE = defineStock({
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // stockanalysis.com
   currentPrice: 360.12,
-  fairPriceRange: '$280 - $435',  // S&P Global via stockanalysis.com, average $378.9, page dated Oct 23 2026
-  analystConsensus: { rating: 'Strong Buy', targetLow: 280, targetMedian: 380, targetHigh: 435, numAnalysts: 23 },  // same source, Oct 23 2026
+  fairPriceRange: '$369.90 avg',  // 20 analysts, MarketBeat, Dec 24 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 369.9, numAnalysts: 20, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Earlier: $280-435, median $380 (Oct 23, days after the report)
   shares0: 1030,  // stockanalysis.com, Dec 2026 (rounded there to 1.03B)
   rev25: 45860,  // FY2025; revGrowth[0] = FY26 (consensus $50.9B), then FY27E $56.8B
   fcfMargin25: 0.158,  // FY25 FCF $7.26B

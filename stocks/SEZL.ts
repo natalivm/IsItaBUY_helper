@@ -45,10 +45,14 @@ export const SEZL = defineStock({
   // already $451.7M). epsCagr / exitPE / prob HELD — the $7.20 guide is a faster
   // first year, but 22% base over five already assumes a slowdown after it.
   // Sources: company release (GlobeNewswire via stockanalysis.com, Nov 4);
-  // stockanalysis.com forecast page (Dec 2026).
-  // CALL (summary only, StockStory): Pay-in-5 is ~70% of core BNPL transactions; marketing is
-  // held to a six-month payback. The CFO said SezzleCash and Send carry LOWER margins that "take
-  // time to play out". The summary had nothing on credit provisions.
+  // stockanalysis.com forecast page (Dec 2026); Earnings Whispers transcript.
+  // CALL (full transcript): provisions were 2.7% of TTV in Q3 (3.1% a year ago) and ~2.2%
+  // year to date, with a multi-year target of ~2.5%; Q4 rises seasonally. The $7.20 for 2027
+  // covers only launched products, with no revenue or margin split until the Q4 report. Pay-
+  // in-5 is ~70% of core BNPL and essentially rolled out. Marketing fell to $15.9M from
+  // $19.4M and is held to a six-month payback. A $3.7M Visa benefit helped Q3.
+  // Bear point: Cash and Send start with lower margins and HIGHER loss rates that "take time
+  // to play out", and the CEO said the charter outcome "isn't guaranteed".
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 6, 2026)

@@ -9,7 +9,7 @@ export const GXO = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$55 - $90',  // stockanalysis.com analyst target range (Oct 14 2026, pre-Q3)
+  fairPriceRange: '$72.57 avg',  // MarketBeat, Dec 19 2026
   shares0: 113.0,       // outstanding, Sep 30 2026 (8-K)
   rev25: 13180,        // FY2025A; revGrowth[0] = FY26 (organic +4-5%; consensus $13.95B, +5.9%), FY27E $14.68B (+5%)
   fcfMargin25: 0.020,
@@ -41,7 +41,8 @@ export const GXO = defineStock({
   // 6.5% and FCF conversion of 40-50%.
   // Model: baseEps stays at the reaffirmed $3.05 midpoint, and the stored paths
   // already sit at or below the new targets, so none were raised. Cash, debt
-  // and shares updated. Consensus found (Oct 14) predates the print.
+  // and shares updated. Post-print average target $72.57 (Dec 19); the EPS
+  // consensus on file (Oct 14) predates the print.
   // Sources: SEC 8-Ks (Q3, Investor Day); TradingKey transcript; stockanalysis.
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 4, 2026) — first data review
@@ -85,7 +86,7 @@ export const GXO = defineStock({
   prob: [22, 45, 33],     // Modest nudge post-Q1 2026: guidance raise + record $2.7B pipeline + $870M secured strengthen base/bull; bear trimmed (25→22) because the ~24% Amazon-driven de-rating already priced much of the downside. Not a re-tune — execution still the swing factor.
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 55, targetMedian: 65, targetHigh: 90, numAnalysts: 17 },  // stockanalysis.com (Oct 14 2026, pre-Q3)
+  analystConsensus: { rating: 'Buy', targetAvg: 72.57, asOf: 'Dec 19, 2026' },  // MarketBeat; 13 Buy / 2 Hold on Dec 2. Before the latest report: $55-90, median $65
   revGrowth: [
     [0.045, 0.025, 0.02, 0.02, 0.02],
     [0.059, 0.05, 0.05, 0.05, 0.05],

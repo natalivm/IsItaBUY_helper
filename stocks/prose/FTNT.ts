@@ -13,6 +13,6 @@ export const prose = {
     'Cloud-native SASE competitors Zscaler and Palo Alto aggressively pursue enterprise platform consolidation deals',
     'Product growth is slowing from its peak, and price increases behind part of the billings growth will lap',
     'Premium valuation leaves little room for execution misses or macro-driven IT budget cuts',
-    'Services, the bulk of revenue, grow far more slowly than hardware, so total growth fades when refresh demand does',
+    'Services, the bulk of revenue, grow far more slowly than hardware, and large customers are switching them on late',
   ],
 };

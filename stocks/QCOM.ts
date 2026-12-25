@@ -9,7 +9,7 @@ export const QCOM = defineStock({
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   currentPrice: 164.86,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$197.55 avg',  // MarketBeat consensus, Nov 7 2026
   shares0: 1070,  // 1.07B, Dec 2026
   rev25: 43120,  // FY26A (Sep 27 2026); revGrowth[0] = FY27
   fcfMargin25: 0.2,  // FY26 FCF $8.65B

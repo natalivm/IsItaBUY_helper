@@ -9,9 +9,9 @@ export const VRT = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 185.55,
-  fairPriceRange: '$236 - $427',  // stockanalysis.com analyst target range, Oct 7 2026
+  fairPriceRange: '$200 - $416',  // stockanalysis.com analyst target range, Dec 4 2026
   shares0: 393,           // Q2 2026 diluted shares 392.7M; mkt cap ~$95B
-  rev25: 10230,           // FY2025 revenue $10,229.9M (+27.7% YoY); FY26 guide $14.45-14.85B (+43% incl. M&A, raised at Q3), FY27E consensus $18.27B
+  rev25: 10230,           // FY2025 revenue $10,229.9M (+27.7% YoY); FY26 guide $14.45-14.85B (+43% incl. M&A, raised at Q3), FY26E consensus $14.72B; FY27E $18.27B is pre-Q3
   fcfMargin25: 0.18,      // FY2025 FCF margin ~18.5% (FCF $1,893.8M); LTM ~21%
   taxRate: 0.23,          // FY2025 effective tax ~23.5% ($409.1M / $1,741.9M pretax)
   cash: 3712,            // Sep 30 2026: $3,513M cash + $199M short-term investments
@@ -19,7 +19,7 @@ export const VRT = defineStock({
   beta: 2.0,
   costDebt: 0.05,
   modelType: 'EPS_PE',
-  baseEps: 7.15,          // FY2026E adj EPS = guide midpoint $7.10-7.20 (raised at Q3 2026 from $6.65-6.75). GAAP EPS guide midpoint $6.29. Pre-Q3 FY27E consensus was $9.18 (Oct 2026, not refreshed). Prior: $6.49 (TIKR). TTM GAAP EPS $3.98; adj excludes heavy intangible amortization. Analyst path: $6.49→$8.85→$11.29→$13.62→$17.25 (FY26-30, ~27% CAGR).
+  baseEps: 7.19,          // FY2026E adj EPS consensus, post-Q3 (31 analysts, range $7.13-7.32, stockanalysis Dec 4 2026); guide $7.10-7.20. GAAP EPS guide midpoint $6.29. Last FY27E consensus found is $9.18, from before Q3. Prior: $7.15 (guide midpoint). TTM GAAP EPS $3.98; adj excludes heavy intangible amortization. Analyst path: $6.49→$8.85→$11.29→$13.62→$17.25 (FY26-30, ~27% CAGR).
   rsRating: 71,           // IBD RS per user, 10/10/2026 (was 86) — stock range-bound ~$237-257 since July
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
@@ -39,9 +39,12 @@ export const VRT = defineStock({
   // revenue starts 2027, deployment 2028. $100-150M of Q3 sales had slipped from Q2.
   // BEAR POINT: analysts pressed on compressor/UPS quality reports ('we are not
   // perfect'), Americas ramp inefficiency and inventory more than doubling.
-  // MODEL: baseEps 6.70 -> 7.15 (guide mid); FY26 revGrowth to the new guide;
-  // epsCagr / exitPE held. Analyst targets and FY27E consensus were NOT refreshed.
-  // Sources: Vertiv 8-K (Oct 28); Singju Post call transcript.
+  // Street after the print (Dec 4): Strong Buy (32), PT $200-416, median $330 (from
+  // $340); FY26E sales $14.72B, adj. EPS $7.19. Baird downgraded to Hold on Nov 23, and
+  // Evercore, BMO and Jefferies cut targets.
+  // MODEL: baseEps 6.70 -> 7.19 (consensus, inside the guide); FY26 revGrowth to the
+  // new guide; epsCagr / exitPE held. No post-print FY27E consensus was found.
+  // Sources: Vertiv 8-K (Oct 28); Singju Post call transcript; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 29, 2026)
@@ -64,7 +67,7 @@ export const VRT = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 236, targetMedian: 340, targetHigh: 427, numAnalysts: 30 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Strong Buy', targetLow: 200, targetMedian: 330, targetHigh: 416, numAnalysts: 32 },  // stockanalysis.com, Dec 4 2026
 
   epsCagr: [14, 24, 30],   // Kept at Q3 2026 (pre-Q3 FY27E +37% then decelerating). Base toward the analyst ~27% FY26-30 path, haircut for deceleration
   exitPE: [20, 28, 36],
@@ -88,13 +91,13 @@ export const VRT = defineStock({
 
   desc: [
     'AI data-center capex digests after a torrid build-out; hyperscalers pause orders and backlog conversion slows. Competition from Schneider and Eaton compresses pricing. ' +
-      'EPS compounds ~14% from the FY2026E $7.15 base and the rich multiple re-rates toward ~20x. ' +
+      'EPS compounds ~14% from the FY2026E $7.19 base and the rich multiple re-rates toward ~20x. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25%.',
     'Vertiv delivers on its FY2026 guidance, raised again after Q3 sales grew 61% (now ~$14.65B sales, organic +38%, ~$7.15 adjusted EPS) and decelerates gracefully as the backlog converts. Liquid cooling and high-density power scale with GPU deployments; margins keep expanding. ' +
-      'EPS compounds ~24% from the $7.15 base while the multiple normalizes toward ~28x as growth matures. ' +
+      'EPS compounds ~24% from the $7.19 base while the multiple normalizes toward ~28x as growth matures. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. A premier AI-infrastructure compounder, though management has stopped publishing order data, so the backlog is harder to track from here.',
     'Liquid-cooling becomes the default for GPU racks and Vertiv captures the thermal-management standard; backlog compounds faster than expected and operating leverage drives margins higher. ' +
-      'EPS compounds ~30% from the $7.15 base and the market sustains a premium ~36x multiple. ' +
+      'EPS compounds ~30% from the $7.19 base and the market sustains a premium ~36x multiple. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25%.',
   ],
 

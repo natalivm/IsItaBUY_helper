@@ -9,8 +9,8 @@ export const OKLO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 20.72,
-  fairPriceRange: '$14 - $122',  // stockanalysis.com, 24 analysts, Oct 26 2026 (before the Q3 report)
-  analystConsensus: { rating: 'Buy', targetLow: 14, targetMedian: 70.5, targetHigh: 122, numAnalysts: 24 },  // stockanalysis.com (Oct 26 2026, pre-Q3)
+  fairPriceRange: '$59.56 avg',  // MarketBeat, Dec 14 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 59.56, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. Rating Moderate Buy as of Nov 19; recent targets are far lower (UBS $26, BofA $40). Before it: $14-122, median $70.50
   shares0: 215,           // 195.29M outstanding (stockanalysis, Dec 19 2026) + ~10% dilution allowance (est.); fully diluted count not found
   rev25: 3,               // PLACEHOLDER: FY2025 had no revenue. Set to the FY26 consensus ($3.01M) so year one is flat
   fcfMargin25: -38.3,     // FY25 FCF -$115.4M over the placeholder revenue

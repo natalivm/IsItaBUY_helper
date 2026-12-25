@@ -9,7 +9,7 @@ export const ROAD = defineStock({
   sector: 'Infrastructure Construction · Road & Highway',
   themeColor: '#f59e0b',
   currentPrice: 74.03,
-  fairPriceRange: '$115 - $165',  // stockanalysis.com analyst target range (Oct 2026)
+  fairPriceRange: '$80 - $120',  // stockanalysis.com, five analyst targets set after the Q4 miss (Nov 9-23 2026)
   shares0: 56.42,              // Q4 FY26 diluted
   rev25: 3674,                 // FY 09/2026 revenue $3,674M (rolled from FY25 $2,812M); revGrowth[0] = FY27 (guide $4.175-4.275B, +15%)
   fcfMargin25: 0.044,          // FY26: $344M operating cash flow − $182M capex = $162M / $3,674M
@@ -37,15 +37,20 @@ export const ROAD = defineStock({
   // income $174.6-185.4M (~$3.19 a share), interest $114-123M.
   // BEAR POINT: FY27 margin guide implies no recovery, versus the 17% Road 2030
   // target, and interest eats about a fifth of EBITDA at ~3.4x net leverage.
-  // CALL (summary, not the transcript): FY27 organic growth 6-8%; only 40-42% of revenue and 33-
-  // 35% of adj. EBITDA land in the first half. The Q4 miss was rain, plus diesel up 40% from
-  // August; margins should recover in H2 FY27. No funding disruption expected, though the
-  // timing of a new highway bill is uncertain. Bear point: backlog covers 75-80% of the next
-  // 12 months, down from the usual 80-85%, and recent deals came with lower-margin work.
+  // CALL (full transcript): FY27 organic growth 6-8%, plus $280-300M carried over from
+  // closed deals; only 40-42% of revenue and 33-35% of adj. EBITDA land in the first half.
+  // The Q4 miss was mainly rain, plus diesel up ~40% from August; margins should recover in
+  // H2 FY27 as fuel is passed through. No funding disruption expected, though the timing of
+  // a new highway bill is uncertain. Acquisitions are not pausing; net leverage was 3.24x by
+  // the company's measure, target 2.5x.
+  // Bear point: backlog covers 75-80% of the next 12 months against 80-85% recently, ~$90M
+  // of it was bought in Q4, and recent deals came with lower-margin work.
   // MODEL: rolled to FY27. baseEps 3.10 -> 3.19; epsCagr [8,15,20] -> [6,13,18] (FY27
   // growth is now in the base, and FY26 missed the old one); rev25, revGrowth and
-  // fcfMargin shifted a year. Analyst targets (Oct 2026) were NOT refreshed and predate
-  // the miss. Sources: Construction Partners 8-K (Nov 19); MarketBeat.
+  // fcfMargin shifted a year. Five targets set after the
+  // miss (Nov 9-23) run $80-120, median $100, against $115-165 in October: Truist $80 (Hold), Baird
+  // $93, B. Riley $100, BofA $112, Raymond James $120. No post-print FY27 EPS consensus found.
+  // Sources: Construction Partners 8-K (Nov 19); Motley Fool transcript; stockanalysis.com ratings.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q3 FY26 UPDATE (Aug 7, 2026) — first data review
@@ -67,7 +72,7 @@ export const ROAD = defineStock({
 
   // ── DCF backup scenarios ──
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 115, targetMedian: 138, targetHigh: 165, numAnalysts: 7 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 80, targetMedian: 100, targetHigh: 120, numAnalysts: 5 },  // stockanalysis.com ratings page: the five targets set after the Q4 miss (Nov 9-23 2026)
   revGrowth: [
     [0.13, 0.04, 0.03, 0.02, 0.01],   // Bear: FY27 just under the guide, then M&A fades, cycle slows
     [0.15, 0.09, 0.08, 0.07, 0.07],   // Base: FY27 ≈ $4.225B guide mid, then organic + tuck-ins

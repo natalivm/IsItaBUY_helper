@@ -9,7 +9,7 @@ export const ALAB = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-06',
   currentPrice: 207.05,
-  fairPriceRange: '$190 - $500',  // stockanalysis.com analyst target range, Oct 9 2026
+  fairPriceRange: '$319.62 avg',  // 22 analysts, MarketBeat, Dec 24 2026
   shares0: 187,        // Q4 2026 guided diluted. TIKR Q3 actual: 184.08M weighted diluted against 174.13M basic — a 5.7% overhang, which is the SBC story below rather than a rounding difference.
   rev25: 852.5,        // FY2025 revenue $852.5M (was mis-set to $1,345M); FY26E consensus $1.91B (+124%), FY27E $2.97B
   fcfMargin25: 0.33,   // FY25 FCF $281.8M
@@ -77,12 +77,11 @@ export const ALAB = defineStock({
   // 16% STRONG BUY line outright, so unlike APP and AMD nothing here leans on the
   // quality boost. A STRONG BUY in WATCH_LIST is the classifier doing its job —
   // it wants a reason AND a tape, and the tape has gone.
-  // Still not updated: analystConsensus (Oct 9, pre-print — the $190 low target
-  // is now at spot).
+  // analystConsensus updated Dec 25 to the post-print average (Dec 24).
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 190, targetMedian: 425, targetHigh: 500, numAnalysts: 26 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 319.62, numAnalysts: 22, asOf: 'Dec 24, 2026' },  // MarketBeat, 15 Buy / 7 Hold. Before the latest report: $190-500, median $425
   revGrowth: [
     [1.18, 0.15, 0.00, -0.08, -0.15],   // Bear: FY26 ~locked (H1 + Q3 guide ≈ $1.25B); AI capex peaks, Scorpio displaced
     [1.24, 0.50, 0.15, 0.08, 0.00],     // Base: FY26/FY27 ≈ consensus $1.91B / $2.97B, then normalizes

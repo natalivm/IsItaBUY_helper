@@ -6,7 +6,7 @@ export const NOW = defineStock({
   sector: 'Enterprise SaaS / Workflow Platform',
   themeColor: '#62D84E',
   currentPrice: 80.26,
-  fairPriceRange: '$72 - $248',  // stockanalysis.com analyst target range, Oct 7 2026 (pre-Q3 print)
+  fairPriceRange: '$148.31 avg',  // 40 analysts, MarketBeat, Dec 24 2026
   shares0: 1043,         // Q3 2026 diluted
   rev25: 13240,          // FY2025 total revenue ≈ $13.2B (approx.; was set to a $14.0B LTM figure); FY26 ≈ $16.2B at the Q4 guide
   fcfMargin25: 0.35,    // FY2026 FCF margin guide 36%
@@ -39,15 +39,21 @@ export const NOW = defineStock({
   // Model: baseEps 4.07 → 3.95 (post-print consensus); shares, cash and debt refreshed.
   // Growth path unchanged: 15% base is below consensus (+21% FY27, +23% FY28). Base exit
   // P/E 22× is a little ABOVE the ~20× the market pays, so it assumes a mild re-rating.
-  // CALL (transcript page had no text; from Quartr, Finviz and TIKR call summaries): Q4 cRPO
-  // slows on early renewals pulled into Q3 (half the Q3 cRPO beat), ~50 bps of backlog left out
-  // of cRPO and a ~25 bps on-prem headwind; services bundled into large AI deals take ~50 bps off
-  // subscription revenue. Armis adds ~125 bps to FY26 subscription growth and costs ~200 bps of FCF
-  // margin. Asked when AI bookings speed up revenue, management pointed to 2027. AI net new ACV +65%.
-  // Bear point: organic growth is already below 20%, and UBS sees 2027 growth estimates as too high.
-  // Post-print consensus: FY26E $3.95 (was $4.07), FY27E $4.79 (was $5.01), FY28E $5.89. Targets below
-  // PRE-DATE the print; cuts since include Morgan Stanley $160, Wells Fargo $150, UBS $140.
-  // Sources: NOW 8-K press release (sec.gov, Oct 28 2026); Quartr, Finviz, TIKR (Nov 3), Yahoo analysis page (Dec 4).
+  // CALL (full transcript; it cuts off inside the last question): the CFO put the Q4 cRPO
+  // slowdown on early renewals pulled into Q3, ~50 bps of backlog excluded from cRPO and a
+  // ~25 bps on-prem headwind, and called cRPO an imperfect indicator. Deployment help in
+  // large AI deals moves ~50 bps of Q4 subscription revenue into services, which she does
+  // not expect to last. The CEO expects the "true acceleration" in 2027 and an AI target
+  // above $1.7B; no 2027 number was given. AI net new ACV +65%.
+  // From call summaries (not in the transcript we read): Armis adds ~125 bps to FY26
+  // subscription growth and costs ~200 bps of FCF margin.
+  // Bear point: analysts asked twice when AI bookings reach reported growth, and the answer
+  // was a promise for 2027. UBS sees 2027 growth estimates as too high.
+  // Post-print consensus: FY26E $3.95 (was $4.07), FY27E $4.79 (was $5.01), FY28E $5.89. Average
+  // target ~$156 (TIKR, Nov 13); cuts since the print include Morgan Stanley $160, Wells Fargo $150,
+  // UBS $140. The average below is MarketBeat, Dec 24; no post-print low / median / high was found.
+  // Sources: NOW 8-K press release (sec.gov, Oct 28 2026); Benzinga transcript; Quartr,
+  // Finviz, TIKR (Nov 3, Nov 13), Yahoo analysis page (Dec 4).
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 22, 2026) — first data review since Q1
@@ -64,7 +70,7 @@ export const NOW = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 72, targetMedian: 150, targetHigh: 248, numAnalysts: 49 },  // stockanalysis.com, Oct 7 2026 — pre-Q3 print, no post-print aggregate was readable
+  analystConsensus: { rating: 'Buy', targetAvg: 148.31, numAnalysts: 40, asOf: 'Dec 24, 2026' },  // MarketBeat, 36 Buy / 2 Hold / 2 Sell. Before the latest report: $72-248, median $150
 
   revGrowth: [
     [0.21, 0.12, 0.11, 0.10, 0.09], // Bear: FY26 ~locked at guide; enterprise SaaS consolidation, growth halves after

@@ -9,7 +9,7 @@ export const FTNT = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$104 - $220',  // stockanalysis.com analyst target range, Oct 7 2026 (old $80-135 was stale)
+  fairPriceRange: '$161.44 avg',  // 38 analysts, MarketBeat, Dec 24 2026
   shares0: 743,        // Q3 2026 diluted 742.6M
   rev25: 6800,         // FY2025; FY26 guide $8.125-8.215B (+20%), FY27E consensus $9.04B (+11%)
   fcfMargin25: 0.34,
@@ -33,13 +33,15 @@ export const FTNT = defineStock({
   // service line, 63% of revenue, still grows in the low teens.
   // Model: FY26 growth moved to the new guide; FY26 FCF margin raised to ~42% (9M is
   // already 48%), later years unchanged; shares, cash and debt refreshed.
-  // CALL (MarketBeat call summary, not the full transcript): price increases supplied ~10 points of the
-  // 29% billings growth. SASE firewall billings +31%, OT nearly +40%, $1M+ deals +51%. Service
-  // billings +26%; management calls Q1 2026 the trough for service revenue growth and expects 2027
-  // billings and revenue to outgrow its market. No slowdown seen in early Q4. Bear point: about a third
-  // of billings growth is price, which laps, and gross margin (79.6%) is under pressure from hardware
-  // mix. Targets below are still the October set, from before the print.
-  // Sources: FTNT 8-K press release (sec.gov, Oct 28 2026); MarketBeat call summary.
+  // CALL (full transcript): price increases supplied ~10 points of the 29% billings growth.
+  // The CEO tied the Q3 slowdown partly to a first-half benefit from inventory on hand that
+  // has now faded, plus longer component lead times; he sees no weakening in early Q4.
+  // Service billings +26%; the CFO calls Q1 2026 the trough for service revenue growth and
+  // expects 2027 billings and revenue to outgrow the market, but gave no formal 2027 guide.
+  // Bear point: large enterprise deals are activating services late and attaching fewer of
+  // them, product gross margin is falling as costs rise, and a third of billings growth is
+  // price, which laps. The average target below is post-print (Dec 24).
+  // Sources: FTNT 8-K press release (sec.gov, Oct 28 2026); Motley Fool transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
@@ -56,7 +58,7 @@ export const FTNT = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Hold', targetLow: 104, targetMedian: 165, targetHigh: 220, numAnalysts: 44 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 161.44, numAnalysts: 38, asOf: 'Dec 24, 2026' },  // MarketBeat, 10 Buy / 22 Hold / 6 Sell. Before the latest report: $104-220, median $165
   revGrowth: [
     [0.195, 0.05, 0.05, 0.04, 0.04],  // Bear: FY26 at the guide low end; refresh cycle ends abruptly, SASE share losses
     [0.20, 0.11, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $8.17B guide, FY27 ≈ consensus $9.0B (+11%)

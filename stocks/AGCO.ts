@@ -35,13 +35,15 @@ export const AGCO = defineStock({
   // FY26 OUTLOOK CUT: net sales $9.8-10.0B (from $10.1-10.2B), adj. op margin ~7.0%
   // (from ~7.5%), adj. EPS ~$5.50 (from $5.50-5.75).
   // BEAR POINT: Europe, the profit engine, is now the region that is falling.
-  // CALL (summary, not the transcript): the industry is at its trough (~83% of mid-cycle) with
-  // "some recovery" in 2027; no 2027 guide. North American early orders are up high-teens to 20%
-  // in units, though management warned against reading that across to tractors. ~$40M of cost
-  // savings carry into 2027. Bear point: Brazil dealer stock is ~5 months against a 3-month
-  // target, so Latin America will be under-produced in 2027; Europe's recovery "relatively slow".
+  // CALL (full transcript): the CEO says the industry is at its trough (~83% of mid-cycle)
+  // with "some recovery" in 2027, uneven and "relatively slow" in Europe; no 2027 guide.
+  // North American early orders are up high-teens to 20% in units, though he warned against
+  // reading that across to tractors. NA breaks even at ~$2.2-2.3B of sales under current
+  // tariffs; ~$40M of savings carry into 2027. ~$35M of tariff refunds helped 2026 so far.
+  // Bear point: Latin American dealer stock is just under 5 months against a 3-month target,
+  // so 2027 output there will run below retail; NA stock is near 7 months against 6.
   // MODEL: FY26 revGrowth [-1,-1,0] -> [-3,-2,-1]% (new guide low / mid / high); cash,
-  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29); Benzinga.
+  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29); Benzinga transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 30, 2026)

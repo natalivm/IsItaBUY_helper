@@ -9,8 +9,8 @@ export const ANF = defineStock({
   lastReportTag: 'Q3 FY26',
   dataReviewedOn: '2026-12-25',
   currentPrice: 186.39,
-  fairPriceRange: '$134 - $185',  // 15 analysts, stockanalysis.com, Oct 2026, before the Q3 beat; newer range not found
-  analystConsensus: { rating: 'Buy', targetLow: 134, targetMedian: 165, targetHigh: 185, numAnalysts: 15 },  // stockanalysis.com, Oct 2026, pre-Q3
+  fairPriceRange: '$172.77 avg',  // 13 analysts, MarketBeat, Dec 24 2026; UBS is at $220. The last full range was $134-185 in Oct, before Q3
+  analystConsensus: { rating: 'Hold', targetAvg: 172.77, numAnalysts: 13, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Before it: $134-185, median $165
   shares0: 42.3,  // Q3 weighted basic 42.27M
   rev25: 5270,  // FY2025 (ended Jan 31 2026) $5.27B; revGrowth[0] = FY2026 (ends Jan 2027, guide ~+6%)
   fcfMargin25: 0.106,  // TTM Oct 2026 page
@@ -20,7 +20,7 @@ export const ANF = defineStock({
   beta: 1.2,  // published 1.01; est. up for apparel
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
-  baseEps: 11.7,  // FY2026 guide midpoint $13.80 LESS $2.10 of one-time tariff refunds booked YTD. The Oct consensus of $13.47 includes refunds; the forward P/E then implied ~$12.56 for the next 12 months
+  baseEps: 11.7,  // FY2026 guide midpoint $13.80 LESS $2.10 of one-time tariff refunds booked YTD. Consensus after Q3 is $13.92 (MarketBeat, Dec 24), also including refunds; the October forward P/E implied ~$12.56 for the next 12 months
   rsRating: 95,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // apparel retailer
@@ -30,6 +30,7 @@ export const ANF = defineStock({
   // $2.36, including $0.40 of tariff refunds.
   // FY26 guide raised: sales ~+6%, operating margin 14.5-15.0%, EPS $13.70-13.90,
   // buybacks at least $500M, capex ~$260M. Q4: sales ~+7%, EPS $4.40-4.60.
+  // Street after the print (Dec 24): 6 Buy / 7 Hold, average target $172.77.
 
   epsCagr: [-3, 7, 11],  // Base: ~3-4% operating profit growth plus a shrinking share count; year one ~$12.52
   exitPE: [9, 13, 15],  // fashion retail; the stock was at ~12x forward in October

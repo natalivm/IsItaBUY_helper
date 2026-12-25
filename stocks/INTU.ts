@@ -6,7 +6,7 @@ export const INTU = defineStock({
   sector: 'Software / SMB Finance & Tax',
   themeColor: '#0077c5',
   currentPrice: 284.41,
-  fairPriceRange: '$290 - $732',  // stockanalysis.com analyst target range, Oct 7 2026
+  fairPriceRange: '$384.29 avg',  // MarketBeat consensus, Dec 15 2026 (headline figure), after the latest report
   shares0: 268,        // Q1 FY27 diluted 268M (281M a year earlier)
   rev25: 21400,        // FY26A (Jul 2026) $21.4B (+14%) — base year; revGrowth[0] = FY27 (guide cut Nov 2026 to $23.08-23.37B, +8-9%; still includes Mailchimp)
   fcfMargin25: 0.40,   // FY26 OCF $8.84B − capex $0.22B ≈ $8.6B FCF
@@ -40,9 +40,14 @@ export const INTU = defineStock({
   // Bear point: management ties the Credit Karma miss to higher rates AND
   // consumers moving product discovery to AI/LLM tools — the disruption case
   // showing up in a second consumer business. Q1 buyback $1.5B, $6.4B left.
+  // CALL (full transcript): the CEO called the rate-driven part of Credit Karma's slowdown cyclical
+  // and the AI-discovery part structural, arriving faster than expected. The CFO kept the 3-year
+  // consumer growth target of 4-8% and said ALL Mailchimp proceeds go to buybacks in FY27. ~$30M of
+  // TurboTax revenue shifts from Q2 to Q3, so the guide needs a stronger second half, which analysts
+  // pressed. 83% QuickBooks retention, with most of the churn from businesses closing.
   // Model: FY27 revenue growth 9.5%→8.5%, share count and balance sheet
   // refreshed. baseEps, epsCagr and exitPE HELD: the EPS guide did not move.
-  // Sources: Intuit 8-K (Nov 19 2026); Earnings Whispers call summary.
+  // Sources: Intuit 8-K (Nov 19 2026); TradingKey call transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q4 FY26 UPDATE (Aug 25, 2026) — first data review
@@ -57,14 +62,14 @@ export const INTU = defineStock({
   // GAAP op income +26-27%; GAAP EPS $20.12-20.36 (+22-24%); non-GAAP
   // $22.88-23.12 now including ~$2.0B SBC. Q1 revenue $4.29-4.31B (below
   // ~$4.36B consensus). Stock dipped ~4%, then ~$339 (Sep 14) → $269 (Sep
-  // 29) → $302.75. Street: Buy (34), PT $290-732 (median $400); FY27E rev
+  // 29) → $302.75. Street then (Oct): Buy (34), PT $290-732 (median $400); FY27E rev
   // $23.4B, FY28E $25.6B. Net: AI-disruption fears (TurboTax +2-3%) have
   // de-rated a still-compounding franchise to ~15× GAAP earnings.
   // ─────────────────────────────────────────────────────────────────────────
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 290, targetMedian: 400, targetHigh: 732, numAnalysts: 34 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Buy', targetLow: 290, targetMedian: 400, targetHigh: 732, numAnalysts: 34 },  // stockanalysis.com, Oct 7 2026, before the latest report. After it: average $384.29 (MarketBeat, Dec 15); rating not seen
 
   revGrowth: [
     [0.07, 0.02, 0.00, 0.00, 0.01],   // Bear: AI disruption — TurboTax shrinks, QuickBooks pricing erodes
@@ -88,7 +93,7 @@ export const INTU = defineStock({
   ],
 
   thesis: [
-    'Generative AI commoditizes tax filing and SMB bookkeeping. TurboTax pricing power erodes as IRS Direct File expands and AI-first alternatives offer free or near-free filing. ' +
+    'Generative AI commoditizes tax filing and SMB bookkeeping. TurboTax pricing power erodes as AI-first alternatives offer free or near-free filing. ' +
       'QuickBooks SMB moat depends on ecosystem stickiness; AI-native challengers (Pilot, Block, etc.) chip away at the lower end of the market. ' +
       'Mailchimp is being sold for far less than Intuit paid, and Credit Karma growth has slowed sharply as rates rise and product discovery moves to AI tools. ' +
       'High SBC (~$2B/yr = 32% Burry overstatement) inflates non-GAAP optics; real owner economics are weaker than headlines suggest.',

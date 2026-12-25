@@ -9,7 +9,7 @@ export const MLM = defineStock({
   currentPrice: 566.03,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$496 - $800',  // stockanalysis.com analyst target range (Oct 19 2026, pre-Q3)
+  fairPriceRange: '$623.60 avg',  // 21 analysts, MarketBeat, Dec 17 2026; the last full range was $496-800 on Oct 19, before Q3
   shares0: 71.02,              // stockanalysis (Oct 2026) — up from ~60.3M after ~$5.9B of stock issued for Lhoist North America
   rev25: 6150,                 // Revenue 2025A ($M); revGrowth[0] = FY26 (guide $7.75-7.85B incl. LNA), FY27E $9.6B (Oct 2026)
   fcfMargin25: 0.08,           // ~$490M est. FCF / $6.15B rev (trough year, high CAPEX)
@@ -20,7 +20,7 @@ export const MLM = defineStock({
   costDebt: 0.045,
 
   modelType: 'EPS_PE',
-  baseEps: 16.96,              // FY26E adj. EPS consensus, Oct 2026, held through Q3 (range $15.11-18.10) — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77, FY27E $21.61 (+27%)
+  baseEps: 15.27,              // FY26E adj. EPS consensus after the Q3 miss (MarketBeat, Dec 17 2026; was $16.96). 9M is $12.48, so it implies ~$2.79 for Q4 with a full quarter of LNA interest and shares — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77; FY27E $21.61 is from Oct, before the miss
 
   rsRating: 21,                // IBD RS per user, 10/11/2026 (was 38)
   rsTrend: 'falling',
@@ -39,9 +39,11 @@ export const MLM = defineStock({
   // headwind through Q1 2027; residential and light nonresidential softened in
   // Sep-Oct; data-center tons more than doubled; ~$500M debt paydown in Q4,
   // target 2.0-2.5x. The bear point is leverage plus soft organic volume.
-  // Model: baseEps held at $16.96 (9M adj. is $12.48; latest consensus found,
-  // $17.08 on Oct 19, predates the miss, so it was not raised). FY26 growth,
-  // cash, debt and leverage updated. No post-print FY26/FY27 consensus found.
+  // Street after the print (Dec 17): Moderate Buy (21), average target $623.60.
+  // Model: baseEps cut $16.96 -> $15.27, the post-print FY26 consensus. 9M adj. is
+  // $12.48, so $16.96 needed $4.48 in Q4 against $5.47 in Q3. EPS growth and
+  // multiples unchanged; no FY27 consensus found after the print. FY26 growth,
+  // cash, debt and leverage updated.
   // Sources: SEC 8-K; Motley Fool transcript (Webull); stockanalysis; MarketBeat.
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Jul 30, 2026) — first data review
@@ -59,13 +61,13 @@ export const MLM = defineStock({
 
 
   // ── EPS/PE Scenarios (updated post-earnings call) ──
-  epsCagr: [6, 12, 15],        // From the depressed FY26E $16.96 base (FY27E +27% as acquisition charges roll off); was [5,10,14] off FY25A $18.77
+  epsCagr: [6, 12, 15],        // From the depressed FY26E $15.27 base (a rebound follows as acquisition charges roll off); was [5,10,14] off FY25A $18.77
   exitPE: [18, 22, 26],        // bear: historical trough; base: quality cyclical; bull: premium for infra visibility
   prob: [30, 45, 25],          // ~25-30% prob of 15%+ CAGR (bull only, and barely)
 
   // ── DCF backup scenarios ──
 
-  analystConsensus: { rating: 'Buy', targetLow: 496, targetMedian: 639.5, targetHigh: 800, numAnalysts: 24 },  // stockanalysis.com (Oct 19 2026, pre-Q3)
+  analystConsensus: { rating: 'Buy', targetAvg: 623.6, numAnalysts: 21, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report. Before it: $496-800, median $639.5
   revGrowth: [
     [0.26, 0.05, 0.03, 0.03, 0.03],        // Bear: FY26 at guide low end (LNA), then housing drag persists
     [0.27, 0.15, 0.06, 0.06, 0.05],        // Base: FY26 ≈ $7.8B guide, FY27 full-year acquisitions (haircut vs consensus), then normalizes
@@ -84,7 +86,7 @@ export const MLM = defineStock({
 
   desc: [
     'The construction cycle turns down despite infrastructure tailwinds: housing stays weak, organic volume keeps slipping as it did in Q3 2026 and energy costs keep squeezing margins while the debt taken on for Lhoist North America limits flexibility. ' +
-      'Earnings grow only ~6% from the depressed FY26E $16.96 and the multiple compresses toward its trough (~18x). 5yr target {target} ({cagr} annualized).',
+      'Earnings grow only ~6% from the depressed FY26E $15.27 and the multiple compresses toward its trough (~18x). 5yr target {target} ({cagr} annualized).',
     'Q3 2026 adjusted EPS fell and organic volume dipped, but guided mid-to-high single-digit pricing for 2027, a full year of Lhoist North America and the end of acquisition accounting charges bring an earnings rebound; infrastructure funding and data-center/energy projects add demand. ' +
       'Earnings compound ~12% and the market values MLM as a quality cyclical at 22x. 5yr target {target} ({cagr} annualized).',
     'An infrastructure supercycle plays out as government spending extends and data-center and energy construction keep scaling; acquisition synergies and network optimization drive margins higher. ' +

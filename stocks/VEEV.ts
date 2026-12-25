@@ -20,7 +20,7 @@ export const VEEV = defineStock({
   beta: 1.0,  // est., not found
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
-  baseEps: 9.28,  // FY27 company guide, non-GAAP (FY26 $8.10). FY+1 consensus: not found (paywalled)
+  baseEps: 9.28,  // FY27 company guide, non-GAAP (FY26 $8.10). FY28E $10.25 (+11%) dates from Oct 19, before the Q3 report
   rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release

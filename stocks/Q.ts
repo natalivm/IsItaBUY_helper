@@ -9,7 +9,7 @@ export const Q = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 107.67,   // 52wk range ~$70-$177; DuPont electronics spin-off, listed Nov 2025
-  fairPriceRange: '$150 - $189',  // stockanalysis.com analyst target range, Oct 1 2026
+  fairPriceRange: '$164.78 avg',  // MarketBeat, Dec 9 2026
   shares0: 209,           // ~209.6M shares (1 Qnity per 2 DuPont); mkt cap ~$33B
   rev25: 4754,            // FY2025 revenue $4,754M (+9.7% YoY); FY26 guide $5.77-5.83B (+22% at midpoint)
   fcfMargin25: 0.15,      // FY2025 FCF margin ~14.9% (FCF $706M); FY26 guide $800-900M adj. FCF is ~14.7%
@@ -42,8 +42,8 @@ export const Q = defineStock({
   // Analysts pressed on consumer electronics and data-center project delays.
   // MODEL: baseEps $4.50 -> $5.00 (guide midpoint, same method as before);
   // epsCagr cut 1 pt in each case so the jump is not counted twice; FY26 revenue
-  // and FCF margin set to the new guide. Post-print consensus not found; analyst
-  // targets below are the October set.
+  // and FCF margin set to the new guide. Post-print consensus not found (newest
+  // page is Oct 15); analyst target below is the MarketBeat average of Dec 9.
   // Sources: Qnity press release (Business Wire / Morningstar); Webull
   // transcript.
   // ─────────────────────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ export const Q = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 150, targetMedian: 177.5, targetHigh: 189, numAnalysts: 8 },  // stockanalysis.com, Oct 1 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 164.78, asOf: 'Dec 9, 2026' },  // MarketBeat, after the latest report. Before it: $150-189, median $177.50 (Oct 1)
 
   epsCagr: [8, 14, 20],   // Q3 2026: each cut 1 pt, since the FY26 base rose 11% and part of that growth is now in the base. Base toward the TIKR ~14% FY26-30 adj-EPS path; bull captures content/share-gain upside
   exitPE: [18, 26, 34],

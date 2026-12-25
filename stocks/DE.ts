@@ -9,7 +9,7 @@ export const DE = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$500 - $813',  // stockanalysis.com analyst target range, Oct 22 2026 (pre-Q4 print)
+  fairPriceRange: '$703.11 avg',  // 20 analysts, MarketBeat, Dec 24 2026; the last full range was $500-813 on Oct 22, before the Q4 print
   shares0: 270.0,
   rev25: 41300,         // FY26A (Oct 2026) equipment operations sales (+6%) — base year rolled Dec 2026; revGrowth[0] = FY27
   fcfMargin25: 0.155,   // not refreshed for FY26
@@ -23,7 +23,7 @@ export const DE = defineStock({
   // Switched DCF → EPS_PE at the Q3 FY26 review (decision tree rule 2: debt is operational). The DCF netted
   // ~$60B of captive-finance debt against equipment-business cash flows, producing a meaningless ~$49 bear case.
   modelType: 'EPS_PE',
-  baseEps: 18.00,       // FY27E (Oct 2027) = net income guide midpoint $4.875B ($4.5-5.25B) / ~270.8M diluted shares. GAAP, after a $250-400M one-time pension settlement charge. FY26A $17.95. The last consensus found ($22.78, Oct 22) predates the guide and is above its top end (~$19.4). Prior $18.10 (FY26E).
+  baseEps: 18.00,       // FY27E (Oct 2027) = net income guide midpoint $4.875B ($4.5-5.25B) / ~270.8M diluted shares. GAAP, after a $250-400M one-time pension settlement charge. FY26A $17.95. Consensus fell from $22.78 (Oct 22) to $20.74 (MarketBeat, Dec 24), still above the guide's top end (~$19.4), so the guide is used; Erste is at $19.42. Prior $18.10 (FY26E).
   epsCagr: [3, 12, 16],  // Unchanged on the rolled base: FY27 is guided about flat, so the same recovery starts a year later
   exitPE: [14, 20, 24],  // Mid-cycle-ish multiples on FY31 earnings
   prob: [25, 50, 25],
@@ -42,7 +42,8 @@ export const DE = defineStock({
   // possible H2 recovery. Tariffs ~$1B, a ~$300M net headwind as refunds end.
   // BEAR POINT: the rebound the Street had in FY27 is not in the guide, and
   // the UAW contract expires at fiscal year-end.
-  // Street: Buy (25), PT $500-813 (median $728) as of Oct 22, pre-print.
+  // Street after the print (Dec 24): Moderate Buy (20), average target $703.11;
+  // FY27E EPS $20.74; Erste $19.42, and $25.00 for FY28.
   // MODEL: base rolled to FY27 at $18.00 (guide midpoint); base year and paths
   // shifted to FY26A; FY27 cash margin cut to the guide. Debt not refreshed.
   // Sources: Nasdaq/Motley Fool call transcript, stockanalysis.com.
@@ -59,7 +60,7 @@ export const DE = defineStock({
   aiImpact: 'TAILWIND',
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 500, targetMedian: 728, targetHigh: 813.18, numAnalysts: 25 },  // stockanalysis.com, Oct 22 2026 — pre-print; no post-print consensus found
+  analystConsensus: { rating: 'Buy', targetAvg: 703.11, numAnalysts: 20, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Before it: $500-813.18, median $728
   revGrowth: [
     [0.02, 0.03, 0.03, 0.03, 0.03],   // Bear: FY27 at the low end of segment guides; recovery stalls
     [0.055, 0.08, 0.07, 0.07, 0.07],  // Base: FY27 ≈ segment guide midpoints (large ag +10%, small ag flat, construction +5%)

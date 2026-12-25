@@ -9,7 +9,7 @@ export const ETN = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$333 - $534',  // stockanalysis.com analyst target range (Oct 2026)
+  fairPriceRange: '$463.91 avg',  // 22 analysts, MarketBeat, Dec 23 2026; the last full range was $333-534 in Oct, before Q3
   shares0: 388.4,
   rev25: 27448,        // FY2025A; revGrowth[0] = FY26 (organic +13-15%, raised at Q3, + Boyd: ~$33.5B, +22%); pre-Q3 FY27E consensus $36.8B
   fcfMargin25: 0.13,
@@ -42,7 +42,8 @@ export const ETN = defineStock({
   // Price rises take effect Jan 2; no more large deals planned near term. Bear point: "very high"
   // cost inflation, a new transformer plant ramping in 2027, and lumpy orders.
   // MODEL: FY26 revGrowth [16,19,21] -> [21,22,23]% (9M sales already $24.9B); cash /
-  // debt to Sep 30. Analyst targets and FY27E consensus were NOT refreshed.
+  // debt to Sep 30. Street after the print (Dec 23): Moderate Buy (22), average target
+  // $463.91, FY26E EPS $13.80; Wolfe downgraded Dec 8, Erste FY27E $16.35. FY27E consensus is still from Oct.
   // Sources: Eaton 8-K (Nov 3); Benzinga call transcript via Webull.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -60,7 +61,7 @@ export const ETN = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 333, targetMedian: 490, targetHigh: 534, numAnalysts: 28 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 463.91, numAnalysts: 22, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Before it: $333-534, median $490
   revGrowth: [
     [0.21, 0.04, 0.03, 0.03, 0.03],   // Bear: FY26 incl. Boyd, then data-center digestion + industrial down-cycle
     [0.22, 0.11, 0.08, 0.07, 0.06],   // Base: FY26 ≈ $33.5B, FY27 ≈ consensus, then HSD

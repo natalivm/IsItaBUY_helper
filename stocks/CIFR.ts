@@ -9,7 +9,7 @@ export const CIFR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 6.89,
-  fairPriceRange: '$12 - $59, median $28',  // 22 analysts, stockanalysis.com, Oct 22 2026; stock has since fallen
+  fairPriceRange: '$19.92 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   shares0: 480,  // 456.4M (stockanalysis, Dec 2026) + ~5% est. dilution; the Q3 release shows 415M outstanding
   rev25: 223.94,  // FY2025A; revGrowth[0] = FY26
   fcfMargin25: -3.13,  // FY2025: FCF -$701M
@@ -22,7 +22,7 @@ export const CIFR = defineStock({
   rsRating: 3,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // signed leases are AI-driven, but HPC rent was only $5.9M of Q3 revenue
-  analystConsensus: { rating: 'Strong Buy', targetLow: 12, targetMedian: 28, targetHigh: 59, numAnalysts: 22 },  // stockanalysis.com, Oct 22 2026, likely stale
+  analystConsensus: { rating: 'Buy', targetAvg: 19.92, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $12-59, median $28 (Oct 22)
 
   // Formerly Cipher Mining. Q3 2026 (reported Nov 2, 2026): revenue $26.7M (mining $20.8M,
   // HPC leasing $5.9M), adj. EBITDA -$10.0M, GAAP net income $31.6M; nine-month net loss

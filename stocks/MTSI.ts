@@ -9,7 +9,8 @@ export const MTSI = defineStock({
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-21',
   currentPrice: 245.41,
-  fairPriceRange: '$313 avg',  // consensus target ~$313.08, "Moderate Buy"; Truist $310, Needham $300 (Dec 2026). Low/high not gathered.
+  fairPriceRange: '$313.08 avg',  // 13 analysts, MarketBeat, Dec 17 2026; Truist $310, Needham $300
+  analystConsensus: { rating: 'Buy', targetAvg: 313.08, numAnalysts: 13, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report.
   shares0: 78,            // FY26 diluted ~78M
   rev25: 1330,            // FY2026A (FYE ~Oct 2 2026) ~$1.33B (+37%); revGrowth[0] = FY27
   fcfMargin25: 0.22,      // FY26: OCF $357M − capex $64.4M ≈ $293M

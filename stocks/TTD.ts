@@ -9,7 +9,7 @@ export const TTD = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 15.33,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$18.52 avg',  // MarketBeat consensus, Nov 22 2026
   shares0: 472.89,  // Dec 2026
   rev25: 2990,  // TTM to Sep 2026, FY25 not fetched; revGrowth[0] = next 12 months
   fcfMargin25: 0.288,  // TTM FCF $862M

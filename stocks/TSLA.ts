@@ -9,7 +9,8 @@ export const TSLA = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 393.52,
-  fairPriceRange: 'n/a',  // analyst targets not fetched
+  fairPriceRange: '$423.54 avg',  // 41 analysts, MarketBeat, Dec 14 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 423.54, numAnalysts: 41, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. 2 Strong Buy / 19 Buy / 17 Hold / 3 Sell
   shares0: 3950,  // 3.95B, Dec 2026
   rev25: 103570,  // TTM to Sep 2026, FY25 not fetched; revGrowth[0] = next 12 months
   fcfMargin25: 0.032,  // TTM FCF $3.30B

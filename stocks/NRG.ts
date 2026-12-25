@@ -9,7 +9,8 @@ export const NRG = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 109.45,
-  fairPriceRange: 'n/a',  // average target $154.35 from 17 analysts, consensus Strong Buy (stockanalysis, Dec 2026); low/high not found
+  fairPriceRange: '$154.35 avg',  // 17 analysts, stockanalysis.com, Dec 2026; low and high not found
+  analystConsensus: { rating: 'Strong Buy', targetAvg: 154.35, numAnalysts: 17, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 210,  // stockanalysis, Dec 2026
   rev25: 34960,  // TTM to Sep 30 2026, used as the base because the FY2025 figure was not found; revGrowth[0] = next 12 months
   fcfMargin25: 0.02,  // TTM FCF $689M; company FCF before growth is far higher ($2.8-3.3B guide)

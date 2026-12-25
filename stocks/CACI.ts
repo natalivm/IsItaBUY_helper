@@ -9,7 +9,7 @@ export const CACI = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 705.56,
-  fairPriceRange: '$540 - $892',  // stockanalysis.com analyst target range (Oct 7 2026, pre-Q1)
+  fairPriceRange: '$725 - $925',  // stockanalysis.com, six post-Q1 analyst targets (Oct 23-27 2026)
   shares0: 22.1,
   rev25: 9570,           // FY2026A (Jun 2026) $9.57B (+10.9%) — base year; revGrowth[0] = FY27 (guide $10.7-10.9B, ~+12.9% mid; consensus $10.78B)
   fcfMargin25: 0.077,    // FY2026A FCF $735M / $9.57B
@@ -32,14 +32,18 @@ export const CACI = defineStock({
   // to-bill 2.0x, ~61% new business; backlog $34.0B, funded +15% to $6.2B.
   // FY27 GUIDE nudged up: revenue $10.70-10.90B, adj. EPS $33.18-34.08, FCF
   // at least $900M held, EBITDA margin high-12s. Debt ~$4.84B, cash $279M.
-  // Call summary: organic growth and margin are weighted to the second half,
-  // and CACI moves to a CALENDAR fiscal year on Jan 1 2027, with new-year
-  // guidance due with December-quarter results in February 2027.
-  // Bear point: organic growth has to accelerate sharply to reach the guide.
+  // CALL (full transcript): organic growth and margin are weighted to the second half, but
+  // the CFO now calls the margin ramp "more gradual" and Q2 consensus reasonable. 94% of
+  // FY27 revenue comes from existing programs. Leverage should be in the low 3s by the March
+  // 2027 quarter, two quarters early. CACI moves to a CALENDAR fiscal year on Jan 1 2027:
+  // new guidance in February 2027, new three-year targets at an early-2027 investor day.
+  // Bear point: organic growth (2.1% in Q1) must accelerate sharply to reach the guide, and
+  // the CEO expects bookings to stay sluggish for a couple of quarters.
   // Model: baseEps stays $33.60, inside the new range (midpoint $33.63);
   // consensus found is from Oct 7, before the print. Cash and debt updated.
-  // Full call transcript not readable; summary only.
-  // Sources: SEC 8-K; Quartr call summary; stockanalysis.com.
+  // Targets: six post-print ratings (Oct 23-27), all Buy, $725-925; Jefferies upgraded. The
+  // wider Oct 7 set of 16 (PT $540-892) also held three Holds and a Sell.
+  // Sources: SEC 8-K; Motley Fool transcript; stockanalysis.com ratings page (Oct 27).
   // ─────────────────────────────────────────────────────────────────────────
   // Q4 FY26 UPDATE (Aug 5, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
@@ -54,7 +58,7 @@ export const CACI = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 540, targetMedian: 715, targetHigh: 892, numAnalysts: 16 },  // stockanalysis.com (Oct 7 2026, pre-Q1)
+  analystConsensus: { rating: 'Buy', targetLow: 725, targetMedian: 747.5, targetHigh: 925, numAnalysts: 6 },  // stockanalysis.com ratings page: the six targets set after Q1 FY27 (Oct 23-27 2026)
 
   revGrowth: [
     [0.10, 0.04, 0.04, 0.04, 0.04],  // Bear: FY27 includes ARKA; then DOGE pressure on federal IT, integration friction

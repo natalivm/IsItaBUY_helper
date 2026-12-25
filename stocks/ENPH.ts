@@ -9,8 +9,8 @@ export const ENPH = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 21.76,
-  fairPriceRange: '$24 - $212',  // stockanalysis.com, 29 analysts, read Oct 27 2026 (before the Q3 report); the high looks like an outlier
-  analystConsensus: { rating: 'Buy', targetLow: 24, targetMedian: 41.5, targetHigh: 212, numAnalysts: 29 },  // stockanalysis.com (Oct 27 2026, pre-Q3)
+  fairPriceRange: '$33.76 avg',  // 21 analysts, MarketBeat, Dec 20 2026; the $24-212 range of Oct predates the Q3 report
+  analystConsensus: { rating: 'Hold', targetAvg: 33.76, numAnalysts: 21, asOf: 'Dec 20, 2026' },  // MarketBeat, after the latest report. Before it: $24-212, median $41.5
   shares0: 132.31,        // stockanalysis (Nov 21 2026)
   rev25: 1470,            // FY2025 revenue $1.47B; revGrowth[0] = FY26 (consensus $1.18B, -20%)
   fcfMargin25: 0.112,     // TTM: $135.4M FCF / $1.21B revenue. FY25 alone not found
@@ -20,7 +20,7 @@ export const ENPH = defineStock({
   beta: 1.45,
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
-  baseEps: 1.5,           // est. FY26E: nine-month non-GAAP $1.33 + ~$0.17 at the Q4 guide midpoint. The $1.98 consensus (Oct 27) predates that guide
+  baseEps: 1.5,           // est. FY26E: nine-month non-GAAP $1.33 + ~$0.17 at the Q4 guide midpoint. The $1.98 consensus (Oct 27) predates that guide, and MarketBeat's $0.34 (Dec 20) is not on this basis
   rsRating: 25,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
@@ -31,6 +31,7 @@ export const ENPH = defineStock({
   // down 10%. Nine-month non-GAAP net income $177.8M, FCF $97.5M, no buybacks.
   // FY27 consensus is paywalled. The forward P/E of 19.1 at ~$19.65 (Nov 21) implies
   // only ~$1.03 for the next twelve months (est.), about a third below FY26E.
+  // Street after the print (Dec 20): Hold (21), average target $33.76.
 
   epsCagr: [-9, 3, 12],   // Base: ~$1.03 in FY27 as implied, then a recovery to ~$1.74 by year five
   exitPE: [12, 17, 20],   // 17x for a cyclical hardware maker in recovery

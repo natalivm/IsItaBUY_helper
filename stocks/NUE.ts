@@ -10,8 +10,8 @@ export const NUE = defineStock({
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-27',  // Nucor release, Dec 17 2026
   currentPrice: 275.76,
-  fairPriceRange: '$226 - $310',  // S&P Global via stockanalysis.com, average $285, page dated Oct 2026
-  analystConsensus: { rating: 'Buy', targetLow: 226, targetMedian: 290.5, targetHigh: 310, numAnalysts: 17 },  // same source, Oct 2026
+  fairPriceRange: '$293.86 avg',  // 16 analysts, MarketBeat, Dec 22 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 293.86, numAnalysts: 16, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $226-310, median $290.50 (Oct)
   shares0: 224.5,  // est.: 226.7M Q3 diluted average less ~2.4M bought in Q4
   rev25: 32490,  // FY2025; revGrowth[0] = FY26 (consensus $40.5B), then FY27E $41.6B
   fcfMargin25: -0.006,  // FY25 FCF -$188M in a heavy capex year

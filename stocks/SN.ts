@@ -9,8 +9,8 @@ export const SN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 245.93,
-  fairPriceRange: '$196 - $240',  // 13 analysts, stockanalysis.com, Oct 2026, before Q3; newer range not found
-  analystConsensus: { rating: 'Strong Buy', targetLow: 195.67, targetMedian: 207.5, targetHigh: 240, numAnalysts: 13 },  // stockanalysis.com, Oct 2026, pre-Q3
+  fairPriceRange: '$214.51 avg',  // MarketBeat, Nov 29 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 214.51, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Buy on Dec 21; several targets moved since (Stifel $265, Piper $251). Before it: $196-240, median $207.50
   shares0: 140.87,  // stockanalysis.com, Oct 2026
   rev25: 6400,  // FY2025 actual $6.40B; revGrowth[0] = FY26 (guide +18-19%)
   fcfMargin25: 0.116,  // TTM Oct 2026; nine-month 2026 FCF is slightly negative on seasonal working capital

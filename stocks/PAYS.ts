@@ -9,7 +9,7 @@ export const PAYS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 15.62,
-  fairPriceRange: '$11.5 - $15',  // stockanalysis.com, Oct 9 2026, before the Q3 report; avg $14.1
+  fairPriceRange: '$14.81 avg',  // MarketBeat consensus, Dec 9 2026
   shares0: 62.7,          // Q3 diluted average; x price = ~$0.98B
   rev25: 82.03,           // FY2025A; revGrowth[0] = FY26 (guide $114-117M, +39-43%)
   fcfMargin25: 0.12,      // est.; not found, and reported cash flow includes customer card balances
@@ -32,7 +32,7 @@ export const PAYS = defineStock({
   // 113 of 562 centers to another processor by year-end: $11.3M of trailing revenue
   // and $5.2M of gross profit.
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 11.5, targetMedian: 15, targetHigh: 15, numAnalysts: 5 },  // stockanalysis.com, Oct 9 2026, before Q3
+  analystConsensus: { rating: 'Strong Buy', targetLow: 11.5, targetMedian: 15, targetHigh: 15, numAnalysts: 5, asOf: 'Oct 9, 2026' },  // before the latest report. After it: average $14.81 (MarketBeat, Dec 9), rating not found
 
   epsCagr: [2, 16, 25],   // Base: ~18% in FY27 (pharma growth less the lost plasma centers), fading to ~12%
   exitPE: [13, 22, 27],   // now ~32x non-GAAP, ~42x GAAP

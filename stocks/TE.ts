@@ -9,8 +9,8 @@ export const TE = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 0.53,
-  fairPriceRange: '$5 - $11',  // stockanalysis.com, 9 analysts (Oct 2026). Stale: predates Q3 and the December share sale
-  analystConsensus: { rating: 'Buy', targetLow: 5, targetMedian: 9, targetHigh: 11, numAnalysts: 9 },  // stockanalysis.com (Oct 2026). Stale: predates Q3 and the December share sale
+  fairPriceRange: '$6.83 avg',  // MarketBeat, Dec 16 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 6.83, asOf: 'Dec 16, 2026' },  // MarketBeat, after the latest report. Rating Moderate Buy as of Nov 18. Far above the price: some targets may predate the December share sale. Before Q3: $5-11, median $9
   shares0: 522,  // 299.5M (Sep 30) + 74.3M shares and pre-funded warrants + 148.6M warrants at $1.08 from the Dec 18 sale
   rev25: 755.3,  // FY2025; revGrowth[0] = FY26 (nine months $624.4M)
   fcfMargin25: -0.19,  // TTM Jun 2026: -$184.8M FCF / $996.9M revenue

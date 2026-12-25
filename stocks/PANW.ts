@@ -9,7 +9,7 @@ export const PANW = defineStock({
   sector: 'Cybersecurity',
   themeColor: '#00a3e0',
   currentPrice: 500.95,
-  fairPriceRange: '$190 - $475',  // stockanalysis.com analyst target range, Oct 7 2026
+  fairPriceRange: '$420.63 avg',  // 51 analysts, MarketBeat, Dec 21 2026
   shares0: 845,        // FY27 guide 844-847M non-GAAP diluted (post CyberArk stock deal; was 770)
   rev25: 11480,        // FY26A (Jul 2026) $11.48B (+24.5%) — base year; revGrowth[0] = FY27 (guide raised to $14.52-14.57B)
   fcfMargin25: 0.384,  // FY26 adj. FCF $4.41B; FY27 guide 38%
@@ -40,7 +40,7 @@ export const PANW = defineStock({
   // guide or this model. Gross margin fell 170 bps to 75.2%; hardware component costs stay high through
   // FY27. SASE ARR +30%, XSIAM ~$800M (+65%), Prisma AIRS ~$170M. No Q1 buyback; up to $1B authorized.
   // Bear point: analysts asked whether AI-threat demand and firewall bookings (+28% trailing) are
-  // lasting or pulled forward. Targets below are still the October set, from before the print.
+  // lasting or pulled forward. The average target below is post-print (Dec 21).
   // Sources: PANW press release (paloaltonetworks.com, Nov 18 2026); TradingKey transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -60,7 +60,7 @@ export const PANW = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 190, targetMedian: 412.5, targetHigh: 475, numAnalysts: 55 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 420.63, numAnalysts: 51, asOf: 'Dec 21, 2026' },  // MarketBeat, 1 Strong Buy / 42 Buy / 8 Hold. Before the latest report: $190-475, median $412.50
   revGrowth: [
     [0.24, 0.08, 0.06, 0.05, 0.05],   // Bear: FY27 below guide; integration friction, organic decel
     [0.267, 0.145, 0.12, 0.10, 0.10], // Base: FY27 guide mid ~$14.55B

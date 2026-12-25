@@ -13,6 +13,6 @@ export const prose = {
     'The dilution target requires buybacks to fully absorb SBC, which has never been achieved in practice',
     'Large federal counter-drone deals are slipping, and management cut its full-year outlook as a result',
     'Microsoft and Google could replicate AI tools within existing enterprise suites, commoditizing Draft One and Assistant',
-    'Rising memory costs and an inventory build squeeze margins and cash while the multiple stays high',
+    'Management expects a much bigger memory-cost hit next year, and an inventory build is squeezing cash while the multiple stays high',
   ],
 };

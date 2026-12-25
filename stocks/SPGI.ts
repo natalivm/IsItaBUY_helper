@@ -9,7 +9,7 @@ export const SPGI = defineStock({
   currentPrice: 470.15,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
-  fairPriceRange: '$477 - $553',  // stockanalysis.com analyst target range (Oct 8 2026)
+  fairPriceRange: '$528.11 avg',  // MarketBeat consensus, Dec 15 2026
   shares0: 294.8,      // 294.77M (stockanalysis, Oct 2026)
   rev25: 13650,        // FY2025 PRO FORMA ex-Mobility (~$15.34B reported less ~$1.7B Mobility, spun Jul 1 2026 as MBGL); revGrowth[0] = FY26 (guide RAISED at Q3 to +7.4-8.4%, from +5.9-7.9%)
   fcfMargin25: 0.357,
@@ -34,7 +34,7 @@ export const SPGI = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 477, targetMedian: 521, targetHigh: 553, numAnalysts: 24 },  // stockanalysis.com (Oct 8 2026)
+  analystConsensus: { rating: 'Strong Buy', targetLow: 477, targetMedian: 521, targetHigh: 553, numAnalysts: 24, asOf: 'Oct 8, 2026' },  // before the latest report. After it: average $528.11 (MarketBeat, Dec 15), rating not found
   // Q3 2026 (reported Oct 27 2026, bmo) — BEAT, RAISED, AND CAPITAL IQ UP FOR REVIEW
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $3.68B, +7% YoY, against a consensus quoted anywhere from $3.64B to

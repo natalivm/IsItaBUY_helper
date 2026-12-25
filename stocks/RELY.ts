@@ -9,7 +9,7 @@ export const RELY = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 27.39,
-  fairPriceRange: '$29 - $36',  // stockanalysis.com, Oct 13 2026, before the Q3 report
+  fairPriceRange: '$29.10 avg',  // 11 analysts, MarketBeat, Dec 10 2026
   shares0: 225,           // Q3 diluted, est. from ~$67.6M net income / $0.30; 211.7M basic in Oct 2026 (~$5.8B market cap)
   rev25: 1640,            // FY2025A; revGrowth[0] = FY26 (~$1.99B: consensus, and the sum of reported quarters plus the Q4 guide)
   fcfMargin25: 0.10,      // est., after stock comp. Reported TTM FCF of $388M (~21%) moves with settlement timing
@@ -27,11 +27,12 @@ export const RELY = defineStock({
   // Revenue $509.8M (+21.5%), diluted EPS $0.30, operating income $69.4M vs $11.8M,
   // adjusted EBITDA $120.8M (24%). Active customers 10.3M (+17%), send volume +25%.
   // Q4 guide: revenue $531-533M (+20-21%), adjusted EBITDA margin near 20%.
+  // Street after the print (Dec 18): average target $29.10.
   // FY27 preview: growth at the lower end of the high teens, margin broadly flat.
   // Buyback authorization raised to $500M. Consensus (Oct) adjusted EPS FY26E $1.85;
   // that adds back stock comp and carries almost no tax, so it is not used here.
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 29, targetMedian: 32, targetHigh: 36, numAnalysts: 10 },  // stockanalysis.com, Oct 13 2026, before Q3
+  analystConsensus: { rating: 'Buy', targetAvg: 29.1, numAnalysts: 11, asOf: 'Dec 10, 2026' },  // MarketBeat, 1 Strong Buy / 10 Buy, average unchanged on Dec 18. Before the latest report: $29-36, median $32
 
   // Margins below are AFTER stock comp and move toward a normal tax rate.
   revGrowth: [

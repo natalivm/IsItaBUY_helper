@@ -9,8 +9,8 @@ export const USAR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 6.09,
-  fairPriceRange: '$21 - $45',  // stockanalysis.com, 9 analysts (Oct 2026). Stale: predates Q3 and the December share sale
-  analystConsensus: { rating: 'Strong Buy', targetLow: 21, targetMedian: 34, targetHigh: 45, numAnalysts: 9 },  // stockanalysis.com (Oct 2026). Stale: predates Q3 and the December share sale
+  fairPriceRange: '$32.29 avg',  // MarketBeat, Nov 29 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 32.29, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Buy on Dec 19, but the average predates the December share sale. Before Q3: $21-45, median $34
   shares0: 495,  // 375.3M (stockanalysis, Dec 6 2026) + 55.4M sold Dec 14 + ~15% allowance (est.) for equity the Commerce deal requires
   rev25: 1.64,  // FY2025; revGrowth[0] = FY26
   fcfMargin25: -28.6,  // TTM: -$463.0M FCF / $16.2M revenue

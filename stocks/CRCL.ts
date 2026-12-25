@@ -9,7 +9,7 @@ export const CRCL = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 47.91,
-  fairPriceRange: '$37 - $243, median $101',  // 29 analysts, stockanalysis.com, Oct 2026; stock has since roughly halved
+  fairPriceRange: '$91.44 avg',  // MarketBeat consensus, Nov 12 2026 (headline figure), after the latest report
   shares0: 256.6,  // 237.1M Class A + 19.1M Class B; options and RSUs would add more
   rev25: 2750,  // FY2025A total revenue and reserve income; revGrowth[0] = FY26
   fcfMargin25: 0.193,  // FY2025: FCF $530M
@@ -23,7 +23,7 @@ export const CRCL = defineStock({
   rsRating: 22,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
-  analystConsensus: { rating: 'Buy', targetLow: 37, targetMedian: 100.91, targetHigh: 243, numAnalysts: 29 },  // stockanalysis.com, Oct 2026
+  analystConsensus: { rating: 'Buy', targetLow: 37, targetMedian: 100.91, targetHigh: 243, numAnalysts: 29 },  // stockanalysis.com, Oct 2026, before the latest report. After it: average $91.44 (MarketBeat, Nov 12); rating not seen
 
   // Q3 2026 (reported Nov 4, 2026): revenue and reserve income $865M (+17%), reserve income
   // $658M (-8%), other revenue $207M of which $182M was the ARC token presale. RLDC margin

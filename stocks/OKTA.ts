@@ -9,8 +9,8 @@ export const OKTA = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 230.47,
-  fairPriceRange: '$127 - $250',
-  analystConsensus: { rating: 'Buy', targetLow: 127, targetMedian: 225, targetHigh: 250, numAnalysts: 44 },  // stockanalysis.com / S&P Global, Oct 15 2026, before the Q3 report
+  fairPriceRange: '$211.73 avg',  // 38 analysts, MarketBeat, Dec 23 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 211.73, numAnalysts: 38, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Earlier: $127-250, median $225 (Oct 15)
   shares0: 184.3,  // non-GAAP diluted, Q3 FY27; basic 174.9M
   rev25: 2920,  // FY26 (Jan 2026); revGrowth[0] = FY27, guided $3,241-3,245M
   fcfMargin25: 0.3,  // est.; FY27 guide is 30%

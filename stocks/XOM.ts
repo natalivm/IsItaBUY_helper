@@ -26,10 +26,19 @@ export const XOM = defineStock({
   analystConsensus: { rating: 'Buy', targetLow: 162, targetMedian: 182, targetHigh: 213, numAnalysts: 27 },  // stockanalysis, Dec 18 2026
 
   // Q3 2026 (reported Oct 30, 2026)
-  // Third-quarter profit doubled from a year earlier as refining margins surged (OGJ).
-  // TTM to Sep 30: revenue $388.2B, net income $40.6B, EPS $9.70, EBITDA $78.0B,
-  // OCF $70.6B, capex $27.6B, FCF $43.0B. Full release not opened, so segment detail
-  // and capex guidance are not recorded here.
+  // GAAP earnings $15.4B ($3.72/share), adjusted $17.5B ($4.23) vs $3.52 in Q2; the
+  // gap is mostly $2.5B of timing effects. Nine months adjusted EPS $9.82 vs $5.19.
+  // Adjusted by segment (Q2 in brackets): Upstream $7.3B ($9.2B), Energy Products
+  // $9.1B ($4.1B), Chemicals $0.7B ($1.2B), Specialty $1.3B ($1.0B).
+  // Production 4.50 Mboe/d, flat on Q2; nine months 4.53 vs 4.65 a year earlier.
+  // Operating cash flow $25.7B, FCF $19.1B, cash capex $7.0B. Returned $9.4B: $4.3B
+  // dividends, $5.1B buybacks; $20B of buybacks planned for 2027. Dividend $1.07.
+  // Cost savings since 2019 now $16.9B. Net debt $22.1B, down nearly $11B this year.
+  // TTM: revenue $388.2B, net income $40.6B, EBITDA $78.0B, FCF $43.0B.
+  // Bear point: refining more than doubled while Upstream and Chemicals fell, so the
+  // quarter leans on the least durable profit. That supports a normalized baseEps.
+  // Sources: 8-K Ex. 99.1 (SEC); stockanalysis for TTM. Call not read (only a page
+  // that comes back empty), and 2027 capex guidance is not in the release.
 
   epsCagr: [1, 6, 9],  // From the normalized base: volume growth, cost savings and ~3-4% a year of buybacks
   exitPE: [11, 14, 16],  // 14 = mid-cycle multiple on normalized earnings
@@ -50,7 +59,7 @@ export const XOM = defineStock({
 
   desc: [
     'Supply returns, oil falls back below its 2025 level and refining margins collapse from record highs. Normalized EPS barely grows and the market pays 11x. 5yr target {target} ({cagr} annualized before the dividend).',
-    'The 2026 spike fades and earnings return to a mid-cycle level that is higher than 2025, helped by low-cost barrels and buybacks. Normalized EPS grows ~6% a year at a 14x multiple. 5yr target {target} ({cagr} annualized before the dividend).',
+    'Refining earned more than drilling last quarter, which is unlikely to last. The 2026 spike fades and earnings return to a mid-cycle level that is higher than 2025, helped by low-cost barrels and buybacks. Normalized EPS grows ~6% a year at a 14x multiple. 5yr target {target} ({cagr} annualized before the dividend).',
     'Supply stays tight for years, refining stays above normal and new projects lift margins. Normalized EPS grows ~9% a year and earns 16x. 5yr target {target} ({cagr} annualized before the dividend).',
   ],
 
@@ -64,7 +73,7 @@ export const XOM = defineStock({
     fy: 'TTM Q3 2026',
     overstatementPct: 5,
     overstatementSource: 'estimated',
-    note: 'SBC and buybacks are est. (figures not found; share count is falling ~3.7% a year). SBC is immaterial against ~$40.6B of net income. Pristine.',
+    note: 'SBC is est. Buybacks run at about $20B a year ($5.1B in Q3, $20B planned for 2027). SBC is immaterial against ~$40.6B of net income. Pristine.',
   },
   debtSafety: {
     netDebt: 22100,

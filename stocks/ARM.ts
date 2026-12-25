@@ -22,14 +22,25 @@ export const ARM = defineStock({
   baseEps: 2.27,  // FY27E non-GAAP consensus (2.11-2.45) vs FY26A $1.77 (+28%). Next-12-month EPS implied by the 61x forward P/E ~$2.57; FY28E not found. TTM GAAP EPS only $0.88
   rsRating: 78,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
-  aiImpact: 'TAILWIND',  // data center royalties reported to have doubled
+  aiImpact: 'TAILWIND',  // data center royalties doubled YoY in Q2 FY27
 
-  // Q2 FY27 (reported Nov 4, 2026), first data review
-  // From article HEADLINES only (the shareholder letter could not be read): revenue
-  // $1.44B (+27%), data center royalties doubled, license revenue jumped, GAAP
-  // income fell, ambition for its own AGI CPU raised. Q3 guide not found. TTM:
-  // GAAP NI $936M, EBITDA $1.13B.
-  // SBC and buybacks: stockanalysis cash-flow page, TTM to Jun 30 2026.
+  // Q2 FY27 (reported Nov 4, 2026)
+  // Revenue $1.44B (+27%): license and other $773M (+50%, ~$100M above plan, of
+  // which $209M from SoftBank), royalties $670M (+8%). Non-GAAP EPS $0.52 (+33%),
+  // operating margin 44.2% (+300 bps), opex $774M (+19%). ACV +12%. TTM FCF $1.1B.
+  // Data center royalties doubled, physical AI +50%, edge AI about flat.
+  // GUIDE Q3: revenue $1.54B +/- $50M (+24%), EPS $0.56 +/- $0.04, opex ~$825M;
+  // royalties up only low single digits YoY.
+  // CALL: own AGI CPU target raised to up to $2B across FY27-28 (was over $1B),
+  // Meta the lead customer, first shipments in Q4 FY27. Arm share of hyperscaler
+  // server CPUs seen above 60% by end of 2026.
+  // Bear point: growth leans on lumpy licenses, a good part from its own parent;
+  // the first chip carries only 30-40% gross margin, far below the IP business;
+  // memory prices are cutting low- and mid-tier phone units; wafer, substrate
+  // and memory supply is tight.
+  // Model unchanged: the guide fits the $2.27 consensus, which needs a strong Q4.
+  // TTM: GAAP NI $936M, EBITDA $1.13B. SBC and buybacks: stockanalysis cash-flow
+  // page, TTM to Jun 30 2026. Source for the quarter: full call transcript (Webull).
 
   analystConsensus: { rating: 'Buy', targetLow: 125, targetMedian: 260, targetHigh: 500, numAnalysts: 43 },  // stockanalysis.com (Nov 17 2026)
 
@@ -49,7 +60,7 @@ export const ARM = defineStock({
   exitMultiple: [16, 26, 32],
   desc: [
     'Smartphone weakness and customer resistance to Arm selling its own chips slow royalty growth. EPS grows ~13% a year and the multiple falls to 22x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
-    'Data center share gains and richer royalty rates keep growth strong, while its own chips add revenue at lower margins. EPS compounds at ~25% and the multiple compresses to 35x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
+    'Licensing jumped 50% last quarter and data center royalties doubled, but total royalties rose only 8% as phones stalled. Data center share gains keep growth strong, while its own chips add revenue at lower margins. EPS compounds at ~25% and the multiple compresses to 35x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
     'Arm becomes the default CPU for AI servers and its own silicon succeeds alongside customers. EPS compounds at ~35% and the multiple holds at 42x. 5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
   ],
   termGrowth: [0.02, 0.025, 0.03],

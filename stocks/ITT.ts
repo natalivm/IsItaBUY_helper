@@ -9,7 +9,7 @@ export const ITT = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$175 - $285',  // stockanalysis.com analyst target range (Sep 30 2026, pre-Q3)
+  fairPriceRange: '$258.60 avg',  // MarketBeat, Dec 6 2026
   shares0: 89.2,       // outstanding, Oct 3 2026 (8-K) — up after shares issued for SPX FLOW
   rev25: 3940,         // FY2025A; revGrowth[0] = FY26 (guide +41-43%: SPX FLOW + organic +7-9%), FY27E $6.02B (+9%)
   fcfMargin25: 0.141,
@@ -35,7 +35,8 @@ export const ITT = defineStock({
   // and F-35 awards; the CFO is interim. The Q&A was behind a login, so no 2027
   // view was read. Bear point: organic sales slowed, and Motion barely grows.
   // Model: FY26 growth and FCF margin moved to the raised guide; cash, debt and
-  // shares updated. Consensus found (Sep 30) predates the raise.
+  // shares updated. Post-print average target $258.60 (Dec 6); the EPS consensus
+  // on file (Sep 30) predates the raise.
   // Sources: SEC 8-K; StatementDog transcript (partial); stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 6, 2026) — first data review
@@ -50,7 +51,7 @@ export const ITT = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 175, targetMedian: 265, targetHigh: 285, numAnalysts: 14 },  // stockanalysis.com (Sep 30 2026, pre-Q3)
+  analystConsensus: { rating: 'Buy', targetAvg: 258.6, asOf: 'Dec 6, 2026' },  // MarketBeat; 9 Buy / 1 Hold on Dec 3. Before the latest report: $175-285, median $265
   revGrowth: [
     [0.41, 0.04, 0.04, 0.03, 0.03],   // Bear: FY26 incl. SPX FLOW, then industrial cycle turns
     [0.42, 0.09, 0.08, 0.07, 0.06],   // Base: FY26 ≈ guide mid, ~$5.59B (SPX FLOW consolidated), FY27 ≈ consensus

@@ -9,7 +9,8 @@ export const WIX = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 59.17,
-  fairPriceRange: 'n/a',  // analyst targets not found
+  fairPriceRange: '$82.25 avg',  // MarketBeat, Dec 10 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 82.25, asOf: 'Dec 10, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Nov 15
   shares0: 44,            // est.: Q3 2026 basic average 42.3M + near-term vesting; period-end count not found. Converts counted in debt
   rev25: 1993,            // est.: 9M 2025 $1,468.8M actual + ~$524M for Q4 2025 (not found). revGrowth[0] = FY26
   fcfMargin25: 0.28,      // est.; 9M 2025 was 28%, before SBC

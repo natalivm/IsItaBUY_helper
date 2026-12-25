@@ -9,7 +9,7 @@ export const INTC = defineStock({
   lastReportTag: 'Q3 FY26',
   dataReviewedOn: '2026-12-19',
   currentPrice: 57.07,
-  fairPriceRange: '$80 - $200',  // stockanalysis.com analyst target range, Oct 6 2026
+  fairPriceRange: '$92.65 avg',  // 43 analysts, MarketBeat, Dec 23 2026
   shares0: 5104,          // ~5.10B diluted shares (Q2 FY26)
   rev25: 52500,           // FY2025 revenue ~$52.5B; FY26E consensus $63.1B (+20%), FY27E $72.4B (+15%)
   fcfMargin25: -0.02,     // FCF negative — massive foundry CapEx cycle
@@ -36,13 +36,13 @@ export const INTC = defineStock({
   // $29.7B vs debt $50.5B. 18A: Xeon 6+ launched, 18A-P risk production on
   // schedule, Panther Lake subset in HVM on High-NA EUV. €5B Intel 3 capacity
   // expansion. No Apple update. Q3 GUIDE: revenue $15.8-16.8B, non-GAAP GM
-  // 42%, EPS $0.38. Street: Buy (49), PT $80-200 (median $115); FY26E EPS
+  // 42%, EPS $0.38. Street then (Oct): Buy (49), PT $80-200 (median $115); FY26E EPS
   // $1.52 / rev $63.1B, FY27E $2.08 / $72.4B. ~69× FY26E.
   // ─────────────────────────────────────────────────────────────────────────
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 80, targetMedian: 115, targetHigh: 200, numAnalysts: 49 },  // stockanalysis.com, Oct 6 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 92.65, numAnalysts: 43, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Earlier: $80-200, median $115 (Oct 6)
 
   epsCagr: [10, 25, 35],   // Bull 45→35 at Q2 FY26: the base EPS rose from $0.90 to $1.52, so 45% off the new base would imply ~$9.8 FY31 EPS
   exitPE: [12, 18, 25],

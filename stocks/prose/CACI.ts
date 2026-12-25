@@ -10,7 +10,7 @@ export const prose = {
   ],
   risksToBuy: [
     'Post-ARKA leverage is substantial and requires sustained FCF execution to deleverage while interest costs run well above last year',
-    'Organic growth was slow last quarter, and guidance leans on a much stronger second half',
+    'Organic growth was slow last quarter, guidance leans on a stronger second half, and management expects contract awards to stay sluggish',
     'The stock has re-rated with momentum, so the valuation now leans on execution against a higher bar',
     'Integrating a multi-billion acquisition while managing an existing large backlog introduces meaningful operational complexity',
     'Any DOGE-driven scope creep into national-security-adjacent IT contracts beyond the current exemption ring-fence would be a surprise negative',

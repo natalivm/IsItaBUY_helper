@@ -36,11 +36,16 @@ export const FICO = defineStock({
   // declined to say. Direct licensing covers ~73% of reseller volume.
   // Balance sheet: $3.0B of FY26 buybacks took debt to $5.26B, net leverage
   // 3.29x EBITDA; buybacks PAUSED in Q4 to pay debt down, resuming later.
+  // CALL (full transcript): guidance comes once 2027 pricing is settled. FICO will stop disclosing
+  // program terms, prices and adoption. The CEO sees no share loss outside conforming mortgages and
+  // had "no update" on GSE approval of 10T; FHA uses 10T from Jan 1 2027. Platform growth should be
+  // "very high" in FY27 while services revenue falls. He called debt paydown a "1- or 2-quarter
+  // thing" before buybacks return; the CFO would not commit to a date.
   // Bear point: years of price increases have stopped, and disclosure on pricing
-  // will shrink. Model: FY26 is reported, so rev25 and every path roll forward
+  // will shrink: three analysts asked about blended price and got no answer. Model: FY26 is reported, so rev25 and every path roll forward
   // one year (FY27+ growth and margins unchanged, last year repeated); debt and
   // share count are now the real figures. A price freeze fits the stored path.
-  // Sources: FICO release (Business Wire, Nov 4 2026); Zacks call summary.
+  // Sources: FICO release (Business Wire, Nov 4 2026); TradingKey call transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // MONOPOLY BREAK — FHFA, SEPTEMBER 2026 (the thesis-changing event)

@@ -27,10 +27,16 @@ export type AnalystRating = 'Strong Buy' | 'Buy' | 'Hold' | 'Sell' | 'Strong Sel
 
 export interface AnalystConsensus {
   rating: AnalystRating;
-  targetLow: number;
-  targetMedian: number;
-  targetHigh: number;
-  numAnalysts: number;
+  /** The full range, where a source gives one: low, median and high from the same page. */
+  targetLow?: number;
+  targetMedian?: number;
+  targetHigh?: number;
+  /** Set instead of the range when only an average is published (MarketBeat). Never mix the
+   * two: an average from December beside a low and high from October is two data sets. */
+  targetAvg?: number;
+  numAnalysts?: number;
+  /** When the figures were published, e.g. 'Dec 18, 2026'. Shown on the panel. */
+  asOf?: string;
 }
 
 export interface ScenarioConfig {

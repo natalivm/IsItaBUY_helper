@@ -10,6 +10,7 @@ export const P = defineStock({
   dataReviewedOn: '2026-12-21',
   currentPrice: 140.69,
   fairPriceRange: '$89 - $215',  // analyst range; average ~$151, "Moderate Buy" (Dec 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 148.4, asOf: 'Nov 26, 2026' },  // MarketBeat, after the latest report. Rating still Moderate Buy on Dec 21
   shares0: 351,           // Q3 FY27 diluted weighted-average 350.8M
   rev25: 3600,            // FY2026A (FYE ~Feb 1 2026), approximate; revGrowth[0] = FY27 (guide $5.20-5.21B)
   fcfMargin25: 0.14,

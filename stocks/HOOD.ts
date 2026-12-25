@@ -9,7 +9,7 @@ export const HOOD = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 76.64,
-  fairPriceRange: '$57 - $170, median $138',  // 32 analysts, stockanalysis.com, Oct 2026, before Q3 results
+  fairPriceRange: '$119.79 avg',  // 32 analysts, MarketBeat, Dec 24 2026
   shares0: 911,  // Q3 2026 diluted average; 900.5M outstanding
   rev25: 4470,  // FY2025A; revGrowth[0] = FY26
   fcfMargin25: 0.363,  // FY2025: FCF $1,623M; swings with customer balances
@@ -19,11 +19,11 @@ export const HOOD = defineStock({
   beta: 2,  // est.; measured 5Y 2.57
   costDebt: 0.05,
   modelType: 'EPS_PE',
-  baseEps: 2.17,  // TTM GAAP: $1.98B / 911M. FY26 consensus was $2.54 before the Q3 miss (basis unclear); Dec forward P/E of 27.4 implies ~$2.67 next year
+  baseEps: 2.17,  // TTM GAAP: $1.98B / 911M. FY26 consensus is $2.00 (MarketBeat, Dec 24; was $2.54 before the Q3 miss); Dec forward P/E of 27.4 implies ~$2.67 next year
   rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
-  analystConsensus: { rating: 'Buy', targetLow: 57, targetMedian: 138, targetHigh: 170, numAnalysts: 32 },  // stockanalysis.com, Oct 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 119.79, numAnalysts: 32, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Earlier: $57-170, median $138 (Oct)
 
   // Q3 2026 (reported Oct 27, 2026): revenue $1,424M (+12%): transactions $867M, net
   // interest $415M, other $142M. Diluted EPS $0.51 (-16%), adj. EBITDA $808M (+9%). Platform

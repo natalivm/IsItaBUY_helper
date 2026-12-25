@@ -9,13 +9,13 @@ export const PINS = defineStock({
   currentPrice: 20.61,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$22 - $42',  // stockanalysis.com analyst target range (Aug 20 2026)
-  shares0: 566.3,      // 566.31M (stockanalysis, Oct 2026) — down from ~676M after heavy repurchases
+  fairPriceRange: '$25.72 avg',  // MarketBeat consensus, Dec 21 2026
+  shares0: 572.6,      // Sep 30 2026 outstanding: 499.4M Class A + 73.3M Class B (Q3 release) — down from ~676M after heavy repurchases
   rev25: 4222,         // FY2025A; revGrowth[0] = FY26 (~+14% on 9M actuals + Q4 guide; the Oct consensus of $4.91B, +16%, is out of reach)
   fcfMargin25: 0.297,
   taxRate: 0.21,
-  cash: 1500,          // Sep 30 2026 cash + marketable securities (Q3 call)
-  debt: 1200,          // Jun 2026 figure, NOT refreshed (Q3 balance sheet not read); new borrowings alongside the buyback (was debt-free)
+  cash: 1470,          // Sep 30 2026: $654M cash + $816M marketable securities (Q3 release)
+  debt: 1196,          // Sep 30 2026: $982M convertible notes (net, issued in 2026) + $214M operating leases
   beta: 1.58,
   rsRating: 78,        // IBD RS per user, 10/11/2026 (was 33)
   rsTrend: 'rising',
@@ -36,8 +36,10 @@ export const PINS = defineStock({
   // date given; cross-border spend is not expected back for the holidays.
   // Model: FY26 +16%→+14%, FY27 +12%→+10% (the Q4 guide midpoint), bear and bull
   // FY26 to the same range. Margins HELD: the ~30% EBITDA guide did not move.
-  // Street targets below pre-date the print.
-  // Sources: Motley Fool Q3 2026 transcript (via Mitrade); StockStory.
+  // Balance sheet: $1.47B cash and securities vs $982M of convertible notes issued this
+  // year; $2.0B of buybacks in nine months, none in Q3. GAAP net income $21.5M.
+  // Average target refreshed Dec 21 ($25.72); the range below pre-dates the print.
+  // Sources: Pinterest Q3 press release; Motley Fool transcript (via Mitrade); StockStory.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 4, 2026) — first data review
@@ -52,7 +54,7 @@ export const PINS = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 22, targetMedian: 29, targetHigh: 42.36, numAnalysts: 38 },  // stockanalysis.com (Aug 20 2026) — pre-Q3 print
+  analystConsensus: { rating: 'Buy', targetLow: 22, targetMedian: 29, targetHigh: 42.36, numAnalysts: 38, asOf: 'Aug 20, 2026' },  // before the latest report. After it: average $25.72 (MarketBeat, Dec 21), rating not found
   revGrowth: [
     [0.13, 0.06, 0.05, 0.04, 0.04],   // Bear: FY26 at the low end of the Q4 guide, then GenAI search erodes discovery
     [0.14, 0.10, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $4.8B (9M + Q4 guide), FY27 at the Q4 2026 guided pace
@@ -80,9 +82,9 @@ export const PINS = defineStock({
   bullMaOptVal: 15.42 * 676.0 * 0.07,
 
   debtSafety: {
-    netDebt: -300,         // ~$1.5B cash and securities (Sep 2026) − ~$1.20B debt (Jun 2026, not refreshed)
+    netDebt: -274,         // Sep 30 2026: $1,470M cash and securities − $982M convertible notes − $214M leases
     ebitda: 1400,          // FY26E adj. EBITDA (~30% × ~$4.9B); GAAP TTM EBITDA only ~$0.3B (SBC-heavy)
     fy: 'FY26E',
-    note: 'Slightly net cash after debt-funded buybacks. Step 1 GREEN — but no longer the cash-rich, debt-free balance sheet of 2025.',
+    note: 'Slightly net cash after issuing about $1B of convertible notes in a year of heavy buybacks. Step 1 GREEN — but no longer the cash-rich, debt-free balance sheet of 2025.',
   },
 });

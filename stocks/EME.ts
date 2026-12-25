@@ -35,17 +35,19 @@ export const EME = defineStock({
   // (from 9.5-9.8%), non-GAAP EPS $34.50-35.50 (from $32.00-33.25).
   // BEAR POINT: Mechanical margin fell 80bps while its revenue rose 43%, and all the
   // growth is in the two data-center-exposed construction segments.
-  // CALL (summary only, not the transcript): data-center RPO is $8.74B, more than double a
-  // year ago, and data centers are about a third of 2026 revenue. Management put the Mechanical
-  // margin drop on more construction-manager / prime-contractor jobs and guaranteed-maximum or
-  // cost-plus contracts, which carry thinner markups. FY26 operating cash flow ~$1.5-1.7B. No
-  // 2027 figures in the summary.
+  // CALL (full transcript): data-center RPO is $8.74B (+13% q/q), data centers are about a
+  // third of year-to-date revenue, and the CEO says they "keep growing", if unevenly, with
+  // no schedule pushouts from moratorium talk. Mechanical margin pressure (more cost-plus
+  // and guaranteed-maximum work) should last ~12 months, inside a 12-12.5% band; Electrical
+  // 12-13%. FY26 operating cash flow ~$1.5-1.7B. He declined to guide 2027 beyond outgrowing
+  // non-residential construction by ~6 points. ~$128M of deal amortization lands in 2027.
+  // Bear point: customer prepayments would reverse out of cash if growth slows.
   // MODEL: baseEps 32.86 -> 35.00 (guide mid, same fiscal year). epsCagr held at
   // [5,11,16]: RPO is growing faster than the path assumes. FY26 revGrowth to guide.
   // Post-print Street (Nov 17): Buy (13), PT $690-1,200, median $863.50 (was $1,047): targets
   // came DOWN after the raise. FY26E EPS $34.94. FY27E $41.29 (Zacks consensus, Dec 22), +18%
   // on the new base, so the 11% path is not double-counting the raise.
-  // Sources: EMCOR 8-K (Oct 29); dailypolitical/MarketBeat call highlights; stockanalysis.com.
+  // Sources: EMCOR 8-K (Oct 29); Motley Fool transcript; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 30, 2026) — first data review

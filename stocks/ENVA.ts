@@ -9,7 +9,7 @@ export const ENVA = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-25',
   currentPrice: 174.33,
-  fairPriceRange: '$215 - $285',  // stockanalysis.com analyst target range (Oct 7 2026) — PRE-Q3, see the Oct 2026 note
+  fairPriceRange: '$239 avg',  // 6 analysts, MarketBeat, Dec 25 2026; the last full range was $215-285 on Oct 7, before Q3
   // Q3 2026 (reported Oct 22 2026, the session before a -6.6% day)
   // ─────────────────────────────────────────────────────────────────────────
   // The quarter was good on every operating line. Revenue $1.01B (+26%, first
@@ -28,10 +28,10 @@ export const ENVA = defineStock({
   // against the $17.27 FY26E base that is 9.6x, and 7.9x on the $20.96 FY27E —
   // already at the BASE exitPE of 10 in the scenarios below, with the bear case
   // at 7. baseEps is LEFT AT 17.27: Q3 beat, so if anything it is conservative,
-  // but the post-print consensus was not available here and a number nobody
-  // published is not an input. analystConsensus and fairPriceRange are Oct 7,
-  // before the print and before most of the fall — treat them as stale rather
-  // than as 30% upside.
+  // and the Q4 guide (adj. EPS +30-35%) supports it. After the print (Dec 25):
+  // Buy (6), average target $239.00; Citizens JMP $220 and TD Cowen $224 were both
+  // raised on Oct 23. MarketBeat's $16.32 for FY26 sits below what the guide
+  // implies, so it looks like another basis and is not used.
   // ─────────────────────────────────────────────────────────────────────────
   shares0: 24.7,         // Q1 2026: ~110K shares repurchased; was 24.8M
   rev25: 3200,           // FY2025 net revenue ~$3.2B (Q4'25: $839M × annualized); Q1 2026 was record $875M
@@ -64,7 +64,7 @@ export const ENVA = defineStock({
   exitPE: [7, 10, 13],
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 215, targetMedian: 220.5, targetHigh: 285, numAnalysts: 6 },  // stockanalysis.com (Oct 7 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 239, numAnalysts: 6, asOf: 'Dec 25, 2026' },  // MarketBeat, after the latest report. Before it: $215-285, median $220.5
   revGrowth: [
     [0.08, 0.06, 0.05, 0.04, 0.03],     // BEAR: recession + charge-off spike
     [0.20, 0.17, 0.13, 0.10, 0.08],     // BASE: FY26 ≈ $3.86B consensus (+21%), FY27 ≈ $4.5B

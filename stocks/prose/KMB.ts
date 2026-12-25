@@ -3,14 +3,14 @@
 export const prose = {
   reasonsToBuy: [
     'Kenvue adds well-known health brands and doubles the size of the company',
-    'Large planned cost savings give earnings growth that does not depend on volume',
+    'Large planned cost savings, mostly due within two years, do not depend on volume',
     'Diapers, tissue and medicine are bought in good times and bad',
     'A decades-long record of dividend increases pays holders to wait',
   ],
   risksToBuy: [
     'Integrating a company of similar size is difficult and can distract management',
     'The deal added substantial debt and nearly doubled the share count',
-    'Organic sales were already slipping before the acquisition closed',
+    'A social-media scare in China has badly hurt diaper sales, and recovery will take time',
     'Kenvue brings product litigation and brands that had been losing momentum',
     'Store brands compete hard in tissue and diapers when shoppers are stretched',
   ],

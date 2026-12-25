@@ -9,7 +9,7 @@ export const GLW = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
   currentPrice: 107.11,
-  fairPriceRange: '$129 - $238',  // stockanalysis.com analyst target range, Oct 9 2026
+  fairPriceRange: '$172.18 avg',  // 18 analysts, MarketBeat, Dec 17 2026
   shares0: 875,        // Q2 2026 diluted shares
   rev25: 16410,        // FY2025 core sales $16.41B (GAAP $15.63B); Q3 2026 core sales $5.08B (+19%), Q4 guided $5.2-5.3B (+19%); FY27E $23.10B (+20%)
   fcfMargin25: 0.105,  // FY25 adjusted FCF $1.72B on core sales
@@ -39,7 +39,7 @@ export const GLW = defineStock({
   // only in line with the Street, stock fell ~20% on the print. Springboard
   // upgraded: $20B annualized sales run rate by end-2026, $30B by end-2028,
   // $40B by end-2030 (~19% CAGR). Stock ran from ~$77 to ~$272 over the past
-  // year before a sharp AI-trade pullback. Street: Buy (18), PT $129-238
+  // year before a sharp AI-trade pullback. Street then (Oct): Buy (18), PT $129-238
   // (median $182); FY26E EPS $3.29 / rev $19.31B, FY27E $4.37 / $23.10B.
   // ~44× FY26E / ~34× FY27E at $146. Next report Oct 27 2026 (BMO).
   // ─────────────────────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ export const GLW = defineStock({
   exitPE: [16, 25, 32],
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Buy', targetLow: 129, targetMedian: 182, targetHigh: 238, numAnalysts: 18 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 172.18, numAnalysts: 18, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report. Earlier: $129-238, median $182 (Oct 9)
   revGrowth: [
     [0.16, 0.05, 0.04, 0.03, 0.03],   // Bear: FY26 ~locked (H1 + Q3 guide); AI fiber digestion from 2027
     [0.18, 0.19, 0.15, 0.13, 0.11],   // Base: FY26/FY27 ≈ consensus $19.3B / $23.1B, then decelerates below Springboard

@@ -1,13 +1,13 @@
 export const prose = {
   reasonsToBuy: [
     'Late-stage trials in severe high triglycerides met their goals and are under priority review',
-    'The first in-house drug is already launched and prescriptions are building',
+    'The first in-house drug is launched and weekly prescriptions have roughly doubled',
     'Large partners fund part of the pipeline and pay milestones and royalties',
     'The delivery platform reaches several tissues beyond the liver',
   ],
   risksToBuy: [
-    'Losses are heavy and partner revenue swings widely from year to year',
-    'A competing triglyceride drug has a head start with the same doctors',
+    'Losses are heavy, own-drug sales are tiny and partner revenue swings widely',
+    'A competing triglyceride drug has a head start, and its own launch looks slow',
     'Obesity results have not convinced investors against established rivals',
     'Debt and sold royalties now claim part of future cash flow',
     'Weak price momentum shows the market doubts the launch forecasts',

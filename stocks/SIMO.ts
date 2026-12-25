@@ -9,7 +9,7 @@ export const SIMO = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 154.47,   // very volatile; 52wk ~$70-$355
-  fairPriceRange: '$325 - $450',  // stockanalysis.com analyst target range, Sep 30 2026
+  fairPriceRange: '$328.75 avg',  // 9 analysts, MarketBeat, Dec 13 2026
   shares0: 34,            // ~33.7M ADS; mkt cap ~$10.4B
   rev25: 886,             // FY2025 revenue $885.6M (+10.2%); nine months of 2026 $1.353B + Q4 guide $588-616M = ~$1.96B (+121%)
   fcfMargin25: 0.08,      // FY25 FCF margin just 0.7% ($6.3M) and operating cash flow is -$351M for the first nine months of 2026 on the inventory build; normalizes ~12-15%
@@ -42,8 +42,8 @@ export const SIMO = defineStock({
   // price exposure, consumer weakness and inventory funding.
   // MODEL: baseEps $11.14 -> $13.63 (same fiscal year); epsCagr cut 2 pts in
   // each case; exit multiples unchanged. Post-print consensus (Yahoo, Nov 18):
-  // FY26E $13.63, FY27E $21.55 / rev $2.75B. Analyst targets below are still the
-  // October set, taken before this report.
+  // FY26E $13.63, FY27E $21.55 / rev $2.75B. Analyst target below is MarketBeat's
+  // December average.
   // Sources: Silicon Motion 6-K press release (SEC); Webull transcript; Yahoo Finance.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -63,7 +63,7 @@ export const SIMO = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 325, targetMedian: 352.5, targetHigh: 450, numAnalysts: 12 },  // stockanalysis.com, Sep 30 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 328.75, numAnalysts: 9, asOf: 'Dec 13, 2026' },  // MarketBeat, after the latest report. 9 Buy. Before it: $325-450, median $352.50 (Sep 30)
 
   epsCagr: [2, 8, 16],    // each cut 2 pts at Q3 2026: the FY26 base rose 22%, so part of the old growth is now in the base
   exitPE: [12, 16, 22],

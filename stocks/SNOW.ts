@@ -6,7 +6,7 @@ export const SNOW = defineStock({
   sector: 'Cloud Data Platform / AI Analytics',
   themeColor: '#29B5E8',
   currentPrice: 298.45,
-  fairPriceRange: '$280 - $540',  // stockanalysis.com analyst target range, Nov 12 2026 (pre-Q3 print)
+  fairPriceRange: '$422.63 avg',  // 39 analysts, MarketBeat, Dec 25 2026; the $280-540 range of Nov 12 predates the Q3 print
   shares0: 354,           // Q3 FY27 GAAP weighted average 353.5M (FY27 non-GAAP diluted guide 383M)
   rev25: 4684,            // FY26 total revenue ($4.684B, ended Jan 31, 2026); FY27 product revenue guide $6.232B (+39%); ~$6.45B total incl. services at the 9M run-rate
   fcfMargin25: 0.23,      // TTM FCF margin ~23% (P/FCF 51.93 at $175.26 pre-earnings)
@@ -16,7 +16,7 @@ export const SNOW = defineStock({
   beta: 1.15,
   costDebt: 0.035,
   modelType: 'EPS_PE',
-  baseEps: 2.22,          // FY27E non-GAAP EPS — stockanalysis consensus Oct 7 2026 (FY28E $3.01, +36%), $2.23 on Nov 12. No post-Q3 figure was readable: op margin guide rose to 15%, but Q3 EPS missed ($0.57 vs $0.60). Q2 FY27 raised FY27 product revenue to $6.07B and op margin to 14.5%. Earlier (post-Q1): Q1 actuals $0.39 vs $0.32 (+22% beat). FY27 guided $5.84B product revenue + 13.5% non-GAAP op margin (raised from 12.5%); at ~20% non-GAAP tax + ~$180M interest income on $4B liquid ÷ ~348M diluted shares ≈ $2.20 full year.
+  baseEps: 2.22,          // FY27E non-GAAP EPS — stockanalysis consensus Oct 7 2026 (FY28E $3.01, +36%), $2.23 on Nov 12. No post-Q3 non-GAAP figure was found (MarketBeat's -$1.39 looks GAAP): op margin guide rose to 15%, but Q3 EPS missed ($0.57 vs $0.60). Q2 FY27 raised FY27 product revenue to $6.07B and op margin to 14.5%. Earlier (post-Q1): Q1 actuals $0.39 vs $0.32 (+22% beat). FY27 guided $5.84B product revenue + 13.5% non-GAAP op margin (raised from 12.5%); at ~20% non-GAAP tax + ~$180M interest income on $4B liquid ÷ ~348M diluted shares ≈ $2.20 full year.
   rsRating: 98,          // IBD RS per user, 10/10/2026 (was 72)
   rsTrend: 'rising',      // +24% post-Q1, +23% post-Q2; ~$218 (late May) → ~$369
   aiImpact: 'TAILWIND',
@@ -43,7 +43,8 @@ export const SNOW = defineStock({
   // accounts (+2,700). Observe adds ~1 point of FY27 growth. No FY28 guide, but GAAP profitability
   // in Q4 FY28 is still the target. Convert proceeds retired part of the 2027 notes and may fund
   // buybacks or deals. Bear point: analysts pressed on where AI gross margin bottoms; no floor given.
-  // Non-GAAP EPS $0.57 missed the $0.60 consensus. Targets below are the Nov 12 set, before the print.
+  // Non-GAAP EPS $0.57 missed the $0.60 consensus. After the print (Dec 25): Moderate Buy (39), average target $422.63;
+  // Morgan Stanley $470 -> $435, Truist $425 -> $450.
   // Sources: SNOW 8-K press release (sec.gov, Dec 2 2026); Benzinga transcript; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -79,7 +80,7 @@ export const SNOW = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 280, targetMedian: 447, targetHigh: 540, numAnalysts: 51 },  // stockanalysis.com, Nov 12 2026 (pre-Q3 print)
+  analystConsensus: { rating: 'Buy', targetAvg: 422.63, numAnalysts: 39, asOf: 'Dec 25, 2026' },  // MarketBeat, after the latest report. Before it: $280-540, median $447
 
   revGrowth: [
     [0.375, 0.15, 0.13, 0.11, 0.09], // Bear: FY27 locked by 9M + Q4 guide; Databricks + hyperscaler competition erodes growth after

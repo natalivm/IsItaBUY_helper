@@ -9,7 +9,7 @@ export const TLN = defineStock({
   currentPrice: 439.32,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$307 - $560',  // stockanalysis.com analyst target range (Sep 30 2026)
+  fairPriceRange: '$458.14 avg',  // MarketBeat consensus, Dec 5 2026
   shares0: 43.5,   // 47.32M at Sep 30 2026 less ~3.8M received Oct 1 under the $1.5B accelerated buyback
   rev25: 2630,     // FY2025A (was 2,430); revGrowth[0] = FY26 (consensus $4.53B, +72% with ECP + Cornerstone plants), FY27E $5.24B
   fcfMargin25: 0.20,
@@ -35,13 +35,16 @@ export const TLN = defineStock({
   // Hedged ~80% of Q4 2026, ~70% of 2027, ~35% of 2028. Leverage target 3.5x.
   // BEAR POINT: the buyback was paid for with future capacity revenue, on a balance
   // sheet with ~$9.2B of net debt, and 2028 is mostly unhedged.
-  // CALL (summary, not the transcript): FCF/share seen at a $48 midpoint for 2028 and $46-50 for
-  // 2029 before buybacks (~$53 and $56-60 with them), i.e. flat in 2029 without new repurchases;
-  // the 2029 view needs no new data-center contracts. ~70% of FCF goes to holders. 3.5x leverage
-  // expected in 2H 2027. Marketing 6 GW of existing plants to large loads, with no set timetable.
+  // CALL (full transcript): management's 2027 FCF/share is ~$38 on ~42.9M shares after the
+  // buyback. $48 midpoint for 2028 (raised ~20% in a quarter) and $46-50 for 2029, or ~$53
+  // and $56-60 with capital returns, so 2029 is flat without repurchases. None of it needs
+  // new data-center contracts. Amazon's minimum reaches 840 MW in 2029; speeding it up a
+  // year adds ~$2 a share. ~70% of FCF goes to holders. Leverage is back at 3.5x in 2H 2027.
+  // On non-nuclear data-center deals the CEO said only "they're coming".
+  // Analysts pressed on the widening price gap in its PPL zone (each $5/MWh is ~$5 a share).
   // MODEL: shares0 47.91 -> 43.5; cash / debt to Sep 30. baseEps stays on FY26 until
   // the year is reported; epsCagr held as a deliberate haircut to the 2027 guide.
-  // Analyst targets were NOT refreshed. Sources: Talen 8-K (Nov 3); MarketBeat.
+  // Average target refreshed Dec 5; the range below predates Q3. Sources: Talen 8-K (Nov 3); Motley Fool transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
@@ -61,7 +64,7 @@ export const TLN = defineStock({
   exitPE: [10, 14, 18],   // P/FCF exits for a levered IPP (was [13,18,24] on a lower base)
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Buy', targetLow: 307, targetMedian: 470, targetHigh: 560, numAnalysts: 17 },  // stockanalysis.com (Sep 30 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 307, targetMedian: 470, targetHigh: 560, numAnalysts: 17, asOf: 'Sep 30, 2026' },  // before the latest report. After it: average $458.14 (MarketBeat, Dec 5), rating not found
   revGrowth: [
     [0.55, 0.05, 0.03, 0.03, 0.03],  // Bear: acquisitions consolidate, then PJM reform headwinds + soft power prices
     [0.70, 0.15, 0.08, 0.07, 0.06],  // Base: FY26 ≈ $4.5B with ECP + Cornerstone, FY27 ≈ consensus

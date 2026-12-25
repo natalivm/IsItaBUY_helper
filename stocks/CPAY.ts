@@ -9,7 +9,7 @@ export const CPAY = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 470.85,
-  fairPriceRange: '$390 - $536',  // stockanalysis.com, Oct 2026 (before the Q3 report); the average had risen to $508.59 by Dec 13
+  fairPriceRange: '$494.06 avg',  // 16 analysts, MarketBeat, Dec 18 2026; the last full range was $390-536 in Oct, before Q3 (Redburn has since set $568)
   shares0: 63.97,         // stockanalysis, Dec 2026; x price = ~$30.1B
   rev25: 4530,            // FY2025A; revGrowth[0] = FY26 (guide $5.34-5.36B, +18%, includes Alpha acquired in Q4 2025)
   fcfMargin25: 0.25,      // est. from TTM FCF $1.33B / $5.23B; FY25 figure not found
@@ -19,7 +19,7 @@ export const CPAY = defineStock({
   beta: 0.87,
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
-  baseEps: 28,            // FY26 adjusted guide $27.90-28.10 (consensus $27.41 predates the raise); FY27E ~$31.57 (Oct), +13%
+  baseEps: 28,            // FY26 adjusted guide $27.90-28.10 (the Oct consensus of $27.41 predates the raise; MarketBeat's $26.55 on Dec 18 is below the guide, so on another basis); FY27E ~$31.57 (Oct), +13%
   rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
@@ -30,8 +30,9 @@ export const CPAY = defineStock({
   // EBITDA $793.8M (57.4%). FY26 raised: revenue $5.34-5.36B, adjusted EPS
   // $27.90-28.10. Q4 ~$1.37B / $7.65. Bought back $1.85B in nine months. Sold
   // PayByPhone in March; maintenance business held for sale, proceeds to cut debt.
+  // Street after the print (Dec 18): Moderate Buy (16), average target $494.06.
 
-  analystConsensus: { rating: 'Buy', targetLow: 390, targetMedian: 455, targetHigh: 536, numAnalysts: 16 },  // stockanalysis.com, Oct 2026, before Q3
+  analystConsensus: { rating: 'Buy', targetAvg: 494.06, numAnalysts: 16, asOf: 'Dec 18, 2026' },  // MarketBeat, after the latest report. Before it: $390-536, median $455
 
   epsCagr: [5, 12, 16],   // Base: FY27 near consensus (+13%), fading to ~11%: ~8-9% revenue plus buybacks
   exitPE: [11, 15, 19],   // now ~17x; a levered ~10% grower with fuel and FX exposure

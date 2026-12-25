@@ -33,14 +33,20 @@ export const RKLB = defineStock({
   // IRIDIUM: ~$8B purchase announced Jun 29, still pending; funded by a
   // completed ATM ($3.9B raised in 9M). Shares incl. preferred ~680M (+14% in
   // a quarter). Cash and securities ~$4.7B.
-  // CALL (StockStory summary, not the transcript): eight Neutron flights sold
-  // at a new $70M base price; $470M of new space-systems deals; cash use stays
-  // elevated until Neutron flies. The stock fell after the print.
+  // CALL (full transcript): the CEO tied the Neutron delay to voids found in the Stage 1
+  // propellant tank's forward dome; a replacement is laminated, but tank tests, wet dress
+  // rehearsals and static fires are all still ahead and he would give no date inside 2027.
+  // Eight Neutron flights sold at a new $70M base price, with deposits and cancellation
+  // fees. ~33% of backlog (~$1.2B) should convert within 12 months. Iridium is fully
+  // financed with shareholder approval; regulators remain. Adj. EBITDA should turn positive
+  // ~6 months after a successful Neutron test flight.
+  // BEAR POINT: free cash outflow stays elevated until Neutron flies, and a loss reserve is
+  // already booked on its second flight. The stock fell after the print.
   // Street (Dec 18): Buy (22), PT $40-127 (median $95, was $107); FY26E rev
   // $984M / EPS $0.01. FY27E not visible (paywalled).
   // MODEL: shares, cash and debt from the 8-K; FY26 growth moved to the guide;
   // later years unchanged. Standalone — Iridium is not modelled until it closes.
-  // Sources: SEC 8-K, StockStory, stockanalysis.com, Workboat (deal size).
+  // Sources: SEC 8-K, Motley Fool transcript, stockanalysis.com, Workboat (deal size).
   // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 10, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

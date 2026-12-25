@@ -29,16 +29,18 @@ export const WWD = defineStock({
   // adj. EPS $9.78 (+42%, above the $9.30-9.50 guide), FCF $327M after $319M
   // capex. Segment margins: aerospace 23.6%, industrial 19.6%. $711M of buybacks.
   // FY27 GUIDE: sales +6-10% (aerospace +8-13%, industrial +1-5%), adj. EPS
-  // $10.20-10.70, FCF $400-450M, capex ~$290M. CALL: data-center power demand
-  // shifts industrial mix toward lower-margin OE; China on-highway wind-down
-  // is a $110M headwind (industrial ~+11% without it); two plant closures and
-  // six work transfers weigh on FY27, ~$50M/yr margin benefit from 2028.
+  // $10.20-10.70, FCF $400-450M, capex ~$290M.
+  // CALL (full transcript): data-center power demand shifts industrial mix toward lower-margin
+  // OE; the China on-highway wind-down is a $110M headwind (industrial ~+11% without it). Two
+  // plant closures, six work transfers and the Spartanburg start cost aerospace ~150 bps of 2027
+  // margin, against ~$50M a year of benefit from 2028. Price adds ~4%. Legacy CFM56/V2500 volume
+  // and spare-unit sales are guided flat, and management conceded airlines could defer.
   // BEAR: growth steps down from +22%, industrial margin guided BELOW FY26
   // (18.2-18.7%), interest cost rises to ~$75M from ~$50M.
   // Street (Dec 4): Strong Buy (12), PT $380-487 (median $423); FY27E $4.74B / $10.73.
   // MODEL: base year rolled to FY26A, baseEps to FY27E, growth/margin paths
   // shifted a year; epsCagr [7,13,20] -> [6,12,18] so FY27 is not counted twice.
-  // Sources: 8-K Ex. 99.1, MarketBeat call summary (no full transcript read),
+  // Sources: 8-K Ex. 99.1, Motley Fool transcript,
   // stockanalysis.com forecast page.
   // ─────────────────────────────────────────────────────────────────────────
   // Q3 FY26 UPDATE (Jul 29, 2026) — first data review

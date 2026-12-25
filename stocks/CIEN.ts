@@ -9,7 +9,7 @@ export const CIEN = defineStock({
   sector: 'Optical Networking / Telecom Infrastructure',
   themeColor: '#0ea5e9',
   currentPrice: 267.35,
-  fairPriceRange: '$347 - $660',  // stockanalysis.com analyst target range, Nov 17 2026 (pre-Q4 print)
+  fairPriceRange: '$423.37 avg',  // 21 analysts, MarketBeat, Dec 16 2026, after several cuts on the Q4 print; the $347-660 range of Nov 17 predates it
   shares0: 141,
   rev25: 6467,         // FY26A (Oct 2026) $6.47B (+36%) — base year rolled Dec 2026; revGrowth[0] = FY27 (guide $8.60B ±$0.2B, +33%)
   fcfMargin25: 0.106,  // FY26A FCF $684M
@@ -32,7 +32,8 @@ export const CIEN = defineStock({
   // three hyperscalers; $14B FY29 revenue target reiterated; new $5B buyback.
   // BEAR POINT: two hyperscalers were 38% of FY26 sales (42% in Q4), and most
   // of the FY27 margin gain is pencilled in for the second half.
-  // Street: Buy (21), PT $347-660 (median $536.50) as of Nov 17, pre-print.
+  // Street after the print (Dec 16): Moderate Buy (21), average target $423.37 after
+  // cuts (Citi $658 -> $500, Barclays $548 -> $380); FY27E EPS $10.40, Northland $11.74.
   // MODEL: base year rolled to FY26A, so paths shifted a year; FY28 raised to
   // +18% on the backlog; FCF margins +2 pts on the 27% op margin guide; cash
   // and debt replaced with the reported figures (debt was understated by $3B).
@@ -49,7 +50,7 @@ export const CIEN = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 347, targetMedian: 536.5, targetHigh: 660, numAnalysts: 21 },  // stockanalysis.com, Nov 17 2026 — pre-print; no post-print consensus found
+  analystConsensus: { rating: 'Buy', targetAvg: 423.37, numAnalysts: 21, asOf: 'Dec 16, 2026' },  // MarketBeat, after the latest report. Before it: $347-660, median $536.5
   revGrowth: [
     [0.30, 0.06, 0.05, 0.04, 0.03],   // Bear: FY27 at the guide low end ($8.4B); optical spend normalizes after
     [0.32, 0.18, 0.12, 0.09, 0.08],   // Base: FY27 ≈ $8.5B; FY28 +18% on a $10.9B backlog that runs into 2028 — FY29 ~$11.3B, well short of mgmt's $14B target

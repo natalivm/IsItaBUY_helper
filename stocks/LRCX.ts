@@ -30,16 +30,19 @@ export const LRCX = defineStock({
   // $1.78B). China 35%, Korea 20%, Taiwan 18% of revenue. Operating cash flow
   // $3.5B, buybacks $1.0B. DEC-QTR GUIDE: revenue $8.60B ±$0.4B, GM 52.5%, op
   // margin 40.5%, EPS $2.33 ±$0.15.
-  // CALL (summary read, not the transcript): CY26 WFE mid-$150B; first look at
-  // CY27 is >$200B, led by DRAM, leading-edge logic and NAND. Support revenue
-  // +30% in CY26, +15% in CY27. GM flat near term, mid-50s over several years.
-  // BEAR POINT: China is still over a third of sales, and the stock fell
-  // through Q4 on memory-capex and export-control worries.
+  // CALL (full transcript): CY26 WFE mid-$150B; first look at CY27 is above $200B, led by
+  // DRAM, then foundry/logic, then NAND, with clean-room space and parts limiting how much
+  // ships. CY26 systems revenue up well over 40%; support revenue +30% in CY26 and +15% or
+  // more in CY27. The CFO sees GM flat near term, mid-50s over several years, and China
+  // "meaningfully down" as a share of December revenue.
+  // BEAR POINT: 2026 WFE rose partly because customers squeezed clean rooms and pulled
+  // projects forward; the NAND upgrade cycle finishes in 2027. China was still 35% of sales,
+  // and the stock fell through Q4 on memory-capex and export-control worries.
   // Street (Dec 10): Strong Buy (34), PT $230-500 (median $350, was $385);
   // FY27E rev $35.4B / EPS $9.66. FY28E not visible (paywalled).
   // MODEL: baseEps 9.47 → 9.66; FY27 growth +3-5 pts in each case (H1 is
   // already ~$16.8B with the guide). epsCagr / exitPE unchanged.
-  // Sources: SEC 8-K, Quartr call summary, stockanalysis.com.
+  // Sources: SEC 8-K, Motley Fool transcript, stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
   // Q4 FY26 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
