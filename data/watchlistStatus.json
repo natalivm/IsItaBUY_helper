@@ -1304,7 +1304,7 @@
  "CAVA|daily Falling Wedge": {
   "label": "daily Falling Wedge",
   "setup": "Falling Wedge (daily)",
-  "stage": "confirmed",
+  "stage": "failed",
   "ticker": "CAVA"
  },
  "CAVA|main": {
@@ -2762,7 +2762,7 @@
  "FLEX|daily Ascending Channel": {
   "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
-  "stage": "retest",
+  "stage": "failed",
   "ticker": "FLEX"
  },
  "FLEX|daily Ascending Channel #2": {
@@ -4010,12 +4010,6 @@
  "LIVN|daily Ascending Channel": {
   "label": "daily Ascending Channel",
   "setup": "Ascending Channel (daily)",
-  "stage": "signal",
-  "ticker": "LIVN"
- },
- "LIVN|daily Ascending Channel #2": {
-  "label": "daily Ascending Channel #2",
-  "setup": "Ascending Channel (daily)",
   "stage": "forming",
   "ticker": "LIVN"
  },
@@ -4028,7 +4022,7 @@
  "LIVN|main": {
   "label": "main",
   "setup": "Ascending Channel (daily)",
-  "stage": "retest",
+  "stage": "signal",
   "ticker": "LIVN"
  },
  "LIVN|weekly Ascending Channel": {
