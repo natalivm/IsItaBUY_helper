@@ -5,7 +5,7 @@ export const VST = defineStock({
   name: 'Vistra Corp',
   sector: 'Utilities / Power',
   themeColor: '#facc15',
-  currentPrice: 147.92,
+  currentPrice: 148.74,
   fairPriceRange: '$106 - $305',  // stockanalysis.com analyst target range (Oct 7 2026)
   shares0: 339,        // Nov 2 2026 (Q3 release)
   rev25: 17740,        // FY2025A (was 19,600); revGrowth[0] = FY26 (consensus $22.5B, +27% incl. Lotus plants), FY27E $24.1B (+7%)
@@ -20,7 +20,7 @@ export const VST = defineStock({
   rsRating: 77,        // IBD RS per user, 10/11/2026 (was 26)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 6, 2026)
@@ -33,13 +33,16 @@ export const VST = defineStock({
   // October. New 20-year, 207 MW PPA at Odessa. Hedged ~100% of 2026, ~98% of 2027,
   // ~78% of 2028. $1.5B more buybacks authorized (~$2.5B left through 2028); ~339M
   // shares, ~30% fewer than Nov 2021.
-  // BEAR POINT: 2027 FCFbG midpoint ($4.7B) is only ~4% above 2026's, and press
-  // coverage since says new Texas data-center rules cut planned load in ERCOT
-  // (headlines only, not read).
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // BEAR POINT: 2027 FCFbG midpoint ($4.7B) is only ~4% above 2026's, and Texas: management
+  // trimmed its ERCOT load-growth view to 4-6% through 2030 (from at least 5-6%) and conceded
+  // slower hookups; data-center moratorium talk and an ERCOT audit weigh on the stock.
+  // CALL (detailed recap, not the transcript): Cogentrix is expected to add high single digits to
+  // FCF/share near term, double digits from 2029; ~$24 of FCF/share cited for 2030. Pro forma
+  // leverage ~2.8x. Beaver Valley and the second Comanche Peak tranche are still uncontracted
+  // (talks "conversational"). 2027 FCF/share is framed near $14, versus ~$16 shown earlier.
   // MODEL: no scenario or baseEps change; 2027 EBITDA mid $8.1B is +11% on 2026,
   // in line with the 12% base path. Analyst consensus was NOT refreshed.
-  // Sources: Vistra Q3 2026 release.
+  // Sources: Vistra Q3 2026 release; Earnings Whispers recap via Finviz.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 7, 2026) — first data review
@@ -76,10 +79,10 @@ export const VST = defineStock({
   desc: [
     'Power prices crash, Texas data-center load arrives late and Cogentrix integration disappoints. Contracted nuclear PPAs provide a floor, but ~50% merchant exposure bleeds earnings. ' +
       'Earnings grow at only 5% annually from the FY26E $8.78 and the multiple compresses to 14x. 5yr target {target} ({cagr} annualized).',
-    'Power prices normalize in a stable range. Cogentrix, closed in October 2026, delivers mid-single-digit AFCF accretion and 2027 EBITDA lands inside the $7.7-8.5B guide, with long-term PPAs pushing more of EBITDA into contracted/stable sources. ' +
+    'Power prices normalize in a stable range. Cogentrix, closed in October 2026, delivers the high-single-digit cash-flow accretion management expects and 2027 EBITDA lands inside the $7.7-8.5B guide, with long-term PPAs pushing more of EBITDA into contracted/stable sources. ' +
       'Earnings compound at 12% with a 17x exit on improved visibility; buybacks at ~$1B/yr remain a core per-share driver. 5yr target {target} ({cagr} annualized).',
     'Tight power markets amplify contracted earnings through 2027–28 data center ramp. All remaining PPAs (Beaver Valley, Comanche Peak uprate) get signed. ' +
-      'Cogentrix delivers high-single-digit accretion. Cash deployed to buybacks drives AFCF/share toward $22–25 by 2030 as guided. ' +
+      'Cogentrix accretion climbs into double digits. Cash deployed to buybacks drives AFCF/share toward $22–25 by 2030 as guided. ' +
       'Market re-rates to 20x on contracted earnings quality. 5yr target {target} ({cagr} annualized).',
   ],
 

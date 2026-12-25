@@ -12,7 +12,7 @@ export const prose = {
     'Customer cleanroom and power shortages are already delaying some deliveries and could slow the next leg of growth',
     'China is still more than a quarter of revenue, which is a material risk if export restrictions tighten further',
     'Sold-out capacity and a sharply rising wafer-fab-equipment outlook are classic peak-cycle signals that often precede demand disappointments',
-    'Memory-component costs are holding gross margin below management's own target until well into next year',
+    'Memory-component costs are holding gross margin below management\'s own target until well into next year',
     'Bull case requires both the AI supercycle to extend and the premium multiple to hold — a dual dependency that rarely persists',
   ],
 };

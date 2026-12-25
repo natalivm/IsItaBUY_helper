@@ -12,7 +12,7 @@ export const prose = {
     'SBC remains a catastrophically large share of revenue — reported FCF is almost entirely a non-cash addback illusion',
     'Databricks aggressively expanding into structured data with open-standard positioning that undercuts Snowflake\'s proprietary format',
     'At current valuation the base case falls short of today\'s price — there is no margin of safety',
-    'Contracted backlog is now growing far more slowly than revenue, and convertible debt has jumped',
+    'Backlog is growing far more slowly than revenue, and AI workloads carry thinner margins than the core warehouse',
     'GAAP losses are structural at current SBC levels, meaning real owner economics are far worse than headline metrics suggest',
   ],
 };

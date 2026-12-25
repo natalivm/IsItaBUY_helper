@@ -13,6 +13,6 @@ export const prose = {
     'Cogentrix has only just closed: integration risk on a large multi-gigawatt gas portfolio at elevated leverage',
     'Commodity and capacity-price exposure can reprice the stock sharply even with near-term volumes hedged',
     'High structural debt load typical of capital-intensive power generation requires sustained EBITDA growth',
-    'New Texas data-center connection rules could slow the load growth the market is counting on',
+    'Texas policy is turning less friendly to data centers, and management already expects slower hookups of new demand there',
   ],
 };

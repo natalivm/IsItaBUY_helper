@@ -5,10 +5,10 @@ export const SIMO = defineStock({
   name: 'Silicon Motion Technology',
   sector: 'Semiconductors / NAND Flash Controllers',
   themeColor: '#005bac',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 156.69,   // very volatile; 52wk ~$70-$355
+  currentPrice: 154.47,   // very volatile; 52wk ~$70-$355
   fairPriceRange: '$325 - $450',  // stockanalysis.com analyst target range, Sep 30 2026
   shares0: 34,            // ~33.7M ADS; mkt cap ~$10.4B
   rev25: 886,             // FY2025 revenue $885.6M (+10.2%); nine months of 2026 $1.353B + Q4 guide $588-616M = ~$1.96B (+121%)

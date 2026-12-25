@@ -1,7 +1,7 @@
 import { defineStock } from './defineStock';
 
 export const NFLX = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // Q4 2026
@@ -9,7 +9,7 @@ export const NFLX = defineStock({
   name: 'Netflix',
   sector: 'Entertainment',
   themeColor: '#ff007f',
-  currentPrice: 64.75,
+  currentPrice: 65.59,
   fairPriceRange: '$57 - $135',  // stockanalysis.com analyst target range, Oct 8 2026
   shares0: 4195,       // Q3 2026 diluted average (-3% YoY)
   rev25: 45180,
@@ -39,8 +39,12 @@ export const NFLX = defineStock({
   // main reason to expect faster, is now behind its own target.
   // Model: baseEps 3.05→3.03 (reported EPS + Q4 guide, less the WBD fee); shares,
   // cash, debt refreshed; FY26 growth +13% in every case. epsCagr / exitPE HELD.
-  // Street targets below pre-date the print. Call transcript NOT read; shareholder
-  // letter only. Source: Netflix Q3 2026 shareholder letter (8-K).
+  // Street targets below pre-date the print.
+  // CALL (transcript): the 2027 guide comes in January; goals are unchanged (double-digit revenue
+  // growth, wider margins, more FCF). Ads are still growing over 80% this year; the shortfall is
+  // put on delayed rollouts and partner integration. Churn improved y/y, better than forecast.
+  // Bear point: the largest layoffs since 2022, and management concedes US engagement has "room
+  // to improve". Sources: Netflix Q3 2026 shareholder letter (8-K); Benzinga transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 16, 2026) — first data review

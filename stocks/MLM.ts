@@ -1,30 +1,49 @@
 import { defineStock } from './defineStock';
 
 export const MLM = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   ticker: 'MLM',
   name: 'Martin Marietta Materials',
   sector: 'Building Materials · Aggregates & Heavy Construction Materials',
   themeColor: '#5b7f3b',
-  currentPrice: 563.74,
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
-  fairPriceRange: '$496 - $800',  // stockanalysis.com analyst target range (Oct 2026)
-  shares0: 71.02,              // stockanalysis (Oct 2026) — up from ~60.3M after stock-funded acquisitions
-  rev25: 6150,                 // Revenue 2025A ($M); revGrowth[0] = FY26 (guide raised to $7.2-7.4B incl. acquisitions; consensus $7.8B), FY27E $9.6B
+  currentPrice: 566.03,
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
+  fairPriceRange: '$496 - $800',  // stockanalysis.com analyst target range (Oct 19 2026, pre-Q3)
+  shares0: 71.02,              // stockanalysis (Oct 2026) — up from ~60.3M after ~$5.9B of stock issued for Lhoist North America
+  rev25: 6150,                 // Revenue 2025A ($M); revGrowth[0] = FY26 (guide $7.75-7.85B incl. LNA), FY27E $9.6B (Oct 2026)
   fcfMargin25: 0.08,           // ~$490M est. FCF / $6.15B rev (trough year, high CAPEX)
   taxRate: 0.22,
-  cash: 112,                   // Jun 2026 (stockanalysis)
-  debt: 6350,
+  cash: 140,                   // Sep 30 2026 (8-K)
+  debt: 12823,                 // Sep 30 2026 (8-K), after funding the Lhoist North America deal
   beta: 0.90,
   costDebt: 0.045,
 
   modelType: 'EPS_PE',
-  baseEps: 16.96,              // FY26E adj. EPS consensus (range $15.11-18.10) — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77, FY27E $21.61 (+27%)
+  baseEps: 16.96,              // FY26E adj. EPS consensus, Oct 2026, held through Q3 (range $15.11-18.10) — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77, FY27E $21.61 (+27%)
 
   rsRating: 21,                // IBD RS per user, 10/11/2026 (was 38)
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
+  // Q3 2026 UPDATE (Nov 4, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $2,369M (+28%), adj. EBITDA $808M (+21%), adj. EPS $5.47 (-11%,
+  // missed by $0.52), GAAP $3.94 (-34%). Aggregates shipments 67.1M tons
+  // (+16%) but ORGANIC shipments slipped, ending the run of organic gains;
+  // organic mix-adjusted pricing +2.7%, gross profit/ton $7.62 (vs $9.17).
+  // The Lhoist North America (LNA) deal closed in the quarter: $7.0B cash plus
+  // $5.9B stock. Total debt $12.8B (vs $5.3B at year-end), cash $140M.
+  // FY26 GUIDE raised for LNA: revenue $7.75-7.85B, adj. EBITDA $2.45-2.50B,
+  // interest ~$403M. Call: 2027 mix-adjusted pricing up mid-to-high single
+  // digits, positive price-cost, LNA EBITDA ~$820M; diesel is a ~$25M/quarter
+  // headwind through Q1 2027; residential and light nonresidential softened in
+  // Sep-Oct; data-center tons more than doubled; ~$500M debt paydown in Q4,
+  // target 2.0-2.5x. The bear point is leverage plus soft organic volume.
+  // Model: baseEps held at $16.96 (9M adj. is $12.48; latest consensus found,
+  // $17.08 on Oct 19, predates the miss, so it was not raised). FY26 growth,
+  // cash, debt and leverage updated. No post-print FY26/FY27 consensus found.
+  // Sources: SEC 8-K; Motley Fool transcript (Webull); stockanalysis; MarketBeat.
+  // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Jul 30, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Record revenue $1,947M (+21%), adj. EPS $5.00 (+3%; beat ~$4.76), GAAP
@@ -46,11 +65,11 @@ export const MLM = defineStock({
 
   // ── DCF backup scenarios ──
 
-  analystConsensus: { rating: 'Buy', targetLow: 496, targetMedian: 639.5, targetHigh: 800, numAnalysts: 24 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 496, targetMedian: 639.5, targetHigh: 800, numAnalysts: 24 },  // stockanalysis.com (Oct 19 2026, pre-Q3)
   revGrowth: [
-    [0.17, 0.05, 0.03, 0.03, 0.03],        // Bear: FY26 at guide low end (acquisitions), then housing drag persists
-    [0.20, 0.15, 0.06, 0.06, 0.05],        // Base: FY26 ≈ $7.4B guide, FY27 full-year acquisitions (haircut vs consensus), then normalizes
-    [0.24, 0.20, 0.08, 0.07, 0.07],        // Bull: IIJA runway + DC/energy demand sustains above-consensus growth
+    [0.26, 0.05, 0.03, 0.03, 0.03],        // Bear: FY26 at guide low end (LNA), then housing drag persists
+    [0.27, 0.15, 0.06, 0.06, 0.05],        // Base: FY26 ≈ $7.8B guide, FY27 full-year acquisitions (haircut vs consensus), then normalizes
+    [0.28, 0.20, 0.08, 0.07, 0.07],        // Bull: IIJA runway + DC/energy demand sustains above-consensus growth
   ],
   fcfMargin: [
     [0.10, 0.10, 0.10, 0.09, 0.09],         // Bear: some capex relief but margin normalization offsets
@@ -59,14 +78,14 @@ export const MLM = defineStock({
   ],
   termGrowth: [0.015, 0.020, 0.025],
   exitMultiple: [10, 14, 17],               // EV/EBITDA: aggregates trade 10-17x
-  bbRate: [0.005, 0.01, 0.015],             // Moderate buybacks, leverage 2.3x — not aggressive
+  bbRate: [0.005, 0.01, 0.015],             // Modest: deleveraging comes first after the LNA deal
   ebitdaProxy: [0.32, 0.36, 0.37],          // EBITDA margin: 2026 guide ~$2.49B / ~$6.81B ≈ 36.6%
   bullMaOptVal: false,                       // Not an M&A-driven story at this stage
 
   desc: [
-    'The construction cycle turns down despite infrastructure tailwinds: housing stays weak, organic volume stalls and energy costs keep squeezing margins while acquisition integration disappoints. ' +
+    'The construction cycle turns down despite infrastructure tailwinds: housing stays weak, organic volume keeps slipping as it did in Q3 2026 and energy costs keep squeezing margins while the debt taken on for Lhoist North America limits flexibility. ' +
       'Earnings grow only ~6% from the depressed FY26E $16.96 and the multiple compresses toward its trough (~18x). 5yr target {target} ({cagr} annualized).',
-    'Organic volumes keep growing modestly, mid-single-digit organic pricing holds and acquisition accounting charges roll off, so FY27 earnings rebound sharply; infrastructure funding and data-center/energy projects add demand. ' +
+    'Q3 2026 adjusted EPS fell and organic volume dipped, but guided mid-to-high single-digit pricing for 2027, a full year of Lhoist North America and the end of acquisition accounting charges bring an earnings rebound; infrastructure funding and data-center/energy projects add demand. ' +
       'Earnings compound ~12% and the market values MLM as a quality cyclical at 22x. 5yr target {target} ({cagr} annualized).',
     'An infrastructure supercycle plays out as government spending extends and data-center and energy construction keep scaling; acquisition synergies and network optimization drive margins higher. ' +
       'Earnings compound ~15% and the market pays a 26x premium for visibility. 5yr target {target} ({cagr} annualized).',
@@ -74,9 +93,9 @@ export const MLM = defineStock({
 
   thesis: [
     'Cyclical downturn materializes despite infrastructure funding: housing recovery fails, energy costs stay high and acquisitions dilute returns. ' +
-      'Data center + energy demand is still too small a share of volume to offset broad cyclical weakness, and higher post-acquisition leverage limits flexibility.',
-    'Solid aggregates operator with genuine barriers (permits, quarries, logistics). Q2 2026: record revenue, fourth straight quarter of organic volume growth and mid-single-digit organic pricing. ' +
-      'Headline margins are temporarily depressed by acquired-inventory charges and energy costs; the stock is down ~25% in a year, a better entry than the 30x+ of 2025.',
+      'Data center + energy demand is still too small a share of volume to offset broad cyclical weakness, and debt more than doubled in 2026 to fund Lhoist North America.',
+    'Solid aggregates operator with genuine barriers (permits, quarries, logistics). Q3 2026: revenue up 28% on acquisitions, but organic tons slipped, unit profit fell and adjusted EPS missed. ' +
+      'Diesel and acquired-inventory charges are part of the squeeze; management guides to stronger pricing and positive price-cost in 2027, and to paying debt down.',
     'Best-in-class aggregates franchise with acquisitions adding scale: if infrastructure funding, data centers and energy all deliver alongside a housing recovery, MLM approaches compounder territory — but even then EPS growth is low-to-mid teens, not a secular engine.',
   ],
 
@@ -96,12 +115,12 @@ export const MLM = defineStock({
   ],
 
   debtSafety: {
-    netDebt: 6240,         // Jun 2026 (stockanalysis): ~$6.35B debt − ~$0.11B cash
-    ebitda: 2430,          // FY26 adj. EBITDA guide midpoint ($2.36-2.50B)
-    capexToOcf: 0.45,      // approximate — quarry/plant capex is heavy by design
-    interestCoverage: 6,   // approximate
-    altmanZ: 2.6,          // approximate
+    netDebt: 12683,        // Sep 30 2026 (8-K): $12,823M debt − $140M cash
+    ebitda: 2475,          // FY26 adj. EBITDA guide midpoint ($2.45-2.50B); only a part-year of LNA
+    capexToOcf: 0.50,      // 9M 2026: $445M / $896M
+    interestCoverage: 3.5, // FY26 guide: pre-tax ~$1.01B + interest ~$0.40B, over interest
+    altmanZ: 2.6,          // approximate, not refreshed for the LNA debt
     fy: 'FY26E',
-    note: '~2.6× EBITDA after acquisitions → step 3. Fails the asset-light test by design (aggregates are capital-intensive), so RED on the strict rule despite comfortable interest coverage and investment-grade credit. Step-3 inputs are estimates.',
+    note: '~5× FY26 guided EBITDA after the Lhoist North America deal, which overstates it: that EBITDA has only a part-year of the business (~$820M expected in 2027), and leverage is nearer 4× on a full year. RED: capital-intensive and coverage is below 5×. Management plans ~$500M of repayment in Q4 and targets 2.0-2.5×.',
   },
 });

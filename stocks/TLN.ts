@@ -5,8 +5,8 @@ export const TLN = defineStock({
   name: 'Talen Energy',
   sector: 'Power',
   themeColor: '#3b82f6',
-  updatedOn: '12/24',
-  currentPrice: 437.54,
+  updatedOn: '12/25',
+  currentPrice: 439.32,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$307 - $560',  // stockanalysis.com analyst target range (Sep 30 2026)
@@ -35,10 +35,13 @@ export const TLN = defineStock({
   // Hedged ~80% of Q4 2026, ~70% of 2027, ~35% of 2028. Leverage target 3.5x.
   // BEAR POINT: the buyback was paid for with future capacity revenue, on a balance
   // sheet with ~$9.2B of net debt, and 2028 is mostly unhedged.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (summary, not the transcript): FCF/share seen at a $48 midpoint for 2028 and $46-50 for
+  // 2029 before buybacks (~$53 and $56-60 with them), i.e. flat in 2029 without new repurchases;
+  // the 2029 view needs no new data-center contracts. ~70% of FCF goes to holders. 3.5x leverage
+  // expected in 2H 2027. Marketing 6 GW of existing plants to large loads, with no set timetable.
   // MODEL: shares0 47.91 -> 43.5; cash / debt to Sep 30. baseEps stays on FY26 until
   // the year is reported; epsCagr held as a deliberate haircut to the 2027 guide.
-  // Analyst targets were NOT refreshed. Sources: Talen 8-K (Nov 3).
+  // Analyst targets were NOT refreshed. Sources: Talen 8-K (Nov 3); MarketBeat.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review

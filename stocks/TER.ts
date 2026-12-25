@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const TER = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'TER',
   name: 'Teradyne, Inc.',
   sector: 'Semiconductor Equipment · Test & Automation',
   themeColor: '#f59e0b',
-  currentPrice: 226.39,
+  currentPrice: 220.35,
   fairPriceRange: '$240 - $550',  // stockanalysis.com analyst target range (Nov 24 2026)
   shares0: 157,
   rev25: 3190,         // FY2025; FY26E consensus $5.2B (+64%)

@@ -5,7 +5,7 @@ export const RVLV = defineStock({
   name: 'Revolve Group, Inc.',
   sector: 'Consumer Discretionary · Fashion E-Commerce',
   themeColor: '#c2185b',
-  currentPrice: 19.53,
+  currentPrice: 19.02,
   fairPriceRange: '$22 - $37',  // stockanalysis.com analyst target range (Nov 5 2026)
   shares0: 71.1,       // 71.1M Class A + B outstanding (8-K, Q3 2026)
   rev25: 1230,         // FY2025A; revGrowth[0] = FY26 (consensus $1.41B, +15%), FY27E $1.54B (+9%)
@@ -21,7 +21,7 @@ export const RVLV = defineStock({
   aiImpact: 'TAILWIND',
 
 
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 3, 2026)

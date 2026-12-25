@@ -3,13 +3,13 @@ import { defineStock } from './defineStock';
 export const EME = defineStock({
   ticker: 'EME',
   name: 'EMCOR Group, Inc.',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   sector: 'Facilities Services · Data Center Infrastructure',
   themeColor: '#22d3ee',
-  currentPrice: 691.94,
-  fairPriceRange: '$885 - $1,200',  // stockanalysis.com analyst target range (Aug 8 2026)
+  currentPrice: 690.09,
+  fairPriceRange: '$690 - $1,200',  // stockanalysis.com analyst target range (Nov 17 2026)
   shares0: 44.11,
   rev25: 16990,             // FY2025A; revGrowth[0] = FY26 (guide $20.6-21.0B raised at Q3, +22%); pre-Q3 FY27E consensus $22.3B
   fcfMargin25: 0.058,       // ~5.8% FCF margin; OCF $1.3B / $16.99B rev
@@ -18,7 +18,7 @@ export const EME = defineStock({
   debt: 548,                // Jun 2026 (stockanalysis, likely leases): the Q3 balance sheet shows no borrowings, revolver repaid
   beta: 1.08,
   costDebt: 0.052,
-  baseEps: 35.00,           // FY26E non-GAAP EPS = guide midpoint $34.50-35.50 (raised at Q3 from $32.00-33.25; was consensus $32.86; FY25A $25.87). FY27E consensus not refreshed ($36.75 before the raise)
+  baseEps: 35.00,           // FY26E non-GAAP EPS = guide midpoint $34.50-35.50 (raised at Q3 from $32.00-33.25); post-print consensus $34.94 (Nov 17). FY25A $25.87. FY27E $41.29 (Zacks, Dec 22; $36.75 before the raise)
   modelType: 'EPS_PE',
   rsRating: 88,             // IBD RS per user, 10/11/2026 (was 83)
   rsTrend: 'rising',
@@ -35,10 +35,17 @@ export const EME = defineStock({
   // (from 9.5-9.8%), non-GAAP EPS $34.50-35.50 (from $32.00-33.25).
   // BEAR POINT: Mechanical margin fell 80bps while its revenue rose 43%, and all the
   // growth is in the two data-center-exposed construction segments.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (summary only, not the transcript): data-center RPO is $8.74B, more than double a
+  // year ago, and data centers are about a third of 2026 revenue. Management put the Mechanical
+  // margin drop on more construction-manager / prime-contractor jobs and guaranteed-maximum or
+  // cost-plus contracts, which carry thinner markups. FY26 operating cash flow ~$1.5-1.7B. No
+  // 2027 figures in the summary.
   // MODEL: baseEps 32.86 -> 35.00 (guide mid, same fiscal year). epsCagr held at
   // [5,11,16]: RPO is growing faster than the path assumes. FY26 revGrowth to guide.
-  // Analyst targets and FY27E consensus were NOT refreshed. Sources: EMCOR 8-K (Oct 29).
+  // Post-print Street (Nov 17): Buy (13), PT $690-1,200, median $863.50 (was $1,047): targets
+  // came DOWN after the raise. FY26E EPS $34.94. FY27E $41.29 (Zacks consensus, Dec 22), +18%
+  // on the new base, so the 11% path is not double-counting the raise.
+  // Sources: EMCOR 8-K (Oct 29); dailypolitical/MarketBeat call highlights; stockanalysis.com.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 30, 2026) — first data review
@@ -84,7 +91,7 @@ export const EME = defineStock({
   prob: [20, 50, 30],       // nudged bull after DC RPO +60% YoY and AI mechanical multiplier confirmed
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 885, targetMedian: 1047, targetHigh: 1200, numAnalysts: 10 },  // stockanalysis.com (Aug 8 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 690, targetMedian: 863.5, targetHigh: 1200, numAnalysts: 13 },  // stockanalysis.com (Nov 17 2026)
   revGrowth: [
     [0.21, 0.02, 0.00, -0.02, 0.03],  // Bear: FY26 near guide, then data-center digestion
     [0.22, 0.10, 0.08, 0.08, 0.07],   // Base: FY26 ≈ $20.8B, FY27 ≈ consensus, then HSD

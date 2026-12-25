@@ -5,7 +5,7 @@ export const DDOG = defineStock({
   name: 'Datadog',
   sector: 'Observability / Cloud Monitoring',
   themeColor: '#632CA6',
-  currentPrice: 195.2,
+  currentPrice: 196.83,
   fairPriceRange: '$120 - $270',
   shares0: 375,        // FY26 guide (Q3 2026 update): ~375M weighted-avg diluted shares
   rev25: 3427,
@@ -21,7 +21,7 @@ export const DDOG = defineStock({
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // Valuation/SBC-quality driven, NOT operational. Post-Q2 2026 the EPS_PE base case lands ~at spot (~0% 5y CAGR) — model itself reads HOLD only via the TAILWIND quality boost. Stock ran ~$215 → ~$293 in Sep-Oct on accelerating growth, ~116× 2026E non-GAAP EPS. HOLD stands on the rich multiple + high SBC despite RS 94 (rising); the override keeps it out of PRIME_GROWTH if the model ever flips to BUY on a pullback.
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 
@@ -39,9 +39,13 @@ export const DDOG = defineStock({
   // Model: baseEps 2.52 → 2.74 (guide); base epsCagr 24 → 22, back to its pre-Q2
   // level, because the margin gain is now in the base and Q4 is guided flat. FY26
   // growth moved to the guide.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: DDOG 8-K press release (sec.gov, Nov 4 2026); StockStory headlines.
+  // CALL (transcript): the Q4 guide counts the largest customer only at its contractual minimum; it
+  // renewed in Q3 but cut usage. Excluding it, Q4 growth is guided in the low-to-mid 30s%. Some large
+  // AI customers renewed early at better unit prices, a short-term revenue drag. Non-AI growth was in
+  // the high 20s%, a fifth quarter of acceleration; NRR low 120s; RPO $3.85B (+38%). No 2027 numbers.
+  // Bear point: a few AI customers now swing each quarter, and the Q3 beat's share from the largest was
+  // not disclosed. FY27E EPS rose to ~$3.18 (+16% on the guide). Targets below pre-date the print.
+  // Sources: DDOG 8-K press release (sec.gov, Nov 4 2026); SingjuPost transcript; TIKR (Nov 18).
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 6, 2026)
@@ -117,7 +121,7 @@ export const DDOG = defineStock({
     'OpenTelemetry standardization + Splunk-Cisco bundling + Elastic price competition erode DDOG\'s premium. Customer expansion slows to mid-teens, and the flat Q4 2026 revenue guide proves the start of it. ' +
       'GAAP profitability stays thin; SBC continues at ~21% of revenue. The Q3 2026 margin jump does not hold. ' +
       'Multiple compresses from ~71× to 25×. EPS grows at ~10% from $2.74 base. 5yr target {target}, {cagr} annualized ({return} vs {spot}).',
-    'Q3 2026 beat again (revenue +35%, operating margin 28%) but the company guided Q4 revenue flat on the quarter. Observability stays mission-critical and DDOG maintains its premium positioning. AI workloads drive ~22-25% revenue CAGR. Multi-product attach reaches 80%+ for enterprise accounts. ' +
+    'Q3 2026 beat again (revenue +35%, operating margin 28%) but the company guided Q4 revenue flat on the quarter, counting its largest customer only at the contract minimum. Observability stays mission-critical and DDOG maintains its premium positioning. AI workloads drive ~22-25% revenue CAGR. Multi-product attach reaches 80%+ for enterprise accounts. ' +
       'Operating leverage gradually delivers: FCF margin expands to 35%, GAAP operating margin inflects to 8-10% by FY29. SBC ratio drops toward 15% of revenue. ' +
       'Multiple compresses ~71× → 40× through earnings growth (EPS ~22% CAGR from $2.74). 5yr target {target}, {cagr} annualized — a fair return with a thin margin of safety.',
     'Datadog becomes the default observability + security platform for the AI cloud era. AI training + inference workloads multiply telemetry per workload, structurally expanding TAM. ' +

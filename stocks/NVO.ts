@@ -7,11 +7,11 @@ export const NVO = defineStock({
   name: 'Novo Nordisk A/S',
   sector: 'Pharmaceuticals / GLP-1 & Obesity',
   themeColor: '#001f5b',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-03',  // company financial calendar (FY2026 results)
-  currentPrice: 39.28,    // NVO ADR (~60% off the 2024 peak)
+  currentPrice: 39.61,    // NVO ADR (~60% off the 2024 peak)
   fairPriceRange: '$39 - $64',  // stockanalysis.com analyst target range, Nov 2026
   shares0: 4470,          // ~4.47B shares (mkt cap $214.9B / $48.07)
   rev25: 48300,           // FY2025 revenue DKK 309,064M ≈ $48.3B (+6.4% YoY — sharp decel from +25%)
@@ -48,7 +48,10 @@ export const NVO = defineStock({
   // a better 2026 raises the base the 2027 price cut lands on, not the end point.
   // FY26 revGrowth to the new guide. exitPE / prob held.
   // Sources: company 6-K (Nov 4); stockanalysis.com (Nov 2026; Glemway news).
-  // The earnings CALL was not read (page fetching was rate-limited on Dec 25).
+  // CALL (Fierce Pharma report only, not the transcript): no 2027 guide. The CEO listed the pill, the
+  // Medicare bridge and 2027 launches as positives; against them, patent losses, China and a
+  // likely one-off gross-to-net effect in 2026. GLP-1 volume rose ~20% q/q, "largely" from the
+  // bridge program. The CFO leaves at year-end.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — figures DKK

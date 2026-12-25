@@ -9,7 +9,7 @@ export const prose = {
     'Operating leverage is strong as the fixed-cost base absorbs revenue growth at expanding margins',
   ],
   risksToBuy: [
-    'Revenue has plateaued at a record level for three quarters, and next year's growth is weighted to the second half',
+    'Revenue has plateaued at a record level for three quarters, and next year\'s growth is weighted to the second half',
     'ATE spending tracks the growth rate of chip revenue, not the level — any deceleration hits hard',
     'Compute revenue is concentrated in a handful of hyperscaler programs with lumpy timing',
     'GPU market penetration is a multi-year ramp against an entrenched and dominant competitor',

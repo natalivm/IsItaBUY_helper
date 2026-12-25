@@ -5,10 +5,10 @@ export const AGCO = defineStock({
   name: 'AGCO Corp',
   sector: 'Agriculture',
   themeColor: '#00d4aa',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 98.91,
+  currentPrice: 100.16,
   fairPriceRange: '$98 - $151',  // stockanalysis.com analyst target range, Oct 9 2026
   shares0: 69.5,       // Q3 2026 diluted ($404M of buybacks in nine months)
   rev25: 10080,        // FY2025; FY26 guide $9.8-10.0B (cut again at Q3); pre-Q3 FY27E consensus $10.72B
@@ -35,9 +35,13 @@ export const AGCO = defineStock({
   // FY26 OUTLOOK CUT: net sales $9.8-10.0B (from $10.1-10.2B), adj. op margin ~7.0%
   // (from ~7.5%), adj. EPS ~$5.50 (from $5.50-5.75).
   // BEAR POINT: Europe, the profit engine, is now the region that is falling.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (summary, not the transcript): the industry is at its trough (~83% of mid-cycle) with
+  // "some recovery" in 2027; no 2027 guide. North American early orders are up high-teens to 20%
+  // in units, though management warned against reading that across to tractors. ~$40M of cost
+  // savings carry into 2027. Bear point: Brazil dealer stock is ~5 months against a 3-month
+  // target, so Latin America will be under-produced in 2027; Europe's recovery "relatively slow".
   // MODEL: FY26 revGrowth [-1,-1,0] -> [-3,-2,-1]% (new guide low / mid / high); cash,
-  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29).
+  // debt, shares to Sep 30. Analyst targets were NOT refreshed. Sources: AGCO 8-K (Oct 29); Benzinga.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 30, 2026)

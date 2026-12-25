@@ -5,7 +5,7 @@ export const prose = {
     'One of the largest undeveloped gold reserves in a stable, Tier-1 Alaskan jurisdiction',
     'At elevated gold prices the project margin per ounce is exceptional, creating huge NPV asymmetry',
     'Paulson and Co. is a major and committed institutional backer with meaningful ownership',
-    'No debt and enough cash to fund the feasibility study and permitting work now under way without near-term dilution',
+    'No debt, and management says current cash funds the feasibility study and permitting work under way',
     'A streaming deal or major-producer JV at high gold prices could unlock reserve value rapidly',
   ],
   risksToBuy: [
@@ -13,6 +13,6 @@ export const prose = {
     'The capex requirement dwarfs current cash, requiring massive external financing or severe dilution',
     'Gold price reversal would collapse project economics and make financing nearly impossible',
     'Permitting in Alaska is a multi-year process with real regulatory and environmental risk',
-    'Equity value could fall to near zero if gold weakens and capital markets close for junior miners',
+    'The share price has fallen sharply, which makes any future equity raise more dilutive',
   ],
 };

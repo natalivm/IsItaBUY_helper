@@ -11,7 +11,7 @@ export const prose = {
   risksToBuy: [
     'Stock has rallied sharply and trades well ahead of analyst consensus targets, limiting near-term upside',
     'Cloud-native SASE competitors Zscaler and Palo Alto aggressively pursue enterprise platform consolidation deals',
-    'Product growth is already slowing from its peak, and the firewall refresh driving it will eventually lap',
+    'Product growth is slowing from its peak, and price increases behind part of the billings growth will lap',
     'Premium valuation leaves little room for execution misses or macro-driven IT budget cuts',
     'Services, the bulk of revenue, grow far more slowly than hardware, so total growth fades when refresh demand does',
   ],

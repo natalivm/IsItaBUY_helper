@@ -9,7 +9,7 @@ export const prose = {
     'Founder-aligned with heavy insider ownership and disciplined buybacks that more than offset stock compensation',
   ],
   risksToBuy: [
-    'New cash-advance products and fast origination growth could push credit losses higher, while subscriber additions are slowing',
+    'New cash-advance and transfer products earn lower margins and could push credit losses higher, while subscriber additions are slowing',
     'Extreme volatility and a very high short interest on a tiny float mean violent swings in both directions',
     'Intensely competitive against Affirm, Klarna, PayPal, and Block/Afterpay, with Apple a constant platform threat',
     'Consumer-credit cyclicality — a recession or unemployment shock would spike charge-offs and freeze origination growth',

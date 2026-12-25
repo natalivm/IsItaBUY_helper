@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const PANW = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   ticker: 'PANW',
   name: 'Palo Alto Networks',
   sector: 'Cybersecurity',
   themeColor: '#00a3e0',
-  currentPrice: 496.6,
+  currentPrice: 500.95,
   fairPriceRange: '$190 - $475',  // stockanalysis.com analyst target range, Oct 7 2026
   shares0: 845,        // FY27 guide 844-847M non-GAAP diluted (post CyberArk stock deal; was 770)
   rev25: 11480,        // FY26A (Jul 2026) $11.48B (+24.5%) — base year; revGrowth[0] = FY27 (guide raised to $14.52-14.57B)
@@ -35,9 +35,13 @@ export const PANW = defineStock({
   // higher margin guide.
   // Model: FY27 growth moved to the new guide (base +26.7%); cash/debt refreshed.
   // FY28+ growth and margins unchanged.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: PANW press release (paloaltonetworks.com, Nov 18 2026).
+  // CALL (transcript): Applied Compute costs $4.5B, all in stock, closing in fiscal Q3. It would cut op
+  // margin by up to 100 bps in FY27 and 200 bps in FY28, back to 29-30% in FY29, and is NOT in the
+  // guide or this model. Gross margin fell 170 bps to 75.2%; hardware component costs stay high through
+  // FY27. SASE ARR +30%, XSIAM ~$800M (+65%), Prisma AIRS ~$170M. No Q1 buyback; up to $1B authorized.
+  // Bear point: analysts asked whether AI-threat demand and firewall bookings (+28% trailing) are
+  // lasting or pulled forward. Targets below are still the October set, from before the print.
+  // Sources: PANW press release (paloaltonetworks.com, Nov 18 2026); TradingKey transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q4 FY26 UPDATE (Aug 2026) — first data review since Q2 FY26
@@ -70,7 +74,7 @@ export const PANW = defineStock({
   exitMultiple: [12, 16, 20],
   desc: [
     'CyberArk/Chronosphere integration friction drags margins; SaaS rotation persists. Organic NGS ARR deceleration masked by M&A contribution. 5yr target {target} ({cagr} annualized).',
-    'Q1 FY27 beat and raised: FY27 lands at the new guide (revenue and NGS ARR both +26-27%), CyberArk integration on track, FCF margins ~38-40%. 5yr target {target} ({cagr} annualized) — from ~116× FY27E EPS, the base case does not cover the price.',
+    'Q1 FY27 beat and raised: FY27 lands at the new guide (revenue and NGS ARR both +26-27%), CyberArk margins are converging faster than planned, FCF margins ~38-40%. The pending all-stock Applied Compute deal, which would lower margins for two years, is not included. 5yr target {target} ({cagr} annualized) — from ~116× FY27E EPS, the base case does not cover the price.',
     'Agentic AI security becomes enterprise standard; 4-pillar platform drives consolidation wins at scale; NGS ARR $20B FY2030 target achieved early. 5yr target {target} ({cagr} annualized).',
   ],
 

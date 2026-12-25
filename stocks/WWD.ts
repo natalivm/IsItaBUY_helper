@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const WWD = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'WWD',
   name: 'Woodward, Inc.',
   sector: 'Aerospace & Defense',
   themeColor: '#3b82f6',
-  currentPrice: 376.19,
+  currentPrice: 377.28,
   fairPriceRange: '$380 – $487',  // stockanalysis.com analyst target range (Dec 4 2026)
   shares0: 59.05,       // 59.05M (stockanalysis, Oct 2026) — buybacks
   rev25: 4357,          // FY26A (Sep 2026) base year, was FY25 $3,570M; revGrowth[0] = FY27 (guide +6-10%; consensus $4.74B, +8.8%)

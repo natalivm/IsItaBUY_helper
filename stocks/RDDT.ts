@@ -5,10 +5,10 @@ export const RDDT = defineStock({
   name: 'Reddit, Inc.',
   sector: 'Internet / Social Media & Advertising',
   themeColor: '#ff4500',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 115.46,   // fell sharply after the Q3 print (Google referrals, US users); below the $145 analyst median target
+  currentPrice: 115.27,   // fell sharply after the Q3 print (Google referrals, US users); below the $145 analyst median target
   fairPriceRange: '$85 - $272',  // stockanalysis.com analyst target range, Nov 13 2026
   shares0: 206.3,         // 206.3M fully diluted (Sep 30 2026, -0.3% QoQ)
   rev25: 2202,            // FY2025 revenue $2,202.5M (+69.4%); Q1 2026 $663M (+69%), Q2 $805M (+61%), Q3 $895M (+53%), Q4 guide $1.00-1.03B (+38-42%); FY26E consensus $3.39B (+54%)

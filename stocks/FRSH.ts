@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const FRSH = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'FRSH',
   name: 'Freshworks Inc.',
   sector: 'Enterprise SaaS / ITSM & CX',
   themeColor: '#00B89C',
-  currentPrice: 10.26,
+  currentPrice: 10.45,
   fairPriceRange: '$10 - $25',  // stockanalysis.com analyst target range (Sep 14 2026)
   shares0: 262,        // ~262M basic at Sep 30 2026 (Q3 call), down >7% YTD on buybacks; ~293M fully diluted
   rev25: 838.8,        // FY2025A; revGrowth[0] = FY26 (guide $965-966M, +15%), FY27E $1.10B (+14%)

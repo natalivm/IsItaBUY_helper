@@ -5,10 +5,10 @@ export const DAVE = defineStock({
   name: 'Dave Inc.',
   sector: 'FinTech / Neobank & Cash Advance',
   themeColor: '#16a34a',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 236.22,
+  currentPrice: 237.96,
   fairPriceRange: '$350 - $500',  // stockanalysis.com analyst target range, Oct 9 2026 (pre-Q3 print)
   shares0: 12.76,         // Q3 2026 basic weighted 12.76M (diluted 13.92M); — $231.73M repurchased LTM ($195M in Q1 2026 alone); float only ~9.8M; $300M authorization ($88M left at Sep 30 2026)
   rev25: 554.18,          // FY2025 total revenue $554.18M (+60% YoY); TTM $604.62M (TIKR)
@@ -48,9 +48,13 @@ export const DAVE = defineStock({
   // broader Dave Flex rollout planned for 2027.
   // MODEL: baseEps 17.25 → 17.55; FY26 revGrowth to the new guide (+35%).
   // epsCagr / exitPE / prob HELD: one flat EPS quarter against raised guidance.
-  // analystConsensus is PRE-PRINT (Oct 9) — no post-print range was readable.
+  // analystConsensus is PRE-PRINT (Oct 9): no post-print range was readable. The one dated
+  // post-print target found is JPMorgan $435 (Nov 5, cut from $480; still Buy).
   // Sources: company release (PR Newswire via Morningstar, Nov 4).
-  // The earnings CALL was not read (page fetching was rate-limited on Dec 25).
+  // CALL (recap only, Earnings Whispers): the CFO put ~100bps of the margin drop on Coastal funding
+  // costs arriving early; provisions rose because faster collections changed the model, with loss
+  // curves flat to down. Bear point: ExtraCash origination growth has slowed every quarter this
+  // year (37%, 27%, 23%), as has card spend. Tests of advances above $600 are running.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026)

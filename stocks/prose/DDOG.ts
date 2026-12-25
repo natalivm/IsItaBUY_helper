@@ -9,7 +9,7 @@ export const prose = {
     'Picks-and-shovels positioning means DDOG benefits from AI infrastructure spend regardless of which model wins',
   ],
   risksToBuy: [
-    'Management guided revenue flat for the coming quarter, a sharp slowdown after a year of acceleration',
+    'Revenue is guided flat for the coming quarter, and a few very large AI customers can swing results either way',
     'SBC consumes roughly three-quarters of reported free cash flow, so owner economics are far worse than headline FCF',
     'GAAP operating profit is still thin next to the adjusted figures despite years of rapid growth',
     'OpenTelemetry standardization and aggressive pricing from Elastic and Cisco-Splunk threaten the premium positioning',

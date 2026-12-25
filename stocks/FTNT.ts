@@ -5,8 +5,8 @@ export const FTNT = defineStock({
   name: 'Fortinet',
   sector: 'Cybersecurity',
   themeColor: '#06b6d4',
-  currentPrice: 199.41,
-  updatedOn: '12/24',
+  currentPrice: 202.14,
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$104 - $220',  // stockanalysis.com analyst target range, Oct 7 2026 (old $80-135 was stale)
@@ -33,9 +33,13 @@ export const FTNT = defineStock({
   // service line, 63% of revenue, still grows in the low teens.
   // Model: FY26 growth moved to the new guide; FY26 FCF margin raised to ~42% (9M is
   // already 48%), later years unchanged; shares, cash and debt refreshed.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: FTNT 8-K press release (sec.gov, Oct 28 2026).
+  // CALL (MarketBeat call summary, not the full transcript): price increases supplied ~10 points of the
+  // 29% billings growth. SASE firewall billings +31%, OT nearly +40%, $1M+ deals +51%. Service
+  // billings +26%; management calls Q1 2026 the trough for service revenue growth and expects 2027
+  // billings and revenue to outgrow its market. No slowdown seen in early Q4. Bear point: about a third
+  // of billings growth is price, which laps, and gross margin (79.6%) is under pressure from hardware
+  // mix. Targets below are still the October set, from before the print.
+  // Sources: FTNT 8-K press release (sec.gov, Oct 28 2026); MarketBeat call summary.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
@@ -70,7 +74,7 @@ export const FTNT = defineStock({
   desc: [
     'SASE adoption stalls as cloud-native competitors (Zscaler, Palo Alto) win enterprise consolidation deals. The firewall refresh that lifted product revenue 37% in Q3 2026 ends abruptly and revenue growth decelerates to mid-single digits. ' +
       'FCF margins compress to ~28% as R&D spend fails to translate into share gains. Multiple compresses to 15x as market treats Fortinet as a legacy security vendor once the refresh cycle laps. 5yr target {target} ({cagr} annualized).',
-    'Q3 2026 extended the run (revenue +20%, billings +29%, full-year guide raised). The firewall refresh drives near-term demand while SASE convergence sustains high-single to low-double-digit growth. ASIC cost/performance advantage defends share but doesn\'t expand it meaningfully. ' +
+    'Q3 2026 extended the run (revenue +20%, billings +29% with roughly a third of that from price increases, full-year guide raised). The firewall refresh drives near-term demand while SASE convergence sustains high-single to low-double-digit growth. ASIC cost/performance advantage defends share but doesn\'t expand it meaningfully. ' +
       'FCF margins settle at ~32.5% after an unusually strong 2026 on proprietary silicon leverage. Multiple compresses from ~56× FY26E P/E through earnings growth; net-cash balance sheet funds steady buybacks. 5yr target {target} ({cagr} annualized).',
     'SASE inflection — ASIC-driven performance edge wins enterprise platform consolidation over cloud-native peers. Revenue sustains low-teens growth as firewall + SASE converge into a single budget line. ' +
       'FCF margins expand to ~37% on operating leverage and software attach. Net cash funds aggressive buybacks. Market holds ~35x EBITDA as a cybersecurity compounder with structural margin advantage. 5yr target {target} ({cagr} annualized).',

@@ -5,12 +5,12 @@ export const ORCL = defineStock({
   name: 'Oracle Corporation',
   sector: 'Cloud / Enterprise Software',
   themeColor: '#c74634',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 117.82,
-  fairPriceRange: '$110 - $400',  // stockanalysis.com analyst target range, Oct 7 2026
-  shares0: 3092,        // Q2 FY27 diluted (86.2M more shares sold at $116 in Q2, after the Q1 ATM)
+  currentPrice: 120.04,
+  fairPriceRange: '$100 - $400',  // range of 15 bank targets listed Dec 15 2026, after the Q2 print (FourWeekMBA)
+  shares0: 3150,        // Q3 FY27 diluted guide ~3.15B (Q2 was 3,092M, before all of the 86.2M shares sold at $116 were counted)
   rev25: 67000,        // FY26A (May 2026) ≈ $67B (approx.) — base year; revGrowth[0] = FY27 (guide above $90B; Oct consensus FY28E $131.7B)
   fcfMargin25: -0.55,  // TTM FCF ≈ -$43.2B on $77.8B revenue; FY27 capex guide $90-95B gross, ~$70B net cash outlay
   taxRate: 0.19,
@@ -29,8 +29,7 @@ export const ORCL = defineStock({
   // Revenue $22.1B (+38%). Cloud $14.3B (+80%): OCI/IaaS $10.0B (+146%), SaaS $4.3B
   // (+10%); software $5.6B (-4%). Non-GAAP op margin 42%. Non-GAAP EPS $2.04: -10% as
   // reported, +33% excluding last year's $2.7B Ampere gain. GAAP EPS $1.58.
-  // RPO $638B: +$115B y/y but DOWN $26B in the quarter; press reports cite removed
-  // contracts and a chip export rule. OCF $6.4B vs capex $30.8B → FCF -$24.4B in one
+  // RPO $638B: +$115B y/y but DOWN $26B in the quarter (see CALL). OCF $6.4B vs capex $30.8B → FCF -$24.4B in one
   // quarter (TTM ≈ -$43B). Sold ~$10B of stock at $116 plus $10B of notes. Debt $134.9B
   // vs $34.7B cash: net ~$100B. Interest expense $1.53B. Dividend $0.50/qtr.
   // GUIDE: Q3 revenue +36-40%, cloud +75-81%, EPS $2.03-2.11 (USD); FY27 revenue above
@@ -38,10 +37,14 @@ export const ORCL = defineStock({
   // FY29 FCF above $30B; FY30 revenue $225B+. Bear point: backlog fell while spending
   // and share count rose.
   // Model: FY27 FCF margin moved to ~-39% (H1 actual plus the H2 guide), bear FY27 growth
-  // to +33%; shares, cash, debt and leverage refreshed. EPS path unchanged.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: ORCL 8-K press release (sec.gov, Dec 2026); TheStreet, FinanceFeeds, 24/7 Wall St. headlines.
+  // to +33%; shares, cash, debt and leverage refreshed. EPS path unchanged (Dec 10 consensus $8.15).
+  // CALL (transcript): RPO bridge = $42B of new cloud contracts, less ~$22B recognized as revenue
+  // and contracts removed under a U.S. rule on remote access to advanced chips. Most were replaced
+  // in the quarter and the rest in early December. Says it is fully funded through FY30, with ~$110B
+  // of upfront cash deferred via prepayments ($40B), customer hardware ($45B) and vendor finance ($25B).
+  // FCF turns positive in 2H FY28. Bear point: op margin dips in Q3-Q4 as the Shackelford site ramps, and
+  // the plan relies on customers and a supplier financing the build. Targets below are post-print.
+  // Sources: ORCL 8-K press release (sec.gov, Dec 2026); Benzinga transcript; stockanalysis.com; FourWeekMBA.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q1 FY27 UPDATE (Sep 10, 2026) — first data review since Q3 FY26
@@ -63,7 +66,7 @@ export const ORCL = defineStock({
   exitPE: [12, 20, 24],   // Bear 15→12
   prob: [20, 50, 30],
 
-  analystConsensus: { rating: 'Buy', targetLow: 110, targetMedian: 240, targetHigh: 400, numAnalysts: 43 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Buy', targetLow: 100, targetMedian: 180, targetHigh: 400, numAnalysts: 15 },  // 15 bank targets listed Dec 15 2026, post-print (FourWeekMBA); stockanalysis.com had 43 analysts, median $225, on Dec 10
   revGrowth: [
     [0.33, 0.12, 0.08, 0.07, 0.06],   // Bear: FY27 just under the $90B guide (H1 +34%, Q3 guide +36-40%); RPO converts slowly
     [0.34, 0.35, 0.22, 0.18, 0.15],   // Base: FY27 ≈ $90B guide, FY28 +35% (haircut vs +46% consensus)
@@ -77,7 +80,7 @@ export const ORCL = defineStock({
   exitMultiple: [12, 18, 22],
   desc: [
     'AI infra cycle cools — OCI stays 4th behind AWS/Azure/GCP. Heavy capex ($90-95B gross in FY27) converts poorly to revenue, and the first quarterly fall in backlog proves the start of a trend. FCF stays depressed through 2028+. Gross margin compresses to 55% without revenue scale to compensate. Depreciation on the capex wave and interest on the debt hold EPS growth to ~4% a year from the $8.10 FY27E base. Market reprices to ~12×. 5yr target {target} ({cagr} annualized). Key trigger: AI capex rationalization or OCI contract losses.',
-    'Solid execution on the Q2 FY27 momentum (revenue +38%, OCI +146%), though backlog slipped to $638B and free cash flow was deeply negative — OCI captures meaningful AI workload share, multicloud DB adoption sustains. Revenue tops $90B in FY27 per guidance. RPO converts to revenue on schedule. Capex peaks FY28 then moderates, FCF inflects positive by FY29, when the company targets more than $30B. EPS compounds ~15% from the $8.10 base on operating leverage + scale. Partner-funded capacity model works. P/E stabilizes at 20× as market reclassifies Oracle from legacy to AI-enabled enterprise platform. 5yr target {target} ({cagr} annualized).',
+    'Solid execution on the Q2 FY27 momentum (revenue +38%, OCI +146%), though backlog slipped to $638B as an export rule removed contracts, and free cash flow was deeply negative — OCI captures meaningful AI workload share, multicloud DB adoption sustains. Revenue tops $90B in FY27 per guidance. RPO converts to revenue on schedule. Capex peaks FY28 then moderates, FCF turns positive in late FY28 on the company\'s plan, which targets more than $30B in FY29. EPS compounds ~15% from the $8.10 base on operating leverage + scale. Partner-funded capacity model works. P/E stabilizes at 20× as market reclassifies Oracle from legacy to AI-enabled enterprise platform. 5yr target {target} ({cagr} annualized).',
     'AI infrastructure boom extends multi-year. Oracle wins 3-4 major AI lab training contracts ($1-10B each). OCI bare-metal architecture becomes standard for large-scale training. Multicloud DB revenue sustains 100%+ growth. Revenue approaches $226B by 2030E. Sovereign/regulated cloud wins add durability. EPS ~21% CAGR on massive operating leverage. Market awards 24× as Oracle enters top-3 cloud. 5yr target {target} ({cagr} annualized).',
   ],
   thesis: [

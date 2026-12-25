@@ -5,10 +5,10 @@ export const CRDO = defineStock({
   name: 'Credo Technology Group Holding',
   sector: 'Semiconductors · AI Interconnect',
   themeColor: '#d4af37',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 96.99,
+  currentPrice: 94.15,
   fairPriceRange: '$105 - $310',  // stockanalysis.com analyst target range, Dec 14 2026
   shares0: 199.3,      // Q2 FY27 non-GAAP diluted
   rev25: 1311,         // FY26A (Apr 2026) ≈ $1.31B (approx.) — base year; revGrowth[0] = FY27 (consensus $2.50B, FY28E $3.87B)

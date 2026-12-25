@@ -5,7 +5,7 @@ export const SHOP = defineStock({
   name: 'Shopify',
   sector: 'E-commerce Infrastructure / Payments',
   themeColor: '#95BF47',
-  currentPrice: 178.48,
+  currentPrice: 179.99,
   fairPriceRange: '$120 - $220',  // stockanalysis.com analyst target range, Nov 5 2026
   shares0: 1291,       // Q3 2026 diluted weighted average (was 1,307M)
   rev25: 11600,
@@ -20,7 +20,7 @@ export const SHOP = defineStock({
   rsRating: 99,         // IBD RS per user, 10/10/2026 (was 20)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 

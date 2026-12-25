@@ -168,6 +168,30 @@
     "lastPrice": 197.29
   },
   {
+    "ticker": "ANET",
+    "pattern": "Rising Wedge",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-18",
+    "confirm": 176.77,
+    "invalidation": 217.97,
+    "target": 145.07,
+    "lastPrice": 234.54
+  },
+  {
+    "ticker": "ARGX",
+    "pattern": "Rising Wedge",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-18",
+    "confirm": 868.54,
+    "invalidation": 1031.79,
+    "target": 722.05,
+    "lastPrice": 1157.28
+  },
+  {
     "ticker": "ARRY",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -276,6 +300,18 @@
     "lastPrice": 3216.35
   },
   {
+    "ticker": "AZO",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-23",
+    "confirm": 2951.8,
+    "invalidation": 2970.63,
+    "target": 2521.67,
+    "lastPrice": 3055.06
+  },
+  {
     "ticker": "B",
     "pattern": "Falling Wedge",
     "timeframe": "daily",
@@ -358,6 +394,18 @@
     "invalidation": 141.83,
     "target": 115.16,
     "lastPrice": 148.46
+  },
+  {
+    "ticker": "CAVA",
+    "pattern": "Falling Wedge",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-11-20",
+    "confirm": 59.82,
+    "invalidation": 51.32,
+    "target": 72.06,
+    "lastPrice": 54.37
   },
   {
     "ticker": "CCJ",
@@ -694,6 +742,18 @@
     "invalidation": 84.22,
     "target": 99.08,
     "lastPrice": 85.27
+  },
+  {
+    "ticker": "FLEX",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 87.86,
+    "invalidation": 84.84,
+    "target": 99.08,
+    "lastPrice": 85.31
   },
   {
     "ticker": "FLYW",
@@ -1104,6 +1164,18 @@
     "lastPrice": 59.6
   },
   {
+    "ticker": "NFLX",
+    "pattern": "Descending Channel",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 64.1,
+    "invalidation": 65.42,
+    "target": 20.45,
+    "lastPrice": 65.59
+  },
+  {
     "ticker": "NRG",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -1210,6 +1282,18 @@
     "invalidation": 5.47,
     "target": 4.1,
     "lastPrice": 5.97
+  },
+  {
+    "ticker": "OSW",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 31.54,
+    "invalidation": 30.67,
+    "target": 34.82,
+    "lastPrice": 30.34
   },
   {
     "ticker": "OXY",
@@ -1534,6 +1618,18 @@
     "invalidation": 338.28,
     "target": 472.89,
     "lastPrice": 332.92
+  },
+  {
+    "ticker": "TLN",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 312.89,
+    "invalidation": 426.55,
+    "target": 252.5,
+    "lastPrice": 439.32
   },
   {
     "ticker": "TTD",

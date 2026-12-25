@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const RBRK = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   ticker: 'RBRK',
   name: 'Rubrik',
   sector: 'Data Security',
   themeColor: '#22d3ee',
-  currentPrice: 141.25,
+  currentPrice: 142.82,
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$110 - $139',  // stockanalysis.com analyst target range (Oct 7 2026)
@@ -30,12 +30,16 @@ export const RBRK = defineStock({
   // FY27 GUIDE RAISED: subscription ARR $1,900-1,904M, revenue $1,732-1,734M (from
   // $1,685-1,693M), EPS $0.70-0.72, FCF $332-342M. Q4: revenue $456-458M, EPS
   // $0.07-0.09. Bear point: the Q4 guide is below Q3 revenue, net new ARR growth
-  // slowed from +35% to +25%, and the release gives no net retention figure.
+  // slowed from +35% to +25%, and net retention is expected to ease.
   // Model: FY27 growth moved to the guide in every case (three quarters reported);
   // shares, cash and debt refreshed. FY28+ unchanged.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: RBRK 8-K press release (sec.gov, Nov 30 2026).
+  // CALL (transcript, last part not readable): net retention ~119%, expected to moderate. Q4 sits below
+  // Q3 because hardware sales are winding down, private-cloud sales were strong in Q3 and
+  // material rights fade (~$4M); management denied pull-forward. FY28: reported revenue should grow a few
+  // points slower than ARR, with only some added leverage. Rubrik Agent Cloud adds very little ARR yet.
+  // Bear point: ~62% of FY27 net new ARR falls in the second half, so FY28 starts against a harder base.
+  // Targets below are still the October set, from before the print.
+  // Sources: RBRK 8-K press release (sec.gov, Nov 30 2026); Bullfincher transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 FY27 UPDATE (Aug 27, 2026) — first data review
@@ -76,7 +80,7 @@ export const RBRK = defineStock({
 
   desc: [
     'NRR normalizes faster than expected after FY27; net new ARR turns lumpy and below consensus, FCF margin stalls in the mid-teens, and the multiple compresses toward 15x EBITDA. 5yr target {target} ({cagr} annualized).',
-    'FY27 lands at the guide, raised again in Q3 to ~$1.73B, then ARR decelerates to the low-20s and teens; NRR slides gradually and FCF margin expands into the low-20s. Healthy subscription business, but SBC keeps GAAP profits elusive. 5yr target {target} ({cagr} annualized).',
+    'FY27 lands at the guide, raised again in Q3 to ~$1.73B, then growth slows to the low-20s and teens, with revenue trailing ARR as hardware sales end; net retention (about 119%) slides gradually and FCF margin expands into the low-20s. Healthy subscription business, but SBC keeps GAAP profits elusive. 5yr target {target} ({cagr} annualized).',
     'Subscription ARR sustains mid-20s growth; NRR holds high; Identity + security modules expand TAM into CISO/IAM budgets and FCF margin scales to best-in-class. 5yr target {target} ({cagr} annualized).',
   ],
 

@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ROAD = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'ROAD',
   name: 'Construction Partners, Inc.',
   sector: 'Infrastructure Construction · Road & Highway',
   themeColor: '#f59e0b',
-  currentPrice: 74.26,
+  currentPrice: 74.03,
   fairPriceRange: '$115 - $165',  // stockanalysis.com analyst target range (Oct 2026)
   shares0: 56.42,              // Q4 FY26 diluted
   rev25: 3674,                 // FY 09/2026 revenue $3,674M (rolled from FY25 $2,812M); revGrowth[0] = FY27 (guide $4.175-4.275B, +15%)
@@ -37,11 +37,15 @@ export const ROAD = defineStock({
   // income $174.6-185.4M (~$3.19 a share), interest $114-123M.
   // BEAR POINT: FY27 margin guide implies no recovery, versus the 17% Road 2030
   // target, and interest eats about a fifth of EBITDA at ~3.4x net leverage.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (summary, not the transcript): FY27 organic growth 6-8%; only 40-42% of revenue and 33-
+  // 35% of adj. EBITDA land in the first half. The Q4 miss was rain, plus diesel up 40% from
+  // August; margins should recover in H2 FY27. No funding disruption expected, though the
+  // timing of a new highway bill is uncertain. Bear point: backlog covers 75-80% of the next
+  // 12 months, down from the usual 80-85%, and recent deals came with lower-margin work.
   // MODEL: rolled to FY27. baseEps 3.10 -> 3.19; epsCagr [8,15,20] -> [6,13,18] (FY27
   // growth is now in the base, and FY26 missed the old one); rev25, revGrowth and
   // fcfMargin shifted a year. Analyst targets (Oct 2026) were NOT refreshed and predate
-  // the miss. Sources: Construction Partners 8-K (Nov 19).
+  // the miss. Sources: Construction Partners 8-K (Nov 19); MarketBeat.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q3 FY26 UPDATE (Aug 7, 2026) — first data review

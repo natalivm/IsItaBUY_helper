@@ -5,11 +5,11 @@ export const LLY = defineStock({
   name: 'Eli Lilly and Company',
   sector: 'Pharmaceuticals / GLP-1',
   themeColor: '#e01933',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-03',  // estimated — third-party calendar, not company-confirmed
-  currentPrice: 1329.23,
+  currentPrice: 1349.81,
   fairPriceRange: '$940 - $1,750',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 894,          // FY26 guide assumes ~894M shares (Q2 diluted 893.7M)
   rev25: 65200,
@@ -44,8 +44,12 @@ export const LLY = defineStock({
   // MODEL: baseEps 36.00 → 35.50; FY26 revGrowth to the new guide. epsCagr /
   // exitPE HELD: the lower base is deal charges, not the business, and the
   // stronger volume is matched by faster price erosion.
-  // Sources: SEC 8-K Q3 2026 release; stockanalysis.com (Dec 10).
-  // The earnings CALL was not read (page fetching was rate-limited on Dec 25).
+  // Sources: SEC 8-K Q3 2026 release; SingjuPost transcript; stockanalysis.com (Dec 10).
+  // CALL (transcript, all but the last part of the Q&A): no 2027 guide until January; volume is
+  // expected to more than offset lower net prices. ~4 in 10 new US oral obesity starts choose
+  // Foundayo; over 500K people have filled a Lilly script via the Medicare bridge. Bear point:
+  // some employers are dropping GLP-1 cover, the bridge has no settled successor, pills are kept
+  // up less than injections, and ~$2B of 2026 one-time benefits will not repeat.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026)

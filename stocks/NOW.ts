@@ -5,8 +5,8 @@ export const NOW = defineStock({
   name: 'ServiceNow',
   sector: 'Enterprise SaaS / Workflow Platform',
   themeColor: '#62D84E',
-  currentPrice: 78.08,
-  fairPriceRange: '$72 - $248',  // stockanalysis.com analyst target range, Oct 7 2026
+  currentPrice: 80.26,
+  fairPriceRange: '$72 - $248',  // stockanalysis.com analyst target range, Oct 7 2026 (pre-Q3 print)
   shares0: 1043,         // Q3 2026 diluted
   rev25: 13240,          // FY2025 total revenue ≈ $13.2B (approx.; was set to a $14.0B LTM figure); FY26 ≈ $16.2B at the Q4 guide
   fcfMargin25: 0.35,    // FY2026 FCF margin guide 36%
@@ -16,11 +16,11 @@ export const NOW = defineStock({
   beta: 0.82,
   costDebt: 0.045,
   modelType: 'EPS_PE',
-  baseEps: 4.07,         // FY2026E non-GAAP EPS — stockanalysis consensus from Oct 7 2026 (FY27E $5.01, +23%); PRE-DATES the Q3 print, whose EPS was reported as a miss, so it may be high. No post-Q3 figure was readable. Prior $4.85 overstated the base (split-adjusted FY26 consensus is ~$4.07).
+  baseEps: 3.95,         // FY2026E non-GAAP EPS — Yahoo consensus Dec 4 2026, 45 analysts (FY27E $4.79, +21%), matching TIKR's $3.95 of Oct 30. Was $4.07 before the Q3 miss. Prior $4.85 overstated the base (split-adjusted FY26 consensus is ~$4.07).
   rsRating: 97,          // IBD RS per user, 10/10/2026 (was 12) — rebounded ~+40% from the ~$95 AI-fear low
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 
@@ -28,19 +28,26 @@ export const NOW = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
   // Stock fell ~17-19% the next day. Subscription revenue $3.988B (+21%, +20.5% cc),
   // just above the $3.975-3.980B guide; total $4.106B (+20.5%). cRPO $13.65B (+20.5%),
-  // RPO $29.7B (+22%). Non-GAAP op margin 32.5%, EPS $1.00 (press reports called it an
-  // EPS miss). GAAP op margin 9.5%, down from 17%; GAAP EPS $0.27. SBC $633M, 15.5%
+  // RPO $29.7B (+22%). Non-GAAP op margin 32.5%, EPS $1.00 (vs $1.02
+  // consensus, a miss). GAAP op margin 9.5%, down from 17%; GAAP EPS $0.27. SBC $633M, 15.5%
   // of revenue. FCF $822M (20%). No buyback in the quarter ($2.2B over 9M).
   // BALANCE SHEET: $9.2B of acquisitions in 9M took debt from $1.5B to $7.5B; net cash
   // is gone (~$0.6B net debt before strategic stakes).
   // GUIDE: FY26 subscription $15.78-15.79B (+22.5%), op margin 31.5%, FCF margin 36%.
   // Q4 subscription $4.245-4.255B, cRPO growth 18.5% (20.5% in Q3) — the bear point.
   // AI net new ACV target for the year raised to $1.7B (from $1B).
-  // Model: shares, cash and debt refreshed. EPS path unchanged: the FY26 revenue guide
-  // did not move. Note base exit P/E 22× is now ABOVE the ~19× the market pays.
-  // TRANSCRIPT NOT READ: the page-fetch budget ran out, so nothing here is from
-  // the call. Analyst targets below are still the October set, not refreshed.
-  // Sources: NOW 8-K press release (sec.gov, Oct 28 2026); SiliconANGLE, StockStory, TIKR headlines.
+  // Model: baseEps 4.07 → 3.95 (post-print consensus); shares, cash and debt refreshed.
+  // Growth path unchanged: 15% base is below consensus (+21% FY27, +23% FY28). Base exit
+  // P/E 22× is a little ABOVE the ~20× the market pays, so it assumes a mild re-rating.
+  // CALL (transcript page had no text; from Quartr, Finviz and TIKR call summaries): Q4 cRPO
+  // slows on early renewals pulled into Q3 (half the Q3 cRPO beat), ~50 bps of backlog left out
+  // of cRPO and a ~25 bps on-prem headwind; services bundled into large AI deals take ~50 bps off
+  // subscription revenue. Armis adds ~125 bps to FY26 subscription growth and costs ~200 bps of FCF
+  // margin. Asked when AI bookings speed up revenue, management pointed to 2027. AI net new ACV +65%.
+  // Bear point: organic growth is already below 20%, and UBS sees 2027 growth estimates as too high.
+  // Post-print consensus: FY26E $3.95 (was $4.07), FY27E $4.79 (was $5.01), FY28E $5.89. Targets below
+  // PRE-DATE the print; cuts since include Morgan Stanley $160, Wells Fargo $150, UBS $140.
+  // Sources: NOW 8-K press release (sec.gov, Oct 28 2026); Quartr, Finviz, TIKR (Nov 3), Yahoo analysis page (Dec 4).
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 22, 2026) — first data review since Q1
@@ -57,7 +64,7 @@ export const NOW = defineStock({
 
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 72, targetMedian: 150, targetHigh: 248, numAnalysts: 49 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Strong Buy', targetLow: 72, targetMedian: 150, targetHigh: 248, numAnalysts: 49 },  // stockanalysis.com, Oct 7 2026 — pre-Q3 print, no post-print aggregate was readable
 
   revGrowth: [
     [0.21, 0.12, 0.11, 0.10, 0.09], // Bear: FY26 ~locked at guide; enterprise SaaS consolidation, growth halves after
@@ -76,10 +83,10 @@ export const NOW = defineStock({
   desc: [
     'Enterprise SaaS consolidation pressures NOW pricing power as Microsoft Power Platform + Salesforce + SAP all bundle workflow/automation capabilities. Now Assist gets commoditized by hyperscaler-native GenAI — the live AI-disruption risk that has crushed the stock, again after Q3 2026. Growth halves to high-single-digits. ' +
       'GAAP operating margin expansion stalls. SBC stays elevated at ~14% of revenue. Buybacks continue but slow on cash-flow pressure. ' +
-      'Multiple compresses to ~15×. EPS grows only ~6% from the $4.07 FY26E base. 5yr target {target} ({cagr} annualized).',
+      'Multiple compresses to ~15×. EPS grows only ~6% from the $3.95 FY26E base. 5yr target {target} ({cagr} annualized).',
     'NOW continues executing as enterprise platform of choice for IT + employee + customer workflow. Now Assist drives meaningful ARPU expansion. Industry Cloud adds verticals — but AI commoditization caps the upside vs the pre-crash thesis. ' +
-      'Revenue compounds mid-teens. Operating margins expand gradually. Q3 2026 subscription revenue grew 21%, but the company guided its contracted backlog to slow in Q4 and borrowed to fund acquisitions. ' +
-      'EPS compounds ~15% from $4.07 at a ~22× exit, slightly above the ~19× FY26E the stock trades on. 5yr target {target} ({cagr} annualized) — the return depends on the market regaining confidence in growth.',
+      'Revenue compounds mid-teens. Operating margins expand gradually. Q3 2026 subscription revenue grew 21%, but the company guided contracted backlog growth to slow in Q4, partly on early renewals, and borrowed to fund acquisitions. ' +
+      'EPS compounds ~15% from $3.95 at a ~22× exit, slightly above the ~20× FY26E the stock trades on. 5yr target {target} ({cagr} annualized) — the return depends on the market regaining confidence in growth.',
     'Now Assist + Workforce + Industry Cloud + Customer Service combine into the dominant enterprise AI workflow platform; the May 2026 Analyst Day vision ($30–32B 2030 subscription, Rule of 60+) plays out. GenAI-native agents drive new pricing tiers. ' +
       'Operating leverage compounds; buyback program accelerates and share count shrinks. ' +
       'EPS compounds ~20% at a ~26× exit (tempered for AI risk vs the old 42× framing). 5yr target {target} ({cagr} annualized).',
@@ -104,7 +111,7 @@ export const NOW = defineStock({
   bullMaOptVal: false,
 
   epsCagr: [6, 15, 20],   // Q2 2026: base 12→15, bull 18→20 (FY27E EPS +23%)
-  exitPE: [15, 22, 26],   // Was [13, 17, 18], set at the ~$95 AI-fear low (~20× P/E); market then paid ~35×. After the Q3 2026 sell-off it pays ~19×, so 22× is now a mild re-rating, not compression
+  exitPE: [15, 22, 26],   // Was [13, 17, 18], set at the ~$95 AI-fear low (~20× P/E); market then paid ~35×. After the Q3 2026 sell-off it pays ~20×, so 22× is now a mild re-rating, not compression
   prob: [30, 45, 25],
 
   driverOverrides: [

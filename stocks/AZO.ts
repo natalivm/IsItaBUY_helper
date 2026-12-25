@@ -5,10 +5,10 @@ export const AZO = defineStock({
   name: 'AutoZone',
   sector: 'Specialty Retail',
   themeColor: '#e74c3c',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 2978.76,
+  currentPrice: 3055.06,
   fairPriceRange: '$3,000 - $4,450',  // stockanalysis.com analyst target range, Nov 3 2026
   shares0: 16.4,       // Q1 FY27 diluted weighted average (15.93M outstanding at quarter end)
   rev25: 20340,        // FY26A (Aug 2026) $20.3B (+7.4%) — base year; revGrowth[0] = FY27 (consensus $21.84B, FY28E $23.40B)

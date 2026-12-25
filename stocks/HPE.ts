@@ -5,10 +5,10 @@ export const HPE = defineStock({
   name: 'Hewlett Packard Enterprise Company',
   sector: 'Networking / AI Infrastructure',
   themeColor: '#01A982',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 49.95,    // FY ends Oct 31; ran off ~$14 lows on the Juniper/AI re-rate
+  currentPrice: 50.92,    // FY ends Oct 31; ran off ~$14 lows on the Juniper/AI re-rate
   fairPriceRange: '$50 - $88',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 1430,          // FY27 guided diluted shares (FY26 actual 1,445M)
   rev25: 46739,           // FY2026A (Oct) $46.74B (+36%, first full Juniper year) — base year; revGrowth[0] = FY27 (guide +27-35%, consensus $60.7B). Prior base: FY25 $34,296M

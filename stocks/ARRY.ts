@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ARRY = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'ARRY',
   name: 'Array Technologies',
   sector: 'Solar / Industrial Equipment',
   themeColor: '#f59e0b',
-  currentPrice: 3.85,
+  currentPrice: 3.86,
   fairPriceRange: '$4 - $13',  // stockanalysis.com analyst target range (Sep 30 2026)
   shares0: 155,        // Q3 2026 diluted 155.1M (adjusted EPS basis)
   rev25: 1280,         // FY2025; FY26 guide $1.34-1.40B (cut at Q3 from $1.4-1.5B); pre-Q3 FY27E consensus $1.62B
@@ -33,13 +33,20 @@ export const ARRY = defineStock({
   // delivery timing, not demand. Q4 needs $445-505M, a ~44% jump on Q3 at midpoint.
   // AWM CLOSED ($161M cash): wire management, entry into storage and data centers.
   // Cash $143M vs $662M debt + $510M preferred; stockholders' deficit $(208)M.
-  // SAME DAY: agreed an ALL-STOCK MERGER WITH SHOALS (S-4 since filed). Terms not
-  // read; nothing here models the combined company.
+  // SAME DAY: ALL-STOCK MERGER WITH SHOALS. 1.6931 Array shares per Shoals share, so Shoals
+  // holders get ~65% and Array holders ~35%; Shoals CEO Brandon Moss runs it. Close expected
+  // Q1 2027, needs both shareholder votes. Preferred: $161.3M redeemed at 93% within 90 days,
+  // $156.3M more at 96% over three years, no new debt. >$100M of synergies by year three.
+  // Combined net debt 2.6x at YE26, <2x by YE27; preliminary 2027 revenue $2.2-2.4B, adj.
+  // EBITDA $410-480M incl. synergies. The model here is still Array ALONE.
   // BEAR POINT: half the cash went on AWM just as margins fell and deliveries slipped.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (transcript): 330bps of the margin drop was a reserve against one supplier for 45X tax-
+  // credit rebates; 9M adj. GM is 27.8%. AWM added one month (Q3 ex-AWM $321M). An analyst
+  // called the ~$30M of cash left after the merger thin for its size; the CFO said the lenders
+  // would be asked for more liquidity after close.
   // MODEL: FY26 revGrowth [10,13,16] -> [5,7,9]% (new guide low / mid / high); cash,
   // debt, shares to Sep 30. Analyst targets were NOT refreshed.
-  // Sources: Array 8-K (Nov 4); 247wallst (vs consensus).
+  // Sources: Array 8-K + merger release (Nov 4); Benzinga transcript; 247wallst (consensus).
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
@@ -84,7 +91,7 @@ export const ARRY = defineStock({
   },
   desc: [
     'Solar cycle weakens on policy/credit changes, the project delays behind the Q3 2026 guidance cut become cancellations, pricing pressure eats margins, FCF stays weak; the debt + preferred stack absorbs most enterprise value. 5yr target {target} ({cagr} annualized). Prob ~25%.',
-    'Record $2.6B orderbook converts, but later than planned after 2026 guidance was cut; gross margin settles ~28%, FCF conversion mediocre, growth normalizes. 5yr target {target} ({cagr} annualized). Prob ~50%.',
+    'Record $2.6B orderbook converts, but later than planned after 2026 guidance was cut; gross margin settles ~28%, FCF conversion mediocre, growth normalizes. This values Array on its own: if the all-stock Shoals merger closes (expected early 2027), current holders keep about a third of a larger company that starts paying down the preferred. 5yr target {target} ({cagr} annualized). Prob ~50%.',
     'Share gains hold, delayed projects land in 2027, APA/AWM and the pending all-stock Shoals merger deliver synergies, software/services grow, EBITDA margin mid-teens. 5yr target {target} ({cagr} annualized). Prob ~25%.',
   ],
 

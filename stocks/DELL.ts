@@ -6,7 +6,7 @@ export const DELL = defineStock({
   sector: 'Hardware / AI Infrastructure',
   themeColor: '#007DB8',
 
-  currentPrice: 360.77,
+  currentPrice: 369.71,
   fairPriceRange: '$480 - $735',  // stockanalysis.com analyst target range, Oct 9 2026
   shares0: 634,        // Q4 FY27 guided diluted shares (Q3 actual 643M, -5% y/y)
   rev25: 113500,
@@ -20,7 +20,7 @@ export const DELL = defineStock({
   rsRating: 97,         // IBD RS per user, 10/10/2026 (was 92)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 

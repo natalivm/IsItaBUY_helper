@@ -10,7 +10,7 @@ export const prose = {
   ],
   risksToBuy: [
     'Net new ARR is still growing but more slowly than last quarter, while the stock is priced for sustained momentum',
-    'FY27 material-rights accounting headwind creates real headline revenue slowdown risk that could trigger a sell-off',
+    'Reported revenue is set to trail recurring revenue growth next year as hardware sales and material-rights income fade',
     'Free cash flow after SBC is actually negative — the cash flow positive headline is entirely accounting-driven',
     'SBC as a share of revenue is among the highest in our entire coverage universe, creating severe dilution',
     'Bear case downside is substantial even without a fundamental business breakdown — multiple compression alone does damage',

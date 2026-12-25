@@ -5,8 +5,8 @@ export const ETN = defineStock({
   name: 'Eaton Corporation plc',
   sector: 'Electrical Equipment / Electrification & Data Center Power',
   themeColor: '#0072ce',
-  currentPrice: 335.89,
-  updatedOn: '12/24',
+  currentPrice: 335.28,
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$333 - $534',  // stockanalysis.com analyst target range (Oct 2026)
@@ -36,10 +36,14 @@ export const ETN = defineStock({
   // in the first four months of 2027). Buying COL Group (EUR810M, close Q1 2027).
   // BEAR POINT: adj. EPS excludes $0.91 of deal costs and amortization; 9M GAAP EPS
   // is DOWN ($7.10 vs $7.54) and net debt is still ~$19.3B.
-  // CALL: transcript NOT READ yet (page could not be fetched); release figures only.
+  // CALL (transcript): no 2027 guide until February, but management sees its end markets
+  // growing ~11% in 2027 with none declining, expects to outgrow them, and plans Boyd at $2.7B
+  // (2026: $1.9B). Data-center sales +65%, orders +101%; Electrical backlog above $20B (+46%).
+  // Price rises take effect Jan 2; no more large deals planned near term. Bear point: "very high"
+  // cost inflation, a new transformer plant ramping in 2027, and lumpy orders.
   // MODEL: FY26 revGrowth [16,19,21] -> [21,22,23]% (9M sales already $24.9B); cash /
   // debt to Sep 30. Analyst targets and FY27E consensus were NOT refreshed.
-  // Sources: Eaton 8-K (Nov 3).
+  // Sources: Eaton 8-K (Nov 3); Benzinga call transcript via Webull.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 31, 2026) — first data review

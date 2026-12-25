@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const SMWB = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'SMWB',
   name: 'Similarweb Ltd.',
   sector: 'Web Analytics',
   themeColor: '#3b82f6',
-  currentPrice: 8.48,
+  currentPrice: 8.73,
   fairPriceRange: '$9 - $12',  // stockanalysis.com analyst target range (Sep 25 2026)
   shares0: 89.63,      // Sep 30 2026 shares outstanding (6-K)
   rev25: 282.6,        // FY2025A $282.6M (was 286.5); revGrowth[0] = FY26 (guide raised to $318-320M, +13%), FY27E $351M (+11%)

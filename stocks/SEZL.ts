@@ -5,10 +5,10 @@ export const SEZL = defineStock({
   name: 'Sezzle Inc.',
   sector: 'FinTech / Buy Now, Pay Later',
   themeColor: '#6d28d9',
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 142.97,
+  currentPrice: 146.73,
   fairPriceRange: '$170 - $220',  // stockanalysis.com analyst target range (Dec 4 2026)
   shares0: 33.78,         // 33.783M outstanding at Sep 30 2026 (Q3 diluted weighted 34.75M) (float only 16.74M; insiders own ~51%)
   rev25: 450.28,          // FY2025 total revenue $450.28M (+66% YoY); 9M 2026 $451.7M
@@ -46,7 +46,9 @@ export const SEZL = defineStock({
   // first year, but 22% base over five already assumes a slowdown after it.
   // Sources: company release (GlobeNewswire via stockanalysis.com, Nov 4);
   // stockanalysis.com forecast page (Dec 2026).
-  // The earnings CALL was not read (page fetching was rate-limited on Dec 25).
+  // CALL (summary only, StockStory): Pay-in-5 is ~70% of core BNPL transactions; marketing is
+  // held to a six-month payback. The CFO said SezzleCash and Send carry LOWER margins that "take
+  // time to play out". The summary had nothing on credit provisions.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 6, 2026)

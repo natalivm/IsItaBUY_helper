@@ -10,7 +10,7 @@ export const prose = {
   ],
   risksToBuy: [
     'Heavy AI capex has temporarily destroyed free cash flow and may not convert if OCI stays fourth in cloud',
-    'Contracted backlog shrank in the latest quarter, raising doubts about how firm the largest AI commitments are',
+    'Contracted backlog shrank after an export rule removed contracts, a reminder that large AI commitments can fall away',
     'Balance sheet carries substantial debt accumulated through years of buybacks and now capex spending',
     'Capex buildout is now funded by debt and new equity issuance, diluting holders while free cash flow stays deeply negative',
     'SBC overstatement is among the highest in our coverage — real owner earnings are a fraction of reported GAAP',

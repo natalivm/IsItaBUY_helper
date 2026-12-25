@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const JPM = defineStock({
-  updatedOn: '12/24',
+  updatedOn: '12/25',
   ticker: 'JPM',
   name: 'JPMorgan Chase & Co.',
   sector: 'Diversified Banking',
   themeColor: '#065f46',
-  currentPrice: 308.99,
+  currentPrice: 311.5,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$312 - $425',  // stockanalysis.com analyst target range (Dec 17 2026)
@@ -39,7 +39,11 @@ export const JPM = defineStock({
   // weights HELD: revenue growth is running above the base path, costs too.
   // Sources: pulse2.com Q3 results summary; stockanalysis.com (Dec 17);
   // Bloomberg Government / beinsure headlines on the 2027 expense outlook.
-  // The earnings CALL was not read (page fetching was rate-limited on Dec 25).
+  // Motley Fool Q3 call transcript (read as a page summary, not word for word).
+  // CALL: Q4 NII ex-Markets ~$25.5B, total ~$28B, expenses ~$27.5B. 2027 NII ex-
+  // Markets ~$107B as a central case; card charge-offs steady near 3.2%. BEAR:
+  // activity has "slowed a bit" and Q4 banking fees are uncertain; on the call
+  // the 2027 cost read was near the ~$114B consensus, and December went above it.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Jul 14, 2026) — first data review
