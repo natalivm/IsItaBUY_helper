@@ -396,6 +396,18 @@
     "lastPrice": 148.46
   },
   {
+    "ticker": "CAVA",
+    "pattern": "Falling Wedge",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-11-20",
+    "confirm": 59.82,
+    "invalidation": 51.32,
+    "target": 72.06,
+    "lastPrice": 54.37
+  },
+  {
     "ticker": "CCJ",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -730,6 +742,18 @@
     "invalidation": 84.22,
     "target": 99.08,
     "lastPrice": 85.27
+  },
+  {
+    "ticker": "FLEX",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 87.86,
+    "invalidation": 84.84,
+    "target": 99.08,
+    "lastPrice": 85.31
   },
   {
     "ticker": "FLYW",
