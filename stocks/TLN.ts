@@ -7,22 +7,43 @@ export const TLN = defineStock({
   themeColor: '#3b82f6',
   updatedOn: '12/25',
   currentPrice: 439.32,
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   fairPriceRange: '$307 - $560',  // stockanalysis.com analyst target range (Sep 30 2026)
-  shares0: 47.91,  // stockanalysis (Oct 2026)
+  shares0: 43.5,   // 47.32M at Sep 30 2026 less ~3.8M received Oct 1 under the $1.5B accelerated buyback
   rev25: 2630,     // FY2025A (was 2,430); revGrowth[0] = FY26 (consensus $4.53B, +72% with ECP + Cornerstone plants), FY27E $5.24B
   fcfMargin25: 0.20,
   taxRate: 0.21,
-  cash: 232,       // Jun 2026 (stockanalysis)
-  debt: 9570,      // pre-acquisition debt + ECP and Cornerstone financing
+  cash: 335,       // Sep 30 2026
+  debt: 9569,      // Sep 30 2026 ($9,540M long-term + $29M current); pre-acquisition debt + ECP and Cornerstone financing
   beta: 1.0,       // Elevated post-acquisition leverage raises equity beta from 0.85
   costDebt: 0.07,
   modelType: 'EPS_PE',
-  baseEps: 26.6,    // FY26 adj. FCF/share: guide $1.20-1.35B (raised at Q2) / ~47.9M shares. Mgmt targets ~$37 (FY27) and ~$48 (FY28) FCF/share. Street FY26E adj. EPS $22.26. Prior $10.50 was pre-ECP/Cornerstone. GAAP is distorted by hedging marks.
+  baseEps: 26.6,    // FY26 adj. FCF/share: guide $1.225-1.325B (midpoint unchanged at Q3) / ~47.9M shares, i.e. before the Oct 2026 accelerated buyback. 2027 guide $1.50-1.75B is ~$37 on ~43.5M shares. Mgmt targets ~$37 (FY27) and ~$48 (FY28) FCF/share. Street FY26E adj. EPS $22.26. Prior $10.50 was pre-ECP/Cornerstone. GAAP is distorted by hedging marks.
   rsRating: 52,     // IBD RS per user, 10/11/2026 (was 72)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
+  // Q3 2026 UPDATE (Nov 3, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $1,327M (vs $812M), adj. EBITDA $669M, adj. FCF $433M, GAAP NI $138M.
+  // FY26: adj. EBITDA $2,050-2,200M, adj. FCF $1,225-1,325M (midpoints unchanged).
+  // 2027 GUIDE INTRODUCED: adj. EBITDA $2,500-2,850M, adj. FCF $1,500-1,750M (~$37
+  // a share on ~43.5M shares, our arithmetic, matching the earlier ~$37 target).
+  // Sold rights to ~$1.5B of 2027/28 and 2028/29 PJM capacity revenue for $1.3B net
+  // (Oct 1) to fund a $1.5B accelerated buyback; ~3.8M shares received so far. Buyback
+  // program upsized to $3.0B through 2028 (~$1.5B left); $204M bought in Q3.
+  // Hedged ~80% of Q4 2026, ~70% of 2027, ~35% of 2028. Leverage target 3.5x.
+  // BEAR POINT: the buyback was paid for with future capacity revenue, on a balance
+  // sheet with ~$9.2B of net debt, and 2028 is mostly unhedged.
+  // CALL (summary, not the transcript): FCF/share seen at a $48 midpoint for 2028 and $46-50 for
+  // 2029 before buybacks (~$53 and $56-60 with them), i.e. flat in 2029 without new repurchases;
+  // the 2029 view needs no new data-center contracts. ~70% of FCF goes to holders. 3.5x leverage
+  // expected in 2H 2027. Marketing 6 GW of existing plants to large loads, with no set timetable.
+  // MODEL: shares0 47.91 -> 43.5; cash / debt to Sep 30. baseEps stays on FY26 until
+  // the year is reported; epsCagr held as a deliberate haircut to the 2027 guide.
+  // Analyst targets were NOT refreshed. Sources: Talen 8-K (Nov 3); MarketBeat.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $747M (vs $630M), adj. EBITDA $374M, adj. FCF $212M; GAAP net
@@ -49,17 +70,17 @@ export const TLN = defineStock({
   fcfMargin: [0.16, 0.21, 0.26],
   exitMultiple: [11, 16, 22],
   desc: [
-    'Regulatory setback on nuclear co-location and PJM capacity market reforms pressure revenues; gas plant integration disappoints and elevated leverage absorbs cash. FCF/share barely grows from the FY26 ~$26.6 and the stock trades at 10x FCF. 5yr target {target} ({cagr} annualized).',
-    'ECP and Cornerstone integrate on schedule and buybacks shrink the share count, but FCF/share lands well short of management\'s FY28 target; growth averages ~13% and the market pays 14x FCF. 5yr target {target} ({cagr} annualized).',
+    'Regulatory setback on nuclear co-location and PJM capacity market reforms pressure revenues; gas plant integration disappoints and elevated leverage absorbs cash. The 2027 guide is missed, FCF/share barely grows from the FY26 ~$26.6 and the stock trades at 10x FCF. 5yr target {target} ({cagr} annualized).',
+    'ECP and Cornerstone integrate on schedule and the $1.5B accelerated buyback shrinks the share count, but after a strong 2027 (guided adj. FCF $1.50-1.75B) FCF/share lands well short of management\'s FY28 target; growth averages ~13% and the market pays 14x FCF. 5yr target {target} ({cagr} annualized).',
     'AI-driven electricity demand lifts PJM capacity prices and the Susquehanna co-location model expands to more hyperscaler deals; management\'s FCF/share targets are met and exceeded and the stock re-rates to 18x. 5yr target {target} ({cagr} annualized).',
   ],
   debtSafety: {
-    netDebt: 9340,         // Jun 2026 (stockanalysis): ~$9.57B debt − ~$0.23B cash
-    ebitda: 2125,          // FY26 adj. EBITDA guide midpoint ($2,025-2,225M, incl. acquired plants)
+    netDebt: 9234,         // Sep 30 2026: $9.57B debt − $0.34B cash
+    ebitda: 2125,          // FY26 adj. EBITDA guide midpoint ($2,050-2,200M, incl. acquired plants)
     capexToOcf: 0.44,
     interestCoverage: 2.6,  // est. EBIT ~$1.7B / ~$650M interest — approximate
     altmanZ: 1.6,
     fy: 'FY26E',
-    note: '~4.4× FY26E EBITDA (was ~9.6× on the pre-acquisition FY25 base) with thin interest coverage → RED. Leverage is falling as acquired EBITDA comes in, but the thesis still depends on sustained PJM pricing; if capacity prices disappoint, this balance sheet is the weak point.',
+    note: '~4.3× FY26E EBITDA (was ~9.6× on the pre-acquisition FY25 base) with thin interest coverage → RED. Leverage should fall as acquired EBITDA comes in (management targets 3.5×), but the thesis still depends on sustained PJM pricing; if capacity prices disappoint, this balance sheet is the weak point.',
   },
 });

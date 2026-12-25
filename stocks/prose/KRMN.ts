@@ -4,15 +4,15 @@ export const prose = {
   reasonsToBuy: [
     'Sits at the intersection of three structurally-funded defense themes: hypersonic propulsion, missile systems, and space launch',
     'Revenue growing at exceptional rates with management raising guidance alongside the beat, not cutting it',
-    'Record backlog and bookings give multi-year revenue visibility while the stock trades far below analyst targets',
+    'Record backlog has more than doubled this year, and management expects launch demand to recover next year',
     'Defense contracts provide long-duration revenue visibility that typical growth companies cannot offer investors',
-    'Defense programs in hypersonics and missiles are growing fast enough to offset softness elsewhere in the portfolio',
+    'New long-term missile agreements and a growing maritime business more than offset softness in space launch',
   ],
   risksToBuy: [
     'Concentration in a small number of large defense programs makes revenue highly sensitive to individual contract delays',
-    'No buybacks and ongoing dilution from SBC means shareholders bear the cost of growth without capital return offset',
+    'Acquisitions have sharply raised debt while free cash flow is still thin, limiting room for error',
     'IPO-stage stock with limited public track record raises execution uncertainty in a complex defense manufacturing backlog',
     'DoD budget cycle dependency means any sequestration or continuing resolution could abruptly slow program funding',
-    'Space-launch revenue appears to be softening, a weakness the strong defense backlog can mask in headline numbers',
+    'Space-launch revenue is shrinking on customer schedule slips, masked by growth in defense programs',
   ],
 };

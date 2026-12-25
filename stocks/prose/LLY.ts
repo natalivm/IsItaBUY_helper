@@ -12,7 +12,7 @@ export const prose = {
     'Priced for near-perfect execution — even modest deceleration in GLP-1 penetration triggers significant multiple compression',
     'Novo Nordisk, Amgen, and Pfizer are all aggressively developing competing GLP-1 and oral obesity therapies',
     'Steep realized-price erosion, especially outside the US, means volume must keep surging just to sustain revenue growth',
-    'Payer and employer pushback on GLP-1 reimbursement at scale could suppress volume growth well below TAM estimates',
+    'Some employers are dropping GLP-1 coverage and the Medicare bridge program has no settled successor, which could hold volumes back',
     'Post-2030 patent cliff on tirzepatide creates a revenue overhang that weighs on long-duration valuation assumptions',
   ],
 };

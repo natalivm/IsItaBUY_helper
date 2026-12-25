@@ -6,13 +6,13 @@ export const prose = {
     'Liquid-cooled and direct-liquid-cooling leadership gives SMCI a real engineering edge in high-density GPU clusters',
     'Faster time-to-market on new GPU platforms than larger competitors due to modular server architecture',
     'DCBBS building-block platform positions SMCI to diversify beyond current concentrated client exposure',
-    'Record order intake and backlog point to revenue growing dramatically again this year at a single-digit earnings multiple',
+    'A record backlog and a raised full-year outlook leave the stock on a very low multiple of this year\'s earnings',
   ],
   risksToBuy: [
-    'Dangerously high single-client concentration creates existential revenue risk if that relationship shifts',
-    'Gross margins at structurally thin levels leave virtually no cushion for pricing pressure or cost surprises',
-    'Hypergrowth is consuming billions of cash in inventory and receivables, pushing the balance sheet into net debt',
-    'Accounting irregularities and auditor history create a persistent governance discount in institutional sentiment',
+    'A single customer supplies close to half of sales, and that share has been rising',
+    'Gross margins are heading lower this year as large AI orders dominate the mix, and leave virtually no cushion for pricing pressure or cost surprises',
+    'Growth ties up billions in inventory and receivables, leaving the balance sheet in net debt',
+    'A widening export-control case against former employees, on top of past accounting trouble, keeps a governance discount in place',
     'AI capex cycle deceleration would simultaneously hit revenue growth and compress a low-quality hardware multiple',
   ],
 };

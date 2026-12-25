@@ -6,23 +6,39 @@ export const CRDO = defineStock({
   sector: 'Semiconductors · AI Interconnect',
   themeColor: '#d4af37',
   updatedOn: '12/25',
-  lastReportTag: 'Q1 FY27',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q2 FY27',
+  dataReviewedOn: '2026-12-25',
   currentPrice: 94.15,
-  fairPriceRange: '$185 - $315',  // stockanalysis.com analyst target range, Oct 5 2026
-  shares0: 197,        // Q1 FY27 diluted (~$236M non-GAAP NI / $1.20)
+  fairPriceRange: '$105 - $310',  // stockanalysis.com analyst target range, Dec 14 2026
+  shares0: 199.3,      // Q2 FY27 non-GAAP diluted
   rev25: 1311,         // FY26A (Apr 2026) ≈ $1.31B (approx.) — base year; revGrowth[0] = FY27 (consensus $2.50B, FY28E $3.87B)
   fcfMargin25: 0.35,
   taxRate: 0.08,
-  cash: 764,           // Aug 1 2026 cash + ST investments (after the DustPhotonics deal)
-  debt: 22,
+  cash: 873,           // Oct 31 2026 cash + ST investments
+  debt: 0,             // none on the Oct 31 2026 balance sheet
   beta: 2.58,
   costDebt: 0.05,
   modelType: 'EPS_PE',
-  baseEps: 6.31,       // FY27E (Apr 2027) non-GAAP EPS — stockanalysis consensus (Oct 5 2026; FY28E $9.69, +54%). Q1 FY27 $1.20. Prior $3.12 was the FY26 basis.
+  baseEps: 6.32,       // FY27E (Apr 2027) non-GAAP EPS — stockanalysis consensus (Dec 14 2026; range $6.03-6.50). Q1 $1.20 + Q2 $1.36, so H2 must earn ~$3.76. Prior $3.12 was the FY26 basis.
   rsRating: 93,         // IBD RS per user, 10/10/2026 (was 85)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
+  // Q2 FY27 UPDATE (Dec 1, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $540.2M (+101.5% y/y, +12.8% q/q), above the $525-535M guide.
+  // Non-GAAP GM 67.6% (GAAP 63.9%). Non-GAAP EPS $1.36, GAAP $0.80. Cash + ST
+  // investments $872.6M, no debt. Q3 GUIDE: revenue $645-655M (~+20% q/q),
+  // non-GAAP GM 65-67%, opex $100-105M. BEAR POINT: gross margin guided down
+  // again as the mix shifts, and SBC was $102M in the quarter (19% of revenue).
+  // Stock fell ~3% the next day and further that week.
+  // CALL: @@CRDO@@
+  // MODEL: baseEps $6.31 -> $6.32 (consensus barely moved); paths unchanged. Q3
+  // guidance is consistent with ~$2.5B for FY27 but needs a strong Q4. The burry
+  // block is not refreshed. Street: Strong Buy (21), PT $105-310, median $200
+  // (was $288.50).
+  // Sources: Credo 8-K press release (SEC); stockanalysis.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q1 FY27 UPDATE (Sep 1, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $479.0M (+115% y/y, +9.6% q/q) vs ~$471.8M consensus. Non-GAAP
@@ -34,7 +50,7 @@ export const CRDO = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 185, targetMedian: 288.5, targetHigh: 315, numAnalysts: 20 },  // stockanalysis.com, Oct 5 2026
+  analystConsensus: { rating: 'Strong Buy', targetLow: 105, targetMedian: 200, targetHigh: 310, numAnalysts: 21 },  // stockanalysis.com, Dec 14 2026
   revGrowth: [
     [0.75, 0.20, 0.08, 0.05, 0.05],   // Bear: FY27 below consensus; AI capex cools, top customers pause
     [0.91, 0.45, 0.22, 0.15, 0.12],   // Base: FY27 ≈ consensus $2.50B, FY28 +45% (haircut vs +55% consensus), then fade
@@ -47,14 +63,14 @@ export const CRDO = defineStock({
   ],
   exitMultiple: [12, 16, 19],
   desc: [
-    'AI capex cools sharply after the current demand surge. Top-3 customers (88% of Q3 revenue) pause or slow orders, ' +
+    'AI capex cools sharply after the current demand surge. The top three customers, still the large majority of revenue, pause or slow orders, ' +
       'and the AEC market matures faster than expected as CPO gains traction. ZeroFlap Optics and ALC ramps disappoint. ' +
       'Gross margins compress to the low 60s. The binding visibility delays the pain but does not prevent it. ' +
-      'EPS compounds only ~10% from the $6.31 FY27E base and the multiple compresses to 18×. 5yr target {target} ({cagr} annualized).',
-    'The core AEC and IC business grows steadily as AI infrastructure buildout continues. FY27 roughly doubles revenue (~$2.5B consensus), FY28 grows ~45%, ' +
+      'EPS compounds only ~10% from the $6.32 FY27E base and the multiple compresses to 18×. 5yr target {target} ({cagr} annualized).',
+    'The core AEC and IC business grows steadily as AI infrastructure buildout continues. Q2 FY27 revenue doubled to $540M and Q3 is guided to ~$650M, though gross margin is guided down to 65-67%. FY27 roughly doubles revenue (~$2.5B consensus), FY28 grows ~45%, ' +
       'with combined optical >$500M, but growth decelerates more quickly in FY28-29 as the initial hyperscaler deployment wave matures. ZeroFlap Optics contributes meaningfully ' +
       'but ALC, OmniConnect, and stand-alone SiPho PICs ramp slower than hoped. Gross margins normalize to the 63-65% range as Dust integration creates short-term cost noise. ' +
-      'Customer diversification improves but top-3 concentration remains above 70%. EPS compounds ~18% from $6.31 at a ~25× exit. 5yr target {target} ({cagr} annualized).',
+      'Customer diversification improves but top-3 concentration remains above 70%. EPS compounds ~18% from $6.32 at a ~25× exit. 5yr target {target} ({cagr} annualized).',
     'AEC longevity holds as copper remains the reliability and power-efficiency winner through the 200G-per-lane transition. ' +
       'ZeroFlap Optics ramps strongly in FY27 with 4+ customers, proving reliability-first optical is a new category, and the DustPhotonics PIC integration drives margin uplift through vertical integration. ' +
       'Stand-alone SiPho PIC business compounds against a $6B-by-2030 TAM with hyperscaler design wins and a 3.2T roadmap. ' +
@@ -71,7 +87,7 @@ export const CRDO = defineStock({
   ebitdaProxy: [0.15, 0.25, 0.38],
 
   debtSafety: {
-    netDebt: -742,         // ~$22M debt − $764M cash & ST investments (Aug 1 2026)
+    netDebt: -873,         // no debt, $873M cash & ST investments (Oct 31 2026)
     ebitda: 1150,          // FY27E: ~46% non-GAAP op margin × ~$2.5B — approximate
     fy: 'FY27E',
     note: 'GREEN by Step 1 — net cash, essentially no debt. The balance-sheet issue is SBC dilution (Tragic Burry tier).',

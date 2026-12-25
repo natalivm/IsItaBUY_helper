@@ -2,29 +2,52 @@ import { defineStock } from './defineStock';
 
 export const ROAD = defineStock({
   updatedOn: '12/25',
-  lastReportTag: 'Q3 FY26',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q4 FY26',
+  dataReviewedOn: '2026-12-25',
   ticker: 'ROAD',
   name: 'Construction Partners, Inc.',
   sector: 'Infrastructure Construction · Road & Highway',
   themeColor: '#f59e0b',
   currentPrice: 74.03,
   fairPriceRange: '$115 - $165',  // stockanalysis.com analyst target range (Oct 2026)
-  shares0: 56.76,              // stockanalysis (Oct 2026)
-  rev25: 2810,                 // FY 09/2025 revenue $2.81B (was 2,300); revGrowth[0] = FY26 (consensus $3.67B, +30%), FY27E $4.08B (+11%)
-  fcfMargin25: 0.055,          // ~$153M FCF / ~$2.81B revenue
+  shares0: 56.42,              // Q4 FY26 diluted
+  rev25: 3674,                 // FY 09/2026 revenue $3,674M (rolled from FY25 $2,812M); revGrowth[0] = FY27 (guide $4.175-4.275B, +15%)
+  fcfMargin25: 0.044,          // FY26: $344M operating cash flow − $182M capex = $162M / $3,674M
   taxRate: 0.25,
-  cash: 95,                    // Jun 2026 (stockanalysis)
-  debt: 1890,
+  cash: 133,                   // Sep 30 2026
+  debt: 1896,
   beta: 1.25,
   costDebt: 0.055,
 
   modelType: 'EPS_PE',
-  baseEps: 3.10,               // FY26E (Sep 2026) adj. EPS consensus (range $2.93-3.20; FY25A $2.20; FY27E $3.82 +23%). Prior $2.21 was FY25.
+  baseEps: 3.19,               // FY27E (Sep 2027) adj. EPS = guided adj. net income midpoint $180.0M ($174.6-185.4M) / 56.42M diluted shares. FY26A was $2.75 ($154.5M / 56.25M) against the $3.10 this file used. Old FY27E consensus was $3.82.
 
   rsRating: 51,                // IBD RS per user, 10/11/2026 (was 52)
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
+  // Q4 FY26 UPDATE (Nov 19, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Q4 revenue $1,096M (+22%), net income $56.2M (flat), GAAP EPS $1.00 (vs $1.02).
+  // FY26: revenue $3,674M (+31%, only 7% organic), adj. EBITDA $523.5M (+24%), margin
+  // 14.2% (DOWN from 15.1%; the guide had been 15.3-15.5%), adj. net income $154.5M
+  // (+27%, ~$2.75 a share). Backlog $3.29B, down from $3.36B in June. OCF $344M, capex
+  // $182M, $477M of acquisitions. Three more deals since year-end (TX, FL, GA).
+  // FY27 OUTLOOK (first given with the early-November preliminary results,
+  // reiterated): revenue $4.175-4.275B, adj. EBITDA $585-620M (14.0-14.5%), adj. net
+  // income $174.6-185.4M (~$3.19 a share), interest $114-123M.
+  // BEAR POINT: FY27 margin guide implies no recovery, versus the 17% Road 2030
+  // target, and interest eats about a fifth of EBITDA at ~3.4x net leverage.
+  // CALL (summary, not the transcript): FY27 organic growth 6-8%; only 40-42% of revenue and 33-
+  // 35% of adj. EBITDA land in the first half. The Q4 miss was rain, plus diesel up 40% from
+  // August; margins should recover in H2 FY27. No funding disruption expected, though the
+  // timing of a new highway bill is uncertain. Bear point: backlog covers 75-80% of the next
+  // 12 months, down from the usual 80-85%, and recent deals came with lower-margin work.
+  // MODEL: rolled to FY27. baseEps 3.10 -> 3.19; epsCagr [8,15,20] -> [6,13,18] (FY27
+  // growth is now in the base, and FY26 missed the old one); rev25, revGrowth and
+  // fcfMargin shifted a year. Analyst targets (Oct 2026) were NOT refreshed and predate
+  // the miss. Sources: Construction Partners 8-K (Nov 19); MarketBeat.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q3 FY26 UPDATE (Aug 7, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $999.4M (+28.2%, beat ~$973M), adj. EBITDA $163M (+24%, 16.3%
@@ -38,43 +61,43 @@ export const ROAD = defineStock({
 
 
   // ── EPS/PE Scenarios (updated post Q1 FY26 call) ──
-  epsCagr: [8, 15, 20],        // From the FY26E $3.10 base (re-based Oct 2026; was [10,16,21] off FY25 $2.21)
-  exitPE: [17, 24, 30],        // ~28× FY26E today; bear: ordinary construction; base: quality cyclical roll-up; bull: premium consolidator
+  epsCagr: [6, 13, 18],        // From the FY27E $3.19 base (rolled Dec 2026; was [8,15,20] off FY26E $3.10)
+  exitPE: [17, 24, 30],        // bear: ordinary construction; base: quality cyclical roll-up; bull: premium consolidator
   prob: [20, 50, 30],
 
   // ── DCF backup scenarios ──
 
   analystConsensus: { rating: 'Strong Buy', targetLow: 115, targetMedian: 138, targetHigh: 165, numAnalysts: 7 },  // stockanalysis.com (Oct 2026)
   revGrowth: [
-    [0.28, 0.04, 0.03, 0.02, 0.01],   // Bear: FY26 near consensus, then M&A fades, cycle slows
-    [0.30, 0.11, 0.09, 0.08, 0.07],   // Base: FY26 ≈ $3.67B, FY27 ≈ consensus, Road 2030 on track
-    [0.32, 0.16, 0.14, 0.12, 0.10],   // Bull: full M&A pipeline + strong public cycle + commercial upside
+    [0.13, 0.04, 0.03, 0.02, 0.01],   // Bear: FY27 just under the guide, then M&A fades, cycle slows
+    [0.15, 0.09, 0.08, 0.07, 0.07],   // Base: FY27 ≈ $4.225B guide mid, then organic + tuck-ins
+    [0.17, 0.14, 0.12, 0.10, 0.10],   // Bull: full M&A pipeline + strong public cycle + commercial upside
   ],
   fcfMargin: [
-    [0.060, 0.055, 0.050, 0.048, 0.048],   // Bear: margin stagnates, integration friction
-    [0.067, 0.080, 0.090, 0.095, 0.100],   // Base: 75-85% EBITDA→CFO, margin toward 16%
-    [0.070, 0.090, 0.100, 0.110, 0.115],   // Bull: Road 2030 17% EBITDA, strong CFO conversion
+    [0.045, 0.045, 0.045, 0.045, 0.045],   // Bear: margin stagnates, integration friction
+    [0.055, 0.065, 0.075, 0.085, 0.090],   // Base: rebuilt from FY26 actual 4.4% (the old path had 6.7%)
+    [0.060, 0.080, 0.090, 0.100, 0.110],   // Bull: Road 2030 17% EBITDA, strong CFO conversion
   ],
   termGrowth: [0.015, 0.025, 0.030],
   exitMultiple: [8, 12, 15],         // EBITDA exit multiples — upgraded base/bull on backlog visibility
   bbRate: [0.002, 0.005, 0.008],     // Minimal buybacks — deleveraging + reinvestment focused
-  ebitdaProxy: [0.14, 0.16, 0.17],   // FY26 guide 15.3-15.5%, Road 2030 target 17%
+  ebitdaProxy: [0.14, 0.16, 0.17],   // FY26 actual 14.2%, FY27 guide 14.0-14.5%, Road 2030 target 17%
   bullMaOptVal: 131.9 * 56.5 * 0.05, // Higher M&A optionality — 'most active pipeline in 25 years'
 
   desc: [
     'M&A integration stumbles or the infrastructure cycle turns: award growth stalls, organic growth drops to low-single digits and leverage stays near 3x, limiting further acquisitions. ' +
-      'Margins stagnate short of Road 2030 targets and the market re-rates the stock as ordinary construction at 17x. Earnings grow ~8% from the FY26E $3.10. 5yr target {target} ({cagr} annualized).',
-    'Road 2030 is broadly on track: the record $3.36B backlog converts, organic growth runs mid-to-high single digits plus tuck-in M&A, EBITDA margins reach ~16% and leverage trends toward 2.5x. ' +
-      'Highway reauthorization provides funding visibility. Earnings compound ~15% and the market values the business as a quality cyclical at 24x. 5yr target {target} ({cagr} annualized).',
+      'Margins stagnate short of Road 2030 targets and the market re-rates the stock as ordinary construction at 17x. Earnings grow ~6% from the FY27E $3.19. 5yr target {target} ({cagr} annualized).',
+    'FY2026 revenue grew 31% but the EBITDA margin slipped to 14.2%, and FY2027 guidance (14.0-14.5%) shows no quick rebound. From there the $3.29B backlog converts, organic growth runs mid-to-high single digits plus tuck-in M&A, margins recover slowly and leverage trends toward 2.5x. ' +
+      'Highway reauthorization would add funding visibility. Earnings compound ~13% and the market values the business as a quality cyclical at 24x. 5yr target {target} ({cagr} annualized).',
     'An infrastructure supercycle unfolds — highway reauthorization, Sunbelt migration, reshoring and data-center commercial work — and the M&A pipeline is fully deployed. ' +
-      'Road 2030 targets are met or exceeded; earnings compound ~20% and the market pays a 30x premium. 5yr target {target} ({cagr} annualized).',
+      'Road 2030 targets are met or exceeded; earnings compound ~18% and the market pays a 30x premium. 5yr target {target} ({cagr} annualized).',
   ],
 
   thesis: [
     'Cyclical downturn + valuation compression + M&A execution risk. No recurring revenue, operational moat only. ' +
-      'Leverage around 3x EBITDA constrains flexibility, energy-cost inflation and weather make quarters volatile, and infrastructure budgets are political.',
-    'Best-in-class cyclical operator with an M&A compounding engine: Q3 FY26 revenue +28%, adj. EBITDA +24%, record $3.36B backlog and a raised FY26 outlook. ' +
-      'After the slide to the mid-$80s the stock trades ~23x FY27E — a far better entry than the 40x+ of 2025, though leverage must come down.',
+      'Leverage above 3x EBITDA constrains flexibility, energy-cost inflation and weather make quarters volatile, and infrastructure budgets are political.',
+    'Best-in-class cyclical operator with an M&A compounding engine: FY26 revenue +31%, adj. EBITDA +24% and a $3.29B backlog. But most of the growth was acquired, and the margin fell. ' +
+      'At {spot} the multiple is far below its 2025 peak, but the stock needs margins to recover and leverage to come down.',
     'ROAD as the Sunbelt infrastructure consolidator of choice: HMA vertical integration creates local moats, greenfield plants add capacity, and reauthorization plus Sunbelt and commercial tailwinds provide a multi-year demand floor. ' +
       'If Road 2030 delivers (>$6B revenue, ~17% margin), earnings power far exceeds today\'s.',
   ],
@@ -95,12 +118,12 @@ export const ROAD = defineStock({
   ],
 
   debtSafety: {
-    netDebt: 1800,         // Jun 2026 (stockanalysis): ~$1.89B debt − ~$0.09B cash
-    ebitda: 590,           // FY26E adj. EBITDA approx. (~16% × $3.67B); TTM $507M
-    capexToOcf: 0.30,
-    interestCoverage: 4.2,
-    altmanZ: 2.1,
-    fy: 'FY26E',
-    note: 'Leverage ~3.0× EBITDA after acquisition-driven buildout — management targeting ~2.5×. Infrastructure construction cash flows are predictable (gov\'t-backed projects, record $3.36B backlog), which mitigates the headline ratio. Red on paper, but structural cash flow visibility reduces real risk.',
+    netDebt: 1763,         // Sep 30 2026: $1,896M debt − $133M cash
+    ebitda: 523.5,         // FY26 adj. EBITDA
+    capexToOcf: 0.53,      // FY26: $182M / $344M
+    interestCoverage: 2.7, // approx.: net income $142M + tax (~25% rate) + interest $112M, over interest
+    altmanZ: 2.1,          // not refreshed
+    fy: 'FY26',
+    note: 'Leverage ~3.4× EBITDA after acquisition-driven buildout — management targeting ~2.5×. Infrastructure construction cash flows are predictable (gov\'t-backed projects, $3.29B backlog), which mitigates the headline ratio. Red on paper, but structural cash flow visibility reduces real risk.',
   },
 });

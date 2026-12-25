@@ -6,23 +6,43 @@ export const HPE = defineStock({
   sector: 'Networking / AI Infrastructure',
   themeColor: '#01A982',
   updatedOn: '12/25',
-  lastReportTag: 'Q3 FY26',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q4 FY26',
+  dataReviewedOn: '2026-12-25',
   currentPrice: 50.92,    // FY ends Oct 31; ran off ~$14 lows on the Juniper/AI re-rate
-  fairPriceRange: '$53 - $92',  // stockanalysis.com analyst target range, Oct 6 2026
-  shares0: 1449,          // Q3 FY26 diluted weighted shares 1,449M (incl. preferred issued for Juniper); mkt cap ~$106B
-  rev25: 34296,           // FY2025 (Oct) revenue $34,296M (+13.8%, partial-year Juniper); LTM $38,794M. Q2 FY26 rev $10.7B (+40%)
-  fcfMargin25: 0.07,      // FY25 reported FCF margin 1.8% (Juniper integration drag); normalized ~7-9%; FY26 FCF guide >=$3.5B
+  fairPriceRange: '$50 - $88',  // stockanalysis.com analyst target range, Dec 10 2026
+  shares0: 1430,          // FY27 guided diluted shares (FY26 actual 1,445M)
+  rev25: 46739,           // FY2026A (Oct) $46.74B (+36%, first full Juniper year) — base year; revGrowth[0] = FY27 (guide +27-35%, consensus $60.7B). Prior base: FY25 $34,296M
+  fcfMargin25: 0.096,     // FY26A FCF $4.50B; FY27 guide >=$5.5B = ~9%
   taxRate: 0.15,          // ~15% effective (TIKR forward)
-  cash: 6216,             // Jul 31 2026 cash & equivalents
-  debt: 20244,           // Jul 31 2026: $2.9B ST + $17.3B LT; de-levering toward the 2.0x target
+  cash: 5753,             // Oct 31 2026
+  debt: 18645,            // Oct 31 2026: $3.6B ST + $15.0B LT
   beta: 1.30,
   costDebt: 0.045,
   modelType: 'EPS_PE',
-  baseEps: 3.80,          // FY2026E non-GAAP EPS — guide midpoint $3.75-$3.85 (raised again at Q3 FY26 from $3.35-3.45; consensus $3.83, FY27E $4.71). FY27 outlook: EPS +16-20%, revenue +13-17%, FCF >=$5B. Prior: $3.40 (Q2 guide, raised 40%+, 2 yrs ahead of plan). FY25 was a GAAP loss on a $1.6B Juniper writedown/restructuring. Old FY27 framework (pre-Q3): 12-16% EPS growth. Old TIKR path: $3.40->$4.00->$4.25->$5.03->$5.61 (FY26-30, ~13% CAGR).
+  baseEps: 5.20,          // FY2027E (Oct 2027) non-GAAP EPS — guide midpoint $5.05-5.35 (consensus $5.24, range $4.69-5.61). Rolled from FY26E $3.80 now that FY26 is reported ($3.97 actual).
   rsRating: 99,           // IBD RS per user, 10/10/2026 (was 96)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
+
+  // Q4 FY26 UPDATE (Nov 23, 2026) — read off the earnings call
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $14.5B (+50%; guide $13.9-14.8B), non-GAAP EPS $1.43 (guide $1.20-
+  // 1.30), GAAP $1.26. Networking $3.06B (+12%, 22.1% margin; orders +56%).
+  // Cloud & AI $11.3B (+69%, 18.4% margin): servers $8.8B (+95%), storage $1.5B
+  // (+34%). FY26: revenue $46.7B, non-GAAP EPS $3.97, GAAP $3.07, FCF $4.5B.
+  // FY27 GUIDE RAISED: revenue +27-35% ($59.4-63.1B), non-GAAP EPS $5.05-5.35
+  // (was +16-20%), FCF >=$5.5B. Q1: revenue $14.0-14.6B, EPS $1.30-1.40.
+  // CALL: record backlog; networks-for-AI orders $1.2B in the quarter. Net
+  // leverage 1.4x, already under the 2.0x target; ~$3B of buybacks planned for
+  // FY27. BEAR POINT: most server growth came from higher prices, not units.
+  // Cloud & AI margin is guided down to ~14% and gross margin eases in 2H as AI
+  // mix rises, so op profit grows 23-30%, slower than revenue. Components stay
+  // short into 2028.
+  // MODEL: rolled to FY27. epsCagr 7/13/18 -> 2/8/14 because the old rates
+  // already contained most of FY27's jump and part of it is pricing.
+  // Sources: SEC 8-K Ex. 99.1; Motley Fool transcript (via Webull);
+  // stockanalysis.com (Dec 10).
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q3 FY26 UPDATE (Sep 2, 2026)
   // ─────────────────────────────────────────────────────────────────────────
@@ -45,21 +65,21 @@ export const HPE = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 52.59, targetMedian: 70, targetHigh: 92, numAnalysts: 24 },  // stockanalysis.com, Oct 6 2026
+  analystConsensus: { rating: 'Buy', targetLow: 50, targetMedian: 65, targetHigh: 88, numAnalysts: 24 },  // stockanalysis.com, Dec 10 2026
 
-  epsCagr: [7, 13, 18],   // Kept at Q3 FY26: new FY27 guide +16-20% then tapering (~18/14/12/11/10%) still compounds to ~13%. Was: base mid of mgmt's 12-16% FY27 EPS framework / TIKR ~13% path; bull adds networking-mix acceleration
+  epsCagr: [2, 8, 14],    // From the FY27E $5.20 base. Was [7, 13, 18] off FY26E $3.80; lowered so FY27's +31% is not counted twice
   exitPE: [9, 12, 16],
   prob: [30, 45, 25],
 
   revGrowth: [
-    [0.34, 0.08, 0.03, 0.04, 0.03],   // Bear: FY26 at low end of +34-37% guide; AI-capex normalizes fast, synergies miss, legacy declines
-    [0.355, 0.15, 0.06, 0.08, 0.05],  // Base: FY26 guide mid (+34-37%), FY27 guide mid (+13-17%), then tapering
-    [0.37, 0.19, 0.10, 0.12, 0.08],   // Bull: AI fabric becomes the dominant enterprise infrastructure layer
+    [0.26, 0.03, 0.04, 0.03, 0.02],   // Bear: FY27 just under the +27-35% guide; server pricing reverses, AI capex normalizes
+    [0.30, 0.06, 0.08, 0.05, 0.04],   // Base: FY27 ≈ consensus $60.7B, then the old path shifted a year
+    [0.35, 0.10, 0.12, 0.08, 0.07],   // Bull: top of the guide, AI fabric becomes the dominant enterprise infrastructure layer
   ],
-  fcfMargin: [
-    [0.06, 0.07, 0.07, 0.08, 0.08],
-    [0.08, 0.09, 0.10, 0.10, 0.10],
-    [0.10, 0.12, 0.13, 0.14, 0.15],
+  fcfMargin: [                        // year 1 = FY27, guided to >=$5.5B (~9%)
+    [0.07, 0.07, 0.08, 0.08, 0.08],
+    [0.09, 0.10, 0.10, 0.10, 0.10],
+    [0.10, 0.13, 0.14, 0.15, 0.15],
   ],
   exitMultiple: [7, 11, 15],
   termGrowth: [0.015, 0.025, 0.030],
@@ -68,38 +88,41 @@ export const HPE = defineStock({
   bullMaOptVal: false,
 
   desc: [
-    'AI capex normalizes faster than HPE\'s integration model assumed after the FY26 step-up; Juniper synergies disappoint and legacy server/storage declines offset networking gains. The acquisition debt becomes a free-cash-flow burden, and the market re-rates HPE back to a cyclical hardware multiple (~9x). ' +
-      'EPS compounds only ~7% from the FY2026E $3.80 base. 5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 30%.',
-    'Full-year Juniper consolidation and synergies deliver the FY26 step-up (EPS guide raised twice, to ~$3.80), and HPE compounds earnings ~13% as the FY27 outlook (EPS +16-20%) and record backlog convert. Free cash flow funds the dividend while the debt de-levers to its 2.0x target a year early, unlocking 75%+ FCF returns. EPS compounds ~13% from the $3.80 base but the multiple normalizes from ~19x back toward ~12x. ' +
-      '5-yr target: {target} ({return} from current), roughly {cagr} annualized. The stock has already re-rated on the good news — great execution, fair price, HOLD.',
-    'AI networking becomes the dominant enterprise infrastructure layer and HPE is a primary distribution platform — sovereign AI, on-prem inference and edge demand drive a second wave of fabric and server demand, and Juniper\'s Mist/Marvis becomes the de facto self-driving network. EPS compounds ~18% from the $3.80 base and the market awards a networking-peer ~16x as earnings quality re-rates. ' +
+    'Server pricing reverses once memory supply catches up, AI capex normalizes, and legacy declines offset networking gains. The market values HPE as cyclical hardware at ~9x. ' +
+      'EPS compounds only ~2% from the FY2027E $5.20 base. 5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 30%.',
+    'FY26 closed with Q4 revenue up 50%, and FY27 EPS guidance was raised to $5.05-5.35 on a record backlog. Growth then slows as server prices stop rising and AI mix trims Cloud & AI margins. ' +
+      'Leverage is already below the 2.0x target, so at least 75% of free cash flow goes back to shareholders. EPS compounds ~8% from the $5.20 base at a ~12x multiple. ' +
+      '5-yr target: {target} ({return} from current), roughly {cagr} annualized.',
+    'AI networking becomes the dominant enterprise infrastructure layer and HPE is a primary distribution platform. Sovereign AI, on-prem inference and edge demand drive a second wave of fabric and server orders, and Juniper\'s Mist becomes the standard self-driving network. ' +
+      'EPS compounds ~14% from the $5.20 base and the market awards a ~16x multiple. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25%.',
   ],
 
   thesis: [
-    'Bear mechanics: HPE is still a hardware-heavy, cyclical IT vendor carrying large acquisition debt. If AI capex digests or Juniper synergies slip, earnings stall while interest and CapEx eat the cash flow, and the multiple sinks back to high-single digits. ' +
-      'At {spot} (~19x FY26E EPS after the re-rate) the valuation is no longer low, and a levered balance sheet means the equity takes the hit if the cycle turns.',
-    'Execution keeps beating: a blowout Q2 (revenue +40%, EPS +108%) and a Q3 beat (revenue +34%, networking +75%, Cloud & AI margin 17% from 7%) drove two FY26 EPS raises and a raised FY27 outlook. But the stock has re-rated from a low-teens to a ~19x FY26E multiple and sits on the Street mean target, while full-year Juniper, ahead-of-schedule synergies and durable AI-networking demand drive a low-teens EPS CAGR, with free cash flow de-levering the balance sheet to 2.0x a year early and then funding 75%+ capital returns. ' +
-      'The business is shifting toward higher-margin networking, with owned routing/campus silicon giving a supply edge — but the re-rate toward networking-peer multiples is now largely paid for. The balance sheet and the memory/component supply that gates backlog conversion remain the watch-items. Verdict: HOLD — quality improving fast, but the cheap entry is gone; add on pullbacks.',
-    'The bull case: enterprise AI networking compounds for years, HPE/Juniper owns the fabric and self-driving campus standard, the legacy mix shrinks as a share of profit, and the market finally pays a networking multiple for the combined franchise. ' +
-      '{target} is achievable if synergies compound, supply loosens and the networking re-rate plays out. Probability 25% — requires durable AI-infrastructure demand and clean execution.',
+    'Bear mechanics: HPE is still a hardware-heavy, cyclical IT vendor. Most recent server growth came from higher prices, not more units, so a turn in memory pricing or AI capex would hit revenue and margins together. ' +
+      'Cloud & AI margin is already guided lower for FY27. At {spot} the multiple is low, but it is applied to earnings that may sit near a pricing peak.',
+    'Execution keeps beating: FY26 non-GAAP EPS reached $3.97, networking orders grew 56% in Q4, and the FY27 outlook was raised again. ' +
+      'The mix is shifting toward networking, which earns far higher margins than servers, and debt has come down faster than planned. ' +
+      'The limits are component supply that stays tight into 2028, a softer second-half gross margin as AI servers grow, and growth that fades after FY27.',
+    'The bull case: enterprise AI networking compounds for years, HPE/Juniper owns the fabric and self-driving campus standard, and the market pays a networking multiple for the combined franchise. ' +
+      '{target} is achievable if networking orders convert, supply loosens and the re-rating plays out. Probability 25% — requires durable AI-infrastructure demand and clean execution.',
   ],
 
   burry: {
-    sbc: 700,           // Q3 FY26 SBC $165M/qtr → ~$0.7B FY26E
-    gaapNi: 4300,       // FY26E: GAAP EPS guide $2.93-3.03 (raised at Q3) × ~1.45B diluted shares
-    buyback: 300,
+    sbc: 743,           // FY26A
+    gaapNi: 4433,       // FY26A, attributable to HPE
+    buyback: 1237,      // FY26A
     epsBasis: 'NON_GAAP',
-    fy: 'FY26E',
-    overstatementPct: 50,
+    fy: 'FY26',
+    overstatementPct: 35,
     overstatementSource: 'estimated',
-    note: 'Critical. Q3 FY26 refresh: SBC ~$0.7B (Q3 $165M) vs FY26E GAAP NI ~$4.3B (GAAP EPS guide raised to $2.93-3.03) = ~16% naive — but the stock is ~5x off its lows, so the MTM amplifier is large; re-estimate the % at FY26 close (Oct). Earlier: SBC ~$850M est. (FY25 $643M) vs FY26E GAAP NI ~$3.3B = ~26% naive; the ~3x stock move over 3 years adds a meaningful MTM amplifier, and buybacks are paused until the 2.0x leverage target so there is little offset for now. Reported non-GAAP profitability overstates true owner economics. (FY25 GAAP was a loss on a $1.6B Juniper writedown/restructuring.)',
+    note: 'Critical, estimated. FY26 actuals: SBC $743M against GAAP net income of $4.4B is ~17% naive. The stock has roughly tripled over three years (~2.5× amplifier), partly offset by $1.24B of buybacks (1.7× SBC), giving ~35% (was 50% on FY26 estimates, before buybacks restarted).',
   },
 
   debtSafety: {
-    netDebt: 14028,        // Jul 31 2026: $20.2B debt − $6.2B cash
-    ebitda: 8500,          // FY26E: non-GAAP op profit guided +100-105% (~$6.5B) + D&A — approximate
-    fy: 'FY26E',
-    note: 'GREEN (~1.65× on FY26E EBITDA). Q3 FY26: FCF $958M; FY26 FCF guide raised to >=$3.75B, FY27 >=$5B; capital returns (>=75% of FCF) restarting in Q4. Earlier (Q2): Net leverage was 2.3x at Q2 FY26 (down from 2.6x) and management now expects to hit its 2.0x net-leverage target by end of FY2026 — a year early — on strong FCF (>=$3.5B FY26 guide) and the full divestiture of the H3C stake. Once at 2.0x, HPE plans to return >=75% of FCF via dividends and buybacks. Investment-grade credit; post-Juniper leverage is the watch-item but is coming down fast. CapEx/OCF runs ~35-40% (hardware + GreenLake leasing).',
+    netDebt: 12892,        // Oct 31 2026: $18.6B debt − $5.8B cash
+    ebitda: 8020,          // FY26A: GAAP operating profit $4,564M + D&A $3,456M
+    fy: 'FY26',
+    note: 'GREEN (~1.6×). Management reports net leverage of 1.4×, already below its 2.0× target, after retiring $1.25B of notes. FY26 FCF was $4.5B and FY27 is guided to at least $5.5B, with at least 75% going to dividends and buybacks.',
   },
 });

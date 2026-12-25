@@ -6,16 +6,16 @@ export const RKLB = defineStock({
   sector: 'Space Launch / Defense Space Infrastructure',
   themeColor: '#a855f7',
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   currentPrice: 56.44,
-  fairPriceRange: '$64 - $150',  // stockanalysis.com analyst target range (Oct 2026)
-  shares0: 598.5,         // 598.46M (stockanalysis, Oct 2026) — up from 534M via ATM equity sales
-  rev25: 602,             // FY2025 actual revenue; revGrowth[0] = FY26 (consensus $961M, +60%), FY27E $1.36B (+41%)
-  fcfMargin25: -0.10,     // FY25; TTM Q2 2026 FCF −$371M (−48% of revenue) as Neutron spend peaks
+  fairPriceRange: '$40 - $127',  // stockanalysis.com analyst target range (Dec 18 2026)
+  shares0: 680.2,         // Sep 30 2026 (8-K): 639.2M common + 41.0M preferred — up from 534M via ATM equity sales
+  rev25: 602,             // FY2025 actual revenue; revGrowth[0] = FY26 (consensus $984M, +63.5%; 9M actual $702M + Q4 guide $270-290M). Pre-Q3 FY27E was $1.36B
+  fcfMargin25: -0.10,     // FY25; 9M 2026 FCF about −$211M (−30% of revenue)
   taxRate: 0.21,
-  cash: 2300,             // Jun 2026 (stockanalysis) — after equity raises
-  debt: 134,
+  cash: 4704,             // Sep 30 2026 cash + marketable securities (8-K) — $3.9B raised via ATM in 9M; largely earmarked for the pending Iridium purchase
+  debt: 17,               // converts almost fully converted (8-K)
   beta: 1.95,
   costDebt: 0.05,
   // ratingOverride 'HOLD' removed 10/11/2026: it split the difference between a deeply overvalued DCF and extreme RS momentum; RS has collapsed (98 → 25), so the model's OVERVALUED stands.
@@ -23,6 +23,25 @@ export const RKLB = defineStock({
   rsRating: 25,           // IBD RS per user, 10/11/2026 (was 98)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
+  // Q3 2026 UPDATE (Nov 9, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $267.8M (+73%, vs ~$258M consensus); non-GAAP GM 38.4% (41.9% a
+  // year ago); net loss $79.7M ($0.12/sh); adj. EBITDA −$18.0M. Backlog
+  // $3.57B (+52% q/q), 117 launches of which 16 Neutron. Q4 GUIDE: revenue
+  // $270-290M (consensus $266M), non-GAAP GM 39-41%, adj. EBITDA −$14 to −20M.
+  // NEUTRON: first launch now no earlier than 2027.
+  // IRIDIUM: ~$8B purchase announced Jun 29, still pending; funded by a
+  // completed ATM ($3.9B raised in 9M). Shares incl. preferred ~680M (+14% in
+  // a quarter). Cash and securities ~$4.7B.
+  // CALL (StockStory summary, not the transcript): eight Neutron flights sold
+  // at a new $70M base price; $470M of new space-systems deals; cash use stays
+  // elevated until Neutron flies. The stock fell after the print.
+  // Street (Dec 18): Buy (22), PT $40-127 (median $95, was $107); FY26E rev
+  // $984M / EPS $0.01. FY27E not visible (paywalled).
+  // MODEL: shares, cash and debt from the 8-K; FY26 growth moved to the guide;
+  // later years unchanged. Standalone — Iridium is not modelled until it closes.
+  // Sources: SEC 8-K, StockStory, stockanalysis.com, Workboat (deal size).
+  // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Aug 10, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue ~$234M (+62%, beat; Space Systems $189.5M, Launch $44.6M),
@@ -37,12 +56,12 @@ export const RKLB = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 64, targetMedian: 107, targetHigh: 150, numAnalysts: 22 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 40, targetMedian: 95, targetHigh: 127, numAnalysts: 22 },  // stockanalysis.com (Dec 18 2026)
 
   revGrowth: [
-    [0.55, 0.25, 0.22, 0.18, 0.15],  // Bear: FY26 near low end; Neutron delays, launch competition
-    [0.60, 0.40, 0.33, 0.25, 0.20],  // Base: FY26 ≈ $961M consensus, FY27 ≈ $1.35B; Neutron flies 2027
-    [0.66, 0.60, 0.45, 0.35, 0.25],  // Bull: Neutron operational, SpaceX-alternative thesis confirmed
+    [0.62, 0.25, 0.22, 0.18, 0.15],  // Bear: FY26 ~locked by Q4 guide; Neutron delays, launch competition
+    [0.63, 0.40, 0.33, 0.25, 0.20],  // Base: FY26 ≈ $982M, FY27 ≈ $1.37B; Neutron flies 2027
+    [0.65, 0.60, 0.45, 0.35, 0.25],  // Bull: Neutron operational, SpaceX-alternative thesis confirmed
   ],
 
   fcfMargin: [
@@ -60,13 +79,13 @@ export const RKLB = defineStock({
 
   desc: [
     'Neutron faces repeated delays and cost overruns, and Electron share erodes as SpaceX rideshare captures more small-sat demand. Revenue growth decelerates toward ~15% by year 5, FCF barely breaks even and dilution continues. The market re-rates from infrastructure premium to launch commodity. 5yr target {target} ({cagr} annualized).',
-    'Neutron flies in 2027 and ramps; defense and commercial backlog compounds and Space Systems keeps scaling. FCF turns positive in year 3 and reaches ~15% margin by year 5 on ~$2.5B+ revenue. Even so, the DCF cannot support today\'s premium. 5yr target {target} ({cagr} annualized).',
-    'Neutron becomes operational and wins major launch contracts from DoD, NASA and commercial operators; the satellite and defense businesses scale with Golden Dome-era budgets. Revenue approaches ~$4B+ by year 5 at a 22% FCF margin and RKLB is re-rated as a space infrastructure platform. 5yr target {target} ({cagr} annualized).',
+    'Neutron, now due no earlier than 2027, flies and ramps; Q3 revenue rose 73% and the backlog reached a record ~$3.6B. The pending Iridium purchase is not in these numbers. FCF turns positive in year 3 and reaches ~15% margin by year 5 on ~$2.5B+ revenue. Even so, the DCF cannot support today\'s premium. 5yr target {target} ({cagr} annualized).',
+    'Neutron becomes operational and wins major launch contracts from DoD, NASA and commercial operators; the satellite and defense businesses scale with Golden Dome-era budgets. Revenue approaches ~$4B by year 5 at a 22% FCF margin and RKLB is re-rated as a space infrastructure platform. 5yr target {target} ({cagr} annualized).',
   ],
 
   thesis: [
     'At ~40× sales, a single Neutron execution miss re-rates the stock dramatically. RKLB competes with well-funded incumbents (SpaceX) in both small and medium launch. SBC on a GAAP-loss company plus ongoing ATM equity sales create persistent dilution, and a high WACC penalizes the distant FCF inflection.',
-    'Defense exposure (Space Force, SDA, Anduril hypersonics) provides durable revenue with high switching costs. A record ~$2.4B backlog supports near-term visibility, Q2 revenue grew 62% and Q3 guidance beat. Neutron has the potential to multiply TAM and FCF per launch.',
+    'Defense exposure (Space Force, SDA, Anduril hypersonics) provides durable revenue with high switching costs. A record ~$3.6B backlog supports near-term visibility, Q3 revenue grew 73% and the Q4 guide was above consensus. Eight Neutron flights were sold at a new $70M base price. Neutron has the potential to multiply TAM and FCF per launch.',
     'If Neutron succeeds, RKLB becomes the only public pure-play on launch + satellites + defense space infrastructure. Space Force budgets and the Golden Dome backdrop support the SpaceX-analog thesis: one company owning the stack from launch to payload to orbit.',
   ],
 
@@ -82,9 +101,9 @@ export const RKLB = defineStock({
   },
 
   debtSafety: {
-    netDebt: -2170,        // Jun 2026 (stockanalysis): ~$2.30B cash − ~$0.13B debt
-    ebitda: -150,          // TTM EBITDA (negative while scaling); moot given net cash
-    fy: 'TTM Q2 2026',
-    note: 'GREEN by net cash. ~$2.2B net cash (after ATM equity raises) funds operating losses and Neutron capex. No solvency risk; dilution is the cost.',
+    netDebt: -4690,        // Sep 2026 (8-K): ~$4.70B cash and securities − ~$0.02B debt
+    ebitda: -150,          // approximate, not refreshed (negative while scaling); moot given net cash
+    fy: 'Q3 2026',
+    note: 'GREEN by net cash, ~$4.7B after heavy ATM equity sales. Most of it is raised to pay for the pending ~$8B Iridium acquisition, so this will change when the deal closes. No solvency risk today; dilution is the cost.',
   },
 });

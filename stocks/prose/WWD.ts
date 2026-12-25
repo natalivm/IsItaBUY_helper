@@ -4,15 +4,15 @@ export const prose = {
   reasonsToBuy: [
     'LEAP and GTF aftermarket is a long-duration, high-margin annuity as the installed base matures',
     'New Lufthansa Technik, Air France KLM, and AAR MRO partnerships expand the services franchise globally',
-    'Data center power-gen demand is pulling OEM capacity-study requests beyond prior facility plans',
+    'Data center power-gen demand keeps lifting industrial sales, outside the China business being wound down',
     'VRM solenoid acquisition deepens next-generation single-aisle content across the Airbus and Boeing programs',
-    'Earnings are growing far faster than sales, with guidance raised again and large capital returns planned',
+    'Free cash flow is guided higher and plant consolidation should lift margins once the moves are complete',
   ],
   risksToBuy: [
-    'Valuation in the mid-thirties times current-year earnings leaves little margin for any guidance miss',
-    'FCF conversion is constrained by heavy capital expenditure and a large inventory build',
+    'Valuation remains rich just as guidance points to much slower growth than last year',
+    'Industrial margins are guided lower as data center demand shifts the mix toward original equipment',
     'Airline capacity reductions from fuel price spikes could sharply slow the aftermarket growth rate',
-    'Data center capacity expansion is still at the study phase — it may not materialize on expected timelines',
-    'China on-highway wind-down removes a revenue stream while integration of VRM solenoids is still early',
+    'Heavy capital spending, plant closures and work transfers carry execution risk through the coming year',
+    'China on-highway wind-down removes a revenue stream while buyback borrowing raises interest costs',
   ],
 };

@@ -2,27 +2,45 @@ import { defineStock } from './defineStock';
 
 export const LRCX = defineStock({
   updatedOn: '12/25',
-  lastReportTag: 'Q4 FY26',
-  dataReviewedOn: '2026-10-11',
+  lastReportTag: 'Q1 FY27',
+  dataReviewedOn: '2026-12-25',
   ticker: 'LRCX',
   name: 'Lam Research Corporation',
   sector: 'Semiconductor Equipment · Etch & Deposition',
   themeColor: '#005baa',
   currentPrice: 179.05,
-  fairPriceRange: '$290 - $500',  // stockanalysis.com analyst target range (Oct 8 2026)
+  fairPriceRange: '$230 - $500',  // stockanalysis.com analyst target range (Dec 10 2026)
   shares0: 1250,           // ~1.25B shares (stockanalysis, Oct 2026); post 10:1 split (Oct 2024)
-  rev25: 23230,            // FY26A (Jun 2026) $23.23B — base year; revGrowth[0] = FY27 (consensus $34.8B, +50%), FY28E $41.3B
+  rev25: 23230,            // FY26A (Jun 2026) $23.23B — base year; revGrowth[0] = FY27 (consensus $35.4B, +52%, Dec 2026)
   fcfMargin25: 0.21,       // TTM FCF $4.89B / rev $23.23B
   taxRate: 0.12,
-  cash: 5580,             // Jun 2026 (stockanalysis)
-  debt: 4120,
+  cash: 7440,             // Sep 27 2026 (8-K)
+  debt: 3740,             // Sep 27 2026 (8-K), incl. finance leases
   beta: 1.35,
   costDebt: 0.035,
   modelType: 'EPS_PE',
-  baseEps: 9.47,           // FY27E (Jun 2027) non-GAAP EPS consensus (range $8.44-10.82; FY26A $5.82, FY28E $11.76 +24%)
+  baseEps: 9.66,           // FY27E (Jun 2027) non-GAAP EPS consensus (stockanalysis, Dec 10 2026; range $9.20-10.30; FY26A $5.82). Q1 actual $2.20, Q2 guide $2.33 ±$0.15. Prior $9.47
   rsRating: 92,            // IBD RS per user, 10/11/2026 (was 96)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
+  // Q1 FY27 UPDATE (Oct 21, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Record revenue $8.22B (+54% y/y, +22% q/q), non-GAAP GM 52.4%, op margin
+  // 40.2%, EPS $2.20. Systems $5.73B (+62%), customer support $2.49B (vs
+  // $1.78B). China 35%, Korea 20%, Taiwan 18% of revenue. Operating cash flow
+  // $3.5B, buybacks $1.0B. DEC-QTR GUIDE: revenue $8.60B ±$0.4B, GM 52.5%, op
+  // margin 40.5%, EPS $2.33 ±$0.15.
+  // CALL (summary read, not the transcript): CY26 WFE mid-$150B; first look at
+  // CY27 is >$200B, led by DRAM, leading-edge logic and NAND. Support revenue
+  // +30% in CY26, +15% in CY27. GM flat near term, mid-50s over several years.
+  // BEAR POINT: China is still over a third of sales, and the stock fell
+  // through Q4 on memory-capex and export-control worries.
+  // Street (Dec 10): Strong Buy (34), PT $230-500 (median $350, was $385);
+  // FY27E rev $35.4B / EPS $9.66. FY28E not visible (paywalled).
+  // MODEL: baseEps 9.47 → 9.66; FY27 growth +3-5 pts in each case (H1 is
+  // already ~$16.8B with the guide). epsCagr / exitPE unchanged.
+  // Sources: SEC 8-K, Quartr call summary, stockanalysis.com.
+  // ─────────────────────────────────────────────────────────────────────────
   // Q4 FY26 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // June-qtr revenue $6.72B (+15% q/q, above guide midpoint), non-GAAP GM
@@ -34,15 +52,15 @@ export const LRCX = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  epsCagr: [4, 12, 19],    // From the FY27E $9.47 base (re-based Oct 2026) — FY27 is a +63% surge year, so base = FY28 +20%ish then a normal cycle
-  exitPE: [18, 26, 34],    // From ~34× FY27E; Lam's historical range is high-teens to mid-20s
+  epsCagr: [4, 12, 19],    // From the FY27E $9.66 base — FY27 is a +63% surge year, so base = FY28 +20%ish then a normal cycle
+  exitPE: [18, 26, 34],    // Lam's historical range is high-teens to mid-20s. Unchanged Dec 2026, but the stock has de-rated from ~34× to under 20× FY27E, so base 26× now assumes a re-rating
   prob: [20, 45, 35],
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 290, targetMedian: 385, targetHigh: 500, numAnalysts: 35 },  // stockanalysis.com (Oct 8 2026)
+  analystConsensus: { rating: 'Strong Buy', targetLow: 230, targetMedian: 350, targetHigh: 500, numAnalysts: 34 },  // stockanalysis.com (Dec 10 2026)
   revGrowth: [
-    [0.40, -0.05, -0.10, 0.05, 0.05],  // bear: FY27 below consensus, then NAND/DRAM digestion and China drag
-    [0.47, 0.15, 0.03, 0.07, 0.07],    // base: FY27 ~$34.1B (haircut vs $34.8B), FY28 ~$39B, then a normal cycle
-    [0.52, 0.22, 0.12, 0.10, 0.10],    // bull: NAND greenfield + HBM + GAA extend the upcycle
+    [0.45, -0.05, -0.10, 0.05, 0.05],  // bear: FY27 ~$33.7B = no growth past the guided December quarter, then NAND/DRAM digestion and China drag
+    [0.50, 0.15, 0.03, 0.07, 0.07],    // base: FY27 ~$34.8B (haircut vs $35.4B; H1 = ~$16.8B with guide), FY28 ~$40B, then a normal cycle
+    [0.55, 0.22, 0.12, 0.10, 0.10],    // bull: NAND greenfield + HBM + GAA extend the upcycle
   ],
   fcfMargin: [
     [0.25, 0.25, 0.26, 0.27, 0.27],  // bear: mix headwinds persist, margin pressure from less rich product mix
@@ -52,19 +70,19 @@ export const LRCX = defineStock({
   exitMultiple: [14, 20, 26],
   desc: [
     'The memory-led surge proves a peak: after FY27, NAND and DRAM customers digest capacity, China spending fades and revenue falls for two years. ' +
-      'EPS compounds only ~4% from the FY27E $9.47 base and the multiple reverts to ~18x, a historical trough. 5yr target {target} ({cagr} annualized).',
-    'FY27 lands near the ~$34B consensus on NAND upgrades and AI-driven WFE, FY28 grows mid-teens, then the cycle normalizes. ' +
-      'Services keep compounding and buybacks continue. EPS compounds ~12% from $9.47; P/E settles at 26x. 5yr target {target} ({cagr} annualized).',
+      'EPS compounds only ~4% from the FY27E $9.66 base and the multiple sits at ~18x, the low end of its history. 5yr target {target} ({cagr} annualized).',
+    'September-quarter revenue was a record $8.22B (+54%) and the December guide is ~$8.6B, so FY27 lands near ~$35B. Management\'s early view is 2027 wafer-fab spending above $200B; FY28 grows mid-teens, then the cycle normalizes. ' +
+      'Services keep compounding and buybacks continue. EPS compounds ~12% from $9.66; P/E settles at 26x, which needs a re-rating from the current level. 5yr target {target} ({cagr} annualized).',
     'AI supercycle extends through 2028-2029: NAND greenfield, HBM stacking, GAA at 2nm and below and advanced packaging all need more etch and deposition steps. ' +
-      'Share gains continue and EPS compounds ~19%; premium 34x multiple holds. 5yr target {target} ({cagr} annualized).',
+      'Share gains continue and EPS compounds ~19%; the multiple returns to a premium 34x. 5yr target {target} ({cagr} annualized).',
   ],
 
   thesis: [
     'Bear mechanics: WFE cycles historically run 2-3 strong years before digestion, and FY27 is shaping up as a record, memory-led surge. ' +
-      'NAND revenue doubling in a quarter is spectacular but historically volatile; China and the rest of Asia dominate the revenue mix, so a policy shock or memory pause hits hard. ' +
+      'Memory spending is historically volatile; China alone was 35% of the September quarter and Asia dominates the revenue mix, so a policy shock or memory pause hits hard. ' +
       'Multiple sensitivity dominates — a normal WFE pause plus mean reversion in the P/E is enough for a large drawdown.',
     'Base case: Lam is the prime beneficiary of NAND upgrades, HBM and GAA etch intensity, with a large installed base (services) that cushions downturns. ' +
-      'Margins are at record levels and buybacks add steadily to EPS. The problem: the market already prices a big part of this trajectory at a mid-30s forward multiple.',
+      'Margins are at record levels and buybacks add steadily to EPS. The stock has de-rated sharply while estimates kept rising: the market is pricing the next downturn, not the current quarter.',
     'Bull case requires the AI/memory capex supercycle to extend beyond 2028 and Lam to keep gaining share in a much larger WFE market. ' +
       'Key enablers: NAND greenfield, HBM stacking (deposition-heavy), backside power and 3D-IC packaging, plus higher services monetization.',
   ],
@@ -87,10 +105,10 @@ export const LRCX = defineStock({
   ],
 
   debtSafety: {
-    netDebt: -1460,        // Jun 2026: ~$4.12B debt − ~$5.58B cash (stockanalysis)
-    ebitda: 8640,          // TTM EBITDA
-    fy: 'FY26',
-    note: 'Net cash ~$1.5B. Step 1 GREEN — heavy buybacks keep the cushion modest, but leverage is negligible.',
+    netDebt: -3700,        // Sep 2026: ~$3.74B debt − ~$7.44B cash (8-K)
+    ebitda: 8640,          // TTM EBITDA at Jun 2026 (not refreshed; moot with net cash)
+    fy: 'Q1 FY27',
+    note: 'Net cash ~$3.7B. Step 1 GREEN — heavy buybacks keep the cushion modest, but leverage is negligible.',
   },
 
   burry: {

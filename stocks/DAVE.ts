@@ -6,20 +6,20 @@ export const DAVE = defineStock({
   sector: 'FinTech / Neobank & Cash Advance',
   themeColor: '#16a34a',
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   currentPrice: 237.96,
-  fairPriceRange: '$350 - $500',  // stockanalysis.com analyst target range, Oct 9 2026
-  shares0: 12.7,          // ~12.7M shares (TIKR LTM) and falling fast — $231.73M repurchased LTM ($195M in Q1 2026 alone); float only ~9.8M; $300M authorization ($94.1M left after Q2 2026's $19.1M; Q2 diluted weighted shares 13.7M incl. converts/warrants)
+  fairPriceRange: '$350 - $500',  // stockanalysis.com analyst target range, Oct 9 2026 (pre-Q3 print)
+  shares0: 12.76,         // Q3 2026 basic weighted 12.76M (diluted 13.92M); — $231.73M repurchased LTM ($195M in Q1 2026 alone); float only ~9.8M; $300M authorization ($88M left at Sep 30 2026)
   rev25: 554.18,          // FY2025 total revenue $554.18M (+60% YoY); TTM $604.62M (TIKR)
   fcfMargin25: 0.30,      // FY2025 net margin ~35% (NI $195.87M / rev $554.18M); FY25 FCF margin actually ~52% — held conservative
   taxRate: 0.25,          // Normalizing UP — FY2025 booked a tax BENEFIT (eff. rate −16.6%, DTA release); a full cash-tax rate resumes as DTAs exhaust
-  cash: 254,             // Jun 30 2026: $254.4M cash, restricted cash & investments
-  debt: 268,            // Jun 30 2026: $193.1M convertible notes (net) + $75M debt facility; (prior: ~$268M TIKR LTM incl a $175M 0% convertible + facility; net debt ~$88M LTM (was net CASH $46M at YE2025 before the convertible raise)
+  cash: 315,             // Sep 30 2026: $315.1M cash, restricted cash & investments
+  debt: 268.5,          // Sep 30 2026: $193.5M convertible notes (net) + $75M Victory Park facility, which was fully repaid in early Oct 2026. Excludes ~$159M of Coastal Community Bank receivable funding; (prior: ~$268M TIKR LTM incl a $175M 0% convertible + facility; net debt ~$88M LTM (was net CASH $46M at YE2025 before the convertible raise)
   beta: 2.8,            // Modeled; trailing Finviz beta 3.81 (artifact of the parabolic +6,700% 3-yr move)
   costDebt: 0.04,       // Blended low — the largest tranche is a 0% coupon convertible
   modelType: 'EPS_PE',
-  baseEps: 17.25,       // FY2026E adjusted EPS = guide midpoint $17.00-17.50 (raised at Q2 2026 from $16.25-16.75; consensus $17.38, FY27E $22.26). ADJUSTED basis — GAAP EPS is distorted by non-cash warrant/earnout fair-value swings (Q2 GAAP $0.49 vs adj $4.12). DCF distorted because the facility funds member cash advances, not corporate operations — neobank/lender => EPS_PE.
+  baseEps: 17.55,       // FY2026E adjusted EPS = guide midpoint $17.45-17.65 (raised at Q3 2026 from $17.00-17.50). Prior: $17.25. FY27E was $22.26 before the print; no post-print figure found. ADJUSTED basis — GAAP EPS is distorted by non-cash warrant/earnout fair-value swings (Q2 GAAP $0.49 vs adj $4.12). DCF distorted because the facility funds member cash advances, not corporate operations — neobank/lender => EPS_PE.
   rsRating: 82,        // IBD RS per user, 10/10/2026 (was 92 in Jun 2026)
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // CashAI powers underwriting, but the business is consumer cash advances, not an AI beneficiary
@@ -28,6 +28,34 @@ export const DAVE = defineStock({
                            // RS was 99 & rising). Both premises are now gone — RS is 82 and falling, and the
                            // pullback to $354.60 reopened base-case upside to ~+82%, so the model reads
                            // STRONG BUY on its own. The override now CAPS the rating instead of lifting it.
+
+  // Q3 2026 UPDATE (Nov 4, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Fourth raise, but the first quarter where per-share profit did not grow.
+  // Revenue $197.7M (+31%); adj. EBITDA $81.5M (+39%, 41% margin vs 44% in Q2);
+  // adj. net income $60.3M (-7%); adj. EPS $4.39 (-1% vs $4.45) — an EPS miss
+  // per press coverage. GAAP NI $63.8M / $3.30 diluted (vs $92.0M / $6.34).
+  // CREDIT / COST: provision $36.6M (vs $29.9M); non-GAAP gross margin 70% (72%
+  // in Q2); 28-day DPD 2.09% (vs 2.15% y/y), below 2.00% in September. The CFO
+  // expects Q4 DPD under 2.00% and Q4 gross margin above Q2's; marketing spend
+  // rose >50%. New members 1.135M (+35%) at a $22 CAC ($19 in Q2); MTMs 3.15M
+  // (+18%, definition tightened and recast); ExtraCash originations $2.5B
+  // (+23%, from +27%); monetization net of losses 5.2%.
+  // Balance sheet: $315M cash & investments vs $193.5M converts; $75M facility
+  // repaid in October; receivable funding moving to Coastal (~$159M drawn).
+  // FY26 GUIDE: revenue $746-750M (from $725-735M), adj. EBITDA $327-330M (from
+  // $315-325M), adj. EPS $17.45-17.65 (from $17.00-17.50). No FY27 guide;
+  // broader Dave Flex rollout planned for 2027.
+  // MODEL: baseEps 17.25 → 17.55; FY26 revGrowth to the new guide (+35%).
+  // epsCagr / exitPE / prob HELD: one flat EPS quarter against raised guidance.
+  // analystConsensus is PRE-PRINT (Oct 9): no post-print range was readable. The one dated
+  // post-print target found is JPMorgan $435 (Nov 5, cut from $480; still Buy).
+  // Sources: company release (PR Newswire via Morningstar, Nov 4).
+  // CALL (recap only, Earnings Whispers): the CFO put ~100bps of the margin drop on Coastal funding
+  // costs arriving early; provisions rose because faster collections changed the model, with loss
+  // curves flat to down. Bear point: ExtraCash origination growth has slowed every quarter this
+  // year (37%, 27%, 23%), as has card spend. Tests of advances above $600 are running.
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026)
   // ─────────────────────────────────────────────────────────────────────────
@@ -49,16 +77,16 @@ export const DAVE = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 350, targetMedian: 450, targetHigh: 500, numAnalysts: 15 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetLow: 350, targetMedian: 450, targetHigh: 500, numAnalysts: 15 },  // stockanalysis.com, Oct 9 2026 — PRE-PRINT, predates the Q3 report and the slide after it
 
   epsCagr: [11, 20, 28],
   exitPE: [11, 15, 21],
   prob: [25, 50, 25],
 
   revGrowth: [
-    [0.28, 0.14, 0.10, 0.08, 0.06],   // Bear: FY26 ~locked by H1; then regulation + consumer stress slow growth
-    [0.32, 0.23, 0.19, 0.15, 0.12],   // Base: FY26 at raised guide (+31-33%), FY27 ≈ consensus $899M, decelerating
-    [0.35, 0.30, 0.25, 0.21, 0.17],   // Bull: product expansion + CashAI monetization compounds
+    [0.34, 0.14, 0.10, 0.08, 0.06],   // Bear: FY26 ~locked by 9M; then regulation + consumer stress slow growth
+    [0.35, 0.23, 0.19, 0.15, 0.12],   // Base: FY26 at raised guide ($746-750M), then decelerating
+    [0.36, 0.30, 0.25, 0.21, 0.17],   // Bull: product expansion + CashAI monetization compounds
   ],
   fcfMargin: [
     [0.24, 0.24, 0.25, 0.25, 0.26],       // Bear: higher loss rates compress margin
@@ -74,22 +102,22 @@ export const DAVE = defineStock({
 
   desc: [
     'Regulatory action against cash-advance economics (FTC/CFPB) forces fee-model changes just as a consumer downturn lifts delinquencies and curbs ExtraCash originations. ' +
-      'Competition from Chime, MoneyLion, and Cash App pressures member growth. EPS compounds at only ~11% from the FY2026E $17.25 base to ~$29 by FY31, and the market reprices Dave as a cyclical lender at ~11x. ' +
+      'Competition from Chime, MoneyLion, and Cash App pressures member growth. EPS compounds at only ~11% from the FY2026E $17.55 base to ~$30 by FY31, and the market reprices Dave as a cyclical lender at ~11x. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25%.',
-    'Dave delivers on its twice-raised FY2026 guidance (31-33% revenue growth, ~$17.25 adjusted EPS) and decelerates gracefully thereafter. CashAI keeps delinquencies at record lows, the flat-fee model holds monetization near recent highs, and the Dave Card deepens engagement. ' +
-      'Margins stay in the low-30s and an aggressive buyback shrinks the tiny share count, compounding EPS ~20% from the $17.25 base to ~$43 by FY31. The multiple normalizes toward ~15x as growth matures. ' +
+    'Dave delivers on its FY2026 guidance, raised again at Q3 (~35% revenue growth, ~$17.55 adjusted EPS), and decelerates gracefully thereafter. CashAI keeps delinquencies near 2%, Q3\'s flat adjusted EPS proves a pause in per-share growth, not a trend, the flat-fee model holds monetization near recent highs, and the Dave Card deepens engagement. ' +
+      'Margins stay in the low-30s and an aggressive buyback shrinks the tiny share count, compounding EPS ~20% from the $17.55 base to ~$44 by FY31. The multiple normalizes toward ~15x as growth matures. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. The rare profitable fintech still growing fast — and at a sub-1 PEG, reasonably priced.',
     'Product expansion (Dave Card, new credit and banking features) and CashAI monetization compound faster than expected, member growth reaccelerates, and operating leverage lifts margins toward 40%. ' +
-      'EPS compounds ~28% from the $17.25 base to ~$59 by FY31, and the market awards ~21x on proven, profitable hypergrowth. ' +
+      'EPS compounds ~28% from the $17.55 base to ~$60 by FY31, and the market awards ~21x on proven, profitable hypergrowth. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25% — requires sustained growth without a regulatory or credit setback.',
   ],
 
   thesis: [
     'Bear mechanics: cash advances are unsecured consumer credit, and the fee model has already drawn FTC scrutiny — adverse action could reset monetization. ' +
       'A consumer downturn hits delinquencies and origination volume together, and the neobank space is crowded. ' +
-      'At {spot}, after a parabolic multi-year run, the valuation still prices in continued execution, so any stumble re-rates the multiple. The bear case delivers losses from here.',
-    'The operating story is excellent and, unlike most fintech, reasonably priced: revenue and EPS keep beating (guidance raised again at Q2 2026), adjusted-EBITDA margins top 40%, and the forward P/E is ~21x against ~20%+ EPS growth. ' +
-      'Aggressive buybacks on a ~10M-share float turbocharge per-share earnings. The consensus target (~$450, raised after Q2) now sits well above {spot}, and the 5-year compounding case is intact and the price is not demanding. Verdict: BUY — quality and valuation both line up; size for the volatility.',
+      'Q3 2026 showed the mechanism in small: provisions and marketing rose faster than revenue and adjusted EPS slipped year over year. If that persists, the multiple stays low and {target} is what remains from {spot}.',
+    'The operating story is strong and, unlike most fintech, cheaply priced: revenue growth accelerated to 31% in Q3 2026, guidance rose for the fourth time this year and adjusted-EBITDA margins top 40%. The blemish is that adjusted EPS slipped 1% year over year on higher provisions and marketing. ' +
+      'Aggressive buybacks on a ~10M-share float turbocharge per-share earnings. The stock has de-rated sharply since the print, so at {spot} the price asks for little growth. Verdict: BUY — watch that Q4 delinquencies and gross margin improve as management expects; size for the volatility.',
     'The bull case needs CashAI monetization and new products (Dave Card, banking, credit) to compound while delinquencies stay low and margins push toward 40%. ' +
       'If Dave sustains mid-20s EPS growth and keeps shrinking the share count, it earns a premium multiple as a profitable neobank leader, and {target} is achievable. ' +
       'The risk: regulation of the cash-advance model and consumer-credit cyclicality. Probability 25% — genuine upside, with execution and policy as the swing factors.',
@@ -107,12 +135,12 @@ export const DAVE = defineStock({
   },
 
   debtSafety: {
-    netDebt: 14,           // Jun 30 2026: $268M ($193M converts + $75M facility) − $254M cash & investments
+    netDebt: -47,          // Sep 30 2026: $268.5M ($193.5M converts + $75M facility) − $315.1M cash & investments
     ebitda: 255,           // LTM adj. EBITDA ≈ $255M (FY26 guide $315-325M) — approximate
     capexToOcf: 0.05,
     interestCoverage: 30,
     altmanZ: 8,
-    fy: 'Q2 2026',
-    note: 'Framework partially N/A for a neobank — the advance-funding facility supports member cash advances, and the largest debt tranche is a $175M 0% convertible (no cash interest). Net debt $88M LTM (TIKR) — was net CASH $46M at YE2025 before the convertible raise — vs EBITDA ~$205M (FY25 $192M / LTM $217M) => leverage ~0.4x, GREEN. Backed by very strong FCF (~52% margin, FY25 $290M). Quick & current ratios 3.86; real risk metric is advance credit quality (28-day DPD ~1.69%, a record low) and regulatory exposure, not leverage.',
+    fy: 'Q3 2026',
+    note: 'Framework partially N/A for a neobank — the advance funding supports member cash advances, and the main debt tranche is a 0% convertible (no cash interest). Net cash of ~$47M at Sep 30 2026, and the $75M facility was repaid in October; ~$159M of off-facility Coastal Community Bank receivable funding is not counted. GREEN. Backed by very strong FCF (~52% margin, FY25 $290M). Quick & current ratios 3.86; real risk metric is advance credit quality (28-day DPD 2.09% in Q3 2026) and regulatory exposure, not leverage.',
   },
 });

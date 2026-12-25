@@ -3,16 +3,16 @@
 export const prose = {
   reasonsToBuy: [
     'Signed long-term Meta and Amazon nuclear PPAs lock in contracted cash flows at premium prices',
-    'Cogentrix gas acquisition adds scale and was priced well below comparable asset transactions',
+    'Cogentrix gas acquisition has closed, adds scale and was priced well below comparable asset transactions',
     'Fitch investment-grade upgrade unlocks better financing terms and signals improving balance-sheet quality',
     'Vistra\'s nuclear and gas fleet is well-positioned for AI data center electricity demand over the next decade',
-    'Aggressive buyback program at historically low average cost is compounding per-share value rapidly',
+    'Buybacks have retired a large share of the company in five years, and the board has just authorized more',
   ],
   risksToBuy: [
     'About half of earnings remain exposed to merchant power prices with no contracted floor',
-    'Cogentrix integration execution risk on a large multi-gigawatt gas portfolio at elevated leverage',
+    'Cogentrix has only just closed: integration risk on a large multi-gigawatt gas portfolio at elevated leverage',
     'Commodity and capacity-price exposure can reprice the stock sharply even with near-term volumes hedged',
     'High structural debt load typical of capital-intensive power generation requires sustained EBITDA growth',
-    'Data center load growth impact on markets may not be material for years, delaying the re-rating',
+    'Texas policy is turning less friendly to data centers, and management already expects slower hookups of new demand there',
   ],
 };

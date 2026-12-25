@@ -6,16 +6,16 @@ export const prose = {
     'AI data creation demands orders of magnitude more raw storage per compute dollar than prior eras',
     'Hyperscalers are locked in to HDD for cold storage — flash parity is many years away',
     'FCF is genuine and growing, backed by real cash conversion at scale',
-    'Lean balance sheet with net debt well below one times EBITDA, limiting financial risk',
+    'Debt is being retired quickly, and most output is allocated under long-term agreements',
   ],
   risksToBuy: [
-    'Stock already priced for years of hypercycle growth after a massive multi-year run',
-    'ATE demand is a derivative of growth rates — any AI slowdown hits HDD capex sharply',
+    'Margins are far above any prior hard-drive cycle, so today\'s earnings may prove to be peak earnings',
+    'Nearline demand is a derivative of data-center growth — any AI slowdown hits drive orders sharply',
     'Flash / NAND cost-per-bit improvement could encroach on warm-storage use cases faster than expected',
     'High beta means the stock falls harder than the market in any risk-off environment',
     'Multiple compression is a structural headwind even if the underlying business executes well',
   ],
-  verdictNarrative: 'Seagate is printing peak-cycle numbers: Q1 FY27 guided to $7.30 EPS and consensus has FY27 at ~$36 and FY28 at ~$57. At ~$783 the stock is ~22× FY27E and below every Street target. ' +
-    'But HDD is a historically boom-bust industry. On a mid-cycle ~11× multiple applied to earnings that plateau after FY28, the 5-year math lands near today\'s price — the same read as WDC. ' +
-    'HOLD. The old "pullback to $650–750 shifts toward BUY" line still roughly applies; evidence the cycle extends beyond FY28 would tip it.',
+  verdictNarrative: 'Seagate is printing peak-cycle numbers: Q1 FY27 earned $7.68 a share, Q2 is guided to about $9.20, and gross margin has climbed from about 40% to 58% in a year. ' +
+    'But HDD is a historically boom-bust industry. On a mid-cycle ~11× multiple applied to earnings that plateau after FY28, the 5-year math offers only a modest return from here — the same read as WDC. ' +
+    'HOLD. A deeper pullback, or evidence that the cycle extends beyond FY28, would tip it.',
 };

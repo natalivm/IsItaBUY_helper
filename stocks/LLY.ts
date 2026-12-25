@@ -6,10 +6,11 @@ export const LLY = defineStock({
   sector: 'Pharmaceuticals / GLP-1',
   themeColor: '#e01933',
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
+  nextEarningsOn: '2027-02-03',  // estimated — third-party calendar, not company-confirmed
   currentPrice: 1349.81,
-  fairPriceRange: '$930 - $1,600',  // stockanalysis.com analyst target range, Oct 9 2026
+  fairPriceRange: '$940 - $1,750',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 894,          // FY26 guide assumes ~894M shares (Q2 diluted 893.7M)
   rev25: 65200,
   fcfMargin25: 0.137,
@@ -19,10 +20,38 @@ export const LLY = defineStock({
   beta: 0.8,
   costDebt: 0.04,
   modelType: 'EPS_PE',
-  baseEps: 36.00,        // FY2026E non-GAAP EPS = guide midpoint $35.50-36.50 (Q2 2026: underlying +$2.78 raise offset by a one-time $3.03 acquired-IPR&D charge; guide excludes post-June IPR&D from the 4 deals since). Consensus $35.77; FY27E $47.64 (+33% as IPR&D normalizes). Prior: $36.25 (Q1 guide $35.50-37). Q1 2026 non-GAAP EPS $8.55, rev +56%; FY26 rev guide $82-85B (+28%).
+  baseEps: 35.50,        // FY2026E non-GAAP EPS = guide midpoint $35.00-36.00 (Q3 2026: +$4.07 underlying raise, less a $4.57 acquired-IPR&D charge). Consensus $35.68. Q2+Q3 IPR&D total $7.60/sh, so the base is depressed. FY27E was $47.64 before the print (Oct 2026); no newer figure found. Prior: $36.00.
   rsRating: 95,          // IBD RS per user, 10/10/2026 (was 76)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
+  // Q3 2026 UPDATE (Oct 29, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $24.4B (+39%: volume +53%, price -15%). US $15.1B (+34%; price
+  // -7%); ex-US $9.3B (+47%; volume +76%, price -29%). Mounjaro $10.7B (+65%),
+  // Zepbound $5.4B (+49%), Foundayo $184M (from $98M in Q2). Non-GAAP gross
+  // margin 84.4% (86.3% in Q2). R&D $4.2B (+23%), SG&A $3.1B (+14%). Acquired
+  // IPR&D $4.2B ($4.57/sh vs $0.71). Non-GAAP EPS $7.48 (+7%), reported $7.22.
+  // About $900M of other benefits in the quarter incl. $410M Jardiance milestones.
+  // FY26 GUIDE: revenue $91-92B (from $85-87B), performance margin 52-52.5%
+  // (from 49-50.5%), tax 19-20% (from 18-19%), non-GAAP EPS $35-36 (from
+  // $35.50-36.50: +$4.07 underlying, more than offset by the IPR&D charge).
+  // PIPELINE: retatrutide beat Ozempic 2mg head-to-head in Phase 3; FDA approved
+  // the Mounjaro CV label, Onswik (once-weekly basal insulin) and wider
+  // Inluriyo / Jaypirca use. AtaiBeckley closed in Q3, Merida Biosciences after.
+  // Bear point: price erosion widened to -15%, and Foundayo is still tiny
+  // beside the injectables. Street: Buy (32), PT $940-1,750 (median $1,598);
+  // FY26E rev $91.9B, EPS $35.68.
+  // MODEL: baseEps 36.00 → 35.50; FY26 revGrowth to the new guide. epsCagr /
+  // exitPE HELD: the lower base is deal charges, not the business, and the
+  // stronger volume is matched by faster price erosion.
+  // Sources: SEC 8-K Q3 2026 release; SingjuPost transcript; stockanalysis.com (Dec 10).
+  // CALL (transcript, all but the last part of the Q&A): no 2027 guide until January; volume is
+  // expected to more than offset lower net prices. ~4 in 10 new US oral obesity starts choose
+  // Foundayo; over 500K people have filled a Lilly script via the Medicare bridge. Bear point:
+  // some employers are dropping GLP-1 cover, the bridge has no settled successor, pills are kept
+  // up less than injections, and ~$2B of 2026 one-time benefits will not repeat.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Aug 5, 2026)
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $22.97B (+48%: volume +60%, price -13%). US $14.4B (+33%); ex-US
@@ -50,12 +79,12 @@ export const LLY = defineStock({
   exitPE: [18, 22, 28],
   prob: [20, 45, 35],
 
-  analystConsensus: { rating: 'Buy', targetLow: 930, targetMedian: 1385, targetHigh: 1600, numAnalysts: 30 },  // stockanalysis.com, Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetLow: 940, targetMedian: 1598, targetHigh: 1750, numAnalysts: 32 },  // stockanalysis.com, Dec 10 2026
 
   revGrowth: [
-    [0.29, 0.10, 0.07, 0.05, 0.04],   // Bear: FY26 at low end of $85-87B guide; price erosion + competition
-    [0.32, 0.16, 0.12, 0.10, 0.08],   // Base: FY26 guide mid (~$86B), FY27 ≈ consensus $102B
-    [0.36, 0.20, 0.17, 0.14, 0.10],   // Bull: FY26 beats to ~$88.5B consensus; retatrutide + oral mass market
+    [0.395, 0.10, 0.07, 0.05, 0.04],  // Bear: FY26 at low end of the $91-92B guide; price erosion + competition
+    [0.40, 0.16, 0.12, 0.10, 0.08],   // Base: FY26 guide mid (~$91.5B); FY27 growth rate held
+    [0.42, 0.20, 0.17, 0.14, 0.10],   // Bull: FY26 slightly above guide; retatrutide + oral mass market
   ],
   fcfMargin: [
     [0.12, 0.12, 0.13, 0.13, 0.14],
@@ -64,8 +93,8 @@ export const LLY = defineStock({
   ],
   exitMultiple: [14, 18, 22],
   desc: [
-    'Price erosion (already -13% in Q2 2026, -36% ex-US) proves stronger than expected, oral GLP-1 launch underwhelms, market growth decelerates. EPS compounds at ~8% from $36.00 as competition from Novo Nordisk, Amgen, and Pfizer intensifies. P/E compresses to 18x toward historical norms. Patent cliff concerns post-2030 weigh on sentiment. 5yr target {target} ({cagr} annualized).',
-    'Strong structural growth continues — GLP-1 market expands to $100B+, Zepbound/Mounjaro maintain leadership, orforglipron adds oral optionality. EPS grows ~14% from the IPR&D-depressed $36.00 FY26 base, in line with Street, as revenue scales and the performance margin holds ~50%. Moderate P/E compression to 22x reflects maturing growth phase. 5yr target {target} ({cagr} annualized).',
+    'Price erosion (-15% in Q3 2026, -29% ex-US) proves stronger than expected, the oral GLP-1 launch stays small, market growth decelerates. EPS compounds at ~8% from $35.50 as competition from Novo Nordisk, Amgen, and Pfizer intensifies. P/E compresses to 18x toward historical norms. Patent cliff concerns post-2030 weigh on sentiment. 5yr target {target} ({cagr} annualized).',
+    'Strong structural growth continues — GLP-1 market expands to $100B+, Zepbound/Mounjaro maintain leadership, Foundayo (orforglipron) adds oral optionality. Q3 2026 revenue rose 39% and full-year sales guidance moved up to $91-92B. EPS grows ~14% from the deal-charge-depressed $35.50 FY26 base as revenue scales and the performance margin holds above 50%. Moderate P/E compression to 22x reflects maturing growth phase. 5yr target {target} ({cagr} annualized).',
     'GLP-1 market reaches $250B+ as penetration rises to 15–20% of addressable population. Orforglipron at $149–399 drives mass-market oral adoption, retatrutide (24–29% weight loss) captures $60–80B severe obesity segment as pharma alternative to bariatric surgery. Tiered therapy stack covers full patient spectrum. Two-stage model (inject → oral maintenance) maximizes patient LTV. LLY at 35–40% share = $90–120B GLP-1 revenue alone. EPS compounds at ~18%, premium 28x multiple holds on metabolic disease platform leadership. 5yr target {target} ({cagr} annualized).',
   ],
 

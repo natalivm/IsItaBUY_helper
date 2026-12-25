@@ -1,31 +1,58 @@
 import { defineStock } from './defineStock';
 
 // All figures in USD on an ADR basis (1 NVO ADR = 1 ordinary B share).
-// Novo Nordisk reports in DKK; DKK financials converted at ~6.40 DKK/USD.
+// Novo Nordisk reports in DKK; DKK financials converted at ~6.6 DKK/USD (Q3 2026 update: EUR/USD ~1.13 and the DKK's ~7.46 euro peg).
 export const NVO = defineStock({
   ticker: 'NVO',
   name: 'Novo Nordisk A/S',
   sector: 'Pharmaceuticals / GLP-1 & Obesity',
   themeColor: '#001f5b',
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
+  nextEarningsOn: '2027-02-03',  // company financial calendar (FY2026 results)
   currentPrice: 39.61,    // NVO ADR (~60% off the 2024 peak)
-  fairPriceRange: '$40 - $62',  // stockanalysis.com analyst target range, Oct 7 2026
+  fairPriceRange: '$39 - $64',  // stockanalysis.com analyst target range, Nov 2026
   shares0: 4470,          // ~4.47B shares (mkt cap $214.9B / $48.07)
   rev25: 48300,           // FY2025 revenue DKK 309,064M ≈ $48.3B (+6.4% YoY — sharp decel from +25%)
   fcfMargin25: 0.19,      // FY2025 FCF margin ~19% (DKK 58,962M FCF) — depressed by heavy capacity capex
   taxRate: 0.20,          // FY2025 effective tax ~19.6%
-  cash: 6900,            // Jun 30 2026: ~DKK 45bn cash & marketable securities ≈ $6.9B @ 6.51
-  debt: 21500,          // Jun 30 2026: ~DKK 140bn borrowings ≈ $21.5B (Catalent acquisition + capacity build)
+  cash: 7000,            // Sep 30 2026: DKK 46.4bn cash & marketable securities ≈ $7.0B @ 6.6
+  debt: 20400,          // Sep 30 2026: DKK 134.5bn borrowings ≈ $20.4B @ 6.6 (Catalent acquisition + capacity build)
   beta: 0.7,
   costDebt: 0.04,
   modelType: 'EPS_PE',
-  baseEps: 3.32,        // FY2026E USD EPS per ADR — stockanalysis consensus DKK 21.56 @ ~6.5 DKK/USD (FY27E DKK 21.94, only +2% as US MFN list-price cuts hit Jan 2027). H1 2026 adj. EPS DKK 12.81. 2026 adj sales/OP guided 0% to −6% CER (raised from −4% to −12% at Q2). FY2025 was ~$3.60 (DKK 23.03).
+  baseEps: 3.46,        // FY2026E USD EPS per ADR — stockanalysis consensus DKK 22.83 (Nov 2026, range 18.59-26.99) @ ~6.6 DKK/USD. 9M 2026 adj. EPS DKK 18.60. 2026 adj sales/OP guided −2% to +2% CER (raised from −6% to 0% at Q3). FY27E was DKK 21.94 before the print; no newer figure found. Prior: $3.32. FY2025 was ~$3.60 (DKK 23.03).
   rsRating: 54,         // IBD RS per user, 10/10/2026 (was 50 in Jun 2026)
   rsTrend: 'flat',      // Basing after a ~60% drawdown; recently above the 50-day but multi-year trend was down
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Model screens BUY (~11.5% CAGR) only because exit P/E 15x re-rates today's ~11.6x; narrative verdict is HOLD — EPS flat into 2027 (US Wegovy/Ozempic list price cut ~50%/~35% from Jan 2027), ziltivekimab ZEUS failed, Street consensus Hold with mean PT ~$46. Revisit when earnings growth resumes.
+
+  // Q3 2026 UPDATE (Nov 4, 2026) — figures DKK
+  // ─────────────────────────────────────────────────────────────────────────
+  // Outlook raised again, on the Wegovy pill. Q3 sales 79.2bn (+4% CER);
+  // adj. operating profit 31.7bn (+27% CER); reported op profit 23.0bn (-9%)
+  // after 8.7bn of impairments (4.6bn ziltivekimab, 4.1bn manufacturing right-
+  // sizing). Adj. EPS 5.79 (-12%), reported 3.79; 9M adj. EPS 18.60 (-3%).
+  // Wegovy PILL 5.4bn (3.2bn in Q2); Wegovy injection 20.4bn (-2%); Ozempic
+  // 29.7bn (-5%, back to decline). 9M FCF 83.8bn. Borrowings 134.5bn vs 46.4bn
+  // cash & securities (net ~88bn ≈ $13.3B). 11.6bn of the 15bn buyback done.
+  // OUTLOOK: 2026 adj. sales & adj. op profit -2% to +2% CER (from -6% to 0%),
+  // FCF 60-70bn (from 45-55bn), capex ~50bn (from ~55bn).
+  // 2027: US list prices of Wegovy and Ozempic fall to $675 on Jan 1 (~50% /
+  // ~35%), a stated 2027 cash-flow hit. ZEUS and HERMES (ziltivekimab) both
+  // missed. CagriSema (21% weight loss in REDEFINE 9) since FDA-approved in Dec
+  // as Glemway, US launch Jan 2027; 25 mg Ozempic pill also approved.
+  // Street: Hold (13), PT $39-64 (median $43.69); FY26E EPS DKK 22.83.
+  // MODEL: baseEps 3.32 → 3.46; epsCagr cut 1pt each so FY31 EPS is unchanged:
+  // a better 2026 raises the base the 2027 price cut lands on, not the end point.
+  // FY26 revGrowth to the new guide. exitPE / prob held.
+  // Sources: company 6-K (Nov 4); stockanalysis.com (Nov 2026; Glemway news).
+  // CALL (Fierce Pharma report only, not the transcript): no 2027 guide. The CEO listed the pill, the
+  // Medicare bridge and 2027 launches as positives; against them, patent losses, China and a
+  // likely one-off gross-to-net effect in 2026. GLP-1 volume rose ~20% q/q, "largely" from the
+  // bridge program. The CFO leaves at year-end.
+  // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — figures DKK
   // ─────────────────────────────────────────────────────────────────────────
@@ -52,16 +79,16 @@ export const NVO = defineStock({
 
 
 
-  analystConsensus: { rating: 'Hold', targetLow: 39.78, targetMedian: 44.63, targetHigh: 61.84, numAnalysts: 14 },  // stockanalysis.com, Oct 7 2026
+  analystConsensus: { rating: 'Hold', targetLow: 39.39, targetMedian: 43.69, targetHigh: 64.01, numAnalysts: 13 },  // stockanalysis.com, Nov 2026
 
-  epsCagr: [0, 6, 12],   // Q2 2026: all trimmed 2pts — FY27E EPS ~flat (+2%) as the Jan 2027 MFN list-price cut lands, so the recovery starts a year later
+  epsCagr: [-1, 5, 11],  // Q3 2026: -1pt each, offsetting the higher FY26 base (FY31 EPS unchanged). Q2 2026: all trimmed 2pts — FY27E EPS ~flat (+2%) as the Jan 2027 MFN list-price cut lands, so the recovery starts a year later
   exitPE: [11, 15, 20],
   prob: [30, 45, 25],
 
   revGrowth: [
-    [-0.06, -0.06, -0.02, 0.01, 0.02],   // Bear: 2026 at bottom of the 0 to -6% guide; 2027 MFN list-price cut + patent expiry + Lilly erode the franchise
-    [-0.03, 0.01, 0.05, 0.06, 0.06],     // Base: 2026 ≈ consensus (DKK ~301bn), 2027 flat on MFN reset, then oral/pipeline recovery
-    [-0.01, 0.04, 0.10, 0.11, 0.09],     // Bull: oral obesity volume outruns the 2027 price reset, share defended
+    [-0.02, -0.08, -0.03, 0.01, 0.02],   // Bear: 2026 at bottom of the -2% to +2% guide; 2027 MFN list-price cut + patent expiry + Lilly erode the franchise
+    [0.00, -0.01, 0.04, 0.06, 0.06],     // Base: 2026 at guide midpoint, 2027 slightly down on MFN reset, then oral/pipeline recovery
+    [0.02, 0.03, 0.10, 0.11, 0.09],     // Bull: oral obesity volume outruns the 2027 price reset, share defended
   ],
   fcfMargin: [
     [0.18, 0.19, 0.20, 0.22, 0.24],       // Bear: pricing pressure + elevated capex
@@ -76,24 +103,24 @@ export const NVO = defineStock({
 
   desc: [
     'EPS keeps sliding as US "Most Favoured Nations" pricing, international semaglutide patent expiry, and Lilly competition erode the franchise; oral Wegovy underwhelms. ' +
-      'EPS is flat from the FY2026E $3.32 base and the market values NVO as an ex-growth pharma at ~11x. ' +
+      'EPS slips ~1% a year from the FY2026E $3.46 base and the market values NVO as an ex-growth pharma at ~11x. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 30%.',
-    '2026-27 is the earnings trough (2026 guide raised to 0% to -6%, then the Jan 2027 US list-price cut). The record Wegovy-pill launch and pipeline (CagriSema, amycretin) then modestly reaccelerate growth as capacity capex normalizes and margins recover, while MFN pricing and Ozempic share loss cap the pace. ' +
-      'EPS compounds ~6% from the $3.32 base while the multiple normalizes toward ~15x. ' +
+    '2026-27 is the earnings trough (2026 guide raised again at Q3, to -2% to +2%, then the Jan 2027 US list-price cut). The record Wegovy-pill launch, the newly approved Glemway (CagriSema) and the rest of the pipeline then modestly reaccelerate growth as capacity capex normalizes and margins recover, while MFN pricing and Ozempic share loss cap the pace. ' +
+      'EPS compounds ~5% from the $3.46 base while the multiple normalizes toward ~15x. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. A cheap, dominant franchise — but the recovery is gradual and the patent cliff caps the multiple.',
-    'The blockbuster oral Wegovy pill (millions of scripts, accelerating, ~60% NBRx share) plus CagriSema, amycretin/zenagamtide and Wegovy HD reignite double-digit growth, NVO defends share against Lilly, and the obesity TAM expands faster than expected. ' +
-      'EPS compounds ~12% from the $3.32 base and the market re-rates toward ~20x off a washed-out base. ' +
+    'The blockbuster oral Wegovy pill (millions of scripts, accelerating, ~60% NBRx share) plus Glemway (CagriSema), amycretin/zenagamtide and Wegovy HD reignite double-digit growth, NVO defends share against Lilly, and the obesity TAM expands faster than expected. ' +
+      'EPS compounds ~11% from the $3.46 base and the market re-rates toward ~20x off a washed-out base. ' +
       '5-yr target: {target} ({return} from current), roughly {cagr} annualized. Probability: 25%.',
   ],
 
   thesis: [
     'Bear mechanics: the GLP-1 franchise faces a triple squeeze — US MFN drug pricing, semaglutide patent expiry (international now, US ~2032), and Lilly\'s higher-efficacy tirzepatide taking share. ' +
-      '2026 earnings are flat-to-down and the 2027 MFN list-price cut is locked in. If oral Wegovy and the pipeline disappoint, NVO becomes a melting ice cube. ' +
+      '2026 underlying growth is roughly flat and the 2027 MFN list-price cut is locked in. If oral Wegovy and the pipeline disappoint, NVO becomes a melting ice cube. ' +
       'At {spot} it screens cheap, but a value trap with eroding earnings has no floor on the multiple.',
     'After a ~60% drawdown from its 2024 highs, NVO trades at a multi-year-low multiple with 2026-27 as the earnings trough. The franchise is still dominant, FCF is prodigious, the balance sheet is strong, and the record oral-Wegovy launch plus a deep pipeline offer a credible path back to growth. ' +
       'But earnings are flat into 2027 as the MFN list-price cut lands, ziltivekimab failed, the US patent cliff (~2032) caps the upside, Lilly has the momentum in injectables, and relative strength is weak. The risk/reward is balanced — a cheap, high-quality franchise where the recovery is real but gradual. ' +
       'Verdict: HOLD — own the recovery optionality, but earnings have to stop falling first.',
-    'The bull case: obesity is one of the largest TAMs in pharma and still under-penetrated. If oral Wegovy, amycretin, and CagriSema reignite growth and NVO defends share, the depressed multiple re-rates sharply off a low base — meaningful upside from {spot}. ' +
+    'The bull case: obesity is one of the largest TAMs in pharma and still under-penetrated. If oral Wegovy, Glemway and amycretin reignite growth and NVO defends share, the depressed multiple re-rates sharply off a low base — meaningful upside from {spot}. ' +
       'The risks are Lilly\'s lead and the patent cliff. Probability 25% — real optionality at a washed-out valuation, with execution and pricing as the swing factors.',
   ],
 
@@ -109,9 +136,9 @@ export const NVO = defineStock({
   },
 
   debtSafety: {
-    netDebt: 14600,        // Jun 30 2026: ~DKK 140bn borrowings − ~45bn cash & securities ≈ DKK 95bn @ 6.51
+    netDebt: 13350,        // Sep 30 2026: DKK 134.5bn borrowings − 46.4bn cash & securities ≈ DKK 88bn @ 6.6
     ebitda: 24000,
-    fy: 'Q2 2026',
-    note: 'GREEN. Net debt ~$14.6B at Jun 30 2026 (DKK ~95bn — up from ~$5B at FY25 as dividends, buybacks and ~DKK 55bn capex outrun FCF) vs EBITDA ~$24B => leverage ~0.6x. IBD shows Debt/Equity ~0%. Backed by prodigious cash generation; the only near-term FCF drag is elevated capacity capex, which is now being reduced. Figures converted from DKK.',
+    fy: 'Q3 2026',
+    note: 'GREEN. Net debt ~$13.3B at Sep 30 2026 (DKK ~88bn, down from ~95bn in June) vs EBITDA ~$24B => leverage ~0.6x. IBD shows Debt/Equity ~0%. Backed by prodigious cash generation; the only near-term FCF drag is elevated capacity capex, which is now being reduced. Figures converted from DKK.',
   },
 });

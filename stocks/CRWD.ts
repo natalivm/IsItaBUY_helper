@@ -7,19 +7,43 @@ export const CRWD = defineStock({
   themeColor: '#e33535',
   currentPrice: 259.64,   // post 4-for-1 split (Jul 2 2026)
   fairPriceRange: '$132 - $325',  // stockanalysis.com analyst target range (split-adjusted), Oct 9 2026
-  shares0: 1010,        // split-adjusted: ~252M pre-split × 4 (4-for-1 split, Jul 2 2026)
+  shares0: 1052,        // Q3 FY27 diluted 1,052M (split-adjusted). Excludes the ~1.135 new shares per ZS share the pending Zscaler deal would issue
   rev25: 4810,          // FY26A (Jan 2026); FY27E consensus $6.01B (+25%), FY28E $7.37B (+23%)
   fcfMargin25: 0.32,
   taxRate: 0.15,
-  cash: 3800,
-  debt: 750,
+  cash: 5367,           // Oct 31 2026
+  debt: 747,            // Oct 31 2026
   beta: 1.15,
   costDebt: 0.04,
   modelType: 'EPS_PE',
-  baseEps: 1.26,       // FY27E (Jan 2027) non-GAAP EPS, split-adjusted — stockanalysis consensus (Oct 9 2026; FY28E $1.61, +28%). Prior $4.92 was PRE-split (≈ $1.23 post-split) and was never adjusted when the price bot moved to split prices — inflating the model ~4×.
+  baseEps: 1.28,       // FY27E (Jan 2027) non-GAAP EPS, split-adjusted = company guide $1.28 (Nov 23 2026; was $1.26 consensus in Oct). Prior $4.92 was PRE-split (≈ $1.23 post-split) and was never adjusted when the price bot moved to split prices — inflating the model ~4×.
   rsRating: 99,         // IBD RS per user, 10/10/2026 (was 90)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
+  // Q3 FY27 UPDATE (Nov 23, 2026) — AND A $43.9B DEAL TO BUY ZSCALER
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $1.583B (+28%), ending ARR $6.26B (+27%), record net new ARR $419M
+  // (+58%). Non-GAAP op margin 26% (21% y/y); non-GAAP EPS $0.34 (from $0.24),
+  // GAAP $0.02. FCF $474M (30%); 9M FCF $1.32B, 9M SBC $1.09B, 9M buybacks $176M.
+  // Cash $5.37B vs $0.75B debt. GUIDE RAISED: FY27 revenue $6.078-6.084B, ending
+  // ARR ~$6.71B, net new ARR growth 45% at the midpoint (from ~34%), non-GAAP EPS
+  // $1.28; Q4 revenue $1.638-1.644B, EPS $0.36.
+  // DEAL: all-stock purchase of Zscaler at 1.135 CRWD shares per ZS share (~$43.9B
+  // at announcement), subject to regulatory and other closing conditions. Company
+  // says accretive to FCF per share at close. NOT IN THE MODEL: every input here is
+  // standalone CRWD. Bear point: large new share issuance and integration risk on a
+  // stock already near 200× FY27E EPS.
+  // Model: baseEps 1.26 → 1.28 (guide); FY27 growth set to the guide in every case
+  // (+26%, three quarters reported); FY27 FCF margin to ~31% (guide); shares, cash, debt refreshed.
+  // CALL (transcript): Zscaler is expected to close in 2H FY28; CRWD holders would own ~84.1%. Targets
+  // $1B of revenue synergies (30 months) and $500M of cost synergies (18-24 months). FY28 standalone net
+  // new ARR growth of at least 20%, versus 45% this year. Falcon Flex ARR $2.79B (+100%); Guardian (AI
+  // security) passed $100M ARR after quarter end. FY27 FCF guide $1.873-1.877B (~31% of revenue). Bear
+  // point: analysts pressed on integration and on Zscaler growing more slowly than CRWD. Targets below
+  // are still the October set, from before the print and the deal.
+  // Sources: CRWD 8-K press release (sec.gov, Nov 23 2026); SingjuPost transcript.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 FY27 UPDATE (Aug 26, 2026) — first data review; 4-FOR-1 SPLIT FIX
   // ─────────────────────────────────────────────────────────────────────────
   // SPLIT: 4-for-1 stock dividend, split-adjusted trading from Jul 2 2026
@@ -38,37 +62,37 @@ export const CRWD = defineStock({
 
 
   updatedOn: '12/25',
-  lastReportTag: 'Q2 FY27',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 FY27',
+  dataReviewedOn: '2026-12-25',
 
   analystConsensus: { rating: 'Buy', targetLow: 132, targetMedian: 245, targetHigh: 325, numAnalysts: 53 },  // stockanalysis.com (split-adjusted), Oct 9 2026
 
   revGrowth: [
-    [0.22, 0.12, 0.10, 0.08, 0.08], // Bear: FY27 ~locked near +22%; billings slowdown, budget cuts
-    [0.25, 0.22, 0.19, 0.17, 0.14], // Base: FY27/FY28 ≈ consensus $6.0B / $7.4B; AIDR adds growth on top of core platform
-    [0.30, 0.28, 0.25, 0.22, 0.20], // Bull: AIDR reaches EDR scale, 90× attack surface monetizes
+    [0.26, 0.12, 0.10, 0.08, 0.08], // Bear: FY27 locked by guide (+26%); integration friction, budget cuts after
+    [0.264, 0.22, 0.19, 0.17, 0.14], // Base: FY27 = guide $6.08B, FY28 ≈ $7.4B; AIDR adds growth on top of core platform
+    [0.27, 0.28, 0.25, 0.22, 0.20], // Bull: FY27 a touch above guide; AIDR reaches EDR scale, 90× attack surface monetizes
   ],
 
   fcfMargin: [
-    [0.28, 0.28, 0.27, 0.27, 0.26], // Bear: margin stalls, AIDR investment drag
-    [0.35, 0.37, 0.38, 0.39, 0.40], // Base: operating leverage continues; Q1 actual 33.8%
-    [0.38, 0.40, 0.42, 0.44, 0.46], // Bull: AIDR high-margin ARR compounds FCF
+    [0.30, 0.28, 0.27, 0.27, 0.26], // Bear: margin stalls, AIDR investment drag
+    [0.31, 0.37, 0.38, 0.39, 0.40], // Base: FY27 = FCF guide ~31%, then operating leverage
+    [0.32, 0.40, 0.42, 0.44, 0.46], // Bull: AIDR high-margin ARR compounds FCF
   ],
 
   exitMultiple: [18, 24, 30],
 
   desc: [
-    'Billings slowdown (Q1: 18% vs ARR 24%) persists, signaling pipeline weakness. AIDR monetizes as a bundled feature rather than a paid platform — enterprises treat it as included, not purchased. ' +
-      'Microsoft/Palo Alto replicate AIDR within existing suites. EPS compounds ~15% from the $1.26 FY27E (split-adjusted) base; P/E compresses to 35×. 5yr target {target} ({cagr} annualized).',
-    'AIDR matures into a $1.5–2B ARR product over 5 years, stacking on top of the $5.5B ARR core. Q1 billings "miss" is a one-quarter blip as Falcon Flex timing shifts to H2. ' +
-      'Exclusive Anthropic/OpenAI partnerships open enterprise sales channels. EPS compounds ~25% from $1.26; P/E compresses from ~218× to 50×. 5yr target {target} ({cagr} annualized).',
+    'The Q3 FY27 surge in net new ARR proves a peak, and the all-stock Zscaler purchase dilutes holders while integration distracts the sales force. AIDR monetizes as a bundled feature rather than a paid platform — enterprises treat it as included, not purchased. ' +
+      'Microsoft/Palo Alto replicate AIDR within existing suites. EPS compounds ~15% from the $1.28 FY27E (split-adjusted) base; P/E compresses to 35×. 5yr target {target} ({cagr} annualized).',
+    'AIDR matures into a $1.5–2B ARR product over 5 years, stacking on top of a $6.3B ARR core that grew 27% in Q3 FY27 with record net new ARR. This case is standalone CrowdStrike: the pending all-stock Zscaler deal is not included. ' +
+      'Exclusive Anthropic/OpenAI partnerships open enterprise sales channels. EPS compounds ~25% from $1.28; P/E compresses from ~200× to 50×. 5yr target {target} ({cagr} annualized).',
     'AIDR reaches EDR scale ($4B+ ARR) as the 90× AI agent attack surface materializes. The Mythos moment is cybersecurity\'s platform inflection — CRWD monopolizes AI workload security. ' +
-      'EPS compounds ~32% from $1.26. Market maintains 70× P/E for category-defining growth. 5yr target {target} ({cagr} annualized).',
+      'EPS compounds ~32% from $1.28. Market maintains 70× P/E for category-defining growth. 5yr target {target} ({cagr} annualized).',
   ],
 
   thesis: [
-    'Billings deceleration (18% growth vs 24% ARR) is structural, not seasonal — deal duration shortening and budget pressure compound. AIDR pipeline >$50M is small relative to $5.5B ARR. At ~218× FY27E non-GAAP EPS, any miss triggers severe multiple compression. SBC 22% of revenue still distorts true economics.',
-    'AIDR structurally broadens the TAM: 90 AI agents per employee vs 1 endpoint is a mathematical 90× expansion. Falcon Flex near $2B ARR (+99% YoY) with 26% Reflex uplift validates platform stickiness. First GAAP profitable Q1 confirms the leverage model works at scale.',
+    'Growth peaks with the FY27 net new ARR surge and the Zscaler integration, paid for entirely in new shares, absorbs management attention. AI security ARR has only just passed $100M, against $6.3B in total. At ~200× FY27E non-GAAP EPS, any miss triggers severe multiple compression. SBC near a quarter of revenue still distorts true economics.',
+    'AIDR structurally broadens the TAM: 90 AI agents per employee vs 1 endpoint is a mathematical 90× expansion. Falcon Flex ARR doubled to $2.8B by Q3 FY27, which validates platform stickiness. Non-GAAP operating margin reached 26% in Q3 FY27 from 21% a year earlier, so the leverage model works at scale.',
     'The Mythos moment — AI models weaponizing vulnerability discovery — is cybersecurity\'s Y2K: a non-discretionary emergency. Exclusive Anthropic + OpenAI partnerships are the enterprise credentialing mechanism no competitor can replicate. AIDR becoming larger than EDR is management\'s base case, not bull case.',
   ],
 
@@ -83,10 +107,10 @@ export const CRWD = defineStock({
   bullMaOptVal: false,
 
   debtSafety: {
-    netDebt: -4190,        // stockanalysis (Oct 2026): ~$5.01B cash − ~$0.82B debt
-    ebitda: 107,           // TTM GAAP EBITDA (SBC-heavy); TTM FCF ~$1.6B
-    fy: 'TTM Q2 FY27',
-    note: 'Net cash ~$4.2B. Step 1 GREEN — GAAP EBITDA is thin only because of SBC; free cash flow is strongly positive.',
+    netDebt: -4620,        // Oct 31 2026: $5.37B cash − $0.75B debt
+    ebitda: 107,           // TTM GAAP EBITDA as of Q2 FY27 (SBC-heavy), not refreshed; 9M FY27 FCF $1.32B
+    fy: 'Q3 FY27',
+    note: 'Net cash ~$4.6B. Step 1 GREEN — GAAP EBITDA is thin only because of SBC; free cash flow is strongly positive.',
   },
 
   burry: {

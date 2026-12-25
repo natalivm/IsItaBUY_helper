@@ -7,21 +7,40 @@ export const LMT = defineStock({
   themeColor: '#4b8ef5',
   currentPrice: 624.79,
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-11',
-  fairPriceRange: '$503 - $756',  // stockanalysis.com analyst target range (Oct 2026)
-  shares0: 230.8,
-  rev25: 75050,        // FY2025A (was 72,600); revGrowth[0] = FY26 (guide $79.75-81.75B raised; consensus $81.0B, +8%), FY27E $85.6B (+6%)
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
+  fairPriceRange: '$498 - $765',  // stockanalysis.com analyst target range (Dec 16 2026)
+  shares0: 230.5,      // Q3 2026 basic weighted shares; no buybacks in the first nine months of 2026
+  rev25: 75050,        // FY2025A (was 72,600); revGrowth[0] = FY26 (guide raised to $80-82B; consensus $81.4B, +8.5%), FY27E $87.3B (+7%)
   fcfMargin25: 0.085,
   taxRate: 0.17,
-  cash: 3790,
-  debt: 20540,
+  cash: 5960,          // Sep 27 2026 (Q3 release)
+  debt: 20498,         // Sep 27 2026, all long-term
   beta: 0.52,
   costDebt: 0.045,
   rsRating: 51,        // IBD RS per user, 10/11/2026 (was 38)
   rsTrend: 'rising',
   // ratingOverride removed Oct 2026: re-based to FY26E EPS the model itself reads HOLD (base CAGR ~6%), matching the narrative.
   aiImpact: 'NEUTRAL',
+  // Q3 2026 UPDATE (Oct 22, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Sales $20.7B (+11%), EPS $7.97 (vs $6.95), FCF $3.0B. Segment margin
+  // 10.8%. MFC +24%, Aeronautics +13%, Space +4%, RMS +3%. Backlog a record
+  // $292B (from $230B at Q2) on the 7-year PAC-3 MSE award. FY26 GUIDE RAISED:
+  // sales $80-82B, EPS $30.35-30.75, FCF $7.8-8.0B (was $7.0-7.2B, helped by
+  // IRS guidance). CALL: "clear line of sight to high single-digit revenue
+  // growth" in 2027 with all four segments growing, no formal 2027 guide; ~$8B
+  // of munitions investment through 2030; pension contribution above $1B next
+  // year. BEAR: ~$125M of unfavorable adjustments (F-16, C-130, Heavy Lift /
+  // Seahawk), F-35 Lot 20 unsigned with costs running past authorized funding,
+  // final munitions profit terms still being negotiated, no buybacks in 2026.
+  // Street (Dec 16): Buy (26), PT $498-765 (median $667.50); FY26E $81.4B /
+  // $30.68, FY27E $87.3B / $33.33.
+  // MODEL: baseEps 30.48 -> 30.68; FY26 growth and FCF margin to the new guide;
+  // base FY27 growth 5.5% -> 7% (consensus). epsCagr / exitPE unchanged.
+  // Sources: Q3 release (PR Newswire), call transcript (singjupost.com),
+  // stockanalysis.com forecast page.
+  // ─────────────────────────────────────────────────────────────────────────
   // Q2 2026 UPDATE (Jul 23, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Sales $20.1B (+11%), EPS $7.94 (beat ~$7.22), FCF $2.9B (vs −$0.15B).
@@ -37,20 +56,20 @@ export const LMT = defineStock({
 
 
   modelType: 'EPS_PE',
-  baseEps: 30.48,      // FY26E EPS consensus (guide $29.95-30.65 raised at Q2; FY27E $32.65 +7%). Prior $27.2 was LTM FCF/share.
+  baseEps: 30.68,      // FY26E EPS consensus, Dec 16 2026 (guide $30.35-30.75 raised at Q3; FY27E $33.33 +9%). Prior $27.2 was LTM FCF/share.
   epsCagr: [2, 6, 9],
   exitPE: [14, 17, 19],
   prob: [25, 50, 25],
 
   revGrowth: [
-    [0.07, 0.02, 0.02, 0.02, 0.02],
-    [0.08, 0.055, 0.05, 0.04, 0.04],
+    [0.075, 0.02, 0.02, 0.02, 0.02],
+    [0.085, 0.07, 0.05, 0.04, 0.04],
     [0.09, 0.08, 0.07, 0.07, 0.06],
   ],
   fcfMargin: [
-    [0.08, 0.08, 0.08, 0.08, 0.08],
-    [0.085, 0.09, 0.095, 0.10, 0.10],
-    [0.09, 0.10, 0.11, 0.11, 0.12],
+    [0.095, 0.08, 0.08, 0.08, 0.08],   // FY26 ~locked: FCF guide $7.8-8.0B on ~$81B
+    [0.097, 0.09, 0.095, 0.10, 0.10],  // FY27 dips on the >$1B pension contribution
+    [0.098, 0.10, 0.11, 0.11, 0.12],
   ],
   exitMultiple: [10, 13, 16],
   termGrowth: [0.015, 0.025, 0.030],
@@ -60,12 +79,12 @@ export const LMT = defineStock({
   bullMaOptVal: false,
 
   desc: [
-    'F-35 procurement delays, new program charges and Pentagon cost scrutiny slow LMT to ~2% growth after FY26; EPS barely grows from the FY26E $30.48 and the multiple compresses to 14×. 5yr target {target} ({cagr} annualized), before dividends.',
-    'NATO spending, Indo-Pacific buildup and the THAAD ramp sustain mid-single-digit revenue growth; EPS compounds ~6% with buybacks and the multiple settles at 17×. 5yr target {target} ({cagr} annualized), plus a ~2.7% dividend.',
+    'F-35 procurement delays, new program charges and Pentagon cost scrutiny slow LMT to ~2% growth after FY26; EPS barely grows from the FY26E $30.68 and the multiple compresses to 14×. 5yr target {target} ({cagr} annualized), before dividends.',
+    'Seven-year PAC-3 and THAAD contracts lift the backlog to a record $292B and management sees high-single-digit revenue growth in 2027 before it settles into the mid-single digits; EPS compounds ~6% with buybacks and the multiple settles at 17×. 5yr target {target} ({cagr} annualized), before dividends.',
     'Defense budget acceleration and missile-defense demand (THAAD, PAC-3, next-gen interceptors) drive high-single-digit EPS growth and margin recovery; the multiple expands to 19×. 5yr target {target} ({cagr} annualized).',
   ],
 
-  analystConsensus: { rating: 'Buy', targetLow: 503, targetMedian: 620, targetHigh: 756, numAnalysts: 23 },  // stockanalysis.com (Oct 2026)
+  analystConsensus: { rating: 'Buy', targetLow: 498, targetMedian: 667.5, targetHigh: 765, numAnalysts: 26 },  // stockanalysis.com (Dec 16 2026)
 
   burry: {
     sbc: 600,
@@ -79,9 +98,9 @@ export const LMT = defineStock({
   },
 
   debtSafety: {
-    netDebt: 16750,        // Jun 2026 (stockanalysis): ~$20.5B debt − ~$3.8B cash
-    ebitda: 9680,          // TTM EBITDA
-    fy: 'TTM Q2 2026',
-    note: 'Net leverage ~1.7× EBITDA — manageable for a defense prime with a record backlog and highly visible multi-year government cash flows.',
+    netDebt: 14540,        // Sep 27 2026 (Q3 release): $20.5B debt − $5.96B cash
+    ebitda: 9680,          // TTM EBITDA as of Q2 2026 (not refreshed)
+    fy: 'Q3 2026 net debt / TTM Q2 EBITDA',
+    note: 'Net leverage ~1.5× EBITDA — manageable for a defense prime with a record backlog and highly visible multi-year government cash flows.',
   },
 });

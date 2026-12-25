@@ -12,10 +12,10 @@ export const prose = {
     'Data center capex digestion or hyperscaler spending slowdown could rapidly deflate the elevated backlog and growth premium',
     'Margins are at record highs for a construction-services business — any normalization would hit earnings hard',
     'Construction services margins are thin and highly sensitive to labor cost inflation or union contract renegotiations',
-    'HOLD override reflects valuation at a full cyclical premium — fundamentals are strong but the entry price is demanding',
+    'Mechanical margins slipped even as revenue surged, a sign that project mix can dilute profit on large jobs',
     'Acquisition integration risk grows as EMCOR pursues larger M&A to sustain the data center growth trajectory',
   ],
-  verdictNarrative: 'The fundamental case keeps getting stronger — Q2 2026 record revenue +19.8%, EPS +35%, a record $17.1B RPO, and FY2026 EPS guidance raised to $32.00-33.25. The stock now trades below the lowest analyst target. ' +
-    'But EMCOR is a construction-services business earning record margins at the peak of a data-center build cycle, and the stock has been unable to hold its highs. Paying ~24× peak-cycle earnings leaves little room if data-center spending digests. ' +
-    'BUY. The business is executing superbly and relative strength has confirmed a new uptrend (RS 88, rising); the risk is cyclical, not operational, so size positions with a data-center digestion in mind.',
+  verdictNarrative: 'The fundamental case keeps getting stronger — Q3 2026 record revenue +28.8%, non-GAAP EPS +46%, a record $18.6B RPO, and FY2026 EPS guidance raised to $34.50-35.50. ' +
+    'But EMCOR is a construction-services business earning record margins at the peak of a data-center build cycle, and the stock has been unable to hold its highs. Paying a full multiple on peak-cycle earnings leaves little room if data-center spending digests. ' +
+    'BUY. The business is executing superbly; the risk is cyclical, not operational, so size positions with a data-center digestion in mind.',
 };

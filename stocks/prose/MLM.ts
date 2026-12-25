@@ -3,16 +3,16 @@
 export const prose = {
   reasonsToBuy: [
     'Quarry and logistics oligopoly with near-impenetrable permitting barriers creating a lasting geographic moat',
-    'Infrastructure bill with half its funds still unspent provides a multi-year government demand runway',
-    'Data center and energy construction emerging as a fast-growing new demand driver beyond traditional infrastructure',
-    'Recent acquisitions add significant scale, and earnings should rebound sharply once one-time acquisition accounting charges roll off',
-    'Disciplined pricing with sustained positive price-to-cost spread demonstrates genuine aggregates pricing power',
+    'Infrastructure bill with a large share of its funds still unspent provides a multi-year government demand runway',
+    'Data center shipments are growing very fast, a new demand driver beyond traditional infrastructure',
+    'The Lhoist North America deal adds a large specialties business, and one-time accounting charges should roll off',
+    'Management expects stronger aggregates pricing next year, ahead of cost inflation',
   ],
   risksToBuy: [
-    'Premium valuation on trough-year earnings leaves substantial downside if the construction cycle disappoints',
-    'Housing remains a persistent drag and any broader economic slowdown would accelerate volume weakness',
+    'Premium valuation on depressed earnings leaves substantial downside if the construction cycle disappoints',
+    'Housing remains a drag, and organic shipments slipped in the latest quarter',
     'Data center and energy demand is still a small share of volume — too small to offset a broad cyclical turn',
-    'Acquisitions pushed debt higher and diluted the share count, while margins are currently being squeezed by energy costs',
+    'The Lhoist deal more than doubled debt and diluted the share count, while energy costs squeeze margins',
     'Cyclical business priced as a secular compounder — the multiple compresses sharply if growth stalls',
   ],
 };

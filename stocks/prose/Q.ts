@@ -12,7 +12,7 @@ export const prose = {
     'Still a premium multiple for a cyclical materials business — a chip downturn would compress it quickly',
     'Semiconductor materials demand is cyclical — a chip-capex or memory-pricing downturn would pressure volumes, pricing and mix',
     'Capital-intensive buildout (new Taiwan and Delaware capacity) and elevated near-term CapEx weigh on free cash flow',
-    'Leadership still forming — interim CFO and an open Head of Semiconductor at a young standalone company',
+    'Short track record as a standalone company, with a newly appointed CFO',
     'Customer concentration among a handful of large chipmakers and OEMs amplifies order volatility; carries ~$4B of spin-off debt',
   ],
 };

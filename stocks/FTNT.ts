@@ -7,20 +7,41 @@ export const FTNT = defineStock({
   themeColor: '#06b6d4',
   currentPrice: 202.14,
   updatedOn: '12/25',
-  lastReportTag: 'Q2 2026',
-  dataReviewedOn: '2026-10-10',
+  lastReportTag: 'Q3 2026',
+  dataReviewedOn: '2026-12-25',
   fairPriceRange: '$104 - $220',  // stockanalysis.com analyst target range, Oct 7 2026 (old $80-135 was stale)
-  shares0: 756,
-  rev25: 6800,         // FY2025; FY26 guide $8.02-8.18B (+19%), FY27E consensus $9.04B (+11%)
+  shares0: 743,        // Q3 2026 diluted 742.6M
+  rev25: 6800,         // FY2025; FY26 guide $8.125-8.215B (+20%), FY27E consensus $9.04B (+11%)
   fcfMargin25: 0.34,
   taxRate: 0.18,
-  cash: 2224,          // stale figure — not refreshed
-  debt: 995,           // stale figure — not refreshed
+  cash: 5318,          // Sep 30 2026: $3.75B cash + $1.05B ST + $0.52B LT investments
+  debt: 497,           // Sep 30 2026 ($500M of senior notes repaid in 2026)
   beta: 0.96,
   costDebt: 0.048,
   rsRating: 99,         // IBD RS per user, 10/10/2026 (was 95)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
+  // Q3 2026 UPDATE (Oct 28, 2026)
+  // ─────────────────────────────────────────────────────────────────────────
+  // Revenue $2.078B (+20%): product $765M (+37%), service $1.313B (+13%). Billings
+  // $2.336B (+29%). Non-GAAP op margin 38.2% (36.9% y/y); non-GAAP EPS $0.91 (from
+  // $0.74), above the $0.83-0.87 guide. GAAP EPS $0.86. FCF $865M (42%); 9M FCF
+  // $2.85B (48% of revenue). 9M buybacks $973M; authorization +$1.2B, $2B left.
+  // FY26 GUIDE RAISED: revenue $8.125-8.215B (+20%), billings $9.57-9.72B, EPS
+  // $3.54-3.58 (from $3.41-3.47). Q4: revenue $2.155-2.245B, billings $2.775-2.925B,
+  // EPS $0.93-0.95. Bear point: product growth slowed from +52% to +37% and the
+  // service line, 63% of revenue, still grows in the low teens.
+  // Model: FY26 growth moved to the new guide; FY26 FCF margin raised to ~42% (9M is
+  // already 48%), later years unchanged; shares, cash and debt refreshed.
+  // CALL (MarketBeat call summary, not the full transcript): price increases supplied ~10 points of the
+  // 29% billings growth. SASE firewall billings +31%, OT nearly +40%, $1M+ deals +51%. Service
+  // billings +26%; management calls Q1 2026 the trough for service revenue growth and expects 2027
+  // billings and revenue to outgrow its market. No slowdown seen in early Q4. Bear point: about a third
+  // of billings growth is price, which laps, and gross margin (79.6%) is under pressure from hardware
+  // mix. Targets below are still the October set, from before the print.
+  // Sources: FTNT 8-K press release (sec.gov, Oct 28 2026); MarketBeat call summary.
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────
   // Beat on every line. Revenue $2.05B (+26%) vs ~$1.89B; product revenue
@@ -37,31 +58,31 @@ export const FTNT = defineStock({
 
   analystConsensus: { rating: 'Hold', targetLow: 104, targetMedian: 165, targetHigh: 220, numAnalysts: 44 },  // stockanalysis.com, Oct 7 2026
   revGrowth: [
-    [0.17, 0.05, 0.05, 0.04, 0.04],   // Bear: FY26 ~locked; refresh cycle ends abruptly, SASE share losses
-    [0.19, 0.11, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $8.1B guide, FY27 ≈ consensus $9.0B (+11%)
-    [0.20, 0.15, 0.14, 0.13, 0.12],   // Bull: SASE + OT + AI-security convergence
+    [0.195, 0.05, 0.05, 0.04, 0.04],  // Bear: FY26 at the guide low end; refresh cycle ends abruptly, SASE share losses
+    [0.20, 0.11, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $8.17B guide, FY27 ≈ consensus $9.0B (+11%)
+    [0.21, 0.15, 0.14, 0.13, 0.12],   // Bull: SASE + OT + AI-security convergence
   ],
   fcfMargin: [
-    0.27625,
-    0.325,
-    0.37375,
+    [0.40, 0.27625, 0.27625, 0.27625, 0.27625], // Year 1 = FY26: 9M actual FCF margin 48%
+    [0.42, 0.325, 0.325, 0.325, 0.325],
+    [0.44, 0.37375, 0.37375, 0.37375, 0.37375],
   ],
   exitMultiple: [15, 28, 35],
   bullMaOptVal: 80 * 743.6 * 0.07,
   ebitdaProxy: [0.18, 0.26, 0.38],
 
   desc: [
-    'SASE adoption stalls as cloud-native competitors (Zscaler, Palo Alto) win enterprise consolidation deals. Firewall refresh cycle is muted — revenue growth decelerates to mid-single digits. ' +
+    'SASE adoption stalls as cloud-native competitors (Zscaler, Palo Alto) win enterprise consolidation deals. The firewall refresh that lifted product revenue 37% in Q3 2026 ends abruptly and revenue growth decelerates to mid-single digits. ' +
       'FCF margins compress to ~28% as R&D spend fails to translate into share gains. Multiple compresses to 15x as market treats Fortinet as a legacy security vendor once the refresh cycle laps. 5yr target {target} ({cagr} annualized).',
-    'Firewall refresh cycle drives near-term demand while SASE convergence sustains high-single to low-double-digit growth. ASIC cost/performance advantage defends share but doesn\'t expand it meaningfully. ' +
-      'FCF margins hold at ~32.5% on proprietary silicon leverage. Multiple compresses from ~56× FY26E P/E through earnings growth; net-cash balance sheet funds steady buybacks. 5yr target {target} ({cagr} annualized).',
+    'Q3 2026 extended the run (revenue +20%, billings +29% with roughly a third of that from price increases, full-year guide raised). The firewall refresh drives near-term demand while SASE convergence sustains high-single to low-double-digit growth. ASIC cost/performance advantage defends share but doesn\'t expand it meaningfully. ' +
+      'FCF margins settle at ~32.5% after an unusually strong 2026 on proprietary silicon leverage. Multiple compresses from ~56× FY26E P/E through earnings growth; net-cash balance sheet funds steady buybacks. 5yr target {target} ({cagr} annualized).',
     'SASE inflection — ASIC-driven performance edge wins enterprise platform consolidation over cloud-native peers. Revenue sustains low-teens growth as firewall + SASE converge into a single budget line. ' +
       'FCF margins expand to ~37% on operating leverage and software attach. Net cash funds aggressive buybacks. Market holds ~35x EBITDA as a cybersecurity compounder with structural margin advantage. 5yr target {target} ({cagr} annualized).',
   ],
 
   debtSafety: {
-    netDebt: -1229,        // stale balance-sheet figures (debt $995M − cash $2,224M); actual net cash likely larger
-    ebitda: 3100,          // FY26E: non-GAAP op margin ~36% × ~$8.1B + D&A — approximate
+    netDebt: -4821,        // Sep 30 2026: $0.50B notes − $5.32B cash & investments
+    ebitda: 3100,          // FY26E: non-GAAP op margin ~37% × ~$8.17B + D&A — approximate
     fy: 'FY26E',
     note: 'GREEN by Step 1 — net cash. Fortinet\'s balance sheet is a non-issue.',
   },

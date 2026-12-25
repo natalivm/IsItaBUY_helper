@@ -3,14 +3,14 @@
 export const prose = {
   reasonsToBuy: [
     'Embedded power and high-voltage DC expertise puts Flex in a narrow-moat position few EMS competitors can match for AI server builds',
-    'Aggressive buyback program has been the primary EPS driver, and at current price continues to compound per-share value efficiently',
+    'The planned spin-off of the cloud and power business gives investors a direct stake in its fastest-growing unit',
     'Data-center power and AI infrastructure demand is now driving strong double-digit revenue growth, not just margin gains',
-    'AI server and EV content ramp represent two independent growth vectors that could simultaneously accelerate revenue recovery',
-    'Guidance keeps rising and next year\'s earnings are expected to grow far faster than revenue as the AI ramp scales',
+    'The industrial and automotive businesses are growing too, with margins improving in every segment',
+    'Guidance has been raised in consecutive quarters, with profit growing much faster than sales',
   ],
   risksToBuy: [
-    'The majority of EPS growth came from buybacks and margin expansion rather than organic revenue growth — a fragile earnings construction',
-    'Growth is increasingly concentrated in hyperscaler AI programs, making the business more cyclical than its history suggests',
+    'Buybacks have stopped while acquisitions and a costly separation push debt higher',
+    'Growth is increasingly concentrated in a few hyperscaler programs, which will matter even more once that unit stands alone',
     'In a cyclical downturn, a derating toward trough contract-manufacturing levels could produce a severe drawdown',
     'Heavy capacity investment for data-center customers raises capex and the cost of any demand air pocket',
     'EMS is a thin-margin, capital-intensive business with intense competition from Asian players on cost and scale',

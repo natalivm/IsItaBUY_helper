@@ -4,15 +4,15 @@ export const prose = {
   reasonsToBuy: [
     'Future contracted backlog of billions represents signed, multi-year revenue — not speculative pipeline',
     'Net revenue retention above market benchmarks confirms agencies expand usage after adopting the platform',
-    'International revenue doubled and Dedrone\'s defense bookings opened a structural new market nobody had modeled',
-    'AI product revenue inflecting rapidly as Draft One, BriefOne, and Assistant expand the monetizable surface per customer',
-    'FCF margin inflecting sharply in one year signals the operating leverage skeptics doubted is finally materializing',
+    'A large stake in Skydio and exclusive public-safety distribution put Axon at the center of police drones',
+    'Software growth is accelerating as Draft One, Assistant and real-time tools expand the monetizable surface per customer',
+    'Recurring revenue is growing faster than the company as a whole, improving the long-run mix',
   ],
   risksToBuy: [
     'SBC running near a fifth of revenue — cash-flow quality is among the worst in the coverage universe',
     'The dilution target requires buybacks to fully absorb SBC, which has never been achieved in practice',
-    'Government IT budgets are vulnerable to macro-driven cuts that could slow the backlog conversion rate',
+    'Large federal counter-drone deals are slipping, and management cut its full-year outlook as a result',
     'Microsoft and Google could replicate AI tools within existing enterprise suites, commoditizing Draft One and Assistant',
-    'Premium multiple leaves no margin for error if any single growth metric misses expectations',
+    'Rising memory costs and an inventory build squeeze margins and cash while the multiple stays high',
   ],
 };
