@@ -51,27 +51,8 @@ export interface WeeklyFeature {
 export const WEEKLY_FEATURE: WeeklyFeature = {
   weekOf: "2026-12-21",
   weekEnd: "2026-12-25",
-  generatedOn: "2026-12-18",
+  generatedOn: "2026-12-24",
   hot: [
-    {
-      ticker: "MU",
-      name: "Micron Technology, Inc.",
-      pattern: "Ascending Channel",
-      timeframe: "weekly",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-09-21",
-      price: 806.37,
-      priceDate: "2026-12-18",
-      target: 1436.78,
-      invalidation: 663.02,
-      rsi: 54.7,
-      score: 94,
-      why: [
-        "Turning up \u2014 pivot confirmed 8 bars ago",
-        "The stock's own trend is up"
-      ]
-    },
     {
       ticker: "TSLA",
       name: "Tesla, Inc.",
@@ -80,90 +61,109 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-12-04",
-      price: 393.33,
-      priceDate: "2026-12-18",
+      price: 393.52,
+      priceDate: "2026-12-24",
       target: 520.83,
       invalidation: 382.99,
-      rsi: 55.3,
-      score: 87.4,
+      rsi: 55.4,
+      score: 87.3,
       why: [
-        "Turning up \u2014 pivot confirmed 5 bars ago",
+        "Turning up \u2014 pivot confirmed 9 bars ago",
         "32.4% from here to the target"
       ]
     },
     {
-      ticker: "LITE",
-      name: "Lumentum Holdings Inc.",
+      ticker: "KLAC",
+      name: "KLA Corporation",
+      pattern: "Descending Channel",
+      timeframe: "daily",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-11-30",
+      price: 138.6,
+      priceDate: "2026-12-24",
+      target: 169.99,
+      invalidation: 96.04,
+      rsi: 45.9,
+      score: 84.2,
+      why: [
+        "Turning up \u2014 pivot confirmed 7 bars ago",
+        "22.6% from here to the target"
+      ]
+    },
+    {
+      ticker: "D",
+      name: "Dominion Energy, Inc.",
       pattern: "Falling Wedge",
       timeframe: "weekly",
       direction: "up",
       stage: "confirmed",
-      stageDate: "2026-09-14",
-      price: 691.19,
-      priceDate: "2026-12-18",
-      target: 1202.2,
-      invalidation: 391.5,
-      rsi: 59.6,
-      score: 84,
+      stageDate: "2026-10-30",
+      price: 66.98,
+      priceDate: "2026-12-24",
+      target: 75.49,
+      invalidation: 59.21,
+      rsi: 54.8,
+      score: 81.7,
       why: [
-        "Turning up \u2014 pivot confirmed 19 bars ago",
-        "73.9% from here to the target"
+        "Turning up \u2014 pivot confirmed 6 bars ago",
+        "The stock's own trend is up"
       ]
     },
     {
-      ticker: "LLY",
-      name: "Eli Lilly & Co.",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
+      ticker: "COIN",
+      name: "Coinbase Global, Inc.",
+      pattern: "Descending Channel",
+      timeframe: "daily",
       direction: "down",
       stage: "confirmed",
-      price: 1315,
-      priceDate: "2026-12-18",
-      target: 697.87,
-      invalidation: 1384.9,
-      rsi: 38,
-      score: 87,
-      why: [
-        "Turning down \u2014 pivot confirmed 9 bars ago",
-        "Daily RSI 38 backs the downside"
-      ]
-    },
-    {
-      ticker: "NET",
-      name: "Cloudflare, Inc.",
-      pattern: "Rising Wedge",
-      timeframe: "weekly",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-11-06",
-      price: 374.83,
-      priceDate: "2026-12-18",
-      target: 200.09,
-      invalidation: 405.5,
-      rsi: 60.9,
-      score: 74,
-      why: [
-        "Turning down \u2014 pivot confirmed 8 bars ago",
-        "46.6% from here to the target"
-      ]
-    },
-    {
-      ticker: "MSFT",
-      name: "Microsoft Corp",
-      pattern: "Ascending Channel",
-      timeframe: "weekly",
-      direction: "down",
-      stage: "confirmed",
-      stageDate: "2026-02-02",
-      price: 452.15,
-      priceDate: "2026-12-18",
-      target: 300.46,
-      invalidation: 597.16,
-      rsi: 43.2,
-      score: 72.1,
+      stageDate: "2026-11-16",
+      price: 101.72,
+      priceDate: "2026-12-24",
+      target: 63.28,
+      invalidation: 125.69,
+      rsi: 46.1,
+      score: 44,
       why: [
         "The stock's own trend is down",
-        "33.5% from here to the target"
+        "37.8% from here to the target"
+      ]
+    },
+    {
+      ticker: "APH",
+      name: "Amphenol Corp",
+      pattern: "Rising Wedge",
+      timeframe: "weekly",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-10-19",
+      price: 78.47,
+      priceDate: "2026-12-24",
+      target: 50.95,
+      invalidation: 90.03,
+      rsi: 52.5,
+      score: 42,
+      why: [
+        "35.1% from here to the target",
+        "Only 8% of the move is spent"
+      ]
+    },
+    {
+      ticker: "STRL",
+      name: "Sterling Infrastructure, Inc.",
+      pattern: "Ascending Channel",
+      timeframe: "daily",
+      direction: "down",
+      stage: "confirmed",
+      stageDate: "2026-10-14",
+      price: 292.81,
+      priceDate: "2026-12-24",
+      target: 159.34,
+      invalidation: 626.17,
+      rsi: 46.8,
+      score: 37,
+      why: [
+        "45.6% from here to the target"
       ]
     }
   ],
