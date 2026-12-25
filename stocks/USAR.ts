@@ -60,7 +60,16 @@ export const USAR = defineStock({
   bbRate: [0, 0, 0],
   bullMaOptVal: false,
 
-  // burry block omitted: no SBC figure was found, and a zero would read as a real one.
+  burry: {
+    sbc: 18,
+    gaapNi: -284,
+    buyback: 0,
+    epsBasis: 'NON_GAAP',
+    fy: 'TTM Q2 2026',
+    overstatementPct: 100,
+    overstatementSource: 'estimated',
+    note: 'GAAP loss, so the owner-earnings framework breaks down. Stock compensation is small next to the cash burn; dilution comes from share sales instead.',
+  },
 
   debtSafety: {
     netDebt: -528.86,

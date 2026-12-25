@@ -65,10 +65,10 @@ export const WULF = defineStock({
   debtSafety: {
     netDebt: 2877,
     ebitda: -328,
-    capexToOcf: 9.99,
+    // capexToOcf omitted: operating cash flow is negative, so the ratio is undefined
     interestCoverage: -1.68,
     altmanZ: 0.22,
     fy: 'TTM Q3 2026',
-    note: 'Negative EBITDA and negative operating cash flow (CapEx/OCF is a fail placeholder). Debt relies on leases still being built. RED.',
+    note: 'Negative EBITDA and negative operating cash flow. Debt relies on leases still being built. RED.',
   },
 });

@@ -1669,7 +1669,7 @@ shows it. The fault was only ever the label.
 
 ## Bundle: what loads on which route
 
-`#` is the landing page, and it used to download the whole app — all 95 stock definitions,
+`#` is the landing page, and it used to download the whole app — every stock definition,
 the valuation model, the ledger and the notes drawer, none of which it renders. The routes
 past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (Nov 28) against
 944 KB / 293 KB at the start and 485 KB / 144 KB before the landing slice below.
@@ -1680,7 +1680,7 @@ past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (No
 | `WhatsNewToast` | the one-line notice | there is an unseen update |
 | `ReleaseNotesPanel` + `utils` | the drawer, `cn`, tailwind-merge | the drawer is first opened |
 | `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
-| `StockPage` | **all 95 stock definitions**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
+| `StockPage` | **every stock definition**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
 | `StockList` | the valuation list (`components/StockList.tsx`), `virtual:valuation-list` — 19 KB, no stock definitions | `#stocks` |
 | `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 

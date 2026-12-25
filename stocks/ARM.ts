@@ -28,8 +28,8 @@ export const ARM = defineStock({
   // From article HEADLINES only (the shareholder letter could not be read): revenue
   // $1.44B (+27%), data center royalties doubled, license revenue jumped, GAAP
   // income fell, ambition for its own AGI CPU raised. Q3 guide not found. TTM:
-  // GAAP NI $936M, EBITDA $1.13B. No burry block: SBC NOT FOUND, so it is
-  // left out rather than guessed.
+  // GAAP NI $936M, EBITDA $1.13B.
+  // SBC and buybacks: stockanalysis cash-flow page, TTM to Jun 30 2026.
 
   analystConsensus: { rating: 'Buy', targetLow: 125, targetMedian: 260, targetHigh: 500, numAnalysts: 43 },  // stockanalysis.com (Nov 17 2026)
 
@@ -57,6 +57,16 @@ export const ARM = defineStock({
   ebitdaProxy: [0.33, 0.43, 0.48],
   bullMaOptVal: false,
 
+  burry: {
+    sbc: 1154,
+    gaapNi: 1044,
+    buyback: 722,
+    epsBasis: 'NON_GAAP',
+    fy: 'TTM Q1 FY27',
+    overstatementPct: 100,
+    overstatementSource: 'estimated',
+    note: 'SBC of about $1.15B exceeds GAAP net income of $1.04B and is far larger than buybacks, so on Burry\'s method nothing is left for owners after stock pay.',
+  },
   debtSafety: {
     netDebt: -3120,
     ebitda: 1130,

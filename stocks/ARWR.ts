@@ -65,7 +65,7 @@ export const ARWR = defineStock({
   debtSafety: {
     netDebt: 86,
     ebitda: -680,  // est. from the operating loss
-    capexToOcf: 1,  // not meaningful: operating cash flow is negative
+    // capexToOcf omitted: operating cash flow is negative, so the ratio is undefined
     interestCoverage: -2.45,  // TTM Jun 2026
     altmanZ: 2.1,
     fy: 'FY26',

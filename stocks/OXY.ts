@@ -6,7 +6,7 @@ export const OXY = defineStock({
   sector: 'Oil & Gas Producer',
   themeColor: '#c41230',
   updatedOn: '12/24',
-  lastReportTag: 'Q2 2026',
+  lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 52.54,
   fairPriceRange: '$60 - $82',  // stockanalysis, Oct 21 2026 (before Q3); average $70.54
@@ -14,8 +14,8 @@ export const OXY = defineStock({
   rev25: 21590,  // FY2025; revGrowth[0] = FY26 (consensus $27.9B, Oct 2026)
   fcfMargin25: 0.17,
   taxRate: 0.24,
-  cash: 4150,  // Jun 30 2026
-  debt: 14630,  // Jun 30 2026; a Nov 2026 headline puts debt at ~$10B after Q3
+  cash: 3884,  // Sep 30 2026
+  debt: 12617,  // Sep 30 2026 incl. leases and carrying-value adjustments (stockanalysis); company principal debt is $10.0B
   beta: 0.9,  // est.: published 5Y beta of 0.25 is unusable
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
@@ -25,11 +25,11 @@ export const OXY = defineStock({
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 60, targetMedian: 70, targetHigh: 82, numAnalysts: 27 },  // stockanalysis, Oct 21 2026
 
-  // DATA AS OF Q2 2026. Q3 was reported Nov 9 2026 but the release was not opened, so
-  // the tag stays at Q2. Headline only: debt cut to ~$10B, Q3 cash flow $4.1B.
-  // TTM to Jun 30: revenue $23.9B, net income $6.54B, EPS $6.51, EBITDA $13.7B,
-  // OCF $11.0B, capex $6.45B, FCF $4.5B. TTM net income may include gains on asset
-  // sales (not checked), so it is not used in the valuation. Refresh after Q4.
+  // Q3 2026 (reported Nov 9 2026): net sales $6.57B, adjusted EPS $1.91, GAAP $1.61.
+  // Nine months: adjusted EPS $5.37, GAAP $7.49 (asset-sale gains), so the FY26E
+  // consensus of ~$6.9 still fits. Principal debt cut $1.8B in the quarter to $10.0B.
+  // Production 1,427 Mboe/d, OCF before working capital $4.1B, capex $1.3B. TTM EBITDA
+  // below is to Jun 30. Q4 guidance not found.
 
   epsCagr: [-2, 4, 9],  // Base: interest savings from debt paydown and modest volume growth
   exitPE: [9, 12.5, 15],  // 12.5 = mid-cycle multiple, below the integrated majors for higher oil sensitivity
@@ -67,9 +67,9 @@ export const OXY = defineStock({
     note: 'SBC is est. and buybacks were not found; the share count rose ~1.8% over the year. TTM net income may include asset-sale gains.',
   },
   debtSafety: {
-    netDebt: 10480,
+    netDebt: 8733,
     ebitda: 13720,
-    fy: 'TTM Q2 2026',
-    note: 'About 0.8x net debt to EBITDA at elevated earnings, and lower since. On mid-cycle earnings leverage would be higher.',
+    fy: 'Q3 2026',
+    note: 'Net debt at Sep 30, EBITDA to Jun 30: about 0.6x at elevated earnings. On mid-cycle earnings leverage would be higher.',
   },
 });

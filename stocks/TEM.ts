@@ -67,7 +67,7 @@ export const TEM = defineStock({
   debtSafety: {
     netDebt: 1176,  // est. pro forma for Personalis and the new loan
     ebitda: -200,  // TTM Sep 30 2026, GAAP
-    capexToOcf: 1,  // placeholder: operating cash flow is negative, so the ratio is undefined and fails
+    // capexToOcf omitted: operating cash flow is negative, so the ratio is undefined
     interestCoverage: -5.98,
     altmanZ: 2.51,
     fy: 'TTM Q3 2026',

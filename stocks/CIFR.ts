@@ -65,10 +65,10 @@ export const CIFR = defineStock({
   debtSafety: {
     netDebt: 2681,
     ebitda: 22.5,
-    capexToOcf: 9.99,
+    // capexToOcf omitted: operating cash flow is negative, so the ratio is undefined
     interestCoverage: -0.4,
     altmanZ: 0.52,
     fy: 'TTM Q3 2026',
-    note: 'Debt was raised ahead of rents. Operating cash flow is negative, so CapEx/OCF is a fail placeholder. RED until leases ramp.',
+    note: 'Debt was raised ahead of rents. Operating cash flow is negative. RED until leases ramp.',
   },
 });

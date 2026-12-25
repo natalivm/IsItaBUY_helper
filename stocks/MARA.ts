@@ -65,10 +65,10 @@ export const MARA = defineStock({
   debtSafety: {
     netDebt: 905,
     ebitda: -1880,
-    capexToOcf: 9.99,
+    // capexToOcf omitted: operating cash flow is negative, so the ratio is undefined
     interestCoverage: -59.63,
     altmanZ: -1.64,
     fy: 'pro forma est.; TTM Q2 2026',
-    note: 'Negative EBITDA and operating cash flow (CapEx/OCF is a fail placeholder). Remaining converts can be put back to the company next year. RED.',
+    note: 'Negative EBITDA and operating cash flow. Remaining converts can be put back to the company next year. RED.',
   },
 });
