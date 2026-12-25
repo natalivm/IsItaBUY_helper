@@ -1645,15 +1645,16 @@ def _completed_count(t, timeframe, now_et):
     """Number of candles whose period has closed (drops a live day / week / month)."""
     last = _date.fromisoformat(t[-1])
     today = now_et.date()
-    if timeframe == 'weekly':
-        # The week closes with its last session (Friday's, or Thursday's before a Friday
+    if timeframe in ('weekly', 'monthly'):
+        # A period closes with its last session (Friday's, or Thursday's before a Friday
         # holiday), so on the days after it is already over — waiting for 16:00 on a day
-        # with no session left the just-closed week looking live all weekend.
-        closed = _period_closed('weekly', today.isoformat()) and (
+        # with no session left the just-closed week looking live all weekend. On the last
+        # session's own day it is still live until the close.
+        closed = _period_closed(timeframe, today.isoformat()) and (
             not _is_trading_day(today) or _session_over(today.isoformat(), now_et))
-        live = last.isocalendar()[:2] == today.isocalendar()[:2] and not closed
-    elif timeframe == 'monthly':
-        live = (last.year, last.month) == (today.year, today.month) and not _period_closed('monthly', today.isoformat())
+        same = (last.isocalendar()[:2] == today.isocalendar()[:2] if timeframe == 'weekly'
+                else (last.year, last.month) == (today.year, today.month))
+        live = same and not closed
     else:
         live = not _session_over(t[-1], now_et)
     return len(t) - 1 if live else len(t)
