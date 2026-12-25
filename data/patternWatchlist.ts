@@ -3266,6 +3266,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
   {
     ticker: "STRL",
     name: "Sterling Infrastructure, Inc.",
+    auto: true,
     trend: "flat",
     rsi: 46.8,
     price: 292.81,
@@ -14419,6 +14420,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
   {
     ticker: "COIN",
     name: "Coinbase Global, Inc.",
+    auto: true,
     trend: "down",
     rsi: 46.1,
     price: 101.72,
@@ -14444,6 +14446,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
       text: "$125.69 ends the daily channel's break and $142.55 the weekly one. Below both, they point down to $63.28 and $79.43."
     },
     alt: {
+      auto: true,
       pattern: "Descending Channel",
       timeframe: "weekly",
       direction: "down",
@@ -14463,6 +14466,7 @@ export const PATTERN_STOCKS: PatternStock[] = [
     },
     more: [
       {
+        auto: true,
         pattern: "Descending Channel",
         timeframe: "daily",
         direction: "both",
