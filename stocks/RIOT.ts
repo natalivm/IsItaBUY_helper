@@ -9,7 +9,7 @@ export const RIOT = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 17.63,
-  fairPriceRange: '$22 - $42, median $30',  // 22 analysts, stockanalysis.com, Oct 2026, before the Corsicana lease
+  fairPriceRange: '$29.90 avg',  // 18 analysts, MarketBeat, Dec 22 2026
   shares0: 400,  // 375.3M (stockanalysis, Oct 2026) + ~7% est. for converts and RSUs
   rev25: 647.44,  // FY2025A; revGrowth[0] = FY26
   fcfMargin25: -1.54,  // FY2025: FCF -$995M
@@ -22,7 +22,7 @@ export const RIOT = defineStock({
   rsRating: 66,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // a $38B lease book, but data centers were only $18M of $181M Q3 revenue
-  analystConsensus: { rating: 'Strong Buy', targetLow: 22, targetMedian: 30, targetHigh: 42, numAnalysts: 22 },  // stockanalysis.com, Oct 2026, before Q3 and the Corsicana lease; newer average not found
+  analystConsensus: { rating: 'Buy', targetAvg: 29.9, targetLow: 18, targetHigh: 41, numAnalysts: 18, asOf: 'Dec 22, 2026' },  // MarketBeat, 1 Strong Buy / 16 Buy / 1 Hold; range $18-41, after the latest report. Before it: $22-42, median $30
 
   // Q3 2026 (release Nov 4, 2026): revenue $181.4M (mining $116.0M, engineering $47.0M, data
   // center $18.4M), net income $4.0M, adj. EBITDA $191.3M. New Corsicana lease: 910 MW

@@ -10,7 +10,7 @@ export const CAVA = defineStock({
   sector: 'Restaurants · Fast-Casual · Mediterranean',
   themeColor: '#c8553d',
   currentPrice: 54.37,
-  fairPriceRange: '$18 - $110',  // stockanalysis.com analyst target range, Oct 8 2026
+  fairPriceRange: '$83.04 avg',  // 26 analysts, MarketBeat, Dec 24 2026
   shares0: 118,
   rev25: 1180,         // FY2025 revenue $1.18B (was mis-set to $1.08B); FY26E consensus $1.50B (+27%), FY27E $1.82B (+21%)
   fcfMargin25: 0.022,  // FY25 FCF $26M
@@ -70,7 +70,7 @@ export const CAVA = defineStock({
   prob: [30, 40, 30],
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 18, targetMedian: 85, targetHigh: 110, numAnalysts: 28 },  // stockanalysis.com, Oct 8 2026 — pre-Q3; post-print range not found (MarketBeat average $83, Dec 24)
+  analystConsensus: { rating: 'Buy', targetAvg: 83.04, numAnalysts: 26, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Strong Buy / 17 Buy / 8 Hold, after the latest report. Before it: $18-110, median $85
   revGrowth: [
     [0.24, 0.12, 0.10, 0.08, 0.06],   // Bear: FY26 ~locked by H1; comps turn negative, unit growth slows
     [0.26, 0.20, 0.15, 0.12, 0.10],   // Base (+1%/yr revPrem): FY26/FY27 ≈ consensus $1.50B / $1.82B

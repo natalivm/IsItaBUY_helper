@@ -9,8 +9,8 @@ export const ALOY = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 4.62,
-  fairPriceRange: '$16 - $18',  // stockanalysis.com, only 2 analysts (Jul 2026). Stale
-  analystConsensus: { rating: 'Buy', targetLow: 16, targetMedian: 17, targetHigh: 18, numAnalysts: 2 },  // stockanalysis.com (Jul 7 2026). Stale, two analysts only
+  fairPriceRange: '$9.00 avg',  // 3 analysts, MarketBeat, Dec 24 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 9, numAnalysts: 3, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Strong Buy / 2 Buy, after the latest report. Before it: $16-18, median $17
   shares0: 90,  // 69.05M Q3 weighted average + ~30% allowance (est.) for stock pay and future share sales; warrants not disclosed
   rev25: 0.8,  // FY2025; revGrowth[0] = FY26 (nine months $1.92M)
   fcfMargin25: -12,  // est.: TTM Jun 2026 -$22.6M FCF / $1.87M revenue

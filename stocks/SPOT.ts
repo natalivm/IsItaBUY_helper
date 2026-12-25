@@ -9,7 +9,7 @@ export const SPOT = defineStock({
   currentPrice: 621.6,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$620.07 avg',  // MarketBeat consensus, Nov 26 2026; targets raised since, Jefferies $750
+  fairPriceRange: '$629.23 avg',  // 33 analysts, MarketBeat, Dec 10 2026
   shares0: 205.5,      // Sep 30 2026: 210.74M issued less 5.22M treasury (6-K)
   rev25: 19940,        // FY2025A €17.19B × ~1.16 USD/EUR (was entered in EUR against a USD price); revGrowth[0] = FY26 (consensus €19.5B, +14%), FY27E €22.3B (+14%)
   fcfMargin25: 0.167,
@@ -52,7 +52,7 @@ export const SPOT = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 409, targetMedian: 593, targetHigh: 701, numAnalysts: 40, asOf: 'Oct 8, 2026' },  // before the latest report. After it: average $620.07 (MarketBeat, Nov 26), rating not found
+  analystConsensus: { rating: 'Buy', targetAvg: 629.23, numAnalysts: 33, asOf: 'Dec 10, 2026' },  // MarketBeat, 1 Strong Buy / 25 Buy / 7 Hold, after the latest report. Before it: $409-701, median $593
   revGrowth: [
     [0.12, 0.09, 0.08, 0.07, 0.07],   // Bear: ads stall, subscriber growth slows, price hikes hit churn
     [0.14, 0.13, 0.12, 0.10, 0.10],   // Base: FY26 ≈ €19.5B consensus, FY27 slight haircut vs +14%

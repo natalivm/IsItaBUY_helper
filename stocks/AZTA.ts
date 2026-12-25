@@ -9,8 +9,8 @@ export const AZTA = defineStock({
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   currentPrice: 50.76,
-  fairPriceRange: '$33 - $44',  // STALE: 6 analysts as of Sep 14 2026, before the Q4 print and a ~50% rally; newer targets not found
-  analystConsensus: { rating: 'Buy', targetLow: 33, targetMedian: 39.5, targetHigh: 44, numAnalysts: 6 },  // same source and date
+  fairPriceRange: '$48.60 avg',  // 5 analysts, MarketBeat, Dec 18 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 48.6, numAnalysts: 5, asOf: 'Dec 18, 2026' },  // MarketBeat, 3 Buy / 2 Hold, after the latest report. Before it: $33-44, median $39.5
   shares0: 43.8,  // 43.81M (stockanalysis, Oct 2026); Q4 diluted average 43.5M
   rev25: 621.7,  // FY26 (Sep 2026) revenue $621.7M; revGrowth[0] = FY27 (guide $648-660M, +5% at midpoint)
   fcfMargin25: 0.044,  // FY26 FCF $27M: OCF $57.5M less capex $30.1M

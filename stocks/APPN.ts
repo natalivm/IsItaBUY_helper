@@ -9,7 +9,8 @@ export const APPN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 56.74,
-  fairPriceRange: '$34.80 avg',  // 7 analysts, Hold; stockanalysis Oct 22 2026, BEFORE the Nov 5 report, so likely stale; low/high not found
+  fairPriceRange: '$50.60 avg',  // 6 analysts, MarketBeat, Dec 22 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 50.6, numAnalysts: 6, asOf: 'Dec 22, 2026' },  // MarketBeat, 2 Buy / 3 Hold / 1 Sell, after the latest report.
   shares0: 73.4,          // company guide for Q4 2026 weighted shares; 71.6M outstanding (Oct 2026)
   rev25: 727,             // FY25, derived: TTM Jun 2026 $795.3M - H1 2026 $405.5M + H1 2025 $337.1M; revGrowth[0] = FY26
   fcfMargin25: 0.08,      // est.; 9M 2025 OCF less capex was ~11% of revenue

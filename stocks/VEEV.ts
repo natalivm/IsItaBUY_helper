@@ -9,8 +9,8 @@ export const VEEV = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 274.38,
-  fairPriceRange: '$180 - $360',
-  analystConsensus: { rating: 'Buy', targetLow: 180, targetMedian: 300, targetHigh: 360, numAnalysts: 29 },  // stockanalysis.com / S&P Global, Oct 19 2026, before the Q3 report
+  fairPriceRange: '$314.75 avg',  // 26 analysts, MarketBeat, Dec 7 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 314.75, numAnalysts: 26, asOf: 'Dec 7, 2026' },  // MarketBeat, 19 Buy / 6 Hold / 1 Sell, after the latest report. Before it: $180-360, median $300
   shares0: 167.7,  // diluted, Q3 FY27; basic 162.7M
   rev25: 3200,  // FY26 (Jan 2026); revGrowth[0] = FY27, guided $3,714-3,717M
   fcfMargin25: 0.42,  // est.; FY26 cash flow not found

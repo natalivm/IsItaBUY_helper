@@ -9,7 +9,8 @@ export const ZETA = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 37.25,
-  fairPriceRange: 'n/a',  // analyst targets not found
+  fairPriceRange: '$41.71 avg',  // 15 analysts, MarketBeat, Dec 18 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 41.71, numAnalysts: 15, asOf: 'Dec 18, 2026' },  // MarketBeat, 12 Buy / 3 Hold, after the latest report.
   shares0: 280,           // Q3 2026 diluted average 269.9M + ~4% dilution allowance (est.); market cap not cross-checked
   rev25: 1305,            // FY25, derived from the FY26 guide midpoint $1,855M (+42%). revGrowth[0] = FY26
   fcfMargin25: 0.126,     // derived: FY26 FCF guide ~$271M is +64-65%

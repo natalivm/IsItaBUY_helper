@@ -9,8 +9,8 @@ export const HAS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 107.53,
-  fairPriceRange: '$100 - $137',  // 14 analysts, stockanalysis.com, Oct 2026 (avg $128.46 by Dec 12)
-  analystConsensus: { rating: 'Strong Buy', targetLow: 100, targetMedian: 120, targetHigh: 137, numAnalysts: 14 },  // stockanalysis.com, Oct 2026
+  fairPriceRange: '$123.14 avg',  // 14 analysts, MarketBeat, Dec 22 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 123.14, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, 12 Buy / 2 Hold, after the latest report. Before it: $100-137, median $120
   shares0: 139.86,  // stockanalysis.com, Dec 12 2026
   rev25: 4700,  // FY2025 actual $4.70B; revGrowth[0] = FY26
   fcfMargin25: 0.237,  // TTM Dec 2026 (FCF $1.23B on $5.18B)
@@ -20,7 +20,7 @@ export const HAS = defineStock({
   beta: 0.7,  // published 5Y beta is 0.38; floored for WACC, est.
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
-  baseEps: 6.7,  // FY2026E adjusted EPS consensus (Oct 2026). FY27 not found; the 17.55x forward P/E at ~$118.80 on Dec 11 implies ~$6.77 for the next 12 months
+  baseEps: 6.7,  // FY2026E adjusted EPS consensus (Oct 2026). FY27 not found; the 17.55x forward P/E at ~$118.80 on Dec 11 implies ~$6.77 for the next 12 months. MarketBeat shows $7.19 for FY26 (Dec 22), basis not stated, so not adopted
   rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI demand in results

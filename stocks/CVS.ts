@@ -9,8 +9,8 @@ export const CVS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 80.43,
-  fairPriceRange: '$103 - $145',  // stockanalysis.com (Oct 13 2026, before the split news): median $113
-  analystConsensus: { rating: 'Strong Buy', targetLow: 103, targetMedian: 113, targetHigh: 145, numAnalysts: 27 },  // stockanalysis.com (Oct 13 2026, before the split news)
+  fairPriceRange: '$107.43 avg',  // 24 analysts, MarketBeat, Dec 17 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 107.43, numAnalysts: 24, asOf: 'Dec 17, 2026' },  // MarketBeat, 22 Buy / 2 Hold, after the latest report. Before it: $103-145, median $113
   shares0: 1280,  // stockanalysis.com rounds to 1.28B
   rev25: 399830,  // FY2025A $399.8B; revGrowth[0] = FY26 (guide at least $420.0B)
   fcfMargin25: 0.037,  // TTM: FCF $15.57B on $418B

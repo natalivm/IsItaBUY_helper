@@ -6,7 +6,7 @@ export const DDOG = defineStock({
   sector: 'Observability / Cloud Monitoring',
   themeColor: '#632CA6',
   currentPrice: 196.83,
-  fairPriceRange: '$120 - $270',
+  fairPriceRange: '$277.58 avg',  // 41 analysts, MarketBeat, Dec 16 2026
   shares0: 375,        // FY26 guide (Q3 2026 update): ~375M weighted-avg diluted shares
   rev25: 3427,
   fcfMargin25: 0.29,
@@ -101,7 +101,7 @@ export const DDOG = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 139, targetMedian: 270, targetHigh: 330, numAnalysts: 32 },  // Benzinga/tickzen aggregates, late Aug - early Sep 2026 (pre Sep-Oct rally)
+  analystConsensus: { rating: 'Buy', targetAvg: 277.58, numAnalysts: 41, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 38 Buy / 1 Hold / 1 Sell, after the latest report. Before it: $139-330, median $270
 
   revGrowth: [
     [0.315, 0.16, 0.12, 0.10, 0.08], // Bear: FY26 locked near guide (~32%), then competition + largest-customer churn + macro slowdown

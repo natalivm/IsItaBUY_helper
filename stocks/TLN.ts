@@ -9,7 +9,7 @@ export const TLN = defineStock({
   currentPrice: 439.32,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$458.14 avg',  // MarketBeat consensus, Dec 5 2026
+  fairPriceRange: '$462.59 avg',  // 15 analysts, MarketBeat, Dec 9 2026
   shares0: 43.5,   // 47.32M at Sep 30 2026 less ~3.8M received Oct 1 under the $1.5B accelerated buyback
   rev25: 2630,     // FY2025A (was 2,430); revGrowth[0] = FY26 (consensus $4.53B, +72% with ECP + Cornerstone plants), FY27E $5.24B
   fcfMargin25: 0.20,
@@ -44,7 +44,7 @@ export const TLN = defineStock({
   // Analysts pressed on the widening price gap in its PPL zone (each $5/MWh is ~$5 a share).
   // MODEL: shares0 47.91 -> 43.5; cash / debt to Sep 30. baseEps stays on FY26 until
   // the year is reported; epsCagr held as a deliberate haircut to the 2027 guide.
-  // Average target refreshed Dec 5; the range below predates Q3. Sources: Talen 8-K (Nov 3); Motley Fool transcript.
+  // Analyst target and rating are post-print (Dec 9). Sources: Talen 8-K (Nov 3); Motley Fool transcript.
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q2 2026 UPDATE (Aug 5, 2026) — first data review
@@ -64,7 +64,7 @@ export const TLN = defineStock({
   exitPE: [10, 14, 18],   // P/FCF exits for a levered IPP (was [13,18,24] on a lower base)
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Buy', targetLow: 307, targetMedian: 470, targetHigh: 560, numAnalysts: 17, asOf: 'Sep 30, 2026' },  // before the latest report. After it: average $458.14 (MarketBeat, Dec 5), rating not found
+  analystConsensus: { rating: 'Buy', targetAvg: 462.59, numAnalysts: 15, asOf: 'Dec 9, 2026' },  // MarketBeat, 13 Buy / 2 Hold, after the latest report. Before it: $307-560, median $470
   revGrowth: [
     [0.55, 0.05, 0.03, 0.03, 0.03],  // Bear: acquisitions consolidate, then PJM reform headwinds + soft power prices
     [0.70, 0.15, 0.08, 0.07, 0.06],  // Base: FY26 ≈ $4.5B with ECP + Cornerstone, FY27 ≈ consensus

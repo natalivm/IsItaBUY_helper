@@ -9,7 +9,7 @@ export const CBOE = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 373.37,
-  fairPriceRange: '$288 - $450',  // stockanalysis.com, Oct 23 2026, before the Q3 report; avg $328.47
+  fairPriceRange: '$375.78 avg',  // 13 analysts, MarketBeat, Dec 24 2026
   shares0: 104.7,         // Q3 2026 diluted; x price = ~$39.1B
   rev25: 2430,            // est. FY2025 NET revenue, backed out of FY26 consensus $2.87B at ~+18%; reported gross revenue was $4.71B
   fcfMargin25: 0.45,      // est.; operating cash flow is not in the release and swings with margin deposits
@@ -32,7 +32,7 @@ export const CBOE = defineStock({
   // revenue growth raised to high teens, Data Vantage to mid teens, adjusted opex
   // cut to $830-845M. Canada is also being sold. Buyback capacity ~$1.0B.
 
-  analystConsensus: { rating: 'Hold', targetLow: 288, targetMedian: 320, targetHigh: 450, numAnalysts: 18 },  // stockanalysis.com, Oct 23 2026, before Q3
+  analystConsensus: { rating: 'Hold', targetAvg: 375.78, targetLow: 320, targetHigh: 450, numAnalysts: 13, asOf: 'Dec 24, 2026' },  // MarketBeat, 5 Buy / 7 Hold / 1 Sell; range $320-450, after the latest report. Before it: $288-450, median $320
 
   epsCagr: [2, 8, 12],    // Base: growth off a very strong volume year (+32% EPS), so high single digits rather than a repeat
   exitPE: [17, 22, 25],   // now ~26x; low 20s suits a high-quality exchange growing ~8%

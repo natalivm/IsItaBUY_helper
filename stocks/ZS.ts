@@ -6,7 +6,7 @@ export const ZS = defineStock({
   sector: 'Cybersecurity / Zero Trust',
   themeColor: '#0067D9',
   currentPrice: 289.42,
-  fairPriceRange: '$246.08 avg',  // MarketBeat consensus, Dec 19 2026, below the price since the CrowdStrike deal
+  fairPriceRange: '$246.08 avg',  // 43 analysts, MarketBeat, Dec 25 2026
   shares0: 170,        // Q1 FY27 non-GAAP diluted 169.7M
   rev25: 3352.5,       // FY26A (FYE Jul 31, 2026) — base year; revGrowth[0] = FY27
   fcfMargin25: 0.23,
@@ -38,7 +38,7 @@ export const ZS = defineStock({
   // SBC $238M incl. payroll taxes, 25% of revenue. Cash $3.89B vs $1.70B converts.
   // GUIDANCE WITHDRAWN and the earnings call was CANCELLED, so no transcript exists.
   // Model: shares, cash and debt refreshed; EPS path left at the withdrawn guide.
-  // Average target refreshed Dec 19 ($246.08); the range below is the October, pre-deal set.
+  // Analyst target and rating are from after the CrowdStrike deal (Dec 25).
   // Sources: ZS press release (via finviz.com); CRWD 8-K (sec.gov), both Nov 23 2026.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -64,7 +64,7 @@ export const ZS = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 165, targetMedian: 242.5, targetHigh: 298, numAnalysts: 46, asOf: 'Oct 9, 2026' },  // before the latest report. After it: average $246.08 (MarketBeat, Dec 19), rating not found
+  analystConsensus: { rating: 'Hold', targetAvg: 246.08, numAnalysts: 43, asOf: 'Dec 25, 2026' },  // MarketBeat, 22 Buy / 20 Hold / 1 Sell, after the latest report. Before it: $165-298, median $242.5
 
   revGrowth: [
     [0.14, 0.11, 0.10, 0.09, 0.08], // Bear: FY27 lands below the ~17% guide, Red Canary churn + competition erode growth further

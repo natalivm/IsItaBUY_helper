@@ -9,7 +9,7 @@ export const PINS = defineStock({
   currentPrice: 20.61,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  fairPriceRange: '$25.72 avg',  // MarketBeat consensus, Dec 21 2026
+  fairPriceRange: '$25.72 avg',  // 35 analysts, MarketBeat, Dec 23 2026
   shares0: 572.6,      // Sep 30 2026 outstanding: 499.4M Class A + 73.3M Class B (Q3 release) — down from ~676M after heavy repurchases
   rev25: 4222,         // FY2025A; revGrowth[0] = FY26 (~+14% on 9M actuals + Q4 guide; the Oct consensus of $4.91B, +16%, is out of reach)
   fcfMargin25: 0.297,
@@ -38,7 +38,7 @@ export const PINS = defineStock({
   // FY26 to the same range. Margins HELD: the ~30% EBITDA guide did not move.
   // Balance sheet: $1.47B cash and securities vs $982M of convertible notes issued this
   // year; $2.0B of buybacks in nine months, none in Q3. GAAP net income $21.5M.
-  // Average target refreshed Dec 21 ($25.72); the range below pre-dates the print.
+  // Analyst target and rating are post-print (Dec 23).
   // Sources: Pinterest Q3 press release; Motley Fool transcript (via Mitrade); StockStory.
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -54,7 +54,7 @@ export const PINS = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 22, targetMedian: 29, targetHigh: 42.36, numAnalysts: 38, asOf: 'Aug 20, 2026' },  // before the latest report. After it: average $25.72 (MarketBeat, Dec 21), rating not found
+  analystConsensus: { rating: 'Hold', targetAvg: 25.72, numAnalysts: 35, asOf: 'Dec 23, 2026' },  // MarketBeat, 1 Strong Buy / 15 Buy / 19 Hold, after the latest report. Before it: $22-42.36, median $29
   revGrowth: [
     [0.13, 0.06, 0.05, 0.04, 0.04],   // Bear: FY26 at the low end of the Q4 guide, then GenAI search erodes discovery
     [0.14, 0.10, 0.10, 0.09, 0.08],   // Base: FY26 ≈ $4.8B (9M + Q4 guide), FY27 at the Q4 2026 guided pace

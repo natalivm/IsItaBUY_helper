@@ -6,7 +6,7 @@ export const CRWD = defineStock({
   sector: 'Cybersecurity / Endpoint Security',
   themeColor: '#e33535',
   currentPrice: 259.64,   // post 4-for-1 split (Jul 2 2026)
-  fairPriceRange: '$132 - $325',  // stockanalysis.com analyst target range (split-adjusted), Oct 9 2026
+  fairPriceRange: '$245.76 avg',  // 52 analysts, MarketBeat, Dec 22 2026
   shares0: 1052,        // Q3 FY27 diluted 1,052M (split-adjusted). Excludes the ~1.135 new shares per ZS share the pending Zscaler deal would issue
   rev25: 4810,          // FY26A (Jan 2026); FY27E consensus $6.01B (+25%), FY28E $7.37B (+23%)
   fcfMargin25: 0.32,
@@ -65,7 +65,7 @@ export const CRWD = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 
-  analystConsensus: { rating: 'Buy', targetLow: 132, targetMedian: 245, targetHigh: 325, numAnalysts: 53 },  // stockanalysis.com (split-adjusted), Oct 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 245.76, targetLow: 112.5, targetHigh: 350, numAnalysts: 52, asOf: 'Dec 22, 2026' },  // MarketBeat, 1 Strong Buy / 42 Buy / 8 Hold / 1 Sell; range $112.50-350, after the latest report. Before it: $132-325, median $245
 
   revGrowth: [
     [0.26, 0.12, 0.10, 0.08, 0.08], // Bear: FY27 locked by guide (+26%); integration friction, budget cuts after

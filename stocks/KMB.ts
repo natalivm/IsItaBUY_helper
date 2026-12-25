@@ -9,8 +9,8 @@ export const KMB = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 103.35,
-  fairPriceRange: '$90 - $162',  // stockanalysis.com (Oct 23 2026, before the deal closed): median $110
-  analystConsensus: { rating: 'Buy', targetLow: 90, targetMedian: 110, targetHigh: 162, numAnalysts: 17 },  // stockanalysis.com (Oct 23 2026, before the deal closed)
+  fairPriceRange: '$112.62 avg',  // 16 analysts, MarketBeat, Dec 17 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 112.62, numAnalysts: 16, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 3 Buy / 11 Hold / 1 Sell, after the latest report. Before it: $90-162, median $110
   shares0: 613.68,  // after the Kenvue share issue; pre-deal ~333M
   rev25: 31600,  // FY2025 COMBINED sales with Kenvue, company illustrative figure (KMB alone $16.45B); revGrowth[0] = FY26
   fcfMargin25: 0.122,  // est.: TTM FCF KMB $1.94B + Kenvue $1.91B

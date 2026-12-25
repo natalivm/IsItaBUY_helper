@@ -9,8 +9,8 @@ export const PLUG = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 1.11,
-  fairPriceRange: '$2.76 avg',  // MarketBeat consensus, Dec 13 2026
-  analystConsensus: { rating: 'Hold', targetLow: 0.75, targetMedian: 4, targetHigh: 7, numAnalysts: 19, asOf: 'Oct 21, 2026' },  // before the latest report. After it: average $2.76 (MarketBeat, Dec 13), rating not found
+  fairPriceRange: '$2.64 avg',  // 18 analysts, MarketBeat, Dec 17 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 2.64, numAnalysts: 18, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 4 Buy / 11 Hold / 2 Sell, after the latest report. Before it: $0.75-7, median $4
   shares0: 1770,  // Q3 diluted average 1,537M (1,398M outstanding) + ~15% allowance (est.) for future share sales
   rev25: 709.92,  // FY2025; revGrowth[0] = FY26 (guide +15-16%)
   fcfMargin25: -0.69,  // TTM: -$531.8M FCF / $767.6M revenue

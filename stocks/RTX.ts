@@ -6,7 +6,7 @@ export const RTX = defineStock({
   sector: 'Aerospace & Defense',
   themeColor: '#003087',
   currentPrice: 211.38,
-  fairPriceRange: '$200 - $250',  // stockanalysis.com analyst target range (Oct 22 2026)
+  fairPriceRange: '$230.82 avg',  // 26 analysts, MarketBeat, Dec 18 2026
   shares0: 1350,
   rev25: 88600,        // FY2025A (was 90,400); revGrowth[0] = FY26 (guide $97.0-97.5B, raised again at Q3, ~+10%), FY27E $103.4B (pre-Q3 consensus)
   fcfMargin25: 0.08,
@@ -53,7 +53,7 @@ export const RTX = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 200, targetMedian: 235, targetHigh: 250, numAnalysts: 24 },  // stockanalysis.com (Oct 22 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 230.82, numAnalysts: 26, asOf: 'Dec 18, 2026' },  // MarketBeat, 16 Buy / 9 Hold / 1 Sell, after the latest report. Before it: $200-250, median $235
 
   revGrowth: [
     [0.095, 0.03, 0.02, 0.02, 0.02],  // Bear: FY26 locked by guide; defense budget headwinds, GTF drag, commercial softness

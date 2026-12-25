@@ -9,7 +9,8 @@ export const U = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 53.49,
-  fairPriceRange: '$59.05 avg',  // MarketBeat consensus, Dec 11 2026
+  fairPriceRange: '$59.29 avg',  // 22 analysts, MarketBeat, Dec 16 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 59.29, numAnalysts: 22, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 18 Buy / 3 Hold, after the latest report.
   shares0: 465,           // 443.8M outstanding Sep 30 2026 + ~5% allowance for SBC (est.); converts are counted in debt instead
   rev25: 1850,            // est.: 9M 2025 $1,346.6M actual + ~$504M for Q4 2025 (total not found). revGrowth[0] = FY26 (~$2.37B on Q4 guide)
   fcfMargin25: 0.21,      // 9M 2025 actual

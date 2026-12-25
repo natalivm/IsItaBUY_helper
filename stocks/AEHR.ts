@@ -9,7 +9,7 @@ export const AEHR = defineStock({
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 50.7,
-  fairPriceRange: '$110 - $175',  // stockanalysis.com, targets last set Sep 10 2026: median $120, average $128
+  fairPriceRange: '$118.75 avg',  // 6 analysts, MarketBeat, Dec 24 2026
   shares0: 33.5,  // Q1 FY27 diluted; 32.8M outstanding
   rev25: 50,  // FY2026 (May 2026); revGrowth[0] = FY2027 (now ends Jun 25 2027)
   fcfMargin25: -0.11,  // FCF -$5.4M
@@ -31,7 +31,7 @@ export const AEHR = defineStock({
   // dozen Sonoma systems a month; a lead AI customer reordered $22M in August.
   // Next report is estimated for Jan 7 2027 (unconfirmed).
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 110, targetMedian: 120, targetHigh: 175, numAnalysts: 6 },  // stockanalysis.com, targets as of Sep 10 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 118.75, numAnalysts: 6, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Strong Buy / 5 Buy, after the latest report. Before it: $110-175, median $120
   epsCagr: [5, 23, 36],  // Base: ~+70% in FY28, then a fade that includes a flat year
   exitPE: [16, 25, 32],  // equipment-cycle multiple, far below today
   prob: [35, 45, 20],

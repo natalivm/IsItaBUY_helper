@@ -10,7 +10,7 @@ export const WDC = defineStock({
   dataReviewedOn: '2026-10-24',
   nextEarningsOn: '2027-02-03',   // tentative per Investing.com; confirm against IR when announced
   currentPrice: 359.77,   // 52wk ~$63-$800; ~-27% since late July ($545) and ~-50% off the high, despite a beat-and-raise
-  fairPriceRange: '$591.04 avg',  // MarketBeat consensus, Dec 3 2026
+  fairPriceRange: '$625.43 avg',  // 25 analysts, MarketBeat, Dec 23 2026
   shares0: 388,           // ~388M diluted (Q4 FY26 / Q1 FY27 guide); HDD-only post-Sandisk spin; mkt cap ~$154B
   rev25: 12919,           // FY2026A (FYE Jul 3 2026) $12,919M (+36%) — base year; revGrowth[0] = FY27. FY27E consensus $19.22B (pre-Q1; Q1A $4.38B + Q2 guide ~$7.2B implies upside), FY28E $26.36B
   fcfMargin25: 0.25,      // Q3 FY26 FCF margin 29%, approaching 30%+ (FCF $978M on $1.1B OCF, $145M CapEx)
@@ -20,7 +20,7 @@ export const WDC = defineStock({
   beta: 1.9,
   costDebt: 0.05,
   modelType: 'EPS_PE',
-  baseEps: 20.85,         // FY2027E non-GAAP EPS consensus post-Q1 (Investing.com, Oct 23 2026; +5.8% over 30d, +14.8% over 90d). LIKELY CONSERVATIVE: Q1A $4.64 + Q2 guide mid $5.80 = $10.44 in H1 alone, so $20.85 implies a FLAT H2 while revenue accelerates (+55% -> +66-72% y/y). Holding the Q2 run-rate through H2 gives ~$22. FY28E $32.05 (pre-Q1). Prior: $20.18 (pre-Q1 consensus).
+  baseEps: 20.85,         // FY2027E non-GAAP EPS consensus post-Q1 (Investing.com, Oct 23 2026; +5.8% over 30d, +14.8% over 90d). LIKELY CONSERVATIVE: Q1A $4.64 + Q2 guide mid $5.80 = $10.44 in H1 alone, so $20.85 implies a FLAT H2 while revenue accelerates (+55% -> +66-72% y/y). Holding the Q2 run-rate through H2 gives ~$22. FY28E $32.05 (pre-Q1). MarketBeat shows $23.61 (Dec 23), basis not stated, so not adopted. Prior: $20.18 (pre-Q1 consensus).
   rsRating: 59,           // IBD RS per user, 10/24/2026 (was 74 on 10/10, 99 in July) — still sliding despite the Q1 FY27 beat-and-raise
   rsTrend: 'falling',     // 99 -> 74 -> 59; the price is not following the earnings
   aiImpact: 'TAILWIND',
@@ -63,7 +63,7 @@ export const WDC = defineStock({
 
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 420, targetMedian: 650, targetHigh: 1050, numAnalysts: 26, asOf: 'Oct 9, 2026' },  // before the latest report. After it: average $591.04 (MarketBeat, Dec 3), rating not found
+  analystConsensus: { rating: 'Buy', targetAvg: 625.43, numAnalysts: 25, asOf: 'Dec 23, 2026' },  // MarketBeat, 1 Strong Buy / 19 Buy / 5 Hold, after the latest report. Before it: $420-1050, median $650
 
   epsCagr: [4, 12, 20],
   exitPE: [8, 11, 15],
@@ -98,7 +98,7 @@ export const WDC = defineStock({
     'Bear mechanics: HDD has always been cyclical — supply expands into strong demand, then pricing collapses. Even after a ~50% drawdown from the high, WDC at ~20x FY27E prices in a long up-cycle on surging peak earnings. ' +
       'Any AI-capex pause or flash encroachment reverses pricing fast, and the multiple de-rates to single digits. High beta deepens the drawdown. At {spot}, the risk/reward is asymmetric to the downside.',
     'The AI-storage demand is real and, management argues, structural: inference, agentic and physical-AI data compound at >25% exabyte CAGR, and ~80% of hyperscaler data lives on HDD. WDC is a focused, net-cash, investment-grade pure-play in a disciplined duopoly that adds no unit capacity, holds 50%+ gross margins and returns nearly all of a ~30% FCF margin. ' +
-      'The pullback has come (~$545 → {spot}) and the stock now sits far below the average Street target (~$591), while consensus doubles EPS in FY27. But those are peak-cycle earnings in a historically boom-bust industry, and on a mid-cycle multiple the 5-year math only gets back to roughly today\'s price. Verdict: HOLD — closer to BUY than in June; a further pullback or evidence the cycle extends past FY28 tips it.',
+      'The pullback has come (~$545 → {spot}) and the stock now sits far below the average Street target (~$625), while consensus doubles EPS in FY27. But those are peak-cycle earnings in a historically boom-bust industry, and on a mid-cycle multiple the 5-year math only gets back to roughly today\'s price. Verdict: HOLD — closer to BUY than in June; a further pullback or evidence the cycle extends past FY28 tips it.',
     'The bull case: AI makes mass-capacity HDD a perpetual capex line, tight supply and density leadership sustain pricing for years, and the market keeps paying a premium for the clearest storage pure-play. ' +
       '{target} is achievable only if the super-cycle proves durable. Probability 20% — requires both demand and supply discipline to hold for years against HDD\'s cyclical history.',
   ],

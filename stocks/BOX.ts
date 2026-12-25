@@ -9,7 +9,7 @@ export const BOX = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 46.01,
-  fairPriceRange: '$26 - $50',  // stockanalysis.com, Oct 14 2026: BEFORE the Dec 1 report, so likely stale
+  fairPriceRange: '$53.14 avg',  // 8 analysts, MarketBeat, Dec 14 2026
   shares0: 137.2,         // stockanalysis (Nov 8 2026 copy); company guides ~146M diluted for Q4
   rev25: 1177,            // FY2026 (Jan 2026) $1.18B; revGrowth[0] = FY27 (guide ~$1.3B, +10%)
   fcfMargin25: 0.30,      // FY26 FCF $350M; Box's own definition also deducts capitalized software and runs lower
@@ -30,7 +30,7 @@ export const BOX = defineStock({
   // (vs $0.31), $0.16 GAAP. 9M FCF $263.5M (vs $215.4M), buybacks $213.9M.
   // GUIDE: Q4 revenue ~$338M (+11%), EPS ~$0.38; FY27 revenue ~$1.3B, op
   // margin ~28.5%, EPS ~$1.58 non-GAAP / ~$0.42 GAAP.
-  analystConsensus: { rating: 'Buy', targetLow: 26, targetMedian: 40, targetHigh: 50, numAnalysts: 9 },  // stockanalysis.com (Oct 14 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 53.14, numAnalysts: 8, asOf: 'Dec 14, 2026' },  // MarketBeat, 5 Buy / 2 Hold / 1 Sell, after the latest report. Before it: $26-50, median $40
 
   epsCagr: [5, 10, 14],   // Base: FY28 at consensus growth (+10%), then held by margin gains and buybacks
   exitPE: [14, 20, 25],   // ~29x now; 20x suits a high-single-digit grower whose non-GAAP EPS excludes heavy SBC

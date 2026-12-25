@@ -9,8 +9,8 @@ export const S = defineStock({
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   currentPrice: 34.57,
-  fairPriceRange: '$28.81 avg',  // MarketBeat consensus, Dec 14 2026; Canaccord has since set $37
-  analystConsensus: { rating: 'Buy', targetLow: 17.5, targetMedian: 25.5, targetHigh: 31, numAnalysts: 34, asOf: 'Oct 23, 2026' },  // before the latest report. After it: average $28.81 (MarketBeat, Dec 14), rating not found
+  fairPriceRange: '$29.81 avg',  // 29 analysts, MarketBeat, Dec 21 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 29.81, numAnalysts: 29, asOf: 'Dec 21, 2026' },  // MarketBeat, 16 Buy / 13 Hold, after the latest report. Before it: $17.5-31, median $25.5
   shares0: 395,  // 376.5M non-GAAP diluted (Q3 FY27) + ~5% dilution allowance; basic 345.8M
   rev25: 1000,  // FY26 (Jan 2026, $1.00B rounded); revGrowth[0] = FY27, guided $1.209B
   fcfMargin25: 0.06,  // est.; TTM FCF $69M

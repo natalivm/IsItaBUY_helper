@@ -9,7 +9,7 @@ export const ARRY = defineStock({
   sector: 'Solar / Industrial Equipment',
   themeColor: '#f59e0b',
   currentPrice: 3.86,
-  fairPriceRange: '$4 - $13',  // stockanalysis.com analyst target range (Sep 30 2026)
+  fairPriceRange: '$7.95 avg',  // 20 analysts, MarketBeat, Nov 30 2026
   shares0: 155,        // Q3 2026 diluted 155.1M (adjusted EPS basis)
   rev25: 1280,         // FY2025; FY26 guide $1.34-1.40B (cut at Q3 from $1.4-1.5B); pre-Q3 FY27E consensus $1.62B
   fcfMargin25: 0.063,
@@ -45,7 +45,7 @@ export const ARRY = defineStock({
   // called the ~$30M of cash left after the merger thin for its size; the CFO said the lenders
   // would be asked for more liquidity after close.
   // MODEL: FY26 revGrowth [10,13,16] -> [5,7,9]% (new guide low / mid / high); cash,
-  // debt, shares to Sep 30. Analyst targets were NOT refreshed.
+  // debt, shares to Sep 30. Analyst targets are post-print (MarketBeat, Nov 30).
   // Sources: Array 8-K + merger release (Nov 4); Benzinga transcript; 247wallst (consensus).
   // ─────────────────────────────────────────────────────────────────────────
 
@@ -66,7 +66,7 @@ export const ARRY = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  analystConsensus: { rating: 'Buy', targetLow: 4, targetMedian: 7.5, targetHigh: 13, numAnalysts: 24 },  // stockanalysis.com (Sep 30 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 7.95, targetLow: 4, targetHigh: 19, numAnalysts: 20, asOf: 'Nov 30, 2026' },  // MarketBeat, 10 Buy / 10 Hold; range $4-19, after the latest report. Before it: $4-13, median $7.5
   revGrowth: [
     [0.05, -0.05, -0.05, 0.00, -0.02],  // Bear: FY26 at low end of cut guide ($1.34B); policy/credit changes cut 2027-28 demand
     [0.07, 0.12, 0.06, 0.04, 0.03],     // Base: FY26 ≈ $1.37B guide mid, FY27 picks up delayed projects + AWM, then normalizes

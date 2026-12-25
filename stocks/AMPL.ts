@@ -9,7 +9,8 @@ export const AMPL = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 19.17,
-  fairPriceRange: 'n/a',  // analyst targets not found
+  fairPriceRange: '$17.64 avg',  // 11 analysts, MarketBeat, Dec 9 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 17.64, numAnalysts: 11, asOf: 'Dec 9, 2026' },  // MarketBeat, 1 Strong Buy / 8 Buy / 2 Hold, after the latest report.
   shares0: 142.5,         // company guide for Q4 2026 diluted shares; Q3 basic average 126.0M
   rev25: 343,             // est.: 9M 2025 $251.8M actual + ~$91M for Q4 2025 (not found). revGrowth[0] = FY26 (guide $415.8-418.2M)
   fcfMargin25: 0.05,      // est. from the 9M 2025 margin (4.9%)

@@ -9,7 +9,7 @@ export const RPRX = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 67.37,
-  fairPriceRange: '$65.00 avg',  // MarketBeat consensus, Dec 5 2026; another source had $72 on Nov 8
+  fairPriceRange: '$70.29 avg',  // 8 analysts, MarketBeat, Dec 16 2026
   shares0: 573.6,  // stockanalysis, Nov 2026, Class A plus B; the release cites 557M diluted Class A
   rev25: 3250,  // est. FY2025 Portfolio Receipts, backed out of the 2026 guide at ~8% growth. GAAP revenue was $2.38B; revGrowth[0] = FY26
   fcfMargin25: 0.77,  // FY2025 operating cash flow $2.49B, before royalty purchases
@@ -32,7 +32,7 @@ export const RPRX = defineStock({
   // $183M. Royalty purchases ran at ~$2.4B TTM to June, which is most of the cash
   // flow: growth has to be bought. FCF margins below are before those purchases.
 
-  analystConsensus: { rating: 'Buy', targetLow: 61, targetMedian: 66, targetHigh: 70, numAnalysts: 8, asOf: 'Oct 12, 2026' },  // before the latest report. After it: average $65.00 (MarketBeat, Dec 5), rating not found
+  analystConsensus: { rating: 'Buy', targetAvg: 70.29, numAnalysts: 8, asOf: 'Dec 16, 2026' },  // MarketBeat, 7 Buy / 1 Hold, after the latest report. Before it: $61-70, median $66
   epsCagr: [3, 8, 12],  // Base: ~+9% in FY27 per consensus, then slightly slower
   exitPE: [8.5, 11.5, 13.5],  // ~11.6x forward today; a finance-like royalty book stays near there
   prob: [25, 50, 25],

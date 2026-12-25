@@ -9,7 +9,8 @@ export const ALRM = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 64.47,
-  fairPriceRange: 'n/a',  // analyst targets not found
+  fairPriceRange: '$61.67 avg',  // 4 analysts, MarketBeat, Dec 16 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 61.67, numAnalysts: 4, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 2 Hold / 1 Sell, after the latest report.
   shares0: 48.98,         // Sep 30 2026; guided diluted count is ~56.3M because it includes the 2029 convertible
   rev25: 1010,            // est.: TTM Jun 2026 $1.06B (rounded) less H1 2026 plus H1 2025. revGrowth[0] = FY26 (guide $1,101-1,111M)
   fcfMargin25: 0.13,      // est.; 9M 2025 was 13.6%

@@ -9,7 +9,7 @@ export const ASML = defineStock({
   currentPrice: 1344.54,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-19',
-  fairPriceRange: '$868 - $2,902',  // stockanalysis.com analyst target range (Oct 9 2026)
+  fairPriceRange: '$2,161.86 avg',  // 22 analysts, MarketBeat, Dec 24 2026
   shares0: 384.1,
   rev25: 37900,        // FY2025A €32.7B × ~1.16 USD/EUR; revGrowth[0] = FY26 (guide €43-45B raised at Q2; consensus €42.9B), FY27E €54.7B
   fcfMargin25: 0.30,
@@ -44,7 +44,7 @@ export const ASML = defineStock({
 
   prob: [30, 40, 30],
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 868, targetMedian: 2158, targetHigh: 2902, numAnalysts: 42 },  // stockanalysis.com (Oct 9 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 2161.86, numAnalysts: 22, asOf: 'Dec 24, 2026' },  // MarketBeat, 2 Strong Buy / 17 Buy / 1 Hold / 2 Sell, after the latest report. Before it: $868-2902, median $2158
   revGrowth: [
     [0.28, 0.02, -0.05, 0.04, 0.04],  // Bear: FY26 at low end of guide, then a memory/logic capex digestion
     [0.36, 0.22, 0.12, 0.09, 0.08],   // Base: FY26 ≈ €44.5B (Q3 guide midpoint), FY27 ~€53B (haircut vs €54.7B consensus), then normal cycle

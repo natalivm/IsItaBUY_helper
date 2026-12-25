@@ -9,8 +9,8 @@ export const ACHR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 2.99,
-  fairPriceRange: '$7 - $18',  // S&P Global via stockanalysis.com, average $10.89, page dated Oct 2026, before the Boeing deal closed
-  analystConsensus: { rating: 'Buy', targetLow: 7, targetMedian: 11, targetHigh: 18, numAnalysts: 9 },  // same source, Oct 2026, before the Boeing deal closed
+  fairPriceRange: '$8.62 avg',  // 5 analysts, MarketBeat, Dec 18 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 8.62, numAnalysts: 5, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy, after the latest report. Before it: $7-18, median $11
   shares0: 1190,  // ~949M after the Dec 2 Boeing close (793.4M Q3 average + 155.3M issued) plus 25% est. dilution allowance
   rev25: 200,  // PRO FORMA: Archer reported $0.3M in FY25; >$200M a year came with the Boeing units. revGrowth[0] = FY26 pro forma
   fcfMargin25: -2.6,  // est. pro forma

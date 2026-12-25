@@ -9,8 +9,8 @@ export const RDWR = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 48.29,
-  fairPriceRange: '$27 - $34',  // STALE: 3 analysts, Jul 29 2026, before a ~65% rally; newer targets not found
-  analystConsensus: { rating: 'Buy', targetLow: 27, targetMedian: 30.5, targetHigh: 34, numAnalysts: 3 },  // same source and date
+  fairPriceRange: '$40.00 avg',  // 2 analysts, MarketBeat, Dec 16 2026
+  analystConsensus: { rating: 'Hold', targetAvg: 40, numAnalysts: 2, asOf: 'Dec 16, 2026' },  // MarketBeat, 2 Hold, after the latest report. Before it: $27-34, median $30.5
   shares0: 43.5,  // Q3 diluted average 43.5M (42.1M basic); Israeli company, ordinary shares listed directly, reports in USD
   rev25: 301.85,  // FY2025 revenue $301.9M; revGrowth[0] = FY26 (consensus $332.3M, +10.1%); FY27E $358.6M (+7.9%)
   fcfMargin25: 0.15,  // est.; nine-month 2026 FCF $40.7M on $246.5M (16.5%)

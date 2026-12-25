@@ -9,7 +9,8 @@ export const ATEN = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 46.05,
-  fairPriceRange: '$34.17 avg',  // 6 analysts, stockanalysis.com, Nov 14 2026, before a ~60% run; newer range not found
+  fairPriceRange: '$38.43 avg',  // 7 analysts, MarketBeat, Dec 23 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 38.43, numAnalysts: 7, asOf: 'Dec 23, 2026' },  // MarketBeat, 4 Buy / 3 Hold, after the latest report.
   shares0: 72.05,  // stockanalysis.com, Nov 2026; diluted 75.7M with the convertible
   rev25: 290.5,  // FY2025, derived from TTM and nine-month figures; revGrowth[0] = FY26 (guide ~+16%)
   fcfMargin25: 0.225,  // TTM FCF $73.5M on $327M

@@ -9,8 +9,8 @@ export const TENB = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 56.62,
-  fairPriceRange: '$46.25 avg',  // MarketBeat consensus, Dec 1 2026; Canaccord has since set $58
-  analystConsensus: { rating: 'Hold', targetLow: 23, targetMedian: 35.5, targetHigh: 50, numAnalysts: 23, asOf: 'Oct 20, 2026' },  // before the latest report. After it: average $46.25 (MarketBeat, Dec 1), rating not found
+  fairPriceRange: '$49.40 avg',  // 20 analysts, MarketBeat, Dec 21 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 49.4, numAnalysts: 20, asOf: 'Dec 21, 2026' },  // MarketBeat, 10 Buy / 10 Hold, after the latest report. Before it: $23-50, median $35.5
   shares0: 114,  // Q4 guide, diluted; basic 109.0M in Q3 after $454M of buybacks
   rev25: 999.4,  // FY2025; revGrowth[0] = FY26, guided $1,084-1,087M
   fcfMargin25: 0.24,  // est.; FY26 guide $272-278M is 25%

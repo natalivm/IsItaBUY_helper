@@ -9,7 +9,7 @@ export const CLS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
   currentPrice: 228.99,   // Oct 27 per user — the post-Q3 move. The 10/26 price run caught $246.65, which was the close BEFORE the amc print.
-  fairPriceRange: '$375 - $550',  // stockanalysis.com analyst target range (Sep 30 2026)
+  fairPriceRange: '$448.48 avg',  // 20 analysts, MarketBeat, Dec 22 2026
   shares0: 117.9,
   rev25: 12400,        // FY2025; FY26 guide RAISED to $21.0B at Q3 (from $20.5B); FY27 guided ~$40.0B (+90%)
   fcfMargin25: 0.037,
@@ -81,7 +81,7 @@ export const CLS = defineStock({
   exitPE: [14, 22, 26],
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Strong Buy', targetLow: 375, targetMedian: 480, targetHigh: 550, numAnalysts: 22 },  // stockanalysis.com (Sep 30 2026)
+  analystConsensus: { rating: 'Buy', targetAvg: 448.48, numAnalysts: 20, asOf: 'Dec 22, 2026' },  // MarketBeat, 1 Strong Buy / 19 Buy, after the latest report. Before it: $375-550, median $480
   revGrowth: [
     [0.62, 0.20, 0.00, -0.05, 0.00],  // Bear: FY26 ~locked; FY27 ramp falls well short, AI capex digestion after
     [0.65, 0.60, 0.12, 0.06, 0.05],   // Base: FY26 at guide ($20.5B), FY27 near mgmt's 65%+ outlook, then fade

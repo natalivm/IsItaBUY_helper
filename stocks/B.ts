@@ -9,8 +9,8 @@ export const B = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 35.7,
-  fairPriceRange: '$29 - $63',  // S&P Global via stockanalysis.com, average $51.58, page dated Oct 2026
-  analystConsensus: { rating: 'Buy', targetLow: 29, targetMedian: 52.5, targetHigh: 63, numAnalysts: 24 },  // same source, Oct 2026
+  fairPriceRange: '$52.88 avg',  // 15 analysts, MarketBeat, Dec 17 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 52.88, numAnalysts: 15, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 9 Buy / 5 Hold, after the latest report. Before it: $29-63, median $52.5
   shares0: 1632,  // $56.96B market cap, stockanalysis.com, Nov 2026 (rounded there to 1.63B)
   rev25: 16960,  // FY2025; revGrowth[0] = FY26 (consensus $21.5B), then FY27E $24.2B. Reports in USD
   fcfMargin25: 0.228,  // FY25 FCF $3.87B, before minority shares

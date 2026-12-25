@@ -9,7 +9,8 @@ export const FIGS = defineStock({
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   currentPrice: 23.05,
-  fairPriceRange: '$23.44 avg',  // 10 analysts, stockanalysis.com, Dec 5 2026; low and high not found
+  fairPriceRange: '$21.88 avg',  // 12 analysts, MarketBeat, Dec 5 2026
+  analystConsensus: { rating: 'Buy', targetAvg: 21.88, numAnalysts: 12, asOf: 'Dec 5, 2026' },  // MarketBeat, 8 Buy / 4 Hold, after the latest report.
   shares0: 165.77,  // stockanalysis.com, Dec 2026; diluted count not found
   rev25: 631,  // FY2025, derived: ~$779M FY26 guide / 1.235; revGrowth[0] = FY26
   fcfMargin25: 0.197,  // TTM FCF $147.9M on $749M, helped by an inventory release; nine-month 2026 FCF was $51M

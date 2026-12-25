@@ -9,7 +9,7 @@ export const SOFI = defineStock({
   currentPrice: 13.36,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
-  fairPriceRange: '$12 - $30',  // stockanalysis.com analyst target range (Sep 8 2026)
+  fairPriceRange: '$20.97 avg',  // 22 analysts, MarketBeat, Dec 18 2026
   shares0: 1290,
   rev25: 3586,         // FY2025A adj. net revenue; FY26 guide RAISED to $5.04B at Q3; FY27 outlook $6.4B (+27%)
   fcfMargin25: 0.347,
@@ -64,7 +64,7 @@ export const SOFI = defineStock({
   exitPE: [11, 18, 25],   // Bank-like trough / growth-fintech / platform premium
   prob: [25, 50, 25],
 
-  analystConsensus: { rating: 'Hold', targetLow: 12, targetMedian: 19, targetHigh: 30, numAnalysts: 24 },  // stockanalysis.com (Sep 8 2026)
+  analystConsensus: { rating: 'Hold', targetAvg: 20.97, numAnalysts: 22, asOf: 'Dec 18, 2026' },  // MarketBeat, 2 Strong Buy / 8 Buy / 10 Hold / 2 Sell, after the latest report. Before it: $12-30, median $19
   revGrowth: [
     [0.32, 0.12, 0.08, 0.05, 0.03],   // Bear: FY26 locked by guide, then credit cycle bites
     [0.35, 0.24, 0.18, 0.12, 0.10],   // Base: FY26 ≈ $4.85B, FY27 ≈ $6.0B, then fade
