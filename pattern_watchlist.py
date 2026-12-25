@@ -31,7 +31,7 @@ recording `prevStage`, `updateDate` + `updateNote` (`stageDate` is left as it
 was). An either-direction setup that breaks is flagged the same way: it carries
 no signal, confirm or target, so a directional setup has to be drawn by hand.
 Only a close on the setup's own timeframe counts: daily setups are checked every
-run, weekly ones on Fridays, monthly ones on the month's last weekday. In between
+run, weekly ones on the week's last session, monthly ones on the month's last weekday. In between
 they are only listed for review.
 
 Only regular-session (9:30-16:00 ET) prices are used, never pre/post-market: Yahoo's
@@ -1096,17 +1096,53 @@ def _signal_candle_level(bars, iso, timeframe, direction):
                             else min(b[2] for b in window)))
 
 
+def _market_holidays(year):
+    """Weekdays of `year` the NYSE is shut all day (the regular calendar, not one-off closures)."""
+    def nth(month, weekday, n):              # n-th given weekday of a month; n=-1 = the last
+        if n > 0:
+            d = _date(year, month, 1)
+            return d + timedelta(days=(weekday - d.weekday()) % 7, weeks=n - 1)
+        d = _date(year, month + 1, 1) - timedelta(days=1)
+        return d - timedelta(days=(d.weekday() - weekday) % 7)
+
+    def observed(month, day):                # Saturday -> Friday before, Sunday -> Monday after
+        d = _date(year, month, day)
+        return d + timedelta(days={5: -1, 6: 1}.get(d.weekday(), 0))
+
+    # Easter Sunday (anonymous Gregorian algorithm); Good Friday is two days before it.
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    days = {nth(1, 0, 3), nth(2, 0, 3), _date(year, month, day + 1) - timedelta(days=2),
+            nth(5, 0, -1), observed(6, 19), observed(7, 4), nth(9, 0, 1), nth(11, 3, 4),
+            observed(12, 25)}
+    if _date(year, 1, 1).weekday() != 5:     # New Year's Day on a Saturday is not made up
+        days.add(observed(1, 1))
+    return days
+
+
+def _is_trading_day(d):
+    return d.weekday() < 5 and d not in _market_holidays(d.year)
+
+
 def _period_closed(timeframe, iso):
-    """True if a bar dated `iso` is a closing bar for this timeframe (holidays not modelled)."""
+    """True if a bar dated `iso` is a closing bar for this timeframe.
+
+    The week closes with its last SESSION, which is Thursday when Friday is a holiday. This
+    used to ask for a Friday, so in a week like Christmas 2026 no weekly setup was judged at
+    all: the last price carried Thursday's date and Monday's belonged to the next week.
+    """
+    if timeframe not in ('weekly', 'monthly'):
+        return True
     d = _date.fromisoformat(iso)
+    nxt = d + timedelta(days=1)
+    while not _is_trading_day(nxt):
+        nxt += timedelta(days=1)
     if timeframe == 'weekly':
-        return d.weekday() == 4
-    if timeframe == 'monthly':
-        nxt = d + timedelta(days=1)
-        while nxt.weekday() >= 5:
-            nxt += timedelta(days=1)
-        return nxt.month != d.month
-    return True
+        return nxt.isocalendar()[:2] != d.isocalendar()[:2]
+    return nxt.month != d.month
 
 
 def _now_et():
@@ -1610,10 +1646,11 @@ def _completed_count(t, timeframe, now_et):
     last = _date.fromisoformat(t[-1])
     today = now_et.date()
     if timeframe == 'weekly':
-        # The week closes with Friday's session, so on Saturday and Sunday it is already
-        # over — waiting for 16:00 on a day with no session left the just-closed week
-        # looking live all weekend.
-        closed = today.weekday() >= 5 or (today.weekday() == 4 and _session_over(today.isoformat(), now_et))
+        # The week closes with its last session (Friday's, or Thursday's before a Friday
+        # holiday), so on the days after it is already over — waiting for 16:00 on a day
+        # with no session left the just-closed week looking live all weekend.
+        closed = _period_closed('weekly', today.isoformat()) and (
+            not _is_trading_day(today) or _session_over(today.isoformat(), now_et))
         live = last.isocalendar()[:2] == today.isocalendar()[:2] and not closed
     elif timeframe == 'monthly':
         live = (last.year, last.month) == (today.year, today.month) and not _period_closed('monthly', today.isoformat())
