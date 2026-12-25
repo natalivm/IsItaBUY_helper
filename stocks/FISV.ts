@@ -18,17 +18,19 @@ export const FISV = defineStock({
   debt: 27270,
   beta: 0.78,
   costDebt: 0.045,        // est.
-  modelType: 'EPS_PE',    // GAAP earnings distorted by a large loss; debt is about as big as the market cap
+  modelType: 'EPS_PE',    // GAAP earnings distorted by a goodwill impairment; debt is about as big as the market cap
   baseEps: 7.28,          // FY26E adjusted consensus (28 analysts, range $7.19-7.37); FY25A $8.64. FY27 consensus not found (paywalled)
   rsRating: 78,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 3, 2026)
-  // GAAP revenue -1%, organic revenue flat. TTM net income moved from +$2.80B at
-  // Jun 30 to -$3.93B, so Q3 carried a very large loss. Its cause was not verified:
-  // the release was not read (fetch budget ran out). Quarterly adjusted EPS and
-  // the company's 2026 outlook are not found.
+  // GAAP revenue $5.20B (-1%), adjusted revenue $4.85B (-1%), organic flat: Merchant
+  // -2%, Financial +2%. Adjusted EPS $1.75 vs $2.04, adjusted operating margin 31.2%
+  // vs 37.0%. GAAP EPS -$11.17 on a non-cash $6.45B goodwill impairment, booked after
+  // the fall in the share price. 9M FCF $2.04B vs $2.88B. 2026 outlook reaffirmed:
+  // organic -1% to 0%, adjusted EPS $7.20-7.40. $500M buyback planned for Q4. Sold
+  // student-loan servicing and moved MoneyPass into a joint venture (minority stake).
 
   analystConsensus: { rating: 'Hold', targetLow: 43, targetMedian: 63, targetHigh: 106, numAnalysts: 37 },  // stockanalysis.com, Nov 20 2026
 
@@ -67,7 +69,7 @@ export const FISV = defineStock({
     fy: 'TTM 2026',
     overstatementPct: 100,
     overstatementSource: 'estimated',
-    note: 'The 100% is the placeholder for a GAAP loss. On FY25 net income of $3.48B, SBC of $357M was only ~10%, so dilution is not the issue here; the loss is.',
+    note: 'The 100% is the placeholder for a GAAP loss. On FY25 net income of $3.48B, SBC of $357M was only ~10%, so dilution is not the issue; the loss is a non-cash $6.45B goodwill impairment.',
   },
 
   debtSafety: {

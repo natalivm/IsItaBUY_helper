@@ -11,7 +11,7 @@ export const V = defineStock({
   currentPrice: 447.41,
   fairPriceRange: '$330 - $500',  // stockanalysis.com, read Dec 5 2026: avg $456.24
   nextEarningsOn: '2027-01-28',   // stockanalysis.com, after the close
-  shares0: 1880,          // 1.88B shares on stockanalysis (Dec 2026); x price = ~$829B
+  shares0: 1880,          // 1.88B shares on stockanalysis (Dec 2026); x price = ~$841B
   rev25: 45900,           // FY2026A (Sep 2026) $45.90B is the base year; revGrowth[0] = FY27 (consensus $51.08B, +11.3%)
   fcfMargin25: 0.48,      // FY26: FCF $22.06B / $45.90B
   taxRate: 0.18,          // est.
@@ -34,7 +34,7 @@ export const V = defineStock({
   analystConsensus: { rating: 'Strong Buy', targetLow: 330, targetMedian: 462.5, targetHigh: 500, numAnalysts: 42 },  // stockanalysis.com, read Dec 5 2026
 
   epsCagr: [6, 11, 14],   // Base: ~12-13% in FY28 fading to ~10%: high-single-digit revenue plus ~2%/yr fewer shares
-  exitPE: [19, 25, 28],   // now ~29x FY27E; a ~10% grower with this margin supports mid-20s
+  exitPE: [19, 25, 28],   // now ~30x FY27E; a ~10% grower with this margin supports mid-20s
   prob: [25, 50, 25],
 
   revGrowth: [
