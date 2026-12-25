@@ -458,8 +458,8 @@ export const PATTERN_STOCKS: PatternStock[] = [
     ],
     note: "Auto-detected ascending channel on the daily chart. The break was confirmed with a daily close below $782.00 on Nov 5.",
     keyLevel: {
-      price: 758.97,
-      text: "$758.97 is the line the December break up has to hold, and spot sits just above it. A daily close under it puts the November channel's $518.64 back in play; holding it keeps $1,104.80."
+      price: 758.07,
+      text: "$758.07 is the line the December break up has to hold, and spot sits just above it. A daily close under it puts the November channel's $518.64 back in play; holding it keeps $1,123.84."
     },
     alt: {
       auto: true,
