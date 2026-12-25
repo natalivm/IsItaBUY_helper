@@ -310,6 +310,25 @@ def bars_json(bars):
             "l": [r(b[3]) for b in bars], "c": [r(b[4]) for b in bars], "v": [int(b[5]) for b in bars]}
 
 
+def keep_newer_bars(new, fpath):
+    """`new` plus any candles the stored file has past its last one.
+
+    Yahoo can answer with a null for a session it already served: the Dec 24 evening run lost
+    that day's candle on all 246 daily charts an hour after another run had written it, and the
+    RSI, trend and slots were then worked out a day behind. A stored candle is kept only when
+    the two files agree on the last session they share, so a split does not mix price scales."""
+    try:
+        with open(fpath) as fh:
+            old = json.load(fh)
+        i = old['t'].index(new['t'][-1])
+    except (OSError, ValueError, KeyError):
+        return new
+    tail = len(old['t']) - i - 1
+    if not tail or abs(old['c'][i] / new['c'][-1] - 1) > 0.005:
+        return new
+    return {k: new[k] + (old[k][-tail:] if k in old else [0] * tail) for k in new}
+
+
 def write_chart_bars(headers, path=None, bars_dir=BARS_DIR, opener=None):
     """Write public/bars/TICKER_timeframe.json for every watchlist chart. Returns (written, failed)."""
     os.makedirs(bars_dir, exist_ok=True)
@@ -324,8 +343,10 @@ def write_chart_bars(headers, path=None, bars_dir=BARS_DIR, opener=None):
             if not bars:
                 failed.append(f"{sym} {tf} (no data)")
                 continue
-            with open(os.path.join(bars_dir, f"{sym}_{tf}.json"), 'w') as fh:
-                json.dump(bars_json(bars), fh, separators=(',', ':'))
+            fpath = os.path.join(bars_dir, f"{sym}_{tf}.json")
+            new = keep_newer_bars(bars_json(bars), fpath)
+            with open(fpath, 'w') as fh:
+                json.dump(new, fh, separators=(',', ':'))
             written.append(f"{sym}_{tf}")
     return written, failed
 
