@@ -1,0 +1,53 @@
+(TSLA, the Wicked Stocks Tesla review for Thu 24 Dec 2026 as it stood in the first paste box: its
+ date line, bias, 10 levels with the 6 was lines under them, and 7 calls.
+
+ RETIRED FROM swing-levels.pine ON 26 Dec 2026, at the owner's instruction ("Replace TSLA block"),
+ when the Wicked Stocks daily Tesla report for Mon 28 Dec replaced it. That report is in the first
+ box in its place as the TSLA block dated 2026-12-28, written as short trading notes as before.
+ Every other TSLA level stays: the 4 Dec star panel's three, 557.42 & 498.83, and of the 11 Dec
+ levels 348.23.
+
+ Where each call stood. Yahoo's daily candle for Thu 24 Dec, the calls' first session, the half
+ day before Christmas: open 399.25, high 399.50, low 393.00, close 393.52.
+ - > 397.30 => 422.51 @3-5d: not fired, it opened above & closed 3.78 under. Kept as a call above
+   397.30, for 424.85 now, the same line read a wk on.
+ - < 382.29 => 367.51 @2026-12-29: not fired, the low 393.00. Kept as a close below 382.29 for
+   367.51, in 1-3 d now.
+ - < 367.51 => 348.23-349.25 @3-5d: not fired. Kept word for word.
+ - > 349.25 => 422.51 @3-5w: in force from the Thu 24 Dec close, 393.52, its first session, 29.01
+   to go. Kept as the same swing long, above 351.72 for 424.85, the lines read a wk on.
+ - < 349.25 => 268.09 @1-2m: not fired. Now a wkly close below 351.72 for 297.38 in 2-3 wk and
+   266.70 in 1-2 mo.
+ - > 437.79 => 498.83 @2-3m and => 550s @6m: not fired, the high 399.50. Now a wkly close above
+   440.22 for 498.83 in ~2 mo & the 550s in 3-5 mo.
+ - The 24 Dec block's wkly lines are the 28 Dec report's read a wk on. Drawn sloped from their 17 Dec
+   readings, on Thu 31 Dec, the wk's last session, they read 424.85 (422.51), 440.00 (437.79, his
+   440.22), 351.72 (349.25), 266.69 (268.09, his 266.70) & 231.75 (231.55, his 231.74). 349.33, the
+   daily speed line, is not given a price in the 28 Dec report, only the upper 340s.)
+
+TSLA:
+from 2026-12-24
+bias Day, 397.30 caps it; > 397.30 → 408.35. 3–5 d, sell 397.30 for 367.51. Daily ▲ 397.30 a 3–5 d buy for 422.51 by the end of next wk. Daily ▼ 382.29 → 367.51 Mon–Tue, daily ▼ 367.51 a 3–5 d sell for the upper 340s, a buy there. Swing, buy the upper 340s, sell some 422.51, the rest 437.79, a cap through Jan & Q1. ▼ 349.25 in a few wk → 268.09 in 1–2 mo, a range to 231.55 through 2027. ▲ 437.79 → 498.83 in 2–3 mo, wkly ▲ the 550s ≤6 mo
+437.79 -  Sell the rest. ▲ → 498.83
+was 435.58 on 2026-12-17
+422.51 -  Sell some. Cover longs
+was 420.17 on 2026-12-17
+408.35 -  Gap top. Intraday target
+397.30 -  Sell → 367.51. ▲ → 422.51
+382.29 -  3/8 Fib pivot. ▼ → 367.51
+367.51 -  Cover. ▼ → the upper 340s
+349.33 -  Daily 2/3 speed line, buy
+was 346.84 on 2026-12-17
+349.25 -  Swing buy. ▼ → 268.09
+was 346.78 on 2026-12-17
+268.09 -  Top of range to 231.55
+was 269.49 on 2026-12-17
+231.55 -  Range floor through 2027
+was 231.35 on 2026-12-17
+> 397.30 => 422.51 @3-5d  Daily close above, a 3–5 d swing long. 408.35 on the way
+< 382.29 => 367.51 @2026-12-29  Daily close below, 367.51 Mon or Tue next wk. Broken early, by the close
+< 367.51 => 348.23-349.25 @3-5d  Daily close below, a 3–5 d sell into the upper 340s
+> 349.25 => 422.51 @3-5w  Swing long while the upper 340s hold. Sell 422.51–437.79
+< 349.25 => 268.09 @1-2m  A close below in the next few wk. Exit longs. A range to 231.55 through 2027
+> 437.79 => 498.83 @2-3m  A close above by the end of next wk or in the next few wk turns it bullish
+> 437.79 => 550s @6m  A wkly settlement above. The 6-yr channel top, 6 mo or sooner
