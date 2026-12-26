@@ -49,8 +49,8 @@ export interface WeeklyFeature {
 }
 
 export const WEEKLY_FEATURE: WeeklyFeature = {
-  weekOf: "2026-12-21",
-  weekEnd: "2026-12-25",
+  weekOf: "2026-12-28",
+  weekEnd: "2027-01-01",
   generatedOn: "2026-12-25",
   hot: [
     {
@@ -65,7 +65,7 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 520.83,
       invalidation: 382.99,
-      rsi: 55.4,
+      rsi: 55.2,
       score: 87.3,
       why: [
         "Turning up \u2014 pivot confirmed 9 bars ago",
@@ -84,7 +84,7 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 169.99,
       invalidation: 96.04,
-      rsi: 45.9,
+      rsi: 46,
       score: 84.2,
       why: [
         "Turning up \u2014 pivot confirmed 7 bars ago",
@@ -103,7 +103,7 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 75.49,
       invalidation: 59.21,
-      rsi: 54.8,
+      rsi: 54.7,
       score: 81.7,
       why: [
         "Turning up \u2014 pivot confirmed 6 bars ago",
@@ -122,7 +122,7 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 50.95,
       invalidation: 90.03,
-      rsi: 52.5,
+      rsi: 52.6,
       score: 42,
       why: [
         "35.1% from here to the target",
@@ -141,10 +141,10 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       priceDate: "2026-12-24",
       target: 55.16,
       invalidation: 127.03,
-      rsi: 37.6,
+      rsi: 37.3,
       score: 35,
       why: [
-        "Daily RSI 38 backs the downside",
+        "Daily RSI 37 backs the downside",
         "The stock's own trend is down"
       ]
     },
