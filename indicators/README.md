@@ -33,7 +33,7 @@ python3 rs_rating.py --check   # against the dated IBD ratings in stocks/*.ts
   weekend in October 2026. The usual 40/20/20/20 missed the same ratings by more.
 - **Two numbers.** IBD's ratings run higher than a plain rank through the middle whichever universe is
   used, so `RS` is moved onto its scale by one constant and `Beats` is the plain rank.
-- **Accuracy:** median miss against IBD 6 points, mean 9, within 10 on 60 of 95. Some miss by 20+.
+- **Accuracy:** median miss against IBD 6 points, mean 9, within 10 on 59 of 95. Some miss by 20+.
 - Run in PineTS on real candles, the Pine file matches the exact rank to 1 point on average (11 stocks,
   four years). It has not been through TradingView's own compiler.
 - The universe is today's listings, so ratings from years back lack the stocks delisted since.
