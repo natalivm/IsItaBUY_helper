@@ -130,10 +130,12 @@ def ibd_scale(p, shift=IBD_SHIFT):
 class Market:
     def __init__(self, extra=()):
         self.universe = open(UNIVERSE).read().split()
-        raw = fetch(sorted(set(self.universe) | set(ANCHORS) | set(extra)))
+        # The anchors first: with Yahoo down this stops in seconds, not after retrying every chunk.
+        raw = fetch(list(ANCHORS))
         for a in ANCHORS:
             if a not in raw:
                 sys.exit(f'No candles for {a}: nothing to measure against.')
+        raw.update(fetch(sorted((set(self.universe) | set(extra)) - set(ANCHORS))))
         self.days = sorted(raw['SPY'])
         self.lp = {s: align(c, self.days) for s, c in raw.items()}
         got = sum(s in raw for s in self.universe)

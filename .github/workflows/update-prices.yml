@@ -33,6 +33,14 @@ jobs:
       - name: Fetch and apply latest prices
         run: python update_prices.py --apply
 
+      # rsRating and rsTrend feed each stock's rating and group, and were going stale between
+      # hand runs. It writes only after the whole market has come back, so a failure or the
+      # timeout leaves yesterday's numbers in place and never holds back the prices.
+      - name: Refresh RS ratings
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 rs_rating.py --stocks
+
       # The landing page's weekly lists turn over at Friday's close instead of waiting for
       # Monday: they are built from closing data, and the run above has just written the
       # last close the coming week gets (and the Friday redraw). weekly_feature.py posts the

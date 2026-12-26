@@ -71,9 +71,10 @@ If a stock's rating or group changed, evaluate whether `rsRating`, `rsTrend`, or
 
 ### RS ratings (`rsRating`, `rsTrend`)
 
-`python3 rs_rating.py --stocks` writes both into every `stocks/*.ts` (about 30 s, Yahoo only). It is run by
-hand: nothing schedules it, so the numbers age. They feed `getInstitutionalRating()` and `classifyStock()`,
-so read which ratings and groups moved before committing.
+`python3 rs_rating.py --stocks` writes both into every `stocks/*.ts` (about 30 s, Yahoo only). The daily price
+job runs it after the prices, as its own `continue-on-error` step: if Yahoo fails, yesterday's numbers stay.
+They feed `getInstitutionalRating()` and `classifyStock()`, so a stock can change rating or group on a day
+its RS crosses a cutoff. Do not edit either field by hand, the next run overwrites it.
 
 - `rsRating` is an **estimate** of IBD's RS Rating (typical miss 6 points, some 20+). An IBD rating read off
   the site goes in `data/ibdRatings.json` with its date; `--stocks` uses it for 14 days, and `--check`
