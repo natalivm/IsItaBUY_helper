@@ -31,6 +31,9 @@ python3 rs_rating.py --check   # against the dated IBD ratings in stocks/*.ts
 
 - **Weights 55/25/15/5, newest quarter first.** Fitted to 95 dated IBD ratings, nearly all from one
   weekend in October 2026. The usual 40/20/20/20 missed the same ratings by more.
+- **On the price chart.** The RS line runs over the candles on its own left scale, and the panel puts the
+  change in RS beside the change in price over 1 week, 1 month and 3 months. `overlay` and `scale` are read
+  only when a script is first added, so an older copy has to be removed and added again.
 - **Two numbers.** IBD's ratings run higher than a plain rank through the middle whichever universe is
   used, so `RS` is moved onto its scale by one constant and `Beats` is the plain rank.
 - **Accuracy:** median miss against IBD 6 points, mean 9, within 10 on 59 of 95. Some miss by 20+.

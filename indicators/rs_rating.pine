@@ -11,20 +11,32 @@
 // IWM, which the script reads live. Replayed over four years, that costs about 1 point after a week and
 // 3 after a quarter, so refresh it every month or two (python3 rs_rating.py --apply, paste again).
 //
+// Drawn on the price chart: the RS line runs over the candles on its own LEFT scale, so 1 to 99 never
+// squeezes the price, and the panel sets the change in RS beside the change in price. Price up while
+// RS falls means the market is rising faster than the stock. TradingView reads `overlay` and `scale` only
+// when a script is first added: remove an older copy from the chart and add this one fresh.
+//
 // Two numbers, on purpose:
 //   RS     on IBD's scale. Checked on 95 dated IBD ratings: typical miss 6 points, sometimes 20+. IBD's
 //          exact formula is unpublished; this is an estimate, not its number.
 //   Beats  the plain rank, the % of US stocks this one is ahead of. It runs lower than RS through the
 //          middle because IBD's own numbers do.
-indicator("RS Rating (IBD style)", "RS", overlay = false, precision = 0, max_bars_back = 400)
+indicator("RS Rating (IBD style)", "RS", overlay = true, scale = scale.left, precision = 0, max_bars_back = 400)
 
 // ───────────── Inputs ─────────────
-const string S_IBD   = "IBD scale"
-const string S_PLAIN = "Plain rank"
-scaleIn = input.string(S_IBD, "Line shows", options = [S_IBD, S_PLAIN], tooltip = "IBD scale is comparable with the RS Rating on investors.com and MarketSurge. Plain rank is the % of US stocks this one is ahead of.")
+const string P_TR = "Top right"
+const string P_MR = "Middle right"
+const string P_BR = "Bottom right"
+const string P_TC = "Top center"
+const string P_BC = "Bottom center"
+const string P_TL = "Top left"
+const string P_ML = "Middle left"
+const string P_BL = "Bottom left"
+where   = input.string(P_TR, "Panel sits", options = [P_TR, P_MR, P_BR, P_TC, P_BC, P_TL, P_ML, P_BL], tooltip = "Move it if another indicator's panel is in the same corner.")
+showLn  = input.bool(true, "RS line over the candles")
+full    = input.bool(true, "Show details", tooltip = "Off leaves only the RS number.")
 strong  = input.int(80, "Strong at or above", minval = 50, maxval = 99, tooltip = "80 is IBD's usual floor for a leader.")
 weak    = input.int(40, "Weak below", minval = 1, maxval = 50)
-showTbl = input.bool(true, "Table")
 
 const color C_UP   = #089981
 const color C_DOWN = #f23645
@@ -54,10 +66,11 @@ scoreNow() =>
     float s = 0.55 * leg(0) + 0.25 * leg(1) + 0.15 * leg(2) + 0.05 * leg(3)
     bar_index >= LEG ? s : na
 
-// The score now and 1 week, 1 month and 3 months of sessions back, the 3-month return, and the bar count.
+// The score now and 1 week, 1 month and 3 months of sessions back, the price change over the same three
+// spans, and the bar count.
 daily() =>
     float s = scoreNow()
-    [s, s[5], s[21], s[63], close / close[LEG] - 1, bar_index]
+    [s, s[5], s[21], s[63], close / close[5] - 1, close / close[21] - 1, close / close[63] - 1, bar_index]
 
 days() =>
     int d = year * 372 + month * 31 + dayofmonth
@@ -65,11 +78,11 @@ days() =>
 
 // The standard ticker, so a Heikin Ashi or Renko chart is still rated on real prices.
 string sym = ticker.standard(syminfo.tickerid)
-[s0, s1, s2, s3, ret, bars] = request.security(sym, "D", daily())
+[s0, s1, s2, s3, chg1, chg2, chg3, bars] = request.security(sym, "D", daily())
 [d0, d1, d2, d3]            = request.security(sym, "D", days())
-[a0, a1, a2, a3, retA, ba]  = request.security("AMEX:SPY", "D", daily())
-[b0, b1, b2, b3, retB, bb]  = request.security("AMEX:IWM", "D", daily())
-float retQ                  = request.security("NASDAQ:QQQ", "D", close / close[LEG] - 1)
+[a0, a1, a2, a3, spy1, spy2, spy3, ba] = request.security("AMEX:SPY", "D", daily())
+[b0, b1, b2, b3, iwm1, iwm2, iwm3, bb] = request.security("AMEX:IWM", "D", daily())
+float qqq3 = request.security("NASDAQ:QQQ", "D", close / close[LEG] - 1)
 
 // ───────────── Rank ─────────────
 // Straight-line lookup of x in xs (ascending), read off ys. Flat past either end.
@@ -97,55 +110,71 @@ beats(float s, float spy, float iwm, int day) =>
     array<float> shape = day > yardX.get(yardX.size() - 2) ? shapeNow : shapePast
     na(x) ? na : interp(x, shape, shapeP)
 
-rating(float p, bool ibd) =>
-    float q = ibd ? 1 / (1 + math.exp(-(math.log(p / (1 - p)) + IBD_SHIFT))) : p
+rating(float p) =>
+    float q = 1 / (1 + math.exp(-(math.log(p / (1 - p)) + IBD_SHIFT)))
     na(p) ? na : math.max(1, math.min(99, math.ceil(99 * q)))
 
 float p0 = beats(s0, a0, b0, d0)
 float p1 = beats(s1, a1, b1, d1)
 float p2 = beats(s2, a2, b2, d2)
 float p3 = beats(s3, a3, b3, d3)
-bool  ibd = scaleIn == S_IBD
-float rs  = rating(p0, ibd)
+float rs = rating(p0)
 
-// ───────────── Plots ─────────────
+// ───────────── Chart ─────────────
 tone(float r) =>
     na(r) ? C_MID : r >= strong ? C_UP : r < weak ? C_DOWN : C_MID
 
-plot(rs, "RS", color = tone(rs), linewidth = 2)
-hStrong = hline(strong, "Strong", color = color.new(C_UP, 40), linestyle = hline.style_dashed)
-hWeak   = hline(weak, "Weak", color = color.new(C_DOWN, 40), linestyle = hline.style_dashed)
-hTop    = hline(99, "Top", color = color.new(C_MID, 80))
-hLow    = hline(1, "Bottom", color = color.new(C_MID, 80))
-fill(hStrong, hTop, color = color.new(C_UP, 92), title = "Strong zone")
-fill(hWeak, hLow, color = color.new(C_DOWN, 92), title = "Weak zone")
+plot(rs, "RS", color = tone(rs), linewidth = 2, display = showLn ? display.all : display.status_line + display.data_window)
+hline(showLn ? strong : na, "Strong", color = color.new(C_UP, 60), linestyle = hline.style_dotted)
+hline(showLn ? weak : na, "Weak", color = color.new(C_DOWN, 60), linestyle = hline.style_dotted)
 
 alertcondition(ta.crossover(rs, strong - 0.5), "RS turned strong", "RS Rating reached the strong zone")
 alertcondition(ta.crossunder(rs, strong - 0.5), "RS lost strong", "RS Rating fell out of the strong zone")
 
-// ───────────── Table ─────────────
-var table t = table.new(position.top_right, 2, 9, bgcolor = color.new(color.black, 25))
-row(int r, string k, string v, color c) =>
+// ───────────── Panel ─────────────
+string spot = switch where
+    P_MR => position.middle_right
+    P_BR => position.bottom_right
+    P_TC => position.top_center
+    P_BC => position.bottom_center
+    P_TL => position.top_left
+    P_ML => position.middle_left
+    P_BL => position.bottom_left
+    => position.top_right
+// Built at a fixed position and moved: table.new wants a constant. force_overlay keeps it on the price chart.
+var table t = table.new(position.top_right, 3, 9, bgcolor = color.new(color.black, 25), force_overlay = true)
+row(int r, string k, string v, color vc, string w, color wc) =>
     t.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
-    t.cell(1, r, v, text_color = c, text_size = size.small, text_halign = text.align_right)
+    t.cell(1, r, v, text_color = vc, text_size = size.small, text_halign = text.align_right)
+    t.cell(2, r, w, text_color = wc, text_size = size.small, text_halign = text.align_right)
 
-was(float r) =>
+num(float r) =>
     na(r) ? "—" : str.tostring(r, "#")
 
-edge(int r, string k, float d) =>
-    row(r, k, na(d) ? "—" : (d >= 0 ? "+" : "") + str.tostring(d * 100, "0.0") + "%", na(d) ? C_MID : d >= 0 ? C_UP : C_DOWN)
+pct(float d) =>
+    na(d) ? "—" : (d >= 0 ? "+" : "") + str.tostring(d * 100, "0.0") + "%"
 
-if showTbl and barstate.islast
-    float big = rating(p0, true)
+sign(float d) =>
+    na(d) or d == 0 ? C_MID : d > 0 ? C_UP : C_DOWN
+
+// One span: what RS was and how far it has moved, beside how far the price moved.
+span(int r, string k, float was, float move) =>
+    float d = rs - was
+    row(r, k, na(d) ? "—" : num(was) + " → " + num(rs) + "  (" + (d >= 0 ? "+" : "") + num(d) + ")", sign(d), pct(move), sign(move))
+
+if barstate.islast
+    t.set_position(spot)
     t.cell(0, 0, "RS", text_color = color.white, text_size = size.large, text_halign = text.align_left)
-    t.cell(1, 0, was(big), text_color = tone(big), text_size = size.large, text_halign = text.align_right)
-    row(1, "Beats", na(p0) ? "—" : str.tostring(p0 * 100, "#") + "% of US stocks", color.white)
-    row(2, "1 week ago", was(rating(p1, true)), color.white)
-    row(3, "1 month ago", was(rating(p2, true)), color.white)
-    row(4, "3 months ago", was(rating(p3, true)), color.white)
-    edge(5, "vs S&P 500, 3 mo", ret - retA)
-    edge(6, "vs QQQ, 3 mo", ret - retQ)
-    row(7, "Yardstick", YARD_DATE, C_MID)
+    t.cell(1, 0, num(rs), text_color = tone(rs), text_size = size.large, text_halign = text.align_right)
+    if full
+        t.cell(2, 0, na(p0) ? "" : "beats " + str.tostring(p0 * 100, "#") + "%\nof US stocks", text_color = color.white, text_size = size.small, text_halign = text.align_right)
+        row(1, "Change over", "RS", color.gray, "Price", color.gray)
+        span(2, "1 week", rating(p1), chg1)
+        span(3, "1 month", rating(p2), chg2)
+        span(4, "3 months", rating(p3), chg3)
+        row(5, "3 mo vs S&P 500", "", C_MID, pct(chg3 - spy3), sign(chg3 - spy3))
+        row(6, "3 mo vs QQQ", "", C_MID, pct(chg3 - qqq3), sign(chg3 - qqq3))
+        row(7, "Yardstick", "", C_MID, YARD_DATE, C_MID)
     string note = syminfo.type != "stock" and syminfo.type != "dr" ? "not a stock: ranked as if it were" : bars < LEG ? "too new to rate" : bars < LEG * 4 ? "under a year of history" : ""
     if note != ""
-        row(8, "Note", note, C_MID)
+        row(8, "Note", note, C_MID, "", C_MID)
