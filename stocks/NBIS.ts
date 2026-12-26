@@ -19,9 +19,9 @@ export const NBIS = defineStock({
   beta: 2.5,  // est.; measured 5Y 1.66 spans the pre-relisting business
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 25,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 30,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
-  aiImpact: 'TAILWIND',  // AI cloud is ~99% of revenue; RS < 30 switches the rating boost off anyway
+  aiImpact: 'TAILWIND',  // AI cloud is ~99% of revenue
   analystConsensus: { rating: 'Buy', targetLow: 84, targetMedian: 234, targetHigh: 380, numAnalysts: 22 },  // stockanalysis.com, Nov 2026
 
   // Q3 2026 (reported Nov 12, 2026): revenue $980.8M (+571%), incl. ~$325M non-recurring

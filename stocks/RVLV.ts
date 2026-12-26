@@ -16,8 +16,8 @@ export const RVLV = defineStock({
   beta: 1.60,
   modelType: 'EPS_PE',
   baseEps: 0.70,       // FY26E underlying EPS: consensus $0.76 (stockanalysis, Nov 2026) less ~$0.06 one-time IEEPA tariff refund (Q2). FY27E $1.03. Prior: $0.85 ($0.91 consensus, FY27E $1.14).
-  rsRating: 70,        // IBD RS per user, 10/11/2026 (was 24)
-  rsTrend: 'rising',
+  rsRating: 60,  // estimated by rs_rating.py, 2026-12-24 (IBD 70 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 
 

@@ -18,8 +18,8 @@ export const DE = defineStock({
   debt: 65953,          // not refreshed at Q4 FY26; incl. ~$45B+ John Deere Financial debt funding receivables (operational) — why the model is EPS_PE, not DCF
   beta: 0.78,
   costDebt: 0.0497,
-  rsRating: 64,         // IBD RS per user, 10/10/2026 (was 53)
-  rsTrend: 'rising',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 64 on 2026-10-10)
+  rsTrend: 'flat',
   // Switched DCF → EPS_PE at the Q3 FY26 review (decision tree rule 2: debt is operational). The DCF netted
   // ~$60B of captive-finance debt against equipment-business cash flows, producing a meaningless ~$49 bear case.
   modelType: 'EPS_PE',

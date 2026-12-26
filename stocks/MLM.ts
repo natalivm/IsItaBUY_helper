@@ -22,8 +22,8 @@ export const MLM = defineStock({
   modelType: 'EPS_PE',
   baseEps: 15.27,              // FY26E adj. EPS consensus after the Q3 miss (MarketBeat, Dec 17 2026; was $16.96). 9M is $12.48, so it implies ~$2.79 for Q4 with a full quarter of LNA interest and shares — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77; FY27E $21.61 is from Oct, before the miss
 
-  rsRating: 21,                // IBD RS per user, 10/11/2026 (was 38)
-  rsTrend: 'falling',
+  rsRating: 86,  // estimated by rs_rating.py, 2026-12-24 (IBD 21 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 4, 2026)
   // ─────────────────────────────────────────────────────────────────────────

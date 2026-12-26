@@ -21,7 +21,7 @@ export const ADBE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 28.1,  // FY27 non-GAAP guide midpoint ($28.00-28.20) vs FY26A $24.52 (+15%). GAAP guide $21.25-21.45. FY28E not found
-  rsRating: 57,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',  // ARR growth guided to slow from 9.5% to ~3%
 

@@ -20,7 +20,7 @@ export const IREN = defineStock({
   beta: 2.5,  // est.; measured 4.42 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 3,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 17,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI Cloud was $200M of $228M Q1 revenue; RS < 30 switches the rating boost off anyway
 

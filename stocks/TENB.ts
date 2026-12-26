@@ -21,7 +21,7 @@ export const TENB = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.18,  // FY26 guide midpoint, non-GAAP (FY25 $1.59; October consensus was $1.99). FY27E $2.20 dates from Oct 20, before the raise
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

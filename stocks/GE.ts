@@ -22,7 +22,7 @@ export const GE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.14,  // FY26E adjusted consensus; guide raised to 8.00-8.10 on Oct 20. FY27E 9.30 (+14%)
-  rsRating: 89,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // growth comes from engine services, not AI
 

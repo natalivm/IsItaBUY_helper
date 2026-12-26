@@ -28,7 +28,7 @@ export const PLTR = defineStock({
                        // the Q3 note below for the bridge. Was $1.62, the pre-print consensus, which is now
                        // falsified on the low side: it implies a Q4 of exactly $0.44, flat on Q3, against
                        // revenue guided +14.6% q/q. FY27E consensus ~$2.35 (+39% on this base).
-  rsRating: 92,         // IBD RS per user, 11/07/2026 (was 99 on 10/10, 19 before that)
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-11-07)
   rsTrend: 'rising',
   // ratingOverride removed at Q2 2026 review: after re-basing EPS ($1.62 FY26E) and CAGRs, the model reads HOLD on its own (~2% base CAGR at ~130× FY26E), and the old rationale (RS ~19 and falling) no longer holds.
   aiImpact: 'TAILWIND',

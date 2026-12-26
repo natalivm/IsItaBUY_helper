@@ -17,7 +17,7 @@ export const AXON = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 7.09,         // FY2026E adj. EPS consensus (stockanalysis, Dec 14 2026; range $6.35-7.62; FY27E $9.33 +32%). Prior: $7.65.
-  rsRating: 45,          // IBD RS per user, 10/11/2026 (was 13)
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-24 (IBD 45 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // RS collapsed to 13 (from 92), now recovering (45, Oct 2026) but not yet strong; the stock is down ~42% in a year. Model STRONG BUY (~17% base CAGR) rests on 25% EPS compounding for a Burry-Tragic SBC name (~16% of rev, thin GAAP NI) at ~55× FY26E with no margin for error; HOLD until momentum confirms (RS 70+). (Street median +65%.)

@@ -62,7 +62,7 @@ export const MELI = defineStock({
   costDebt: 0.065,
   modelType: 'EPS_PE',
   baseEps: 36.67,      // FY2026E EPS — stockanalysis.com consensus (Dec 16 2026, range $34.70-40.80), cut from $38.41 after the Q3 2026 miss (9M EPS $26.25). FY27E was $56.16 on Oct 6, not re-checked. Prior: $38.41 (Oct 6), cut from $41.42 after Q2 2026's 3rd straight y/y NI decline. Prior: cut from ~$48 to ~$41 after Q1 2026's NIMAL compression + Brazil provisions. Q1 2026 (reported May 7): rev $8.85B +49% YoY, EPS $8.23 (down YoY), TPV $87.2B +50%. Q2 2026 (Aug 5): rev $10.17B +50% (+43% FXN), EPS $9.19 (beat ~$8.7-9.0, but -11% YoY), op margin 6.7%.
-  rsRating: 87,         // IBD RS per user, 10/10/2026 (was 20)
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-24 (IBD 87 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
 

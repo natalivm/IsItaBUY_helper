@@ -71,7 +71,7 @@ export const TICKER = defineStock({
   costDebt: 0.05,        // optional
 
   // Display
-  rsRating: 75,          // IBD Relative Strength 1-99
+  rsRating: 75,          // IBD-style Relative Strength 1-99, written by rs_rating.py --stocks
   rsTrend: 'rising',     // 'rising' | 'falling' | 'flat' (default: 'flat')
   aiImpact: 'TAILWIND',  // 'TAILWIND' | 'DISRUPTION_RISK' | 'NEUTRAL'
   strategicNarrative: 'Why this stock matters...',

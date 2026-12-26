@@ -20,8 +20,8 @@ export const TE = defineStock({
   beta: 2.36,
   costDebt: 0.075,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 3,            // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 6,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 13, 2026): sales $196.6M (vs $210.5M), gross margin 8.5%,

@@ -22,8 +22,8 @@ export const ROAD = defineStock({
   modelType: 'EPS_PE',
   baseEps: 3.19,               // FY27E (Sep 2027) adj. EPS = guided adj. net income midpoint $180.0M ($174.6-185.4M) / 56.42M diluted shares. FY26A was $2.75 ($154.5M / 56.25M) against the $3.10 this file used. Old FY27E consensus was $3.82.
 
-  rsRating: 51,                // IBD RS per user, 10/11/2026 (was 52)
-  rsTrend: 'falling',
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24 (IBD 51 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q4 FY26 UPDATE (Nov 19, 2026)
   // ─────────────────────────────────────────────────────────────────────────

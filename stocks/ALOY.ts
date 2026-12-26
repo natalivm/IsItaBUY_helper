@@ -20,8 +20,8 @@ export const ALOY = defineStock({
   beta: 1.38,
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 3,            // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 27,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (mid-November 2026 release): revenue $0.4M, net loss $30.5M, of which $25.3M

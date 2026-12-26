@@ -20,8 +20,8 @@ export const TLN = defineStock({
   costDebt: 0.07,
   modelType: 'EPS_PE',
   baseEps: 26.6,    // FY26 adj. FCF/share: guide $1.225-1.325B (midpoint unchanged at Q3) / ~47.9M shares, i.e. before the Oct 2026 accelerated buyback. 2027 guide $1.50-1.75B is ~$37 on ~43.5M shares. Mgmt targets ~$37 (FY27) and ~$48 (FY28) FCF/share. Street FY26E adj. EPS $22.26. Prior $10.50 was pre-ECP/Cornerstone. GAAP is distorted by hedging marks.
-  rsRating: 52,     // IBD RS per user, 10/11/2026 (was 72)
-  rsTrend: 'falling',
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24 (IBD 52 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 3, 2026)
   // ─────────────────────────────────────────────────────────────────────────

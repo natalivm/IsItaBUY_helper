@@ -9,10 +9,12 @@ indicators/rs_rating.pine carries, since a Pine script sees one chart and never 
 
     python3 rs_rating.py                # today's rating for every stock in stocks/, next to the stored one
     python3 rs_rating.py NVDA IREN      # just these
-    python3 rs_rating.py --check        # score it against the dated IBD numbers in stocks/*.ts
+    python3 rs_rating.py --check        # score it against the dated IBD numbers in data/ibdRatings.json
     python3 rs_rating.py --apply        # refresh the yardstick inside the Pine file
+    python3 rs_rating.py --stocks       # write rsRating and rsTrend into stocks/*.ts
 
-It never writes to stocks/: rsRating moves ratings and home-page groups, so that is a decision.
+--stocks moves ratings and home-page groups, so read the diff. An IBD rating read off the site beats
+an estimate of it: add it to data/ibdRatings.json, and --stocks uses it for FRESH_DAYS.
 
 Two numbers come out of one score:
   beats  the plain rank: the % of US stocks this one is ahead of
@@ -20,12 +22,13 @@ Two numbers come out of one score:
          through the middle, whichever universe is used (listed, listed + OTC, OTC alone were
          tried). IBD_SHIFT is that gap, one constant fitted to its published ratings.
 """
-import bisect, glob, gzip, json, math, os, re, statistics, sys, time
+import bisect, datetime, glob, gzip, json, math, os, re, statistics, sys, time
 import urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNIVERSE = os.path.join(HERE, 'data', 'rsUniverse.txt')
+IBD = os.path.join(HERE, 'data', 'ibdRatings.json')
 PINE = os.path.join(HERE, 'indicators', 'rs_rating.pine')
 BEGIN, END = '// <yardstick>', '// </yardstick>'
 
@@ -36,6 +39,8 @@ LEG = 63                              # a quarter, in sessions
 WEIGHTS = (0.55, 0.25, 0.15, 0.05)
 IBD_SHIFT = 0.74                      # on the logit scale; `--check` refits and prints it
 ANCHORS = ('SPY', 'IWM')              # averaged: tracks the median stock better than SPY alone
+FRESH_DAYS = 14                       # how long a real IBD rating outranks the estimate
+TREND_MOVE = 5                        # points over a month that make rsTrend rising or falling
 QS = [.01, .025] + [i / 20 for i in range(1, 20)] + [.975, .99]
 
 
@@ -186,14 +191,8 @@ def pine_block(rows, past, now):
 
 
 def labels():
-    """The dated IBD ratings recorded in stocks/*.ts."""
-    out = []
-    for f in sorted(glob.glob(os.path.join(HERE, 'stocks', '*.ts'))):
-        m = re.search(r'rsRating: (\d+),\s*// IBD RS per user, (\d+)/(\d+)/(\d+)', open(f).read())
-        if m:
-            rs, mo, d, y = map(int, m.groups())
-            out.append((os.path.basename(f)[:-3], rs, f'{y}-{mo:02d}-{d:02d}'))
-    return out
+    """IBD's own ratings, read off its site by hand, each with the day it was read."""
+    return [(r['ticker'], r['rs'], r['date']) for r in json.load(open(IBD))]
 
 
 def check(mkt):
@@ -227,10 +226,55 @@ def show(mkt, only):
               f'{rs - st if st is not None else 0:+6}')
 
 
+def write_stocks(mkt, only):
+    """rsRating and rsTrend in stocks/*.ts, from the last close."""
+    last, day = len(mkt.days) - 1, mkt.days[-1]
+    since = (datetime.date.fromisoformat(day) - datetime.timedelta(days=FRESH_DAYS)).isoformat()
+    ibd = {}
+    for t, rs, d in sorted(labels(), key=lambda r: r[2]):
+        ibd[t] = (rs, d)
+    wrote, kept, skipped = 0, [], []
+    for t in only or covered():
+        path = os.path.join(HERE, 'stocks', t + '.ts')
+        p, was = mkt.beats(t, last), mkt.beats(t, last - 21)
+        if t in ibd and ibd[t][1] >= since:
+            kept.append(f'{t} {ibd[t][0]}')          # the file already says what IBD said
+            if re.search(rf'^\s*rsRating: {ibd[t][0]},', open(path).read(), re.M):
+                continue
+            rs, trend, note = ibd[t][0], None, f'IBD, {ibd[t][1]}'
+        elif p is None:
+            skipped.append(t)
+            continue
+        else:
+            rs = to_rating(ibd_scale(p))
+            move = rs - to_rating(ibd_scale(was)) if was is not None else 0
+            trend = 'rising' if move >= TREND_MOVE else 'falling' if move <= -TREND_MOVE else 'flat'
+            note = f'estimated by rs_rating.py, {day}' + (f' (IBD {ibd[t][0]} on {ibd[t][1]})' if t in ibd else '')
+        lines, out, field = open(path).read().split('\n'), [], False
+        for line in lines:
+            # A comment aligned under a value carries on that value's note, and goes with it.
+            if field and re.match(r'\s{10,}//', line):
+                continue
+            field = False
+            if re.match(r'  rsRating:', line):
+                line, field = f'  rsRating: {rs},  // {note}', True
+            elif trend and re.match(r'  rsTrend:', line):
+                line, field = f"  rsTrend: '{trend}',", True
+            out.append(line)
+        if out != lines:
+            open(path, 'w').write('\n'.join(out))
+            wrote += 1
+    print(f'Wrote {wrote} stock files from the {day} close.')
+    if kept:
+        print(f"Kept IBD's own rating, under {FRESH_DAYS} days old: {', '.join(kept)}")
+    if skipped:
+        print(f"Left alone, no rating possible: {', '.join(skipped)}")
+
+
 def main():
     args = sys.argv[1:]
     only = [a.upper() for a in args if not a.startswith('--')]
-    unknown = [a for a in args if a.startswith('--') and a not in ('--check', '--apply')]
+    unknown = [a for a in args if a.startswith('--') and a not in ('--check', '--apply', '--stocks')]
     if unknown:
         sys.exit(f'Unknown option {unknown[0]}\n{__doc__}')
     mkt = Market(extra=only + covered())
@@ -242,6 +286,8 @@ def main():
         rows, past, now = mkt.yardstick()
         open(PINE, 'w').write(src[:a] + pine_block(rows, past, now) + src[b:])
         print(f'Wrote {len(rows)} months to {os.path.relpath(PINE, HERE)}. Paste it into the Pine Editor again.')
+    elif '--stocks' in args:
+        write_stocks(mkt, only)
     else:
         show(mkt, only)
 

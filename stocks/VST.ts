@@ -17,7 +17,7 @@ export const VST = defineStock({
   costDebt: 0.056,
   modelType: 'EPS_PE',
   baseEps: 8.7,        // FY26E adj. EPS consensus (stockanalysis, Dec 7 2026; range $7.68-9.24). Was $8.78 pre-Q3; FY27E $10.42 is from Oct 7 (paywalled since). Prior $10.0 was above the FY26 consensus.
-  rsRating: 77,        // IBD RS per user, 10/11/2026 (was 26)
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 77 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   updatedOn: '12/25',

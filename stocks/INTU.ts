@@ -17,7 +17,7 @@ export const INTU = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 20.24,      // FY27E GAAP EPS = guide midpoint $20.12-20.36 (+22-24%; Aug 25 2026, REITERATED Nov 19 2026, excludes the Mailchimp sale). FY27 non-GAAP guide $22.88-23.12 now INCLUDES SBC (~$2.0B). FY26A GAAP $16.46. Prior $15.59 was the FY26 GAAP guide.
-  rsRating: 58,         // IBD RS per user, 10/10/2026 (was 3)
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-24 (IBD 58 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
   ratingOverride: 'BUY',  // Q4 FY26 review: at ~15× FY27 GAAP EPS guidance (+22-24%) the stock prices heavy AI disruption, RS has recovered (3→58, rising) and the bear case now models real disruption (1% EPS CAGR at 11×). The base case lands right at the 16% STRONG BUY line, so pin BUY — disruption risk to TurboTax argues against STRONG BUY.

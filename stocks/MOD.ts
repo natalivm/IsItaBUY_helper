@@ -20,7 +20,7 @@ export const MOD = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.5,  // est. FY27 continuing: $485M EBITDA less ~$59M D&A, $28M interest, $100M tax. The $6.51 consensus (Oct) still included the spun unit; the Dec forward P/E implies ~$8.04 for the next 12 months
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // data center sales +95%, orders above $1B in the quarter
   ratingOverride: 'HOLD',  // signed $267.35 cash takeover by Samsung Electronics: the price tracks the deal, not the model

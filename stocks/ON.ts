@@ -20,7 +20,7 @@ export const ON = defineStock({
   costDebt: 0.03,  // est.
   modelType: 'EPS_PE',  // cyclical recovery that the Street frames on EPS
   baseEps: 3.22,  // FY26E consensus, Oct 2026; FY27E $4.56 (+42%). Base path ~+38% in FY27, then a fade
-  rsRating: 78,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 73,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // AI data-center sales rose 175% YoY but are not sized; auto and industrial dominate
 

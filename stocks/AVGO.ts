@@ -18,7 +18,7 @@ export const AVGO = defineStock({
   debt: 57223,         // Nov 1 2026, all long-term
   beta: 0.80,
   costDebt: 0.035,
-  rsRating: 86,         // IBD RS per user, 10/10/2026 (was 74)
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-24 (IBD 86 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Dec 9, 2026) — fiscal year complete

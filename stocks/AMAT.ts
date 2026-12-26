@@ -20,7 +20,7 @@ export const AMAT = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 12.89,         // FY26 (Oct) ACTUAL non-GAAP EPS, reported Nov 12 2026 (GAAP $12.62). Base stays on FY26 — the model's 5y path starts from the year just closed; FY27E consensus $19.29 (+50%, stockanalysis Nov 16 2026). Q1 FY27 guide $4.35 ±0.20. Prior: $12.79 (FY26E consensus, Q3 FY26).
-  rsRating: 89,           // IBD RS per user, 10/10/2026 (was 95) — stock well off its peak after the Aug print
+  rsRating: 43,  // estimated by rs_rating.py, 2026-12-24 (IBD 89 on 2026-10-10)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Nov 12, 2026) — fiscal year closed

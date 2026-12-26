@@ -21,7 +21,7 @@ export const COST = defineStock({
   costDebt: 0.04,         // est., not fetched
   modelType: 'EPS_PE',    // FCF margin is structurally ~3%, so a DCF would mislead
   baseEps: 22.76,         // FY27E consensus (range $22.20-23.15, 33 analysts), +10% on FY26A $20.61. FY28E consensus not found (paywalled)
-  rsRating: 90,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

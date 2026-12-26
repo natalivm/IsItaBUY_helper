@@ -21,7 +21,7 @@ export const CRM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 13.9,  // est. FY27 non-GAAP EPS EX investment gains: guide $17.31-17.33 less ~$3.40 for $3.65B of nine-month gains, after tax. Next-12-month EPS implied by the 10.76x forward P/E ~$15.3; FY28E not found
-  rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 49,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // Agentforce ARR not found in the release; AI is both a product and a threat
 

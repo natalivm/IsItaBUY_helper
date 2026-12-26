@@ -20,7 +20,7 @@ export const PFE = defineStock({
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net income $4.0B vs ~$17B adjusted); the Street values adjusted EPS
   baseEps: 2.96,          // FY2026E adjusted, consensus Oct 25 2026; guide $2.95-3.05 (reaffirmed Dec 15). FY27 guide $2.70-2.90, ours $2.90 then lower
-  rsRating: 80,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

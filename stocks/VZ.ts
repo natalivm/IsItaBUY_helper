@@ -22,8 +22,8 @@ export const VZ = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.05,  // FY2026 adjusted EPS guide $5.04-5.06. FY27 not found; the 9.6x forward P/E on Dec 18 implies ~$5.23 for the next 12 months, base year one $5.25
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no visible AI revenue
 
   // Q3 2026 (reported Oct 26, 2026): revenue $34.3B (+1.5%), adj. EPS $1.31

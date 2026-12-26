@@ -21,7 +21,7 @@ export const KO = defineStock({
   costDebt: 0.035,  // est., not fetched
   modelType: 'EPS_PE',
   baseEps: 3.34,  // FY26E comparable EPS consensus ($3.28-3.36), +11% on FY25A $3.00. FY27E $3.53 (+6%)
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

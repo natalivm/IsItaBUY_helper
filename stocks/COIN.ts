@@ -19,7 +19,7 @@ export const COIN = defineStock({
   beta: 2,  // est.; measured 5Y 3.41
   costDebt: 0.03,  // est.; low-coupon notes
   modelType: 'DCF_ADVANCED',
-  rsRating: 21,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 34,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Buy', targetLow: 110, targetMedian: 186, targetHigh: 280, numAnalysts: 39 },  // stockanalysis.com, Dec 6 2026

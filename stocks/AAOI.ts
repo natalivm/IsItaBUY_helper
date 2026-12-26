@@ -19,7 +19,7 @@ export const AAOI = defineStock({
   beta: 2.2,              // est. cap: published 5Y beta is 3.99, which would put WACC above 25% and swamp every other input
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 3,            // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 18,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',   // data-center transceivers drive the growth; RS below 30 disables the rating boost anyway
 

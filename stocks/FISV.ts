@@ -20,8 +20,8 @@ export const FISV = defineStock({
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',    // GAAP earnings distorted by a goodwill impairment; debt is about as big as the market cap
   baseEps: 7.28,          // FY26E adjusted consensus (28 analysts, range $7.19-7.37); FY25A $8.64. FY27 consensus not found (paywalled)
-  rsRating: 78,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 3, 2026)

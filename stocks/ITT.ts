@@ -18,7 +18,7 @@ export const ITT = defineStock({
   debt: 3513,          // Oct 3 2026 (8-K): $707M short-term + $2,806M long-term
   beta: 1.35,
   costDebt: 0.045,
-  rsRating: 89,        // IBD RS per user, 10/11/2026 (was 83)
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24 (IBD 89 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 4, 2026)

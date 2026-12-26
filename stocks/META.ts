@@ -18,8 +18,8 @@ export const META = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 29.36,        // FY2026E EPS consensus (58 analysts, range $26.50-30.58, stockanalysis Dec 11 2026). FY27E $35.56 (+21%, was $33.83 in October). Absorbs Q3's $9.89B legal charge. Prior: $29.80 (Oct 23).
-  rsRating: 81,          // IBD RS per user, 10/24/2026 (was 97 on 10/11) — the Q3 reaction and the -16% Oct 13->23 drawdown cost it 16 points
-  rsTrend: 'falling',    // 97 -> 81 in under two weeks
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-24 (IBD 81 on 2026-10-24)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',

@@ -20,7 +20,7 @@ export const AZTA = defineStock({
   beta: 1.52,
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -20,7 +20,7 @@ export const KKR = defineStock({
   costDebt: 0.052,
   baseEps: 6.32,       // FY26E adjusted net income per share EXCLUDING the one-time USI gain — HELD at Q3 2026. Consensus FY26E is now $8.39 (stockanalysis, Nov 2026), but that includes the >$2.00/sh of ANI KKR expects from the USI Insurance sale in Q4; $8.39 less ~$2.0-2.1 ≈ $6.3, i.e. the underlying number is unchanged. 9M ANI $4.80/sh, LTM $5.92. Do not roll the USI gain into a base that compounds for five years.
   modelType: 'EPS_PE',
-  rsRating: 59,        // IBD RS per user, 10/11/2026 (was 36)
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-24 (IBD 59 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 9, 2026)

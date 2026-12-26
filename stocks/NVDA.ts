@@ -15,8 +15,8 @@ export const NVDA = defineStock({
   debt: 32400,         // Oct 25 2026, all long-term
   beta: 1.65,
   costDebt: 0.035,
-  rsRating: 96,         // IBD RS per user, 10/10/2026 (was 76)
-  rsTrend: 'rising',
+  rsRating: 45,  // estimated by rs_rating.py, 2026-12-24 (IBD 96 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
 
 

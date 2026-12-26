@@ -21,8 +21,8 @@ export const QCOM = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 9.62,  // non-GAAP EPS implied by a 17.55x forward P/E at $168.85 (stockanalysis, Dec 18), ~FY27. Compare FY26A $10.54 and a Q1 guide of $2.15-2.35. FY27E/FY28E consensus not fetched
-  rsRating: 77,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 69,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // data center is a $5B FY27 target, not yet a visible reported line
 
   // Q4 FY26 (reported Nov 4, 2026), first data review

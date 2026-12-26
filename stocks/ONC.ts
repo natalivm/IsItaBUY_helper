@@ -19,7 +19,7 @@ export const ONC = defineStock({
   beta: 0.8,  // published 0.63; 0.8 used so the discount rate is not flattered
   costDebt: 0.045,  // est.
   modelType: 'DCF_ADVANCED',  // FCF-generative; GAAP EPS is still scaling and distorted by tax items
-  rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

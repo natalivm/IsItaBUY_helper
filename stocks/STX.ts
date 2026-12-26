@@ -15,8 +15,8 @@ export const STX = defineStock({
   debt: 2351,          // Q1 FY27 quarter-end; a further $750M was retired afterwards
   beta: 1.98,
   costDebt: 0.045,
-  rsRating: 85,         // IBD RS per user, 10/10/2026 (was 98) — ~$922 (Sep 29) → $783
-  rsTrend: 'falling',
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-24 (IBD 85 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at Q4 FY26 review: after moving to the WDC-style EPS framework the model reads HOLD on its own.
   updatedOn: '12/25',

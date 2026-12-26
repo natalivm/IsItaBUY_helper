@@ -20,7 +20,7 @@ export const CDNA = defineStock({
   beta: 1.6,  // est.: published 2.38 reflects the 2021-23 reimbursement collapse
   costDebt: 0.06,
   modelType: 'DCF_ADVANCED',
-  rsRating: 97,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

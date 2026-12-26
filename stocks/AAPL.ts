@@ -20,8 +20,8 @@ export const AAPL = defineStock({
   costDebt: 0.035,        // est.
   modelType: 'EPS_PE',
   baseEps: 9.41,          // FY27E GAAP consensus (range 8.16-10.06) vs FY26A $8.98 (+5%). FY28E is paywalled: not found
-  rsRating: 90,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',    // no AI revenue line in reported results; Siri AI is a cost so far
 
   // Q4 FY26 (reported Nov 2, 2026)

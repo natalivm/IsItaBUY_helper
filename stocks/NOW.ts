@@ -17,8 +17,8 @@ export const NOW = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 3.95,         // FY2026E non-GAAP EPS — Yahoo consensus Dec 4 2026, 45 analysts (FY27E $4.79, +21%), matching TIKR's $3.95 of Oct 30. Was $4.07 before the Q3 miss. Prior $4.85 overstated the base (split-adjusted FY26 consensus is ~$4.07).
-  rsRating: 97,          // IBD RS per user, 10/10/2026 (was 12) — rebounded ~+40% from the ~$95 AI-fear low
-  rsTrend: 'rising',
+  rsRating: 42,  // estimated by rs_rating.py, 2026-12-24 (IBD 97 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',

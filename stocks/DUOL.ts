@@ -20,8 +20,8 @@ export const DUOL = defineStock({
   costDebt: 0,
   modelType: 'EPS_PE',
   baseEps: 2.65,       // FY26E GAAP-equivalent EPS, DERIVED from the Q3 2026 guide: $323M adj. EBITDA − ~$171M SBC (14% of revenue) − ~$17M D&A + ~$40M interest income (Q3 run-rate, est.) = ~$175M pre-tax, 24% tax, ~50.5M diluted shares. Q3 actual was $0.54. Prior $3.40 assumed ~$150M SBC and a lower tax rate. Cross-check: consensus FY26E net income $137M / ~50.5M = ~$2.72 (Nov 9). Street non-GAAP FY26E $6.68 adds back SBC; FY25 GAAP $11.77 was inflated by a one-time tax benefit.
-  rsRating: 69,        // IBD RS per user, 10/11/2026 (was 33)
-  rsTrend: 'rising',
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24 (IBD 69 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   // Q3 2026 UPDATE (Nov 3, 2026)
   // ─────────────────────────────────────────────────────────────────────────

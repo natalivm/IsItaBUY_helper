@@ -21,7 +21,7 @@ export const ATEN = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.09,  // FY2026 non-GAAP EPS guide $1.08-1.10. FY27 not found; the 23.84x forward P/E on Nov 13 implies ~$1.20 for the next 12 months. Base year one $1.25
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // management cites AI deployments, but no AI revenue is broken out
 

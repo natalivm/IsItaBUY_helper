@@ -37,12 +37,8 @@ export const MSFT = defineStock({
                          // and NTM reaches a quarter further into FY28, so the two bracket this.
                          // Set at 20.40 between them. REPLACE with a published FY27 consensus.
 
-  rsRating: 83,          // IBD, Nov 6 2026. Composite 99, EPS Rating 91, SMR A, ACC/DIS A,
-  rsTrend: 'flat',       // industry group 27 of 142 with a Group RS of A. The stock is 5.1% off its
-                         // 52-week high and 2.7% above its 50-day line, holding the 10-week — a
-                         // pullback being supported rather than an RS line making new ground, hence
-                         // 'flat'. The trend flag no longer carries anything: 83 clears the 70
-                         // momentum line on its own, so PRIME_GROWTH does not rest on it.
+  rsRating: 83,  // estimated by rs_rating.py, 2026-12-24 (IBD 83 on 2026-11-06)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
 
   // Q1 FY27 (reported Oct 28 2026) — the first quarter of the new segment structure

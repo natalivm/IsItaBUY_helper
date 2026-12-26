@@ -19,7 +19,7 @@ export const KLAC = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 5.76,             // FY27E (Jun 2027) non-GAAP EPS consensus, Nov 9 2026 (range $5.47-5.95; was $5.44). Q1 actual $1.22 + Q2 guide $1.44 = $2.66 for the first half.
-  rsRating: 88,              // IBD RS per user, 10/11/2026 (was 94)
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Oct 28, 2026) — read off the earnings call

@@ -21,7 +21,7 @@ export const QLYS = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.1,  // FY26 guide midpoint, non-GAAP (FY25 $7.07; October consensus was $7.81). FY27E $8.45 (+8%) dates from Oct 13, before the raise
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

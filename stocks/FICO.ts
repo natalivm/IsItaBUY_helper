@@ -18,8 +18,8 @@ export const FICO = defineStock({
   debt: 5259,          // Sep 30 2026: $337.5M current + $4,921.6M long-term — up from $3.64B, borrowed for $3.0B of FY26 buybacks
   beta: 1.24,
   costDebt: 0.055,
-  rsRating: 40,         // IBD RS per user, 10/10/2026 (was 27)
-  rsTrend: 'rising',
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-24 (IBD 40 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
   // Q4 FY26 UPDATE (Nov 4, 2026)

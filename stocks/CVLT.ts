@@ -21,7 +21,7 @@ export const CVLT = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.45,  // FY27E consensus, non-GAAP (Oct 19 2026; FY26 $4.35), first half $2.80. FY+1 consensus: not found (paywalled)
-  rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

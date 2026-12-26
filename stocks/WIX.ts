@@ -20,8 +20,8 @@ export const WIX = defineStock({
   beta: 1.21,             // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.05,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 58,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 57,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'DISRUPTION_RISK',  // AI site builders attack the core; Base44 is Wix's own answer
 
   // Q3 2026 (reported Nov 10, 2026), first data review

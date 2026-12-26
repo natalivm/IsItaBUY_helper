@@ -69,6 +69,18 @@ Group assignment depends on rating + market cap + RS rating + RS trend (see `cla
 
 If a stock's rating or group changed, evaluate whether `rsRating`, `rsTrend`, or `ratingOverride` also need updating to reflect current market conditions.
 
+### RS ratings (`rsRating`, `rsTrend`)
+
+`python3 rs_rating.py --stocks` writes both into every `stocks/*.ts` (about 30 s, Yahoo only). It is run by
+hand: nothing schedules it, so the numbers age. They feed `getInstitutionalRating()` and `classifyStock()`,
+so read which ratings and groups moved before committing.
+
+- `rsRating` is an **estimate** of IBD's RS Rating (typical miss 6 points, some 20+). An IBD rating read off
+  the site goes in `data/ibdRatings.json` with its date; `--stocks` uses it for 14 days, and `--check`
+  measures the estimate against all of them. Never put an estimate in that file.
+- `rsTrend` is the change over a month: 5 points or more either way is rising or falling.
+- `indicators/rs_rating.pine` shows the same rating on TradingView; see `indicators/README.md`.
+
 ### Pattern Break Watchlist prices (`#watchlist`)
 
 The watchlist ledger (`#watchlist`, the app's main list) reads `data/patternWatchlist.ts`. The same `update_prices.py` run (logic in `pattern_watchlist.py`) also:

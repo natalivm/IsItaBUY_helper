@@ -20,8 +20,8 @@ export const ARM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.27,  // FY27E non-GAAP consensus (2.11-2.45) vs FY26A $1.77 (+28%). Next-12-month EPS implied by the 61x forward P/E ~$2.57; FY28E not found. TTM GAAP EPS only $0.88
-  rsRating: 78,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',  // data center royalties doubled YoY in Q2 FY27
 
   // Q2 FY27 (reported Nov 4, 2026)

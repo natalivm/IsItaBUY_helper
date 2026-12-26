@@ -20,7 +20,7 @@ export const LIFE = defineStock({
   beta: 1.5,              // est.; none published, listed since early 2026
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles (under a year of history), replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

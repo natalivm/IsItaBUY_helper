@@ -21,7 +21,7 @@ export const NRG = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.9,  // FY2026E adjusted EPS = guide midpoint ($7.90-9.90). 2027 guide midpoint $9.05 excludes the asset sale; forward P/E of 10.1 implies consensus ~$9.8 NTM
-  rsRating: 58,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 70,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

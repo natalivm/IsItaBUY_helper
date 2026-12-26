@@ -20,7 +20,7 @@ export const CSCO = defineStock({
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',
   baseEps: 5.48,          // FY27E non-GAAP consensus (range 5.10-5.66; guide 5.47-5.53) vs FY26 $4.33 (+27%). FY28E is paywalled: not found
-  rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // networking growth and a raised AI infrastructure outlook in the Q1 FY27 report
 

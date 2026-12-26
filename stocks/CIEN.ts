@@ -18,7 +18,7 @@ export const CIEN = defineStock({
   debt: 3232,          // mostly $2.875B of converts issued in FY26 (8-K); the old 1400 / 100 pair predated them
   beta: 1.30,
   costDebt: 0.045,
-  rsRating: 96,         // IBD RS per user, 10/11/2026 (was 99)
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-24 (IBD 96 on 2026-10-11)
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Dec 10, 2026)
   // ─────────────────────────────────────────────────────────────────────────

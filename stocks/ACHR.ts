@@ -20,8 +20,8 @@ export const ACHR = defineStock({
   beta: 2.5,  // est.; the published figure is 3.27
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // pre-commercial and burning cash
-  rsRating: 20,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'rising',
+  rsRating: 32,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // aircraft developer
 
   // Q3 2026 (reported Nov 9): revenue $5.1M, net loss $274.6M, adj. EBITDA -$178.5M, nine-month

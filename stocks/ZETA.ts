@@ -20,7 +20,7 @@ export const ZETA = defineStock({
   beta: 1.7,              // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.06,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // AI is part of the product, but AI revenue is not reported separately
 

@@ -20,8 +20,8 @@ export const HOOD = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.17,  // TTM GAAP: $1.98B / 911M. FY26 consensus is $2.00 (MarketBeat, Dec 24; was $2.54 before the Q3 miss); Dec forward P/E of 27.4 implies ~$2.67 next year
-  rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'rising',
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Buy', targetAvg: 119.79, numAnalysts: 32, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Earlier: $57-170, median $138 (Oct)
 

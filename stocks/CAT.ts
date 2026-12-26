@@ -22,8 +22,8 @@ export const CAT = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 27.03,  // FY26E adjusted consensus (Nov 2026); FY27E 32.18 (+19%)
-  rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'rising',
+  rsRating: 49,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // power generation demand is strong, but the release fetched does not size the AI share
 
   // Q3 2026 (reported Oct 29): revenue $20.68B (+17%), adj. EPS $7.20 vs $4.95, operating margin

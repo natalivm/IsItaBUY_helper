@@ -21,11 +21,11 @@ export const CAVA = defineStock({
   costDebt: 0,
   modelType: 'EPS_PE',
   baseEps: 0.52,       // FY2026E EPS — S&P consensus via Simply Wall St (Dec 16 2026, 27 analysts, range $0.50-0.56; FY27E $0.71, +37%); MarketBeat has $0.53. Was $0.55 (Oct 8) before the Q3 miss. FY25 EPS $0.54 (flattered by a low tax rate; FY26 absorbs tax normalization).
-  rsRating: 16,         // IBD RS per user, 10/10/2026 (was 76) — ~$73 (Aug 19) → $53.64
-  rsTrend: 'falling',
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-24 (IBD 16 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // ratingOverride 'OVERVALUED' removed at Q2 2026 review: its premise ("spot ~30% above base case") no longer holds —
-  // after the slide to ~$54 the base case sits above spot. RS 16 already disables the quality boost, so the model rates honestly.
+  // after the slide to ~$54 the base case sits above spot.
 
   // Q3 2026 UPDATE (Nov 4, 2026)
   // ─────────────────────────────────────────────────────────────────────────

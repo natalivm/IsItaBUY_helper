@@ -18,8 +18,8 @@ export const FRSH = defineStock({
   debt: 34.6,          // leases (Jun 2026, stockanalysis); no borrowings
   beta: 1.40,
   costDebt: 0.05,
-  rsRating: 96,        // IBD RS per user, 10/11/2026 (was 35)
-  rsTrend: 'rising',
+  rsRating: 75,  // estimated by rs_rating.py, 2026-12-24 (IBD 96 on 2026-10-11)
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 3, 2026)
   // ─────────────────────────────────────────────────────────────────────────

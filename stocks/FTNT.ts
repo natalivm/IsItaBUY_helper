@@ -18,7 +18,7 @@ export const FTNT = defineStock({
   debt: 497,           // Sep 30 2026 ($500M of senior notes repaid in 2026)
   beta: 0.96,
   costDebt: 0.048,
-  rsRating: 99,         // IBD RS per user, 10/10/2026 (was 95)
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Oct 28, 2026)

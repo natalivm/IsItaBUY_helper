@@ -21,8 +21,8 @@ export const WDC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 20.85,         // FY2027E non-GAAP EPS consensus post-Q1 (Investing.com, Oct 23 2026; +5.8% over 30d, +14.8% over 90d). LIKELY CONSERVATIVE: Q1A $4.64 + Q2 guide mid $5.80 = $10.44 in H1 alone, so $20.85 implies a FLAT H2 while revenue accelerates (+55% -> +66-72% y/y). Holding the Q2 run-rate through H2 gives ~$22. FY28E $32.05 (pre-Q1). MarketBeat shows $23.61 (Dec 23), basis not stated, so not adopted. Prior: $20.18 (pre-Q1 consensus).
-  rsRating: 59,           // IBD RS per user, 10/24/2026 (was 74 on 10/10, 99 in July) — still sliding despite the Q1 FY27 beat-and-raise
-  rsTrend: 'falling',     // 99 -> 74 -> 59; the price is not following the earnings
+  rsRating: 69,  // estimated by rs_rating.py, 2026-12-24 (IBD 59 on 2026-10-24)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at Q4 FY26 review: model reads HOLD on its own (base ≈ spot under the mid-cycle ~11x framework, TAILWIND/RS boost), and the old rationale ("trades ABOVE the $554 analyst median") no longer holds — stock is now below the entire $420-1,050 Street range.
 

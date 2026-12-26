@@ -20,7 +20,7 @@ export const NTAP = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 11.25,         // FY2027E non-GAAP EPS — midpoint of company guidance $11.10-11.40 (Dec 2026). H1 actual: Q2 $2.84; Q3 guide $2.85-2.95.
-  rsRating: 90,           // ESTIMATED 12/21/2026 from IBD-style weighted 12-month performance — replace with IBD's number
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // all-flash demand for AI data pipelines is driving the year; the bulk of the book is still enterprise storage
 

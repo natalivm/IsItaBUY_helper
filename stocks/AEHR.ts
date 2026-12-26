@@ -20,8 +20,8 @@ export const AEHR = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',  // guided to a 20%+ net margin this year
   baseEps: 0.9,  // est. FY27E: guidance floor of 20% non-GAAP net margin on $150M over 33.5M shares. Consensus $0.75 predates the raise; FY28E $1.38 likewise
-  rsRating: 86,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'rising',
+  rsRating: 45,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // orders come from AI processor and accelerator customers
 
   // Q1 FY27 (reported Nov 2026): revenue $33.0M (+200%). GAAP EPS $0.21,

@@ -17,7 +17,7 @@ export const RTX = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 7.70,       // FY26E adj. EPS = guide midpoint $7.65-7.75 (raised at Q3; includes ~$0.25 of one-off tariff refunds). Only pre-raise consensus found ($7.25; FY27E $7.87). Prior $7.25.
-  rsRating: 59,        // IBD RS per user, 10/11/2026 (was 43)
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24 (IBD 59 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // ratingOverride 'BUY' removed Oct 2026: it was a cap that "matched the model"; re-based to FY26E EPS (~26× today) the model reads HOLD, consistent with the "capital-preservation compounder" narrative.

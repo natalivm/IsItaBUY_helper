@@ -20,8 +20,8 @@ export const AMKR = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',  // 2026 capex of ~$2.5B depresses FCF
   baseEps: 2.5,  // FY26E consensus; FY27E $2.78 (+11%, base path the same)
-  rsRating: 24,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 35,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // Computing is 26% of sales, but total revenue was flat YoY in Q3
 
   // Q3 2026 (reported Oct 26, 2026): revenue $1.99B, flat YoY. Gross margin 18.3%

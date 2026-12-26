@@ -22,7 +22,7 @@ export const LHX = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 12.33,  // FY26E consensus, inside the GAAP guide of 12.25-12.35; FY27E 13.65 (+11%)
-  rsRating: 80,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 83,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // defense electronics, no reported AI driver
 

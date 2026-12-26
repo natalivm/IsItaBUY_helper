@@ -23,8 +23,8 @@ export const NVO = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 3.46,        // FY2026E USD EPS per ADR — stockanalysis consensus DKK 22.83 (Nov 2026, range 18.59-26.99) @ ~6.6 DKK/USD. 9M 2026 adj. EPS DKK 18.60. 2026 adj sales/OP guided −2% to +2% CER (raised from −6% to 0% at Q3). FY27E was DKK 21.94 before the print; no newer figure found. Prior: $3.32. FY2025 was ~$3.60 (DKK 23.03).
-  rsRating: 54,         // IBD RS per user, 10/10/2026 (was 50 in Jun 2026)
-  rsTrend: 'flat',      // Basing after a ~60% drawdown; recently above the 50-day but multi-year trend was down
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24 (IBD 54 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Model screens BUY (~11.5% CAGR) only because exit P/E 15x re-rates today's ~11.6x; narrative verdict is HOLD — EPS flat into 2027 (US Wegovy/Ozempic list price cut ~50%/~35% from Jan 2027), ziltivekimab ZEUS failed, Street consensus Hold with mean PT ~$46. Revisit when earnings growth resumes.
 

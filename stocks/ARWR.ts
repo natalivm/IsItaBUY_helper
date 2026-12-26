@@ -19,7 +19,7 @@ export const ARWR = defineStock({
   beta: 1.3,
   costDebt: 0.09,  // new $400M loan at SOFR + 5.5%
   modelType: 'DCF_ADVANCED',  // loss-making launch story
-  rsRating: 27,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 42,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

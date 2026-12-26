@@ -20,7 +20,7 @@ export const ORCL = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 8.10,       // FY27E (May 2027) non-GAAP EPS = company guide, now "above $8.10" (Dec 2026). H1 FY27 $3.96; Q3 guide $2.03-2.11. Prior: $6.03 (FY26 basis).
-  rsRating: 60,         // IBD RS per user, 10/10/2026 (was 47)
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-24 (IBD 60 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   ratingOverride: 'BUY',  // Q1 FY27: model screens STRONG BUY (~17x FY27E for 30%+ revenue growth and a $664B RPO), but earnings growth is being financed — TTM FCF ≈ -$29B, $125B gross debt, a $20B ATM equity raise, ~$70B FY27 capex and a RED debt-safety tier. Cheap on EPS, not on balance-sheet risk: BUY, not STRONG BUY.

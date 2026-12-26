@@ -18,8 +18,8 @@ export const SPGI = defineStock({
   debt: 15750,
   beta: 0.9,
   costDebt: 0.05,
-  rsRating: 80,        // IBD RS per user, 10/11/2026 (was 21)
-  rsTrend: 'rising',
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-24 (IBD 80 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 28, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

@@ -21,7 +21,7 @@ export const OSW = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.17,  // FY2026 adjusted: $1.14 consensus (Oct) plus ~3% est. for the raised EBITDA guide. FY27E $1.29 (Oct), base year one $1.29
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // spa operator
 

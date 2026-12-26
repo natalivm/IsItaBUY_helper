@@ -22,7 +22,7 @@ export const NUE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 20.8,  // FY26E: nine months 14.06 plus the Q4 guide midpoint 6.75. FY25 was 7.71; FY27E 20.95 (Oct, before the guide)
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // data centers use steel, but tariffs and price drive results
 

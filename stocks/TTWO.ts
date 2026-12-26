@@ -21,7 +21,7 @@ export const TTWO = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',  // adjusted EPS shows earnings power that GAAP amortization hides
   baseEps: 7.65,  // FY27E adjusted consensus, a very wide $6.00-11.20; FY26A $4.10. FY28E ~$10.38 from a summary card, year not confirmed
-  rsRating: 79,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -20,8 +20,8 @@ export const SIMO = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 13.63,         // FY2026E non-GAAP EPS — Yahoo Finance consensus (Nov 18 2026, 10 analysts, range $13.06-14.52; FY27E $21.55). Nine months $8.36 + Q4 guide at a 20% tax rate gives ~$13.5. Prior $11.14 (Sep). Base 8% CAGR leaves FY31E at ~$20, below FY27E: a surge, then a roll-over.
-  rsRating: 92,           // IBD RS per user, 10/10/2026 (was 99)
-  rsTrend: 'rising',
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at the Q2 2026 review; the rating is the model's own.
 

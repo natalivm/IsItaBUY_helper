@@ -21,7 +21,7 @@ export const MGNI = defineStock({
   costDebt: 0.07,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.17,  // est. FY2026 non-GAAP: $0.72 in nine months + about $0.45 implied by the Q4 guide. Published consensus $1.10 predates the raise; FY27E was $1.32
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

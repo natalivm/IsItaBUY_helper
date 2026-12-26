@@ -21,7 +21,7 @@ export const BB = defineStock({
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
   baseEps: 0.255,         // FY27 adjusted basic EPS guide $0.25-0.26. FY28 consensus not found
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

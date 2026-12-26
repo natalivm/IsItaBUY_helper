@@ -20,8 +20,8 @@ export const HPE = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 5.20,          // FY2027E (Oct 2027) non-GAAP EPS — guide midpoint $5.05-5.35 (consensus $5.24, range $4.69-5.61). Rolled from FY26E $3.80 now that FY26 is reported ($3.97 actual).
-  rsRating: 99,           // IBD RS per user, 10/10/2026 (was 96)
-  rsTrend: 'rising',
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 
   // Q4 FY26 UPDATE (Nov 23, 2026) — read off the earnings call

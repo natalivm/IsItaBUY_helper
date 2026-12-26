@@ -19,14 +19,8 @@ export const NU = defineStock({
   debt: 3200,
   beta: 1.55,
   costDebt: 0.07,      // EM premium
-  rsRating: 74,         // IBD RS per user, 10/27/2026 (was 98 on 10/10, 21 before that) —
-                        // 24 points given back on the Lula selloff. Still above the 70
-                        // momentum threshold in classifyStock, so the home-page group is
-                        // unchanged at PRIME_GROWTH.
-  rsTrend: 'falling',   // INFERRED from 98 -> 74 in 17 days, not read off IBD. Correct it
-                        // if the panel disagrees. It does not move the group either way
-                        // while RS stays >= 70: `hasGoodMomentum` already carries it, and
-                        // `hasMidRsRising` is only the fallback for RS 40-69.
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24 (IBD 74 on 2026-10-27)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // nuFormer: in production for credit decisioning Brazil; expanding to lending + Mexico credit cards 2026
   modelType: 'EPS_PE',
   baseEps: 0.87,       // FY2026E EPS — stockanalysis.com consensus (Nov 2026, range $0.80-0.95; FY27E $1.09, +25%). 9M 2026 NI ~$3.0B ($871M + $1.06B + ~$1.1B). Prior: $0.89 (Oct 6 2026 consensus; FY27E $1.13). H1 2026 NI $1.93B (~$0.40/sh). Prior: raised to ~$0.88 on 06/26 spot-check; prior $0.72 was set conservatively below consensus. Q1 2026 (reported May 14) NI $871M (Q1 record, +41% YoY FX-neutral), $0.18 EPS; guided ~$0.22-0.27/qtr Q2-Q3 → FY26 ~$0.85-0.95. IFRS/GAAP basis; ETR normalizes 15-20% through 2026.

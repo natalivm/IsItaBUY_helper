@@ -21,7 +21,7 @@ export const LIVN = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 4.45,  // FY26 adjusted EPS guide midpoint ($4.40-4.50); consensus was $4.36 before the raise, FY27E $4.68 (+7%)
-  rsRating: 93,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

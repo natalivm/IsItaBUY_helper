@@ -21,8 +21,8 @@ export const ADI = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 16.96,         // FY2027E (Oct 2027) adjusted EPS, consensus Dec 7 2026; FY28E $19.80. FY26A adjusted $13.05; Q1 FY27 guide $3.82 ±$0.20
-  rsRating: 62,           // ESTIMATED 12/21/2026 from IBD-style weighted 12-month performance — replace with IBD's number
-  rsTrend: 'falling',     // fell ~17% after the Nov 24 print
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
   // Q4 FY26 (reported Nov 24, 2026) — first data review

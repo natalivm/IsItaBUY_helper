@@ -20,7 +20,7 @@ export const MNST = defineStock({
   debt: 0,             // no borrowings on the Sep 30 2026 balance sheet
   beta: 0.85,
   costDebt: 0.04,
-  rsRating: 89,        // IBD RS per user, 10/11/2026 (was 82)
+  rsRating: 86,  // estimated by rs_rating.py, 2026-12-24 (IBD 89 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 5, 2026)

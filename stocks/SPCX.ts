@@ -20,8 +20,8 @@ export const SPCX = defineStock({
   beta: 1.6,  // est.; none published yet after the 2026 IPO
   costDebt: 0.055,  // est.
   modelType: 'DCF_ADVANCED',  // FY26E EPS of ~$0.30 is not representative and capex exceeds revenue
-  rsRating: 79,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // AI compute (SI segment) was $7.6B of $14.6B Q3 revenue
 
   // Q3 2026 (reported Oct 20): revenue $14.6B (+161%): SI $7.56B, Connectivity $5.25B, Space $1.77B.

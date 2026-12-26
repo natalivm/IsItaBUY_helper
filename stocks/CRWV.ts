@@ -19,9 +19,9 @@ export const CRWV = defineStock({
   beta: 2.5,  // est.: above-market risk without the full crypto/IPO-era reading
   costDebt: 0.09,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 25,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
-  aiImpact: 'TAILWIND',  // AI compute is the whole business; RS < 30 switches the rating boost off anyway
+  rsRating: 42,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
+  aiImpact: 'TAILWIND',  // AI compute is the whole business
   analystConsensus: { rating: 'Buy', targetLow: 39, targetMedian: 105, targetHigh: 268, numAnalysts: 44 },  // stockanalysis.com, Dec 11 2026
 
   // Q3 2026 (reported Nov 10, 2026): revenue $3,661M (+168%), adj. EBITDA $2,256M (62%),

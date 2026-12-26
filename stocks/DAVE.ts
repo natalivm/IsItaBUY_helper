@@ -20,8 +20,8 @@ export const DAVE = defineStock({
   costDebt: 0.04,       // Blended low — the largest tranche is a 0% coupon convertible
   modelType: 'EPS_PE',
   baseEps: 17.55,       // FY2026E adjusted EPS = guide midpoint $17.45-17.65 (raised at Q3 2026 from $17.00-17.50). Prior: $17.25. FY27E was $22.26 before the print; no post-print figure found. ADJUSTED basis — GAAP EPS is distorted by non-cash warrant/earnout fair-value swings (Q2 GAAP $0.49 vs adj $4.12). DCF distorted because the facility funds member cash advances, not corporate operations — neobank/lender => EPS_PE.
-  rsRating: 82,        // IBD RS per user, 10/10/2026 (was 92 in Jun 2026)
-  rsTrend: 'falling',
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-24 (IBD 82 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // CashAI powers underwriting, but the business is consumer cash advances, not an AI beneficiary
   ratingOverride: 'BUY',   // Held at BUY by decision, 10/23/2026. NOTE the direction flipped: this override was
                            // written in Jul 2026 to RAISE a HOLD (upside had compressed to ~6% on a +14% run,

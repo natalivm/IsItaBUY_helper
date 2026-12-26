@@ -20,7 +20,7 @@ export const PLMR = defineStock({
   costDebt: 0.065,        // est. from $5.1M quarterly interest on $315M
   modelType: 'EPS_PE',    // insurer: earnings, not cash flow
   baseEps: 10.41,         // FY26E adjusted consensus ($10.34-10.50); matches the $280-285M adjusted income guide. FY27 consensus not found
-  rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

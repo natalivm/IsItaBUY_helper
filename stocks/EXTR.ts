@@ -20,7 +20,7 @@ export const EXTR = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',  // the Street values it on non-GAAP EPS
   baseEps: 1.37,  // FY27 guide $1.35-1.39, raised past the $1.31 consensus; FY28E $1.52 (older, +16% then)
-  rsRating: 95,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue is broken out
 

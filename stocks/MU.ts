@@ -14,8 +14,8 @@ export const MU = defineStock({
   debt: 4744,          // Dec 3 2026
   beta: 1.7,
   costDebt: 0.05,
-  rsRating: 94,         // IBD RS per user, 10/10/2026 (was 99)
-  rsTrend: 'falling',
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24 (IBD 94 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   updatedOn: '12/25',
   lastReportTag: 'Q1 FY27',

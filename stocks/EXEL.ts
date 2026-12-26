@@ -20,7 +20,7 @@ export const EXEL = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.75,  // FY26E non-GAAP consensus (Nov 2026, range $3.49-3.94); FY27E $4.27 (+14%)
-  rsRating: 93,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -20,7 +20,7 @@ export const CPAY = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 28,            // FY26 adjusted guide $27.90-28.10 (the Oct consensus of $27.41 predates the raise; MarketBeat's $26.55 on Dec 18 is below the guide, so on another basis); FY27E ~$31.57 (Oct), +13%
-  rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

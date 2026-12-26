@@ -21,7 +21,7 @@ export const HAE = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.43,  // est. FY27 adjusted: FY26 $4.96 grown ~9.5%, as guided in line with revenue. Consensus was $5.31 before the raise
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

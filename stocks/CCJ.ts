@@ -23,8 +23,8 @@ export const CCJ = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 0.76,          // FY26E adjusted EPS C$1.08 (range 0.90-1.51) x 0.704; FY25A was C$1.44, so this is a soft year
-  rsRating: 28,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Oct 30, 2026, CAD): revenue C$619M (flat), adjusted net loss C$2M

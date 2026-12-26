@@ -21,7 +21,7 @@ export const FIGS = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 0.41,  // est. GAAP. Consensus EPS page not fetched: ~12% operating margin on ~$779M plus interest, after tax; matches the 53.56x forward P/E on Dec 5 (~$0.415). About $0.07-0.10 of it is one-time tariff refunds
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // apparel
 

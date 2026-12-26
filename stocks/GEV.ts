@@ -20,7 +20,7 @@ export const GEV = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 15.62,  // FY2026E adjusted EPS consensus (range $13.23-18.29; FY25 $16.67). FY27 consensus not found; forward P/E of 34.7 implies ~$23.6 NTM
-  rsRating: 69,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // the Q3 release does not break out data-center orders; TAILWIND would tip HOLD to BUY
   nextEarningsOn: '2027-01-27',  // stockanalysis

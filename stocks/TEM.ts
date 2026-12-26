@@ -20,7 +20,7 @@ export const TEM = defineStock({
   beta: 1.6,  // est.: published 3.61 is inflated by a short, volatile history
   costDebt: 0.06,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // data licensing and AI applications +33%, bookings above $550M year to date
 

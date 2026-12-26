@@ -18,8 +18,8 @@ export const AGCO = defineStock({
   debt: 2677,          // Sep 30 2026: $536M current + $2,141M long-term
   beta: 1.16,
   costDebt: 0.06,
-  rsRating: 44,         // IBD RS per user, 10/10/2026 (was 40)
-  rsTrend: 'flat',
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-24 (IBD 44 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // Q2 2026: model screens BUY/STRONG BUY on a recovery-weighted DCF, but the narrative is a timing bet that just got pushed out — FY26 EPS guide CUT to $5.50-5.75 (from ~$6), NA and LatAm still loss-making, H1 FCF negative. Hold until the cycle turn shows up in orders. (Q1 2026 had reaffirmed the HOLD thesis as a confirming quarter, not an inflection.)
   // Q3 2026 UPDATE (Oct 29, 2026)

@@ -19,7 +19,7 @@ export const OUST = defineStock({
   beta: 2.2,  // est. cap: published 5Y beta is 3.49
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',  // loss-making
-  rsRating: 80,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 57,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // robotics and industrial automation demand; no AI split reported
 

@@ -18,8 +18,8 @@ export const SPOT = defineStock({
   debt: 524,           // €452M leases × ~1.16; exchangeable notes repaid Mar 2026, no borrowings
   beta: 1.35,
   costDebt: 0.042,
-  rsRating: 94,        // IBD RS per user, 10/11/2026 (was 16)
-  rsTrend: 'rising',
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24 (IBD 94 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   // Q3 2026 UPDATE (Oct 22, 2026)
   // ─────────────────────────────────────────────────────────────────────────

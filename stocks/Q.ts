@@ -20,8 +20,8 @@ export const Q = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.00,          // FY2026E adjusted EPS = guide midpoint $4.95-5.05 (raised at Q3 2026 from $4.40-4.60). Q3 adj EPS $1.46 (+55%), Q2 $1.19, Q1 $1.08. Prior: $4.50 (Q2 guide mid).
-  rsRating: 56,           // IBD RS per user, 10/10/2026 (was 84) — stock drifted ~$131 → $117-132 range since July despite the guide raise
-  rsTrend: 'falling',
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-24 (IBD 56 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   ratingOverride: 'BUY',  // Post-Q2 2026 the base case is ~13.2% CAGR — a hair over the 13% soft STRONG-BUY line (TAILWIND boost), so the model would flip BUY↔STRONG BUY on small price moves. BUY is the real read: valuation de-rated to ~28× FY26E on a big guide raise, but semi-materials are cyclical and RS has cooled (84→56).
 

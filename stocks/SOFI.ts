@@ -25,8 +25,8 @@ export const SOFI = defineStock({
   baseEps: 0.90,       // FY27E EPS = COMPANY OUTLOOK, introduced at Q3 2026. Re-based off FY26
                        // ($0.61, raised from ~$0.60) for the same reason as CLS: a flat epsCagr
                        // cannot express a guided +47.5% then a fade. Growth cut in the same edit.
-  rsRating: 32,        // IBD RS per user, 10/11/2026 (was 37)
-  rsTrend: 'falling',
+  rsRating: 52,  // estimated by rs_rating.py, 2026-12-24 (IBD 32 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

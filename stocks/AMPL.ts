@@ -20,7 +20,7 @@ export const AMPL = defineStock({
   beta: 1.33,             // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

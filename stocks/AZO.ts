@@ -20,8 +20,8 @@ export const AZO = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 170.13,     // FY27E (Aug 2027) EPS — stockanalysis consensus (Nov 3 2026, range $164.05-182.14; was $170.78 on Oct 9). Pre-dates the Dec 8 print; post-print Zacks $161.94, MarketBeat $167.66. FY28E was $192.37. FY26A $152.55 (Q4 $56.05, helped ~145bps of GM by tariff refunds + 105bps LIFO). Prior $144.9 was an FY26 estimate.
-  rsRating: 44,         // IBD RS per user, 10/11/2026 (was 16)
-  rsTrend: 'rising',
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-24 (IBD 44 on 2026-10-11)
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   // Q1 FY27 UPDATE (Dec 8, 2026)
   // ─────────────────────────────────────────────────────────────────────────

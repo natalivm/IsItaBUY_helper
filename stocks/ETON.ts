@@ -21,7 +21,7 @@ export const ETON = defineStock({
   costDebt: 0.09,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.55,  // est. FY26 non-GAAP diluted: 9M $1.08 + ~$0.47 Q4. Consensus was $1.40 before Q3 and the guidance raise
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

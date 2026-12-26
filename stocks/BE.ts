@@ -21,7 +21,7 @@ export const BE = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 3.27,          // FY26E adjusted EPS, 25 analysts, range $2.98-3.57 (FY25A $0.76)
-  rsRating: 90,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',    // the Q3 release names hyperscalers as early customers but gives no AI revenue figure; RS already gives the same boost
 

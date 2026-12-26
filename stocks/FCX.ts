@@ -22,7 +22,7 @@ export const FCX = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.14,  // FY26E adjusted consensus (Nov 2026); FY27E 4.22 (+34%)
-  rsRating: 56,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 53,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // data centers help copper demand, no reported split
 

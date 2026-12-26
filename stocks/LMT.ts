@@ -18,7 +18,7 @@ export const LMT = defineStock({
   debt: 20498,         // Sep 27 2026, all long-term
   beta: 0.52,
   costDebt: 0.045,
-  rsRating: 51,        // IBD RS per user, 10/11/2026 (was 38)
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24 (IBD 51 on 2026-10-11)
   rsTrend: 'rising',
   // ratingOverride removed Oct 2026: re-based to FY26E EPS the model itself reads HOLD (base CAGR ~6%), matching the narrative.
   aiImpact: 'NEUTRAL',

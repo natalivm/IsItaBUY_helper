@@ -20,7 +20,7 @@ export const EME = defineStock({
   costDebt: 0.052,
   baseEps: 35.00,           // FY26E non-GAAP EPS = guide midpoint $34.50-35.50 (raised at Q3 from $32.00-33.25); post-print consensus $34.94 (Nov 17). FY25A $25.87. FY27E $41.29 (Zacks, Dec 22; $36.75 before the raise)
   modelType: 'EPS_PE',
-  rsRating: 88,             // IBD RS per user, 10/11/2026 (was 83)
+  rsRating: 72,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-11)
   rsTrend: 'rising',
   // ratingOverride 'HOLD' dropped per user 10/11/2026 — RS 88 rising met the upgrade trigger; the model's BUY (~9% base CAGR, quality-boosted) stands.
   aiImpact: 'TAILWIND',

@@ -20,7 +20,7 @@ export const GMAB = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.3,  // FY26E adjusted USD per ADS, consensus Oct 26 2026 (range $1.17-1.69), down from $1.77 in FY25 on Merus costs; FY27E $1.87
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -19,8 +19,8 @@ export const IOVA = defineStock({
   beta: 1.3,  // published 0.76; 1.3 used for a cash-burning biotech
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // loss-making commercial biotech
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 73,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 5, 2026)

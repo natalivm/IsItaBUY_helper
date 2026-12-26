@@ -20,7 +20,7 @@ export const CRCL = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 1.15,  // FY2026E non-GAAP consensus, Oct 2026 (range $0.94-1.92). FY27 not found; Nov forward P/E of 44.9 implies ~$1.10
-  rsRating: 22,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 34,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Buy', targetLow: 37, targetMedian: 100.91, targetHigh: 243, numAnalysts: 29 },  // stockanalysis.com, Oct 2026, before the latest report. After it: average $91.44 (MarketBeat, Nov 12); rating not seen

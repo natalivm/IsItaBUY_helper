@@ -29,8 +29,8 @@ export const STRL = defineStock({
                                // arguing with. FY25A $10.88, so FY26 is +101%. FY27E $28.10 (9 analysts, $26.24-30.38),
                                // +29% on FY26. Prior $20.04 was the pre-Q3 consensus off the August guide.
 
-  rsRating: 40,                 // IBD RS per user, 11/07/2026 (was 77 on 10/11, 96 before that)
-  rsTrend: 'falling',
+  rsRating: 35,  // estimated by rs_rating.py, 2026-12-24 (IBD 40 on 2026-11-07)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',        // Data centers + semiconductor campuses drive E-Infrastructure; CEC adds turnkey electrical
   // Q2 2026 UPDATE (Aug 3, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

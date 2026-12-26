@@ -21,8 +21,8 @@ export const CAKE = defineStock({
   costDebt: 0.02,
   modelType: 'EPS_PE',  // FCF margin is around 5%
   baseEps: 4.69,  // FY26E adjusted consensus ($4.05-5.12), set before the Q3 report; nine months were $3.50. FY25A $3.77. FY27E $5.20 (+11%), also from before the report
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Oct 27, 2026): revenue $1,033M (+14%), Cheesecake Factory

@@ -18,8 +18,8 @@ export const ASTS = defineStock({
   debt: 4092,           // Sep 30 2026: long-term debt, net $4,084M + current portion $9M (was 2990; $2.2B of debt raised in 9M 2026)
   beta: 1.46,
   costDebt: 0.03,
-  rsRating: 3,         // IBD RS per user, 10/11/2026 (was 73)
-  rsTrend: 'falling',
+  rsRating: 22,  // estimated by rs_rating.py, 2026-12-24 (IBD 3 on 2026-10-11)
+  rsTrend: 'flat',
   ratingOverride: 'HOLD',  // Pins HOLD: speculative pre-revenue satellite name with falling RS — keep at HOLD regardless of model drift (model reads STRONG BUY on a 2029-30 ramp it cannot yet underwrite).
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 9, 2026)

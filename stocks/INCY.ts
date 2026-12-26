@@ -18,8 +18,8 @@ export const INCY = defineStock({
   debt: 32,            // finance leases only
   beta: 0.65,
   costDebt: 0.04,
-  rsRating: 91,        // IBD RS per user, 10/11/2026 (was 65)
-  rsTrend: 'rising',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 91 on 2026-10-11)
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Model screens BUY but the Jakafi loss-of-exclusivity overhang (~2028) caps the multiple and the Street is split (15 of 28 Hold). HOLD.
   // Q3 2026 UPDATE (Oct 29, 2026)

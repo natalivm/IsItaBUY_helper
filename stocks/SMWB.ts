@@ -18,8 +18,8 @@ export const SMWB = defineStock({
   debt: 43.2,          // operating leases only; no borrowings, $75M credit line undrawn
   beta: 1.62,
   costDebt: 0.0,
-  rsRating: 86,        // IBD RS per user, 10/11/2026 (was 38)
-  rsTrend: 'rising',
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24 (IBD 86 on 2026-10-11)
+  rsTrend: 'flat',
   ratingOverride: 'HOLD',  // Model STRONG BUY/BUY on thin-margin FCF compounding, but a sub-$1B small-cap with structural AI-disruption risk to its core data asset; Street PT only ~$9-12. RS has turned strong (38 → 86, Oct 2026), but the business-model risk, not momentum, drives the HOLD.
   // Q3 2026 UPDATE (Nov 17, 2026)
   // ─────────────────────────────────────────────────────────────────────────

@@ -21,7 +21,7 @@ export const CAR = defineStock({
   costDebt: 0.072,  // $108M a quarter of interest on $6.0B
   modelType: 'EPS_PE',  // heavy debt on a tiny share count and thin FCF
   baseEps: 5.33,  // FY27E adjusted consensus, used as the base because FY26E ($3.08, range $1.83-4.70) is depressed. FY25A $3.84
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

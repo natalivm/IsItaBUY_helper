@@ -20,7 +20,7 @@ export const CEG = defineStock({
   costDebt: 0.0525,
   modelType: 'EPS_PE',
   baseEps: 12.65,      // FY26E adjusted operating EPS = guide midpoint $12.50-12.80 (raised and narrowed at Q3 2026 from $11.50-12.50; consensus $12.51, FY27E $13.43). Q3 $5.06 (vs $3.04). Prior: $12.00.
-  rsRating: 90,         // IBD RS per user, 10/10/2026 (was 17)
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 90 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 9, 2026)

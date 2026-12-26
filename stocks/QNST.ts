@@ -21,7 +21,7 @@ export const QNST = defineStock({
   costDebt: 0.07,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.59,  // FY27E adjusted consensus $1.59 (1.44-1.70), dated Oct 2026, BEFORE the raised guide; Q1 alone was $0.50. FY28E $1.87 (+17.6%); FY26A $1.27
-  rsRating: 95,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -17,8 +17,8 @@ export const SNOW = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 2.22,          // FY27E non-GAAP EPS — stockanalysis consensus Oct 7 2026 (FY28E $3.01, +36%), $2.23 on Nov 12. No post-Q3 non-GAAP figure was found (MarketBeat's -$1.39 looks GAAP): op margin guide rose to 15%, but Q3 EPS missed ($0.57 vs $0.60). Q2 FY27 raised FY27 product revenue to $6.07B and op margin to 14.5%. Earlier (post-Q1): Q1 actuals $0.39 vs $0.32 (+22% beat). FY27 guided $5.84B product revenue + 13.5% non-GAAP op margin (raised from 12.5%); at ~20% non-GAAP tax + ~$180M interest income on $4B liquid ÷ ~348M diluted shares ≈ $2.20 full year.
-  rsRating: 98,          // IBD RS per user, 10/10/2026 (was 72)
-  rsTrend: 'rising',      // +24% post-Q1, +23% post-Q2; ~$218 (late May) → ~$369
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-24 (IBD 98 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   updatedOn: '12/25',
   lastReportTag: 'Q3 FY27',

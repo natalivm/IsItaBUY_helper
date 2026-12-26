@@ -20,8 +20,8 @@ export const RKLB = defineStock({
   costDebt: 0.05,
   // ratingOverride 'HOLD' removed 10/11/2026: it split the difference between a deeply overvalued DCF and extreme RS momentum; RS has collapsed (98 → 25), so the model's OVERVALUED stands.
 
-  rsRating: 25,           // IBD RS per user, 10/11/2026 (was 98)
-  rsTrend: 'falling',
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-24 (IBD 25 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 9, 2026)
   // ─────────────────────────────────────────────────────────────────────────

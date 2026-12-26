@@ -18,8 +18,8 @@ export const ETN = defineStock({
   debt: 20106,         // Sep 30 2026 ($1,594M short-term + $710M current + $17,802M long-term); up sharply with the Boyd Thermal acquisition
   beta: 1.16,
   costDebt: 0.045,
-  rsRating: 88,        // IBD RS per user, 10/11/2026 (was 73)
-  rsTrend: 'rising',
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // Floors ETN at HOLD: base DCF reads below spot on a high-multiple electrical name, but OVERVALUED overstates a quality compounder. Matches the TAILWIND-boosted model today.
   // Q3 2026 UPDATE (Nov 3, 2026)

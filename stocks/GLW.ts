@@ -25,8 +25,8 @@ export const GLW = defineStock({
                        // consensus: H1 $1.48 + Q3 actual $0.91 + Q4 guide midpoint $0.98. The guide
                        // range puts FY26 at $3.35-3.39. Was $3.29 (stockanalysis consensus, Oct 9).
                        // FY25 core EPS $2.52; FY27E consensus $4.37.
-  rsRating: 78,        // IBD RS per user, 10/12/2026
-  rsTrend: 'falling',
+  rsRating: 45,  // estimated by rs_rating.py, 2026-12-24 (IBD 78 on 2026-10-12)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 28, 2026) — initial coverage
   // ─────────────────────────────────────────────────────────────────────────

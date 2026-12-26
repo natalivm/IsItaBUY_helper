@@ -20,7 +20,7 @@ export const LQDA = defineStock({
   beta: 1.1,  // est.: published 0.61 is too low for a one-product biotech
   costDebt: 0.09,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 92,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

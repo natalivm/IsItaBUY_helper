@@ -20,7 +20,7 @@ export const LITE = defineStock({
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net loss $6.58B against $874M of operating income)
   baseEps: 25.04,         // FY27E (Jun 2027) non-GAAP consensus, 22 analysts, range $21.20-27.08; FY26A $8.67
-  rsRating: 67,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // AI optics is what is more than doubling revenue
 

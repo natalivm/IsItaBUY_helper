@@ -20,7 +20,7 @@ export const S = defineStock({
   beta: 1.2,  // est.; the published 5Y beta of 0.55 is implausibly low for this stock
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI features sell the product; no AI revenue figure in the release
 

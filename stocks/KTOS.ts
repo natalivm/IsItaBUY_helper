@@ -20,7 +20,7 @@ export const KTOS = defineStock({
   beta: 1.24,
   costDebt: 0.06,  // est.
   modelType: 'DCF_ADVANCED',  // GAAP profit is near zero, and adjusted EPS (0.81 FY26E, 1.11 FY27E) leaves out ~$67M of stock pay
-  rsRating: 26,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // drones and engines, no reported AI revenue
 

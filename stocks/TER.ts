@@ -20,7 +20,7 @@ export const TER = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 9.44,       // FY26E non-GAAP EPS consensus (Nov 24 2026; range $9.40-9.55; was $9.09). Nine months actual $7.31 + Q4 guide midpoint $2.10 = $9.41.
-  rsRating: 97,         // IBD RS per user, 10/11/2026 (was 99)
+  rsRating: 38,  // estimated by rs_rating.py, 2026-12-24 (IBD 97 on 2026-10-11)
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Oct 27, 2026; call Oct 28) — read off the earnings call
   // ─────────────────────────────────────────────────────────────────────────

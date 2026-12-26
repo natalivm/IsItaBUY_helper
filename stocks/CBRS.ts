@@ -19,7 +19,7 @@ export const CBRS = defineStock({
   beta: 2.0,  // est.: too little trading history
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',  // GAAP loss-making; FY26E EPS of $0.28 is not representative
-  rsRating: 23,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 44,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // AI compute is the whole business; RS below 30 disables the boost
 

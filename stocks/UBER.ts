@@ -18,8 +18,8 @@ export const UBER = defineStock({
   debt: 15700,             // Sep 30 2026 long-term debt (8-K; $10.5B at YE25)
   beta: 1.35,
   costDebt: 0.065,
-  rsRating: 46,            // IBD RS per user, 10/11/2026 (was 22)
-  rsTrend: 'rising',
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-24 (IBD 46 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 4, 2026)
   // ─────────────────────────────────────────────────────────────────────────

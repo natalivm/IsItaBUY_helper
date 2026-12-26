@@ -21,8 +21,8 @@ export const TEAM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.48,  // FY27E consensus, non-GAAP (Nov 19 2026), below FY26 $5.85. FY+1 consensus: not found (paywalled)
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // cloud is accelerating, but seat-based software is also exposed to AI agents
 
   // Q1 FY27 (reported Nov 5, 2026): revenue $1,772M (+24%), cloud $1,303M (+31%),

@@ -21,7 +21,7 @@ export const CRAI = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.62,  // FY2026E non-GAAP consensus $8.62 (8.51-8.82); FY27E $9.62 (+11.6%); FY25A $8.23
-  rsRating: 93,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

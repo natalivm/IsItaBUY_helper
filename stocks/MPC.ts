@@ -20,7 +20,7 @@ export const MPC = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 28.8,  // NORMALIZED: two-thirds FY25 actual $10.70, one-third FY26E consensus $65.07 (range $42.53-79.20). Refining booms revert fast, so FY26 gets less weight than for the oil majors. FY27 consensus not found; forward P/E of 5.7 implies ~$73 NTM
-  rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetAvg: 437.75, numAnalysts: 17, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $236-560, median $470 (Oct 27)

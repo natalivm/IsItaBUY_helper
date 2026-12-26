@@ -20,8 +20,8 @@ export const TXN = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 9.06,          // FY2026E EPS, consensus ~$9.06 (Dec 2026); FY27E ~$11.60 (+28%, up from ~$10.10 ninety days earlier), high $13.50
-  rsRating: 82,           // ESTIMATED 12/21/2026 from IBD-style weighted 12-month performance — replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',    // data-center sales nearly doubled, but it is still a minority of an industrial/auto-driven book
 
   // Q3 2026 (reported Oct 21, 2026) — first data review

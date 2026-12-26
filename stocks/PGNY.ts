@@ -21,7 +21,7 @@ export const PGNY = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 2.11,  // FY26 adjusted EPS guide midpoint ($2.09-2.13); FY27E consensus $2.38 (+13%). GAAP guide is $1.30-1.35
-  rsRating: 95,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

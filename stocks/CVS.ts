@@ -21,7 +21,7 @@ export const CVS = defineStock({
   costDebt: 0.05,  // est.: ~$3.0B a year of interest
   modelType: 'EPS_PE',  // FCF margin is structurally below 5%
   baseEps: 8.2,  // FY26 guidance is at least $8.20, raised after the Oct consensus of $8.04. FY27 outlook at least $8.65 (+5.5%)
-  rsRating: 78,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 72,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

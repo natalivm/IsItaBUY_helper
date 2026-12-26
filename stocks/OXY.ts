@@ -20,8 +20,8 @@ export const OXY = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 4.57,  // NORMALIZED: average of FY25 actual $2.21 and FY26E consensus $6.93 (range $5.55-8.55). FY26 is inflated by the 2026 oil spike. FY27 consensus not found; forward P/E of 10.5 implied ~$6.1 NTM in October
-  rsRating: 80,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'falling',
+  rsRating: 75,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetAvg: 67.71, asOf: 'Nov 15, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Dec 10. Before it: Buy, $60-82, median $70
 

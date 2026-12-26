@@ -28,8 +28,8 @@ export const APH = defineStock({
                        // Was $2.68, the Oct 8 figure, which the Q3 beat has overtaken. Post-split basis
                        // throughout. TIKR's NTM P/E of 21.39x implies $3.49 for the next twelve months,
                        // which brackets FY27 and sits above the $3.33 FY27E this file carried.
-  rsRating: 98,         // IBD RS per user, 10/10/2026 (was 80)
-  rsTrend: 'rising',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 98 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

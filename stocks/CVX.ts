@@ -20,7 +20,7 @@ export const CVX = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 12.8,  // NORMALIZED: average of FY25 actual $7.29 and FY26E consensus $18.34 (range $16.40-20.78). FY26 is inflated by the 2026 oil and refining spike. FY27 consensus not found; forward P/E of 10.9 implies ~$18.5 NTM
-  rsRating: 90,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   nextEarningsOn: '2027-01-29',  // stockanalysis

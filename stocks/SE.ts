@@ -21,7 +21,7 @@ export const SE = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.72,  // FY2026E adjusted EPS consensus (Dec 2026). FY27E $4.73 (+27%), so base year one of $4.39 is below the Street after the Q3 miss
-  rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 55,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // AI is a cost here so far, not a revenue line
 

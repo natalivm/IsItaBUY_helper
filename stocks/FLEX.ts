@@ -20,8 +20,8 @@ export const FLEX = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.00,       // FY27E (Mar 2027) adj. EPS = guide midpoint $4.84-5.16 (raised again at Q2 FY27; consensus $5.04, Nov 24 2026). Prior $4.58.
-  rsRating: 88,         // IBD RS per user, 10/10/2026 (was 91)
-  rsTrend: 'flat',
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q2 FY27 UPDATE (Oct 28, 2026)
   // ─────────────────────────────────────────────────────────────────────────

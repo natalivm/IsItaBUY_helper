@@ -21,7 +21,7 @@ export const KMB = defineStock({
   costDebt: 0.048,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.94,  // est.: next-12-month EPS implied by the 15.6x forward P/E on the Nov 18 page, i.e. after the share issue. Pre-deal FY26E was $7.39 and FY27E $7.40
-  rsRating: 80,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

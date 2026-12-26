@@ -21,7 +21,7 @@ export const CACI = defineStock({
   modelType: 'EPS_PE',    // Converted from DCF: low beta (0.58) made the Gordon perpetuity explode (base ~$1,616 vs ~$620 prose). Defense-IT has clean, stable adjusted EPS — EPS×P/E is the right frame and lands targets on the street.
   // ratingOverride 'BUY' dropped per user 10/11/2026 — the model's HOLD (base ~6% 5yr CAGR at 16× exit) stands.
 
-  rsRating: 92,          // IBD RS per user, 10/11/2026 (was 28)
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Oct 21, 2026)

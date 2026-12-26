@@ -20,7 +20,7 @@ export const CBOE = defineStock({
   costDebt: 0.036,        // $39.6M interest over nine months on ~$1.44B
   modelType: 'EPS_PE',
   baseEps: 14.14,         // FY26E adjusted consensus (Oct 23, before Q3; range $13.84-14.36); FY25A $10.67. FY27 consensus not found
-  rsRating: 93,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -20,8 +20,8 @@ export const UMAC = defineStock({
   beta: 2.0,  // est.; the published 14.74 reflects a short, erratic history
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // loss-making and early
-  rsRating: 28,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // drone parts
 
   // Q3 2026 (reported Nov 5): revenue $13.9M (+551% YoY, -17% QoQ), gross margin 35.4%, net loss

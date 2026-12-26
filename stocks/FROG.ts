@@ -20,7 +20,7 @@ export const FROG = defineStock({
   beta: 1.24,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

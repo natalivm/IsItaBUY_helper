@@ -20,8 +20,8 @@ export const CRDO = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 6.32,       // FY27E (Apr 2027) non-GAAP EPS — stockanalysis consensus (Dec 14 2026; range $6.03-6.50). Q1 $1.20 + Q2 $1.36, so H2 must earn ~$3.76. Prior $3.12 was the FY26 basis.
-  rsRating: 93,         // IBD RS per user, 10/10/2026 (was 85)
-  rsTrend: 'rising',
+  rsRating: 31,  // estimated by rs_rating.py, 2026-12-24 (IBD 93 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q2 FY27 UPDATE (Dec 1, 2026)
   // ─────────────────────────────────────────────────────────────────────────

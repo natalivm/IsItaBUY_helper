@@ -21,8 +21,8 @@ export const MNDY = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.5,  // FY26E consensus, non-GAAP (Oct 23 2026). Nine months already $4.70, but Q3 net income exceeded op income, so the normalized figure is kept. FY+1 consensus: not found (paywalled)
-  rsRating: 54,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
-  rsTrend: 'flat',
+  rsRating: 57,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'DISRUPTION_RISK',  // AI ARR is only $36M, while AI tools threaten seat growth at small customers
 
   // Q3 2026 (reported Nov 9, 2026): revenue $377.5M (+19%), NRR 108%, non-GAAP EPS $2.14

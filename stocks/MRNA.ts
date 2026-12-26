@@ -19,7 +19,7 @@ export const MRNA = defineStock({
   beta: 1.12,  // stockanalysis, Dec 2026
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',  // GAAP loss-making until 2028+; value sits in a cancer-vaccine launch
-  rsRating: 97,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

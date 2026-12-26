@@ -20,7 +20,7 @@ export const XOM = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 10.2,  // NORMALIZED: average of FY25 actual $6.99 and FY26E consensus $13.49 (range $12.63-14.38). FY26 is inflated by the 2026 oil and refining spike. FY27 consensus not found; forward P/E of 11.4 implies ~$14.1 NTM
-  rsRating: 89,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 85,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 162, targetMedian: 182, targetHigh: 213, numAnalysts: 27 },  // stockanalysis, Dec 18 2026

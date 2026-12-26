@@ -20,7 +20,7 @@ export const VLO = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 26.95,  // NORMALIZED: two-thirds FY25 actual $10.61, one-third FY26E consensus $59.64 (range $55.17-65.70), same method as MPC. FY27 consensus not found; forward P/E of 5.5 implies ~$59 NTM
-  rsRating: 94,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetAvg: 415.32, asOf: 'Dec 15, 2026' },  // MarketBeat, after the latest report. Several targets were cut and two ratings raised in the days after. Before it: $238-530, median $435

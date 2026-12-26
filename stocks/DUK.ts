@@ -21,7 +21,7 @@ export const DUK = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.75,  // FY2026E adjusted EPS = midpoint of the $6.70-6.80 guide (narrowed Nov 5). FY27 consensus not found; forward P/E of 18.1 implies ~$6.95 NTM
-  rsRating: 86,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

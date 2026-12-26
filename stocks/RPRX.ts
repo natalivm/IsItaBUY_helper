@@ -20,7 +20,7 @@ export const RPRX = defineStock({
   costDebt: 0.042,  // est.: ~$355M interest
   modelType: 'EPS_PE',
   baseEps: 5.32,  // FY26E adjusted consensus (Oct 2026, before the guidance raise); FY27E $5.80 (+9%). GAAP EPS is distorted by royalty accounting
-  rsRating: 93,  // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

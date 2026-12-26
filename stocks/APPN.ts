@@ -20,7 +20,7 @@ export const APPN = defineStock({
   beta: 0.92,
   costDebt: 0.07,         // est. from $11.3M of interest in nine months
   modelType: 'DCF_ADVANCED',
-  rsRating: 96,           // ESTIMATED 12/25/2026 from candles, replace with IBD's number
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
