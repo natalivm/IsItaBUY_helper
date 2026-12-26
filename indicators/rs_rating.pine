@@ -1,0 +1,151 @@
+//@version=6
+// RS Rating, IBD style: how strong this stock is against the rest of the US market, 1 to 99.
+//
+// How IBD does it: every stock in its database is ranked on 12-month price performance, the latest
+// quarter weighted heaviest. 90 means ahead of 90% of STOCKS. It is not a comparison with the
+// S&P 500 or QQQ, and the sector plays no part. (IBD's separate "RS line" is price / S&P 500.)
+//
+// The problem in Pine: a script sees one chart, never 5,000. So the ranking is done outside, by
+// rs_rating.py, and what it found is stored below as a yardstick: month by month, where the median US
+// stock's score sat and how spread out the field was. Between refreshes the yardstick rides on SPY and
+// IWM, which the script reads live. Replayed over four years, that costs about 1 point after a week and
+// 3 after a quarter, so refresh it every month or two (python3 rs_rating.py --apply, paste again).
+//
+// Two numbers, on purpose:
+//   RS     on IBD's scale. Checked on 95 dated IBD ratings: typical miss 6 points, sometimes 20+. IBD's
+//          exact formula is unpublished; this is an estimate, not its number.
+//   Beats  the plain rank, the % of US stocks this one is ahead of. It runs lower than RS through the
+//          middle because IBD's own numbers do.
+indicator("RS Rating (IBD style)", "RS", overlay = false, precision = 0, max_bars_back = 400)
+
+// ───────────── Inputs ─────────────
+const string S_IBD   = "IBD scale"
+const string S_PLAIN = "Plain rank"
+scaleIn = input.string(S_IBD, "Line shows", options = [S_IBD, S_PLAIN], tooltip = "IBD scale is comparable with the RS Rating on investors.com and MarketSurge. Plain rank is the % of US stocks this one is ahead of.")
+strong  = input.int(80, "Strong at or above", minval = 50, maxval = 99, tooltip = "80 is IBD's usual floor for a leader.")
+weak    = input.int(40, "Weak below", minval = 1, maxval = 50)
+showTbl = input.bool(true, "Table")
+
+const color C_UP   = #089981
+const color C_DOWN = #f23645
+const color C_MID  = #787b86
+
+// ───────────── Yardstick ─────────────
+// <yardstick> written by rs_rating.py --apply; do not edit by hand
+const string YARD_DATE = "2026-12-24"
+const float IBD_SHIFT = 0.74
+var array<int> yardDay = array.from(20221230, 20230131, 20230228, 20230331, 20230428, 20230531, 20230630, 20230731, 20230831, 20230929, 20231031, 20231130, 20231229, 20240131, 20240229, 20240328, 20240430, 20240531, 20240628, 20240731, 20240830, 20240930, 20241031, 20241129, 20241231, 20250131, 20250228, 20250331, 20250430, 20250530, 20250630, 20250731, 20250829, 20250930, 20251031, 20251128, 20251231, 20260130, 20260227, 20260331, 20260430, 20260529, 20260630, 20260731, 20260831, 20260930, 20261030, 20261130, 20261224)
+var array<float> yardMid = array.from(-0.0156, -0.0009, -0.0062, -0.0224, -0.0365, -0.0439, -0.0442, -0.0420, -0.0376, -0.0313, -0.0376, -0.0347, -0.0329, -0.0357, -0.0465, -0.0451, -0.0352, -0.0342, -0.0485, -0.0440, -0.0401, -0.0294, -0.0355, -0.0430, -0.0360, -0.0357, -0.0201, -0.0123, -0.0194, -0.0248, -0.0356, -0.0408, -0.0319, -0.0437, -0.0568, -0.0574, -0.0494, -0.0398, -0.0375, -0.0324, -0.0560, -0.0765, -0.0805, -0.0516, -0.0400, -0.0549, -0.0526, -0.0498, -0.0575)
+var array<float> yardWidth = array.from(0.2533, 0.1726, 0.1733, 0.2073, 0.2263, 0.2151, 0.1997, 0.1806, 0.1955, 0.1987, 0.2393, 0.2123, 0.1998, 0.2175, 0.2120, 0.2172, 0.2079, 0.2131, 0.2183, 0.2149, 0.2346, 0.2225, 0.2155, 0.2379, 0.2273, 0.2294, 0.2272, 0.2512, 0.2570, 0.2258, 0.2166, 0.2114, 0.2037, 0.2318, 0.2315, 0.2433, 0.2493, 0.2695, 0.2823, 0.2920, 0.2688, 0.2448, 0.2729, 0.2789, 0.2449, 0.2410, 0.2981, 0.3703, 0.3713)
+var array<float> shapePast = array.from(-4.380, -2.820, -1.922, -1.150, -0.800, -0.573, -0.423, -0.300, -0.205, -0.127, -0.061, 0.000, 0.060, 0.121, 0.185, 0.256, 0.332, 0.427, 0.552, 0.726, 1.073, 1.463, 1.996)
+var array<float> shapeNow = array.from(-5.475, -3.441, -2.234, -1.411, -0.954, -0.690, -0.481, -0.317, -0.198, -0.111, -0.049, 0.000, 0.047, 0.100, 0.148, 0.195, 0.250, 0.310, 0.380, 0.469, 0.638, 0.857, 1.144)
+var array<float> shapeP = array.from(0.01, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.975, 0.99)
+// </yardstick>
+
+// ───────────── Score ─────────────
+// Four quarters of log return, newest first. The weights are fitted to IBD's published ratings; the
+// 40/20/20/20 of most clones misses those by more. A quarter before the stock was listed counts as
+// flat, and under one quarter of history there is no rating.
+const int LEG = 63
+leg(int n) =>
+    nz(math.log(close[LEG * n] / close[LEG * (n + 1)]))
+
+scoreNow() =>
+    float s = 0.55 * leg(0) + 0.25 * leg(1) + 0.15 * leg(2) + 0.05 * leg(3)
+    bar_index >= LEG ? s : na
+
+// The score now and 1 week, 1 month and 3 months of sessions back, the 3-month return, and the bar count.
+daily() =>
+    float s = scoreNow()
+    [s, s[5], s[21], s[63], close / close[LEG] - 1, bar_index]
+
+days() =>
+    int d = year * 372 + month * 31 + dayofmonth
+    [d, d[5], d[21], d[63]]
+
+// The standard ticker, so a Heikin Ashi or Renko chart is still rated on real prices.
+string sym = ticker.standard(syminfo.tickerid)
+[s0, s1, s2, s3, ret, bars] = request.security(sym, "D", daily())
+[d0, d1, d2, d3]            = request.security(sym, "D", days())
+[a0, a1, a2, a3, retA, ba]  = request.security("AMEX:SPY", "D", daily())
+[b0, b1, b2, b3, retB, bb]  = request.security("AMEX:IWM", "D", daily())
+float retQ                  = request.security("NASDAQ:QQQ", "D", close / close[LEG] - 1)
+
+// ───────────── Rank ─────────────
+// Straight-line lookup of x in xs (ascending), read off ys. Flat past either end.
+interp(float x, array<float> xs, array<float> ys) =>
+    int   n = xs.size()
+    float r = ys.last()
+    if x <= xs.first()
+        r := ys.first()
+    else if x < xs.last()
+        for i = 1 to n - 1
+            if x < xs.get(i)
+                r := ys.get(i - 1) + (ys.get(i) - ys.get(i - 1)) * (x - xs.get(i - 1)) / (xs.get(i) - xs.get(i - 1))
+                break
+    r
+
+// yyyymmdd dates to the same running count days() makes, once.
+var array<float> yardX = array.new<float>()
+if barstate.isfirst
+    for d in yardDay
+        yardX.push(int(d / 10000) * 372 + int(d % 10000 / 100) * 31 + d % 100)
+
+// Share of US stocks behind this score, 0.01 to 0.99.
+beats(float s, float spy, float iwm, int day) =>
+    float x = (s - (spy + iwm) / 2 - interp(day, yardX, yardMid)) / interp(day, yardX, yardWidth)
+    array<float> shape = day > yardX.get(yardX.size() - 2) ? shapeNow : shapePast
+    na(x) ? na : interp(x, shape, shapeP)
+
+rating(float p, bool ibd) =>
+    float q = ibd ? 1 / (1 + math.exp(-(math.log(p / (1 - p)) + IBD_SHIFT))) : p
+    na(p) ? na : math.max(1, math.min(99, math.ceil(99 * q)))
+
+float p0 = beats(s0, a0, b0, d0)
+float p1 = beats(s1, a1, b1, d1)
+float p2 = beats(s2, a2, b2, d2)
+float p3 = beats(s3, a3, b3, d3)
+bool  ibd = scaleIn == S_IBD
+float rs  = rating(p0, ibd)
+
+// ───────────── Plots ─────────────
+tone(float r) =>
+    na(r) ? C_MID : r >= strong ? C_UP : r < weak ? C_DOWN : C_MID
+
+plot(rs, "RS", color = tone(rs), linewidth = 2)
+hStrong = hline(strong, "Strong", color = color.new(C_UP, 40), linestyle = hline.style_dashed)
+hWeak   = hline(weak, "Weak", color = color.new(C_DOWN, 40), linestyle = hline.style_dashed)
+hTop    = hline(99, "Top", color = color.new(C_MID, 80))
+hLow    = hline(1, "Bottom", color = color.new(C_MID, 80))
+fill(hStrong, hTop, color = color.new(C_UP, 92), title = "Strong zone")
+fill(hWeak, hLow, color = color.new(C_DOWN, 92), title = "Weak zone")
+
+alertcondition(ta.crossover(rs, strong - 0.5), "RS turned strong", "RS Rating reached the strong zone")
+alertcondition(ta.crossunder(rs, strong - 0.5), "RS lost strong", "RS Rating fell out of the strong zone")
+
+// ───────────── Table ─────────────
+var table t = table.new(position.top_right, 2, 9, bgcolor = color.new(color.black, 25))
+row(int r, string k, string v, color c) =>
+    t.cell(0, r, k, text_color = color.gray, text_size = size.small, text_halign = text.align_left)
+    t.cell(1, r, v, text_color = c, text_size = size.small, text_halign = text.align_right)
+
+was(float r) =>
+    na(r) ? "—" : str.tostring(r, "#")
+
+edge(int r, string k, float d) =>
+    row(r, k, na(d) ? "—" : (d >= 0 ? "+" : "") + str.tostring(d * 100, "0.0") + "%", na(d) ? C_MID : d >= 0 ? C_UP : C_DOWN)
+
+if showTbl and barstate.islast
+    float big = rating(p0, true)
+    t.cell(0, 0, "RS", text_color = color.white, text_size = size.large, text_halign = text.align_left)
+    t.cell(1, 0, was(big), text_color = tone(big), text_size = size.large, text_halign = text.align_right)
+    row(1, "Beats", na(p0) ? "—" : str.tostring(p0 * 100, "#") + "% of US stocks", color.white)
+    row(2, "1 week ago", was(rating(p1, true)), color.white)
+    row(3, "1 month ago", was(rating(p2, true)), color.white)
+    row(4, "3 months ago", was(rating(p3, true)), color.white)
+    edge(5, "vs S&P 500, 3 mo", ret - retA)
+    edge(6, "vs QQQ, 3 mo", ret - retQ)
+    row(7, "Yardstick", YARD_DATE, C_MID)
+    string note = syminfo.type != "stock" and syminfo.type != "dr" ? "not a stock: ranked as if it were" : bars < LEG ? "too new to rate" : bars < LEG * 4 ? "under a year of history" : ""
+    if note != ""
+        row(8, "Note", note, C_MID)

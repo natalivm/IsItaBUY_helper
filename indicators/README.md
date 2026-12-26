@@ -10,6 +10,33 @@ read off a screenshot — nothing in this repo runs them yet.
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
+| `rs_rating.pine` | RS: IBD-style strength against the rest of the market, 1 to 99 |
+
+## RS Rating
+
+IBD ranks a stock's 12-month price performance against **every other stock in its database**, the
+latest quarter weighted heaviest. No index and no sector is involved; the S&P 500 belongs to IBD's
+separate RS *line*. IBD does not publish the formula, so this one is fitted.
+
+`rs_rating.py` ranks ~5,500 listed US common stocks (`data/rsUniverse.txt`, from the SEC's ticker list)
+and writes a yardstick into the Pine file, which cannot see the market itself. The script rides it on
+SPY and IWM averaged. Replayed over four years, a yardstick a quarter old is off by 8 points if
+frozen, 4.2 against SPY alone and 3.0 against the pair. Refresh it every month or two:
+
+```bash
+python3 rs_rating.py --apply   # then paste indicators/rs_rating.pine into TradingView again
+python3 rs_rating.py           # today's rating for every covered stock, beside the stored rsRating
+python3 rs_rating.py --check   # against the dated IBD ratings in stocks/*.ts
+```
+
+- **Weights 55/25/15/5, newest quarter first.** Fitted to 95 dated IBD ratings, nearly all from one
+  weekend in October 2026. The usual 40/20/20/20 missed the same ratings by more.
+- **Two numbers.** IBD's ratings run higher than a plain rank through the middle whichever universe is
+  used, so `RS` is moved onto its scale by one constant and `Beats` is the plain rank.
+- **Accuracy:** median miss against IBD 6 points, mean 9, within 10 on 60 of 95. Some miss by 20+.
+- Run in PineTS on real candles, the Pine file matches the exact rank to 1 point on average (11 stocks,
+  four years). It has not been through TradingView's own compiler.
+- The universe is today's listings, so ratings from years back lack the stocks delisted since.
 
 ## What a Python port could reproduce
 
