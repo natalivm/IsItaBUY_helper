@@ -11,17 +11,18 @@
 // IWM, which the script reads live. Replayed over four years, that costs about 1 point after a week and
 // 3 after a quarter, so refresh it every month or two (python3 rs_rating.py --apply, paste again).
 //
-// Drawn on the price chart: the RS line runs over the candles on its own LEFT scale, so 1 to 99 never
-// squeezes the price, and the panel sets the change in RS beside the change in price. Price up while
-// RS falls means the market is rising faster than the stock. TradingView reads `overlay` and `scale` only
-// when a script is first added: remove an older copy from the chart and add this one fresh.
+// Drawn on the price chart: a blue RS line under the candles, and a panel that sets the change in RS beside
+// the change in price. The line sits on the PRICE scale, so it pans and stretches with the candles; its
+// height is only relative, and the numbers are in the panel. Price up while RS falls means the market is
+// rising faster than the stock. TradingView reads `overlay` only when a script is first added: remove an
+// older copy from the chart and add this one fresh.
 //
 // Two numbers, on purpose:
 //   RS     on IBD's scale. Checked on 95 dated IBD ratings: typical miss 6 points, sometimes 20+. IBD's
 //          exact formula is unpublished; this is an estimate, not its number.
 //   Beats  the plain rank, the % of US stocks this one is ahead of. It runs lower than RS through the
 //          middle because IBD's own numbers do.
-indicator("RS Rating (IBD style)", "RS", overlay = true, scale = scale.left, precision = 0, max_bars_back = 400)
+indicator("RS Rating (IBD style)", "RS", overlay = true, max_polylines_count = 5, max_labels_count = 5, precision = 0, max_bars_back = 400)
 
 // ───────────── Inputs ─────────────
 const string P_TR = "Top right"
@@ -33,7 +34,13 @@ const string P_TL = "Top left"
 const string P_ML = "Middle left"
 const string P_BL = "Bottom left"
 where   = input.string(P_TR, "Panel sits", options = [P_TR, P_MR, P_BR, P_TC, P_BC, P_TL, P_ML, P_BL], tooltip = "Move it if another indicator's panel is in the same corner.")
-showLn  = input.bool(true, "RS line over the candles")
+showLn  = input.bool(true, "RS line under the candles", inline = "ln")
+lineCol = input.color(#2962ff, "", inline = "ln")
+const string L_RATE  = "RS Rating, 1 to 99"
+const string L_RATIO = "Price / S&P 500 (IBD's RS line)"
+lineIs  = input.string(L_RATE, "Line shows", options = [L_RATE, L_RATIO], tooltip = "The rating is this stock's rank against all others. IBD's own chart draws the second one: the price divided by the S&P 500, rising whenever the stock beats the index.")
+lineHt  = input.int(30, "Line height, % of the candles", minval = 5, maxval = 60)
+logCh   = input.bool(false, "My chart uses a log scale", tooltip = "Keeps the line evenly spaced on a logarithmic price scale.")
 full    = input.bool(true, "Show details", tooltip = "Off leaves only the RS number.")
 strong  = input.int(80, "Strong at or above", minval = 50, maxval = 99, tooltip = "80 is IBD's usual floor for a leader.")
 weak    = input.int(40, "Weak below", minval = 1, maxval = 50)
@@ -82,6 +89,7 @@ string sym = ticker.standard(syminfo.tickerid)
 [d0, d1, d2, d3]            = request.security(sym, "D", days())
 [a0, a1, a2, a3, spy1, spy2, spy3, ba] = request.security("AMEX:SPY", "D", daily())
 [b0, b1, b2, b3, iwm1, iwm2, iwm3, bb] = request.security("AMEX:IWM", "D", daily())
+float spyBar               = request.security("AMEX:SPY", timeframe.period, close)
 float qqq3 = request.security("NASDAQ:QQQ", "D", close / close[LEG] - 1)
 
 // ───────────── Rank ─────────────
@@ -124,9 +132,61 @@ float rs = rating(p0)
 tone(float r) =>
     na(r) ? C_MID : r >= strong ? C_UP : r < weak ? C_DOWN : C_MID
 
-plot(rs, "RS", color = tone(rs), linewidth = 2, display = showLn ? display.all : display.status_line + display.data_window)
-hline(showLn ? strong : na, "Strong", color = color.new(C_UP, 60), linestyle = hline.style_dotted)
-hline(showLn ? weak : na, "Weak", color = color.new(C_DOWN, 60), linestyle = hline.style_dotted)
+plot(rs, "RS", color = tone(rs), display = display.status_line + display.data_window)
+
+// The line goes in a band just under the lowest candle on screen. Where that is, is known only at the last
+// visible bar, so the line is drawn there in one piece, over every bar loaded, and TradingView runs the
+// script again when the chart is panned sideways.
+bool onScreen = time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
+float lineVal = lineIs == L_RATE ? rs : close / spyBar
+var float visHi  = na
+var float visLo  = na
+var float lineHi = na
+var float lineLo = na
+var array<int>   lineT = array.new<int>()
+var array<float> lineV = array.new<float>()
+if onScreen
+    visHi  := math.max(nz(visHi, high), high)
+    visLo  := math.min(nz(visLo, low), low)
+    lineHi := math.max(nz(lineHi, lineVal), lineVal)
+    lineLo := math.min(nz(lineLo, lineVal), lineVal)
+if showLn and not na(lineVal)
+    lineT.push(time)
+    lineV.push(lineVal)
+    if lineT.size() > 5000
+        lineT.shift()
+        lineV.shift()
+
+// Band edges in price. The top leaves a small gap below the candles.
+bandAt(float share) =>
+    float drop = share * lineHt / 100
+    logCh ? visLo * math.pow(visLo / visHi, drop) : math.max(visLo - drop * (visHi - visLo), visLo * 0.1)
+
+float bandTop = bandAt(0.15)
+float bandBot = bandAt(1.15)
+
+// Keeps the band inside an auto-fitted price scale: drawings do not stretch it, a plot does, seen or not.
+plot(showLn and onScreen ? bandBot : na, "Room for the line", color = color.new(color.gray, 100), display = display.pane, editable = false)
+
+// The band spans what the line did on screen, and for the rating at least 30 points, so a drift from 95 to
+// 97 does not look like a surge. Bars off screen are held at its edges until the chart is panned to them.
+toBand(float v) =>
+    float pad = lineIs == L_RATE ? math.max(0, 30 - (lineHi - lineLo)) / 2 : 0.0
+    float lo  = lineLo - pad
+    float hi  = lineHi + pad
+    float k   = hi > lo ? math.max(0, math.min(1, (v - lo) / (hi - lo))) : 0.5
+    logCh ? bandBot * math.pow(bandTop / bandBot, k) : bandBot + (bandTop - bandBot) * k
+
+var polyline rsLine = na
+var label    rsTag  = na
+if showLn and barstate.islast and lineT.size() > 1 and not na(visLo)
+    rsLine.delete()
+    rsTag.delete()
+    array<chart.point> pts = array.new<chart.point>()
+    for [i, t0] in lineT
+        pts.push(chart.point.from_time(t0, toBand(lineV.get(i))))
+    rsLine := polyline.new(pts, xloc = xloc.bar_time, line_color = lineCol, line_width = 2, force_overlay = true)
+    rsTag := label.new(lineT.last(), toBand(lineV.last()), "RS " + str.tostring(rs, "#"), xloc = xloc.bar_time, style = label.style_label_left, color = color.new(lineCol, 100), textcolor = lineCol, size = size.normal, force_overlay = true)
 
 alertcondition(ta.crossover(rs, strong - 0.5), "RS turned strong", "RS Rating reached the strong zone")
 alertcondition(ta.crossunder(rs, strong - 0.5), "RS lost strong", "RS Rating fell out of the strong zone")
