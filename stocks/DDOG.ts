@@ -20,7 +20,6 @@ export const DDOG = defineStock({
   rsRating: 70,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
-  ratingOverride: 'HOLD',  // Valuation/SBC-quality driven, NOT operational. Post-Q2 2026 the EPS_PE base case lands ~at spot (~0% 5y CAGR) — model itself reads HOLD only via the TAILWIND quality boost. Stock ran ~$215 → ~$293 in Sep-Oct on accelerating growth, ~116× 2026E non-GAAP EPS. HOLD stands on the rich multiple + high SBC despite RS 94 (rising); the override keeps it out of PRIME_GROWTH if the model ever flips to BUY on a pullback.
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
@@ -68,7 +67,7 @@ export const DDOG = defineStock({
   // Stock fell ~17-21% on the print (high bar + largest-customer cut), then
   // rallied from ~$215 (early Sep) to ~$293 (Oct 9) — new highs. Net: the
   // operating thesis keeps strengthening; at ~116× 2026E non-GAAP EPS the
-  // base case only reaches spot in 5 years, so HOLD remains a valuation call.
+  // base case only reaches spot in 5 years, so the drag was valuation (manual HOLD removed Dec 26, 2026).
   // ─────────────────────────────────────────────────────────────────────────
 
   // Q1 2026 CALL UPDATE (May 7, 2026)
@@ -151,7 +150,7 @@ export const DDOG = defineStock({
 
   epsCagr: [10, 22, 32],   // Base 24→22 at Q3 2026: the margin gain moved into baseEps (2.52→2.74) and Q4 revenue is guided flat q/q; 22 is the pre-Q2 setting
   exitPE: [25, 40, 55],
-  prob: [20, 45, 35],     // Unchanged at Q2 2026 (largest-customer usage cut offsets a 4th quarter of acceleration). Post-Q1 2026: accelerating growth (32%, broad-based) + new training/hyperscaler TAM + record new-logo bookings weaken the bear competition/decel case (25→20) and strengthen the bull AI-supercycle case (30→35); base unchanged. Display weighting only — HOLD override (valuation/SBC) is unaffected.
+  prob: [20, 45, 35],     // Unchanged at Q2 2026 (largest-customer usage cut offsets a 4th quarter of acceleration). Post-Q1 2026: accelerating growth (32%, broad-based) + new training/hyperscaler TAM + record new-logo bookings weaken the bear competition/decel case (25→20) and strengthen the bull AI-supercycle case (30→35); base unchanged. Display weighting only.
 
   driverOverrides: [
     {},
