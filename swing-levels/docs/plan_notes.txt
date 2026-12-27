@@ -913,3 +913,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  Not added: MU's 1255.00 & 311.49 & PLTR's 63.40-66.12, already in the first box; META's chart adds
  no price. MU's 684.39 is the top of a steep falling channel, read off the chart as falling roughly
  30-35 a wk. It stays flat, as a trigger draws: a close below it says what he means this wk only.)
+
+[TSLA's 28 Dec block, prefer down, 27 Dec]
+(At the owner's word ("add prefer down to TSLA"), offered when the Market Leaders blocks got theirs:
+ the report leans down, "all of this bearish talk I've emphasized", the 260s over the coming months
+ below 351.72, & only a wkly close above 440.22 "would reverse all of this". Its four calls up, above
+ 397.30, 351.72 & 440.22 twice, draw gray; its four down in colour. The block is otherwise as written.)

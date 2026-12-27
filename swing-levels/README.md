@@ -883,7 +883,8 @@ changes: an off-side call still fires, starts its window and counts in the brief
 neither a level nor a call. `tools/swing_plan.py` reads it as `rules.prefer` (1, -1 or 0) and
 `off_side()` mirrors the Pine's `offSide()`. Since 27 Dec ten of the eleven Market Leaders blocks carry
 one: `prefer down` on TSM, `prefer up` on the rest. INTC's has none, the weekly reading it sideways.
-TSLA's has none yet.
+TSLA's 28 Dec block carries `prefer down` since the same day, at the owner's word, for "all of this
+bearish talk I've emphasized": its four calls up (above 397.30, 351.72 and 440.22 twice) draw gray.
 
 **Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
 across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
@@ -2627,7 +2628,7 @@ text characters, and fails at 90,000; the script that broke the limit reads 117,
 slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one, 85,890 with the
 fast charts' fallback to the nearest swings of 22 Dec, 85,742 once SPY's call below 696.49 was retired, 85,856 with TSLA's 23 Dec report in place of its 21 Dec block, 86,117 with its 24 Dec review in place of the 23 Dec report, 86,148 with its 28 Dec report in place of the 24 Dec review, 86,576 with the preferred side drawn
 in colour and the other gray, and 85,545 with the Market Leaders blocks for the week of 28 Dec, in short
-notes, in place of the 19 Dec ones, and 85,882 with the six lines of the weekly charts. **The script cannot be compiled from here**, so each build is checked by
+notes, in place of the 19 Dec ones, 85,882 with the six lines of the weekly charts, and 85,895 with TSLA's `prefer down`. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

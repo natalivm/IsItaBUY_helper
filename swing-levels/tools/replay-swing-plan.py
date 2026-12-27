@@ -618,6 +618,11 @@ check("the weekly closes are said in the notes of 351.72's and 440.22's calls",
       and sum(n.startswith("A wkly close") for tp, _, _, n in rules if tp in (351.72, 440.22)) == 2)
 check("bias captured, the 28 Dec one",
       bias.startswith("Day, 397.30 caps it, 2 opens above failed; > 397.30 → 408.35"))
+# "all of this bearish talk I've emphasized": the owner put prefer down on it on 27 Dec, after the
+# Market Leaders blocks had theirs. Its four calls up draw gray, its four down in colour.
+check("TSLA prefers down, at the owner's word: its four calls up draw gray, its four down in colour",
+      rules.prefer == -1 and [_swp.off_side(rules, dn) for _, dn, _, _ in rules]
+      == [True, False, False, True, False, False, True, True])
 # 440.22 and 351.72 draw flat as their triggers, their was lines kept for the hover. 424.85 and 266.70
 # are levels and targets and draw sloped with their windows on the label; 297.38, the July low, draws flat
 # with its window; 231.74 draws sloped with its note.
@@ -1585,7 +1590,8 @@ check("closed on Mon 28 Dec where Thursday did, the eight are in force from that
 check("each block's preferred side as the weekly leans: up on all but TSM, down, and INTC, none",
       {tk: parse(BOXES, tk)[3].prefer for tk in LEADERS26}
       == {"MSFT": 1, "META": 1, "MU": 1, "SPCX": 1, "GOOGL": 1, "AMZN": 1, "TSM": -1, "PLTR": 1, "INTC": 0, "AVGO": 1, "AMD": 1}
-      and plan2.count("\nprefer up\n") == 9 and plan2.count("\nprefer down\n") == 1 and "\nprefer " not in plan1)
+      and plan2.count("\nprefer up\n") == 9 and plan2.count("\nprefer down\n") == 1
+      and plan1.count("\nprefer ") == 1 and "TSLA:\nfrom 2026-12-28\nprefer down\n" in plan1)
 check("the plan notes say where they went", "docs/market_leaders_retired_dec27.txt" in notes_txt.replace("\n ", " "))
 
 # --- each paste box fits in one Pine string ---
