@@ -19,7 +19,7 @@ export const HUT = defineStock({
   beta: 2.5,
   costDebt: 0.07,
   modelType: 'DCF_ADVANCED',
-  rsRating: 50,
+  rsRating: 45,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 90, targetMedian: 132, targetHigh: 275, numAnalysts: 23, asOf: 'Nov 7, 2026' },  // S&P Global consensus via stockanalysis.com

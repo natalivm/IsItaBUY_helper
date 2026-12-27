@@ -20,8 +20,8 @@ export const BKR = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.5,  // FY26E consensus (Dec 11 2026); FY27E $2.79
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 51, targetMedian: 70, targetHigh: 85, numAnalysts: 25, asOf: 'Dec 11, 2026' },  // S&P Global consensus via stockanalysis.com
 

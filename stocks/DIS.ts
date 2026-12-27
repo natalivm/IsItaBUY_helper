@@ -20,7 +20,7 @@ export const DIS = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 7.62,  // FY27E (Sep 2027) consensus (Dec 16 2026); the fiscal year is already under way. FY26 actual $7.02; FY28E $8.58
-  rsRating: 50,
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 86, targetMedian: 138, targetHigh: 195, numAnalysts: 33, asOf: 'Dec 16, 2026' },  // S&P Global consensus via stockanalysis.com

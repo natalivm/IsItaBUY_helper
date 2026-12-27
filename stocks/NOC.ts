@@ -20,8 +20,8 @@ export const NOC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 29.55,  // FY26 guide midpoint $29.35-29.75 (raised in Q3); FY27E about $30.0 because pension income falls
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 430, targetMedian: 625, targetHigh: 815, numAnalysts: 26, asOf: 'Oct 26, 2026' },  // S&P Global consensus via stockanalysis.com
 

@@ -20,8 +20,8 @@ export const MHVIY = defineStock({
   costDebt: 0.02,
   modelType: 'EPS_PE',
   baseEps: 0.415,  // FY3/27 company forecast ¥130.91 (raised Nov 6 2026 from ¥113.09) ÷ 2 (two ADRs per share, worked out from prices) at ~¥157.7 per USD
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 9.5, targetMedian: 18.1, targetHigh: 20.3, numAnalysts: 16, asOf: 'Oct 2, 2026' },  // S&P Global consensus via stockanalysis.com
 

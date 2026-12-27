@@ -19,7 +19,7 @@ export const LYV = defineStock({
   beta: 1.17,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 50,
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 145, targetMedian: 210, targetHigh: 222, numAnalysts: 25, asOf: 'Oct 20, 2026' },  // S&P Global consensus via stockanalysis.com

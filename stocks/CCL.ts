@@ -20,8 +20,8 @@ export const CCL = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.5,  // FY27 guide (Nov 2027) given Dec 18 2026, up from $2.28 in FY26. It assumes no buybacks. Beta set below the measured 2.4
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 28.7, targetMedian: 33, targetHigh: 43, numAnalysts: 29, asOf: 'Oct 14, 2026' },  // S&P Global consensus via stockanalysis.com
 
