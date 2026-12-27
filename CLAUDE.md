@@ -1695,6 +1695,7 @@ past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (No
 | `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
 | `StockPage` | **every stock definition**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
 | `StockList` | the valuation list (`components/StockList.tsx`), `virtual:valuation-list` — 19 KB, no stock definitions | `#stocks` |
+| `ThemesPage` | the 2027 themes list, `virtual:valuation-list`, `virtual:ledger-summary` — no stock definitions | `#themes` |
 | `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 
 Six build-time modules in `vite.config.ts` keep it that way:
@@ -1789,6 +1790,14 @@ Check it with `npx vite build` and look at `index-*.js`.
   request and rebuilt on the ledger's tokens — a card per stock on a phone. Reached from the
   landing page's **Valuations** button and "stocks covered" figure and from the ledger's
   header; a stock page opened from it says "Back to valuations".
+- **`#themes` is the 2027 themes list** (`components/ThemesPage.tsx`): the stocks Morgan
+  Stanley names for 2027, by theme, with our rating, group, RS and shown setup on each. The
+  names live in `data/themes2027.ts`, edited by hand; `UNRATED` holds those with no US line
+  (Hanwha). **Most bullish setups** on top reads `data/themeSetups.ts`, which
+  `theme_setups.py --apply` rewrites on every price run using `weekly_feature.hot_setups`.
+  Machine-drawn setups compete there, unlike on the landing page, and carry the red dot.
+  London Stock Exchange and Hermès use the ordinary OTC lines (LDNXF, HESAF): Yahoo has no
+  LNSTY, and HESAY's candles carry an unadjusted 5:1 step on Dec 14, 2026.
 - **Updates & guide** is one header button opening the drawer: Release notes, News and a
   **Guide** tab (`components/Guide.tsx`), the glossary for every stage, level, filter and
   mark. Its numbers come from `setupFacets.ts` and `momentum.ts`, so the text cannot drift

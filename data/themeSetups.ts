@@ -97,7 +97,7 @@ export const THEME_SETUPS: ThemeSetup[] = [
     pattern: "Descending Channel",
     timeframe: "daily",
     direction: "up",
-    stage: "confirmed",
+    stage: "retest",
     stageDate: "2026-12-24",
     price: 1072.96,
     priceDate: "2026-12-24",
@@ -105,7 +105,7 @@ export const THEME_SETUPS: ThemeSetup[] = [
     score: 91.2,
     auto: true,
     why: [
-      "Break confirmed on the daily chart",
+      "Break confirmed on the daily chart, price back at the boundary it broke",
       "Turning up \u2014 pivot confirmed 8 bars ago",
       "Daily RSI 64 backs the upside",
       "9.7% from here to the target",
@@ -666,21 +666,21 @@ export const THEME_SETUPS: ThemeSetup[] = [
   },
   {
     ticker: "FTAI",
-    pattern: "Falling Wedge",
+    pattern: "Descending Channel",
     timeframe: "weekly",
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-21",
     price: 200.11,
     priceDate: "2026-12-24",
-    target: 265.33,
-    score: 56,
+    target: 256.24,
+    score: 56.3,
     auto: true,
     why: [
       "Break confirmed on the weekly chart",
       "Daily RSI 62 backs the upside",
-      "32.6% from here to the target",
-      "Only 17% of the move is spent"
+      "28.0% from here to the target",
+      "Only 15% of the move is spent"
     ]
   },
   {
@@ -720,6 +720,25 @@ export const THEME_SETUPS: ThemeSetup[] = [
       "The stock's own trend is up",
       "23.4% from here to the target",
       "Only 2% of the move is spent"
+    ]
+  },
+  {
+    ticker: "LDNXF",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-11-30",
+    price: 135.37,
+    priceDate: "2026-12-24",
+    target: 183.17,
+    score: 53.7,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "The stock's own trend is up",
+      "35.3% from here to the target",
+      "Only 18% of the move is spent"
     ]
   },
   {

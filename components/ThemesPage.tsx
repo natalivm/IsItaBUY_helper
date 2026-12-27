@@ -62,7 +62,7 @@ const SetupRow: React.FC<{ s: ThemeSetup; rank: number; onOpen: (ticker: string)
           <span>{usd(s.price)} → <b>{usd(s.target)}</b></span>
           <em>{pct(s.price, s.target)} to chart target</em>
         </span>
-        <span className="th-why">{s.why.slice(1).join(' · ')}</span>
+        <span className="th-why">{s.why.slice(1).filter(w => !w.endsWith('to the target')).join(' · ')}</span>
       </button>
     </li>
   );
