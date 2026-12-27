@@ -311,6 +311,7 @@ interface LandingProps {
   onOpenWatchlist: (ticker?: string) => void;
   /** Open the valuation list (#stocks), grouped PRIME / TURBO / WATCH / AVOID. */
   onOpenStocks: () => void;
+  onOpenThemes: () => void;
   headerControls?: React.ReactNode;
 }
 
@@ -335,7 +336,7 @@ const openFiltered = (show: string, open: () => void) => {
   open();
 };
 
-const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, onOpenStocks, headerControls }) => {
+const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, onOpenStocks, onOpenThemes, headerControls }) => {
   const { weekOf, weekEnd, hot, earnings } = WEEKLY_FEATURE;
   const still = useReducedMotion();
   // The lists are posted at Friday's close, so from then until Monday they describe the
@@ -378,6 +379,7 @@ const Landing: React.FC<LandingProps> = ({ covered, onOpenWatchlist, onOpenStock
                 Open the full watchlist<Arrow />
               </motion.button>
               <button className="all alt" onClick={onOpenStocks}>Valuations</button>
+              <button className="all alt" onClick={onOpenThemes}>2027 themes</button>
             </motion.div>
           </div>
           {headerControls && <div className="hdr-ctl">{headerControls}</div>}
