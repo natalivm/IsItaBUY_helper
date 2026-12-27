@@ -44,7 +44,10 @@ export const KMB = defineStock({
   // Still missing: no combined balance sheet has been published. Pro forma statements
   // are due by mid-February and Q4 with combined figures by the end of February, so
   // debt, cash and EBITDA here remain sums of the two companies.
-  // Sources: Benzinga Q3 report (Nov 5), Defense World conference summary (Dec 7).
+  // From the release: GAAP operating profit $516M (after $106M of deal charges) and
+  // GAAP continuing EPS $1.19; price -1.1%, volume -0.3%; International Personal Care
+  // profit -33%; nine-month capex $1.04B.
+  // Sources: Q3 release (8-K, Nov 5), Defense World conference summary (Dec 7).
 
   epsCagr: [1, 6, 9],  // Base: low organic growth plus most of the synergy target, itself worth ~$2.6/share after tax if fully kept
   exitPE: [12, 16, 18],  // today ~15x; 16x is an ordinary multiple for a slow-growing staple

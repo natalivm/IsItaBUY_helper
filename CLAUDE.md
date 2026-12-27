@@ -1859,6 +1859,9 @@ The landing page renders two lists, both read straight from `data/weeklyFeature.
   `pattern_watchlist.placeholder_entry` to the watchlist — `pattern_detect`
   rescans every "No clear pattern" placeholder on the next run, so the real
   setup, the candles and the price arrive with the daily job.
+  After a report Yahoo leaves `earningsTimestamp` on the print that just happened and
+  puts the next one in `earningsTimestampStart`; `_quote_earnings` moves on after 4 days.
+  Reading the first alone left 117 of 121 dates in the past until Dec 27.
   The cache is only ever added to, so a run that cannot reach Yahoo keeps last
   week's dates instead of emptying the list. A stock file's hand-curated
   `nextEarningsOn` fills a gap Yahoo leaves; it never overrides Yahoo.
@@ -1964,6 +1967,7 @@ python3 weekly_feature.py --week 2026-11-02 # pin the week (testing)
 python3 weekly_feature.py --top 5           # feature more than 3 setups
 python3 weekly_feature.py --include-auto    # let auto-detected setups compete
 python3 weekly_feature.py --apply --unless-built  # skip a week already posted
+python3 weekly_feature.py --apply --calendar  # earnings dates only, lists untouched
 ```
 
 Yahoo is blocked from Claude Code's sandbox (same 403 proxy as the price API), so

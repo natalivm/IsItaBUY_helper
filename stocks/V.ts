@@ -15,8 +15,8 @@ export const V = defineStock({
   rev25: 45900,           // FY2026A (Sep 2026) $45.90B is the base year; revGrowth[0] = FY27 (consensus $51.08B, +11.3%)
   fcfMargin25: 0.48,      // FY26: FCF $22.06B / $45.90B
   taxRate: 0.18,          // est.
-  cash: 14080,            // stockanalysis, Dec 2026
-  debt: 22960,
+  cash: 14200,            // Sep 30 2026 release: cash plus investment securities ($12.9B cash)
+  debt: 22071,            // Sep 30 2026 release: $2,716M current + $19,355M long-term
   beta: 0.77,
   costDebt: 0.035,        // est.
   modelType: 'EPS_PE',
@@ -32,7 +32,7 @@ export const V = defineStock({
   // 2 points faster than Q3; e-commerce +17%, travel +13%). Value-added services
   // +31% to $4B ($14B for FY26, +30%); commercial and money movement +16%.
   // Full year: revenue $45.90B (+14.8%), non-GAAP EPS $13.27 (+15.7%), GAAP net
-  // income $23.50B, FCF $22.06B, buybacks $20.74B. $24.4B of buyback authorization
+  // income $23.50B ($12.32/share), FCF $22.06B, buybacks $20.45B at an average $335. $24.4B of buyback authorization
   // left; dividend raised 16%.
   // CALL, FY27 guide: revenue growth low double digits, opex slightly below that,
   // EPS growth low double digits to low teens; value-added services slow to the
@@ -40,9 +40,12 @@ export const V = defineStock({
   // Bear point: about 25% of payments volume is up for renewal in FY27 (20% in
   // FY26), which can lift client incentives, and FY26 had FIFA. FY27 consensus of
   // $15.03 is +13%, the upper part of the guided range, so there is little cushion.
-  // Sources: call summary (MarketBeat via Daily Political), stockanalysis annual
-  // tables. The 8-K exhibit itself could not be opened, so the revenue lines and
-  // GAAP quarter are not recorded.
+  // Q4 lines: service $5,255M (+14%), data processing $6,245M (+16%), international
+  // $4,115M (+8%), other $1,647M (+40%), client incentives $5,123M (+21%, faster than
+  // revenue). GAAP net income $6,002M, $3.19/share (+22%); litigation provision $0.47B
+  // in the quarter and ~$1.7B for the year.
+  // Sources: earnings release (Oct 27, StockTitan copy), call summary (MarketBeat via
+  // Daily Political), stockanalysis annual tables for FCF.
 
   analystConsensus: { rating: 'Strong Buy', targetLow: 330, targetMedian: 462.5, targetHigh: 500, numAnalysts: 42 },  // stockanalysis.com, read Dec 5 2026
 
@@ -76,7 +79,7 @@ export const V = defineStock({
   burry: {
     sbc: 928,
     gaapNi: 23504,
-    buyback: 20740,
+    buyback: 20451,
     epsBasis: 'NON_GAAP',
     fy: 'FY26',
     overstatementPct: 5,
@@ -85,7 +88,7 @@ export const V = defineStock({
   },
 
   debtSafety: {
-    netDebt: 8880,
+    netDebt: 7871,
     ebitda: 31840,
     fy: 'FY26',
     note: 'Net debt is ~0.3x EBITDA and EBIT covers interest ~40x. GREEN.',
