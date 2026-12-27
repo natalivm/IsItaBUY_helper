@@ -87,7 +87,7 @@
       </div>
       <button class="copy" data-target="f0" type="button">Copy</button>
     </div>
-    <p class="meta"><span>swing-levels.pine</span><span>2395 lines</span><span>156.3 KB</span></p>
+    <p class="meta"><span>swing-levels.pine</span><span>2405 lines</span><span>157.2 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f0"><span class="c">//@version=6</span>
 <span class="c">// Swing Levels. Draws a pasted swing plan (levels, if-then calls with their time windows, a</span>
@@ -945,6 +945,7 @@ var array&lt;float&gt;  rgHit  = array.new&lt;float&gt;()   // 1 = target reache
 var array&lt;int&gt;    rgFrom = array.new&lt;int&gt;()
 var array&lt;float&gt;  rgNew  = array.new&lt;float&gt;()
 var string biasTxt  = &quot;&quot;
+var int    prefDir  = 0       // &quot;prefer up&quot; 1, &quot;prefer down&quot; -1: the other side draws gray
 var string lastSig  = &quot;&quot;
 var int    lastSigB = na
 
@@ -1069,6 +1070,11 @@ if barstate.isfirst
                 string f1   = LL &gt; 0 ? str.substring(lead, 0, 1) : &quot;&quot;
                 if str.startswith(str.lower(lead), &quot;bias &quot;)
                     biasTxt := str.substring(lead, 5)
+                else if str.startswith(str.lower(lead), &quot;prefer &quot;)
+<span class="c">                    // &quot;prefer up&quot; or &quot;prefer down&quot;: the side the report favours. Its calls keep their</span>
+<span class="c">                    // colours and the other side&#x27;s draw gray.</span>
+                    string pw = str.lower(lstrip(str.substring(lead, 7)))
+                    prefDir := str.startswith(pw, &quot;up&quot;) ? 1 : str.startswith(pw, &quot;down&quot;) ? -1 : prefDir
                 else if str.startswith(str.lower(lead), &quot;from &quot;)
 <span class="c">                    // &quot;from 2026-12-12&quot;: the calls after it in this block were made that day. Only</span>
 <span class="c">                    // a line that is nothing but the date counts, so a comment that wraps onto a</span>
@@ -1188,6 +1194,10 @@ isFirstTrig(int i) =&gt;
             if rgPx.get(j) == rgPx.get(i) and rgDown.get(j) == rgDown.get(i)
                 f := false
     f
+
+<span class="c">// A call against the side the block prefers, drawn gray: with &quot;prefer up&quot; every ▼ call.</span>
+offSide(bool dn) =&gt;
+    prefDir != 0 and (dn ? prefDir &gt; 0 : prefDir &lt; 0)
 
 <span class="c">// One call&#x27;s target as text: the price, or the zone as the report wrote it.</span>
 tgtStr(int i) =&gt;
@@ -1394,7 +1404,7 @@ fireDay(float c, float p, float a, int t, int bx) =&gt;
                          yloc      = dn ? yloc.belowbar : yloc.abovebar,
                          style     = dn ? label.style_label_up : label.style_label_down,
                          color     = NO_BG,
-                         textcolor = dn ? resCol : supCol,
+                         textcolor = offSide(dn) ? color.gray : dn ? resCol : supCol,
                          size      = txtSize(labSize),
                          tooltip   = txt + &quot;\n\n&quot; + trigNotes(tp, dn))
             else if not armed and not na(a) and math.abs(c - tp) &gt; a * hintRearm
@@ -2004,7 +2014,7 @@ if barstate.islast
             if isFirstTrig(i)
                 float tp = rgPx.get(i)
                 bool  dn = rgDown.get(i)
-                color tc = levCol(tp)
+                color tc = offSide(dn) ? color.gray : levCol(tp)
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
 <span class="c">                // In force: a call here is running, its target not yet reached, and the close is</span>
@@ -2012,7 +2022,7 @@ if barstate.islast
                 bool held = trigRuns(tp, dn) and (dn ? close &lt; tp : close &gt; tp)
                 addTag(tp, &quot;  &quot; + (ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + (held ? &quot; in force&quot; : &quot;&quot;) + &quot; → &quot; + trigTargets(tp, dn, false), tc)
                 string lw = levelWords(tp)
-                setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, true) + &quot;\n\n&quot; + trigNotes(tp, dn) + (lw == &quot;&quot; ? &quot;&quot; : &quot;\n\n&quot; + lw))
+                setTip((ww == &quot;&quot; ? &quot;&quot; : ww + &quot;  &quot;) + (dn ? &quot;▼&quot; : &quot;▲&quot;) + &quot; → &quot; + trigTargets(tp, dn, true) + &quot;\n\n&quot; + trigNotes(tp, dn) + (lw == &quot;&quot; ? &quot;&quot; : &quot;\n\n&quot; + lw) + (offSide(dn) ? &quot;\n\nGray: the report prefers &quot; + (dn ? &quot;▲&quot; : &quot;▼&quot;) + &quot;.&quot; : &quot;&quot;))
                 pkPx.push(tp)
                 pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
@@ -2456,7 +2466,7 @@ if showDash and barstate.islast
 
         color tCol = str.startswith(trendS, &quot;up&quot;) ? supCol : str.startswith(trendS, &quot;down&quot;) ? resCol : color.gray
         dRow(dash, 0, &quot;structure&quot;, trendS, tCol)
-        dRow(dash, 1, &quot;bias&quot;, biasTxt == &quot;&quot; ? &quot;—&quot; : biasTxt, biasTxt == &quot;&quot; ? color.gray : trigCol)
+        dRow(dash, 1, &quot;bias&quot;, (prefDir &gt; 0 ? &quot;prefers ▲. &quot; : prefDir &lt; 0 ? &quot;prefers ▼. &quot; : &quot;&quot;) + (biasTxt == &quot;&quot; ? &quot;—&quot; : biasTxt), prefDir &gt; 0 ? bullCol : prefDir &lt; 0 ? bearCol : biasTxt == &quot;&quot; ? color.gray : trigCol)
 
         string upTxt = upI &lt; 0 ? &quot;—&quot; : str.tostring(upP, format.mintick) + &quot; → &quot; + trigTargets(upP, false, true)
         string dnTxt = dnI &lt; 0 ? &quot;—&quot; : str.tostring(dnP, format.mintick) + &quot; → &quot; + trigTargets(dnP, true, true)
@@ -2494,7 +2504,7 @@ if showDash and barstate.islast
       </div>
       <button class="copy" data-target="f1" type="button">Copy</button>
     </div>
-    <p class="meta"><span>README.md</span><span>2717 lines</span><span>211.0 KB</span></p>
+    <p class="meta"><span>README.md</span><span>2728 lines</span><span>212.0 KB</span></p>
     <p class="note" aria-live="polite"></p>
     <pre class="code"><code id="f1"># Swing Levels — what it computes and why
 
@@ -3366,6 +3376,17 @@ Until 11 Dec the colours meant the opposite, red resistance above and green supp
 `Bullish` / `Bearish` set the two colours. Trigger lines took the level colours too: the trigger
 colour, amber, is left for a time window still open and the dashboard&#x27;s bias and last-signal rows.
 The trendlines keep their own resistance and support colours.
+
+**The preferred side in colour, the other side gray (27 Dec).** A block can carry a line saying
+which way the report leans, `prefer up` or `prefer down`, at the owner&#x27;s word: &quot;mark preferred
+direction he mentions on stocks in color, and opposite direction in gray&quot;. Calls on the preferred
+side keep the colours above. Calls on the other side draw gray: the trigger&#x27;s dashed line, its label
+and the arrow when a close fires it, and the trigger&#x27;s hover says why (&quot;Gray: the report prefers
+▲.&quot;). The dashboard&#x27;s bias row leads with &quot;prefers ▲.&quot; or &quot;prefers ▼.&quot; in green or red. Nothing else
+changes: an off-side call still fires, starts its window and counts in the brief. A block with no
+`prefer` line, or one naming neither side (&quot;prefer sideways&quot;), draws as before, and the line is
+neither a level nor a call. `tools/swing_plan.py` reads it as `rules.prefer` (1, -1 or 0) and
+`off_side()` mirrors the Pine&#x27;s `offSide()`.
 
 **Minor levels are ticks, not lines.** On TSLA&#x27;s daily the sixteen single-star minors, each drawn
 across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
@@ -5215,7 +5236,7 @@ is `docs/swing-levels.html`, generated by `tools/build_swing_page.py` from this 
 edit to either file**, or the page goes on handing out the old script.
 </code></pre>
   </article>
-  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit e5cd4a79, 26 Dec 2026.</footer>
+  <footer>Not compiled here: paste it in and send me any error TradingView raises. Source as of commit 9b2b1259, 27 Dec 2026.</footer>
 </div>
 <script>
 {
