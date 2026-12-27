@@ -847,3 +847,43 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  SPCX 180.97 & GOOGL 181.70 of the first box went, archived whole in
  docs/market_leaders_retired_dec19.txt w/ where each call stood at the close of 18 Dec. The rest
  of the first box's 6 Dec levels stay. Notes above that name their prices are left as written.)
+
+[The Market Leaders weekly for the wk of 28 Dec, eleven tickers, entered 27 Dec]
+(The transcript the user pasted Sun 27 Dec 2026, the Wicked Market Leaders weekly for the four-day
+ wk of Mon 28 Dec, which he dates "September 28th". Entered at the owner's word, "Replace the 11
+ blocks", in the place of the 19 Dec blocks, in the same order, a block each dated from 2026-12-26,
+ the weekend it was made. Written as short trading notes, as TSLA's are since 21 Dec, not his words.
+ Every level carries a dash, meaning unrated. A line read again carries its 19 Dec reading as its
+ was line, dated 2026-12-19, so it steps a wk's move a wk.
+
+ Each block but INTC's carries a prefer line, at the owner's word the same day ("mark preferred
+ direction he mentions on stocks in color, and opposite direction in gray"): up on MSFT, META, MU,
+ SPCX, GOOGL, AMZN, PLTR, AVGO & AMD, down on TSM. INTC he reads as sideways, so it has none.
+ PLTR's up is what he calls "more of a guess", & GOOGL's is the bigger picture of a two-sided
+ near term.
+
+ Prices read off the words that are not as spoken. TSM's "33885543" & "285.43" are 385.43. AVGO's
+ "closing below 385.74 ... sorry, wrong chart" is 345.74, as he corrects it. INTC's one "6677" is
+ the 66.75 said every other time. MSFT's Fib he says as 428.45: the first box has it as 428.40,
+ kept as it stands, the note saying "spoken 428.45".
+
+ Lines drawn sloped at last: MSFT's rising channel bottom, flat at 457.30 on 19 Dec, is 461.46 a wk
+ on, & 457.30 is its was line. TSM's 386.03 is the 19 Dec 385.43, the line whose break was the sell
+ signal; the 385.43 he gives now is a new falling channel top, flat, the trigger above. AMD's 725,
+ "not the exact number", is 721.70 now, drawn flat.
+
+ Targets in words: META's 796.25-809.73 & 508.92-549.97 by both ends, & the 950s-960s for the long-
+ term channel top he does not draw. SPCX's low 100s, the 104.83 of the first box & the channel
+ bottom. GOOGL's 450s. AMZN's 286.89-292.37. INTC's mid 80s to mid 90s, "within several months".
+
+ Not entered twice, being in the first box: META 679.60, MU 720.69, TSM 318.48, PLTR 209.58, 207.52
+ & 167.13, MSFT 428.40 & 398.01 (his upper 390s), SPCX 141.87 & 104.83, INTC 41.76 & AMD 267.07.
+ Checked on Yahoo's candles: MSFT 555.45 is the Jul 2025 high & META 796.25 the Aug 2025 high, PLTR
+ 202.00 the low of the wk of 21 Dec to the cent. 413.91 AVGO is a level to sell at, not a call.)
+
+[The eleven Market Leaders blocks of 19 Dec, retired 27 Dec]
+(At the owner's word, once the weekly above was in, the 19 Dec blocks of MSFT, META, MU, SPCX,
+ GOOGL, AMZN, TSM, PLTR, INTC, AVGO & AMD went, 136 lines & 28 calls, archived whole in
+ docs/market_leaders_retired_dec27.txt w/ where each call stood at the close of Thu 24 Dec. Ten
+ were in force from Mon 21 Dec, none reached its target, nothing below fired. The first box's 6 Dec
+ levels of the same tickers stay. Notes above that name their prices are left as written.)
