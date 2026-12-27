@@ -24,8 +24,9 @@ a third, lower top is a head and shoulders. Its neckline runs through the two sw
 closes as in PATTERN_RULES.md. It is rare: 41 of 1,192 breaks on 5m and 25 of 491 on 15m, 18 stocks over 60 days. The
 head and shoulders, pullback zone and 15m label versions have not been through the TradingView compiler yet.
 
-The orange pullback zone (23 Dec, on request) runs from the neckline to the level where a close cancels the pattern, 0.5
-ATR past it, the ATR being the one when the pattern formed.
+The orange line (23 Dec, on request) marks the level where a close cancels the pattern. Since Dec 27 that is the neckline
+itself (below). Until then it was 0.5 ATR past it, with an orange pullback zone in between; a setting above 0 brings the
+zone back, the ATR being the one when the pattern formed.
 
 5m entries with a 15m direction, tested 23 Dec on 77 US stocks over 60 days, 1,553 entries with a reward of at least 2,
 0.03% of price as the cost. Entries where the 15m pattern had already broken the same way averaged +0.34R (489 trades),
@@ -132,8 +133,7 @@ More entries, not better ones, so it is a switch ("any candle color counts"). It
 the shorts lost 0.31R on average and the buys made 0.35R, in five years that mostly rose.
 
 **M/W, any candle color is the default (Dec 27, on request).** The rule: where the body closes against the neckline decides,
-and the color is secondary. A W stays alive while no candle closes below its neckline. The indicator still gives it a
-little more room, half an ATR past the neckline, before it calls the pattern cancelled. The sections after this one were measured with
+and the color is secondary. A W stays alive while no candle closes below its neckline. The sections after this one were measured with
 matching colors only. The same tests again with any color, after costs, per trade:
 
 | Test | Matching color only | Any color |
@@ -145,6 +145,22 @@ matching colors only. The same tests again with any color, after costs, per trad
 | 5m with "15m broken too", held | 434, +0.33R | 601, +0.49R (+0.06 to +1.01) |
 | 5m without it, held | 1,119, -0.08R | 1,792, -0.08R (-0.34 to +0.23) |
 | 5m, closed the same day | -0.12R | -0.09R (-0.21 to +0.06) |
+
+**M/W, a close back past the neckline cancels (Dec 27, on request).** The first candle that closes below the neckline of a
+broken W, or above that of an M, now ends the pattern and the trade; a wick does not. It used to take a close half an ATR
+past it, which is still a setting. M and W entries with a reward of at least 2, any candle color, after costs, without
+head and shoulders:
+
+| Chart | 0.5 ATR past the neckline, out at the target or the stop | At the neckline, out on that close too | 95% range of the difference |
+|---|---|---|---|
+| 15m, 60 days | 752 trades, 29% win, +0.45R | 557 trades, 24% win, +0.44R | -0.14 to +0.12 |
+| 5m, 60 days | 2,276 trades, 21% win, +0.02R | 1,565 trades, 17% win, -0.03R | -0.20 to +0.07 |
+| Daily, 5 years | 739 trades, 18% win, +0.06R | 539 trades, 15% win, +0.01R | -0.17 to +0.08 |
+
+About a quarter fewer entries, the same average within the noise, and a lower share of winners, because about one trade
+in four is closed on the neckline, at -0.6 to -0.8R instead of a full loss. 5m with "15m broken too" is +0.38R (388
+trades, -0.10 to +0.85), without it -0.17R (1,177). From the break, 60% of the 15m patterns and 75% of the daily ones are
+cancelled before the target (39 stocks); about 4 in 10 of those reach the target later anyway.
 
 **M/W, day trading (Dec 23).** The same entries with everything closed by the end of the day, after costs: 5m -0.12R
 (1,553 trades, 95% range -0.23 to 0.00), 5m with "15m broken too" -0.12R (434, -0.31 to +0.09), 15m 0.00R (492, -0.15 to

@@ -7,7 +7,7 @@
 //   1. Building    first top and the low after it are in, price is climbing back. The second top is expected near the first.
 //   2. Two tops    the second top is in too. Now it needs a BREAK: a candle that closes past the neckline. A wick is not enough.
 //   3. Broken      it is a real M. Now wait for the RETEST: price comes back to the neckline and closes on the right side.
-//                  The orange zone is how far price may pull back past the neckline without cancelling the pattern.
+//                  A candle that closes back past the neckline cancels the pattern, a wick does not. The orange line marks it.
 //   4. Retest      the entry. Stop just past the retest, target 1 at the low before it, target 2 at the pattern height.
 //                  A wick through the stop ends the trade, not the pattern: that takes a close back past the neckline.
 //
@@ -71,7 +71,7 @@ cupHLen  = input.int(5, "Handle: fewest candles", minval = 1, group = GRP_C, too
 rtTol    = input.float(0.25, "Retest: how close to the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T, tooltip = "The retest counts when a candle gets this close to the neckline, or touches it, and closes back on the right side.")
 anyCol   = input.bool(true, "Retest: any candle color counts", group = GRP_T, tooltip = "On: only the close against the neckline counts, not the color of the candle. A W is retested when price comes back to the neckline and a candle closes above it, an M when a candle closes below it. Off: a W also needs a green candle and an M a red one. On past data the average result was the same either way; with any color there are about 60% more entries and a lower share of winners.")
 stPad    = input.float(0.25, "Stop: how far past the retest (ATR)", minval = 0, step = 0.05, group = GRP_T)
-failTol  = input.float(0.5, "Cancelled when a candle closes this far back past the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T)
+failTol  = input.float(0.0, "Cancelled: how far back past the neckline a candle may close (ATR)", minval = 0, step = 0.05, group = GRP_T, tooltip = "At 0 the first candle whose body closes back past the neckline cancels the pattern: below it for a W, above it for an M. A wick past the neckline never cancels it. Raise it to give the pattern more room; that room is then drawn as an orange zone.")
 minRR    = input.float(2.0, "Smallest reward for the risk", minval = 0, step = 0.5, group = GRP_T, tooltip = "Measured to the second target. Below this the entry label says \"skip\".")
 
 fibOn    = input.bool(true, "Use the swing indicator's Fibonacci levels", group = GRP_F)
@@ -105,7 +105,7 @@ showEarly = input.bool(true, "Show where an early entry is wrong", group = GRP_V
 showWhen = input.bool(true, "Show when the target is usually reached", group = GRP_V, tooltip = "Up to the daily chart. From the distance to the target, measured in average daily ranges. The dates only hold if the target is reached at all.")
 showDone = input.bool(true, "Keep the last finished pattern", group = GRP_V, tooltip = "Once a pattern has reached its target or failed, it stays on the chart in pale lines until a newer one has both of its tops or bottoms.")
 showAlt  = input.bool(true, "Show the other outcome (dashed)", group = GRP_V, tooltip = "What price is likely to draw if this pattern doesn't work: an M that never breaks down is often a W, and a break that fails often goes back across the whole pattern. In the color of the other direction.")
-showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: from the neckline to the level where a candle close cancels the pattern. A wick past that level does not cancel it.")
+showPull = input.bool(true, "Show how far price may pull back", group = GRP_V, tooltip = "After the break: the orange line is the level where a candle close cancels the pattern. A wick past it does not. It is the neckline itself, unless the setting for how far a candle may close past it is above 0.")
 mCol     = input.color(#f23645, "M", group = GRP_V, inline = "c")
 wCol     = input.color(#089981, "W", group = GRP_V, inline = "c")
 
@@ -1091,9 +1091,9 @@ draw(Pat p, int s, Pat q) =>
         note(xLab, s * nLab, (p.hs or p.cup ? nm + "  " : "") + "BREAK: close " + past + " " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn), col, color.white, side, (p.cup ? "The rim" : "The neckline") + ". Until a candle closes " + past + " it, there is no " + nm + " yet. A wick is not enough." + (nn == "" ? "" : "\nIt sits on " + nn + ", so expect it to be defended.") + more)
     if p.st <= BROKE and not p.cup
         bxs.push(box.new(p.st == BROKE ? now : xBrk, s * (nRet + pad), xRet + 2, s * (nRet - pad), border_color = color.new(color.blue, 100), bgcolor = color.new(color.blue, 72)))
-        note(xRet, s * (nRet + (p.st == BROKE and showPull ? math.max(pad, failTol * p.atr) : pad)), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed far enough back to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
+        note(xRet, s * (nRet + (p.st == BROKE and showPull ? math.max(pad, failTol * p.atr) : pad)), (p.stops > 0 ? "new retest, then " : "retest, then ") + act + (p.st == BROKE ? bTxt : ""), color.new(color.blue, 15), color.white, away, "Price should come back to the neckline and close " + past + " it again. That is the entry." + (p.stops > 0 ? "\nThe last entry was stopped out at " + fmt(s * p.stop) + ", but no candle has closed back past the neckline to cancel the " + nm + "." : "") + (p.st == BROKE ? bTip : ""))
     if p.st == BROKE
-        note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + fmt(s * (nNow + failTol * p.atr)) : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
+        note(xLab, s * nLab, (p.hs ? nm + " broken" : "Broken") + ". Wait for " + fmt(s * nNow) + (nn == "" ? "" : "\n" + nn) + (showPull ? "\n" + "fails: close " + over + " " + (failTol > 0 ? fmt(s * (nNow + failTol * p.atr)) : "it") : ""), col, color.white, side, "The break has happened. The retest of this level is the entry.\nA candle that closes " + over + " " + fmt(s * (nNow + failTol * p.atr)) + " cancels the pattern.")
     // the other outcome, dashed, in the color of the other direction
     [aKind, aTrig, aGoal, aName, aX, aY, bX, bY] = otherWay(p, q, deadAt, px)
     if aKind > 0
@@ -1109,7 +1109,7 @@ draw(Pat p, int s, Pat q) =>
         seg(now, close, x1, s * aTrig, color.new(aCol, 10), line.style_dashed, 2)
         seg(x1, s * aTrig, x2, s * aGoal, color.new(aCol, 10), line.style_dashed, 2)
         seg(x2 - math.round(oLeg / 2), s * aGoal, xLab, s * aGoal, aCol, line.style_dashed, 1)
-        string aOdds = aKind == 3 ? "\n\nOn past charts half to two thirds of the breaks failed before they reached the target, and 3 in 10 went all the way to this level." : p.st == SOON ? "\n\nOn past charts price took this way at least as often as it broke the neckline, and about 1 in 3 reached this level." : "\n\nOn past charts price took this way in 4 to 5 of 10 cases, and about 1 in 4 reached this level."
+        string aOdds = aKind == 3 ? "\n\nOn past charts 6 to 7 in 10 breaks closed back past the neckline before they reached the target, and 3 to 4 in 10 went all the way to this level." : p.st == SOON ? "\n\nOn past charts price took this way at least as often as it broke the neckline, and about 1 in 3 reached this level." : "\n\nOn past charts price took this way in 4 to 5 of 10 cases, and about 1 in 4 reached this level."
         if aKind == 1
             note(aX, s * aY, "1", color.new(aCol, 45), color.white, back, "If this turns into " + (isM ? "a W" : "an M") + " instead, this is its first " + (isM ? "bottom" : "top") + ".")
             note(bX, s * bY, "2", color.new(aCol, 45), color.white, back, "If this turns into " + (isM ? "a W" : "an M") + " instead, this is its second " + (isM ? "bottom" : "top") + ".")
@@ -1128,7 +1128,8 @@ draw(Pat p, int s, Pat q) =>
     bool  one   = p.st >= RETEST and math.abs(p.stop - fail) < 0.12 * p.ht
     if real and showPull and not p.cup
         color pCol = color.orange
-        bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = math.abs(fail - nNow) > 0.05 * (p.top - goal) ? "pullback zone" : "", text_size = size.small, text_color = pCol, text_halign = text.align_right))
+        if failTol > 0
+            bxs.push(box.new(now, s * nNow, xLab, s * fail, border_color = color.new(pCol, 100), bgcolor = color.new(pCol, 80), text = math.abs(fail - nNow) > 0.05 * (p.top - goal) ? "pullback zone" : "", text_size = size.small, text_color = pCol, text_halign = text.align_right))
         seg(now, s * fail, xLab, s * fail, pCol, line.style_solid, 1)
         if p.st >= RETEST and nNow - px > pad
             // the other route: back to the neckline first
