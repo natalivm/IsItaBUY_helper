@@ -1141,7 +1141,7 @@ def ticker_section(tk, want, rules_want, drawn_n, bias_start, absent=(), collaps
 # 26 Dec block's 326.61 and 253.90 are 329.59 and 253.43 a week on; 296.46 is the 6-8 week channel top the
 # 19 Dec block drew flat at 297.77, now given anew and drawn flat. 290.12, 255.96, 207.05 and 182.65 are not
 # named again, and the calls below 253.43 went with them: he now buys 253.90 rather than selling under it.
-grules = ticker_section("GOOGL", [363.23] + [326.61, 296.46, 253.90],
+grules = ticker_section("GOOGL", [371.43, 326.61, 296.46, 253.90, 183.12],
     [(296.46, False, 326.61), (326.61, False, "450s")],
     2, "Mini reversal 2 wk ago",
     absent=(286.36, 287.61, 294.42, 283.34, 285.39, 6.32, 248, 3355, 250.90, 670,
@@ -1172,7 +1172,7 @@ check("GOOGL: 296.46 names 326.61 in 3–5 wk, 326.61 the 450s in 6 mo, and GOOG
 # On 27 Dec the 19 Dec block went at the owner's instruction (docs/market_leaders_retired_dec27.txt). The
 # 26 Dec block's 310.47, 292.37, 286.89 and 240.78 are 309.78, 292.12, 285.24 and 240.12 a week on.
 # The call below 240.12 for 200-212 is not given again.
-arules = ticker_section("AMZN", [307.04, 274.48] + [310.47, 292.37, 286.89, 262.48, 240.78],
+arules = ticker_section("AMZN", [307.04, 274.48] + [310.47, 292.37, 286.89, 262.48, 240.78, 213.55, 200.58],
     [(262.48, False, "286.89-292.37"), (292.37, False, 310.47)],
     2, "Tested channel support twice",
     absent=(259.43, 252.33, 254.52, 4.26, 1184, 30841, 39.5, 248.41, 256.41, 246.8, 271.10,
@@ -1229,7 +1229,7 @@ check("TSM: prefers down, so its two calls up draw gray and the one down in colo
 # On 27 Dec the 19 Dec block went at the owner's instruction (docs/market_leaders_retired_dec27.txt). 259.65
 # is 258.78 a week on, so that is its was line. 231.74 is new, and 202.00 is last week's low to the cent.
 prules = ticker_section("PLTR", [209.58, 207.52, 184.45, 167.13, 128.87, 126.23, 66.12, 63.40]
-    + [259.65, 231.74, 202],
+    + [259.65, 231.74, 202, 144.80, 143.49],
     [(209.58, False, 231.74), (209.58, False, 259.65), (202, True, 167.13)],
     2, "Reached 207.52–209.58",
     absent=(184.39, 176.82, 177.92, 3.85, 209.05, 127.94, 258.78),
@@ -3226,11 +3226,21 @@ WAS26 = sorted([
     ("MSFT", 457.30, 461.46), ("MU", 517.38, 506.88), ("MU", 974.06, 962.90), ("PLTR", 258.78, 259.65),
     ("SPCX", 134.86, 132.37), ("SPCX", 149.06, 146.57), ("SPCX", 181.98, 182.49),
     ("TSM", 292.13, 292.79), ("TSM", 385.43, 386.03), ("TSM", 450.18, 446.79)])
+# On 27 Dec the user sent the weekly charts behind that weekly, and five lines drawn on them but not
+# spoken went in, each with its last reading as its was line: PLTR's and AMZN's of 12 Dec, from the
+# blocks retired 19 Dec, GOOGL's 3-4 yr trend line of 19 Dec, and GOOGL's steep line, flat in the first
+# box at its 6 Dec reading until then (docs/googl_level_retired_dec27.txt). The sixth, PLTR's 143.49,
+# is flat.
+CHART27 = sorted([("AMZN", 199.43, 200.58), ("AMZN", 212.41, 213.55), ("GOOGL", 182.65, 183.12),
+                  ("GOOGL", 363.23, 371.43), ("PLTR", 146.89, 144.80)])
+CHART27_ON = {("AMZN", 200.58): "2026-12-12", ("AMZN", 213.55): "2026-12-12", ("GOOGL", 183.12): "2026-12-19",
+              ("GOOGL", 371.43): "2026-12-06", ("PLTR", 144.80): "2026-12-12"}
 _was19 = [w for w in _was if w[0] != "TSLA"]
-check("32 levels carry a was line: 27 in the eleven blocks of 26 Dec and TSLA's 5 of 28 Dec",
-      len(_was) == 32 and _was19 == WAS26
+check("37 levels carry a was line: 27 read in the eleven blocks of 26 Dec, 5 from the charts of 27 Dec\n"
+      "        and TSLA's 5 of 28 Dec",
+      len(_was) == 37 and _was19 == sorted(WAS26 + CHART27)
       and [w for w in _was if w[0] == "TSLA"] == TSLA_WAS
-      and plan2.count("\nwas ") == 27 and plan1.count("\nwas ") == 5)
+      and plan2.count("\nwas ") == 32 and plan1.count("\nwas ") == 5)
 # TSM's 385.43 is the one older reading still in the box: the 28 Dec weekly gives a new falling channel
 # top at the same price, the trigger above, beside 386.03, the line 385.43 read a week on.
 check("every older reading is in the 27 Dec archive, as it stood, and in neither box but as a was line,\n"
@@ -3240,7 +3250,13 @@ check("every older reading is in the 27 Dec archive, as it stood, and in neither
       and _lv["TSM"].was[[v for v, _, _ in _lv["TSM"]].index(385.43)] is None)
 check("the 27 stand in blocks dated 26 Dec, each dated 19 Dec, the weekend before, so each steps a week's move",
       all(lv.froms[i] == "2026-12-26" and lv.was[i][1] == "2026-12-19"
-          for tk, lv in _lv.items() if tk != "TSLA" for i in range(len(lv)) if lv.was[i]))
+          for tk, lv in _lv.items() if tk != "TSLA" for i in range(len(lv))
+          if lv.was[i] and (tk, lv[i][0]) not in CHART27_ON))
+check("the 5 chart lines stand in the 26 Dec blocks, each dated the day of its last reading, so each steps\n"
+      "        that difference over the weeks between: 2 for PLTR's and AMZN's, 1 for 183.12, 3 for 371.43",
+      {(tk, lv[i][0]): lv.was[i][1] for tk, lv in _lv.items() for i in range(len(lv))
+       if lv.was[i] and (tk, lv[i][0]) in CHART27_ON} == CHART27_ON
+      and all(_lv[tk].froms[[v for v, _, _ in _lv[tk]].index(n)] == "2026-12-26" for tk, n in CHART27_ON))
 check("TSLA's 5 stand in the block dated 28 Dec, each dated a weekly bar before its Monday, 21 Dec, so each\n"
       "        steps its own weekly move",
       [(lv[i][0], lv.froms[i], lv.was[i][1]) for lv in (_lv["TSLA"],) for i in range(len(lv)) if lv.was[i]]
@@ -3268,10 +3284,57 @@ for tk, o, n in _was:
     lv, i = _line(tk, n)
     _ok_new = _ok_new and lv_at(lv, i, roll_day(lv.froms[i])) == n
     _ok_old = _ok_old and abs(lv_at(lv, i, roll_day(lv.was[i][1])) - o) < 1e-9
-    _ok_next = _ok_next and abs(lv_at(lv, i, "2027-01-04") - (n + (n - o))) < 1e-9
+    _nwk = (roll_day(lv.froms[i]) - roll_day(lv.was[i][1])).days / 7
+    _ok_next = _ok_next and abs(lv_at(lv, i, "2027-01-04") - (n + (n - o) / _nwk)) < 1e-9
 check("on its own day each reads the price given, to the cent, Mon 28 Dec for the 26 Dec readings and\n"
       "        TSLA's, and on its older day the older one", _ok_new and _ok_old)
-check("a week on, Mon 4 Jan, each of the 32 has moved by the week's difference again", _ok_next)
+check("a week on, Mon 4 Jan, each of the 37 has moved a week's step again: its two readings' difference,\n"
+      "        over the weeks between them", _ok_next)
+# The five chart lines against what was read before. PLTR's and AMZN's upper line were read on 6 and
+# 12 Dec, GOOGL's trend line on 6 and 19 Dec: on Mon 28 Dec each line through those two stood within a
+# cent of the chart. AMZN's lower line does not: 198.29 of 6 Dec to 199.43 of 12 Dec is 1.14 a week,
+# twice its twin's 0.57, and the chart reads 200.58, the 0.575 a week its line shows on the chart. The
+# 6 Dec reading is the odd one, and the 12 Dec one is its was line.
+_c3 = {}
+for tk, prs in RETIRED_PAIRS.items():
+    for o6, n12 in prs:
+        for t2, o, n in CHART27:
+            if t2 == tk and o == n12:
+                _c3[(tk, n)] = round(abs(n - (n12 + 2 * (n12 - o6))), 2)
+_c3[("GOOGL", 183.12)] = round(abs(183.12 - (182.65 + (182.65 - 181.70) / 2)), 2)
+print("    chart lines against the line through their two readings before: "
+      + ", ".join("%s %.2f %.2f off" % (tk, n, d) for (tk, n), d in sorted(_c3.items())))
+check("PLTR 144.80, AMZN 213.55 and GOOGL 183.12 each stand within a cent of the line through the two\n"
+      "        readings before; AMZN 200.58 is 1.13 off it, the 6 Dec 198.29 being the odd reading",
+      _c3 == {("PLTR", 144.80): 0.01, ("AMZN", 213.55): 0.00, ("AMZN", 200.58): 1.13, ("GOOGL", 183.12): 0.0})
+check("GOOGL's steep line, 363.23 on 6 Dec and 371.43 on 26 Dec, steps 2.73 a week",
+      round((371.43 - 363.23) / 3, 2) == 2.73
+      and abs(lv_at(*_line("GOOGL", 371.43), "2027-01-04") - 374.16) < 0.01)
+check("each older reading is in an archive and in neither box but as a was line: 146.89, 212.41 and 199.43\n"
+      "        in the 19 Dec one, 182.65 in the 27 Dec one, 363.23 in GOOGL's",
+      all(o in [v for v, _, _ in (A19 if o in (146.89, 212.41, 199.43) else A27)[tk][2]]
+          for tk, o, _ in CHART27 if o != 363.23)
+      and not [(tk, o) for tk, o, _ in CHART27 if o in [v for v, _, _ in parse(BOXES, tk)[2]]])
+ARCH_G = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'googl_level_retired_dec27.txt'
+_ag = ARCH_G.read_text(encoding='utf-8') if ARCH_G.exists() else ""
+_ag_lv = parse(_ag[_ag.index("\nGOOGL:\n") + 1:], "GOOGL")[2] if "\nGOOGL:\n" in _ag else []
+check("GOOGL's first-box line is archived verbatim, parses back, and GOOGL has no first-box block left",
+      [v for v, _, _ in _ag_lv] == [363.23]
+      and "363.23 -  Steep rising line, broken in Oct. Drawn on the chart, not discussed in the commentary" in _ag
+      and "GOOGL:" not in plan1 and "Add the six lines" in _ag)
+# PLTR's 143.49 is the low settlement price of November, and each chart's readout is Thursday's candle.
+_p24 = _ld24["PLTR"]
+_nov = [j for j in range(len(_p24['t'])) if _p24['t'][j].startswith("2026-11")]
+check("PLTR 143.49 is the lowest close of November, 20 Nov",
+      min((_p24['c'][j], _p24['t'][j]) for j in _nov) == (143.49, "2026-11-20"))
+_RO = {"PLTR": (209.55, 206.94, 208.16, 0.33), "AMZN": (275.60, 273.15, 274.21, 0.97),
+       "GOOGL": (293.52, 290.90, 292.91, 3.49), "MU": (783.35, 755.28, 760.19, -10.84),
+       "META": (744.64, 729.51, 736.89, 6.67), "MSFT": (466.88, 462.58, 466.63, 6.42)}
+check("the charts sent 27 Dec are of Thu 24 Dec: each readout's high, low, close and change are Yahoo's\n"
+      "        candle of that day to the cent, PLTR, AMZN, GOOGL, MU, META and MSFT",
+      all(_ld24[tk]['t'][-1] == "2026-12-24"
+          and (_ld24[tk]['h'][-1], _ld24[tk]['l'][-1], _ld24[tk]['c'][-1],
+               round(_ld24[tk]['c'][-1] - _ld24[tk]['c'][-2], 2)) == ro for tk, ro in _RO.items()))
 # Fourteen lines have now been read three times, on 6, 12 and 19 Dec. A line drawn through the first
 # two readings stood on Mon 21 Dec where the third reading put it, to within a cent: the sloped lines
 # drawn since 12 Dec were where the weekly said they were. INTC's 100.05 cannot count, being read from
@@ -3387,7 +3450,7 @@ check("the 26 Dec blocks have no day to count yet, the candles ending 11 Dec",
       all(st['held'] + st['lost'] == 0 and st['since'] is None for tk in ("MSFT", "GOOGL", "TSM", "SPCX", "INTC")
           for px, st in _tt[tk].items() if _lv[tk].froms[[v for v, _, _ in _lv[tk]].index(px)] == "2026-12-26")
       and sum(1 for tk in ("MSFT", "GOOGL", "TSM", "SPCX", "INTC") for px in _tt[tk]
-              if _lv[tk].froms[[v for v, _, _ in _lv[tk]].index(px)] == "2026-12-26") == 22)
+              if _lv[tk].froms[[v for v, _, _ in _lv[tk]].index(px)] == "2026-12-26") == 24)
 check("a level never touched is never counted: TSLA's 557.42",
       (_tt["TSLA"][557.42]['held'], _tt["TSLA"][557.42]['lost']) == (0, 0))
 check("the Pine counts on the same daily closes the triggers read, levels with no calls included",
@@ -3449,10 +3512,11 @@ print("    plan covers: " + ", ".join(tks))
 # SNDK, QQQ and NVDA moved to the end on 17 Dec: their older blocks went, leaving each only its
 # Friday map at the end of the second box.
 # AVGO moved after them on 19 Dec, its 14 Dec block having gone for its 19 Dec one at the end.
-check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AMD, AKAM,\n"
-      "        then SPY, IWM, VIX, QQQ, SNDK, NVDA and AVGO from the second box",
-      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "GOOGL", "AMZN", "TSM", "PLTR", "INTC", "AMD", "AKAM",
-              "SPY", "IWM", "VIX", "QQQ", "SNDK", "NVDA", "AVGO"])
+# GOOGL moved to the second box's order on 27 Dec, its one first-box line having gone for 371.43.
+check("the plan covers exactly TSLA, MSFT, META, MU, SPCX, AMZN, TSM, PLTR, INTC, AMD, AKAM,\n"
+      "        then SPY, IWM, VIX, QQQ, SNDK, NVDA, GOOGL and AVGO from the second box",
+      tks == ["TSLA", "MSFT", "META", "MU", "SPCX", "AMZN", "TSM", "PLTR", "INTC", "AMD", "AKAM",
+              "SPY", "IWM", "VIX", "QQQ", "SNDK", "NVDA", "GOOGL", "AVGO"])
 check("the Pine collects the tickers from both boxes", "planTickers(planText, planText2)" in src
       and "for planBox in array.from(planText, planText2)" in src)
 # The settings note that listed the tickers went with the other long tooltips on 12 Dec, to get
@@ -3672,11 +3736,11 @@ check("a window is over on the first session that opens after it: 1–2 wk from 
 # MU joined VIX here on 16 Dec, when its 14 Dec plan, its only calls, was retired. It has a call again
 # from 19 Dec, and on the 11 Dec closes SPCX's, GOOGL's, AMZN's, PLTR's and INTC's 19 Dec calls were
 # neither through nor within half an ATR. From 27 Dec SPCX and PLTR have a 26 Dec call through or near,
-# so three are left: GOOGL, AMZN and INTC.
+# so three are left: GOOGL, AMZN and INTC. GOOGL is listed after VIX since 27 Dec, its first-box line gone.
 _quiet = ("GOOGL", "AMZN", "INTC", "VIX")
 check("before 19 Dec VIX and MU had nothing to report; now VIX, with no calls, and three whose 26 Dec calls\n"
       "        are not near, and every other ticker is somewhere in the brief",
-      "Nothing to report: MU, VIX." in _bfp and "Nothing to report: GOOGL, AMZN, INTC, VIX." in _bf
+      "Nothing to report: MU, VIX." in _bfp and "Nothing to report: AMZN, INTC, VIX, GOOGL." in _bf
       and all("**%s**" % tk in _bf for tk in TICKERS if tk not in _quiet))
 check("the brief only reads: it opens no file for writing and runs nothing",
       not re.search(r"open\([^)]*['\"][wa]b?['\"]|subprocess|os\.system|\.write\((?!build)", open(_bspec.origin, encoding='utf-8').read().replace("sys.stdout.write(build", "")))

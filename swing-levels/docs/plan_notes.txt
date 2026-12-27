@@ -887,3 +887,29 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  docs/market_leaders_retired_dec27.txt w/ where each call stood at the close of Thu 24 Dec. Ten
  were in force from Mon 21 Dec, none reached its target, nothing below fired. The first box's 6 Dec
  levels of the same tickers stay. Notes above that name their prices are left as written.)
+
+[The weekly charts of the Market Leaders weekly, sent 27 Dec: six lines added]
+(The user sent the weekly charts behind the weekly above, asking "is this helpful?": PLTR, AMZN,
+ GOOGL, MU twice, then META & MSFT. Each chart's readout is Yahoo's daily candle of Thu 24 Dec to the
+ cent, high, low, close & change, so the charts are of the week the weekly speaks to. Every price
+ entered from the words for these six is printed on them. MSFT's prints "428.40 = 5/8", so the
+ first box's 428.40 is the chart's price & the spoken 428.45 the slip; the note says so.
+
+ At the owner's word ("Add the six lines"), six prices drawn on the charts & not spoken went in, as
+ levels only, no calls, each note ending "Chart only" where he did not speak of it:
+ - PLTR 144.80, the old falling channel top, his "low 140s ... a big deal through Q1": the line read
+   147.94 on 6 Dec & 146.89 on 12 Dec, through which it stood at 144.79 on Mon 28 Dec. Was line 146.89
+   on 12 Dec. PLTR 143.49, flat, the lowest close of Nov, 20 Nov, as the 12 Dec block had it.
+ - AMZN 213.55 & 200.58, the four-year channel support band, "investment grade" in the 12 Dec weekly:
+   read 212.41 & 199.43 on 12 Dec, their was lines. 213.55 is the line through 211.84 (6 Dec) & 212.41
+   to the cent. 200.58 is 1.13 under the line through 198.29 & 199.43, a step of 1.14 a wk against
+   its twin's 0.57: the chart shows the two parallel, so the 6 Dec 198.29 is the odd reading.
+ - GOOGL 183.12, the 3-4 yr trend line: 181.70 on 6 Dec, 182.65 on 19 Dec, the line through them
+   reading 183.125 on Mon 28 Dec. Was line 182.65 on 19 Dec.
+ - GOOGL 371.43, the steep rising line broken in Oct, in the first box at its 6 Dec reading of 363.23
+   & drawn flat since: 2.73 a wk, the slope it has on the chart. 363.23 was retired to be its was line
+   (docs/googl_level_retired_dec27.txt). GOOGL has no first-box block now & is listed after VIX.
+
+ Not added: MU's 1255.00 & 311.49 & PLTR's 63.40-66.12, already in the first box; META's chart adds
+ no price. MU's 684.39 is the top of a steep falling channel, read off the chart as falling roughly
+ 30-35 a wk. It stays flat, as a trigger draws: a close below it says what he means this wk only.)
