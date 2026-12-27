@@ -128,8 +128,23 @@ the rule was tested on 77 stocks: entries with a reward of 2x or more, held to t
 | 5m, 60 days | 1,553 trades, 24% win, +0.04R | 2,393 trades, 21% win, +0.07R | -0.09 to +0.17 |
 | Daily, 5 years | 534 trades, 20% win, 0.00R | 804 trades, 18% win, +0.08R | -0.12 to +0.27 |
 
-More entries, not better ones, so it is a switch ("any candle color counts"), off by default. On the daily chart
+More entries, not better ones, so it is a switch ("any candle color counts"). It was off by default until Dec 27 (below). On the daily chart
 the shorts lost 0.31R on average and the buys made 0.35R, in five years that mostly rose.
+
+**M/W, any candle color is the default (Dec 27, on request).** The rule: where the body closes against the neckline decides,
+and the color is secondary. A W stays alive while no candle closes below its neckline. The indicator still gives it a
+little more room, half an ATR past the neckline, before it calls the pattern cancelled. The sections after this one were measured with
+matching colors only. The same tests again with any color, after costs, per trade:
+
+| Test | Matching color only | Any color |
+|---|---|---|
+| 15m, held to target 2 or the stop | 492, +0.44R | 815, +0.43R (95% +0.11 to +0.78) |
+| 15m, half at target 1 | +0.10R | +0.14R |
+| 15m, closed the same day | 0.00R | +0.05R (-0.10 to +0.24) |
+| 5m, held | 1,553, +0.04R | 2,393, +0.07R (-0.18 to +0.33) |
+| 5m with "15m broken too", held | 434, +0.33R | 601, +0.49R (+0.06 to +1.01) |
+| 5m without it, held | 1,119, -0.08R | 1,792, -0.08R (-0.34 to +0.23) |
+| 5m, closed the same day | -0.12R | -0.09R (-0.21 to +0.06) |
 
 **M/W, day trading (Dec 23).** The same entries with everything closed by the end of the day, after costs: 5m -0.12R
 (1,553 trades, 95% range -0.23 to 0.00), 5m with "15m broken too" -0.12R (434, -0.31 to +0.09), 15m 0.00R (492, -0.15 to

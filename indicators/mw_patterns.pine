@@ -69,7 +69,7 @@ cupHand  = input.float(50, "Handle: at most this deep (% of the cup)", minval = 
 cupHLen  = input.int(5, "Handle: fewest candles", minval = 1, group = GRP_C, tooltip = "From the right rim to the breakout. 5 daily candles are the classic one week.")
 
 rtTol    = input.float(0.25, "Retest: how close to the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T, tooltip = "The retest counts when a candle gets this close to the neckline, or touches it, and closes back on the right side.")
-anyCol   = input.bool(false, "Retest: any candle color counts", group = GRP_T, tooltip = "Off: a W needs a green retest candle, an M a red one. On: the color doesn't matter, only the close on the right side of the neckline. On past data this gave about 60% more entries, with the same average result and a lower share of winners.")
+anyCol   = input.bool(true, "Retest: any candle color counts", group = GRP_T, tooltip = "On: only the close against the neckline counts, not the color of the candle. A W is retested when price comes back to the neckline and a candle closes above it, an M when a candle closes below it. Off: a W also needs a green candle and an M a red one. On past data the average result was the same either way; with any color there are about 60% more entries and a lower share of winners.")
 stPad    = input.float(0.25, "Stop: how far past the retest (ATR)", minval = 0, step = 0.05, group = GRP_T)
 failTol  = input.float(0.5, "Cancelled when a candle closes this far back past the neckline (ATR)", minval = 0, step = 0.05, group = GRP_T)
 minRR    = input.float(2.0, "Smallest reward for the risk", minval = 0, step = 0.5, group = GRP_T, tooltip = "Measured to the second target. Below this the entry label says \"skip\".")
