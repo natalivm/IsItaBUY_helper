@@ -6,8 +6,7 @@ export const PLTR = defineStock({
   sector: 'AI / Data Analytics Software',
   themeColor: '#0ea5e9',
   updatedOn: '12/25',
-  nextEarningsOn: '2026-11-02',   // Q3 2026, after the close; per Benzinga Oct 2026 and
-                                  // unconfirmed by Palantir IR. Yahoo overrides this when it has a date.
+  nextEarningsOn: '2027-02-01',  // Yahoo, Dec 27 2026 (estimated)
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
   currentPrice: 208.16,
@@ -134,8 +133,8 @@ export const PLTR = defineStock({
   // compounding 24% is defensible, but it is now doing more of the work than before
   // and a cut there would compound with this one. Worth a look, not a guess.
   //
-  // NOT REFRESHED: nextEarningsOn is now in the past (Q4 lands early Feb 2027 on
-  // the usual cadence, left unguessed). The burry block is still FY25, correctly —
+  // nextEarningsOn is Yahoo's estimate, not confirmed by Palantir IR. The
+  // burry block is still FY25, correctly —
   // FY26 is not a complete fiscal year — but the trajectory is worth knowing at the
   // close: Q3 SBC $318.89M against $1,128M of GAAP net income is a naive ~28%,
   // improved from FY25's ~48%, because earnings are growing faster than stock comp.

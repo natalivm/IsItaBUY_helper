@@ -8,7 +8,7 @@ export const MSFT = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-11-08',
-  nextEarningsOn: '2027-01-26',   // Q2 FY27 — IBD's EPS Due Date, Nov 6 2026
+  nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)
 
   currentPrice: 466.63,
   shares0: 7426.19,      // TIKR, Nov 6 2026 ($530.61 x 7,426.19 gives the $3,940,413M cap)

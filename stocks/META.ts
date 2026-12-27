@@ -24,7 +24,7 @@ export const META = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-08',
-  nextEarningsOn: '2027-02-03',   // tentative per Investing.com; confirm against IR when announced
+  nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)
   // ⚠ 2-FOR-1 EQUIVALENT SPLIT EFFECTIVE JAN 19 2027 — ACTION REQUIRED THEN
   // ─────────────────────────────────────────────────────────────────────────
   // Announced with Q3 (Oct 21 2026): a one-time stock dividend of one

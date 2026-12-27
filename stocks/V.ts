@@ -10,7 +10,7 @@ export const V = defineStock({
   dataReviewedOn: '2026-12-25',
   currentPrice: 447.41,
   fairPriceRange: '$330 - $500',  // stockanalysis.com, read Dec 5 2026: avg $456.24
-  nextEarningsOn: '2027-01-28',   // stockanalysis.com, after the close
+  nextEarningsOn: '2027-01-26',  // Yahoo, Dec 27 2026 (estimated)
   shares0: 1880,          // 1.88B shares on stockanalysis (Dec 2026); x price = ~$841B
   rev25: 45900,           // FY2026A (Sep 2026) $45.90B is the base year; revGrowth[0] = FY27 (consensus $51.08B, +11.3%)
   fcfMargin25: 0.48,      // FY26: FCF $22.06B / $45.90B

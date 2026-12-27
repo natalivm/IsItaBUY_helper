@@ -8,7 +8,7 @@ export const CAT = defineStock({
   updatedOn: '12/24',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  nextEarningsOn: '2027-01-28',  // stockanalysis.com
+  nextEarningsOn: '2027-02-02',  // Yahoo, Dec 27 2026
   currentPrice: 588.78,
   fairPriceRange: '$575 - $1027',  // S&P Global via stockanalysis.com, average $807.26, page dated Nov 2026
   analystConsensus: { rating: 'Buy', targetLow: 575, targetMedian: 792.5, targetHigh: 1027, numAnalysts: 29 },  // same source, Nov 2026
