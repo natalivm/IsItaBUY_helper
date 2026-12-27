@@ -6,6 +6,7 @@ export const prose = {
     'Customer count is still growing',
   ],
   risksToBuy: [
+    'The company is being rebuilt under a returning chief, which takes time',
     'Next quarter\'s guidance points to a sharp slowdown',
     'AI search is hurting the web traffic its customers depend on',
     'Small customers leave quickly in a downturn',

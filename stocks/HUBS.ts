@@ -29,7 +29,8 @@ export const HUBS = defineStock({
   // $3.81 (+43%). 311,704 customers (+12%). FY26: revenue $3.685-3.687B, EPS $13.59-13.61.
   // Buybacks $974M in nine months; net cash. BEAR: Q4 revenue is guided to only 12% growth,
   // customer growth is slowing, and AI answers are cutting the search traffic its customers rely
-  // on. Morgan Stanley lists it among names it doubts.
+  // on. The CFO expects net new recurring revenue to fall in 2026, a rebuild and job cuts are under
+  // way, and the stock is at its lowest since April 2020. Morgan Stanley lists it among names it doubts.
 
   prob: [30, 45, 25],
   revGrowth: [
@@ -42,14 +43,14 @@ export const HUBS = defineStock({
     [0.21, 0.22, 0.23, 0.24, 0.25],
     [0.22, 0.24, 0.26, 0.27, 0.28],
   ],
-  exitMultiple: [7.2, 11.1, 15.0],
-  epsCagr: [7, 13, 17],
-  exitPE: [11, 17, 23],
+  exitMultiple: [5.2, 9.1, 12.3],
+  epsCagr: [3, 12, 16],
+  exitPE: [8, 14, 19],
   bullMaOptVal: false,
   desc: [
-    'Small businesses build their own tools with AI. EPS grows ~7% and the P/E falls to 11x. 5yr target {target} ({cagr} annualized).',
-    'Growth slows to low double digits while margins rise. EPS compounds ~13% at 17x. 5yr target {target} ({cagr} annualized).',
-    'Its agents become how small companies run sales and service. EPS compounds ~17% at 23x. 5yr target {target} ({cagr} annualized).',
+    'Small businesses build their own tools with AI. EPS grows ~3% and the P/E falls to 8x. 5yr target {target} ({cagr} annualized).',
+    'Growth slows to low double digits while margins rise. EPS compounds ~12% at 14x, a small recovery from today. 5yr target {target} ({cagr} annualized).',
+    'Its agents become how small companies run sales and service. EPS compounds ~16% at 19x. 5yr target {target} ({cagr} annualized).',
   ],
 
   burry: {

@@ -17,6 +17,8 @@ const StockPage = lazy(() => import('./components/StockPage'));
 // The grouped valuation list. Its rows are built at build time (virtual:valuation-list), so
 // the chunk carries no stock definitions either.
 const StockList = lazy(() => import('./components/StockList'));
+// Morgan Stanley's 2027 theme names, rated by our model and ranked by chart setup.
+const ThemesPage = lazy(() => import('./components/ThemesPage'));
 // The notes drawer and its toast: mounted on first use, not on first paint. Between them
 // they carry `cn` (and tailwind-merge) and the panel's own markup.
 const ReleaseNotesPanel = lazy(() => import('./components/ReleaseNotesPanel'));
@@ -29,11 +31,14 @@ const STOCK_TICKERS = new Set(STOCK_CATALOG.map(s => s.ticker));
 
 // Hash routes: '' → landing, '#watchlist' (optionally '#watchlist/NVDA', which
 // opens the list filtered to that symbol) → the setup ledger, '#stocks' → the valuation
-// list grouped PRIME / TURBO / WATCH / AVOID, '#TICKER' → a stock page. `view` doubles as
+// list grouped PRIME / TURBO / WATCH / AVOID, '#themes' → the 2027 themes list, '#TICKER' → a stock page. `view` doubles as
 // the ticker on a stock page, which is what the projection memos key off.
 const WATCHLIST = 'watchlist';
 const STOCKS = 'stocks';
-const BACK_LABEL: Record<string, string> = { home: 'Back to home', [WATCHLIST]: 'Back to watchlist', [STOCKS]: 'Back to valuations' };
+const THEMES = 'themes';
+// The pages that share the list layout. A stock page's Back button returns to the last one.
+const LISTS = new Set(['home', WATCHLIST, STOCKS, THEMES]);
+const BACK_LABEL: Record<string, string> = { home: 'Back to home', [WATCHLIST]: 'Back to watchlist', [STOCKS]: 'Back to valuations', [THEMES]: 'Back to 2027 themes' };
 interface Route { view: string; query: string }
 
 // Shown while a route's chunk is in flight. Deliberately bare: the chunks are served from
@@ -47,6 +52,7 @@ const App: React.FC = () => {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash === WATCHLIST) return { view: WATCHLIST, query: '' };
     if (hash === STOCKS) return { view: STOCKS, query: '' };
+    if (hash === THEMES) return { view: THEMES, query: '' };
     if (hash.startsWith(WATCHLIST + '/')) return { view: WATCHLIST, query: hash.slice(WATCHLIST.length + 1) };
     return { view: hash && STOCK_TICKERS.has(hash) ? hash : 'home', query: '' };
   }, []);
@@ -55,7 +61,7 @@ const App: React.FC = () => {
   const activeTicker = route.view;
   // Where "Back" on a stock page returns to: whichever list the visitor came from.
   const listRoute = useRef<string>('home');
-  if (activeTicker === 'home' || activeTicker === WATCHLIST || activeTicker === STOCKS) listRoute.current = activeTicker;
+  if (LISTS.has(activeTicker)) listRoute.current = activeTicker;
 
   // Release Notes / News panel + in-app "What's New" notification (no OS push).
   const [panelOpen, setPanelOpen] = useState(false);
@@ -104,7 +110,7 @@ const App: React.FC = () => {
     }
   }, [activeTicker]);
 
-  if (activeTicker === 'home' || activeTicker === WATCHLIST || activeTicker === STOCKS) {
+  if (LISTS.has(activeTicker)) {
     const panelControls = (
       <>
         {/* One button for the drawer: release notes, the news feed and the guide are its
@@ -132,12 +138,30 @@ const App: React.FC = () => {
             covered={STOCK_CATALOG.length}
             onOpenWatchlist={ticker => navigateTo(WATCHLIST, ticker)}
             onOpenStocks={() => navigateTo(STOCKS)}
+            onOpenThemes={() => navigateTo(THEMES)}
             headerControls={panelControls}
           />
         ) : activeTicker === STOCKS ? (
           <Suspense fallback={<RouteFallback />}>
             <StockList
               onOpenStock={navigateTo}
+              headerControls={
+                <>
+                  {home}
+                  <button className="ctl" onClick={() => navigateTo(WATCHLIST)}>
+                    <Activity />
+                    Watchlist
+                  </button>
+                  {panelControls}
+                </>
+              }
+            />
+          </Suspense>
+        ) : activeTicker === THEMES ? (
+          <Suspense fallback={<RouteFallback />}>
+            <ThemesPage
+              onOpenStock={navigateTo}
+              onOpenWatchlist={ticker => navigateTo(WATCHLIST, ticker)}
               headerControls={
                 <>
                   {home}

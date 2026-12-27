@@ -341,9 +341,9 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
             scored = score_setup(s, _agree_n(text, pos), today, bot=bots[tk],
                                  tall=key in tall, progress=prog.get(key))
             if scored and (best is None or scored[0] > best[0]):
-                best = (scored[0], s, scored[1])
+                best = (scored[0], s, scored[1], auto)
         if best:
-            score, s, why = best
+            score, s, why, auto = best
             out.append({
                 'ticker': main.get('ticker'),
                 'name': main.get('name'),
@@ -359,6 +359,7 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
                 'rsi': s.get('rsi'),
                 'score': round(score, 1),
                 'why': why,          # printed by the dry run; not written to the TS file
+                'auto': auto,        # for theme_setups.py; not written to weeklyFeature.ts
             })
     out.sort(key=lambda h: -h['score'])
     up = [h for h in out if h['direction'] != 'down'][:limit]
@@ -711,7 +712,7 @@ def main():
         # Two reasons per card, after the first (the stage, which the card's pill already
         # shows): why this setup ranks, in words. All of them were dropped once because
         # nothing rendered them; the landing card shows these two.
-        'hot': [{**{k: v for k, v in h.items() if k != 'why'}, 'why': h['why'][1:3]} for h in hot],
+        'hot': [{**{k: v for k, v in h.items() if k not in ('why', 'auto')}, 'why': h['why'][1:3]} for h in hot],
         'earnings': rows,
     }
     out = render(feature)

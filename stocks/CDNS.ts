@@ -28,6 +28,8 @@ export const CDNS = defineStock({
   // Q3 2026 (Oct 26, 2026): revenue $1.633B (+22%), non-GAAP EPS $2.11, non-GAAP operating
   // margin 44.1% (47.6% a year ago). Backlog $8.2B. Core EDA +20%, IP +24%, system design +30%.
   // FY26 outlook raised a third time to 21% growth and $8.37-8.43 EPS. $2.5B added to buyback.
+  // The stock fell 13.9% on Dec 22 2026, its worst day since 2008, after an OpenAI chip-design demo and
+  // a chip export bill; guidance did not change. Exit multiples are set lower for that risk.
   // BEAR: part of the growth is acquired, and margins are lower than last year.
 
   prob: [25, 50, 25],
@@ -41,14 +43,14 @@ export const CDNS = defineStock({
     [0.29, 0.31, 0.32, 0.33, 0.34],
     [0.3, 0.33, 0.35, 0.36, 0.37],
   ],
-  exitMultiple: [15.6, 20.8, 24.7],
-  epsCagr: [9, 14, 17],
-  exitPE: [24, 32, 38],
+  exitMultiple: [13.0, 18.2, 22.8],
+  epsCagr: [8, 14, 17],
+  exitPE: [20, 28, 35],
   bullMaOptVal: false,
   desc: [
-    'Chip start-ups slow, AI tools commoditize part of the flow and China tightens again. EPS grows ~9% and the P/E falls to 24x. 5yr target {target} ({cagr} annualized).',
-    'Every new custom chip needs these tools and backlog keeps growing. EPS compounds ~14% and the P/E eases to 32x, well below its recent range. 5yr target {target} ({cagr} annualized).',
-    'System design and AI-driven verification widen the market. EPS compounds ~17% at 38x. 5yr target {target} ({cagr} annualized).',
+    'Chip start-ups slow, AI tools commoditize part of the flow and China tightens again. EPS grows ~8% and the P/E falls to 20x. 5yr target {target} ({cagr} annualized).',
+    'Every new custom chip needs these tools and backlog keeps growing. EPS compounds ~14% and the P/E eases to 28x, well below its recent range. 5yr target {target} ({cagr} annualized).',
+    'System design and AI-driven verification widen the market. EPS compounds ~17% at 35x. 5yr target {target} ({cagr} annualized).',
   ],
 
   burry: {
