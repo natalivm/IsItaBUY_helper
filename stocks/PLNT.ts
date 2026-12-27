@@ -20,8 +20,8 @@ export const PLNT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 3.25,  // FY26 guide of ~6% growth on $3.07 (reiterated Nov 5 2026); FY27E $3.66 predates the report
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 49.2, targetMedian: 62, targetHigh: 106, numAnalysts: 18, asOf: 'Oct 14, 2026' },  // S&P Global consensus via stockanalysis.com
 

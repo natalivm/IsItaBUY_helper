@@ -20,8 +20,8 @@ export const WDAY = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 11.09,  // FY27E (Jan 2027) consensus from Oct 16 2026. Q3 beat it and the margin guide rose to 31.5%, so this is slightly low; FY28E $13.24
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Hold', targetLow: 92, targetMedian: 210, targetHigh: 275, numAnalysts: 42, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com
 

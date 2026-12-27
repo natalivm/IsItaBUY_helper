@@ -20,8 +20,8 @@ export const DOCN = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 1.97,  // FY27E consensus (Nov 5 2026); FY26 guide is $1.60-1.62. FY27 is used because capacity costs arrive this year ahead of the revenue
-  rsRating: 50,
-  rsTrend: 'flat',
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-24
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 100, targetMedian: 160, targetHigh: 220, numAnalysts: 17, asOf: 'Nov 5, 2026' },  // S&P Global consensus via stockanalysis.com
 

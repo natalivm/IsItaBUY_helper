@@ -20,7 +20,7 @@ export const PLUG = defineStock({
   beta: 2.18,
   costDebt: 0.09,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 32,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 31,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

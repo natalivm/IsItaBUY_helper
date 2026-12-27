@@ -20,7 +20,7 @@ export const SEI = defineStock({
   costDebt: 0.065,
   modelType: 'EPS_PE',
   baseEps: 3.52,  // FY27E consensus (Oct 21 2026), from before the Q3 guidance raise. FY26E is $1.42, a ramp year that would misstate the business
-  rsRating: 50,
+  rsRating: 86,  // estimated by rs_rating.py, 2026-12-24
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 82, targetMedian: 104, targetHigh: 120, numAnalysts: 14, asOf: 'Oct 21, 2026' },  // S&P Global consensus via stockanalysis.com
