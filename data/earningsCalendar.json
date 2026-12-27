@@ -95,14 +95,14 @@
     "time": "amc"
   },
   "CAT": {
-    "date": "2026-10-29",
+    "date": "2027-01-28",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "CAVA": {
-    "date": "2026-11-04",
-    "estimated": true,
-    "time": "amc"
+    "date": "2027-02-23",
+    "estimated": false,
+    "time": "tbd"
   },
   "CBRS": {
     "date": "2026-11-12",
@@ -185,9 +185,9 @@
     "time": "bmo"
   },
   "CVX": {
-    "date": "2026-10-30",
+    "date": "2027-01-29",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "D": {
     "date": "2026-10-30",
@@ -220,9 +220,9 @@
     "time": "bmo"
   },
   "FCX": {
-    "date": "2026-10-27",
+    "date": "2027-01-21",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "FISV": {
     "date": "2026-11-03",
@@ -230,9 +230,9 @@
     "time": "bmo"
   },
   "FN": {
-    "date": "2026-11-02",
-    "estimated": true,
-    "time": "amc"
+    "date": "2027-02-01",
+    "estimated": false,
+    "time": "tbd"
   },
   "FTNT": {
     "date": "2026-10-28",
@@ -250,9 +250,9 @@
     "time": "tbd"
   },
   "GEV": {
-    "date": "2026-10-28",
+    "date": "2027-01-27",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "GLW": {
     "date": "2026-10-27",
@@ -315,9 +315,9 @@
     "time": "amc"
   },
   "LHX": {
-    "date": "2026-10-29",
+    "date": "2027-01-28",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "LIFE": {
     "date": "2026-11-02",
@@ -330,9 +330,9 @@
     "time": "amc"
   },
   "LLY": {
-    "date": "2026-10-29",
+    "date": "2027-02-03",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "LQDA": {
     "date": "2026-11-10",
@@ -365,9 +365,9 @@
     "time": "amc"
   },
   "MSFT": {
-    "date": "2026-10-28",
+    "date": "2027-01-26",
     "estimated": false,
-    "time": "amc"
+    "time": "tbd"
   },
   "NBIS": {
     "date": "2026-11-12",
@@ -375,9 +375,9 @@
     "time": "bmo"
   },
   "NET": {
-    "date": "2026-11-05",
-    "estimated": true,
-    "time": "amc"
+    "date": "2027-02-09",
+    "estimated": false,
+    "time": "tbd"
   },
   "NFLX": {
     "date": "2027-01-21",
@@ -400,14 +400,14 @@
     "time": "amc"
   },
   "NUE": {
-    "date": "2026-10-26",
+    "date": "2027-01-27",
     "estimated": false,
-    "time": "amc"
+    "time": "tbd"
   },
   "NVO": {
-    "date": "2026-11-04",
-    "estimated": true,
-    "time": "bmo"
+    "date": "2027-02-03",
+    "estimated": false,
+    "time": "tbd"
   },
   "OKLO": {
     "date": "2026-11-06",
@@ -560,9 +560,9 @@
     "time": "bmo"
   },
   "V": {
-    "date": "2026-10-27",
+    "date": "2027-01-28",
     "estimated": false,
-    "time": "amc"
+    "time": "tbd"
   },
   "VEEV": {
     "date": "2026-12-03",
@@ -575,9 +575,9 @@
     "time": "bmo"
   },
   "VZ": {
-    "date": "2026-10-26",
+    "date": "2027-01-29",
     "estimated": false,
-    "time": "bmo"
+    "time": "tbd"
   },
   "WDC": {
     "date": "2027-02-03",
