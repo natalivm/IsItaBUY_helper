@@ -12,6 +12,7 @@ import { THEME_SETUPS, ThemeSetup } from '../data/themeSetups';
 import type { PatternStage } from '../data/patternWatchlist';
 import { GROUP_META } from '../groups';
 import { usd, pct, cap, day } from '../format';
+import { RSI_BULL, RSI_BEAR, stretchedBy } from '../momentum';
 import { status, Pill } from './setupStatus';
 import { RatingChip } from './watchlist/RatingChip';
 import './tokens.css';
@@ -35,6 +36,18 @@ const SetupPill: React.FC<{ s: Parameters<typeof status>[0]; price: number }> = 
   return <Pill st={st} text={st.mid} />;
 };
 
+/** Daily RSI: green from 60, red to 40, and a warning once it is stretched the setup's way. */
+const Rsi: React.FC<{ rsi: number | null | undefined; direction?: string }> = ({ rsi, direction }) => {
+  if (rsi == null) return null;
+  const stretch = stretchedBy(rsi, direction);
+  const tone = rsi >= RSI_BULL ? 'hi' : rsi <= RSI_BEAR ? 'lo' : 'mid';
+  return (
+    <span className={`th-rs ${tone}`} title={`Daily RSI ${rsi.toFixed(1)}${stretch ? `, ${stretch}: a snap back is a real risk` : ''}`}>
+      RSI {Math.round(rsi)}{stretch && ' ⚠'}
+    </span>
+  );
+};
+
 interface ThemesPageProps {
   onOpenStock: (ticker: string) => void;
   onOpenWatchlist: (ticker: string) => void;
@@ -52,7 +65,7 @@ const SetupRow: React.FC<{ s: ThemeSetup; rank: number; onOpen: (ticker: string)
           <span className="th-sub">{r?.name}</span>
         </span>
         <span className="th-what">
-          <span className="th-line"><SetupPill s={{ ...s, stage: s.stage as PatternStage }} price={s.price} /></span>
+          <span className="th-line"><SetupPill s={{ ...s, stage: s.stage as PatternStage }} price={s.price} /><Rsi rsi={LEDGER_SUMMARY[s.ticker]?.rsi} direction={s.direction} /></span>
           <span className="th-sub">
             {s.auto && <span className="auto-dot" title="Drawn by the detector, not checked by hand" />}
             {s.pattern} · {cap(s.timeframe)}
@@ -62,7 +75,7 @@ const SetupRow: React.FC<{ s: ThemeSetup; rank: number; onOpen: (ticker: string)
           <span>{usd(s.price)} → <b>{usd(s.target)}</b></span>
           <em>{pct(s.price, s.target)} to chart target</em>
         </span>
-        <span className="th-why">{s.why.slice(1).filter(w => !w.endsWith('to the target')).join(' · ')}</span>
+        <span className="th-why">{s.why.slice(1).filter(w => !w.endsWith('to the target') && !w.startsWith('Daily RSI')).join(' · ')}</span>
       </button>
     </li>
   );
@@ -93,7 +106,10 @@ const StockRow: React.FC<{ ticker: string; doubt: boolean } & Pick<ThemesPagePro
           <span>{usd(r.price)} → <b>{usd(r.target)}</b></span>
           <em className={r.upside >= 0 ? 'pos' : 'neg'}>{signed(r.upside)} in 5 years</em>
         </span>
-        <span className={`th-rs ${rsTone(r.rs)}`} title="Relative strength rating, 1-99">RS {r.rs}</span>
+        <span className="th-nums">
+          <Rsi rsi={led?.rsi} direction={has ? led.main.direction : undefined} />
+          <span className={`th-rs ${rsTone(r.rs)}`} title="Relative strength rating against the market, 1-99">RS {r.rs}</span>
+        </span>
         {has ? (
           <button type="button" className="th-chart" onClick={() => onOpenWatchlist(ticker)} title={`Open ${ticker}'s chart setups`}>
             <SetupPill s={led.main} price={led.price} />

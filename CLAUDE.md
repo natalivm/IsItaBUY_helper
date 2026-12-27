@@ -1791,7 +1791,7 @@ Check it with `npx vite build` and look at `index-*.js`.
   landing page's **Valuations** button and "stocks covered" figure and from the ledger's
   header; a stock page opened from it says "Back to valuations".
 - **`#themes` is the 2027 themes list** (`components/ThemesPage.tsx`): the stocks Morgan
-  Stanley names for 2027, by theme, with our rating, group, RS and shown setup on each. The
+  Stanley names for 2027, by theme, with our rating, group, daily RSI, RS and shown setup on each. The
   names live in `data/themes2027.ts`, edited by hand; `UNRATED` holds those with no US line
   (Hanwha). **Most bullish setups** on top reads `data/themeSetups.ts`, which
   `theme_setups.py --apply` rewrites on every price run using `weekly_feature.hot_setups`.
