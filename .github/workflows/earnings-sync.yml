@@ -29,6 +29,10 @@ on:
         description: 'Report what would change, open no pull request'
         type: boolean
         default: false
+      today:
+        description: 'Testing: pretend today is this date (YYYY-MM-DD). Always a dry run'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -48,13 +52,16 @@ jobs:
 
       - name: Refresh baseEps from consensus
         id: sync
+        env:
+          TODAY: ${{ inputs.today }}
         run: |
           python3 earnings_sync.py \
+            ${TODAY:+--today "$TODAY"} \
             ${{ inputs.backlog && '--backlog' || '' }} \
-            ${{ inputs.dry_run && ' ' || '--apply --summary pr-body.md' }}
+            ${{ (inputs.dry_run || inputs.today) && ' ' || '--apply --summary pr-body.md' }}
 
       - name: Open or update the pull request
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.today }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -9,6 +9,11 @@ on:
     # since rebuilding it would change a shortlist readers have had all weekend.
     - cron: '23 9 * * 1'
   workflow_dispatch: # manual trigger from the GitHub UI: always rebuilds
+    inputs:
+      calendar_only:
+        description: 'Only refresh the earnings dates; leave the posted lists alone'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +29,7 @@ jobs:
           python-version: '3.12'
 
       - name: Rebuild the landing page's weekly lists
-        run: python3 weekly_feature.py --apply ${{ github.event_name == 'schedule' && '--unless-built' || '' }}
+        run: python3 weekly_feature.py --apply ${{ github.event_name == 'schedule' && '--unless-built' || inputs.calendar_only && '--calendar' || '' }}
 
       - name: Commit and push if changed
         run: |
@@ -32,6 +37,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/weeklyFeature.ts data/earningsCalendar.json
           git diff --cached --quiet && echo "No change to the weekly lists" && exit 0
+          if git diff --cached --quiet -- data/weeklyFeature.ts; then
+            git commit -m "Refresh earnings dates ($(date -u +%Y-%m-%d))" && git push
+            exit 0
+          fi
           WEEK=$(grep -o 'weekOf: "[0-9-]*"' data/weeklyFeature.ts | grep -o '[0-9-]\{10\}')
           git commit -m "Refresh landing page for the week of ${WEEK:-$(date -u +%Y-%m-%d)}"
           git push

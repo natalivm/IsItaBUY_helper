@@ -1695,6 +1695,7 @@ past it are `React.lazy`, and the first chunk is **365 KB / 119 KB gzipped** (No
 | `PatternWatchlist` | the ledger (`data/patternWatchlist.ts`, main setups only), `virtual:valuation-groups` | `#watchlist` |
 | `StockPage` | **every stock definition**, `constants.ts`, the projection service, the detail page, `virtual:ledger-summary` | `#TICKER` |
 | `StockList` | the valuation list (`components/StockList.tsx`), `virtual:valuation-list` — 19 KB, no stock definitions | `#stocks` |
+| `ThemesPage` | the 2027 themes list, `virtual:valuation-list`, `virtual:ledger-summary` — no stock definitions | `#themes` |
 | `SetupChart` + `lightweight-charts` | the candle chart | a row is first expanded, or a stock page opens |
 
 Six build-time modules in `vite.config.ts` keep it that way:
@@ -1789,6 +1790,14 @@ Check it with `npx vite build` and look at `index-*.js`.
   request and rebuilt on the ledger's tokens — a card per stock on a phone. Reached from the
   landing page's **Valuations** button and "stocks covered" figure and from the ledger's
   header; a stock page opened from it says "Back to valuations".
+- **`#themes` is the 2027 themes list** (`components/ThemesPage.tsx`): the stocks Morgan
+  Stanley names for 2027, by theme, with our rating, group, daily RSI, RS and shown setup on each. The
+  names live in `data/themes2027.ts`, edited by hand; `UNRATED` holds those with no US line
+  (Hanwha). **Most bullish setups** on top reads `data/themeSetups.ts`, which
+  `theme_setups.py --apply` rewrites on every price run using `weekly_feature.hot_setups`.
+  Machine-drawn setups compete there, unlike on the landing page, and carry the red dot.
+  London Stock Exchange and Hermès use the ordinary OTC lines (LDNXF, HESAF): Yahoo has no
+  LNSTY, and HESAY's candles carry an unadjusted 5:1 step on Dec 14, 2026.
 - **Updates & guide** is one header button opening the drawer: Release notes, News and a
   **Guide** tab (`components/Guide.tsx`), the glossary for every stage, level, filter and
   mark. Its numbers come from `setupFacets.ts` and `momentum.ts`, so the text cannot drift
@@ -1859,6 +1868,9 @@ The landing page renders two lists, both read straight from `data/weeklyFeature.
   `pattern_watchlist.placeholder_entry` to the watchlist — `pattern_detect`
   rescans every "No clear pattern" placeholder on the next run, so the real
   setup, the candles and the price arrive with the daily job.
+  After a report Yahoo leaves `earningsTimestamp` on the print that just happened and
+  puts the next one in `earningsTimestampStart`; `_quote_earnings` moves on after 4 days.
+  Reading the first alone left 117 of 121 dates in the past until Dec 27.
   The cache is only ever added to, so a run that cannot reach Yahoo keeps last
   week's dates instead of emptying the list. A stock file's hand-curated
   `nextEarningsOn` fills a gap Yahoo leaves; it never overrides Yahoo.
@@ -1964,6 +1976,7 @@ python3 weekly_feature.py --week 2026-11-02 # pin the week (testing)
 python3 weekly_feature.py --top 5           # feature more than 3 setups
 python3 weekly_feature.py --include-auto    # let auto-detected setups compete
 python3 weekly_feature.py --apply --unless-built  # skip a week already posted
+python3 weekly_feature.py --apply --calendar  # earnings dates only, lists untouched
 ```
 
 Yahoo is blocked from Claude Code's sandbox (same 403 proxy as the price API), so

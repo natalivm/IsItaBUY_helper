@@ -8,7 +8,7 @@ export const STRL = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
-  nextEarningsOn: '2026-10-28',   // Q3 2026, after the close (per user, Oct 25 2026); Yahoo has no date for STRL
+  nextEarningsOn: '2027-02-24',  // Yahoo, Dec 27 2026 (estimated)
   currentPrice: 292.81,
   fairPriceRange: '$565 - $834',  // post-Q3 analyst range, Nov 2 2026 (individual cuts since run to $500)
   shares0: 30.5,               // TIKR, Nov 6 2026 (market cap $7,711.65M at $252.82 reproduces to $7,711M)
@@ -186,8 +186,7 @@ export const STRL = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
   // STILL NOT REFRESHED:
-  //   - nextEarningsOn is now in the past. The Oct note warns against dating
-  //     the next one off the old cadence, so it is left rather than guessed.
+  //   - nextEarningsOn is Yahoo's estimate (Dec 27), not a company date.
   //
   // RS CAME IN AT 40 (from 77), and it moves the GROUP but not the rating.
   // The rating is untouched because 29.6% CAGR clears the hard 16% STRONG BUY

@@ -18,7 +18,7 @@ export const ARRY = defineStock({
   debt: 1172,          // Sep 30 2026: $662M debt + $510M Series A perpetual preferred (liquidation pref., senior to common — treated as debt; previously ignored)
   beta: 1.90,
   costDebt: 0.065,
-  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24 (IBD 3 on 2026-10-10)
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-24 (IBD 3 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Q2 2026: model screens STRONG BUY (~5× EPS, base DCF ~$16) but the bear case wipes out the common entirely once the $506M preferred + $658M debt are counted — a binary bet on solar policy (OBBBA credit changes) with a stockholders' deficit and RS 3. Speculative: HOLD until policy clarity or momentum returns.

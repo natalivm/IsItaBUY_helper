@@ -23,7 +23,6 @@ export const GXO = defineStock({
   rsRating: 94,  // estimated by rs_rating.py, 2026-12-24 (IBD 48 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  ratingOverride: 'HOLD',  // Model STRONG BUY (~14% base CAGR from a ~15× P/E) overstates a thin-margin, levered (~2.5× net debt, Altman Z ~1.9) contract logistician with only middling RS (48, recovering from 37) and an Amazon sentiment overhang. Street is Strong Buy (+40% median) — revisit after the Nov 16 Investor Day or if momentum/quality turns.
   // Q3 2026 UPDATE (Nov 3, 2026; Investor Day Nov 16)
   // ─────────────────────────────────────────────────────────────────────────
   // Revenue $3.59B (+5.7%; organic +6.4%, the fastest in over three years),

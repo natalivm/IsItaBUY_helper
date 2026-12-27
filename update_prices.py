@@ -36,6 +36,7 @@ import subprocess
 import sys
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime, timedelta
 
 import pattern_detect
@@ -620,19 +621,30 @@ def format_price(price):
 
 
 def get_yahoo_session():
-    """Obtain a Yahoo Finance session cookie + crumb required for authenticated API calls."""
+    """(opener, crumb) for Yahoo's quote endpoint, or (None, None).
+
+    fc.yahoo.com answers 404 and sets the cookie anyway, so that error is expected. Treating
+    it as a failure leaves every quote call without a crumb, and Yahoo answers those 401.
+    The crumb comes back URL-quoted.
+    """
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
-    try:
-        req = urllib.request.Request("https://fc.yahoo.com/", headers=HEADERS)
-        opener.open(req, timeout=10)
-        crumb_req = urllib.request.Request(
-            "https://query2.finance.yahoo.com/v1/test/getcrumb", headers=HEADERS
-        )
-        crumb = opener.open(crumb_req, timeout=10).read().decode()
-        if crumb and "<" not in crumb:  # sanity check — not an HTML error page
-            return opener, crumb
-    except Exception:
-        pass
+    for host in ("https://fc.yahoo.com/", "https://finance.yahoo.com/"):
+        try:
+            opener.open(urllib.request.Request(host, headers=HEADERS), timeout=10)
+        except urllib.error.HTTPError:
+            pass
+        except OSError as e:
+            print(f"  Yahoo cookie request failed ({e})")
+            continue
+        try:
+            crumb = opener.open(urllib.request.Request(
+                "https://query2.finance.yahoo.com/v1/test/getcrumb", headers=HEADERS),
+                timeout=10).read().decode()
+        except OSError as e:
+            print(f"  Yahoo crumb request failed via {host} ({e})")
+            continue
+        if crumb and "<" not in crumb:
+            return opener, urllib.parse.quote(crumb)
     return None, None
 
 

@@ -8,7 +8,7 @@ export const VZ = defineStock({
   updatedOn: '12/24',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  nextEarningsOn: '2027-01-29',  // stockanalysis.com, Dec 19 2026
+  nextEarningsOn: '2027-01-28',  // Yahoo, Dec 27 2026 (estimated)
   currentPrice: 51.29,
   fairPriceRange: '$40 - $56',  // 24 analysts, stockanalysis.com, Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 40, targetMedian: 50, targetHigh: 56, numAnalysts: 24 },  // stockanalysis.com, Dec 2026

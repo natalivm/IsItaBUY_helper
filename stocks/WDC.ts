@@ -8,7 +8,7 @@ export const WDC = defineStock({
   updatedOn: '12/25',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-10-24',
-  nextEarningsOn: '2027-02-03',   // tentative per Investing.com; confirm against IR when announced
+  nextEarningsOn: '2027-01-28',  // Yahoo, Dec 27 2026 (estimated)
   currentPrice: 359.77,   // 52wk ~$63-$800; ~-27% since late July ($545) and ~-50% off the high, despite a beat-and-raise
   fairPriceRange: '$625.43 avg',  // 25 analysts, MarketBeat, Dec 23 2026
   shares0: 388,           // ~388M diluted (Q4 FY26 / Q1 FY27 guide); HDD-only post-Sandisk spin; mkt cap ~$154B

@@ -340,9 +340,9 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
             scored = score_setup(s, _agree_n(text, pos), today, bot=bots[tk],
                                  tall=key in tall, progress=prog.get(key))
             if scored and (best is None or scored[0] > best[0]):
-                best = (scored[0], s, scored[1])
+                best = (scored[0], s, scored[1], auto)
         if best:
-            score, s, why = best
+            score, s, why, auto = best
             out.append({
                 'ticker': main.get('ticker'),
                 'name': main.get('name'),
@@ -358,6 +358,7 @@ def hot_setups(text, limit=TOP_N, include_auto=False, today=None):
                 'rsi': s.get('rsi'),
                 'score': round(score, 1),
                 'why': why,          # printed by the dry run; not written to the TS file
+                'auto': auto,        # for theme_setups.py; not written to weeklyFeature.ts
             })
     out.sort(key=lambda h: -h['score'])
     up = [h for h in out if h['direction'] != 'down'][:limit]
@@ -433,13 +434,26 @@ def _slot(when):
     return 'tbd'
 
 
-def _quote_earnings(quote):
-    """{'date', 'time', 'estimated'} from one Yahoo quote record, or None."""
-    ts = quote.get('earningsTimestamp') or quote.get('earningsTimestampStart')
+# How long a print that has happened stays a stock's date, in seconds. Long enough that a
+# midweek rebuild still lists Monday's report, short enough that Friday's moves on.
+REPORTED_KEEP = 4 * 86_400
+
+
+def _quote_earnings(quote, now=None):
+    """{'date', 'time', 'estimated'} from one Yahoo quote record, or None.
+
+    After a report Yahoo leaves `earningsTimestamp` on the print that just happened and
+    puts the next one in `earningsTimestampStart` / `End`, so the first alone keeps last
+    quarter's date until the company confirms a new one.
+    """
+    now = now if now is not None else datetime.now(timezone.utc).timestamp()
+    ts = quote.get('earningsTimestamp')
+    start, end = quote.get('earningsTimestampStart'), quote.get('earningsTimestampEnd')
+    if start and (not ts or (ts < now - REPORTED_KEEP and start > ts)):
+        ts = start
     if not ts:
         return None
     when = _et_from_epoch(ts)
-    start, end = quote.get('earningsTimestampStart'), quote.get('earningsTimestampEnd')
     # Yahoo widens start/end into a range when the date itself is not fixed yet.
     ranged = bool(start and end and end - start > 86_400)
     return {
@@ -498,18 +512,18 @@ def earnings_this_week(names, monday, friday, offline=False):
     """([{ticker, name, date, time, estimated}], calendar) for the featured week."""
     cal = load_calendar()
     if not offline:
-        try:
-            import update_prices
-            opener, crumb = update_prices.get_yahoo_session()
-        except Exception:
-            opener, crumb = None, None
+        from update_prices import get_yahoo_session  # here, since update_prices imports this module
+        opener, crumb = get_yahoo_session()
         fresh = fetch_earnings(sorted(names), opener, crumb)
         print(f"  Yahoo returned earnings dates for {len(fresh)}/{len(names)} stocks")
         cal.update(fresh)
 
-    # Hand-curated dates fill the gaps Yahoo leaves (and only those).
+    # Hand-curated dates fill the gaps Yahoo leaves (and only those). A date that has
+    # passed is a gap too: it says nothing about the next report.
+    today = pw._now_et().date().isoformat()
     for ticker, iso in curated_earnings().items():
-        if ticker not in cal:
+        cached = cal.get(ticker, {}).get('date', '')
+        if not cached or cached < min(today, monday) <= iso:
             cal[ticker] = {'date': iso, 'time': 'tbd', 'estimated': False}
 
     rows = [
@@ -616,6 +630,8 @@ def main():
                     help='also consider auto-detected setups (red dot: not checked by hand)')
     ap.add_argument('--unless-built', action='store_true',
                     help="do nothing if the week's lists are already posted (the Monday fallback)")
+    ap.add_argument('--calendar', action='store_true',
+                    help='only refresh data/earningsCalendar.json; leave the posted lists alone')
     args = ap.parse_args()
 
     if args.week:
@@ -627,6 +643,16 @@ def main():
     # would change a shortlist readers have had all weekend (freshness counts from today).
     if args.unless_built and posted_week() == monday:
         print(f"Already posted for the week of {monday}; nothing to do.")
+        return 0
+
+    if args.calendar:
+        _, cal = earnings_this_week(stock_tickers(), monday, friday, offline=args.offline)
+        today = pw._now_et().date().isoformat()
+        ahead = sum(1 for ev in cal.values() if ev.get('date', '') >= today)
+        print(f"  {ahead}/{len(cal)} symbols have a next earnings date")
+        if args.apply:
+            save_calendar(cal)
+            print(f"Wrote {CALENDAR_FILE}")
         return 0
 
     with open(pw.WATCHLIST_FILE) as fh:
@@ -659,7 +685,7 @@ def main():
         # Two reasons per card, after the first (the stage, which the card's pill already
         # shows): why this setup ranks, in words. All of them were dropped once because
         # nothing rendered them; the landing card shows these two.
-        'hot': [{**{k: v for k, v in h.items() if k != 'why'}, 'why': h['why'][1:3]} for h in hot],
+        'hot': [{**{k: v for k, v in h.items() if k not in ('why', 'auto')}, 'why': h['why'][1:3]} for h in hot],
         'earnings': rows,
     }
     out = render(feature)

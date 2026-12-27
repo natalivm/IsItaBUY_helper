@@ -55,6 +55,11 @@ jobs:
             echo "Not Friday in New York; the weekly lists stay as they are"
           fi
 
+      # Re-rank the bullish setups on the #themes page from the setups just refreshed.
+      - name: Rank the 2027 themes setups
+        continue-on-error: true
+        run: python3 theme_setups.py --apply
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
