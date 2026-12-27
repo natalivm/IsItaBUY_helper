@@ -1957,7 +1957,7 @@ check("a drawing never starts further back than the 5000 bars of time kept: addL
 check("a close up through a trendline is marked green under the bar, a close down red over it, as the trigger arrows are",
       'plotshape(brkUp, "Close above the resistance trendline", shape.triangleup, location.belowbar, color = supCol,' in src
       and 'plotshape(brkDn, "Close below the support trendline", shape.triangledown, location.abovebar, color = resCol,' in src
-      and 'textcolor = dn ? resCol : supCol' in src)
+      and 'textcolor = offSide(dn) ? color.gray : dn ? resCol : supCol' in src)
 check("the daily bars are read before the trendlines, and dA1 is the day before's ATR",
       src.index("dPack() =>") < src.index("tlHolds(float x1") and src.count("request.security(syminfo.tickerid, \"1D\", dPack()") == 1
       and "[dC, dC1, dC2, dA, dA1, dT, dT1, dH, dH1, dL, dL1] = request.security" in src)
@@ -2016,12 +2016,35 @@ check("and without them the order before 17 Dec: the VWAP's stub first, then VAH
 print("\ncolours")
 _lc = re.search(r'levCol\(float v\) =>\n    bool above = v >= close\n    colMode == CM_BB \? \(above \? bullCol : bearCol\) : \(above \? bearCol : bullCol\)', src)
 check("levCol: at or above the close is bullish, under it bearish, and the other mode swaps them", _lc is not None)
+# A block can say which side the report favours, "prefer up" or "prefer down" (27 Dec, at the owner's
+# word: "mark preferred direction he mentions on stocks in color, and opposite direction in gray").
+# The preferred side's triggers and arrows keep their colours; the other side's draw gray, say why on
+# hover, and the dashboard's bias row leads with the side, in its colour.
+_pf = _swp.parse("ZZZ:\nfrom 2026-12-26\nprefer up\n> 10 => 12 @1-2w  up\n< 9 => 7  down", "ZZZ")[3]
+_pn = _swp.parse("ZZZ:\nprefer down\n< 9 => 7  down", "ZZZ")[3]
+_p0 = _swp.parse("ZZZ:\nprefer sideways\n< 9 => 7  down", "ZZZ")[3]
+check("a prefer line sets the side: up 1, down -1, a word that is neither nothing, and it is no call or level",
+      (_pf.prefer, _pn.prefer, _p0.prefer) == (1, -1, 0) and len(_pf) == 2
+      and not _swp.parse("ZZZ:\nprefer up\n", "ZZZ")[2])
+check("with prefer up a ▼ call is off side and a ▲ call is not; with no prefer line nothing is",
+      _swp.off_side(_pf, True) and not _swp.off_side(_pf, False) and _swp.off_side(_pn, False)
+      and not _swp.off_side(_p0, True) and not _swp.off_side(_p0, False))
+check("the Pine reads it the same way and draws the off side's triggers and arrows gray, with the reason on hover",
+      'else if str.startswith(str.lower(lead), "prefer ")' in src
+      and 'prefDir := str.startswith(pw, "up") ? 1 : str.startswith(pw, "down") ? -1 : prefDir' in src
+      and "offSide(bool dn) =>\n    prefDir != 0 and (dn ? prefDir > 0 : prefDir < 0)" in src
+      and src.count("offSide(dn)") == 3
+      and '(offSide(dn) ? "\\n\\nGray: the report prefers " + (dn ? "▲" : "▼") + "." : "")' in src)
+check("the dashboard's bias row leads with the preferred side, in its colour",
+      'dRow(dash, 1, "bias", (prefDir > 0 ? "prefers ▲. " : prefDir < 0 ? "prefers ▼. " : "")' in src
+      and 'prefDir > 0 ? bullCol : prefDir < 0 ? bearCol : biasTxt == "" ? color.gray : trigCol)' in src)
+
 check("it defaults to bull above, bear below, red bearish and green bullish",
       re.search(r'colMode\s*=\s*input\.string\(CM_BB,', src) is not None
       and re.search(r'bullCol\s*=\s*input\.color\(#26a69a,', src) is not None
       and re.search(r'bearCol\s*=\s*input\.color\(#ef5350,', src) is not None)
 check("the pasted levels, the triggers, the Fibonacci lines and the swing map's targets all take it",
-      "color c     = levCol(v)" in src and "color tc = levCol(tp)" in src and "color c = levCol(p)" in src
+      "color c     = levCol(v)" in src and "color tc = offSide(dn) ? color.gray : levCol(tp)" in src and "color c = levCol(p)" in src
       and "color  c  = j < 0 ? trigCol : levCol(p)" in src and src.count("levCol(") == 5)
 check("no ladder colours are left: a fib line's colour says which side it is on, its tag which ladder",
       "fibMajCol" not in src and "fibSwCol" not in src)
@@ -2538,7 +2561,7 @@ check("the hover holds the whole note, the window words and the stars",
       and 'if sn != srNote.get(i) or fx != ""' in src)
 check("a trigger's label lists its targets without times; the times and the calls are on hover",
       'trigTargets(tp, dn, false), tc)' in src
-      and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw))' in src)
+      and 'trigTargets(tp, dn, true) + "\\n\\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\\n\\n" + lw) + (offSide(dn)' in src)
 check("every label carries its hover text", 'tooltip = qTip.get(id) == "" ? "" : qLead.get(id) + qTip.get(id)' in src)
 check("a folded fib, profile or swing-map name goes on the hover too, with what it stands for, even where the label said it all",
       'qTip.set(q, qTip.get(q) + "\\n· " + ex)' in src and src.count("foldTag(") == 7

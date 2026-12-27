@@ -854,6 +854,7 @@ var array<float>  rgHit  = array.new<float>()   // 1 = target reached since that
 var array<int>    rgFrom = array.new<int>()
 var array<float>  rgNew  = array.new<float>()
 var string biasTxt  = ""
+var int    prefDir  = 0       // "prefer up" 1, "prefer down" -1: the other side draws gray
 var string lastSig  = ""
 var int    lastSigB = na
 
@@ -978,6 +979,11 @@ if barstate.isfirst
                 string f1   = LL > 0 ? str.substring(lead, 0, 1) : ""
                 if str.startswith(str.lower(lead), "bias ")
                     biasTxt := str.substring(lead, 5)
+                else if str.startswith(str.lower(lead), "prefer ")
+                    // "prefer up" or "prefer down": the side the report favours. Its calls keep their
+                    // colours and the other side's draw gray.
+                    string pw = str.lower(lstrip(str.substring(lead, 7)))
+                    prefDir := str.startswith(pw, "up") ? 1 : str.startswith(pw, "down") ? -1 : prefDir
                 else if str.startswith(str.lower(lead), "from ")
                     // "from 2026-12-12": the calls after it in this block were made that day. Only
                     // a line that is nothing but the date counts, so a comment that wraps onto a
@@ -1097,6 +1103,10 @@ isFirstTrig(int i) =>
             if rgPx.get(j) == rgPx.get(i) and rgDown.get(j) == rgDown.get(i)
                 f := false
     f
+
+// A call against the side the block prefers, drawn gray: with "prefer up" every ▼ call.
+offSide(bool dn) =>
+    prefDir != 0 and (dn ? prefDir > 0 : prefDir < 0)
 
 // One call's target as text: the price, or the zone as the report wrote it.
 tgtStr(int i) =>
@@ -1303,7 +1313,7 @@ fireDay(float c, float p, float a, int t, int bx) =>
                          yloc      = dn ? yloc.belowbar : yloc.abovebar,
                          style     = dn ? label.style_label_up : label.style_label_down,
                          color     = NO_BG,
-                         textcolor = dn ? resCol : supCol,
+                         textcolor = offSide(dn) ? color.gray : dn ? resCol : supCol,
                          size      = txtSize(labSize),
                          tooltip   = txt + "\n\n" + trigNotes(tp, dn))
             else if not armed and not na(a) and math.abs(c - tp) > a * hintRearm
@@ -1913,7 +1923,7 @@ if barstate.islast
             if isFirstTrig(i)
                 float tp = rgPx.get(i)
                 bool  dn = rgDown.get(i)
-                color tc = levCol(tp)
+                color tc = offSide(dn) ? color.gray : levCol(tp)
                 addLine(planX, tp, xr, tp, color.new(tc, 15), 2, line.style_dashed)
                 string ww = winWords(wPx, wTxt, wTold, tp)
                 // In force: a call here is running, its target not yet reached, and the close is
@@ -1921,7 +1931,7 @@ if barstate.islast
                 bool held = trigRuns(tp, dn) and (dn ? close < tp : close > tp)
                 addTag(tp, "  " + (ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + (held ? " in force" : "") + " → " + trigTargets(tp, dn, false), tc)
                 string lw = levelWords(tp)
-                setTip((ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn, true) + "\n\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\n\n" + lw))
+                setTip((ww == "" ? "" : ww + "  ") + (dn ? "▼" : "▲") + " → " + trigTargets(tp, dn, true) + "\n\n" + trigNotes(tp, dn) + (lw == "" ? "" : "\n\n" + lw) + (offSide(dn) ? "\n\nGray: the report prefers " + (dn ? "▲" : "▼") + "." : ""))
                 pkPx.push(tp)
                 pkQ.push(qPx.size() - 1)
                 lvDrawn += 1
@@ -2365,7 +2375,7 @@ if showDash and barstate.islast
 
         color tCol = str.startswith(trendS, "up") ? supCol : str.startswith(trendS, "down") ? resCol : color.gray
         dRow(dash, 0, "structure", trendS, tCol)
-        dRow(dash, 1, "bias", biasTxt == "" ? "—" : biasTxt, biasTxt == "" ? color.gray : trigCol)
+        dRow(dash, 1, "bias", (prefDir > 0 ? "prefers ▲. " : prefDir < 0 ? "prefers ▼. " : "") + (biasTxt == "" ? "—" : biasTxt), prefDir > 0 ? bullCol : prefDir < 0 ? bearCol : biasTxt == "" ? color.gray : trigCol)
 
         string upTxt = upI < 0 ? "—" : str.tostring(upP, format.mintick) + " → " + trigTargets(upP, false, true)
         string dnTxt = dnI < 0 ? "—" : str.tostring(dnP, format.mintick) + " → " + trigTargets(dnP, true, true)

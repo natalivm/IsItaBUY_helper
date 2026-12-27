@@ -869,6 +869,17 @@ Until 11 Dec the colours meant the opposite, red resistance above and green supp
 colour, amber, is left for a time window still open and the dashboard's bias and last-signal rows.
 The trendlines keep their own resistance and support colours.
 
+**The preferred side in colour, the other side gray (27 Dec).** A block can carry a line saying
+which way the report leans, `prefer up` or `prefer down`, at the owner's word: "mark preferred
+direction he mentions on stocks in color, and opposite direction in gray". Calls on the preferred
+side keep the colours above. Calls on the other side draw gray: the trigger's dashed line, its label
+and the arrow when a close fires it, and the trigger's hover says why ("Gray: the report prefers
+▲."). The dashboard's bias row leads with "prefers ▲." or "prefers ▼." in green or red. Nothing else
+changes: an off-side call still fires, starts its window and counts in the brief. A block with no
+`prefer` line, or one naming neither side ("prefer sideways"), draws as before, and the line is
+neither a level nor a call. `tools/swing_plan.py` reads it as `rules.prefer` (1, -1 or 0) and
+`off_side()` mirrors the Pine's `offSide()`.
+
 **Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
 across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
 below `Full-width lines from this many stars` (default **2**) now draws as a short tick that ends

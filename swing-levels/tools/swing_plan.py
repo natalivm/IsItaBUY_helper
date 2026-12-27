@@ -93,6 +93,7 @@ class Rules(list):
     def __init__(self):
         super().__init__()
         self.wins, self.tags, self.froms = [], [], []
+        self.prefer = 0          # "prefer up" 1, "prefer down" -1, else 0: the side drawn in colour
 
 class Levels(list):
     """The parsed levels, as (price, stars, note), with what a was line and the block's from line
@@ -135,6 +136,9 @@ def parse(text, ticker):
                 f1 = lead[:1]
                 if lead.lower().startswith("bias "):
                     bias = lead[5:]
+                elif lead.lower().startswith("prefer "):
+                    pw = lead[7:].lstrip(" ").lower()
+                    rules.prefer = 1 if pw.startswith("up") else -1 if pw.startswith("down") else rules.prefer
                 elif lead.lower().startswith("from "):
                     # parseDay in the Pine: a line that is nothing but the date
                     fd = lead[5:].lstrip(" ")
@@ -198,6 +202,11 @@ def parse(text, ticker):
                         sr.froms.append(cur_from)
                         lv_just = len(sr) - 1
     return ups, dns, sr, rules, bias
+
+
+def off_side(rules, dn):
+    """offSide in the Pine: a call against the block's preferred side, drawn gray."""
+    return rules.prefer != 0 and (rules.prefer > 0 if dn else rules.prefer < 0)
 
 
 def first_trig(rules, i):
