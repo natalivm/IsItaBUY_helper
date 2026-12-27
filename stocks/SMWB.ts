@@ -18,6 +18,7 @@ export const SMWB = defineStock({
   debt: 43.2,          // operating leases only; no borrowings, $75M credit line undrawn
   beta: 1.62,
   costDebt: 0.0,
+  ratingOverride: 'HOLD',  // Set by hand, Dec 27 2026. The model reads BUY (~10% base CAGR) only on an estimated RS near 98; sub-$1B small-cap with structural AI-disruption risk to its core data asset.
   rsRating: 98,  // estimated by rs_rating.py, 2026-12-24 (IBD 86 on 2026-10-11)
   rsTrend: 'flat',
   // Q3 2026 UPDATE (Nov 17, 2026)
