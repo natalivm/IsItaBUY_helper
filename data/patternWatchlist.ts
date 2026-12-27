@@ -28255,8 +28255,8 @@ export const PATTERN_STOCKS: PatternStock[] = [
     ],
   },
   {
-    ticker: "LNSTY",
-    name: "London Stock Exchange Group (US ADR)",
+    ticker: "LDNXF",
+    name: "London Stock Exchange Group (US OTC)",
     auto: true,
     pattern: "No clear pattern",
     timeframe: "daily",
@@ -28612,24 +28612,15 @@ export const PATTERN_STOCKS: PatternStock[] = [
     ],
   },
   {
-    ticker: "HESAY",
-    name: "Herm\u00e8s International (US ADR)",
+    ticker: "HESAF",
+    name: "Herm\u00e8s International (US OTC)",
     auto: true,
-    pattern: "Falling Wedge",
-    timeframe: "weekly",
-    direction: "up",
+    pattern: "No clear pattern",
+    timeframe: "daily",
+    direction: "both",
     stage: "forming",
-    price: 25.96,
+    price: 0,
     priceDate: "2026-12-24",
-    rsi: 8.2,
-    trend: "down",
-    signal: 134.64,
-    invalidation: 22.25,
-    target: 288.8,
-    lines: [
-      { from: ["2025-04-07", 386.17], to: ["2026-12-21", 134.64] },
-      { from: ["2025-04-07", 232.01], to: ["2026-12-21", 22.25] },
-    ],
-    note: "Auto-detected falling wedge on the weekly chart. No break yet.",
+    note: "No setup scanned yet."
   }
 ];
