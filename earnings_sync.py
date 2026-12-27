@@ -226,12 +226,14 @@ def run(apply=False, window=WINDOW, backlog=False, quotes_file=None, today=None,
         with open(quotes_file) as fh:
             quotes = json.load(fh)
     else:
-        try:
-            opener, crumb = up.get_yahoo_session()
-        except Exception:
-            opener, crumb = None, None
+        opener, crumb = up.get_yahoo_session()
         quotes = fetch_quotes([t for t, _ in todo], opener, crumb)
     print(f"\nconsensus returned for {len(quotes)}/{len(todo)}\n")
+    if not quotes:
+        # Exit non-zero so the run shows red: skipping every stock as "no quote" used to
+        # look the same as a night with nothing to update.
+        print("No quotes came back, so nothing was checked.")
+        return 1
 
     wrote, flagged, skipped, moves = [], [], [], []
     for ticker, iso in todo:

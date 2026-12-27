@@ -36,7 +36,6 @@ import os
 import re
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import date as _date, datetime, timedelta, timezone
 
@@ -463,33 +462,6 @@ def _quote_earnings(quote, now=None):
     }
 
 
-def yahoo_session():
-    """(opener, crumb) for Yahoo's quote endpoint, or (None, None).
-
-    fc.yahoo.com answers 404 and sets the cookie anyway, so that error is expected. Treating
-    it as a failure (as update_prices.get_yahoo_session does) leaves every quote call 401.
-    """
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
-    for host in ("https://fc.yahoo.com/", "https://finance.yahoo.com/"):
-        try:
-            opener.open(urllib.request.Request(host, headers=HEADERS), timeout=10)
-        except urllib.error.HTTPError:
-            pass
-        except OSError as e:
-            print(f"  Yahoo cookie request failed ({e})")
-            continue
-        try:
-            crumb = opener.open(urllib.request.Request(
-                "https://query2.finance.yahoo.com/v1/test/getcrumb", headers=HEADERS),
-                timeout=10).read().decode()
-        except OSError as e:
-            print(f"  Yahoo crumb request failed via {host} ({e})")
-            continue
-        if crumb and "<" not in crumb:
-            return opener, urllib.parse.quote(crumb)
-    return None, None
-
-
 def fetch_earnings(symbols, opener=None, crumb=None):
     """{ticker: {'date', 'time', 'estimated'}} from Yahoo Finance. Empty on failure."""
     out = {}
@@ -539,7 +511,8 @@ def earnings_this_week(names, monday, friday, offline=False):
     """([{ticker, name, date, time, estimated}], calendar) for the featured week."""
     cal = load_calendar()
     if not offline:
-        opener, crumb = yahoo_session()
+        from update_prices import get_yahoo_session  # here, since update_prices imports this module
+        opener, crumb = get_yahoo_session()
         fresh = fetch_earnings(sorted(names), opener, crumb)
         print(f"  Yahoo returned earnings dates for {len(fresh)}/{len(names)} stocks")
         cal.update(fresh)
