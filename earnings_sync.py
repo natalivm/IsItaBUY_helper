@@ -3,10 +3,15 @@
 
 WHAT THIS DOES AND DOES NOT DO
 ------------------------------
-`baseEps` is a **forward** estimate -- next fiscal year's consensus non-GAAP EPS, not
-the quarter a company just reported. So this does not copy a reported number into the
-model. It takes Yahoo's forward consensus (`epsForward`) for stocks that have just
-reported, and writes it where it differs from what is stored.
+`baseEps` is an estimate for one fiscal year, named at the start of the comment beside it
+("FY26E consensus ..."). For stocks that have just reported, this takes Yahoo's consensus
+for **that same year** and writes it where it differs from what is stored, so a rating moves
+because analysts changed their numbers and not because the year did. Yahoo's own
+`epsForward` is not used: it is the next fiscal year, usually one later than the page's, and
+in a trial over the whole list it moved 22 ratings, 21 of them up.
+
+Moving a stock on to the next year is left to a person. Once the page's year is finished
+Yahoo stops estimating it, so the stock is reported with next year's figure and not written.
 
 It does NOT touch `scenarios` -- `epsCagr`, `exitPE`, `revGrowth`. Those encode a view
 about the next five years, taken from guidance and transcripts, and nothing in a quote
@@ -37,6 +42,8 @@ The guards below still apply, because a bad proposal wastes a review:
     as a large jump rather than a small one;
   * a change smaller than MIN_JUMP is skipped as noise;
   * a non-positive or missing estimate is skipped;
+  * a stock whose comment does not open with a fiscal year (a normalized base, a
+    next-twelve-month figure) is reported, never written;
   * the rating is computed before and after, with the stored `currentPrice`, and any
     stock whose rating moves is called out in the report;
   * the provenance comment beside `baseEps` is rewritten, because leaving a comment
@@ -51,14 +58,13 @@ USAGE
     python3 earnings_sync.py --apply          # write the files (the workflow then PRs them)
     python3 earnings_sync.py --window 10      # look back further (default 5 days)
     python3 earnings_sync.py --backlog        # every stock whose model predates its print
-    python3 earnings_sync.py --quotes q.json  # read quotes from a file instead of Yahoo
+    python3 earnings_sync.py --quotes q.json  # estimates from a file: {"JPM": {"2026": 22.4}}
 """
 import argparse
 import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
 
@@ -122,34 +128,50 @@ def due(today, window=WINDOW, backlog=False):
 
 # ── consensus ───────────────────────────────────────────────────────────────────
 
-def fetch_quotes(symbols, opener=None, crumb=None):
-    """{ticker: {...}} of the quote fields this script reads. Empty on failure."""
+# Fiscal years are named for the calendar year they end in, except by these companies, which
+# name them for the year they start in (Abercrombie's FY2026 ends in January 2027).
+NAMED_BY_START = {"ANF"}
+
+
+def fetch_estimates(symbols, opener=None, crumb=None):
+    """{ticker: {fiscal year: consensus EPS}} for the current and next year. Empty on failure."""
     out = {}
-    for i in range(0, len(symbols), 50):
-        batch = symbols[i:i + 50]
-        url = ("https://query2.finance.yahoo.com/v7/finance/quote?symbols="
-               + ",".join(batch) + (f"&crumb={crumb}" if crumb else ""))
+    for sym in symbols:
+        url = (f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{sym}"
+               "?modules=earningsTrend" + (f"&crumb={crumb}" if crumb else ""))
         try:
             req = urllib.request.Request(url, headers=up.HEADERS)
             fh = opener.open(req, timeout=20) if opener else urllib.request.urlopen(req, timeout=20)
             data = json.loads(fh.read().decode())
-        except (urllib.error.HTTPError, urllib.error.URLError, ValueError) as exc:
-            print(f"  quote batch {i // 50 + 1} failed ({exc})")
+        except (OSError, ValueError) as exc:
+            print(f"  {sym}: estimates failed ({exc})")
             continue
-        for q in data.get("quoteResponse", {}).get("result", []):
-            sym = q.get("symbol")
-            if sym:
-                out[sym] = q
+        years = _estimate_years(sym, data)
+        if years:
+            out[sym] = years
     return out
 
 
-def consensus_eps(quote):
-    """Forward consensus EPS from a quote record, or None."""
-    for key in ("epsForward", "epsCurrentYear"):
-        v = quote.get(key)
-        if isinstance(v, (int, float)) and v > 0:
-            return float(v), key
-    return None, None
+def _estimate_years(ticker, data):
+    """{fiscal year: EPS} from one quoteSummary response."""
+    years = {}
+    for result in (data.get("quoteSummary") or {}).get("result") or []:
+        for row in (result.get("earningsTrend") or {}).get("trend") or []:
+            end = row.get("endDate")
+            eps = ((row.get("earningsEstimate") or {}).get("avg") or {}).get("raw")
+            if row.get("period") in ("0y", "+1y") and end and isinstance(eps, (int, float)):
+                years[int(end[:4]) - (ticker in NAMED_BY_START)] = float(eps)
+    return years
+
+
+def base_year(src):
+    """The fiscal year `baseEps` is an estimate for, or None if its comment does not open with one.
+
+    A year further in belongs to something else: "NORMALIZED: average of FY25 actual ...".
+    """
+    m = re.search(r"\n\s*baseEps:[^\n/]*//[ \t]*(?:est\. |POST-SPLIT\. |20\d\dE EPS = )?"
+                  r"FY(?:20)?(\d\d)(?!\d)", src)
+    return 2000 + int(m.group(1)) if m else None
 
 
 # ── writing ─────────────────────────────────────────────────────────────────────
@@ -167,7 +189,7 @@ def _fmt(v):
     return s.rstrip("0").rstrip(".") if "." in s else s
 
 
-def _provenance(old_eps, old_comment, field, iso, today):
+def _provenance(old_eps, old_comment, year, iso, today):
     """The new trailing comment, carrying the previous note rather than deleting it.
 
     The old comment describes the old number, so leaving it beside a new one is a lie --
@@ -178,18 +200,18 @@ def _provenance(old_eps, old_comment, field, iso, today):
     comment does not grow by a clause every quarter.
     """
     note = re.sub(r"\s*(?:--|—)?\s*Prior:.*$", "", (old_comment or "").strip()).strip()
-    head = f"{SOURCE} ({field}), synced {today} after the {iso} report."
+    head = f"FY{year % 100}E {SOURCE}, synced {today} after the {iso} report."
     if old_eps is None:
         return f"  // {head}"
     tail = f" Prior: {_fmt(old_eps)}" + (f" — {note}" if note else "") + ("" if note.endswith('.') else ".")
     return f"  // {head}{tail}"
 
 
-def apply_to_file(path, src, new_eps, field, iso, tag_style, old_eps=None):
+def apply_to_file(path, src, new_eps, year, iso, tag_style, old_eps=None):
     """Return the rewritten source: baseEps + its comment, epsSyncedOn, maybe lastReportTag."""
     today = date.today().isoformat()
     m = re.search(r"\n\s*baseEps:\s*[\d.]+\s*,[ \t]*//[ \t]*([^\n]*)", src)
-    comment = _provenance(old_eps, m.group(1) if m else None, field, iso, today)
+    comment = _provenance(old_eps, m.group(1) if m else None, year, iso, today)
     src = re.sub(r"(\n\s*baseEps:\s*)[\d.]+\s*,(?:[^\n]*)",
                  lambda mm: f"{mm.group(1)}{_fmt(new_eps)},{comment}", src, count=1)
     if re.search(r"\n\s*epsSyncedOn:\s*'[^']*'", src):
@@ -222,17 +244,19 @@ def run(apply=False, window=WINDOW, backlog=False, quotes_file=None, today=None,
     for t, iso in todo:
         print(f"  {t:6} reported {iso}")
 
+    eps_stocks = [t for t, _ in todo
+                  if up.get_stock_params(stock_src(t)[0]).get("modelType") == "EPS_PE"]
     if quotes_file:
         with open(quotes_file) as fh:
-            quotes = json.load(fh)
+            quotes = {t: {int(y): v for y, v in years.items()} for t, years in json.load(fh).items()}
     else:
         opener, crumb = up.get_yahoo_session()
-        quotes = fetch_quotes([t for t, _ in todo], opener, crumb)
-    print(f"\nconsensus returned for {len(quotes)}/{len(todo)}\n")
-    if not quotes:
-        # Exit non-zero so the run shows red: skipping every stock as "no quote" used to
+        quotes = fetch_estimates(eps_stocks, opener, crumb)
+    print(f"\nconsensus returned for {len(quotes)}/{len(eps_stocks)}\n")
+    if eps_stocks and not quotes:
+        # Exit non-zero so the run shows red: skipping every stock as "no estimates" used to
         # look the same as a night with nothing to update.
-        print("No quotes came back, so nothing was checked.")
+        print("No estimates came back, so nothing was checked.")
         return 1
 
     wrote, flagged, skipped, moves = [], [], [], []
@@ -243,13 +267,24 @@ def run(apply=False, window=WINDOW, backlog=False, quotes_file=None, today=None,
             skipped.append((ticker, "DCF model, no baseEps"))
             continue
         old = p.get("baseEps")
-        q = quotes.get(ticker)
-        if not q:
-            skipped.append((ticker, "no quote"))
+        years = quotes.get(ticker)
+        if not years:
+            skipped.append((ticker, "no estimates"))
             continue
-        new, field = consensus_eps(q)
-        if new is None:
-            skipped.append((ticker, "no forward estimate"))
+        latest = years[max(years)]
+        year = base_year(src)
+        if year is None:
+            flagged.append((ticker, old, latest, f"the page names no fiscal year; Yahoo's is FY{max(years) % 100}"))
+            continue
+        if year not in years:
+            nearest = min(years)
+            why = (f"FY{year % 100} is finished; this is FY{nearest % 100}" if year < nearest
+                   else f"Yahoo has no FY{year % 100}; this is FY{nearest % 100}")
+            flagged.append((ticker, old, years[nearest], why))
+            continue
+        new = years[year]
+        if new <= 0:
+            skipped.append((ticker, "no positive estimate"))
             continue
         if not old:
             flagged.append((ticker, old, new, "no stored baseEps to compare"))
@@ -265,7 +300,7 @@ def run(apply=False, window=WINDOW, backlog=False, quotes_file=None, today=None,
         before, _, price = rating_of(path)
         tag = _field(src, "lastReportTag") or ""
         style = "calendar" if re.fullmatch(r"Q[1-4] \d{4}", tag) else "fiscal"
-        new_src = apply_to_file(path, src, new, field, iso, style, old_eps=old)
+        new_src = apply_to_file(path, src, new, year, iso, style, old_eps=old)
         if apply:
             with open(path, "w") as fh:
                 fh.write(new_src)
