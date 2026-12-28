@@ -934,3 +934,12 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  word for word, flat as written. 786.26 to the first box before 727.08 as it stood; 752.30 under
  from 2026-12-12 & 718.35 under from 2026-12-19, the dates of their blocks, no calls. One falling
  line read a wk apart, 684.39 now, so each marks a price that line has left. 50 levels now.)
+
+[MU down to the video's major levels, & auto, 28 Dec]
+(At the owner's word ("there are too many levels now, can you make to be auto generated like on all
+ other stocks ? with major support and resistance levels from the video"), with the video's weekly
+ chart: 1255.00, 962.90, 720.69, 506.88 & 311.49. Kept: those, & the 26 Dec block whole, 684.39 the
+ trigger of its sell call. Retired to docs/mu_levels_retired_dec28.txt, verbatim: 786.26, 727.08,
+ 725 & 691.75 of the first box, & the four blocks brought back this morning, 44 levels. The 26 Dec
+ block carries auto, a new line: MU draws its pivot clusters beside the pasted lines, as a chart
+ with nothing pasted does. Daily: 360.79 & 463.42. Weekly: 28-98, pre-2026 prices. 5m: 775-799.)

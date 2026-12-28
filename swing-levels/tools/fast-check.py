@@ -68,6 +68,7 @@ import swing_plan as sp
 
 ET = dt.timezone(dt.timedelta(hours=-5))    # New York in December
 PIV, LOOK, TOL, TOUCH, CAP = 10, 5, 0.10, 0.30, 400     # pivLen, tlLook, tlTol, tlTouch, SCANCAP
+MAXPIV, LV_TOL, LV_MIN_T, LV_MAX_D, LV_MAX = 60, 0.5, 2, 8.0, 8  # MAXPIV, lvTol, lvMinT, lvMaxD, lvMax
 MAXD, MAXDD = 6.0, 1.5                                  # tlMaxD, tlMaxDd
 FB_LEN, FB_ANCH, FB_FAR = 3, 10, 3.0                    # tlFbLen, FB_ANCH, tlFbFar
 FAST_MIN, FAST_GAP = 60, 0.15                           # fastMin, fastGap
@@ -278,13 +279,63 @@ def lines(sym, iv, fast):
         else:
             out.append((p, [nm], computed))
 
-    # Pasted lines, then the triggers, each drawn whatever is near it. A level that is also a trigger
-    # draws as the trigger. A sloped line is taken at its price as listed; it moves cents a day.
     up_, dn_, lv, rr, _ = sp.parse(sp.BOXES, sym)
     trig = []
     for tp, _, _, _ in rr:
         if tp not in trig:
             trig.append(tp)
+    # With "auto" in its block (MU since 28 Dec) the computed levels come first, as the Pine draws
+    # them: the chart's pivots, the last MAXPIV each side, clustered within lvTol of the chart's ATR,
+    # ranked by the Pine's own selection sort, at most lvMax drawn, none past lvMaxD ATR from the
+    # close and none of fewer than lvMinT pivots. One within lvTol ATR or the fold distance, whichever
+    # is wider, of a pasted level or a trigger is left to that line; with larger chunks one within the
+    # fold distance of a cluster already drawn is named on it.
+    if rr.auto:
+        A = fc.atr14(b)[last]
+        PH, PL = pivots(b)
+        allp = [(p, x) for x, p in PH[-MAXPIV:]] + [(p, x) for x, p in PL[-MAXPIV:]]
+        si = list(range(len(allp)))
+        for i in range(len(si) - 1):
+            bst = i
+            for j in range(i + 1, len(si)):
+                if allp[si[j]][0] < allp[si[bst]][0]:
+                    bst = j
+            si[i], si[bst] = si[bst], si[i]
+        cl = []
+        if allp:
+            start, s_, n_ = allp[si[0]][0], 0.0, 0
+            for k in si:
+                v = allp[k][0]
+                if v - start <= start * (A / close) * LV_TOL:
+                    s_, n_ = s_ + v, n_ + 1
+                else:
+                    cl.append((s_ / n_, n_))
+                    start, s_, n_ = v, v, 1
+            cl.append((s_ / n_, n_))
+        od = list(range(len(cl)))
+        for i in range(len(od) - 1):
+            bst = i
+            for j in range(i + 1, len(od)):
+                if cl[od[j]][1] > cl[od[bst]][1]:
+                    bst = j
+            od[i], od[bst] = od[bst], od[i]
+        near = max(A * LV_TOL, fold)
+        pasted_px = [v for v, _, _ in lv] + trig
+        drawn = 0
+        for k in od:
+            if drawn >= LV_MAX:
+                break
+            p, n_ = cl[k]
+            if n_ >= LV_MIN_T and abs(p - close) <= A * LV_MAX_D and not any(abs(q - p) <= near for q in pasted_px):
+                cand = [j for j, (q, _, c) in enumerate(out) if c and abs(q - p) <= fold] if fast else []
+                if cand:
+                    j = min(cand, key=lambda j: abs(out[j][0] - p))
+                    out[j][1].append('×%d %.2f' % (n_, p))
+                else:
+                    out.append((p, ['×%d' % n_], True))
+                    drawn += 1
+    # Pasted lines, then the triggers, each drawn whatever is near it. A level that is also a trigger
+    # draws as the trigger. A sloped line is taken at its price as listed; it moves cents a day.
     for v, _, _ in lv:
         if v not in trig:
             place(v, 'pasted', False)
@@ -445,11 +496,20 @@ def run():
               sum(1 for _, _, c in o1 if not c) == sum(1 for _, _, c in o0 if not c))
     o1, _, _, _ = lines('MU', '5m', True)
     # From 16 to 28 Dec MU had no pasted line in this range, and the VAH and VWAP made one line, the POC
-    # and VAL another. Its 13 Dec video's and 14 Dec plan's levels came back on 28 Dec, at the owner's
-    # word, so each of the four is named on the pasted line beside it instead.
-    check("MU's 5m: the day's VAH, VWAP, POC and VAL are each named on a pasted line, 798, 791, 782.69 and 778",
-          all(any(p == px and nm[0] == 'pasted' and any(x.startswith(lab + ' ') for x in nm) for p, nm, _ in o1)
-              for px, lab in ((798, 'VAH'), (791, 'VWAP'), (782.69, 'POC'), (778, 'VAL'))))
+    # and VAL another. Since 28 Dec its block says "auto", so its own pivot clusters are drawn first and
+    # each of the four is named on the cluster beside it: the VAH on 799.35, the POC and VWAP on 788.91,
+    # the VAL on 775.01.
+    _cl = [(p, nm) for p, nm, c in o1 if c and nm[0].startswith('×')]
+    print("    MU's clusters drawn: " + ", ".join("%.2f %s" % (p, nm[0]) for p, nm in _cl))
+    check("MU's 5m, its block saying auto: three clusters drawn first, largest first, 775.01 of 4 pivots,\n"
+          "        788.91 and 799.35 of 2, and the day's VAH, POC, VWAP and VAL each named on one, the VAH on\n"
+          "        799.35, the POC and VWAP on 788.91, the VAL on 775.01",
+          [(round(p, 2), nm[0]) for p, nm in _cl] == [(775.01, '×4'), (788.91, '×2'), (799.35, '×2')]
+          and all(any(round(p, 2) == px and any(x.startswith(lab + ' ') for x in nm) for p, nm in _cl)
+                  for px, lab in ((799.35, 'VAH'), (788.91, 'POC'), (788.91, 'VWAP'), (775.01, 'VAL'))))
+    o0, _, _, _ = lines('TSLA', '15m', True)
+    check("no other ticker says auto, so TSLA's 15m, even in fastSyms, draws no cluster",
+          not any(nm[0].startswith('×') for _, nm, _ in o0))
     o1, _, _, _ = lines('QQQ', '15m', True)
     # Until 17 Dec the video's 649.02 and 640.85 were pasted and took these two fibs' names. They went
     # with the video's block when the user's Friday map came in, and the map's 650 and 640 take them.

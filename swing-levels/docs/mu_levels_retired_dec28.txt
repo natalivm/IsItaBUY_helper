@@ -1,0 +1,73 @@
+(MU's levels retired 28 Dec at the owner's word: "there are too many levels now, can you make to be
+ auto generated like on all other stocks ? with major support and resistance levels from the video",
+ with the video's weekly chart, which marks 1255.00, 962.90, 720.69, 506.88 and 311.49.
+
+ Kept: the first box's 1255.00, 720.69 and 311.49, and the 26 Dec block whole, 962.90, 684.39 and
+ 506.88 with its two calls, bias and prefer up; that block now carries "auto", so MU draws the
+ computed levels beside them as a ticker with nothing pasted does.
+
+ Retired, verbatim below, as they stood in the boxes:
+ - from the first box, 786.26, 727.08 and 725 (brought back from their 13 Dec archives this morning)
+   and 691.75, the 6 Dec short-term descending channel top, in the first box since 6 Dec;
+ - from the second box, the four blocks brought back this morning, levels only: 752.30 of 12 Dec,
+   the 13 Dec video's 10, the 14 Dec plan's 28 and 718.35 of 19 Dec. Each is also in the archive it
+   came from: docs/mu_weekly_retired_dec14.txt, docs/mu_video_retired_dec14.txt,
+   docs/mu_plan_retired_dec16.txt and docs/market_leaders_retired_dec27.txt.)
+
+MU:
+786.26 -  In reach this week. A wkly close above brings 996.38 within 2–3 wk
+727.08 -  Last week's close, above the high of the low & the channel top by a hair. Mon could go either way
+725 -  Channel top as recalled from memory, 725 & change, so not an exact price. Last week closed above it by a hair
+691.75 -  Short-term descending channel top. A wkly close back below means a 538.38 retest
+
+MU:
+from 2026-12-12
+752.30 -  Descending channel top, the more aggressive upward pivot. Close this week above it & 992.50 within 3–5 wk
+
+MU:
+from 2026-12-13
+856.80 -  Drawn on his chart, not discussed in the video
+845.83 -  The 3 Nov lows. Room ↑ to here once 827 clears
+827.54 -  Top of the order block overhead, back to the 11 Nov highs. Spoken 827
+807.84 -  Dead center of the order block & a gap fill. Spoken 808
+799.70 -  Wick of the 13 Nov near-doji, spoken 795 & raised to 799 on the 1h. Call it 800, round-number resistance
+782.69 -  A fib level every time he draws the lines, spoken 782.70
+776.73 -  The key trigger. Rejected 3 Dec & 10 Dec, a third tap could break it. Resistance until taken out
+726.97 -  Fib 0.382 from an impulse move, spoken 727.17. Support for now
+705 -  The next daily candle down if 727 is lost
+665 -  The lows below that
+
+MU:
+from 2026-12-14
+832 -  The stretch target
+827 -  Top of 822–827
+822 -  822–827, a target if momentum stays strong
+811 -  Top of 810–811
+810 -  810–811, a target if momentum stays strong
+800 -  Top of 798–800
+798 -  798–800, a target if momentum stays strong
+795 -  Top of 791–795
+791 -  791–795, a target if momentum stays strong
+789 -  Top of 787–789
+787 -  787–789, the 1st target if momentum stays strong. Scale out approaching it & lock in profits, don't wait for the absolute top
+784 -  The main target for calls
+778 -  Top of 776–778
+776 -  776–778, the first resistance. Consider taking some profits here
+772 -  Around here, the ideal entry for calls
+770 -  Around here, the aggressive entry for calls, higher risk
+758 -  Top of 758–745, where price may pause or bounce before continuing lower
+751 -  Top of 751–750. Below it the bears gain control
+750 -  Bottom of 751–750 & top of the 750–749 entry for puts
+749 -  Bottom of the 750–749 entry for puts
+745 -  Bottom of 758–745, where price may pause or bounce before continuing lower
+743 -  Top of 743–738, the 1st downside target
+738 -  Bottom of 743–738
+735 -  Top of 734–735, minor support
+734 -  734–735, minor support. If 734 fails, 721–719 & 711
+721 -  Top of 721–719
+719 -  721–719, a target if 734 fails
+711 -  The next target if 734 fails
+
+MU:
+from 2026-12-19
+718.35 -  Descending channel top. With 720.69, the high of the low, a support zone to buy, day, 3–5 d or 3–5 wk
