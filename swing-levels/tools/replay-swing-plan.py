@@ -854,9 +854,10 @@ _, _, a28msr, a28mrules, a28mbias = parse(_a28m_body, "MU")
 # Later on 28 Dec the owner found them too many: "can you make to be auto generated like on all other
 # stocks ? with major support and resistance levels from the video", sending the video's weekly chart,
 # which marks 1255.00, 962.90, 720.69, 506.88 and 311.49. Those stay, with the 26 Dec block whole, whose
-# 684.39 is its sell call's trigger; the 26 Dec block carries "auto", so MU also draws the computed
-# levels. Every other level went, the 44 brought back that morning and 691.75 of 6 Dec, archived first
-# in docs/mu_levels_retired_dec28.txt.
+# 684.39 is its sell call's trigger. Every other level went, the 44 brought back that morning and 691.75
+# of 6 Dec, archived first in docs/mu_levels_retired_dec28.txt. An "auto" line, to draw computed levels
+# beside them, went the same day: "it still looks different than on qq for example". So did MU's
+# larger chunks on a fast chart, fastSyms being empty by default since, and MU draws like QQQ.
 check("6 levels parsed: 1255.00, 720.69 and 311.49 of the 6 Dec weekly, and 962.90, 684.39 and 506.88 of 26 Dec",
       len(usr) == 6)
 check("all 6 prices present, each box highest first, the first box's undated, the 26 Dec block's under its day",
@@ -865,22 +866,11 @@ check("the video's weekly chart marks five of them, and the sixth, 684.39, is th
       all(x in MU_WANT for x in (1255.00, 962.90, 720.69, 506.88, 311.49))
       and [x for x in MU_WANT if x not in (1255.00, 962.90, 720.69, 506.88, 311.49)] == [684.39]
       and any(tp == 684.39 and dn for tp, dn, _, _ in urules))
-check("MU's block says auto, and no other ticker's does, so MU alone draws computed levels beside pasted ones",
-      urules.auto and plan.count("\nauto\n") == 1 and "\nMU:\nfrom 2026-12-26\nprefer up\nauto\n" in plan2)
-# The Pine side of "auto": the line is read only when it is nothing but the word, computed levels run
-# on a ticker with nothing pasted or with the line, and beside pasted ones a computed level is left to
-# a pasted level or trigger within a cluster's width (lvTol ATR) or the fold distance, whichever is
-# wider. Without the second, a 5m chart's few-dollar ATR would let one stand a dollar off a pasted line.
-_pine = src
-check("the Pine reads auto only as a line of its own, and draws the computed levels with it on a ticker with\n"
-      "        pasted lines, leaving any within max(lvTol ATR, the fold distance) of a pasted level or trigger",
-      'else if str.lower(str.trim(lead)) == "auto"' in _pine and "autoOn := true" in _pine
-      and "(not hasPasted or autoOn)" in _pine
-      and "not (hasPasted and nearPasted(cPx.get(id), math.max(atrv * lvTol, foldD)))" in _pine
-      and _pine.index("\nlvAt(int i, int t) =>") < _pine.index("\nnearPasted(float p, float d) =>"))
-check("the tools read it the same way: an auto line sets it, a note or word that only starts with it does not",
-      parse("X:\nauto\n1.50 -  a", "X")[3].auto and not parse("X:\nautomatic\n1.50 -  a", "X")[3].auto
-      and not parse("X:\n1.50 -  auto", "X")[3].auto and not parse("Y:\nauto\n\nX:\n1.50 -  a", "X")[3].auto)
+check("MU draws like QQQ: no block carries an auto line, the script has none, and fastSyms is empty by\n"
+      "        default, so no ticker draws its fast charts in larger chunks unless it is entered there",
+      "\nauto\n" not in plan and "autoOn" not in src and "nearPasted" not in src
+      and 'fastSyms = input.string("", "Larger chunks on these tickers"' in src
+      and "and levelMode == M_FALLBACK and not hasPasted\n" in src)
 # The archive of the second retirement of 28 Dec: the first box's four lines and the four blocks as they
 # stood, levels only, each line word for word the line of the archive it came back from that morning.
 check("the 28 Dec archive exists and holds 44 levels, no call, no bias: 786.26, 727.08, 725 and 691.75 of the\n"

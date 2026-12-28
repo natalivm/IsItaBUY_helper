@@ -98,14 +98,6 @@ to delete the description text, so:
 - **The script cannot be compiled from here.** The user pastes it into TradingView and reports
   what the editor says. Say so plainly whenever a change has not been through that.
 
-## Computed levels beside pasted ones
-
-A ticker with anything pasted draws no computed levels, unless its block has a line that is nothing
-but `auto`; then it draws its pivot clusters as well, as a ticker with nothing pasted does. Add
-`auto` only at the owner's word: since 28 Dec only MU carries it, asked for with "auto generated like
-on all other stocks ... with major support and resistance levels from the video". It does not change
-a pasted level, a call or how either draws.
-
 ## Entering a transcript or a chart
 
 - **Enter what was said or printed, exactly.** A spoken whole number goes in as that number

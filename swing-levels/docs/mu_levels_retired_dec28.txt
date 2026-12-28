@@ -3,8 +3,9 @@
  with the video's weekly chart, which marks 1255.00, 962.90, 720.69, 506.88 and 311.49.
 
  Kept: the first box's 1255.00, 720.69 and 311.49, and the 26 Dec block whole, 962.90, 684.39 and
- 506.88 with its two calls, bias and prefer up; that block now carries "auto", so MU draws the
- computed levels beside them as a ticker with nothing pasted does.
+ 506.88 with its two calls, bias and prefer up. An "auto" line, drawing computed levels beside them,
+ went in that block and came out the same day ("it still looks different than on qq"): MU draws like
+ QQQ.
 
  Retired, verbatim below, as they stood in the boxes:
  - from the first box, 786.26, 727.08 and 725 (brought back from their 13 Dec archives this morning)

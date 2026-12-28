@@ -30,7 +30,7 @@ in source and is obviously wrong on a chart.
 | `tools/fixtures/tsla_daily_dec23.json` | the same to Wed 23 Dec, agreeing with the 22 Dec file on every candle it holds (Yahoo now gives 22 Dec's open as 387.29, a cent under the 387.30 kept, which no call reads); the replay checks how the 23 Dec calls stood on them and the 24 Dec review's Fibonacci levels |
 | `tools/fixtures/tsla_daily_dec24.json` | the same to Thu 24 Dec, agreeing with the 23 Dec file on every candle it holds; the replay checks how the 24 Dec calls stood on them and the 28 Dec calls waiting for Monday's close |
 | `tools/fixtures/maps_daily_dec16.json` | Yahoo's daily bars of QQQ, NVDA and SNDK, 1 to 16 Dec: the replay checks the swing each of the user's Friday maps of 17 Dec draws on them |
-| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
+| `tools/fast-check.py` | the fast-chart rules of 17 Dec ported to Python: the trendline search replayed bar by bar, the ladders counted in daily ATR, and the lines a 5 or 15 minute chart labels with the larger chunks (MU, listed until 28 Dec) and without them (every other ticker), on `tools/fixtures/fast_bars_dec16.json`; the replay runs it |
 | `tools/fixtures/nvda_fast_dec22.json` | NVDA's 5 and 15 minute bars to 14:17 ET on 22 Dec, regular hours and with extended hours, and its daily bars; `tools/fast-check.py` replays the trendline fallback on them |
 | `tools/fixtures/ext_bars_dec17.json` | TSLA's 5 minute bars with extended hours from 19 Nov to 12:10 ET on 17 Dec, prices only, and its daily bars; `tools/fast-check.py` reads them |
 | `tools/fixtures/fast_bars_dec16.json` | Yahoo's bars to the close of Wed 16 Dec, rounded to the cent: MU at 5 minutes and TSLA and QQQ at 15 from 24 Sep, their daily bars from 29 Jun, and their 1-minute bars of 15 and 16 Dec |
@@ -69,7 +69,7 @@ in source and is obviously wrong on a chart.
 | `docs/avgo_plan_retired_dec12.txt` | AVGO's trade plan as it stood after its trims, replaced 12 Dec at the user's request by the Market Leaders weekly of 12 Dec: its 7 levels, 6 calls, bias and 3 comments verbatim |
 | `docs/market_leaders_retired_dec19.txt` | the Market Leaders blocks of 12 Dec for MSFT, META, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, AVGO's update of 14 Dec, META's and AMZN's 10 Dec video blocks and five 6 Dec levels of the first box (META 543.58 and 509.77, MU 538.38, SPCX 180.97, GOOGL 181.70), retired 19 Dec at the owner's instruction when the Market Leaders weekly of 19 Dec went in: the 12 blocks and the 5 lines verbatim, which prices were read again, which were not carried, and where each call stood at the close of 18 Dec |
 | `docs/market_leaders_retired_dec27.txt` | the Market Leaders blocks of 19 Dec for MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD, retired 27 Dec at the owner's instruction when the weekly for the week of 28 Dec went in: the 11 blocks verbatim, 136 lines and 28 calls, which prices were read again, which were not carried, and where each call stood at the close of Thu 24 Dec. MU's 718.35 came back on 28 Dec and went again the same day (`docs/mu_levels_retired_dec28.txt`) |
-| `docs/mu_levels_retired_dec28.txt` | MU's levels retired the second time on 28 Dec, at the owner's word, when MU went to the video chart's major levels and `auto`: the first box's 786.26, 727.08, 725 and 691.75, and the four blocks brought back that morning, levels only, 44 levels verbatim with their date lines |
+| `docs/mu_levels_retired_dec28.txt` | MU's levels retired the second time on 28 Dec, at the owner's word, when MU went to the video chart's major levels: the first box's 786.26, 727.08, 725 and 691.75, and the four blocks brought back that morning, levels only, 44 levels verbatim with their date lines |
 | `docs/googl_level_retired_dec27.txt` | GOOGL's last first-box level, the steep rising line read 363.23 on 6 Dec, retired 27 Dec at the owner's instruction when the GOOGL weekly chart printed the same line at 371.43: the line verbatim, and why it went. It is 371.43's `was` line now |
 | `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
@@ -192,7 +192,8 @@ switch and answers to nothing in the trendline group: asked on 11 Dec to keep th
   from the last swing low is still rising, the ladder's 0 is the highest high so far.
 - **Confluence**: a recent level within `fibConf` ATR (default **0.10**) of a major one is one line,
   named for both (`Fib major 0.5 = recent 0.786`).
-- **On a chart under 1h of a ticker in `Larger chunks on these tickers`, MU by default, the ATR is the
+- **On a chart under 1h of a ticker in `Larger chunks on these tickers`, none by default (MU from 17 to
+  28 Dec), the ATR is the
   day's (17 Dec).** The turns and the confluence are counted in the daily ATR as of the day before,
   so the ladders are the daily chart's. Every other ticker counts them in its own ATR, as it always
   did. See Fast charts below.
@@ -536,7 +537,9 @@ profile's Auto period draws between a day and a week. The settings are in the `F
 
 **The same day the larger chunks were taken back everywhere but MU** ("bring everything back except
 mu"). The Fibonacci and Spacing rules below hold only on a fast chart of a ticker listed in `Larger
-chunks on these tickers`, **MU** by default, comma-separated. On every other ticker the levels are
+chunks on these tickers`, comma-separated, **MU** by default from 17 Dec and **empty** since 28 Dec, at the
+owner's word ("it still looks different than on qq for example"), so MU draws like QQQ. Enter a
+ticker there to give its fast charts the chunks again. On every other ticker the levels are
 drawn exactly as before 17 Dec: the ladders in the chart's own ATR, every line on its own, the
 VWAP's stub before the value area's lines and those in the order VAH, POC, VAL, and the
 swing-anchored VWAPs on the major swings only. `tools/fast-check.py` replays TSLA's and QQQ's 15m
@@ -887,29 +890,6 @@ one: `prefer down` on TSM, `prefer up` on the rest. INTC's has none, the weekly 
 TSLA's 28 Dec block carries `prefer down` since the same day, at the owner's word, for "all of this
 bearish talk I've emphasized": its four calls up (above 397.30, 351.72 and 440.22 twice) draw gray.
 
-**`auto`: computed levels beside the pasted ones (28 Dec).** A ticker with anything pasted drew no
-computed levels, the house rule carried over from Scalp Levels. A block can now carry a line that is
-nothing but `auto`, at the owner's word for MU: "can you make to be auto generated like on all other
-stocks ? with major support and resistance levels from the video". That ticker then draws its pivot
-clusters, the `×N` lines, as one with nothing pasted does, under the same settings (clusters within
-`Cluster pivots within × ATR`, at least `Minimum pivots in a cluster`, at most `Most levels to draw`,
-none beyond `Ignore levels further than × ATR from price`), drawn first, so the pasted lines still
-draw in full. A cluster within half the chart's ATR of a pasted level or a trigger, or within the
-fold distance where that is wider, is left to the pasted line, since a 5m chart's ATR is a few
-dollars. With larger chunks the clusters fold onto each other as before, and the Fibonacci, profile
-and VWAP lines fold onto them. `tools/swing_plan.py` reads the line as `rules.auto`, and
-`tools/fast-check.py` models the clusters for a ticker that carries it. Only MU's 26 Dec block does.
-
-A chart outside the plan draws the trendlines and the Fibonacci layer and, with `Only draw on
-tickers in the plan` off, the clusters too, so `auto` gives MU what that setting gives any other
-chart. Measured on Yahoo's candles at Monday's open, 744.30, not pinned in a fixture:
-
-| MU chart | clusters drawn | why so few or so far |
-|---|---|---|
-| daily, 2 years | 360.79 ×2, 463.42 ×2 | only two clusters of two pivots within 8 ATR (439.60) of price, both from the spring's base |
-| weekly, 10 years | 63.49 ×6, 49.91 ×5, 27.62, 31.63, 43.55, 83.83, 97.70 ×2 each | 8 weekly ATR is 978.72, which reaches back to the prices before 2026's run; nothing above 500 clusters |
-| 5m, 16 Dec fixture | 775.01 ×4, 788.91 ×2, 799.35 ×2 | the day's VAH, POC, VWAP and VAL fold onto them |
-
 **Minor levels are ticks, not lines.** On TSLA's daily the sixteen single-star minors, each drawn
 across the last 150 bars, buried the candles and the trendlines between 350 and 453. A level rated
 below `Full-width lines from this many stars` (default **2**) now draws as a short tick that ends
@@ -951,7 +931,7 @@ the same day, read again on its weekly chart, so like AVGO it has only its secon
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its daily report for Mon 28 Dec (levels, calls and bias, written as short trading notes at the owner's word), which replaced the block of its 24 Dec review on 26 Dec, as that had replaced its 23 Dec report's, that its 21 Dec commentary's and that its 17 Dec review's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 10 unrated from 28 Dec | 8 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 13, all unrated: 6 from 6 Dec, 7 from 26 Dec | 5 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 9, all unrated: 4 from 6 Dec, 5 from 26 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec. The trading video and weekly of 12 Dec were retired 14 Dec and the user's trading plan of 14 Dec on 16 Dec, each at the user's request; on 28 Dec they came back at the owner's word and went again the same day, with 691.75 of 6 Dec, when the owner asked for the video chart's major levels and computed levels beside them: the 26 Dec block carries `auto` | 6, all unrated: 1255.00, 720.69 and 311.49 from 6 Dec, 962.90, 684.39 and 506.88 from 26 Dec | 2 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec. The trading video and weekly of 12 Dec were retired 14 Dec and the user's trading plan of 14 Dec on 16 Dec, each at the user's request; on 28 Dec they came back at the owner's word and went again the same day, with 691.75 of 6 Dec, when the owner asked for the video chart's major levels | 6, all unrated: 1255.00, 720.69 and 311.49 from 6 Dec, 962.90, 684.39 and 506.88 from 26 Dec | 2 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 10, all unrated: 7 from 6 Dec, 3 from 26 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec, and the weekly chart the user sent that day (two levels drawn, not spoken, one of them the 6 Dec first-box line it replaced) | 5, all unrated, from 26 Dec | 2 |
 | AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec, and the weekly chart the user sent that day (two levels drawn, not spoken) | 9, all unrated: 2 from 6 Dec, 7 from 26 Dec | 2 |
@@ -992,7 +972,7 @@ bytes as written), 20% and 42%. With TSLA's 28 Dec block and the leaders' 26 Dec
 notes, they hold 8,156 and 15,391 (8,427 and 15,984 UTF-8 bytes as written), 21% and 39%. With the
 six lines of the weekly charts, and GOOGL's first-box line gone, 8,052 and 15,824 (8,320 and 16,430),
 20% and 40%. With MU's retired levels back, 8,366 and 18,125 (8,516 and 18,529), 21% and 45%; with
-MU down to the video's major levels and `auto`, 7,973 and 15,829 (8,121 and 16,175), 20% and 40%.
+MU down to the video's major levels, 7,973 and 15,824 (8,121 and 16,170), 20% and 40%.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -1947,19 +1927,25 @@ read on 6, 12 and 19 Dec, which 962.90 and 506.88 draw sloped through those read
 day's VAH with the VWAP and the POC with the VAL; each of the four is now named on a pasted line
 beside it, 798, 791, 782.69 and 778.
 
-**MU down to the video's major levels, 28 Dec, and `auto`.** Later the same day the owner found 50 too
-many: "there are too many levels now, can you make to be auto generated like on all other stocks ?
-with major support and resistance levels from the video", sending the video's weekly chart, which
-marks 1255.00, 962.90, 720.69, 506.88 and 311.49. Those stay, with the 26 Dec block whole, whose
-684.39 is the trigger of its sell call and draws as that trigger whatever the level lines say, and
-the block now carries `auto` (above). Everything else went to `docs/mu_levels_retired_dec28.txt`
-first, verbatim: the first box's 786.26, 727.08 and 725, back since that morning, and 691.75, the
-6 Dec short-term descending channel top, in the first box since 6 Dec and not on the chart; and the
-four second-box blocks brought back that morning, 44 levels in all. MU draws 6 pasted levels and its
-two calls. The replay checks the six, that only MU says `auto`, the Pine's switch and its gap, that
-the tools read the line the same way, and that every archived line is word for word the line of the
-archive it came back from, 691.75 aside. `fast-check.py`'s MU 5m check now reads the clusters: three
-drawn, largest first, with the day's VAH on 799.35, the POC and VWAP on 788.91 and the VAL on 775.01.
+**MU down to the video's major levels, 28 Dec, drawn like QQQ.** Later the same day the owner found
+50 too many: "there are too many levels now, can you make to be auto generated like on all other
+stocks ? with major support and resistance levels from the video", sending the video's weekly chart,
+which marks 1255.00, 962.90, 720.69, 506.88 and 311.49. Those stay, with the 26 Dec block whole, whose
+684.39 is the trigger of its sell call and draws as that trigger whatever the level lines say.
+Everything else went to `docs/mu_levels_retired_dec28.txt` first, verbatim: the first box's 786.26,
+727.08 and 725, back since that morning, and 691.75, the 6 Dec short-term descending channel top, in
+the first box since 6 Dec and not on the chart; and the four second-box blocks brought back that
+morning, 44 levels in all. MU draws 6 pasted levels and its two calls. "Auto generated" was first read
+as the computed pivot clusters, the `×N` lines a ticker with nothing pasted draws, and a block line
+`auto` was added to draw them beside MU's pasted ones. Sent QQQ's 5 minute chart, the owner said "it
+still looks different than on qq for example": no ticker in the plan draws clusters, so `auto` went,
+and so did the one thing in the script that treated MU on its own, the larger chunks on its fast
+charts (see Fast charts). MU's fast charts now draw every computed line on its own, its Fibonacci
+counted in the chart's own ATR, as QQQ's and every other ticker's do. The replay checks the six, that
+no block or code carries `auto` and that `fastSyms` is empty by default, and that every archived line
+is word for word the line of the archive it came back from, 691.75 aside. `fast-check.py` checks MU's
+5m among the charts not listed, every line as before 17 Dec, and keeps the larger chunks checked on MU
+as it drew from 17 to 28 Dec.
 
 **The third retirement, AVGO, 11 Dec.** Once the user's AVGO trade plan was in, its 6 Dec weekly
 read was retired at the user's instruction: six levels, four calls, the bias and the three comments
@@ -2693,7 +2679,7 @@ text characters, and fails at 90,000; the script that broke the limit reads 117,
 slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one, 85,890 with the
 fast charts' fallback to the nearest swings of 22 Dec, 85,742 once SPY's call below 696.49 was retired, 85,856 with TSLA's 23 Dec report in place of its 21 Dec block, 86,117 with its 24 Dec review in place of the 23 Dec report, 86,148 with its 28 Dec report in place of the 24 Dec review, 86,576 with the preferred side drawn
 in colour and the other gray, and 85,545 with the Market Leaders blocks for the week of 28 Dec, in short
-notes, in place of the 19 Dec ones, 85,882 with the six lines of the weekly charts, 85,895 with TSLA's `prefer down`, 88,197 with MU's retired levels back, 88,553 with its three readings of the falling line, and 86,178 with MU down to the video's major levels and `auto` (the code 327 longer), 3,822 under the limit. **The script cannot be compiled from here**, so each build is checked by
+notes, in place of the 19 Dec ones, 85,882 with the six lines of the weekly charts, 85,895 with TSLA's `prefer down`, 88,197 with MU's retired levels back, 88,553 with its three readings of the falling line, and 85,818 with MU down to the video's major levels, 4,182 under the limit. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec

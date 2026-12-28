@@ -94,7 +94,6 @@ class Rules(list):
         super().__init__()
         self.wins, self.tags, self.froms = [], [], []
         self.prefer = 0          # "prefer up" 1, "prefer down" -1, else 0: the side drawn in colour
-        self.auto = False        # "auto": computed levels draw beside the pasted ones
 
 class Levels(list):
     """The parsed levels, as (price, stars, note), with what a was line and the block's from line
@@ -140,8 +139,6 @@ def parse(text, ticker):
                 elif lead.lower().startswith("prefer "):
                     pw = lead[7:].lstrip(" ").lower()
                     rules.prefer = 1 if pw.startswith("up") else -1 if pw.startswith("down") else rules.prefer
-                elif lead.strip().lower() == "auto":
-                    rules.auto = True
                 elif lead.lower().startswith("from "):
                     # parseDay in the Pine: a line that is nothing but the date
                     fd = lead[5:].lstrip(" ")

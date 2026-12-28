@@ -943,3 +943,9 @@ added later go at the end of that box's part, headed by the ticker. Symbols are 
  725 & 691.75 of the first box, & the four blocks brought back this morning, 44 levels. The 26 Dec
  block carries auto, a new line: MU draws its pivot clusters beside the pasted lines, as a chart
  with nothing pasted does. Daily: 360.79 & 463.42. Weekly: 28-98, pre-2026 prices. 5m: 775-799.)
+
+[MU drawn like QQQ, 28 Dec]
+(At the owner's word, with QQQ's 5m chart: "it still looks different than on qq for example". The
+ auto line went from MU's 26 Dec block, and the script reads none. fastSyms, larger chunks on fast
+ charts, MU by default since 17 Dec, is empty by default: MU's 5m & 15m draw every line on its own,
+ its Fibonacci in the chart's own ATR, as QQQ's do. MU keeps the video's major levels.)
