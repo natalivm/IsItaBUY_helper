@@ -2514,3 +2514,13 @@ exactly one trigger: GOOGL's 21 Dec down trigger, from a 7.47 u miss to 1.29 u. 
 there sits above the next low, so it skipped the print too. The other 71 triggers are unchanged
 (45 of 72 within 0.10 u, as before), and so is the target test: 54% against 51% shifted, +3
 [-1, +7]. Today's SPY down trigger moves from 718.06 to 727.95.
+
+### Mon 28 Dec: the computed seven refreshed for the day
+
+The owner: *"refresh the computed lines in the box for today"*. AMD, AVGO, NFLX, MU, META, AMZN
+and PLTR were recomputed at 09:26 ET on today's pre-market and the ATR through Thursday 24 Dec,
+the half-day session before the holiday; Yahoo's daily feed had that bar, so nothing was rebuilt,
+and no print was skipped. Wednesday's seven are archived in `docs/levels_dec28_archive.txt`. The
+published lines (the 23 Dec A+ block, the 21 Dec GOOGL / AAPL / MSFT reads and the +lines) are
+unchanged. With Levels source on its default these lines are not drawn; they matter for the
+calibration panel and for Pasted, compute the rest.
