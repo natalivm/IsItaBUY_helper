@@ -44,9 +44,9 @@ in source and is obviously wrong on a chart.
 | `docs/tsla_swing_plan_retired_dec06.txt` | the retired `^TSLA` swing plan, all 20 prices |
 | `docs/tsla_plan_retired_dec11.txt` | TSLA's 4 Dec calls and bias, 428.79 and 352.71, retired 11 Dec, all 8 lines verbatim |
 | `docs/tsla_video_level_removed_dec11.txt` | the 10 Dec video's TSLA 344.3, removed 11 Dec on request, the line verbatim |
-| `docs/mu_levels_retired_dec13.txt` | MU's 786.26 and 727.08 of 6 Dec, retired 13 Dec at the owner's request, each beside a line of the weekend video's: both lines verbatim. 727.08 is back in the first box since 28 Dec, at the owner's word |
+| `docs/mu_levels_retired_dec13.txt` | MU's 786.26 and 727.08 of 6 Dec, retired 13 Dec at the owner's request, each beside a line of the weekend video's: both lines verbatim. Both are back in the first box since 28 Dec, at the owner's word |
 | `docs/mu_video_retired_dec14.txt` | MU's trading-video block of 13 Dec, retired 14 Dec at the owner's request once the user's 14 Dec plan was in: its date line, 10 levels and 7 calls verbatim, with where each call stood. Its date line and 10 levels are back since 28 Dec, at the owner's word, its calls not |
-| `docs/mu_weekly_retired_dec14.txt` | MU's Market Leaders block of 12 Dec, retired 14 Dec at the owner's request after its video block, the user's 14 Dec plan being in: its date line, 3 levels with 992.50's was line, bias and 1 call verbatim, with where the call stood |
+| `docs/mu_weekly_retired_dec14.txt` | MU's Market Leaders block of 12 Dec, retired 14 Dec at the owner's request after its video block, the user's 14 Dec plan being in: its date line, 3 levels with 992.50's was line, bias and 1 call verbatim, with where the call stood. 752.30 is back under its date line since 28 Dec, at the owner's word |
 | `docs/avgo_weekly_retired_dec14.txt` | AVGO's Market Leaders block of 12 Dec, retired 14 Dec at the owner's request once the user's 14 Dec update was in: its date line, bias, 6 levels and 5 calls verbatim, with where each call stood |
 | `docs/levels_retired_dec13.txt` | META's 640.70 and MU's 725 of 6 Dec and the 10 Dec video's AMZN 239.5 and TSLA 352, retired 13 Dec at the owner's request after a check of the stocks that had bounced, each within 3.70 of a newer line for the same thing: the 4 lines verbatim, under their header. MU's 725 is back in the first box since 28 Dec, at the owner's words |
 | `docs/tsla_levels_retired_dec13.txt` | TSLA's 231.16 of 4 Dec and 398.12, 378.12 and 297.83 of 11 Dec, retired 13 Dec at the owner's request, each beside a 14 Dec line for the same thing: the 4 lines verbatim |
@@ -68,7 +68,7 @@ in source and is obviously wrong on a chart.
 | `docs/market_leaders_levels_retired_dec12.txt` | 23 of the 6 Dec levels of MSFT, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, retired 12 Dec at the user's request: each a sloped line or a zone the weekly of 12 Dec read again a week on. Every line verbatim, beside the 12 Dec reading that took its place and how far the line moved in the week |
 | `docs/avgo_plan_retired_dec12.txt` | AVGO's trade plan as it stood after its trims, replaced 12 Dec at the user's request by the Market Leaders weekly of 12 Dec: its 7 levels, 6 calls, bias and 3 comments verbatim |
 | `docs/market_leaders_retired_dec19.txt` | the Market Leaders blocks of 12 Dec for MSFT, META, SPCX, GOOGL, AMZN, TSM, PLTR, INTC and AMD, AVGO's update of 14 Dec, META's and AMZN's 10 Dec video blocks and five 6 Dec levels of the first box (META 543.58 and 509.77, MU 538.38, SPCX 180.97, GOOGL 181.70), retired 19 Dec at the owner's instruction when the Market Leaders weekly of 19 Dec went in: the 12 blocks and the 5 lines verbatim, which prices were read again, which were not carried, and where each call stood at the close of 18 Dec |
-| `docs/market_leaders_retired_dec27.txt` | the Market Leaders blocks of 19 Dec for MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD, retired 27 Dec at the owner's instruction when the weekly for the week of 28 Dec went in: the 11 blocks verbatim, 136 lines and 28 calls, which prices were read again, which were not carried, and where each call stood at the close of Thu 24 Dec |
+| `docs/market_leaders_retired_dec27.txt` | the Market Leaders blocks of 19 Dec for MSFT, META, MU, SPCX, GOOGL, AMZN, TSM, PLTR, INTC, AVGO and AMD, retired 27 Dec at the owner's instruction when the weekly for the week of 28 Dec went in: the 11 blocks verbatim, 136 lines and 28 calls, which prices were read again, which were not carried, and where each call stood at the close of Thu 24 Dec. MU's 718.35 is back under its date line since 28 Dec, at the owner's word |
 | `docs/googl_level_retired_dec27.txt` | GOOGL's last first-box level, the steep rising line read 363.23 on 6 Dec, retired 27 Dec at the owner's instruction when the GOOGL weekly chart printed the same line at 371.43: the line verbatim, and why it went. It is 371.43's `was` line now |
 | `docs/avgo_plan_trimmed_dec12.txt` | the AVGO trade plan of 11 Dec as entered, before it was trimmed on 12 Dec: all 33 lines and its comment verbatim, then the 12-level first trim |
 
@@ -927,7 +927,7 @@ the same day, read again on its weekly chart, so like AVGO it has only its secon
 | TSLA | Wicked Stocks, Fri 4 Dec 2026 (the panel), its commentary of Fri 11 Dec (levels) and its daily report for Mon 28 Dec (levels, calls and bias, written as short trading notes at the owner's word), which replaced the block of its 24 Dec review on 26 Dec, as that had replaced its 23 Dec report's, that its 21 Dec commentary's and that its 17 Dec review's | 3 star-rated left of the 19-level panel, its 16 minors retired 16 Dec + 2 unrated from the 4 Dec report + 1 unrated from 11 Dec + 10 unrated from 28 Dec | 8 |
 | MSFT | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 13, all unrated: 6 from 6 Dec, 7 from 26 Dec | 5 |
 | META | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 9, all unrated: 4 from 6 Dec, 5 from 26 Dec | 3 |
-| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec. The trading video and weekly of 12 Dec were retired 14 Dec and the user's trading plan of 14 Dec on 16 Dec, each at the user's request; on 28 Dec, at the owner's word, the video's 10 levels and the plan's 28 came back under their own date lines, and 727.08 and 725 to the first box, with none of their calls | 47, all unrated: 6 from 6 Dec, 10 from 13 Dec, 28 from 14 Dec, 3 from 26 Dec | 2 |
+| MU | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec. The trading video and weekly of 12 Dec were retired 14 Dec and the user's trading plan of 14 Dec on 16 Dec, each at the user's request; on 28 Dec, at the owner's word, the video's 10 levels and the plan's 28 came back under their own date lines, with 752.30 of 12 Dec and 718.35 of 19 Dec, and 786.26, 727.08 and 725 to the first box, with none of their calls | 50, all unrated: 7 from 6 Dec, 1 from 12 Dec, 10 from 13 Dec, 28 from 14 Dec, 1 from 19 Dec, 3 from 26 Dec | 2 |
 | SPCX | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec | 10, all unrated: 7 from 6 Dec, 3 from 26 Dec | 3 |
 | GOOGL | Wicked Market Leaders weekly for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec, and the weekly chart the user sent that day (two levels drawn, not spoken, one of them the 6 Dec first-box line it replaced) | 5, all unrated, from 26 Dec | 2 |
 | AMZN | Wicked Market Leaders weekly, 6 Dec 2026 (levels, first box) and for the week of 28 Dec 2026 (levels, calls, bias and `prefer up`, second box, short notes), which replaced the 19 Dec block on 27 Dec, and the weekly chart the user sent that day (two levels drawn, not spoken) | 9, all unrated: 2 from 6 Dec, 7 from 26 Dec | 2 |
@@ -967,7 +967,7 @@ TSLA's 21 Dec block in place of its 17 Dec one they hold 7,751 and 16,586 (8,009
 bytes as written), 20% and 42%. With TSLA's 28 Dec block and the leaders' 26 Dec blocks, in short
 notes, they hold 8,156 and 15,391 (8,427 and 15,984 UTF-8 bytes as written), 21% and 39%. With the
 six lines of the weekly charts, and GOOGL's first-box line gone, 8,052 and 15,824 (8,320 and 16,430),
-20% and 40%. With MU's retired levels back, 8,289 and 17,855 (8,437 and 18,253), 21% and 45%.
+20% and 40%. With MU's retired levels back, 8,366 and 18,125 (8,516 and 18,529), 21% and 45%.
 
 **Notes are written short, with symbols.** Prices, call syntax and the TSLA star panel's printed
 labels are untouched. Only the words around them are shortened, by `tools/shorten-notes.py`
@@ -1906,14 +1906,18 @@ bring them all back, every MU level retired since 6 Dec came back from its archi
 | `docs/mu_video_retired_dec14.txt` | the 13 Dec video's 10, 856.80 to 665 | second box, under `from 2026-12-13` |
 | `docs/mu_levels_retired_dec13.txt` | 727.08 | first box, after 1255.00, as it stood |
 | `docs/levels_retired_dec13.txt` | 725 | first box, after 727.08, as it stood |
+| `docs/mu_levels_retired_dec13.txt` | 786.26 | first box, before 727.08, as it stood, at the owner's word on a second ask |
+| `docs/mu_weekly_retired_dec14.txt` | 752.30 | second box, under `from 2026-12-12`, at the same word |
+| `docs/market_leaders_retired_dec27.txt` | 718.35 | second box, under `from 2026-12-19`, at the same word |
 
 Levels only: the plan's bias and 12 calls and the video's 7 calls were made for their own days, which
-are over, and the 26 Dec block's two calls and `prefer up` stand as they were. MU draws 47 levels.
-Not back, being lines already drawn: 996.38, 992.50 and 974.06 and 538.38, 527.88 and 517.38, the
-channel top and bottom read on 6, 12 and 19 Dec, which 962.90 and 506.88 draw sloped through those
-readings. And 786.26, 752.30 and 718.35, the steep falling channel top read on 6, 12 and 19 Dec,
-33.96 lower each week, which is 684.39 on 26 Dec: drawn flat they would mark prices that line left
-weeks ago. 684.39 is a call's trigger, so it draws flat at the call's price and carries no `was` line.
+are over, and the 26 Dec block's two calls and `prefer up` stand as they were. MU draws 50 levels.
+786.26, 752.30 and 718.35 were held back at first: they are the steep falling channel top read on
+6, 12 and 19 Dec, 33.96 lower each week, which is 684.39 on 26 Dec, so drawn flat they mark prices
+that line has left. The owner asked for them too, and they draw flat as written. 684.39 is a call's
+trigger, so it draws flat at the call's price and carries no `was` line. Not back, being lines
+already drawn: 996.38, 992.50 and 974.06 and 538.38, 527.88 and 517.38, the channel top and bottom
+read on 6, 12 and 19 Dec, which 962.90 and 506.88 draw sloped through those readings.
 `fast-check.py`'s MU 5m check, written while MU had no pasted line between 742 and 811, read the
 day's VAH with the VWAP and the POC with the VAL; each of the four is now named on a pasted line
 beside it, 798, 791, 782.69 and 778.
@@ -2650,7 +2654,7 @@ text characters, and fails at 90,000; the script that broke the limit reads 117,
 slimmed one 75,927, 80,638 with the sloped lines, the test counter and the alerts added, 82,628 with the hover explanations, 82,985 with TSLA's 14 Dec block, 84,313 with MU's video, 84,126 after two of MU's 6 Dec levels were retired, 83,720 after the eighth retirement, 85,718 with AVGO's 14 Dec update, 83,766 after its 12 Dec block was retired, 86,359 with MU's 14 Dec plan, 85,031 after MU's video block was retired, 84,227 after its 12 Dec block was, 85,110 with TSLA's 15 Dec review in place of its 14 Dec block, 84,992 after TSLA's 433.16 was retired 84,844 once the zoom reading went and the profile gathered only its last periods, 84,307 with TSLA's 16 Dec review in place of its 15 Dec block, 81,370 after TSLA's 16 panel minors and MU's 14 Dec plan were retired, 81,842 with TSLA's 17 Dec review in place of its 16 Dec block, 84,306 with the fast-chart rules of 17 Dec, 84,700 with the larger chunks kept to MU, 84,809 once no drawing starts past the bars kept, 84,901 with a folded fib's explanation said once, 85,520 with the swings read off the regular session on an extended-hours chart, 85,529 once its switch was renamed from `fibOn`, a name already taken, 88,216 with the user's Friday swing maps of 17 Dec for QQQ, SNDK and NVDA, 84,758 once the older QQQ, NVDA and SNDK blocks were retired, 89,069 with the swing map, 84,657 with the Market Leaders weekly of 19 Dec in place of the 12 Dec blocks, AVGO's 14 Dec update and META's and AMZN's 10 Dec blocks, 82,905 with TSLA's 21 Dec block, in short notes, in place of its 17 Dec one, 85,890 with the
 fast charts' fallback to the nearest swings of 22 Dec, 85,742 once SPY's call below 696.49 was retired, 85,856 with TSLA's 23 Dec report in place of its 21 Dec block, 86,117 with its 24 Dec review in place of the 23 Dec report, 86,148 with its 28 Dec report in place of the 24 Dec review, 86,576 with the preferred side drawn
 in colour and the other gray, and 85,545 with the Market Leaders blocks for the week of 28 Dec, in short
-notes, in place of the 19 Dec ones, 85,882 with the six lines of the weekly charts, 85,895 with TSLA's `prefer down`, and 88,197 with MU's retired levels back, 1,803 under the limit. **The script cannot be compiled from here**, so each build is checked by
+notes, in place of the 19 Dec ones, 85,882 with the six lines of the weekly charts, 85,895 with TSLA's `prefer down`, 88,197 with MU's retired levels back and 88,553 with its three readings of the falling line, 1,447 under the limit. **The script cannot be compiled from here**, so each build is checked by
 pasting it into TradingView.
 
 ## The review of 12 Dec
