@@ -1,0 +1,34 @@
+Archived Mon 28 Dec 2026, 09:26 ET, on the owner's instruction ("refresh the computed lines in the
+box for today"): Wednesday's seven computed ladders, replaced in the same box by today's.
+
+WHY
+  A computed ladder is built on one morning's pre-market and the ATR through the session
+  before it, so each is good for its own day. These were Wednesday 23 Dec's.
+
+WEDNESDAY'S SEVEN COMPUTED LADDERS, WITH THEIR NOTE
+  (Seven computed, Wed 23 Dec at 09:20 ET, with tools/gen_pm.py on the calibration merged on
+   22 Dec, the same ladder the indicator now computes on the chart: u = 0.15 x the simple average
+   true range of the 14 sessions through Tuesday; triggers 0.16 u outside the high and low of the
+   5m bars dated today and stamped before 09:15 ET; first rungs 1.35 u above and 1.27 u below the
+   triggers, second rungs one u further, third 5.23 u above and 4.99 u below. At 09:18 ET Yahoo's
+   daily feed still held Tuesday's bar with no close, so the generator rebuilt that session from
+   its 78 regular-hours 5m bars; without it the ATR would have stopped at Monday. Tuesday's seven
+   are archived in docs/levels_dec23_archive.txt. Every line carries ~, so each draws gray, and
+   with Levels source on Computed on every ticker, the default since 22 Dec, none of them is
+   drawn: they serve the calibration panel and the Pasted, compute the rest setting.)
+  ~AMD: 475.10, 481.81, 486.78, 501.09 | 465.20, 458.89, 453.92, 440.40
+  ~AVGO: 388.62, 392.38, 395.17, 403.21 | 382.81, 379.27, 376.48, 368.89
+  ~NFLX: 63.65, 64.05, 64.35, 65.22 | 63.13, 62.75, 62.45, 61.64
+  ~MU: 779.42, 791.54, 800.52, 826.38 | 760.96, 749.56, 740.58, 716.16
+  ~META: 736.81, 742.00, 745.83, 756.89 | 730.64, 725.76, 721.92, 711.48
+  ~AMZN: 274.39, 275.75, 276.76, 279.67 | 271.99, 270.70, 269.69, 266.95
+  ~PLTR: 206.09, 207.72, 208.93, 212.41 | 203.93, 202.39, 201.18, 197.90
+
+REPLACED BY
+  ~AMD: 473.61, 479.64, 484.11, 496.97 | 464.22, 458.54, 454.08, 441.93
+  ~AVGO: 397.97, 401.48, 404.08, 411.57 | 391.35, 388.05, 385.45, 378.37
+  ~NFLX: 65.78, 66.16, 66.45, 67.27 | 65.19, 64.83, 64.54, 63.77
+  ~MU: 741.95, 753.22, 761.56, 785.58 | 711.34, 700.74, 692.40, 669.71
+  ~META: 733.09, 737.97, 741.59, 752.00 | 724.67, 720.08, 716.46, 706.63
+  ~AMZN: 273.51, 274.75, 275.67, 278.31 | 270.85, 269.69, 268.77, 266.27
+  ~PLTR: 207.18, 208.75, 209.92, 213.29 | 203.14, 201.66, 200.49, 197.31
