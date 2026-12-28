@@ -444,9 +444,12 @@ def run():
         check("%s %s: every pasted line and trigger still drawn" % (sym, iv),
               sum(1 for _, _, c in o1 if not c) == sum(1 for _, _, c in o0 if not c))
     o1, _, _, _ = lines('MU', '5m', True)
-    check("MU's 5m: the day's value area and VWAP make two lines, the VAH with the VWAP and the POC with the VAL",
-          any(nm[0] == 'VAH' and any(x.startswith('VWAP ') for x in nm) for _, nm, _ in o1)
-          and any(nm[0] == 'POC' and any(x.startswith('VAL ') for x in nm) for _, nm, _ in o1))
+    # From 16 to 28 Dec MU had no pasted line in this range, and the VAH and VWAP made one line, the POC
+    # and VAL another. Its 13 Dec video's and 14 Dec plan's levels came back on 28 Dec, at the owner's
+    # word, so each of the four is named on the pasted line beside it instead.
+    check("MU's 5m: the day's VAH, VWAP, POC and VAL are each named on a pasted line, 798, 791, 782.69 and 778",
+          all(any(p == px and nm[0] == 'pasted' and any(x.startswith(lab + ' ') for x in nm) for p, nm, _ in o1)
+              for px, lab in ((798, 'VAH'), (791, 'VWAP'), (782.69, 'POC'), (778, 'VAL'))))
     o1, _, _, _ = lines('QQQ', '15m', True)
     # Until 17 Dec the video's 649.02 and 640.85 were pasted and took these two fibs' names. They went
     # with the video's block when the user's Friday map came in, and the map's 650 and 640 take them.
