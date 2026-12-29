@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const LRCX = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   ticker: 'LRCX',
   name: 'Lam Research Corporation',
   sector: 'Semiconductor Equipment · Etch & Deposition',
   themeColor: '#005baa',
-  currentPrice: 179.05,
+  currentPrice: 185.93,
   fairPriceRange: '$230 - $500',  // stockanalysis.com analyst target range (Dec 10 2026)
   shares0: 1250,           // ~1.25B shares (stockanalysis, Oct 2026); post 10:1 split (Oct 2024)
   rev25: 23230,            // FY26A (Jun 2026) $23.23B — base year; revGrowth[0] = FY27 (consensus $35.4B, +52%, Dec 2026)
@@ -20,7 +20,7 @@ export const LRCX = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 9.66,           // FY27E (Jun 2027) non-GAAP EPS consensus (stockanalysis, Dec 10 2026; range $9.20-10.30; FY26A $5.82). Q1 actual $2.20, Q2 guide $2.33 ±$0.15. Prior $9.47
-  rsRating: 39,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-10-11)
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-28 (IBD 92 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Oct 21, 2026)

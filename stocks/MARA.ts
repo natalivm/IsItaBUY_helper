@@ -5,10 +5,10 @@ export const MARA = defineStock({
   name: 'MARA Holdings',
   sector: 'Bitcoin Mining · Power & AI Infrastructure',
   themeColor: '#d4a017',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 4.9,
+  currentPrice: 4.95,
   fairPriceRange: '$13.90 avg',  // 11 analysts, MarketBeat, Dec 24 2026
   shares0: 400,  // 386.3M (Nov 2026) + ~4% est. for RSUs; converts are counted as debt, not shares
   rev25: 907.09,  // FY2025A; revGrowth[0] = FY26
@@ -19,7 +19,7 @@ export const MARA = defineStock({
   beta: 2.5,  // est.; measured 5.25 reflects bitcoin leverage
   costDebt: 0.07,  // est.; Long Ridge notes pay 8.75%
   modelType: 'DCF_ADVANCED',
-  rsRating: 23,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 25,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // no data center lease signed yet
   analystConsensus: { rating: 'Hold', targetAvg: 13.9, numAnalysts: 11, asOf: 'Dec 24, 2026' },  // MarketBeat, 6 Buy / 2 Hold / 3 Sell, after the latest report. Before it: $10-30, median $17

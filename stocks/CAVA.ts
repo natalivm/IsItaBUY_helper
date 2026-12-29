@@ -1,7 +1,7 @@
 import { defineStock } from './defineStock';
 
 export const CAVA = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-23',  // estimated (unusualwhales); not company-confirmed
@@ -9,7 +9,7 @@ export const CAVA = defineStock({
   name: 'CAVA Group, Inc.',
   sector: 'Restaurants · Fast-Casual · Mediterranean',
   themeColor: '#c8553d',
-  currentPrice: 54.37,
+  currentPrice: 54.41,
   fairPriceRange: '$83.04 avg',  // 26 analysts, MarketBeat, Dec 24 2026
   shares0: 118,
   rev25: 1180,         // FY2025 revenue $1.18B (was mis-set to $1.08B); FY26E consensus $1.50B (+27%), FY27E $1.82B (+21%)
@@ -21,7 +21,7 @@ export const CAVA = defineStock({
   costDebt: 0,
   modelType: 'EPS_PE',
   baseEps: 0.52,       // FY2026E EPS — S&P consensus via Simply Wall St (Dec 16 2026, 27 analysts, range $0.50-0.56; FY27E $0.71, +37%); MarketBeat has $0.53. Was $0.55 (Oct 8) before the Q3 miss. FY25 EPS $0.54 (flattered by a low tax rate; FY26 absorbs tax normalization).
-  rsRating: 66,  // estimated by rs_rating.py, 2026-12-24 (IBD 16 on 2026-10-10)
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-28 (IBD 16 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // ratingOverride 'OVERVALUED' removed at Q2 2026 review: its premise ("spot ~30% above base case") no longer holds —

@@ -5,10 +5,10 @@ export const KTOS = defineStock({
   name: 'Kratos Defense & Security',
   sector: 'Defense Drones / Autonomous Systems',
   themeColor: '#0ea5a4',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 33.6,
+  currentPrice: 32.87,
   fairPriceRange: '$74.26 avg',  // MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 74.26, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Earlier: $55-150, median $95 (Oct 22)
   shares0: 197,  // 188.3M outstanding (Dec 2026) plus ~4.5% est. for stock awards
@@ -20,7 +20,7 @@ export const KTOS = defineStock({
   beta: 1.24,
   costDebt: 0.06,  // est.
   modelType: 'DCF_ADVANCED',  // GAAP profit is near zero, and adjusted EPS (0.81 FY26E, 1.11 FY27E) leaves out ~$67M of stock pay
-  rsRating: 40,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // drones and engines, no reported AI revenue
 

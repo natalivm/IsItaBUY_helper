@@ -5,10 +5,10 @@ export const EXPO = defineStock({
   name: 'Exponent',
   sector: 'Professional Services · Engineering & Scientific Consulting',
   themeColor: '#1d4ed8',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 94.36,
+  currentPrice: 94.28,
   fairPriceRange: '$101.00 avg',  // 2 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Buy', targetAvg: 101, numAnalysts: 2, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Buy / 1 Hold, after the latest report. Before it: $72-90, average $84
   shares0: 47.55,  // stockanalysis, Oct 2026; Q3 diluted average 48.4M
@@ -21,7 +21,7 @@ export const EXPO = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.41,  // FY2026E consensus $2.41 (range 2.30-2.71, Oct 17 2026, pre-Q3); nine months $1.83 plus the Q4 margin guide implies about $2.36. FY25A $2.07; FY27 not found
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

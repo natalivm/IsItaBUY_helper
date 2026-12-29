@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const RBRK = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   ticker: 'RBRK',
   name: 'Rubrik',
   sector: 'Data Security',
   themeColor: '#22d3ee',
-  currentPrice: 142.82,
+  currentPrice: 143.73,
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$110 - $150',  // stockanalysis.com analyst target range (Dec 17 2026)
@@ -17,7 +17,7 @@ export const RBRK = defineStock({
   cash: 1776,          // Oct 31 2026: cash + ST investments
   debt: 1134,          // Oct 31 2026: convertible notes, net
   beta: 1.25,
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24 (IBD 97 on 2026-10-11)
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28 (IBD 97 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 FY27 UPDATE (Nov 30, 2026)

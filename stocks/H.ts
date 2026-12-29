@@ -5,10 +5,10 @@ export const H = defineStock({
   name: 'Hyatt Hotels Corporation',
   sector: 'Hotels',
   themeColor: '#9f1239',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 179.75,
+  currentPrice: 181.61,
   fairPriceRange: '$168 - $231',
   shares0: 94.2,
   rev25: 7100,
@@ -20,7 +20,7 @@ export const H = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 3.98,  // FY26E consensus (Dec 17 2026); FY27E $4.98
-  rsRating: 89,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 168, targetMedian: 208, targetHigh: 231, numAnalysts: 25, asOf: 'Dec 17, 2026' },  // S&P Global consensus via stockanalysis.com

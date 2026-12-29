@@ -5,8 +5,8 @@ export const INCY = defineStock({
   name: 'Incyte Corporation',
   sector: 'Biopharmaceuticals / Oncology & Dermatology',
   themeColor: '#00a3a1',
-  currentPrice: 114.94,
-  updatedOn: '12/25',
+  currentPrice: 114.06,
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$100 - $157',  // stockanalysis.com analyst target range (Nov 6 2026)
@@ -18,7 +18,7 @@ export const INCY = defineStock({
   debt: 32,            // finance leases only
   beta: 0.65,
   costDebt: 0.04,
-  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 91 on 2026-10-11)
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-28 (IBD 91 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Model screens BUY but the Jakafi loss-of-exclusivity overhang (~2028) caps the multiple and the Street is split (15 of 28 Hold). HOLD.

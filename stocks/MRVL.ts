@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const MRVL = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   ticker: 'MRVL',
   name: 'Marvell Technology',
   sector: 'Semiconductors',
   themeColor: '#22d3ee',
-  currentPrice: 160.61,
+  currentPrice: 161.91,
   fairPriceRange: '$145 - $370',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 922,           // management's FY28 diluted count (basic ~901M), Q3 FY27 call; was 870
   rev25: 8195,            // FY26 annual revenue ($8.195B, ended Feb 1, 2026); reported quarters + Q4 guide = ~$12.2B FY27 (+49%); management sees FY28 above $22B
@@ -18,7 +18,7 @@ export const MRVL = defineStock({
   debt: 4960,             // Q3 FY27
   beta: 2.29,
   costDebt: 0.055,
-  rsRating: 56,  // estimated by rs_rating.py, 2026-12-24 (IBD 93 on 2026-10-10)
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-28 (IBD 93 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 

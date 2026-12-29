@@ -5,10 +5,10 @@ export const GCT = defineStock({
   name: 'GigaCloud Technology Inc.',
   sector: 'Internet · B2B Large-Parcel Marketplace',
   themeColor: '#1d4ed8',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 65.32,
+  currentPrice: 63.19,
   fairPriceRange: '$73.67 avg',  // 3 analysts, stockanalysis.com, Dec 13 2026; the last full range found was $53-73 in Oct
   shares0: 35.7,  // Sep 30 2026: 29.26M Class A + 6.46M Class B
   rev25: 1290,  // FY2025 actual; revGrowth[0] = FY26 (nine months $1,194.7M + Q4 guide $425-450M)
@@ -20,7 +20,7 @@ export const GCT = defineStock({
   costDebt: 0.07,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.4,  // est. FY26 adjusted. Consensus was $4.92 (Oct) before a Q3 of $1.73 adjusted; the 12.07x forward P/E on Dec 11 implies ~$5.90 for the next 12 months. FY27 consensus not found
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // furniture logistics
 

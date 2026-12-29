@@ -5,10 +5,10 @@ export const VCEL = defineStock({
   name: 'Vericel',
   sector: 'Biotech · Cell Therapy & Sports Medicine',
   themeColor: '#16a34a',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 63.19,
+  currentPrice: 62.43,
   fairPriceRange: '$55 - $72',  // 8 analysts, stockanalysis, Oct 2 2026 (before Q3)
   analystConsensus: { rating: 'Strong Buy', targetLow: 55, targetMedian: 59, targetHigh: 72, numAnalysts: 8 },  // stockanalysis.com, same date
   shares0: 54,  // Q3 diluted 53.0M + small est. allowance
@@ -20,7 +20,7 @@ export const VCEL = defineStock({
   beta: 1.06,
   costDebt: 0.06,
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

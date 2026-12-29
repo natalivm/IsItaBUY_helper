@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const SOFI = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   ticker: 'SOFI',
   name: 'SoFi Technologies',
   sector: 'FinTech / Digital Banking',
   themeColor: '#3b82f6',
-  currentPrice: 13.36,
+  currentPrice: 13.15,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
   fairPriceRange: '$20.97 avg',  // 22 analysts, MarketBeat, Dec 18 2026
@@ -25,8 +25,8 @@ export const SOFI = defineStock({
   baseEps: 0.90,       // FY27E EPS = COMPANY OUTLOOK, introduced at Q3 2026. Re-based off FY26
                        // ($0.61, raised from ~$0.60) for the same reason as CLS: a flat epsCagr
                        // cannot express a guided +47.5% then a fade. Growth cut in the same edit.
-  rsRating: 51,  // estimated by rs_rating.py, 2026-12-24 (IBD 32 on 2026-10-11)
-  rsTrend: 'flat',
+  rsRating: 52,  // estimated by rs_rating.py, 2026-12-28 (IBD 32 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

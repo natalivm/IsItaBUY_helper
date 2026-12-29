@@ -5,10 +5,10 @@ export const V = defineStock({
   name: 'Visa',
   sector: 'Financials · Payment Networks',
   themeColor: '#2b5cff',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 447.41,
+  currentPrice: 447.08,
   fairPriceRange: '$330 - $500',  // stockanalysis.com, read Dec 5 2026: avg $456.24
   nextEarningsOn: '2027-01-26',  // Yahoo, Dec 27 2026 (estimated)
   shares0: 1880,          // 1.88B shares on stockanalysis (Dec 2026); x price = ~$841B
@@ -21,7 +21,7 @@ export const V = defineStock({
   costDebt: 0.035,        // est.
   modelType: 'EPS_PE',
   baseEps: 15.03,         // FY27E (Sep 2027) non-GAAP consensus, 36 analysts; FY26A $13.27. FY28 consensus not found (paywalled)
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

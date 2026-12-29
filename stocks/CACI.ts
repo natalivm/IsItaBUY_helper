@@ -5,10 +5,10 @@ export const CACI = defineStock({
   name: 'CACI International Inc.',
   sector: 'Defense IT / National Security Services',
   themeColor: '#1d4ed8',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 705.56,
+  currentPrice: 702.52,
   fairPriceRange: '$725 - $925',  // stockanalysis.com, six post-Q1 analyst targets (Oct 23-27 2026)
   shares0: 22.1,
   rev25: 9570,           // FY2026A (Jun 2026) $9.57B (+10.9%) — base year; revGrowth[0] = FY27 (guide $10.7-10.9B, ~+12.9% mid; consensus $10.78B)
@@ -21,7 +21,7 @@ export const CACI = defineStock({
   modelType: 'EPS_PE',    // Converted from DCF: low beta (0.58) made the Gordon perpetuity explode (base ~$1,616 vs ~$620 prose). Defense-IT has clean, stable adjusted EPS — EPS×P/E is the right frame and lands targets on the street.
   // ratingOverride 'BUY' dropped per user 10/11/2026 — the model's HOLD (base ~6% 5yr CAGR at 16× exit) stands.
 
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-10-11)
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-28 (IBD 92 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Oct 21, 2026)

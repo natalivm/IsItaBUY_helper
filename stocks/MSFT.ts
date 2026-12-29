@@ -5,12 +5,12 @@ export const MSFT = defineStock({
   name: 'Microsoft Corporation',
   sector: 'Cloud / Enterprise Software / AI Infrastructure',
   themeColor: '#00a4ef',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-11-08',
   nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)
 
-  currentPrice: 466.63,
+  currentPrice: 463.73,
   shares0: 7426.19,      // TIKR, Nov 6 2026 ($530.61 x 7,426.19 gives the $3,940,413M cap)
 
   // FISCAL YEAR ENDS JUNE. rev25 is FY2026 ACTUAL (year ended 30 Jun 2026), the last complete
@@ -37,8 +37,8 @@ export const MSFT = defineStock({
                          // and NTM reaches a quarter further into FY28, so the two bracket this.
                          // Set at 20.40 between them. REPLACE with a published FY27 consensus.
 
-  rsRating: 83,  // estimated by rs_rating.py, 2026-12-24 (IBD 83 on 2026-11-06)
-  rsTrend: 'falling',
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-28 (IBD 83 on 2026-11-06)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 
   // Q1 FY27 (reported Oct 28 2026) — the first quarter of the new segment structure

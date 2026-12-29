@@ -5,7 +5,7 @@ export const AMZN = defineStock({
   name: 'Amazon.com',
   sector: 'E-commerce / Cloud / AI Infrastructure',
   themeColor: '#ff9900',
-  currentPrice: 274.21,
+  currentPrice: 274.04,
   fairPriceRange: '$230 - $405',  // stockanalysis.com analyst target range, Oct 7 2026
   shares0: 10813,      // TIKR, Nov 6 2026 ($259.30 x 10,813.14 gives the $2,803,847M cap)
   rev25: 827600,         // FY2026 now three actuals plus a guide: 181,519 + 200,606 + 201,944 + Q4 mid 243,500 = $827.6B.
@@ -23,10 +23,10 @@ export const AMZN = defineStock({
   baseEps: 7.83,         // FY2026E adjusted EPS, rebuilt from reported quarters — see the Q3 note for the bridge.
                          // Was $8.31, the Oct 7 consensus. Still EXCLUDES the Anthropic mark-ups (Q1 $16.8B,
                          // Q2 $53.4B pre-tax); FY27E ~$10.47 (+34% on this base).
-  rsRating: 92,  // estimated by rs_rating.py, 2026-12-24 (IBD 98 on 2026-10-10)
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-28 (IBD 98 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
 

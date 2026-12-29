@@ -5,8 +5,8 @@ export const ONDS = defineStock({
   name: 'Ondas Inc.',
   sector: 'Defense Drones / Autonomous Systems',
   themeColor: '#6366f1',
-  currentPrice: 5.17,
-  updatedOn: '12/25',
+  currentPrice: 4.94,
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
   fairPriceRange: '$13 - $25',  // stockanalysis.com analyst target range, Nov 2026
@@ -18,7 +18,7 @@ export const ONDS = defineStock({
   debt: 6,             // Sep 30 2026: notes payable $1.1M + convertible notes $5.0M (was 41)
   beta: 2.56,
   costDebt: 0.065,
-  rsRating: 41,  // estimated by rs_rating.py, 2026-12-24 (IBD 8 on 2026-10-10)
+  rsRating: 38,  // estimated by rs_rating.py, 2026-12-28 (IBD 8 on 2026-10-10)
   rsTrend: 'rising',
   ratingOverride: 'HOLD',  // Pins HOLD: speculative, pre-profit roll-up (adj. EBITDA loss still widening in Q3 2026) where the DCF is highly sensitive to margin assumptions — HOLD avoids both extremes.
   aiImpact: 'TAILWIND',

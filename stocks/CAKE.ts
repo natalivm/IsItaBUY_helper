@@ -5,10 +5,10 @@ export const CAKE = defineStock({
   name: 'The Cheesecake Factory',
   sector: 'Restaurants · Casual Dining',
   themeColor: '#8a5a2b',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 94.29,
+  currentPrice: 93.67,
   fairPriceRange: '$95.07 avg',  // 18 analysts, MarketBeat, Dec 12 2026
   analystConsensus: { rating: 'Hold', targetAvg: 95.07, numAnalysts: 18, asOf: 'Dec 12, 2026' },  // MarketBeat, 1 Strong Buy / 4 Buy / 11 Hold / 2 Sell, after the latest report. Before it: $74-128, median $110
   shares0: 49.86,  // 51.5M diluted including convertibles
@@ -21,7 +21,7 @@ export const CAKE = defineStock({
   costDebt: 0.02,
   modelType: 'EPS_PE',  // FCF margin is around 5%
   baseEps: 4.69,  // FY26E adjusted consensus ($4.05-5.12), set before the Q3 report; nine months were $3.50. FY25A $3.77. FY27E $5.20 (+11%), also from before the report
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

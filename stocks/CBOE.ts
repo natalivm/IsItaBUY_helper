@@ -5,10 +5,10 @@ export const CBOE = defineStock({
   name: 'Cboe Global Markets',
   sector: 'Financials · Exchanges & Derivatives',
   themeColor: '#10b981',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 373.37,
+  currentPrice: 375.5,
   fairPriceRange: '$375.78 avg',  // 13 analysts, MarketBeat, Dec 24 2026
   shares0: 104.7,         // Q3 2026 diluted; x price = ~$39.1B
   rev25: 2430,            // est. FY2025 NET revenue, backed out of FY26 consensus $2.87B at ~+18%; reported gross revenue was $4.71B
@@ -20,8 +20,8 @@ export const CBOE = defineStock({
   costDebt: 0.036,        // $39.6M interest over nine months on ~$1.44B
   modelType: 'EPS_PE',
   baseEps: 14.14,         // FY26E adjusted consensus (Oct 23, before Q3; range $13.84-14.36); FY25A $10.67. FY27 consensus not found
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
-  rsTrend: 'flat',
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Oct 30, 2026)

@@ -5,10 +5,10 @@ export const MGNI = defineStock({
   name: 'Magnite',
   sector: 'Advertising Technology · Sell-Side Platform',
   themeColor: '#4f46e5',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 33.27,
+  currentPrice: 33.19,
   fairPriceRange: '$31.82 avg',  // 11 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Buy', targetAvg: 31.82, numAnalysts: 11, asOf: 'Dec 24, 2026' },  // MarketBeat, 10 Buy / 1 Hold, after the latest report. Before it: $21-43, median $28
   shares0: 143.42,  // basic (stockanalysis, Oct 2026); Q3 diluted average 150.8M
@@ -21,7 +21,7 @@ export const MGNI = defineStock({
   costDebt: 0.07,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.17,  // est. FY2026 non-GAAP: $0.72 in nine months + about $0.45 implied by the Q4 guide. Published consensus $1.10 predates the raise; FY27E was $1.32
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const FRSH = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'FRSH',
   name: 'Freshworks Inc.',
   sector: 'Enterprise SaaS / ITSM & CX',
   themeColor: '#00B89C',
-  currentPrice: 10.45,
+  currentPrice: 10.75,
   fairPriceRange: '$15.86 avg',  // 14 analysts, MarketBeat, Dec 18 2026
   shares0: 262,        // ~262M basic at Sep 30 2026 (Q3 call), down >7% YTD on buybacks; ~293M fully diluted
   rev25: 838.8,        // FY2025A; revGrowth[0] = FY26 (guide $965-966M, +15%), FY27E $1.10B (+14%)
@@ -18,7 +18,7 @@ export const FRSH = defineStock({
   debt: 34.6,          // leases (Jun 2026, stockanalysis); no borrowings
   beta: 1.40,
   costDebt: 0.05,
-  rsRating: 74,  // estimated by rs_rating.py, 2026-12-24 (IBD 96 on 2026-10-11)
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-28 (IBD 96 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 3, 2026)

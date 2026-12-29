@@ -5,7 +5,7 @@ export const KLAC = defineStock({
   name: 'KLA Corporation',
   sector: 'Semiconductor Equipment · Process Control & Inspection',
   themeColor: '#00539b',
-  currentPrice: 138.6,
+  currentPrice: 141.76,
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$175 - $275',  // stockanalysis.com analyst target range (Nov 9 2026)
@@ -19,7 +19,7 @@ export const KLAC = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 5.76,             // FY27E (Jun 2027) non-GAAP EPS consensus, Nov 9 2026 (range $5.47-5.95; was $5.44). Q1 actual $1.22 + Q2 guide $1.44 = $2.66 for the first half.
-  rsRating: 51,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-11)
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-28 (IBD 88 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Oct 28, 2026) — read off the earnings call
@@ -104,7 +104,7 @@ export const KLAC = defineStock({
     },
   ],
 
-  updatedOn: '12/25',
+  updatedOn: '12/29',
 
   debtSafety: {
     netDebt: 1210,         // Sep 30 2026: ~$5.95B debt − ~$4.74B cash and securities

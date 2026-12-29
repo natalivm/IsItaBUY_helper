@@ -5,10 +5,10 @@ export const EQIX = defineStock({
   name: 'Equinix, Inc.',
   sector: 'Data Center REIT',
   themeColor: '#ef4444',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 1072.96,
+  currentPrice: 1077.65,
   fairPriceRange: '$1100 - $1380',
   shares0: 99,
   rev25: 9260,
@@ -20,7 +20,7 @@ export const EQIX = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 43.91,  // FY26 guide midpoint for AFFO PER SHARE ($43.71-44.11, raised Oct 28 2026), not EPS. REIT EPS ($18.74) is distorted by depreciation, so exitPE here is a price/AFFO multiple
-  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 1100, targetMedian: 1225, targetHigh: 1380, numAnalysts: 33, asOf: 'Dec 15, 2026' },  // S&P Global consensus via stockanalysis.com

@@ -5,10 +5,10 @@ export const UMAC = defineStock({
   name: 'Unusual Machines',
   sector: 'Drone Components',
   themeColor: '#f97316',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 12.21,
+  currentPrice: 12.32,
   fairPriceRange: '$28.17 avg',  // 9 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 28.17, numAnalysts: 9, asOf: 'Dec 23, 2026' },  // MarketBeat, 1 Strong Buy / 8 Buy, after the latest report. Before it: $30-45, median $40
   shares0: 55,  // 49.98M on Sep 30 2026 plus ~10% est. for awards and a further raise
@@ -20,7 +20,7 @@ export const UMAC = defineStock({
   beta: 2.0,  // est.; the published 14.74 reflects a short, erratic history
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // loss-making and early
-  rsRating: 39,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 41,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // drone parts
 

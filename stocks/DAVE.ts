@@ -5,10 +5,10 @@ export const DAVE = defineStock({
   name: 'Dave Inc.',
   sector: 'FinTech / Neobank & Cash Advance',
   themeColor: '#16a34a',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 237.96,
+  currentPrice: 222.27,
   fairPriceRange: '$410.93 avg',  // 20 analysts, MarketBeat, Dec 3 2026
   shares0: 12.76,         // Q3 2026 basic weighted 12.76M (diluted 13.92M); — $231.73M repurchased LTM ($195M in Q1 2026 alone); float only ~9.8M; $300M authorization ($88M left at Sep 30 2026)
   rev25: 554.18,          // FY2025 total revenue $554.18M (+60% YoY); TTM $604.62M (TIKR)
@@ -20,8 +20,8 @@ export const DAVE = defineStock({
   costDebt: 0.04,       // Blended low — the largest tranche is a 0% coupon convertible
   modelType: 'EPS_PE',
   baseEps: 17.55,       // FY2026E adjusted EPS = guide midpoint $17.45-17.65 (raised at Q3 2026 from $17.00-17.50). Prior: $17.25. FY27E was $22.26 before the print; no post-print figure found. ADJUSTED basis — GAAP EPS is distorted by non-cash warrant/earnout fair-value swings (Q2 GAAP $0.49 vs adj $4.12). DCF distorted because the facility funds member cash advances, not corporate operations — neobank/lender => EPS_PE.
-  rsRating: 59,  // estimated by rs_rating.py, 2026-12-24 (IBD 82 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 53,  // estimated by rs_rating.py, 2026-12-28 (IBD 82 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // CashAI powers underwriting, but the business is consumer cash advances, not an AI beneficiary
   ratingOverride: 'BUY',   // Held at BUY by decision, 10/23/2026. NOTE the direction flipped: this override was
                            // written in Jul 2026 to RAISE a HOLD (upside had compressed to ~6% on a +14% run,

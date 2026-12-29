@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const PAAS = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   ticker: 'PAAS',
   name: 'Pan American Silver Corp',
   sector: 'Precious Metals Mining · Silver & Gold',
   themeColor: '#94A3B8',
-  currentPrice: 33.92,
+  currentPrice: 33.61,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$67.71 avg',  // 8 analysts, MarketBeat, Dec 23 2026; the last full range was $51-80 on Oct 14, before Q3 (a different analyst set)
@@ -22,7 +22,7 @@ export const PAAS = defineStock({
   modelType: 'EPS_PE',
   baseEps: 3.13,      // FY26E EPS consensus after Q3 (MarketBeat, Dec 23 2026), the low end of the Oct range ($3.13-3.55, average $3.35); FY25A ~$2.54
 
-  rsRating: 46,  // estimated by rs_rating.py, 2026-12-24 (IBD 78 on 2026-10-11)
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-28 (IBD 78 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 4, 2026; call Nov 5)

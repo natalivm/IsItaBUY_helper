@@ -5,10 +5,10 @@ export const ATEN = defineStock({
   name: 'A10 Networks, Inc.',
   sector: 'Technology · Networking & Security',
   themeColor: '#0369a1',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 46.05,
+  currentPrice: 46.3,
   fairPriceRange: '$38.43 avg',  // 7 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 38.43, numAnalysts: 7, asOf: 'Dec 23, 2026' },  // MarketBeat, 4 Buy / 3 Hold, after the latest report.
   shares0: 72.05,  // stockanalysis.com, Nov 2026; diluted 75.7M with the convertible
@@ -21,7 +21,7 @@ export const ATEN = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.09,  // FY2026 non-GAAP EPS guide $1.08-1.10. FY27 not found; the 23.84x forward P/E on Nov 13 implies ~$1.20 for the next 12 months. Base year one $1.25
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // management cites AI deployments, but no AI revenue is broken out
 

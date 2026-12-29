@@ -5,10 +5,10 @@ export const MPC = defineStock({
   name: 'Marathon Petroleum',
   sector: 'Oil Refining & Midstream',
   themeColor: '#003da5',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 366.14,
+  currentPrice: 365.38,
   fairPriceRange: '$437.75 avg',  // 17 analysts, MarketBeat, Dec 22 2026
   shares0: 272.3,  // stockanalysis, Nov 2026
   rev25: 133170,  // FY2025; revGrowth[0] = FY26 (consensus $172.4B)
@@ -20,7 +20,7 @@ export const MPC = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 28.8,  // NORMALIZED: two-thirds FY25 actual $10.70, one-third FY26E consensus $65.07 (range $42.53-79.20). Refining booms revert fast, so FY26 gets less weight than for the oil majors. FY27 consensus not found; forward P/E of 5.7 implies ~$73 NTM
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetAvg: 437.75, numAnalysts: 17, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $236-560, median $470 (Oct 27)

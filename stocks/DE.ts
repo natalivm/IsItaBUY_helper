@@ -5,8 +5,8 @@ export const DE = defineStock({
   name: 'Deere & Company',
   sector: 'Machinery',
   themeColor: '#10b981',
-  currentPrice: 641.24,
-  updatedOn: '12/25',
+  currentPrice: 639.28,
+  updatedOn: '12/29',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$703.11 avg',  // 20 analysts, MarketBeat, Dec 24 2026; the last full range was $500-813 on Oct 22, before the Q4 print
@@ -18,8 +18,8 @@ export const DE = defineStock({
   debt: 65953,          // not refreshed at Q4 FY26; incl. ~$45B+ John Deere Financial debt funding receivables (operational) — why the model is EPS_PE, not DCF
   beta: 0.78,
   costDebt: 0.0497,
-  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24 (IBD 64 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-28 (IBD 64 on 2026-10-10)
+  rsTrend: 'falling',
   // Switched DCF → EPS_PE at the Q3 FY26 review (decision tree rule 2: debt is operational). The DCF netted
   // ~$60B of captive-finance debt against equipment-business cash flows, producing a meaningless ~$49 bear case.
   modelType: 'EPS_PE',

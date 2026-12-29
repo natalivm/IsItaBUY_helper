@@ -5,10 +5,10 @@ export const FISV = defineStock({
   name: 'Fiserv',
   sector: 'Financials · Payments & Bank Technology',
   themeColor: '#ff6600',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 50.65,
+  currentPrice: 51.03,
   fairPriceRange: '$43 - $106',  // stockanalysis.com, Nov 20 2026: median $63, avg $64.93
   shares0: 532.05,        // stockanalysis, Dec 2026; x price = ~$26.9B
   rev25: 21190,           // FY2025A GAAP $21.19B; revGrowth[0] = FY26. Consensus $19.52B looks like an adjusted basis, so its -7.9% overstates the decline (Q3 GAAP -1%)
@@ -20,7 +20,7 @@ export const FISV = defineStock({
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',    // GAAP earnings distorted by a goodwill impairment; debt is about as big as the market cap
   baseEps: 7.28,          // FY26E adjusted consensus (28 analysts, range $7.19-7.37); FY25A $8.64. FY27 consensus not found (paywalled)
-  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 83,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

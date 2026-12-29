@@ -5,10 +5,10 @@ export const INIO = defineStock({
   name: 'Innio N.V.',
   sector: 'Distributed Power · Gas Engines',
   themeColor: '#16a34a',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 15.97,
+  currentPrice: 15.78,
   fairPriceRange: '$21 - $42',
   shares0: 750,
   rev25: 2640,
@@ -20,7 +20,7 @@ export const INIO = defineStock({
   costDebt: 0.065,
   modelType: 'EPS_PE',
   baseEps: 0.85,  // FY27E consensus (Nov 13 2026). FY26E is $0.41, held down by IPO costs and early ramp. Beta is my estimate; the stock listed in June 2026
-  rsRating: 38,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 38,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 21, targetMedian: 31.5, targetHigh: 42, numAnalysts: 10, asOf: 'Nov 13, 2026' },  // S&P Global consensus via stockanalysis.com

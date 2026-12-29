@@ -444,6 +444,18 @@
     "lastPrice": 34.58
   },
   {
+    "ticker": "CELH",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 34.29,
+    "invalidation": 34.03,
+    "target": 39.74,
+    "lastPrice": 33.05
+  },
+  {
     "ticker": "CLS",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -1464,6 +1476,18 @@
     "lastPrice": 101.89
   },
   {
+    "ticker": "RDDT",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 114.02,
+    "invalidation": 112.97,
+    "target": 135.09,
+    "lastPrice": 112.08
+  },
+  {
     "ticker": "RGTI",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -1834,6 +1858,18 @@
     "invalidation": 34.69,
     "target": 39.72,
     "lastPrice": 33.54
+  },
+  {
+    "ticker": "ZETA",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 38.02,
+    "invalidation": 36.79,
+    "target": 42.54,
+    "lastPrice": 36.55
   },
   {
     "ticker": "ZS",

@@ -5,10 +5,10 @@ export const FWONK = defineStock({
   name: 'Formula One Group (Liberty Media)',
   sector: 'Sports & Media Rights',
   themeColor: '#e10600',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 112.65,
+  currentPrice: 112.54,
   fairPriceRange: '$113 - $140',
   shares0: 251,
   rev25: 4480,
@@ -19,7 +19,7 @@ export const FWONK = defineStock({
   beta: 0.85,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 94,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 113, targetMedian: 125, targetHigh: 140, numAnalysts: 17, asOf: 'Dec 11, 2026' },  // S&P Global consensus via stockanalysis.com

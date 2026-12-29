@@ -5,10 +5,10 @@ export const QLYS = defineStock({
   name: 'Qualys',
   sector: 'Software · Vulnerability & Compliance',
   themeColor: '#ed2e26',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 237.87,
+  currentPrice: 242.76,
   fairPriceRange: '$197.00 avg',  // MarketBeat, Nov 29 2026
   analystConsensus: { rating: 'Hold', targetAvg: 197, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Hold on Dec 21; targets raised since (Canaccord $265, Wedbush $245). Before it: $130-220, median $181.27
   shares0: 35.3,  // diluted, Q3 2026; basic 34.8M
@@ -21,7 +21,7 @@ export const QLYS = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.1,  // FY26 guide midpoint, non-GAAP (FY25 $7.07; October consensus was $7.81). FY27E $8.45 (+8%) dates from Oct 13, before the raise
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

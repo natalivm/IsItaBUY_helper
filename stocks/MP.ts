@@ -5,10 +5,10 @@ export const MP = defineStock({
   name: 'MP Materials',
   sector: 'Rare Earths & Magnets',
   themeColor: '#b45309',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 41.56,
+  currentPrice: 42.09,
   fairPriceRange: '$40 - $100',  // stockanalysis.com, 19 analysts (Nov 21 2026)
   analystConsensus: { rating: 'Strong Buy', targetLow: 40, targetMedian: 62.5, targetHigh: 100, numAnalysts: 19 },  // stockanalysis.com (Nov 21 2026)
   shares0: 205,           // Q3 adjusted diluted 197.8M (178.2M outstanding + preferred, warrant, awards) + ~4% allowance (est.) for notes and new stock
@@ -20,7 +20,7 @@ export const MP = defineStock({
   beta: 2.11,
   costDebt: 0.05,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 57,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

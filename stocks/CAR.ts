@@ -5,10 +5,10 @@ export const CAR = defineStock({
   name: 'Avis Budget Group',
   sector: 'Travel · Car Rental',
   themeColor: '#d4002a',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 144.66,
+  currentPrice: 145.27,
   fairPriceRange: '$119.71 avg',  // 7 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Sell', targetAvg: 119.71, numAnalysts: 7, asOf: 'Dec 21, 2026' },  // MarketBeat, "Reduce": 5 Hold / 2 Sell, after the latest report. Before it: $94-160, median $130
   shares0: 35.33,
@@ -21,7 +21,7 @@ export const CAR = defineStock({
   costDebt: 0.072,  // $108M a quarter of interest on $6.0B
   modelType: 'EPS_PE',  // heavy debt on a tiny share count and thin FCF
   baseEps: 5.33,  // FY27E adjusted consensus, used as the base because FY26E ($3.08, range $1.83-4.70) is depressed. FY25A $3.84
-  rsRating: 92,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

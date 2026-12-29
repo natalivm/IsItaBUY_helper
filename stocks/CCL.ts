@@ -5,10 +5,10 @@ export const CCL = defineStock({
   name: 'Carnival Corporation',
   sector: 'Cruises',
   themeColor: '#0b3d91',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q4 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 30.51,
+  currentPrice: 29.92,
   fairPriceRange: '$28.7 - $43',
   shares0: 1340,
   rev25: 26620,
@@ -20,7 +20,7 @@ export const CCL = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.5,  // FY27 guide (Nov 2027) given Dec 18 2026, up from $2.28 in FY26. It assumes no buybacks. Beta set below the measured 2.4
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 28.7, targetMedian: 33, targetHigh: 43, numAnalysts: 29, asOf: 'Oct 14, 2026' },  // S&P Global consensus via stockanalysis.com

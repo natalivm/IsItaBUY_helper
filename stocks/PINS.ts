@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const PINS = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   ticker: 'PINS',
   name: 'Pinterest',
   sector: 'Social Commerce',
   themeColor: '#e60023',
-  currentPrice: 20.61,
+  currentPrice: 20.51,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$25.72 avg',  // 35 analysts, MarketBeat, Dec 23 2026
@@ -17,7 +17,7 @@ export const PINS = defineStock({
   cash: 1470,          // Sep 30 2026: $654M cash + $816M marketable securities (Q3 release)
   debt: 1196,          // Sep 30 2026: $982M convertible notes (net, issued in 2026) + $214M operating leases
   beta: 1.58,
-  rsRating: 85,  // estimated by rs_rating.py, 2026-12-24 (IBD 78 on 2026-10-11)
+  rsRating: 85,  // estimated by rs_rating.py, 2026-12-28 (IBD 78 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
   // Q3 2026 UPDATE (Oct 29, 2026)

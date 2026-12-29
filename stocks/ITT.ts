@@ -5,8 +5,8 @@ export const ITT = defineStock({
   name: 'ITT Inc.',
   sector: 'Diversified Industrials',
   themeColor: '#3b82f6',
-  currentPrice: 231.73,
-  updatedOn: '12/25',
+  currentPrice: 230.13,
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$258.60 avg',  // MarketBeat, Dec 6 2026
@@ -18,8 +18,8 @@ export const ITT = defineStock({
   debt: 3513,          // Oct 3 2026 (8-K): $707M short-term + $2,806M long-term
   beta: 1.35,
   costDebt: 0.045,
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-24 (IBD 89 on 2026-10-11)
-  rsTrend: 'rising',
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-28 (IBD 89 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 4, 2026)
   // ─────────────────────────────────────────────────────────────────────────

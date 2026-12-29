@@ -5,10 +5,10 @@ export const GEV = defineStock({
   name: 'GE Vernova',
   sector: 'Power & Grid Equipment',
   themeColor: '#005e60',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 813.74,
+  currentPrice: 816.09,
   fairPriceRange: '$940 - $1,450',  // stockanalysis, Nov 1 2026 (after Q3); average $1,112 from 37 analysts by mid-December
   shares0: 268,  // Q3 2026 diluted, implied by $1,289M net income / $4.81 (263.3M outstanding)
   rev25: 38070,  // FY2025; revGrowth[0] = FY26 (guide $46.5-47.5B)
@@ -20,7 +20,7 @@ export const GEV = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 15.62,  // FY2026E adjusted EPS consensus (range $13.23-18.29; FY25 $16.67). FY27 consensus not found; forward P/E of 34.7 implies ~$23.6 NTM
-  rsRating: 65,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // the Q3 release does not break out data-center orders; TAILWIND would tip HOLD to BUY
   nextEarningsOn: '2027-01-27',  // stockanalysis

@@ -5,10 +5,10 @@ export const SEI = defineStock({
   name: 'Solaris Energy Infrastructure',
   sector: 'Distributed Power · Data Centers',
   themeColor: '#f97316',
-  updatedOn: '12/27',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 71.05,
+  currentPrice: 71.64,
   fairPriceRange: '$82 - $120',
   shares0: 96.4,
   rev25: 622.21,
@@ -20,7 +20,7 @@ export const SEI = defineStock({
   costDebt: 0.065,
   modelType: 'EPS_PE',
   baseEps: 3.52,  // FY27E consensus (Oct 21 2026), from before the Q3 guidance raise. FY26E is $1.42, a ramp year that would misstate the business
-  rsRating: 86,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 82, targetMedian: 104, targetHigh: 120, numAnalysts: 14, asOf: 'Oct 21, 2026' },  // S&P Global consensus via stockanalysis.com

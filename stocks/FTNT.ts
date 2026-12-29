@@ -5,8 +5,8 @@ export const FTNT = defineStock({
   name: 'Fortinet',
   sector: 'Cybersecurity',
   themeColor: '#06b6d4',
-  currentPrice: 202.14,
-  updatedOn: '12/25',
+  currentPrice: 202.79,
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$161.44 avg',  // 38 analysts, MarketBeat, Dec 24 2026
@@ -18,7 +18,7 @@ export const FTNT = defineStock({
   debt: 497,           // Sep 30 2026 ($500M of senior notes repaid in 2026)
   beta: 0.96,
   costDebt: 0.048,
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28 (IBD 99 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Oct 28, 2026)

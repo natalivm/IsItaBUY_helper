@@ -5,10 +5,10 @@ export const ORCL = defineStock({
   name: 'Oracle Corporation',
   sector: 'Cloud / Enterprise Software',
   themeColor: '#c74634',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 120.04,
+  currentPrice: 117.71,
   fairPriceRange: '$100 - $400',  // range of 15 bank targets listed Dec 15 2026, after the Q2 print (FourWeekMBA)
   shares0: 3150,        // Q3 FY27 diluted guide ~3.15B (Q2 was 3,092M, before all of the 86.2M shares sold at $116 were counted)
   rev25: 67000,        // FY26A (May 2026) ≈ $67B (approx.) — base year; revGrowth[0] = FY27 (guide above $90B; Oct consensus FY28E $131.7B)
@@ -20,7 +20,7 @@ export const ORCL = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 8.10,       // FY27E (May 2027) non-GAAP EPS = company guide, now "above $8.10" (Dec 2026). H1 FY27 $3.96; Q3 guide $2.03-2.11. Prior: $6.03 (FY26 basis).
-  rsRating: 58,  // estimated by rs_rating.py, 2026-12-24 (IBD 60 on 2026-10-10)
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-28 (IBD 60 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   ratingOverride: 'BUY',  // Q1 FY27: model screens STRONG BUY (~17x FY27E for 30%+ revenue growth and a $664B RPO), but earnings growth is being financed — TTM FCF ≈ -$29B, $125B gross debt, a $20B ATM equity raise, ~$70B FY27 capex and a RED debt-safety tier. Cheap on EPS, not on balance-sheet risk: BUY, not STRONG BUY.

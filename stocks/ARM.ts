@@ -5,10 +5,10 @@ export const ARM = defineStock({
   name: 'Arm Holdings',
   sector: 'Semiconductors · CPU IP & Licensing',
   themeColor: '#0091bd',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 184.79,
+  currentPrice: 187.12,
   fairPriceRange: '$125 - $500 ($268 avg)',  // stockanalysis.com, Nov 17 2026
   shares0: 1070,  // 1.07B; one ADS = one ordinary share; US dollar reporter
   rev25: 4920,  // FY26A (Mar 2026); revGrowth[0] = FY27 (consensus $6.10B, +24%)
@@ -20,8 +20,8 @@ export const ARM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.27,  // FY27E non-GAAP consensus (2.11-2.45) vs FY26A $1.77 (+28%). Next-12-month EPS implied by the 61x forward P/E ~$2.57; FY28E not found. TTM GAAP EPS only $0.88
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-24
-  rsTrend: 'falling',
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-28
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // data center royalties doubled YoY in Q2 FY27
 
   // Q2 FY27 (reported Nov 4, 2026)

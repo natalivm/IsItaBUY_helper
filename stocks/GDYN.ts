@@ -5,10 +5,10 @@ export const GDYN = defineStock({
   name: 'Grid Dynamics Holdings, Inc.',
   sector: 'IT Services · AI & Digital Engineering',
   themeColor: '#0f62ac',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 15.37,
+  currentPrice: 15.44,
   fairPriceRange: '$12.83 avg',  // 6 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 12.83, numAnalysts: 6, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy / 1 Hold, after the latest report.
   shares0: 82.5,          // Q4 2026 diluted guide 82-83M; market cap not cross-checked
@@ -21,7 +21,7 @@ export const GDYN = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 0.54,          // est. FY26 non-GAAP: 9M actual $0.37 + ~$0.17 for Q4 (EBITDA guide just below Q3). Consensus not found
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // AI is 31% of reported revenue and grew over 45% for three straight quarters
 

@@ -5,10 +5,10 @@ export const SIMO = defineStock({
   name: 'Silicon Motion Technology',
   sector: 'Semiconductors / NAND Flash Controllers',
   themeColor: '#005bac',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 154.47,   // very volatile; 52wk ~$70-$355
+  currentPrice: 156.55,   // very volatile; 52wk ~$70-$355
   fairPriceRange: '$328.75 avg',  // 9 analysts, MarketBeat, Dec 13 2026
   shares0: 34,            // ~33.7M ADS; mkt cap ~$10.4B
   rev25: 886,             // FY2025 revenue $885.6M (+10.2%); nine months of 2026 $1.353B + Q4 guide $588-616M = ~$1.96B (+121%)
@@ -20,7 +20,7 @@ export const SIMO = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 13.63,         // FY2026E non-GAAP EPS — Yahoo Finance consensus (Nov 18 2026, 10 analysts, range $13.06-14.52; FY27E $21.55). Nine months $8.36 + Q4 guide at a 20% tax rate gives ~$13.5. Prior $11.14 (Sep). Base 8% CAGR leaves FY31E at ~$20, below FY27E: a surge, then a roll-over.
-  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24 (IBD 92 on 2026-10-10)
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-28 (IBD 92 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at the Q2 2026 review; the rating is the model's own.

@@ -5,10 +5,10 @@ export const TEM = defineStock({
   name: 'Tempus AI',
   sector: 'Precision Medicine · AI Diagnostics & Data',
   themeColor: '#f97316',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 66.57,
+  currentPrice: 65.79,
   fairPriceRange: '$79.37 avg',  // MarketBeat, Nov 6 2026
   analystConsensus: { rating: 'Hold', targetAvg: 79.37, asOf: 'Nov 6, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Dec 1. Before it: Buy, $35-100, median $75 (Oct 27)
   shares0: 206,  // 182.2M + ~14.4M issued for Personalis (Dec 1) + ~5% est. for RSUs and future issuance
@@ -20,7 +20,7 @@ export const TEM = defineStock({
   beta: 1.6,  // est.: published 3.61 is inflated by a short, volatile history
   costDebt: 0.06,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // data licensing and AI applications +33%, bookings above $550M year to date
 

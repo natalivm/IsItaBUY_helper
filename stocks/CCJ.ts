@@ -5,10 +5,10 @@ export const CCJ = defineStock({
   name: 'Cameco',
   sector: 'Uranium & Nuclear Fuel',
   themeColor: '#0f766e',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.65,
+  currentPrice: 67.08,
   fairPriceRange: '$82 - $169',  // stockanalysis.com, 21 analysts, USD (Dec 5 2026)
   analystConsensus: { rating: 'Buy', targetLow: 82.11, targetMedian: 112.76, targetHigh: 168.81, numAnalysts: 21 },  // stockanalysis.com, USD (Dec 5 2026)
   // Cameco reports in CAD. Everything here is USD: balance sheet and TTM figures were
@@ -23,7 +23,7 @@ export const CCJ = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 0.76,          // FY26E adjusted EPS C$1.08 (range 0.90-1.51) x 0.704; FY25A was C$1.44, so this is a soft year
-  rsRating: 47,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

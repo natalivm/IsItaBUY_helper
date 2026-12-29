@@ -5,10 +5,10 @@ export const HOOD = defineStock({
   name: 'Robinhood Markets',
   sector: 'Retail Brokerage & Fintech',
   themeColor: '#00c805',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 76.64,
+  currentPrice: 73.83,
   fairPriceRange: '$119.79 avg',  // 32 analysts, MarketBeat, Dec 24 2026
   shares0: 911,  // Q3 2026 diluted average; 900.5M outstanding
   rev25: 4470,  // FY2025A; revGrowth[0] = FY26
@@ -20,7 +20,7 @@ export const HOOD = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.17,  // TTM GAAP: $1.98B / 911M. FY26 consensus is $2.00 (MarketBeat, Dec 24; was $2.54 before the Q3 miss); Dec forward P/E of 27.4 implies ~$2.67 next year
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Buy', targetAvg: 119.79, numAnalysts: 32, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Earlier: $57-170, median $138 (Oct)

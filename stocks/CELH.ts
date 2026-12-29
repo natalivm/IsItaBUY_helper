@@ -5,10 +5,10 @@ export const CELH = defineStock({
   name: 'Celsius Holdings',
   sector: 'Beverages · Energy Drinks',
   themeColor: '#e4002b',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 34.38,
+  currentPrice: 33.05,
   fairPriceRange: '$29 - $64',  // stockanalysis.com (Dec 16 2026): median $40.5
   analystConsensus: { rating: 'Buy', targetLow: 29, targetMedian: 40.5, targetHigh: 64, numAnalysts: 25 },  // stockanalysis.com (Dec 16 2026)
   shares0: 251.7,  // common only; two series of convertible preferred ($1.76B carrying) would add more
@@ -21,7 +21,7 @@ export const CELH = defineStock({
   costDebt: 0.07,  // est. from $34.7M of nine-month interest
   modelType: 'EPS_PE',  // P/E is how the Street frames it
   baseEps: 1.45,  // FY26E adjusted consensus ($1.37-1.56); FY27E $1.67 (+15%); FY25A $1.34
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

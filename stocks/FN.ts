@@ -5,10 +5,10 @@ export const FN = defineStock({
   name: 'Fabrinet',
   sector: 'Optical Contract Manufacturing',
   themeColor: '#16a34a',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 348.47,
+  currentPrice: 348.72,
   fairPriceRange: '$548.88 avg',  // 10 analysts, MarketBeat, Dec 4 2026
   shares0: 35.72,  // stockanalysis, Dec 24 2026
   rev25: 4640,  // FY2026 (Jun 2026); revGrowth[0] = FY2027
@@ -20,7 +20,7 @@ export const FN = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',  // contract manufacturer: thin FCF margin during expansion
   baseEps: 18.23,  // FY27E consensus from Oct 2026; Q1 ($4.34) plus the Q2 guide ($4.85) already run above it. FY28E $21.94 (+20%)
-  rsRating: 50,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // optical demand is strong, but the release does not split out AI
 

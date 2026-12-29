@@ -7,11 +7,11 @@ export const NVO = defineStock({
   name: 'Novo Nordisk A/S',
   sector: 'Pharmaceuticals / GLP-1 & Obesity',
   themeColor: '#001f5b',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-03',  // company financial calendar (FY2026 results)
-  currentPrice: 39.61,    // NVO ADR (~60% off the 2024 peak)
+  currentPrice: 40.55,    // NVO ADR (~60% off the 2024 peak)
   fairPriceRange: '$39 - $64',  // stockanalysis.com analyst target range, Nov 2026
   shares0: 4470,          // ~4.47B shares (mkt cap $214.9B / $48.07)
   rev25: 48300,           // FY2025 revenue DKK 309,064M ≈ $48.3B (+6.4% YoY — sharp decel from +25%)
@@ -23,7 +23,7 @@ export const NVO = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 3.46,        // FY2026E USD EPS per ADR — stockanalysis consensus DKK 22.83 (Nov 2026, range 18.59-26.99) @ ~6.6 DKK/USD. 9M 2026 adj. EPS DKK 18.60. 2026 adj sales/OP guided −2% to +2% CER (raised from −6% to 0% at Q3). FY27E was DKK 21.94 before the print; no newer figure found. Prior: $3.32. FY2025 was ~$3.60 (DKK 23.03).
-  rsRating: 77,  // estimated by rs_rating.py, 2026-12-24 (IBD 54 on 2026-10-10)
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-28 (IBD 54 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Model screens BUY (~11.5% CAGR) only because exit P/E 15x re-rates today's ~11.6x; narrative verdict is HOLD — EPS flat into 2027 (US Wegovy/Ozempic list price cut ~50%/~35% from Jan 2027), ziltivekimab ZEUS failed, Street consensus Hold with mean PT ~$46. Revisit when earnings growth resumes.

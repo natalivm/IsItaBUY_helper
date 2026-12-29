@@ -5,10 +5,10 @@ export const EXTR = defineStock({
   name: 'Extreme Networks',
   sector: 'Enterprise Networking',
   themeColor: '#7e22ce',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 32.99,
+  currentPrice: 33.26,
   fairPriceRange: '$32.31 avg',  // 9 analysts, MarketBeat, Dec 18 2026
   shares0: 134.7,  // Q1 FY27 diluted; 130.5M outstanding
   rev25: 1280,  // FY2026 (Jun 2026); revGrowth[0] = FY2027
@@ -20,7 +20,7 @@ export const EXTR = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',  // the Street values it on non-GAAP EPS
   baseEps: 1.37,  // FY27 guide $1.35-1.39, raised past the $1.31 consensus; FY28E $1.52 (older, +16% then)
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue is broken out
 

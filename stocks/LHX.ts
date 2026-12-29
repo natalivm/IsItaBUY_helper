@@ -5,11 +5,11 @@ export const LHX = defineStock({
   name: 'L3Harris Technologies',
   sector: 'Aerospace & Defense',
   themeColor: '#e4002b',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-28',  // stockanalysis.com
-  currentPrice: 274.75,
+  currentPrice: 273.31,
   fairPriceRange: '$252 - $393',  // S&P Global via stockanalysis.com, average $324.48, page dated Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 252, targetMedian: 325, targetHigh: 393, numAnalysts: 23 },  // same source, Dec 2026
   shares0: 186.2,  // stockanalysis.com, Dec 2026
@@ -22,7 +22,7 @@ export const LHX = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 12.33,  // FY26E consensus, inside the GAAP guide of 12.25-12.35; FY27E 13.65 (+11%)
-  rsRating: 82,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // defense electronics, no reported AI driver
 

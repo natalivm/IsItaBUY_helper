@@ -5,10 +5,10 @@ export const CRDO = defineStock({
   name: 'Credo Technology Group Holding',
   sector: 'Semiconductors · AI Interconnect',
   themeColor: '#d4af37',
-  updatedOn: '12/25',
+  updatedOn: '12/29',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 94.15,
+  currentPrice: 93.34,
   fairPriceRange: '$105 - $310',  // stockanalysis.com analyst target range, Dec 14 2026
   shares0: 199.3,      // Q2 FY27 non-GAAP diluted
   rev25: 1311,         // FY26A (Apr 2026) ≈ $1.31B (approx.) — base year; revGrowth[0] = FY27 (consensus $2.50B, FY28E $3.87B)
@@ -20,8 +20,8 @@ export const CRDO = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 6.32,       // FY27E (Apr 2027) non-GAAP EPS — stockanalysis consensus (Dec 14 2026; range $6.03-6.50). Q1 $1.20 + Q2 $1.36, so H2 must earn ~$3.76. Prior $3.12 was the FY26 basis.
-  rsRating: 31,  // estimated by rs_rating.py, 2026-12-24 (IBD 93 on 2026-10-10)
-  rsTrend: 'falling',
+  rsRating: 33,  // estimated by rs_rating.py, 2026-12-28 (IBD 93 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 FY27 UPDATE (Dec 1, 2026)
   // ─────────────────────────────────────────────────────────────────────────

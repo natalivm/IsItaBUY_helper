@@ -5,10 +5,10 @@ export const NBIS = defineStock({
   name: 'Nebius Group',
   sector: 'AI Cloud Infrastructure',
   themeColor: '#c8e63c',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 95.17,
+  currentPrice: 93.86,
   fairPriceRange: '$84 - $380, median $234',  // 22 analysts, stockanalysis.com, Nov 2026
   shares0: 340,  // 292.9M outstanding + ~16% est. for converts, RSUs and the ATM program. Nasdaq shares, 1:1, USD reporter
   rev25: 529.8,  // FY2025A; revGrowth[0] = FY26, guide low end of $3.0-3.4B
@@ -19,7 +19,7 @@ export const NBIS = defineStock({
   beta: 2.5,  // est.; measured 5Y 1.66 spans the pre-relisting business
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 30,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 30,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI cloud is ~99% of revenue
   analystConsensus: { rating: 'Buy', targetLow: 84, targetMedian: 234, targetHigh: 380, numAnalysts: 22 },  // stockanalysis.com, Nov 2026

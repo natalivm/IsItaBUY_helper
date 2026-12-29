@@ -5,10 +5,10 @@ export const DUK = defineStock({
   name: 'Duke Energy',
   sector: 'Regulated Electric & Gas Utility',
   themeColor: '#00789e',
-  updatedOn: '12/24',
+  updatedOn: '12/29',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 129.14,
+  currentPrice: 129.1,
   fairPriceRange: '$135.39 avg',  // 23 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Buy', targetAvg: 135.39, numAnalysts: 23, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 780,  // Sep 30 2026
@@ -21,7 +21,7 @@ export const DUK = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.75,  // FY2026E adjusted EPS = midpoint of the $6.70-6.80 guide (narrowed Nov 5). FY27 consensus not found; forward P/E of 18.1 implies ~$6.95 NTM
-  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
