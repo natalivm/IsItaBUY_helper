@@ -5,11 +5,11 @@ export const VZ = defineStock({
   name: 'Verizon Communications',
   sector: 'Telecom · Wireless & Broadband',
   themeColor: '#cd040b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-28',  // Yahoo, Dec 27 2026 (estimated)
-  currentPrice: 51.33,
+  currentPrice: 51.45,
   fairPriceRange: '$40 - $56',  // 24 analysts, stockanalysis.com, Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 40, targetMedian: 50, targetHigh: 56, numAnalysts: 24 },  // stockanalysis.com, Dec 2026
   shares0: 4140,  // stockanalysis.com, Dec 2026

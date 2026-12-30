@@ -5,10 +5,10 @@ export const ALRM = defineStock({
   name: 'Alarm.com Holdings, Inc.',
   sector: 'Software · Smart Home & Security',
   themeColor: '#ef7622',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 64.68,
+  currentPrice: 64.54,
   fairPriceRange: '$61.67 avg',  // 4 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Hold', targetAvg: 61.67, numAnalysts: 4, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 2 Hold / 1 Sell, after the latest report.
   shares0: 48.98,         // Sep 30 2026; guided diluted count is ~56.3M because it includes the 2029 convertible

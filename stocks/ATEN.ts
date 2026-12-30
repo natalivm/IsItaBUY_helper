@@ -5,10 +5,10 @@ export const ATEN = defineStock({
   name: 'A10 Networks, Inc.',
   sector: 'Technology · Networking & Security',
   themeColor: '#0369a1',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 46.3,
+  currentPrice: 47.29,
   fairPriceRange: '$38.43 avg',  // 7 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 38.43, numAnalysts: 7, asOf: 'Dec 23, 2026' },  // MarketBeat, 4 Buy / 3 Hold, after the latest report.
   shares0: 72.05,  // stockanalysis.com, Nov 2026; diluted 75.7M with the convertible

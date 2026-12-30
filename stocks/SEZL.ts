@@ -5,10 +5,10 @@ export const SEZL = defineStock({
   name: 'Sezzle Inc.',
   sector: 'FinTech / Buy Now, Pay Later',
   themeColor: '#6d28d9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 140.77,
+  currentPrice: 140.27,
   fairPriceRange: '$170 - $220',  // stockanalysis.com analyst target range (Dec 4 2026)
   shares0: 33.78,         // 33.783M outstanding at Sep 30 2026 (Q3 diluted weighted 34.75M) (float only 16.74M; insiders own ~51%)
   rev25: 450.28,          // FY2025 total revenue $450.28M (+66% YoY); 9M 2026 $451.7M

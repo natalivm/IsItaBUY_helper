@@ -5,10 +5,10 @@ export const AAPL = defineStock({
   name: 'Apple',
   sector: 'Consumer Electronics · Devices & Services',
   themeColor: '#a3aaae',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 343.76,
+  currentPrice: 343.4,
   fairPriceRange: '$250 - $425 ($350 avg)',  // stockanalysis.com, Dec 21 2026
   shares0: 14530,         // 14.53B (stockanalysis, Dec 24 2026)
   rev25: 478830,          // FY26A (Sep 26 2026) $478.83B; revGrowth[0] = FY27 (consensus $528.7B, +10%)

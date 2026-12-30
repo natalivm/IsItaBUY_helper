@@ -5,8 +5,8 @@ export const DUOL = defineStock({
   name: 'Duolingo',
   sector: 'EdTech · Language Learning · AI Platform',
   themeColor: '#58cc02',
-  currentPrice: 172.68,
-  updatedOn: '12/29',
+  currentPrice: 170.09,
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$108 - $210',  // stockanalysis.com analyst target range (Nov 9 2026)

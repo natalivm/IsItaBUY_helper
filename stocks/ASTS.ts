@@ -5,8 +5,8 @@ export const ASTS = defineStock({
   name: 'AST SpaceMobile',
   sector: 'Space Technology',
   themeColor: '#38bdf8',
-  currentPrice: 26.5,
-  updatedOn: '12/29',
+  currentPrice: 26.47,
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
   fairPriceRange: '$39 - $108',  // stockanalysis.com analyst target range (Nov 10 2026)
@@ -18,7 +18,7 @@ export const ASTS = defineStock({
   debt: 4092,           // Sep 30 2026: long-term debt, net $4,084M + current portion $9M (was 2990; $2.2B of debt raised in 9M 2026)
   beta: 1.46,
   costDebt: 0.03,
-  rsRating: 21,  // estimated by rs_rating.py, 2026-12-28 (IBD 3 on 2026-10-11)
+  rsRating: 22,  // estimated by rs_rating.py, 2026-12-28 (IBD 3 on 2026-10-11)
   rsTrend: 'flat',
   ratingOverride: 'HOLD',  // Pins HOLD: speculative pre-revenue satellite name with falling RS — keep at HOLD regardless of model drift (model reads STRONG BUY on a 2029-30 ramp it cannot yet underwrite).
   aiImpact: 'TAILWIND',

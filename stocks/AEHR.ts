@@ -5,10 +5,10 @@ export const AEHR = defineStock({
   name: 'Aehr Test Systems',
   sector: 'Semiconductor Equipment · Burn-in Test',
   themeColor: '#dc2626',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 50.23,
+  currentPrice: 46.98,
   fairPriceRange: '$118.75 avg',  // 6 analysts, MarketBeat, Dec 24 2026
   shares0: 33.5,  // Q1 FY27 diluted; 32.8M outstanding
   rev25: 50,  // FY2026 (May 2026); revGrowth[0] = FY2027 (now ends Jun 25 2027)

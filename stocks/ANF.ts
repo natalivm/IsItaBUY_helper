@@ -5,10 +5,10 @@ export const ANF = defineStock({
   name: 'Abercrombie & Fitch Co.',
   sector: 'Consumer · Apparel Retail',
   themeColor: '#1f2a44',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 193.04,
+  currentPrice: 189.46,
   fairPriceRange: '$172.77 avg',  // 13 analysts, MarketBeat, Dec 24 2026; UBS is at $220. The last full range was $134-185 in Oct, before Q3
   analystConsensus: { rating: 'Hold', targetAvg: 172.77, numAnalysts: 13, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Before it: $134-185, median $165
   shares0: 42.3,  // Q3 weighted basic 42.27M

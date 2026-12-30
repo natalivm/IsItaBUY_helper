@@ -5,8 +5,8 @@ export const ETN = defineStock({
   name: 'Eaton Corporation plc',
   sector: 'Electrical Equipment / Electrification & Data Center Power',
   themeColor: '#0072ce',
-  currentPrice: 336.07,
-  updatedOn: '12/29',
+  currentPrice: 333.16,
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$463.91 avg',  // 22 analysts, MarketBeat, Dec 23 2026; the last full range was $333-534 in Oct, before Q3

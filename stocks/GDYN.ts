@@ -5,10 +5,10 @@ export const GDYN = defineStock({
   name: 'Grid Dynamics Holdings, Inc.',
   sector: 'IT Services · AI & Digital Engineering',
   themeColor: '#0f62ac',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 15.44,
+  currentPrice: 15.6,
   fairPriceRange: '$12.83 avg',  // 6 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 12.83, numAnalysts: 6, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy / 1 Hold, after the latest report.
   shares0: 82.5,          // Q4 2026 diluted guide 82-83M; market cap not cross-checked

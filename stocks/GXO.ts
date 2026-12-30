@@ -5,8 +5,8 @@ export const GXO = defineStock({
   name: 'GXO Logistics',
   sector: 'Contract Logistics · Supply Chain',
   themeColor: '#10b981',
-  currentPrice: 58.88,
-  updatedOn: '12/29',
+  currentPrice: 58.59,
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$72.57 avg',  // MarketBeat, Dec 19 2026

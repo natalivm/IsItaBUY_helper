@@ -5,7 +5,7 @@ export const RTX = defineStock({
   name: 'RTX Corporation',
   sector: 'Aerospace & Defense',
   themeColor: '#003087',
-  currentPrice: 210.25,
+  currentPrice: 208.96,
   fairPriceRange: '$230.82 avg',  // 26 analysts, MarketBeat, Dec 18 2026
   shares0: 1350,
   rev25: 88600,        // FY2025A (was 90,400); revGrowth[0] = FY26 (guide $97.0-97.5B, raised again at Q3, ~+10%), FY27E $103.4B (pre-Q3 consensus)
@@ -21,7 +21,7 @@ export const RTX = defineStock({
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // ratingOverride 'BUY' removed Oct 2026: it was a cap that "matched the model"; re-based to FY26E EPS (~26× today) the model reads HOLD, consistent with the "capital-preservation compounder" narrative.
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Oct 20, 2026)

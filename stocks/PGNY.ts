@@ -5,10 +5,10 @@ export const PGNY = defineStock({
   name: 'Progyny',
   sector: 'Healthcare Services · Fertility & Women\'s Health',
   themeColor: '#9333ea',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 38.32,
+  currentPrice: 38.57,
   fairPriceRange: '$30 - $40',  // 12 analysts, stockanalysis, Nov 7 2026 (after Q3)
   analystConsensus: { rating: 'Strong Buy', targetLow: 30, targetMedian: 35.5, targetHigh: 40, numAnalysts: 12 },  // stockanalysis.com, same date
   shares0: 74.7,  // outstanding, Q3 release; diluted ~81M

@@ -5,10 +5,10 @@ export const PLMR = defineStock({
   name: 'Palomar',
   sector: 'Financials · Specialty Insurance',
   themeColor: '#14b8a6',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 177.35,
+  currentPrice: 177.96,
   fairPriceRange: '$155 - $194',  // stockanalysis.com, Dec 7 2026: avg $174.17
   shares0: 26.29,         // outstanding, Q3 2026 release; x price = ~$4.6B. Diluted average 27.0M
   rev25: 876,             // FY2025A; revGrowth[0] = FY26 (consensus $1.24B, +42%, helped by the Gray surety acquisition)

@@ -5,11 +5,11 @@ export const FCX = defineStock({
   name: 'Freeport-McMoRan',
   sector: 'Copper Mining',
   themeColor: '#b87333',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // stockanalysis.com
-  currentPrice: 51.47,
+  currentPrice: 50.77,
   fairPriceRange: '$33 - $90',  // S&P Global via stockanalysis.com, average $78.22, page dated Nov 2026
   analystConsensus: { rating: 'Buy', targetLow: 33, targetMedian: 83, targetHigh: 90, numAnalysts: 23 },  // same source, Nov 2026
   shares0: 1434,  // $73.02B market cap, stockanalysis.com, Dec 2026 (rounded there to 1.43B)

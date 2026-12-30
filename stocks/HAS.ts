@@ -5,10 +5,10 @@ export const HAS = defineStock({
   name: 'Hasbro, Inc.',
   sector: 'Consumer · Toys & Games',
   themeColor: '#0065a4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 108.33,
+  currentPrice: 106.37,
   fairPriceRange: '$123.14 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Buy', targetAvg: 123.14, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, 12 Buy / 2 Hold, after the latest report. Before it: $100-137, median $120
   shares0: 139.86,  // stockanalysis.com, Dec 12 2026

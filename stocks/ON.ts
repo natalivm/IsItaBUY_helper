@@ -5,10 +5,10 @@ export const ON = defineStock({
   name: 'onsemi',
   sector: 'Semiconductors · Power & Sensing',
   themeColor: '#ea580c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 69.19,
+  currentPrice: 67.55,
   fairPriceRange: '$94.34 avg',  // 32 analysts, MarketBeat, Dec 3 2026
   shares0: 389.3,  // stockanalysis, Oct 27 2026; non-GAAP diluted ~392M
   rev25: 6000,  // FY2025; revGrowth[0] = FY2026

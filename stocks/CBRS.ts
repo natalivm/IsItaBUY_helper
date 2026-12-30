@@ -5,10 +5,10 @@ export const CBRS = defineStock({
   name: 'Cerebras Systems',
   sector: 'AI Chips & Cloud Inference',
   themeColor: '#f97316',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 124.55,
+  currentPrice: 118.96,
   fairPriceRange: '$105 - $280',  // stockanalysis.com, Dec 10 2026: median $200, average $200.92
   shares0: 270,  // 243.0M outstanding (stockanalysis, Dec 24 2026) plus ~11% for awards, warrants and funding (est.; diluted count not found)
   rev25: 510,  // FY2025; revGrowth[0] = FY2026

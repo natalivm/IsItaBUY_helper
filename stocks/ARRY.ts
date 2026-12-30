@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ARRY = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'ARRY',
   name: 'Array Technologies',
   sector: 'Solar / Industrial Equipment',
   themeColor: '#f59e0b',
-  currentPrice: 3.96,
+  currentPrice: 4.11,
   fairPriceRange: '$7.95 avg',  // 20 analysts, MarketBeat, Nov 30 2026
   shares0: 155,        // Q3 2026 diluted 155.1M (adjusted EPS basis)
   rev25: 1280,         // FY2025; FY26 guide $1.34-1.40B (cut at Q3 from $1.4-1.5B); pre-Q3 FY27E consensus $1.62B

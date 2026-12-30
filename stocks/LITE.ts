@@ -5,10 +5,10 @@ export const LITE = defineStock({
   name: 'Lumentum',
   sector: 'Optical Components · AI Data Center',
   themeColor: '#7c3aed',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 633.54,
+  currentPrice: 626.93,
   fairPriceRange: '$638 - $1,400',  // stockanalysis.com, Dec 2026: median $1,066, 26 analysts
   shares0: 90.68,         // stockanalysis, Dec 2026 (+11% YoY); non-GAAP diluted count is 101.0M (Q1 FY27)
   rev25: 3010,            // FY2026 (ended Jun 27 2026); revGrowth[0] = FY2027

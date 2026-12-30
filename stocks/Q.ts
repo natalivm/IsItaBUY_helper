@@ -5,10 +5,10 @@ export const Q = defineStock({
   name: 'Qnity Electronics, Inc.',
   sector: 'Specialty Materials / Semiconductor & Electronics',
   themeColor: '#00857c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 109.7,   // 52wk range ~$70-$177; DuPont electronics spin-off, listed Nov 2025
+  currentPrice: 108.53,   // 52wk range ~$70-$177; DuPont electronics spin-off, listed Nov 2025
   fairPriceRange: '$164.78 avg',  // MarketBeat, Dec 9 2026
   shares0: 209,           // ~209.6M shares (1 Qnity per 2 DuPont); mkt cap ~$33B
   rev25: 4754,            // FY2025 revenue $4,754M (+9.7% YoY); FY26 guide $5.77-5.83B (+22% at midpoint)

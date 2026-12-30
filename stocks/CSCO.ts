@@ -5,10 +5,10 @@ export const CSCO = defineStock({
   name: 'Cisco Systems',
   sector: 'Networking · Security & Infrastructure',
   themeColor: '#049fd9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 132.2,
+  currentPrice: 134.95,
   fairPriceRange: '$109 - $160 ($129 avg)',  // stockanalysis.com, Nov 24 2026
   shares0: 3940,          // 3.94B (stockanalysis, Dec 20 2026)
   rev25: 63330,           // FY26A (Jul 25 2026) $63.33B; revGrowth[0] = FY27 (consensus $75.2B, +19%)

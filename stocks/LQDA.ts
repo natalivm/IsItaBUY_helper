@@ -5,10 +5,10 @@ export const LQDA = defineStock({
   name: 'Liquidia',
   sector: 'Biopharma · Pulmonary Hypertension',
   themeColor: '#0ea5e9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 63.06,
+  currentPrice: 62.29,
   fairPriceRange: '$40 - $87',  // 8 analysts, stockanalysis, Dec 5 2026 (after the settlement)
   analystConsensus: { rating: 'Buy', targetLow: 40, targetMedian: 66.5, targetHigh: 87, numAnalysts: 8 },  // stockanalysis.com, same date
   shares0: 98,  // 89.5M basic (Q3) + ~9% est. for options and RSUs (diluted count not found)

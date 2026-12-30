@@ -5,10 +5,10 @@ export const TTD = defineStock({
   name: 'The Trade Desk',
   sector: 'Advertising Technology',
   themeColor: '#0099fa',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 15.24,
+  currentPrice: 14.79,
   fairPriceRange: '$17.69 avg',  // 38 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Sell', targetAvg: 17.69, numAnalysts: 38, asOf: 'Dec 23, 2026' },  // MarketBeat, "Reduce": 4 Buy / 25 Hold / 9 Sell, after the latest report.
   shares0: 472.89,  // Dec 2026

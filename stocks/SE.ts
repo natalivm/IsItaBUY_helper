@@ -5,10 +5,10 @@ export const SE = defineStock({
   name: 'Sea Limited',
   sector: 'Internet · E-commerce, Fintech & Games',
   themeColor: '#ee4d2d',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 76.22,
+  currentPrice: 74.02,
   fairPriceRange: '$70 - $170',  // 29 analysts, stockanalysis.com, Dec 2026
   analystConsensus: { rating: 'Strong Buy', targetLow: 70, targetMedian: 130, targetHigh: 170, numAnalysts: 29 },  // stockanalysis.com, Dec 2026
   shares0: 612.48,  // stockanalysis.com, Dec 2026; 1 ADS = 1 Class A share, reports in USD

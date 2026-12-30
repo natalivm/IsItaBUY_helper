@@ -20,7 +20,7 @@ export const LDNXF = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 6.25,  // FY26E £4.81 (Oct 23 2026) at ~1.30 USD/GBP; the US line is the ordinary share; FY27E is £5.37
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Buy', targetLow: 135, targetMedian: 154, targetHigh: 179, numAnalysts: 16, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com

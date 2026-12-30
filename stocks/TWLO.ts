@@ -5,10 +5,10 @@ export const TWLO = defineStock({
   name: 'Twilio',
   sector: 'Software · Communications Platform',
   themeColor: '#f22f46',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 174.23,
+  currentPrice: 175.47,
   fairPriceRange: '$165 - $325',
   analystConsensus: { rating: 'Buy', targetLow: 165, targetMedian: 270, targetHigh: 325, numAnalysts: 31 },  // stockanalysis.com / S&P Global, Nov 6 2026
   shares0: 161.7,  // diluted, Q3 2026; basic 154.4M

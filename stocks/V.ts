@@ -5,10 +5,10 @@ export const V = defineStock({
   name: 'Visa',
   sector: 'Financials · Payment Networks',
   themeColor: '#2b5cff',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 447.08,
+  currentPrice: 446.89,
   fairPriceRange: '$330 - $500',  // stockanalysis.com, read Dec 5 2026: avg $456.24
   nextEarningsOn: '2027-01-26',  // Yahoo, Dec 27 2026 (estimated)
   shares0: 1880,          // 1.88B shares on stockanalysis (Dec 2026); x price = ~$841B

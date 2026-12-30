@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const RBRK = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   ticker: 'RBRK',
   name: 'Rubrik',
   sector: 'Data Security',
   themeColor: '#22d3ee',
-  currentPrice: 143.73,
+  currentPrice: 149.42,
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$110 - $150',  // stockanalysis.com analyst target range (Dec 17 2026)

@@ -5,10 +5,10 @@ export const ACHR = defineStock({
   name: 'Archer Aviation',
   sector: 'eVTOL Aircraft / Defense Aviation',
   themeColor: '#2dd4bf',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 2.84,
+  currentPrice: 2.86,
   fairPriceRange: '$8.62 avg',  // 5 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 8.62, numAnalysts: 5, asOf: 'Dec 18, 2026' },  // MarketBeat, 5 Buy, after the latest report. Before it: $7-18, median $11
   shares0: 1190,  // ~949M after the Dec 2 Boeing close (793.4M Q3 average + 155.3M issued) plus 25% est. dilution allowance

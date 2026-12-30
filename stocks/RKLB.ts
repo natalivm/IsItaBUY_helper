@@ -5,10 +5,10 @@ export const RKLB = defineStock({
   name: 'Rocket Lab USA, Inc.',
   sector: 'Space Launch / Defense Space Infrastructure',
   themeColor: '#a855f7',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 54.2,
+  currentPrice: 53.67,
   fairPriceRange: '$40 - $127',  // stockanalysis.com analyst target range (Dec 18 2026)
   shares0: 680.2,         // Sep 30 2026 (8-K): 639.2M common + 41.0M preferred — up from 534M via ATM equity sales
   rev25: 602,             // FY2025 actual revenue; revGrowth[0] = FY26 (consensus $984M, +63.5%; 9M actual $702M + Q4 guide $270-290M). Pre-Q3 FY27E was $1.36B

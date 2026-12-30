@@ -5,10 +5,10 @@ export const CAKE = defineStock({
   name: 'The Cheesecake Factory',
   sector: 'Restaurants · Casual Dining',
   themeColor: '#8a5a2b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 93.67,
+  currentPrice: 95.02,
   fairPriceRange: '$95.07 avg',  // 18 analysts, MarketBeat, Dec 12 2026
   analystConsensus: { rating: 'Hold', targetAvg: 95.07, numAnalysts: 18, asOf: 'Dec 12, 2026' },  // MarketBeat, 1 Strong Buy / 4 Buy / 11 Hold / 2 Sell, after the latest report. Before it: $74-128, median $110
   shares0: 49.86,  // 51.5M diluted including convertibles

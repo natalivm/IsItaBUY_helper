@@ -5,10 +5,10 @@ export const CRCL = defineStock({
   name: 'Circle Internet Group',
   sector: 'Stablecoins & Payments Infrastructure',
   themeColor: '#3e73c4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 46.28,
+  currentPrice: 45.03,
   fairPriceRange: '$81.05 avg',  // 25 analysts, MarketBeat, Dec 21 2026
   shares0: 256.6,  // 237.1M Class A + 19.1M Class B; options and RSUs would add more
   rev25: 2750,  // FY2025A total revenue and reserve income; revGrowth[0] = FY26

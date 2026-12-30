@@ -3,12 +3,12 @@ import { defineStock } from './defineStock';
 export const EME = defineStock({
   ticker: 'EME',
   name: 'EMCOR Group, Inc.',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   sector: 'Facilities Services · Data Center Infrastructure',
   themeColor: '#22d3ee',
-  currentPrice: 692.28,
+  currentPrice: 688.13,
   fairPriceRange: '$690 - $1,200',  // stockanalysis.com analyst target range (Nov 17 2026)
   shares0: 44.11,
   rev25: 16990,             // FY2025A; revGrowth[0] = FY26 (guide $20.6-21.0B raised at Q3, +22%); pre-Q3 FY27E consensus $22.3B

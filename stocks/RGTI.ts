@@ -5,10 +5,10 @@ export const RGTI = defineStock({
   name: 'Rigetti Computing, Inc.',
   sector: 'Technology · Quantum Computing',
   themeColor: '#0ea5a4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 10.23,
+  currentPrice: 10.56,
   fairPriceRange: '$18.99 avg',  // 14 analysts, stockanalysis.com, Dec 14 2026; low and high not found
   shares0: 385,  // 342.7M outstanding (Sep 30 2026) + ~12% est. allowance for warrants, awards, the US government stake and future raises
   rev25: 7.1,  // FY2025, derived from TTM and nine-month figures; revGrowth[0] = FY26 (guide ~$20M)

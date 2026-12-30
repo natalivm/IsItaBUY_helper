@@ -1,7 +1,7 @@
 import { defineStock } from './defineStock';
 
 export const MELI = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 4, 2026)
@@ -50,7 +50,7 @@ export const MELI = defineStock({
   name: 'MercadoLibre',
   sector: 'E-Commerce / Fintech',
   themeColor: '#f59e0b',
-  currentPrice: 1515.59,
+  currentPrice: 1493.68,
   fairPriceRange: '$1,600 - $2,700',  // stockanalysis.com analyst target range, Dec 16 2026
   shares0: 50.7,       // 50.70M shares outstanding at Nov 4, 2026
   rev25: 28900,

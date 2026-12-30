@@ -5,10 +5,10 @@ export const ORCL = defineStock({
   name: 'Oracle Corporation',
   sector: 'Cloud / Enterprise Software',
   themeColor: '#c74634',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 117.71,
+  currentPrice: 115.26,
   fairPriceRange: '$100 - $400',  // range of 15 bank targets listed Dec 15 2026, after the Q2 print (FourWeekMBA)
   shares0: 3150,        // Q3 FY27 diluted guide ~3.15B (Q2 was 3,092M, before all of the 86.2M shares sold at $116 were counted)
   rev25: 67000,        // FY26A (May 2026) ≈ $67B (approx.) — base year; revGrowth[0] = FY27 (guide above $90B; Oct consensus FY28E $131.7B)

@@ -5,10 +5,10 @@ export const VRT = defineStock({
   name: 'Vertiv Holdings Co',
   sector: 'Electrical Equipment / Data Center Power & Cooling',
   themeColor: '#0a9396',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 187.58,
+  currentPrice: 183.45,
   fairPriceRange: '$200 - $416',  // stockanalysis.com analyst target range, Dec 4 2026
   shares0: 393,           // Q2 2026 diluted shares 392.7M; mkt cap ~$95B
   rev25: 10230,           // FY2025 revenue $10,229.9M (+27.7% YoY); FY26 guide $14.45-14.85B (+43% incl. M&A, raised at Q3), FY26E consensus $14.72B; FY27E $18.27B is pre-Q3

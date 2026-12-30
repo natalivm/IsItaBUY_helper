@@ -5,10 +5,10 @@ export const ENVA = defineStock({
   name: 'Enova International',
   sector: 'FinTech / Lending',
   themeColor: '#3b82f6',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-25',
-  currentPrice: 174.34,
+  currentPrice: 169.88,
   fairPriceRange: '$239 avg',  // 6 analysts, MarketBeat, Dec 25 2026; the last full range was $215-285 on Oct 7, before Q3
   // Q3 2026 (reported Oct 22 2026, the session before a -6.6% day)
   // ─────────────────────────────────────────────────────────────────────────

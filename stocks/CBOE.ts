@@ -5,10 +5,10 @@ export const CBOE = defineStock({
   name: 'Cboe Global Markets',
   sector: 'Financials · Exchanges & Derivatives',
   themeColor: '#10b981',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 375.5,
+  currentPrice: 379.87,
   fairPriceRange: '$375.78 avg',  // 13 analysts, MarketBeat, Dec 24 2026
   shares0: 104.7,         // Q3 2026 diluted; x price = ~$39.1B
   rev25: 2430,            // est. FY2025 NET revenue, backed out of FY26 consensus $2.87B at ~+18%; reported gross revenue was $4.71B

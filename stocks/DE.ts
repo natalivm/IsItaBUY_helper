@@ -5,8 +5,8 @@ export const DE = defineStock({
   name: 'Deere & Company',
   sector: 'Machinery',
   themeColor: '#10b981',
-  currentPrice: 639.28,
-  updatedOn: '12/29',
+  currentPrice: 636.11,
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$703.11 avg',  // 20 analysts, MarketBeat, Dec 24 2026; the last full range was $500-813 on Oct 22, before the Q4 print

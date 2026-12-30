@@ -5,10 +5,10 @@ export const AAOI = defineStock({
   name: 'Applied Optoelectronics',
   sector: 'Optical Networking · Data Center & CATV',
   themeColor: '#0ea5e9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 31.85,
+  currentPrice: 30.82,
   fairPriceRange: '$37 - $165',  // stockanalysis.com, Dec 15 2026: median $107.50, average $97, 7 analysts
   shares0: 100,           // 90.77M outstanding (10-Q cover, Nov 2 2026; +45% YoY) plus ~10% dilution allowance (est.) for funding the build
   rev25: 455.7,           // FY2025 revenue; revGrowth[0] = FY2026

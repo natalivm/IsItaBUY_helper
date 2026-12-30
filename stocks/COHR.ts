@@ -5,10 +5,10 @@ export const COHR = defineStock({
   name: 'Coherent',
   sector: 'Optical Components · AI Data Center',
   themeColor: '#0891b2',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 252,
+  currentPrice: 248.2,
   fairPriceRange: '$228 - $525',  // stockanalysis.com, Nov 17 2026: median $380, average $372
   shares0: 196.96,  // stockanalysis, Dec 6 2026 (+21% YoY); diluted 202M
   rev25: 7120,  // FY2026 (Jun 2026); revGrowth[0] = FY2027

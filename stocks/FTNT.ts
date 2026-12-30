@@ -5,8 +5,8 @@ export const FTNT = defineStock({
   name: 'Fortinet',
   sector: 'Cybersecurity',
   themeColor: '#06b6d4',
-  currentPrice: 202.79,
-  updatedOn: '12/29',
+  currentPrice: 208.01,
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$161.44 avg',  // 38 analysts, MarketBeat, Dec 24 2026

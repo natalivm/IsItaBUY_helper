@@ -5,10 +5,10 @@ export const ADBE = defineStock({
   name: 'Adobe',
   sector: 'Software · Creative & Digital Experience',
   themeColor: '#fa0f00',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 207.25,
+  currentPrice: 205.01,
   fairPriceRange: '$237.96 avg',  // 34 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Hold', targetAvg: 237.96, numAnalysts: 34, asOf: 'Dec 16, 2026' },  // MarketBeat, 6 Buy / 22 Hold / 6 Sell, after the latest report.
   shares0: 380,  // Q1 FY27 guided diluted count; period-end count and market cap not verified

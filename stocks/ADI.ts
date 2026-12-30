@@ -5,10 +5,10 @@ export const ADI = defineStock({
   name: 'Analog Devices',
   sector: 'Semiconductors · Analog & Mixed-Signal',
   themeColor: '#0067b9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 362.43,
+  currentPrice: 358.64,
   fairPriceRange: '$457.38 avg',  // 30 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Buy', targetAvg: 457.38, numAnalysts: 30, asOf: 'Dec 16, 2026' },  // MarketBeat, 27 Buy / 3 Hold, after the latest report.
   shares0: 490,           // ~492M diluted in Q1 FY26, ~486M basic in Q3, net of buybacks

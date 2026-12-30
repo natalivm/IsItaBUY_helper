@@ -5,7 +5,7 @@ export const DDOG = defineStock({
   name: 'Datadog',
   sector: 'Observability / Cloud Monitoring',
   themeColor: '#632CA6',
-  currentPrice: 194.53,
+  currentPrice: 195.04,
   fairPriceRange: '$277.58 avg',  // 41 analysts, MarketBeat, Dec 16 2026
   shares0: 375,        // FY26 guide (Q3 2026 update): ~375M weighted-avg diluted shares
   rev25: 3427,
@@ -20,7 +20,7 @@ export const DDOG = defineStock({
   rsRating: 70,  // estimated by rs_rating.py, 2026-12-28 (IBD 99 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 

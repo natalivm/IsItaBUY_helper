@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const PAAS = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   ticker: 'PAAS',
   name: 'Pan American Silver Corp',
   sector: 'Precious Metals Mining · Silver & Gold',
   themeColor: '#94A3B8',
-  currentPrice: 33.61,
+  currentPrice: 32.69,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$67.71 avg',  // 8 analysts, MarketBeat, Dec 23 2026; the last full range was $51-80 on Oct 14, before Q3 (a different analyst set)

@@ -1,7 +1,7 @@
 import { defineStock } from './defineStock';
 
 export const NFLX = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // Q4 2026
@@ -9,7 +9,7 @@ export const NFLX = defineStock({
   name: 'Netflix',
   sector: 'Entertainment',
   themeColor: '#ff007f',
-  currentPrice: 64.6,
+  currentPrice: 63.03,
   fairPriceRange: '$57 - $126',  // stockanalysis.com analyst target range, Dec 11 2026
   shares0: 4195,       // Q3 2026 diluted average (-3% YoY)
   rev25: 45180,

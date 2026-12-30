@@ -5,10 +5,10 @@ export const CRM = defineStock({
   name: 'Salesforce',
   sector: 'Enterprise Software · CRM',
   themeColor: '#00a1e0',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 156.03,
+  currentPrice: 156.29,
   fairPriceRange: '$250.43 avg',  // 46 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 250.43, numAnalysts: 46, asOf: 'Dec 21, 2026' },  // MarketBeat, 2 Strong Buy / 31 Buy / 11 Hold / 2 Sell, after the latest report.
   shares0: 796,  // Dec 2026, after the $25B accelerated buyback

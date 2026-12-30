@@ -5,7 +5,7 @@ export const VST = defineStock({
   name: 'Vistra Corp',
   sector: 'Utilities / Power',
   themeColor: '#facc15',
-  currentPrice: 147.99,
+  currentPrice: 146.81,
   fairPriceRange: '$106 - $270',  // stockanalysis.com analyst target range (Dec 7 2026)
   shares0: 339,        // Nov 2 2026 (Q3 release)
   rev25: 17740,        // FY2025A (was 19,600); revGrowth[0] = FY26 (consensus $22.5B, +27% incl. Lotus plants), FY27E $24.1B (+7%)
@@ -20,7 +20,7 @@ export const VST = defineStock({
   rsRating: 80,  // estimated by rs_rating.py, 2026-12-28 (IBD 77 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 6, 2026)

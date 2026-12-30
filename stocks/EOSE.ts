@@ -5,10 +5,10 @@ export const EOSE = defineStock({
   name: 'Eos Energy',
   sector: 'Energy Storage · Zinc Batteries',
   themeColor: '#84cc16',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1.81,
+  currentPrice: 1.78,
   fairPriceRange: '$2 - $10',  // stockanalysis.com, 11 analysts (Nov 17 2026)
   analystConsensus: { rating: 'Buy', targetLow: 2, targetMedian: 4, targetHigh: 10, numAnalysts: 11 },  // stockanalysis.com (Nov 17 2026)
   shares0: 620,  // Q3 diluted average 553.3M (361.8M basic; includes preferred and other claims) + ~12% allowance (est.)

@@ -5,10 +5,10 @@ export const NET = defineStock({
   name: 'Cloudflare',
   sector: 'Software · Edge Network & Security',
   themeColor: '#f6821f',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 393.82,
+  currentPrice: 397.54,
   fairPriceRange: '$382.50 avg',  // 27 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Buy', targetAvg: 382.5, numAnalysts: 27, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report. Earlier: $160-430, median $370 (Oct 22)
   nextEarningsOn: '2027-02-09',  // stockanalysis.com, Dec 20 2026

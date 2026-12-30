@@ -5,7 +5,7 @@ export const MU = defineStock({
   name: 'Micron Technology',
   sector: 'DRAM / NAND Flash Memory',
   themeColor: '#1a73e8',
-  currentPrice: 746.26,
+  currentPrice: 712.35,
   shares0: 1150,       // Q1 FY27 non-GAAP diluted; ~25M more shares bought back since Dec 9
   rev25: 133190,       // FY26A (FYE ~Aug/Sep 2026) $133.2B — base year; revGrowth[0] = FY27 (consensus $277.6B)
   fcfMargin25: 0.44,   // FY26 FCF ~$59.0B (stockanalysis)
@@ -17,7 +17,7 @@ export const MU = defineStock({
   rsRating: 75,  // estimated by rs_rating.py, 2026-12-28 (IBD 94 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$361 - $3,000',  // stockanalysis.com analyst target range, Dec 18 2026

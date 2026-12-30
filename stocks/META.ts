@@ -5,7 +5,7 @@ export const META = defineStock({
   name: 'Meta Platforms',
   sector: 'Social Media / Digital Advertising / AI',
   themeColor: '#1877F2',
-  currentPrice: 729.11,
+  currentPrice: 722.07,
   fairPriceRange: '$685 - $1,050',  // stockanalysis.com analyst target range (Dec 11 2026)
   shares0: 2556.24,     // TIKR, Nov 6 2026 ($610.15 x 2,556.24 gives the $1,559,691M cap)
   rev25: 256910,         // FY2026E consensus $256.9B (+28%, Dec 11 2026): Q1 $56.3B + Q2 $60.8B + Q3A $64.6B + Q4 guide $73-76B; FY27E $313.3B (+22%)
@@ -21,7 +21,7 @@ export const META = defineStock({
   rsRating: 90,  // estimated by rs_rating.py, 2026-12-28 (IBD 81 on 2026-10-24)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-08',
   nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)

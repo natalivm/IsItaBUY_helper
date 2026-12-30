@@ -5,11 +5,11 @@ export const LLY = defineStock({
   name: 'Eli Lilly and Company',
   sector: 'Pharmaceuticals / GLP-1',
   themeColor: '#e01933',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-03',  // estimated — third-party calendar, not company-confirmed
-  currentPrice: 1346.24,
+  currentPrice: 1350.39,
   fairPriceRange: '$940 - $1,750',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 894,          // FY26 guide assumes ~894M shares (Q2 diluted 893.7M)
   rev25: 65200,

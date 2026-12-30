@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const PANW = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   ticker: 'PANW',
   name: 'Palo Alto Networks',
   sector: 'Cybersecurity',
   themeColor: '#00a3e0',
-  currentPrice: 500.11,
+  currentPrice: 507.71,
   fairPriceRange: '$420.63 avg',  // 51 analysts, MarketBeat, Dec 21 2026
   shares0: 845,        // FY27 guide 844-847M non-GAAP diluted (post CyberArk stock deal; was 770)
   rev25: 11480,        // FY26A (Jul 2026) $11.48B (+24.5%) — base year; revGrowth[0] = FY27 (guide raised to $14.52-14.57B)

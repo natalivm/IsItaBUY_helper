@@ -5,10 +5,10 @@ export const CVLT = defineStock({
   name: 'Commvault',
   sector: 'Software · Data Protection & Cyber Resilience',
   themeColor: '#d8232a',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 187.38,
+  currentPrice: 188.42,
   fairPriceRange: '$178.06 avg',  // MarketBeat consensus, Dec 22 2026 (headline figure); the last full range was $130-200 on Oct 19, before Q2
   analystConsensus: { rating: 'Buy', targetAvg: 178.06, numAnalysts: 18, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Before it: rating: 'Buy', targetLow: 130, targetMedian: 160, targetHigh: 200, numAnalysts: 19 
   shares0: 42.2,  // diluted, Q2 FY27; basic 41.3M

@@ -5,10 +5,10 @@ export const U = defineStock({
   name: 'Unity Software Inc.',
   sector: 'Software · Game Engine & Advertising',
   themeColor: '#4c5bd4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 53.79,
+  currentPrice: 53.56,
   fairPriceRange: '$59.29 avg',  // 22 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Buy', targetAvg: 59.29, numAnalysts: 22, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 18 Buy / 3 Hold, after the latest report.
   shares0: 465,           // 443.8M outstanding Sep 30 2026 + ~5% allowance for SBC (est.); converts are counted in debt instead

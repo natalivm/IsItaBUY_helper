@@ -5,10 +5,10 @@ export const ALOY = defineStock({
   name: 'REalloys',
   sector: 'Rare Earths & Magnets',
   themeColor: '#7c3aed',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 5.05,
+  currentPrice: 5.34,
   fairPriceRange: '$9.00 avg',  // 3 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Buy', targetAvg: 9, numAnalysts: 3, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Strong Buy / 2 Buy, after the latest report. Before it: $16-18, median $17
   shares0: 90,  // 69.05M Q3 weighted average + ~30% allowance (est.) for stock pay and future share sales; warrants not disclosed

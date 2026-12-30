@@ -5,10 +5,10 @@ export const HTFL = defineStock({
   name: 'Heartflow',
   sector: 'Medical Technology · AI Cardiac Imaging',
   themeColor: '#e11d48',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 43.45,
+  currentPrice: 43.81,
   fairPriceRange: '$60.50 avg',  // 10 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 60.5, numAnalysts: 10, asOf: 'Dec 21, 2026' },  // MarketBeat, after the latest report. Earlier: $39-64, median $50 (Oct 27)
   shares0: 96,            // 87.2M basic weighted Q3 + ~10% est. for options, RSUs and future issuance (option count not found)

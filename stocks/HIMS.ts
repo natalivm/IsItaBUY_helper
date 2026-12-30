@@ -5,10 +5,10 @@ export const HIMS = defineStock({
   name: 'Hims & Hers Health',
   sector: 'Healthcare · Telehealth',
   themeColor: '#a0714f',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 12.83,
+  currentPrice: 12.6,
   fairPriceRange: '$14 - $32',  // stockanalysis.com (Dec 14 2026): median $23
   analystConsensus: { rating: 'Hold', targetLow: 14, targetMedian: 23, targetHigh: 32, numAnalysts: 15 },  // stockanalysis.com (Dec 14 2026)
   shares0: 253,  // 234.4M outstanding + ~8% dilution allowance (est.) for heavy stock pay

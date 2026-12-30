@@ -5,10 +5,10 @@ export const DAVE = defineStock({
   name: 'Dave Inc.',
   sector: 'FinTech / Neobank & Cash Advance',
   themeColor: '#16a34a',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 222.27,
+  currentPrice: 217.25,
   fairPriceRange: '$410.93 avg',  // 20 analysts, MarketBeat, Dec 3 2026
   shares0: 12.76,         // Q3 2026 basic weighted 12.76M (diluted 13.92M); — $231.73M repurchased LTM ($195M in Q1 2026 alone); float only ~9.8M; $300M authorization ($88M left at Sep 30 2026)
   rev25: 554.18,          // FY2025 total revenue $554.18M (+60% YoY); TTM $604.62M (TIKR)

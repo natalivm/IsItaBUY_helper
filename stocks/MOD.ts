@@ -5,10 +5,10 @@ export const MOD = defineStock({
   name: 'Modexus Solutions, Inc.',
   sector: 'Industrials · Data Center Cooling & HVAC',
   themeColor: '#b91c1c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 253.75,
+  currentPrice: 253.77,
   fairPriceRange: '$267.35 cash deal',  // Samsung Electronics agreement, announced Dec 8-9 2026; street avg $254.73, Hold, 9 analysts, Dec 13
   shares0: 53.2,  // stockanalysis.com, Dec 2026
   rev25: 2066,  // est. FY26 (ended Mar 2026) CONTINUING sales: FY27 guide $3.1-3.2B is +50-55%. Reported total was $3.18B with the unit since spun off

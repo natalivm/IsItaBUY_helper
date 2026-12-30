@@ -5,7 +5,7 @@ export const SNDK = defineStock({
   name: 'SanDisk Corporation',
   sector: 'NAND Flash Memory / AI Storage',
   themeColor: '#c0392b',
-  currentPrice: 87.7,
+  currentPrice: 86.52,
   shares0: 1208,      // POST-SPLIT (8-for-1, trading adjusted from Nov 20 2026): Q2 FY27 diluted guide ~151M × 8
   rev25: 20250,       // FY26A (Jun 2026) $20.25B (+175%) — base year; revGrowth[0] = FY27 (consensus $49.3B, +143%)
   fcfMargin25: 0.57,  // FY26 FCF $11.49B / rev $20.25B
@@ -17,7 +17,7 @@ export const SNDK = defineStock({
   rsRating: 35,  // estimated by rs_rating.py, 2026-12-28 (IBD 85 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$85 - $375',  // stockanalysis.com analyst target range, Dec 11 2026 (post-split)

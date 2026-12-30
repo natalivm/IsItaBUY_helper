@@ -5,10 +5,10 @@ export const IOVA = defineStock({
   name: 'Iovance Biotherapeutics',
   sector: 'Biotech · Cell Therapy',
   themeColor: '#00a3ad',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 6.29,
+  currentPrice: 6.18,
   fairPriceRange: '$7 - $20',  // 10 analysts, avg $14.40 (Oct 26 2026): predates the Oct 29 lung data drop, so stale-high
   shares0: 500,  // ~456M weighted in Q3 2026 plus ~10% allowance for further issuance
   rev25: 263.5,  // FY2025A; revGrowth[0] = FY26 (guide $410-420M), [1] = FY27 (consensus $594M before the lung data)

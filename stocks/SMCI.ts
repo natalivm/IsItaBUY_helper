@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const SMCI = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   ticker: 'SMCI',
   name: 'Super Micro Computer, Inc.',
   sector: 'AI Infrastructure / Servers',
   themeColor: '#eab308',
-  currentPrice: 26.73,
+  currentPrice: 26.34,
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$18 - $65',  // stockanalysis.com analyst target range (Dec 11 2026)

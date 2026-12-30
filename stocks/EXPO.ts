@@ -5,10 +5,10 @@ export const EXPO = defineStock({
   name: 'Exponent',
   sector: 'Professional Services · Engineering & Scientific Consulting',
   themeColor: '#1d4ed8',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 94.28,
+  currentPrice: 93.69,
   fairPriceRange: '$101.00 avg',  // 2 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Buy', targetAvg: 101, numAnalysts: 2, asOf: 'Dec 24, 2026' },  // MarketBeat, 1 Buy / 1 Hold, after the latest report. Before it: $72-90, average $84
   shares0: 47.55,  // stockanalysis, Oct 2026; Q3 diluted average 48.4M

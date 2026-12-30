@@ -5,10 +5,10 @@ export const ARGX = defineStock({
   name: 'argenx',
   sector: 'Biotech · Immunology',
   themeColor: '#5b2d8e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1152.58,
+  currentPrice: 1154.35,
   fairPriceRange: '$920 - $1,490',  // 25 analysts, avg $1,260 (stockanalysis, Dec 14 2026)
   shares0: 64.9,  // Q3 2026 diluted; 62.7M outstanding. 1 ADS = 1 share
   rev25: 4240,  // FY2025A, reported in USD; revGrowth[0] = FY26 (consensus $6.50B)

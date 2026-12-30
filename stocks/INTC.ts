@@ -5,10 +5,10 @@ export const INTC = defineStock({
   name: 'Intel Corporation',
   sector: 'Semiconductors / CPU & Foundry',
   themeColor: '#0071c5',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY26',
   dataReviewedOn: '2026-12-19',
-  currentPrice: 58.44,
+  currentPrice: 57.5,
   fairPriceRange: '$92.65 avg',  // 43 analysts, MarketBeat, Dec 23 2026
   shares0: 5104,          // ~5.10B diluted shares (Q2 FY26)
   rev25: 52500,           // FY2025 revenue ~$52.5B; FY26E consensus $63.1B (+20%), FY27E $72.4B (+15%)

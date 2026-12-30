@@ -5,10 +5,10 @@ export const OUST = defineStock({
   name: 'Ouster',
   sector: 'Lidar & Machine Vision Sensors',
   themeColor: '#0d9488',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 28.72,
+  currentPrice: 28.15,
   fairPriceRange: '$58 average',  // Defense World headline, Dec 7 2026; range not found (the cached forecast page dates from Apr 2025)
   shares0: 80,  // 73.0M outstanding (stockanalysis, Nov 2026; +20% YoY) plus ~10% for awards and dilution (est.)
   rev25: 224.7,  // TTM to Sep 30 2026, NOT FY2025 (full-year figure not found). revGrowth[0] = the next twelve months

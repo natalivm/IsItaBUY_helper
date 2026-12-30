@@ -5,10 +5,10 @@ export const FLYW = defineStock({
   name: 'Flywire',
   sector: 'Financials · Cross-Border Payments',
   themeColor: '#0ea5e9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 22.44,
+  currentPrice: 21.8,
   fairPriceRange: '$23.66 avg',  // 13 analysts, MarketBeat, Dec 16 2026
   shares0: 130.7,         // Q3 diluted, implied by $74.5M net income / $0.57; 122.5M basic at Sep 30 2026 (~$2.72B market cap)
   rev25: 623,             // FY2025A; revGrowth[0] = FY26 (~$790M est.: nine months ~$606M plus Q4 on the guided growth)

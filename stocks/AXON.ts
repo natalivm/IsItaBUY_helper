@@ -5,7 +5,7 @@ export const AXON = defineStock({
   name: 'Axon Enterprise',
   sector: 'Public Safety Tech / Government Platform',
   themeColor: '#FFC72C',
-  currentPrice: 432,
+  currentPrice: 429.63,
   fairPriceRange: '$380 - $700',  // stockanalysis.com analyst target range (Dec 14 2026)
   shares0: 81.24,        // stockanalysis (Oct 2026)
   rev25: 3620,           // FY2026E base year: guide CUT at Q3 to $3.61-3.63B (~+30%); revGrowth[0] = FY27 (consensus $4.61B, +27%)
@@ -21,7 +21,7 @@ export const AXON = defineStock({
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // RS collapsed to 13 (from 92), now recovering (45, Oct 2026) but not yet strong; the stock is down ~42% in a year. Model STRONG BUY (~17% base CAGR) rests on 25% EPS compounding for a Burry-Tragic SBC name (~16% of rev, thin GAAP NI) at ~55× FY26E with no margin for error; HOLD until momentum confirms (RS 70+). (Street median +65%.)
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 5, 2026)

@@ -5,10 +5,10 @@ export const TENB = defineStock({
   name: 'Tenable',
   sector: 'Software · Exposure Management',
   themeColor: '#00a5b5',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 57.96,
+  currentPrice: 59.51,
   fairPriceRange: '$49.40 avg',  // 20 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 49.4, numAnalysts: 20, asOf: 'Dec 21, 2026' },  // MarketBeat, 10 Buy / 10 Hold, after the latest report. Before it: $23-50, median $35.5
   shares0: 114,  // Q4 guide, diluted; basic 109.0M in Q3 after $454M of buybacks

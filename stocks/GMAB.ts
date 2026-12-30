@@ -5,10 +5,10 @@ export const GMAB = defineStock({
   name: 'Genmab',
   sector: 'Biotech · Antibodies',
   themeColor: '#6b2c91',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 53.17,
+  currentPrice: 53.06,
   fairPriceRange: '$54.81 avg',  // 13 analysts, MarketBeat, Dec 19 2026
   shares0: 597,  // ADS equivalents: 59.7M ordinary shares x 10 ADS
   rev25: 3720,  // FY2025A, reported in USD; revGrowth[0] = FY26 (consensus ~$4.7B), [1] = FY27 (~$5.63B)

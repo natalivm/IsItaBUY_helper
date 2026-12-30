@@ -5,10 +5,10 @@ export const FN = defineStock({
   name: 'Fabrinet',
   sector: 'Optical Contract Manufacturing',
   themeColor: '#16a34a',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 348.72,
+  currentPrice: 340.45,
   fairPriceRange: '$548.88 avg',  // 10 analysts, MarketBeat, Dec 4 2026
   shares0: 35.72,  // stockanalysis, Dec 24 2026
   rev25: 4640,  // FY2026 (Jun 2026); revGrowth[0] = FY2027

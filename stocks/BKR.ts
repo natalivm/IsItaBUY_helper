@@ -5,10 +5,10 @@ export const BKR = defineStock({
   name: 'Baker Hughes Company',
   sector: 'Energy Technology',
   themeColor: '#059669',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 48.69,
+  currentPrice: 49.14,
   fairPriceRange: '$51 - $85',
   shares0: 993,
   rev25: 27730,
@@ -20,7 +20,7 @@ export const BKR = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.5,  // FY26E consensus (Dec 11 2026); FY27E $2.79
-  rsRating: 61,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 51, targetMedian: 70, targetHigh: 85, numAnalysts: 25, asOf: 'Dec 11, 2026' },  // S&P Global consensus via stockanalysis.com

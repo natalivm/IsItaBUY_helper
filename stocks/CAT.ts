@@ -5,11 +5,11 @@ export const CAT = defineStock({
   name: 'Caterpillar',
   sector: 'Machinery',
   themeColor: '#ffcd11',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-02',  // Yahoo, Dec 27 2026
-  currentPrice: 586.31,
+  currentPrice: 584,
   fairPriceRange: '$575 - $1027',  // S&P Global via stockanalysis.com, average $807.26, page dated Nov 2026
   analystConsensus: { rating: 'Buy', targetLow: 575, targetMedian: 792.5, targetHigh: 1027, numAnalysts: 29 },  // same source, Nov 2026
   shares0: 457.2,  // stockanalysis.com, Dec 2026

@@ -5,10 +5,10 @@ export const PAYS = defineStock({
   name: 'Paysign',
   sector: 'Financials · Prepaid Cards & Pharma Payments',
   themeColor: '#22c55e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 15.03,
+  currentPrice: 15.21,
   fairPriceRange: '$14.81 avg',  // 4 analysts, MarketBeat, Dec 22 2026
   shares0: 62.7,          // Q3 diluted average; x price = ~$0.98B
   rev25: 82.03,           // FY2025A; revGrowth[0] = FY26 (guide $114-117M, +39-43%)

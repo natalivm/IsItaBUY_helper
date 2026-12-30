@@ -5,10 +5,10 @@ export const GM = defineStock({
   name: 'General Motors',
   sector: 'Autos',
   themeColor: '#0170ce',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 90.83,
+  currentPrice: 90.62,
   fairPriceRange: '$101.44 avg',  // MarketBeat, Dec 2 2026; rating from its Nov 7 headline
   analystConsensus: { rating: 'Buy', targetAvg: 101.44, asOf: 'Dec 2, 2026' },  // MarketBeat, after the latest report. Earlier: $75-132, median $100 (Oct)
   shares0: 843.55,  // stockanalysis.com (Nov 29 2026); was 904M at the end of 2025

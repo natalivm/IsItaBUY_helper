@@ -5,10 +5,10 @@ export const KNSA = defineStock({
   name: 'Kiniksa Pharmaceuticals',
   sector: 'Biopharma · Autoinflammatory Disease',
   themeColor: '#7c3aed',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 103.92,
+  currentPrice: 105.5,
   fairPriceRange: '$102.38 avg',  // 8 analysts, MarketBeat, Dec 10 2026
   analystConsensus: { rating: 'Buy', targetAvg: 102.38, numAnalysts: 8, asOf: 'Dec 10, 2026' },  // MarketBeat, 8 Buy, after the latest report. Before it: $87-108, median $98.50
   shares0: 78.2,  // Q3 basic weighted; diluted 84.9M, which is what EPS uses

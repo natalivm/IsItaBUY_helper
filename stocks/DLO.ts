@@ -5,10 +5,10 @@ export const DLO = defineStock({
   name: 'dLocal',
   sector: 'Financials · Emerging-Market Payments',
   themeColor: '#6366f1',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 12.82,
+  currentPrice: 12.68,
   fairPriceRange: '$18.25 avg',  // 5 analysts, MarketBeat, Dec 18 2026
   shares0: 296,           // Class A + B diluted, est. from Q3 net income $68.0M / $0.23; count not in the release. Ordinary shares, not ADSs; reports in USD
   rev25: 1090,            // FY2025A; revGrowth[0] = FY26 (consensus $1.59B, +46%; nine months $1,133.6M, +50%)

@@ -5,10 +5,10 @@ export const APPN = defineStock({
   name: 'Appian Corporation',
   sector: 'Software · Process Automation',
   themeColor: '#2322f0',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 57.1,
+  currentPrice: 57.88,
   fairPriceRange: '$50.60 avg',  // 6 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Hold', targetAvg: 50.6, numAnalysts: 6, asOf: 'Dec 22, 2026' },  // MarketBeat, 2 Buy / 3 Hold / 1 Sell, after the latest report.
   shares0: 73.4,          // company guide for Q4 2026 weighted shares; 71.6M outstanding (Oct 2026)

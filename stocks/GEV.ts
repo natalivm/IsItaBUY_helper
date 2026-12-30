@@ -5,10 +5,10 @@ export const GEV = defineStock({
   name: 'GE Vernova',
   sector: 'Power & Grid Equipment',
   themeColor: '#005e60',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 816.09,
+  currentPrice: 809.29,
   fairPriceRange: '$940 - $1,450',  // stockanalysis, Nov 1 2026 (after Q3); average $1,112 from 37 analysts by mid-December
   shares0: 268,  // Q3 2026 diluted, implied by $1,289M net income / $4.81 (263.3M outstanding)
   rev25: 38070,  // FY2025; revGrowth[0] = FY26 (guide $46.5-47.5B)

@@ -5,10 +5,10 @@ export const FIGS = defineStock({
   name: 'FIGS, Inc.',
   sector: 'Consumer · Medical Apparel',
   themeColor: '#2f4858',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 21.96,
+  currentPrice: 22.22,
   fairPriceRange: '$21.88 avg',  // 12 analysts, MarketBeat, Dec 5 2026
   analystConsensus: { rating: 'Buy', targetAvg: 21.88, numAnalysts: 12, asOf: 'Dec 5, 2026' },  // MarketBeat, 8 Buy / 4 Hold, after the latest report.
   shares0: 165.77,  // stockanalysis.com, Dec 2026; diluted count not found

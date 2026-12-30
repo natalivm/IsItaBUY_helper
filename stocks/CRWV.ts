@@ -5,10 +5,10 @@ export const CRWV = defineStock({
   name: 'CoreWeave',
   sector: 'AI Cloud Infrastructure',
   themeColor: '#2741e7',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 57.79,
+  currentPrice: 56.46,
   fairPriceRange: '$39 - $268, median $105',  // 44 analysts, stockanalysis.com, Dec 11 2026
   shares0: 600,  // 556.1M outstanding (Dec 2026) + ~8% est. for RSUs and future issuance
   rev25: 5130,  // FY2025A; revGrowth[0] = FY26, guide $13.0-13.3B

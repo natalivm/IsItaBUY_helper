@@ -5,10 +5,10 @@ export const CCJ = defineStock({
   name: 'Cameco',
   sector: 'Uranium & Nuclear Fuel',
   themeColor: '#0f766e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.08,
+  currentPrice: 66.29,
   fairPriceRange: '$82 - $169',  // stockanalysis.com, 21 analysts, USD (Dec 5 2026)
   analystConsensus: { rating: 'Buy', targetLow: 82.11, targetMedian: 112.76, targetHigh: 168.81, numAnalysts: 21 },  // stockanalysis.com, USD (Dec 5 2026)
   // Cameco reports in CAD. Everything here is USD: balance sheet and TTM figures were

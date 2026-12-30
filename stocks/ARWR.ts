@@ -5,10 +5,10 @@ export const ARWR = defineStock({
   name: 'Arrowhead Pharmaceuticals',
   sector: 'Biotech · RNAi Therapeutics',
   themeColor: '#1b75bc',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'FY2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 44.1,
+  currentPrice: 43.68,
   fairPriceRange: '$107.71 avg',  // 15 analysts (stockanalysis, Oct 31 2026), before the year-end miss; low and high not found
   shares0: 158,  // 141.3M outstanding (Sep 30 2026) plus ~12% allowance for converts, stock pay and raises
   rev25: 451,  // FY2026A (Sep year-end), all partner revenue; revGrowth[0] = the next 12 months. Year-end moves to December in 2027

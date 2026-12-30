@@ -5,10 +5,10 @@ export const NRG = defineStock({
   name: 'NRG Energy',
   sector: 'Power Generation & Retail Electricity',
   themeColor: '#e4002b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 107.72,
+  currentPrice: 107.61,
   fairPriceRange: '$154.35 avg',  // 17 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Strong Buy', targetAvg: 154.35, numAnalysts: 17, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 210,  // stockanalysis, Dec 2026

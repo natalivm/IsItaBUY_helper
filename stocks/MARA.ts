@@ -5,10 +5,10 @@ export const MARA = defineStock({
   name: 'MARA Holdings',
   sector: 'Bitcoin Mining · Power & AI Infrastructure',
   themeColor: '#d4a017',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 4.95,
+  currentPrice: 4.74,
   fairPriceRange: '$13.90 avg',  // 11 analysts, MarketBeat, Dec 24 2026
   shares0: 400,  // 386.3M (Nov 2026) + ~4% est. for RSUs; converts are counted as debt, not shares
   rev25: 907.09,  // FY2025A; revGrowth[0] = FY26

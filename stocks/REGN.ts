@@ -5,10 +5,10 @@ export const REGN = defineStock({
   name: 'Regeneron Pharmaceuticals',
   sector: 'Biotech · Antibodies',
   themeColor: '#0055a5',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1040,
+  currentPrice: 1048.05,
   fairPriceRange: '$812 - $1,175',  // 28 analysts, avg $991 (stockanalysis, Nov 20 2026)
   shares0: 105.6,  // Q3 2026 GAAP diluted weighted average (non-GAAP 107.1M)
   rev25: 14340,  // FY2025A; revGrowth[0] = FY26 (consensus $18.81B, inflated by the Sanofi upfront), [1] = FY27

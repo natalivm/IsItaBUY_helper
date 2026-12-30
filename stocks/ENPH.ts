@@ -5,10 +5,10 @@ export const ENPH = defineStock({
   name: 'Enphase Energy',
   sector: 'Solar · Microinverters & Batteries',
   themeColor: '#f37321',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 22.45,
+  currentPrice: 22.12,
   fairPriceRange: '$33.76 avg',  // 21 analysts, MarketBeat, Dec 20 2026; the $24-212 range of Oct predates the Q3 report
   analystConsensus: { rating: 'Hold', targetAvg: 33.76, numAnalysts: 21, asOf: 'Dec 20, 2026' },  // MarketBeat, after the latest report. Before it: $24-212, median $41.5
   shares0: 132.31,        // stockanalysis (Nov 21 2026)

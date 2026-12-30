@@ -5,10 +5,10 @@ export const LIVN = defineStock({
   name: 'LivaNova',
   sector: 'Medical Devices · Cardiopulmonary & Neuromodulation',
   themeColor: '#0f766e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 96.16,
+  currentPrice: 96.12,
   fairPriceRange: '$101.89 avg',  // 11 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Buy', targetAvg: 101.89, numAnalysts: 11, asOf: 'Dec 22, 2026' },  // MarketBeat, 9 Buy / 2 Hold, after the latest report. Before it: $75-100, median $91.50
   shares0: 55.1,  // Oct 2026; diluted ~56M

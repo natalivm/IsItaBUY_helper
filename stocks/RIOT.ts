@@ -5,10 +5,10 @@ export const RIOT = defineStock({
   name: 'Riot Platforms',
   sector: 'AI Data Centers · Bitcoin Mining',
   themeColor: '#f26b21',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 18.15,
+  currentPrice: 17.81,
   fairPriceRange: '$29.90 avg',  // 18 analysts, MarketBeat, Dec 22 2026
   shares0: 400,  // 375.3M (stockanalysis, Oct 2026) + ~7% est. for converts and RSUs
   rev25: 647.44,  // FY2025A; revGrowth[0] = FY26

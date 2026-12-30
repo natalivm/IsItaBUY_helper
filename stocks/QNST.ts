@@ -5,10 +5,10 @@ export const QNST = defineStock({
   name: 'QuinStreet',
   sector: 'Performance Marketing · Financial & Home Services',
   themeColor: '#ea580c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 20.34,
+  currentPrice: 20.31,
   fairPriceRange: '$23.20 avg',  // 5 analysts, MarketBeat, Dec 24 2026 (after Q1); Stephens $22. Full range not found
   analystConsensus: { rating: 'Buy', targetAvg: 23.2, numAnalysts: 5, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Before it: $21-24, median $23
   shares0: 57.29,  // stockanalysis, Dec 2026; Q1 diluted average 58.85M

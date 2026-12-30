@@ -5,10 +5,10 @@ export const OXY = defineStock({
   name: 'Occidental Petroleum',
   sector: 'Oil & Gas Producer',
   themeColor: '#c41230',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 53.06,
+  currentPrice: 53.34,
   fairPriceRange: '$67.71 avg',  // MarketBeat, Nov 15 2026
   shares0: 1000,  // 999.6M (stockanalysis, Oct 2026); basic, Berkshire warrants not included
   rev25: 21590,  // FY2025; revGrowth[0] = FY26 (consensus $27.9B, Oct 2026)

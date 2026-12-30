@@ -5,10 +5,10 @@ export const VLO = defineStock({
   name: 'Valero Energy',
   sector: 'Oil Refining',
   themeColor: '#00728f',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 366.07,
+  currentPrice: 377.71,
   fairPriceRange: '$415.32 avg',  // MarketBeat, Dec 15 2026
   shares0: 278.9,  // stockanalysis, Nov 2026
   rev25: 115940,  // FY2025; revGrowth[0] = FY26 (consensus $162.3B)

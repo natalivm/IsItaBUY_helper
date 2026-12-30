@@ -5,10 +5,10 @@ export const CDNA = defineStock({
   name: 'CareDx',
   sector: 'Diagnostics · Transplant Testing',
   themeColor: '#db2777',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 81.28,
+  currentPrice: 82.92,
   fairPriceRange: '$46 - $80',  // 7 analysts, stockanalysis, Oct 27 2026 (before Q3; average was $70.33 on Oct 31)
   analystConsensus: { rating: 'Buy', targetLow: 46, targetMedian: 69, targetHigh: 80, numAnalysts: 7 },  // stockanalysis.com, same date
   shares0: 56,  // Q3 diluted 55.0M + small est. allowance

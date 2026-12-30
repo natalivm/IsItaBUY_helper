@@ -5,7 +5,7 @@ export const KLAC = defineStock({
   name: 'KLA Corporation',
   sector: 'Semiconductor Equipment · Process Control & Inspection',
   themeColor: '#00539b',
-  currentPrice: 141.76,
+  currentPrice: 139.43,
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$175 - $275',  // stockanalysis.com analyst target range (Nov 9 2026)
@@ -104,7 +104,7 @@ export const KLAC = defineStock({
     },
   ],
 
-  updatedOn: '12/29',
+  updatedOn: '12/30',
 
   debtSafety: {
     netDebt: 1210,         // Sep 30 2026: ~$5.95B debt − ~$4.74B cash and securities

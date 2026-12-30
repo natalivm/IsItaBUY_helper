@@ -5,10 +5,10 @@ export const IBM = defineStock({
   name: 'IBM',
   sector: 'Enterprise Software · Consulting & Infrastructure',
   themeColor: '#1f70c1',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 281.79,
+  currentPrice: 284.51,
   fairPriceRange: '$274.16 avg',  // 27 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Hold', targetAvg: 274.16, numAnalysts: 27, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report.
   shares0: 945.12,  // Dec 2026

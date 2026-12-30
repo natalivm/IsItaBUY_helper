@@ -5,10 +5,10 @@ export const COIN = defineStock({
   name: 'Coinbase Global',
   sector: 'Crypto Exchange & Financial Services',
   themeColor: '#0052ff',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 98.08,
+  currentPrice: 96.4,
   fairPriceRange: '$110 - $280, median $186',  // 39 analysts, stockanalysis.com, Dec 2026
   shares0: 285,  // 264.8M outstanding + ~8% est. for RSUs, options and converts
   rev25: 6880,  // FY2025A; revGrowth[0] = FY26

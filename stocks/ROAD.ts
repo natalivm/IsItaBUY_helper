@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ROAD = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'ROAD',
   name: 'Construction Partners, Inc.',
   sector: 'Infrastructure Construction · Road & Highway',
   themeColor: '#f59e0b',
-  currentPrice: 73.48,
+  currentPrice: 72.33,
   fairPriceRange: '$80 - $120',  // stockanalysis.com, five analyst targets set after the Q4 miss (Nov 9-23 2026)
   shares0: 56.42,              // Q4 FY26 diluted
   rev25: 3674,                 // FY 09/2026 revenue $3,674M (rolled from FY25 $2,812M); revGrowth[0] = FY27 (guide $4.175-4.275B, +15%)

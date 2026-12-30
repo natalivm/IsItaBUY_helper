@@ -5,10 +5,10 @@ export const KO = defineStock({
   name: 'Coca-Cola',
   sector: 'Consumer Staples · Beverages',
   themeColor: '#f40009',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 94.86,
+  currentPrice: 94.7,
   fairPriceRange: '$80 - $106',  // stockanalysis.com (Nov 3 2026): median $100
   analystConsensus: { rating: 'Buy', targetLow: 80, targetMedian: 100, targetHigh: 106, numAnalysts: 25 },  // stockanalysis.com (Nov 3 2026)
   shares0: 4300,  // stockanalysis.com rounds to 4.30B

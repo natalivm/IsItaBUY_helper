@@ -5,10 +5,10 @@ export const CPAY = defineStock({
   name: 'Corpay',
   sector: 'Financials · Business Payments',
   themeColor: '#e4572e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 470.14,
+  currentPrice: 468.93,
   fairPriceRange: '$494.06 avg',  // 16 analysts, MarketBeat, Dec 18 2026; the last full range was $390-536 in Oct, before Q3 (Redburn has since set $568)
   shares0: 63.97,         // stockanalysis, Dec 2026; x price = ~$30.1B
   rev25: 4530,            // FY2025A; revGrowth[0] = FY26 (guide $5.34-5.36B, +18%, includes Alpha acquired in Q4 2025)

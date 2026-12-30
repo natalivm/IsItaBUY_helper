@@ -5,10 +5,10 @@ export const EXTR = defineStock({
   name: 'Extreme Networks',
   sector: 'Enterprise Networking',
   themeColor: '#7e22ce',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 33.26,
+  currentPrice: 34.62,
   fairPriceRange: '$32.31 avg',  // 9 analysts, MarketBeat, Dec 18 2026
   shares0: 134.7,  // Q1 FY27 diluted; 130.5M outstanding
   rev25: 1280,  // FY2026 (Jun 2026); revGrowth[0] = FY2027

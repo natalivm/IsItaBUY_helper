@@ -5,10 +5,10 @@ export const PFE = defineStock({
   name: 'Pfizer',
   sector: 'Healthcare · Pharmaceuticals',
   themeColor: '#0093d0',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 26.72,
+  currentPrice: 26.67,
   fairPriceRange: '$30.32 avg',  // MarketBeat, Dec 4 2026
   shares0: 5700,          // 5.70B (stockanalysis, Dec 2026)
   rev25: 62580,           // FY2025A; revGrowth[0] = FY26 (consensus ~$62.2B)

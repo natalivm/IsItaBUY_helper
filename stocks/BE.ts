@@ -5,10 +5,10 @@ export const BE = defineStock({
   name: 'Bloom Energy',
   sector: 'Clean Energy · Fuel Cells & On-Site Power',
   themeColor: '#22c55e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 214.14,
+  currentPrice: 208.51,
   fairPriceRange: '$102 - $380',  // stockanalysis.com, 29 analysts, page updated Dec 3 2026
   analystConsensus: { rating: 'Buy', targetLow: 102, targetMedian: 290.5, targetHigh: 380, numAnalysts: 29 },  // stockanalysis.com (Dec 3 2026)
   shares0: 295.66,        // stockanalysis (Dec 21 2026), basic; Q3 diluted average was 324.3M

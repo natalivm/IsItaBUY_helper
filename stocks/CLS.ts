@@ -5,10 +5,10 @@ export const CLS = defineStock({
   name: 'Celestica Inc.',
   sector: 'EMS',
   themeColor: '#f97316',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
-  currentPrice: 228.17,   // Oct 27 per user — the post-Q3 move. The 10/26 price run caught $246.65, which was the close BEFORE the amc print.
+  currentPrice: 228.64,   // Oct 27 per user — the post-Q3 move. The 10/26 price run caught $246.65, which was the close BEFORE the amc print.
   fairPriceRange: '$448.48 avg',  // 20 analysts, MarketBeat, Dec 22 2026
   shares0: 117.9,
   rev25: 12400,        // FY2025; FY26 guide RAISED to $21.0B at Q3 (from $20.5B); FY27 guided ~$40.0B (+90%)

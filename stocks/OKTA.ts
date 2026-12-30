@@ -5,10 +5,10 @@ export const OKTA = defineStock({
   name: 'Okta',
   sector: 'Software · Identity Security',
   themeColor: '#007dc1',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 230.97,
+  currentPrice: 242.5,
   fairPriceRange: '$211.73 avg',  // 38 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 211.73, numAnalysts: 38, asOf: 'Dec 23, 2026' },  // MarketBeat, after the latest report. Earlier: $127-250, median $225 (Oct 15)
   shares0: 184.3,  // non-GAAP diluted, Q3 FY27; basic 174.9M

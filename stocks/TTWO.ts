@@ -5,10 +5,10 @@ export const TTWO = defineStock({
   name: 'Take-Two Interactive',
   sector: 'Video Games',
   themeColor: '#1f6feb',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 210.2,
+  currentPrice: 208.82,
   fairPriceRange: '$170 - $350',  // stockanalysis.com (Nov 23 2026): median $290
   analystConsensus: { rating: 'Strong Buy', targetLow: 170, targetMedian: 290, targetHigh: 350, numAnalysts: 29 },  // stockanalysis.com (Nov 23 2026)
   shares0: 187.21,

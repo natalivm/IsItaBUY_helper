@@ -5,10 +5,10 @@ export const MPC = defineStock({
   name: 'Marathon Petroleum',
   sector: 'Oil Refining & Midstream',
   themeColor: '#003da5',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 365.38,
+  currentPrice: 376.57,
   fairPriceRange: '$437.75 avg',  // 17 analysts, MarketBeat, Dec 22 2026
   shares0: 272.3,  // stockanalysis, Nov 2026
   rev25: 133170,  // FY2025; revGrowth[0] = FY26 (consensus $172.4B)

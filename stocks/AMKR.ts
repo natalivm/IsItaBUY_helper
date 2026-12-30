@@ -5,10 +5,10 @@ export const AMKR = defineStock({
   name: 'Amkor Technology',
   sector: 'Semiconductors · Packaging & Test',
   themeColor: '#2563eb',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 31.15,
+  currentPrice: 30.23,
   fairPriceRange: '$41 - $92',  // stockanalysis.com, Nov 1 2026: median $66.50 (stock was $39.50 then)
   shares0: 247.81,  // stockanalysis, Dec 17 2026
   rev25: 6710,  // FY2025; revGrowth[0] = FY2026

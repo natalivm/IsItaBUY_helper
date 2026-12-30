@@ -5,11 +5,11 @@ export const GE = defineStock({
   name: 'GE Aerospace',
   sector: 'Aerospace & Defense',
   themeColor: '#5a3ec8',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // stockanalysis.com
-  currentPrice: 359.23,
+  currentPrice: 354.47,
   fairPriceRange: '$369.90 avg',  // 20 analysts, MarketBeat, Dec 24 2026
   analystConsensus: { rating: 'Buy', targetAvg: 369.9, numAnalysts: 20, asOf: 'Dec 24, 2026' },  // MarketBeat, after the latest report. Earlier: $280-435, median $380 (Oct 23, days after the report)
   shares0: 1030,  // stockanalysis.com, Dec 2026 (rounded there to 1.03B)

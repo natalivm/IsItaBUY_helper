@@ -5,7 +5,7 @@ export const SNOW = defineStock({
   name: 'Snowflake',
   sector: 'Cloud Data Platform / AI Analytics',
   themeColor: '#29B5E8',
-  currentPrice: 302.31,
+  currentPrice: 303.62,
   fairPriceRange: '$422.63 avg',  // 39 analysts, MarketBeat, Dec 25 2026; the $280-540 range of Nov 12 predates the Q3 print
   shares0: 354,           // Q3 FY27 GAAP weighted average 353.5M (FY27 non-GAAP diluted guide 383M)
   rev25: 4684,            // FY26 total revenue ($4.684B, ended Jan 31, 2026); FY27 product revenue guide $6.232B (+39%); ~$6.45B total incl. services at the 9M run-rate
@@ -20,7 +20,7 @@ export const SNOW = defineStock({
   rsRating: 91,  // estimated by rs_rating.py, 2026-12-28 (IBD 98 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 

@@ -5,10 +5,10 @@ export const CVX = defineStock({
   name: 'Chevron',
   sector: 'Integrated Oil & Gas',
   themeColor: '#0054a4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 213.21,
+  currentPrice: 215.13,
   fairPriceRange: '$202 - $272',  // stockanalysis, Nov 23 2026; average $242.54
   shares0: 1951,  // outstanding Sep 30 2026 (release)
   rev25: 184650,  // FY2025; revGrowth[0] = FY26 (consensus $250.2B)

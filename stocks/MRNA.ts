@@ -5,10 +5,10 @@ export const MRNA = defineStock({
   name: 'Moderna',
   sector: 'Biotech · mRNA Medicines',
   themeColor: '#e4002b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 234.82,
+  currentPrice: 251,
   fairPriceRange: '$45 - $305',  // 23 analysts, avg $168.84 (stockanalysis, Dec 18 2026)
   shares0: 430,  // Q3 2026 diluted weighted average (basic 401M); debt below still counts the converts, so slightly conservative
   rev25: 1940,  // FY2025A; revGrowth[0] = FY26 (guide +15-25%, consensus ~$2.42B), [1] = FY27

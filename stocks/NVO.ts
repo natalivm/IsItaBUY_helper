@@ -7,11 +7,11 @@ export const NVO = defineStock({
   name: 'Novo Nordisk A/S',
   sector: 'Pharmaceuticals / GLP-1 & Obesity',
   themeColor: '#001f5b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-03',  // company financial calendar (FY2026 results)
-  currentPrice: 40.55,    // NVO ADR (~60% off the 2024 peak)
+  currentPrice: 40.31,    // NVO ADR (~60% off the 2024 peak)
   fairPriceRange: '$39 - $64',  // stockanalysis.com analyst target range, Nov 2026
   shares0: 4470,          // ~4.47B shares (mkt cap $214.9B / $48.07)
   rev25: 48300,           // FY2025 revenue DKK 309,064M ≈ $48.3B (+6.4% YoY — sharp decel from +25%)

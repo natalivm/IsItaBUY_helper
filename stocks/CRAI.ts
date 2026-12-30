@@ -5,10 +5,10 @@ export const CRAI = defineStock({
   name: 'CRA International',
   sector: 'Professional Services · Economic & Management Consulting',
   themeColor: '#7c2d12',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 234.91,
+  currentPrice: 234.22,
   fairPriceRange: '$256 - $260',  // 2 analysts, avg $258 (stockanalysis, Nov 19 2026)
   analystConsensus: { rating: 'Hold', targetLow: 256, targetMedian: 258, targetHigh: 260, numAnalysts: 2 },  // same source and date
   shares0: 6.28,  // stockanalysis, Dec 2026; Q3 diluted average 6.33M

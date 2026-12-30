@@ -5,10 +5,10 @@ export const TSLA = defineStock({
   name: 'Tesla',
   sector: 'Electric Vehicles · Energy & Autonomy',
   themeColor: '#e31937',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 385.83,
+  currentPrice: 384.24,
   fairPriceRange: '$423.54 avg',  // 41 analysts, MarketBeat, Dec 14 2026
   analystConsensus: { rating: 'Hold', targetAvg: 423.54, numAnalysts: 41, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. 2 Strong Buy / 19 Buy / 17 Hold / 3 Sell
   shares0: 3950,  // 3.95B, Dec 2026

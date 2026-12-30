@@ -5,10 +5,10 @@ export const UFPT = defineStock({
   name: 'UFP Technologies',
   sector: 'Healthcare · Medical Device Contract Manufacturing',
   themeColor: '#0f766e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 329.88,
+  currentPrice: 323.38,
   fairPriceRange: '$350 - $365',  // 4 analysts, avg/median $357.50 (stockanalysis, page stored Dec 19 2026)
   analystConsensus: { rating: 'Buy', targetLow: 350, targetMedian: 357.5, targetHigh: 365, numAnalysts: 4 },  // same source and date
   shares0: 7.75,  // stockanalysis; Q3 diluted average 7.81M

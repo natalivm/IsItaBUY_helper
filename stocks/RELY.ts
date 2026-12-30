@@ -5,10 +5,10 @@ export const RELY = defineStock({
   name: 'Remitly',
   sector: 'Financials · Digital Remittances',
   themeColor: '#3b82f6',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 27.06,
+  currentPrice: 26.81,
   fairPriceRange: '$29.10 avg',  // 11 analysts, MarketBeat, Dec 10 2026
   shares0: 225,           // Q3 diluted, est. from ~$67.6M net income / $0.30; 211.7M basic in Oct 2026 (~$5.8B market cap)
   rev25: 1640,            // FY2025A; revGrowth[0] = FY26 (~$1.99B: consensus, and the sum of reported quarters plus the Q4 guide)

@@ -5,10 +5,10 @@ export const QCOM = defineStock({
   name: 'Qualcomm',
   sector: 'Semiconductors · Mobile, Auto & IoT',
   themeColor: '#3253dc',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 164.41,
+  currentPrice: 163.08,
   fairPriceRange: '$196.39 avg',  // 33 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Hold', targetAvg: 196.39, numAnalysts: 33, asOf: 'Dec 23, 2026' },  // MarketBeat, 2 Strong Buy / 11 Buy / 18 Hold / 2 Sell, after the latest report.
   shares0: 1070,  // 1.07B, Dec 2026

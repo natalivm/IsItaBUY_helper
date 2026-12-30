@@ -5,11 +5,11 @@ export const PLTR = defineStock({
   name: 'Palantir Technologies',
   sector: 'AI / Data Analytics Software',
   themeColor: '#0ea5e9',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   nextEarningsOn: '2027-02-01',  // Yahoo, Dec 27 2026 (estimated)
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
-  currentPrice: 206.82,
+  currentPrice: 208.53,
   fairPriceRange: '$216.00 avg',  // MarketBeat, Dec 25 2026
   shares0: 2409.5,     // Shares outstanding, TIKR Nov 6 2026 ($160.38 x 2,409.5 gives the $386,435M cap).
                        // Was 2300, which was simply stale -- NOT dilution. Diluted share count is FLAT:

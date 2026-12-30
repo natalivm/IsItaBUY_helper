@@ -5,8 +5,8 @@ export const FICO = defineStock({
   name: 'Fair Isaac Corp',
   sector: 'Analytics',
   themeColor: '#2979ff',
-  currentPrice: 640.4,
-  updatedOn: '12/29',
+  currentPrice: 629.72,
+  updatedOn: '12/30',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$908.46 avg',  // 14 analysts, MarketBeat, Dec 22 2026

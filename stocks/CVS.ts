@@ -5,10 +5,10 @@ export const CVS = defineStock({
   name: 'CVS Health',
   sector: 'Healthcare · Insurance, PBM & Pharmacy',
   themeColor: '#cc0000',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 79.99,
+  currentPrice: 80.39,
   fairPriceRange: '$107.43 avg',  // 24 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Buy', targetAvg: 107.43, numAnalysts: 24, asOf: 'Dec 17, 2026' },  // MarketBeat, 22 Buy / 2 Hold, after the latest report. Before it: $103-145, median $113
   shares0: 1280,  // stockanalysis.com rounds to 1.28B

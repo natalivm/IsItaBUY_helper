@@ -5,12 +5,12 @@ export const MSFT = defineStock({
   name: 'Microsoft Corporation',
   sector: 'Cloud / Enterprise Software / AI Infrastructure',
   themeColor: '#00a4ef',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-11-08',
   nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)
 
-  currentPrice: 463.73,
+  currentPrice: 461.84,
   shares0: 7426.19,      // TIKR, Nov 6 2026 ($530.61 x 7,426.19 gives the $3,940,413M cap)
 
   // FISCAL YEAR ENDS JUNE. rev25 is FY2026 ACTUAL (year ended 30 Jun 2026), the last complete

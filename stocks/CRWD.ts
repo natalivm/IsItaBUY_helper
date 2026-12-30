@@ -5,7 +5,7 @@ export const CRWD = defineStock({
   name: 'CrowdStrike Holdings',
   sector: 'Cybersecurity / Endpoint Security',
   themeColor: '#e33535',
-  currentPrice: 259.28,   // post 4-for-1 split (Jul 2 2026)
+  currentPrice: 263.13,   // post 4-for-1 split (Jul 2 2026)
   fairPriceRange: '$245.76 avg',  // 52 analysts, MarketBeat, Dec 22 2026
   shares0: 1052,        // Q3 FY27 diluted 1,052M (split-adjusted). Excludes the ~1.135 new shares per ZS share the pending Zscaler deal would issue
   rev25: 4810,          // FY26A (Jan 2026); FY27E consensus $6.01B (+25%), FY28E $7.37B (+23%)
@@ -61,7 +61,7 @@ export const CRWD = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 

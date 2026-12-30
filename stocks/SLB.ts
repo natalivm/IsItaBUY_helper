@@ -5,10 +5,10 @@ export const SLB = defineStock({
   name: 'SLB',
   sector: 'Oilfield Services & Equipment',
   themeColor: '#0014dc',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 47.4,
+  currentPrice: 47.66,
   fairPriceRange: '$44 - $71',  // stockanalysis, Dec 18 2026; average $61.76
   shares0: 1480,  // stockanalysis, Nov 2026
   rev25: 35710,  // FY2025; revGrowth[0] = FY26 (consensus $37.1B)

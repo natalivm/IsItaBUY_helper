@@ -5,10 +5,10 @@ export const VEEV = defineStock({
   name: 'Veeva Systems',
   sector: 'Software · Life Sciences Cloud',
   themeColor: '#f7981d',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 277.66,
+  currentPrice: 277.2,
   fairPriceRange: '$314.75 avg',  // 26 analysts, MarketBeat, Dec 7 2026
   analystConsensus: { rating: 'Buy', targetAvg: 314.75, numAnalysts: 26, asOf: 'Dec 7, 2026' },  // MarketBeat, 19 Buy / 6 Hold / 1 Sell, after the latest report. Before it: $180-360, median $300
   shares0: 167.7,  // diluted, Q3 FY27; basic 162.7M

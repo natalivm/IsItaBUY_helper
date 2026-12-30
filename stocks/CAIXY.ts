@@ -5,10 +5,10 @@ export const CAIXY = defineStock({
   name: 'CaixaBank (US ADR)',
   sector: 'European Banking',
   themeColor: '#007eae',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 3.83,
+  currentPrice: 3.79,
   fairPriceRange: '$2.54 - $5.71',
   shares0: 21100,
   rev25: 18200,
@@ -20,7 +20,7 @@ export const CAIXY = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 0.347,  // FY26E €0.93 (Oct 13 2026) ÷ 3 (three ADRs per share) at ~1.12 USD/EUR; FY27E is €1.09
-  rsRating: 60,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-28
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 2.54, targetMedian: 5.11, targetHigh: 5.71, numAnalysts: 21, asOf: 'Oct 13, 2026' },  // S&P Global consensus via stockanalysis.com

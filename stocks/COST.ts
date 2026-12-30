@@ -5,10 +5,10 @@ export const COST = defineStock({
   name: 'Costco Wholesale',
   sector: 'Consumer Staples · Warehouse Clubs',
   themeColor: '#e31837',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1053.08,
+  currentPrice: 1056.83,
   fairPriceRange: '$770 - $1,315',  // stockanalysis.com, page dated Dec 12 2026: median $1,133, average $1,109
   analystConsensus: { rating: 'Buy', targetLow: 770, targetMedian: 1133, targetHigh: 1315, numAnalysts: 41 },  // stockanalysis.com (Dec 12 2026)
   shares0: 443.8,         // outstanding Nov 22 2026 (release)

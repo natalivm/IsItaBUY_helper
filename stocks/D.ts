@@ -5,10 +5,10 @@ export const D = defineStock({
   name: 'Dominion Energy',
   sector: 'Regulated Electric & Gas Utility',
   themeColor: '#0072ce',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.18,
+  currentPrice: 67.07,
   fairPriceRange: '$70.83 avg',  // 16 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Hold', targetAvg: 70.83, numAnalysts: 16, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 880,  // 879.6M outstanding (stockanalysis, Dec 2026)

@@ -5,10 +5,10 @@ export const RPRX = defineStock({
   name: 'Royalty Pharma',
   sector: 'Healthcare · Drug Royalties',
   themeColor: '#1f3a68',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.66,
+  currentPrice: 67.93,
   fairPriceRange: '$70.29 avg',  // 8 analysts, MarketBeat, Dec 16 2026
   shares0: 573.6,  // stockanalysis, Nov 2026, Class A plus B; the release cites 557M diluted Class A
   rev25: 3250,  // est. FY2025 Portfolio Receipts, backed out of the 2026 guide at ~8% growth. GAAP revenue was $2.38B; revGrowth[0] = FY26

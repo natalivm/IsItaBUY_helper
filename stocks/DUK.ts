@@ -5,10 +5,10 @@ export const DUK = defineStock({
   name: 'Duke Energy',
   sector: 'Regulated Electric & Gas Utility',
   themeColor: '#00789e',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 129.1,
+  currentPrice: 128.91,
   fairPriceRange: '$135.39 avg',  // 23 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Buy', targetAvg: 135.39, numAnalysts: 23, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 780,  // Sep 30 2026

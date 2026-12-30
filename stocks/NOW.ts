@@ -5,7 +5,7 @@ export const NOW = defineStock({
   name: 'ServiceNow',
   sector: 'Enterprise SaaS / Workflow Platform',
   themeColor: '#62D84E',
-  currentPrice: 79.62,
+  currentPrice: 80.25,
   fairPriceRange: '$148.31 avg',  // 40 analysts, MarketBeat, Dec 24 2026
   shares0: 1043,         // Q3 2026 diluted
   rev25: 13240,          // FY2025 total revenue ≈ $13.2B (approx.; was set to a $14.0B LTM figure); FY26 ≈ $16.2B at the Q4 guide
@@ -20,7 +20,7 @@ export const NOW = defineStock({
   rsRating: 42,  // estimated by rs_rating.py, 2026-12-28 (IBD 97 on 2026-10-10)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 

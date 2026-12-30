@@ -5,10 +5,10 @@ export const ETON = defineStock({
   name: 'Eton Pharmaceuticals',
   sector: 'Biopharma · Rare Disease',
   themeColor: '#1d4ed8',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 66.83,
+  currentPrice: 66.84,
   fairPriceRange: '$68 - $78',  // 4 analysts, stockanalysis, Oct 17 2026 (before Q3)
   analystConsensus: { rating: 'Strong Buy', targetLow: 68, targetMedian: 70, targetHigh: 78, numAnalysts: 4 },  // stockanalysis.com, same date
   shares0: 28.8,  // outstanding, Q3 release; diluted 33.3M, which is what EPS uses

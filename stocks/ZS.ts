@@ -5,7 +5,7 @@ export const ZS = defineStock({
   name: 'Zscaler',
   sector: 'Cybersecurity / Zero Trust',
   themeColor: '#0067D9',
-  currentPrice: 289.85,
+  currentPrice: 293.71,
   fairPriceRange: '$246.08 avg',  // 43 analysts, MarketBeat, Dec 25 2026
   shares0: 170,        // Q1 FY27 non-GAAP diluted 169.7M
   rev25: 3352.5,       // FY26A (FYE Jul 31, 2026) — base year; revGrowth[0] = FY27
@@ -20,7 +20,7 @@ export const ZS = defineStock({
   rsRating: 98,  // estimated by rs_rating.py, 2026-12-28 (IBD 97 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
 

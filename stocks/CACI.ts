@@ -5,10 +5,10 @@ export const CACI = defineStock({
   name: 'CACI International Inc.',
   sector: 'Defense IT / National Security Services',
   themeColor: '#1d4ed8',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 702.52,
+  currentPrice: 711.37,
   fairPriceRange: '$725 - $925',  // stockanalysis.com, six post-Q1 analyst targets (Oct 23-27 2026)
   shares0: 22.1,
   rev25: 9570,           // FY2026A (Jun 2026) $9.57B (+10.9%) — base year; revGrowth[0] = FY27 (guide $10.7-10.9B, ~+12.9% mid; consensus $10.78B)

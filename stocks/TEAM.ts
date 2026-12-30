@@ -5,10 +5,10 @@ export const TEAM = defineStock({
   name: 'Atlassian',
   sector: 'Software · Collaboration & DevOps',
   themeColor: '#2684ff',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 127.47,
+  currentPrice: 129.16,
   fairPriceRange: '$150 - $480',
   analystConsensus: { rating: 'Buy', targetLow: 150, targetMedian: 206.61, targetHigh: 480, numAnalysts: 34 },  // stockanalysis.com / S&P Global, Nov 19 2026
   shares0: 256.9,  // diluted, Q1 FY27; basic 252.1M

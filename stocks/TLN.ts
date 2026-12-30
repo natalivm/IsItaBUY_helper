@@ -5,8 +5,8 @@ export const TLN = defineStock({
   name: 'Talen Energy',
   sector: 'Power',
   themeColor: '#3b82f6',
-  updatedOn: '12/29',
-  currentPrice: 444.7,
+  updatedOn: '12/30',
+  currentPrice: 445.02,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$462.59 avg',  // 15 analysts, MarketBeat, Dec 9 2026

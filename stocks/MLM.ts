@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const MLM = defineStock({
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   ticker: 'MLM',
   name: 'Martin Marietta Materials',
   sector: 'Building Materials · Aggregates & Heavy Construction Materials',
   themeColor: '#5b7f3b',
-  currentPrice: 566.5,
+  currentPrice: 566.05,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$623.60 avg',  // 21 analysts, MarketBeat, Dec 17 2026; the last full range was $496-800 on Oct 19, before Q3

@@ -5,10 +5,10 @@ export const CIFR = defineStock({
   name: 'Cipher Digital',
   sector: 'AI Data Centers · Bitcoin Mining',
   themeColor: '#f5a524',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 7.28,
+  currentPrice: 6.85,
   fairPriceRange: '$19.92 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   shares0: 480,  // 456.4M (stockanalysis, Dec 2026) + ~5% est. dilution; the Q3 release shows 415M outstanding
   rev25: 223.94,  // FY2025A; revGrowth[0] = FY26

@@ -5,10 +5,10 @@ export const SPCX = defineStock({
   name: 'SpaceX',
   sector: 'Space Launch, Starlink & AI Compute',
   themeColor: '#64748b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 154.47,
+  currentPrice: 154.5,
   fairPriceRange: '$70 - $800',  // S&P Global via stockanalysis.com, average $255.19, page dated Dec 4 2026
   analystConsensus: { rating: 'Buy', targetLow: 70, targetMedian: 247.5, targetHigh: 800, numAnalysts: 41 },  // same source, Dec 4 2026
   shares0: 13940,  // 13.6B on Sep 30 2026 + 262M due to EchoStar + 73M assumed Cursor awards; other awards not found

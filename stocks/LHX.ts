@@ -5,11 +5,11 @@ export const LHX = defineStock({
   name: 'L3Harris Technologies',
   sector: 'Aerospace & Defense',
   themeColor: '#e4002b',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-28',  // stockanalysis.com
-  currentPrice: 273.31,
+  currentPrice: 273.84,
   fairPriceRange: '$252 - $393',  // S&P Global via stockanalysis.com, average $324.48, page dated Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 252, targetMedian: 325, targetHigh: 393, numAnalysts: 23 },  // same source, Dec 2026
   shares0: 186.2,  // stockanalysis.com, Dec 2026

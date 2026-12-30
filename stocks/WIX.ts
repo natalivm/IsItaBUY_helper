@@ -5,10 +5,10 @@ export const WIX = defineStock({
   name: 'Wix.com Ltd.',
   sector: 'Software · Website Building & AI Apps',
   themeColor: '#0c6efc',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 58.33,
+  currentPrice: 57.64,
   fairPriceRange: '$82.25 avg',  // MarketBeat, Dec 10 2026
   analystConsensus: { rating: 'Hold', targetAvg: 82.25, asOf: 'Dec 10, 2026' },  // MarketBeat, after the latest report. Rating Hold as of Nov 15
   shares0: 44,            // est.: Q3 2026 basic average 42.3M + near-term vesting; period-end count not found. Converts counted in debt

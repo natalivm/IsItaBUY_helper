@@ -5,10 +5,10 @@ export const NBIS = defineStock({
   name: 'Nebius Group',
   sector: 'AI Cloud Infrastructure',
   themeColor: '#c8e63c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 93.86,
+  currentPrice: 91.11,
   fairPriceRange: '$84 - $380, median $234',  // 22 analysts, stockanalysis.com, Nov 2026
   shares0: 340,  // 292.9M outstanding + ~16% est. for converts, RSUs and the ATM program. Nasdaq shares, 1:1, USD reporter
   rev25: 529.8,  // FY2025A; revGrowth[0] = FY26, guide low end of $3.0-3.4B

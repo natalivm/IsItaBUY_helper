@@ -5,10 +5,10 @@ export const HOOD = defineStock({
   name: 'Robinhood Markets',
   sector: 'Retail Brokerage & Fintech',
   themeColor: '#00c805',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 73.83,
+  currentPrice: 72.07,
   fairPriceRange: '$119.79 avg',  // 32 analysts, MarketBeat, Dec 24 2026
   shares0: 911,  // Q3 2026 diluted average; 900.5M outstanding
   rev25: 4470,  // FY2025A; revGrowth[0] = FY26

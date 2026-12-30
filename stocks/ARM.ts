@@ -5,10 +5,10 @@ export const ARM = defineStock({
   name: 'Arm Holdings',
   sector: 'Semiconductors · CPU IP & Licensing',
   themeColor: '#0091bd',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 187.12,
+  currentPrice: 179.79,
   fairPriceRange: '$125 - $500 ($268 avg)',  // stockanalysis.com, Nov 17 2026
   shares0: 1070,  // 1.07B; one ADS = one ordinary share; US dollar reporter
   rev25: 4920,  // FY26A (Mar 2026); revGrowth[0] = FY27 (consensus $6.10B, +24%)

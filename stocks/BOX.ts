@@ -5,10 +5,10 @@ export const BOX = defineStock({
   name: 'Box, Inc.',
   sector: 'Software · Content Management',
   themeColor: '#0061d5',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 45.08,
+  currentPrice: 45.63,
   fairPriceRange: '$53.14 avg',  // 8 analysts, MarketBeat, Dec 14 2026
   shares0: 137.2,         // stockanalysis (Nov 8 2026 copy); company guides ~146M diluted for Q4
   rev25: 1177,            // FY2026 (Jan 2026) $1.18B; revGrowth[0] = FY27 (guide ~$1.3B, +10%)

@@ -5,10 +5,10 @@ export const GOOGL = defineStock({
   name: 'Alphabet',
   sector: 'Internet · Search, Cloud & AI',
   themeColor: '#4285f4',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 290.16,
+  currentPrice: 285.55,
   fairPriceRange: '$300 - $500 ($391 avg)',  // stockanalysis.com, Dec 16 2026
   shares0: 12290,  // 12.29B, Dec 2026
   rev25: 402840,  // FY2025A; revGrowth[0] = FY26 (consensus $499.6B, +24%)

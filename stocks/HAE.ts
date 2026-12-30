@@ -5,10 +5,10 @@ export const HAE = defineStock({
   name: 'Haemonetics',
   sector: 'Medical Devices · Plasma & Blood Management',
   themeColor: '#b91c1c',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 134.94,
+  currentPrice: 137.03,
   fairPriceRange: '$138.40 avg',  // 10 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Buy', targetAvg: 138.4, numAnalysts: 10, asOf: 'Dec 23, 2026' },  // MarketBeat, 10 Buy, after the latest report. Before it: $86-142, median $127.50
   shares0: 45.5,  // Oct 2026; diluted 46.5M

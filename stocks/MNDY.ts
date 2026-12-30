@@ -5,10 +5,10 @@ export const MNDY = defineStock({
   name: 'monday.com',
   sector: 'Software · Work Management',
   themeColor: '#ff3d57',
-  updatedOn: '12/29',
+  updatedOn: '12/30',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 66.78,
+  currentPrice: 66.9,
   fairPriceRange: '$102.43 avg',  // 23 analysts, MarketBeat, Dec 14 2026
   analystConsensus: { rating: 'Hold', targetAvg: 102.43, numAnalysts: 23, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. Earlier: Buy, $87-165, median $105 (Oct 23)
   shares0: 43.75,  // diluted, Q3 2026, down from 53.3M a year earlier; basic 42.6M
