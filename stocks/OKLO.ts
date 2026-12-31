@@ -5,10 +5,10 @@ export const OKLO = defineStock({
   name: 'Oklo',
   sector: 'Nuclear · Advanced Reactors',
   themeColor: '#0ea5e9',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 20.72,
+  currentPrice: 19.45,
   fairPriceRange: '$59.56 avg',  // MarketBeat, Dec 14 2026
   analystConsensus: { rating: 'Buy', targetAvg: 59.56, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. Rating Moderate Buy as of Nov 19; recent targets are far lower (UBS $26, BofA $40). Before it: $14-122, median $70.50
   shares0: 215,           // 195.29M outstanding (stockanalysis, Dec 19 2026) + ~10% dilution allowance (est.); fully diluted count not found
@@ -20,7 +20,7 @@ export const OKLO = defineStock({
   beta: 1.36,
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 26,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 26,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // data-center power is the pitch, but none of it is in reported results
 

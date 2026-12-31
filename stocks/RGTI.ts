@@ -5,10 +5,10 @@ export const RGTI = defineStock({
   name: 'Rigetti Computing, Inc.',
   sector: 'Technology · Quantum Computing',
   themeColor: '#0ea5a4',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 10.78,
+  currentPrice: 10.47,
   fairPriceRange: '$18.99 avg',  // 14 analysts, stockanalysis.com, Dec 14 2026; low and high not found
   shares0: 385,  // 342.7M outstanding (Sep 30 2026) + ~12% est. allowance for warrants, awards, the US government stake and future raises
   rev25: 7.1,  // FY2025, derived from TTM and nine-month figures; revGrowth[0] = FY26 (guide ~$20M)
@@ -19,7 +19,7 @@ export const RGTI = defineStock({
   beta: 2.23,
   costDebt: 0.08,  // est., no debt
   modelType: 'DCF_ADVANCED',
-  rsRating: 40,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 41,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // quantum research, not AI demand
 

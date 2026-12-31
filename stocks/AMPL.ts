@@ -5,10 +5,10 @@ export const AMPL = defineStock({
   name: 'Amplitude, Inc.',
   sector: 'Software · Product Analytics',
   themeColor: '#1e61f0',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 19.17,
+  currentPrice: 19.54,
   fairPriceRange: '$17.64 avg',  // 11 analysts, MarketBeat, Dec 9 2026
   analystConsensus: { rating: 'Buy', targetAvg: 17.64, numAnalysts: 11, asOf: 'Dec 9, 2026' },  // MarketBeat, 1 Strong Buy / 8 Buy / 2 Hold, after the latest report.
   shares0: 142.5,         // company guide for Q4 2026 diluted shares; Q3 basic average 126.0M
@@ -20,7 +20,7 @@ export const AMPL = defineStock({
   beta: 1.33,             // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

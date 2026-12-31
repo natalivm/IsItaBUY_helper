@@ -5,10 +5,10 @@ export const ZETA = defineStock({
   name: 'Zeta Global Holdings Corp.',
   sector: 'Software · AI Marketing Cloud',
   themeColor: '#3b5bfd',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 37.25,
+  currentPrice: 36.41,
   fairPriceRange: '$41.71 avg',  // 15 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 41.71, numAnalysts: 15, asOf: 'Dec 18, 2026' },  // MarketBeat, 12 Buy / 3 Hold, after the latest report.
   shares0: 280,           // Q3 2026 diluted average 269.9M + ~4% dilution allowance (est.); market cap not cross-checked
@@ -20,7 +20,7 @@ export const ZETA = defineStock({
   beta: 1.7,              // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.06,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // AI is part of the product, but AI revenue is not reported separately
 

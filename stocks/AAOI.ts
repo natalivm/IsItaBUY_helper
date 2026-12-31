@@ -5,10 +5,10 @@ export const AAOI = defineStock({
   name: 'Applied Optoelectronics',
   sector: 'Optical Networking · Data Center & CATV',
   themeColor: '#0ea5e9',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 32.19,
+  currentPrice: 30.1,
   fairPriceRange: '$37 - $165',  // stockanalysis.com, Dec 15 2026: median $107.50, average $97, 7 analysts
   shares0: 100,           // 90.77M outstanding (10-Q cover, Nov 2 2026; +45% YoY) plus ~10% dilution allowance (est.) for funding the build
   rev25: 455.7,           // FY2025 revenue; revGrowth[0] = FY2026
@@ -19,7 +19,7 @@ export const AAOI = defineStock({
   beta: 2.2,              // est. cap: published 5Y beta is 3.99, which would put WACC above 25% and swamp every other input
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 18,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 18,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',   // data-center transceivers drive the growth; RS below 30 disables the rating boost anyway
 

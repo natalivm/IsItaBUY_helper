@@ -5,7 +5,7 @@ export const DDOG = defineStock({
   name: 'Datadog',
   sector: 'Observability / Cloud Monitoring',
   themeColor: '#632CA6',
-  currentPrice: 196.83,
+  currentPrice: 202.44,
   fairPriceRange: '$277.58 avg',  // 41 analysts, MarketBeat, Dec 16 2026
   shares0: 375,        // FY26 guide (Q3 2026 update): ~375M weighted-avg diluted shares
   rev25: 3427,
@@ -17,10 +17,10 @@ export const DDOG = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 2.74,       // 2026E EPS = FY26 non-GAAP EPS guide midpoint $2.73-$2.75 (raised at Q3 2026 from $2.50-$2.54; FY25 basis $2.10). FY26 revenue guide $4.515-4.525B (~32%). Still non-GAAP — GAAP EPS far lower (SBC); P/E haircut applies (see burry).
-  rsRating: 70,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 68,  // estimated by rs_rating.py, 2026-12-29 (IBD 99 on 2026-10-10)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 

@@ -5,10 +5,10 @@ export const SN = defineStock({
   name: 'SharkNinja, Inc.',
   sector: 'Consumer · Household Appliances',
   themeColor: '#111827',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 245.93,
+  currentPrice: 244.33,
   fairPriceRange: '$214.51 avg',  // MarketBeat, Nov 29 2026
   analystConsensus: { rating: 'Buy', targetAvg: 214.51, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Buy on Dec 21; several targets moved since (Stifel $265, Piper $251). Before it: $196-240, median $207.50
   shares0: 140.87,  // stockanalysis.com, Oct 2026
@@ -21,7 +21,7 @@ export const SN = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.7,  // FY2026 adjusted EPS guide $6.65-6.75. FY27 consensus $7.68 (Oct, pre-raise), base year one $7.57
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // appliances
 

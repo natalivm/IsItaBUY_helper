@@ -5,10 +5,10 @@ export const GMAB = defineStock({
   name: 'Genmab',
   sector: 'Biotech · Antibodies',
   themeColor: '#6b2c91',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 53.05,
+  currentPrice: 52.95,
   fairPriceRange: '$54.81 avg',  // 13 analysts, MarketBeat, Dec 19 2026
   shares0: 597,  // ADS equivalents: 59.7M ordinary shares x 10 ADS
   rev25: 3720,  // FY2025A, reported in USD; revGrowth[0] = FY26 (consensus ~$4.7B), [1] = FY27 (~$5.63B)
@@ -20,7 +20,7 @@ export const GMAB = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.3,  // FY26E adjusted USD per ADS, consensus Oct 26 2026 (range $1.17-1.69), down from $1.77 in FY25 on Merus costs; FY27E $1.87
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

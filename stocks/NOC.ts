@@ -5,10 +5,10 @@ export const NOC = defineStock({
   name: 'Northrop Grumman Corporation',
   sector: 'Aerospace & Defense',
   themeColor: '#00269a',
-  updatedOn: '12/27',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 582.24,
+  currentPrice: 587.76,
   fairPriceRange: '$430 - $815',
   shares0: 142,
   rev25: 41950,
@@ -20,7 +20,7 @@ export const NOC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 29.55,  // FY26 guide midpoint $29.35-29.75 (raised in Q3); FY27E about $30.0 because pension income falls
-  rsRating: 87,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 430, targetMedian: 625, targetHigh: 815, numAnalysts: 26, asOf: 'Oct 26, 2026' },  // S&P Global consensus via stockanalysis.com

@@ -5,10 +5,10 @@ export const S = defineStock({
   name: 'SentinelOne',
   sector: 'Software · Cybersecurity',
   themeColor: '#6b0aea',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 34.57,
+  currentPrice: 39.41,
   fairPriceRange: '$29.81 avg',  // 29 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 29.81, numAnalysts: 29, asOf: 'Dec 21, 2026' },  // MarketBeat, 16 Buy / 13 Hold, after the latest report. Before it: $17.5-31, median $25.5
   shares0: 395,  // 376.5M non-GAAP diluted (Q3 FY27) + ~5% dilution allowance; basic 345.8M
@@ -20,7 +20,7 @@ export const S = defineStock({
   beta: 1.2,  // est.; the published 5Y beta of 0.55 is implausibly low for this stock
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI features sell the product; no AI revenue figure in the release
 

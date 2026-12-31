@@ -5,10 +5,10 @@ export const BKNG = defineStock({
   name: 'Booking Holdings',
   sector: 'Online Travel / Marketplace',
   themeColor: '#003580',
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-08',
-  currentPrice: 153,
+  currentPrice: 146.78,
   fairPriceRange: '$170 - $301',  // stockanalysis.com analyst target range (Oct 7 2026)
   // 25-for-1 forward split effective 04/06/2026. 743.7M shares at Nov 6 2026 (TIKR), down from 751.4M
   // in October: $9.5B of repurchases in the first nine months took the AVERAGE count down 7.5% y/y.
@@ -21,7 +21,7 @@ export const BKNG = defineStock({
                        // the buyback pace is running ahead of free cash flow.
   beta: 1.15,
   costDebt: 0.04,
-  rsRating: 67,  // estimated by rs_rating.py, 2026-12-24 (IBD 55 on 2026-10-11)
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-29 (IBD 55 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q2 2026 UPDATE (Aug 4, 2026) — first data review

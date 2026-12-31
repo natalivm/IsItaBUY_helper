@@ -312,6 +312,18 @@
     "lastPrice": 3055.06
   },
   {
+    "ticker": "AZO",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-29",
+    "confirm": 2951.8,
+    "invalidation": 3060.8,
+    "target": 2333.34,
+    "lastPrice": 3050.76
+  },
+  {
     "ticker": "B",
     "pattern": "Falling Wedge",
     "timeframe": "daily",
@@ -442,6 +454,18 @@
     "invalidation": 34.4,
     "target": 42.53,
     "lastPrice": 34.58
+  },
+  {
+    "ticker": "CELH",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 34.29,
+    "invalidation": 34.03,
+    "target": 39.74,
+    "lastPrice": 33.05
   },
   {
     "ticker": "CLS",
@@ -1332,6 +1356,18 @@
     "lastPrice": 51.93
   },
   {
+    "ticker": "P",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-29",
+    "confirm": 134.33,
+    "invalidation": 134.06,
+    "target": 153.29,
+    "lastPrice": 139.17
+  },
+  {
     "ticker": "PAAS",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -1462,6 +1498,18 @@
     "invalidation": 141.15,
     "target": 173.56,
     "lastPrice": 101.89
+  },
+  {
+    "ticker": "RDDT",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 114.02,
+    "invalidation": 112.97,
+    "target": 135.09,
+    "lastPrice": 112.08
   },
   {
     "ticker": "RGTI",
@@ -1834,6 +1882,18 @@
     "invalidation": 34.69,
     "target": 39.72,
     "lastPrice": 33.54
+  },
+  {
+    "ticker": "ZETA",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-28",
+    "confirm": 38.02,
+    "invalidation": 36.79,
+    "target": 42.54,
+    "lastPrice": 36.55
   },
   {
     "ticker": "ZS",

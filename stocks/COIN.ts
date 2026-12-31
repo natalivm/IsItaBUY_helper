@@ -5,10 +5,10 @@ export const COIN = defineStock({
   name: 'Coinbase Global',
   sector: 'Crypto Exchange & Financial Services',
   themeColor: '#0052ff',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 101.72,
+  currentPrice: 93.3,
   fairPriceRange: '$110 - $280, median $186',  // 39 analysts, stockanalysis.com, Dec 2026
   shares0: 285,  // 264.8M outstanding + ~8% est. for RSUs, options and converts
   rev25: 6880,  // FY2025A; revGrowth[0] = FY26
@@ -19,7 +19,7 @@ export const COIN = defineStock({
   beta: 2,  // est.; measured 5Y 3.41
   costDebt: 0.03,  // est.; low-coupon notes
   modelType: 'DCF_ADVANCED',
-  rsRating: 34,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 33,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Buy', targetLow: 110, targetMedian: 186, targetHigh: 280, numAnalysts: 39 },  // stockanalysis.com, Dec 6 2026

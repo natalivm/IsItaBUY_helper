@@ -5,10 +5,10 @@ export const AMKR = defineStock({
   name: 'Amkor Technology',
   sector: 'Semiconductors · Packaging & Test',
   themeColor: '#2563eb',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 30.58,
+  currentPrice: 29.83,
   fairPriceRange: '$41 - $92',  // stockanalysis.com, Nov 1 2026: median $66.50 (stock was $39.50 then)
   shares0: 247.81,  // stockanalysis, Dec 17 2026
   rev25: 6710,  // FY2025; revGrowth[0] = FY2026
@@ -20,7 +20,7 @@ export const AMKR = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',  // 2026 capex of ~$2.5B depresses FCF
   baseEps: 2.5,  // FY26E consensus; FY27E $2.78 (+11%, base path the same)
-  rsRating: 35,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 34,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // Computing is 26% of sales, but total revenue was flat YoY in Q3
 

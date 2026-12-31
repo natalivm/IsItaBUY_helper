@@ -5,7 +5,7 @@ export const NVDA = defineStock({
   name: 'NVIDIA Corporation',
   sector: 'Semiconductors / AI Infrastructure',
   themeColor: '#76b900',
-  currentPrice: 141.83,
+  currentPrice: 136.67,
   fairPriceRange: '$135 - $350',  // stockanalysis.com analyst target range, Dec 21 2026
   shares0: 24186,      // Q3 FY27 diluted
   rev25: 215900,       // FY26A (Jan 2026); reported quarters + the Q4 guide put FY27 at ~$423.6B (+96%)
@@ -15,12 +15,12 @@ export const NVDA = defineStock({
   debt: 32400,         // Oct 25 2026, all long-term
   beta: 1.65,
   costDebt: 0.035,
-  rsRating: 45,  // estimated by rs_rating.py, 2026-12-24 (IBD 96 on 2026-10-10)
+  rsRating: 44,  // estimated by rs_rating.py, 2026-12-29 (IBD 96 on 2026-10-10)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
 
 
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 

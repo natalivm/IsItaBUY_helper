@@ -5,8 +5,8 @@ export const KRMN = defineStock({
   name: 'Karman Holdings Inc.',
   sector: 'Aerospace, Defense, Hypersonics & Space Systems',
   themeColor: '#0d9488',
-  currentPrice: 37.99,
-  updatedOn: '12/25',
+  currentPrice: 36.27,
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$75.36 avg',  // 15 analysts, MarketBeat, Dec 21 2026; targets cut around Q3 include Needham $50, RBC $60 and KeyCorp $65
@@ -18,7 +18,7 @@ export const KRMN = defineStock({
   debt: 859,           // Sep 30 2026: $851.5M long-term + $7.3M current, mostly acquisition term loan
   beta: 1.27,
   costDebt: 0.060,
-  rsRating: 55,  // estimated by rs_rating.py, 2026-12-24 (IBD 19 on 2026-10-10)
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-29 (IBD 19 on 2026-10-10)
   rsTrend: 'rising',
   ratingOverride: 'HOLD',  // Kept at Q2 2026: fundamentals are strong (rev +58%, record $1.3B backlog, guide raised) and the model screens BUY, but the stock kept sliding ($48 → $33) on space-launch concerns with RS in the teens — HOLD until price action stabilizes. Revisit with a fresh RS.
   aiImpact: 'TAILWIND',

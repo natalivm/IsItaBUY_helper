@@ -5,10 +5,10 @@ export const SCGLY = defineStock({
   name: 'Société Générale (US ADR)',
   sector: 'European Banking',
   themeColor: '#e4002b',
-  updatedOn: '12/27',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 15.18,
+  currentPrice: 15.07,
   fairPriceRange: '$16.3 - $23.1',
   shares0: 3750,
   rev25: 30520,
@@ -20,7 +20,7 @@ export const SCGLY = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 1.79,  // FY26E €7.98 (Sep 23 2026) ÷ 5 (one ADR is a fifth of a share) at ~1.12 USD/EUR; FY27E is €9.19
-  rsRating: 73,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 74,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 16.3, targetMedian: 20.1, targetHigh: 23.1, numAnalysts: 20, asOf: 'Sep 23, 2026' },  // S&P Global consensus via stockanalysis.com

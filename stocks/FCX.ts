@@ -5,11 +5,11 @@ export const FCX = defineStock({
   name: 'Freeport-McMoRan',
   sector: 'Copper Mining',
   themeColor: '#b87333',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-21',  // stockanalysis.com
-  currentPrice: 51.18,
+  currentPrice: 50.03,
   fairPriceRange: '$33 - $90',  // S&P Global via stockanalysis.com, average $78.22, page dated Nov 2026
   analystConsensus: { rating: 'Buy', targetLow: 33, targetMedian: 83, targetHigh: 90, numAnalysts: 23 },  // same source, Nov 2026
   shares0: 1434,  // $73.02B market cap, stockanalysis.com, Dec 2026 (rounded there to 1.43B)
@@ -22,7 +22,7 @@ export const FCX = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.14,  // FY26E adjusted consensus (Nov 2026); FY27E 4.22 (+34%)
-  rsRating: 53,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // data centers help copper demand, no reported split
 

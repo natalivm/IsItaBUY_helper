@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const JPM = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   ticker: 'JPM',
   name: 'JPMorgan Chase & Co.',
   sector: 'Diversified Banking',
   themeColor: '#065f46',
-  currentPrice: 311.5,
+  currentPrice: 308.22,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$312 - $425',  // stockanalysis.com analyst target range (Dec 17 2026)
@@ -20,7 +20,7 @@ export const JPM = defineStock({
   costDebt: 0.045,
   baseEps: 22.5,       // FY26E EPS ex-significant items: consensus $23.87 (Dec 17 2026) less ~$1.56 Q2 Visa/equity gains, plus $0.18 Q3 securities loss. FY27E was $25.12 in Oct; no newer figure found. Prior: $22.6.
   modelType: 'EPS_PE',
-  rsRating: 75,  // estimated by rs_rating.py, 2026-12-24 (IBD 86 on 2026-10-11)
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-29 (IBD 86 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Oct 13, 2026)

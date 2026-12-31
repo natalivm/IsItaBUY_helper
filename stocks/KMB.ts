@@ -5,10 +5,10 @@ export const KMB = defineStock({
   name: 'Kimberly-Clark',
   sector: 'Consumer Staples · Household & Health',
   themeColor: '#0f4fa8',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 103.35,
+  currentPrice: 99.76,
   fairPriceRange: '$112.62 avg',  // 16 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Hold', targetAvg: 112.62, numAnalysts: 16, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 3 Buy / 11 Hold / 1 Sell, after the latest report. Before it: $90-162, median $110
   shares0: 613.68,  // after the Kenvue share issue; pre-deal ~333M
@@ -21,7 +21,7 @@ export const KMB = defineStock({
   costDebt: 0.048,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.94,  // est.: next-12-month EPS implied by the 15.6x forward P/E on the Nov 18 page, i.e. after the share issue. Pre-deal FY26E was $7.39 and FY27E $7.40
-  rsRating: 84,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -5,10 +5,10 @@ export const TE = defineStock({
   name: 'T1 Energy',
   sector: 'Solar · US Module & Cell Manufacturing',
   themeColor: '#f59e0b',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 0.53,
+  currentPrice: 0.55,
   fairPriceRange: '$6.83 avg',  // MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Buy', targetAvg: 6.83, asOf: 'Dec 16, 2026' },  // MarketBeat, after the latest report. Rating Moderate Buy as of Nov 18. Far above the price: some targets may predate the December share sale. Before Q3: $5-11, median $9
   shares0: 522,  // 299.5M (Sep 30) + 74.3M shares and pre-funded warrants + 148.6M warrants at $1.08 from the Dec 18 sale
@@ -20,7 +20,7 @@ export const TE = defineStock({
   beta: 2.36,
   costDebt: 0.075,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 6,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 7,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

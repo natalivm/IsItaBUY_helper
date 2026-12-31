@@ -5,11 +5,11 @@ export const CAT = defineStock({
   name: 'Caterpillar',
   sector: 'Machinery',
   themeColor: '#ffcd11',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-02-02',  // Yahoo, Dec 27 2026
-  currentPrice: 588.78,
+  currentPrice: 574.12,
   fairPriceRange: '$575 - $1027',  // S&P Global via stockanalysis.com, average $807.26, page dated Nov 2026
   analystConsensus: { rating: 'Buy', targetLow: 575, targetMedian: 792.5, targetHigh: 1027, numAnalysts: 29 },  // same source, Nov 2026
   shares0: 457.2,  // stockanalysis.com, Dec 2026
@@ -22,7 +22,7 @@ export const CAT = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 27.03,  // FY26E adjusted consensus (Nov 2026); FY27E 32.18 (+19%)
-  rsRating: 49,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // power generation demand is strong, but the release fetched does not size the AI share
 

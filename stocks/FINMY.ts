@@ -5,10 +5,10 @@ export const FINMY = defineStock({
   name: 'Leonardo S.p.A. (US ADR)',
   sector: 'Aerospace & Defense',
   themeColor: '#b91c1c',
-  updatedOn: '12/27',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 33.05,
+  currentPrice: 33.04,
   fairPriceRange: '$30.8 - $45.9',
   shares0: 1156,
   rev25: 21840,
@@ -20,7 +20,7 @@ export const FINMY = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 1.35,  // FY26E €2.41 (Oct 9 2026) ÷ 2 (two ADRs per share) at ~1.12 USD/EUR; FY27E is €2.89
-  rsRating: 92,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 30.8, targetMedian: 38.6, targetHigh: 45.9, numAnalysts: 19, asOf: 'Oct 9, 2026' },  // S&P Global consensus via stockanalysis.com

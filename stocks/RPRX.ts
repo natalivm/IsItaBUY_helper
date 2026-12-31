@@ -5,10 +5,10 @@ export const RPRX = defineStock({
   name: 'Royalty Pharma',
   sector: 'Healthcare · Drug Royalties',
   themeColor: '#1f3a68',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.37,
+  currentPrice: 67.17,
   fairPriceRange: '$70.29 avg',  // 8 analysts, MarketBeat, Dec 16 2026
   shares0: 573.6,  // stockanalysis, Nov 2026, Class A plus B; the release cites 557M diluted Class A
   rev25: 3250,  // est. FY2025 Portfolio Receipts, backed out of the 2026 guide at ~8% growth. GAAP revenue was $2.38B; revGrowth[0] = FY26
@@ -20,7 +20,7 @@ export const RPRX = defineStock({
   costDebt: 0.042,  // est.: ~$355M interest
   modelType: 'EPS_PE',
   baseEps: 5.32,  // FY26E adjusted consensus (Oct 2026, before the guidance raise); FY27E $5.80 (+9%). GAAP EPS is distorted by royalty accounting
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

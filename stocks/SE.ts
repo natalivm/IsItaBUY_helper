@@ -5,10 +5,10 @@ export const SE = defineStock({
   name: 'Sea Limited',
   sector: 'Internet · E-commerce, Fintech & Games',
   themeColor: '#ee4d2d',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 76.81,
+  currentPrice: 72.49,
   fairPriceRange: '$70 - $170',  // 29 analysts, stockanalysis.com, Dec 2026
   analystConsensus: { rating: 'Strong Buy', targetLow: 70, targetMedian: 130, targetHigh: 170, numAnalysts: 29 },  // stockanalysis.com, Dec 2026
   shares0: 612.48,  // stockanalysis.com, Dec 2026; 1 ADS = 1 Class A share, reports in USD
@@ -21,7 +21,7 @@ export const SE = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.72,  // FY2026E adjusted EPS consensus (Dec 2026). FY27E $4.73 (+27%), so base year one of $4.39 is below the Street after the Q3 miss
-  rsRating: 55,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 52,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // AI is a cost here so far, not a revenue line
 

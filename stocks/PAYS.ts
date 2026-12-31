@@ -5,10 +5,10 @@ export const PAYS = defineStock({
   name: 'Paysign',
   sector: 'Financials · Prepaid Cards & Pharma Payments',
   themeColor: '#22c55e',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 15.62,
+  currentPrice: 14.52,
   fairPriceRange: '$14.81 avg',  // 4 analysts, MarketBeat, Dec 22 2026
   shares0: 62.7,          // Q3 diluted average; x price = ~$0.98B
   rev25: 82.03,           // FY2025A; revGrowth[0] = FY26 (guide $114-117M, +39-43%)
@@ -20,7 +20,7 @@ export const PAYS = defineStock({
   costDebt: 0.07,         // est., not in use with no debt
   modelType: 'EPS_PE',
   baseEps: 0.49,          // FY26E non-GAAP consensus (Oct; range $0.43-0.55). GAAP guide is only $0.37-0.38. FY27 consensus not found
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

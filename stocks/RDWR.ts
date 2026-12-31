@@ -5,10 +5,10 @@ export const RDWR = defineStock({
   name: 'Radware',
   sector: 'Cybersecurity · Application & DDoS Protection',
   themeColor: '#0891b2',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 48.29,
+  currentPrice: 52.54,
   fairPriceRange: '$40.00 avg',  // 2 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Hold', targetAvg: 40, numAnalysts: 2, asOf: 'Dec 16, 2026' },  // MarketBeat, 2 Hold, after the latest report. Before it: $27-34, median $30.5
   shares0: 43.5,  // Q3 diluted average 43.5M (42.1M basic); Israeli company, ordinary shares listed directly, reports in USD
@@ -20,7 +20,7 @@ export const RDWR = defineStock({
   beta: 0.87,
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

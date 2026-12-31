@@ -5,10 +5,10 @@ export const CVS = defineStock({
   name: 'CVS Health',
   sector: 'Healthcare · Insurance, PBM & Pharmacy',
   themeColor: '#cc0000',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 80.43,
+  currentPrice: 79.69,
   fairPriceRange: '$107.43 avg',  // 24 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Buy', targetAvg: 107.43, numAnalysts: 24, asOf: 'Dec 17, 2026' },  // MarketBeat, 22 Buy / 2 Hold, after the latest report. Before it: $103-145, median $113
   shares0: 1280,  // stockanalysis.com rounds to 1.28B
@@ -21,7 +21,7 @@ export const CVS = defineStock({
   costDebt: 0.05,  // est.: ~$3.0B a year of interest
   modelType: 'EPS_PE',  // FCF margin is structurally below 5%
   baseEps: 8.2,  // FY26 guidance is at least $8.20, raised after the Oct consensus of $8.04. FY27 outlook at least $8.65 (+5.5%)
-  rsRating: 72,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 73,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

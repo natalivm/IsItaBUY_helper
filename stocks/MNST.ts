@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const MNST = defineStock({
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'MNST',
   name: 'Monster Beverage Corp',
   sector: 'Consumer Staples / Beverages',
   themeColor: '#22c55e',
-  currentPrice: 44.52,
+  currentPrice: 43.93,
   fairPriceRange: '$37 - $57',  // stockanalysis.com analyst target range (Dec 8 2026)
   // 2-for-1 split effective Aug 11 2026 — shares were NOT adjusted before this review (967M → 1,960M);
   // the price had already halved, so the model was double-counting upside.
@@ -20,7 +20,7 @@ export const MNST = defineStock({
   debt: 0,             // no borrowings on the Sep 30 2026 balance sheet
   beta: 0.85,
   costDebt: 0.04,
-  rsRating: 86,  // estimated by rs_rating.py, 2026-12-24 (IBD 89 on 2026-10-11)
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-29 (IBD 89 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 5, 2026)

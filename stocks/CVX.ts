@@ -5,10 +5,10 @@ export const CVX = defineStock({
   name: 'Chevron',
   sector: 'Integrated Oil & Gas',
   themeColor: '#0054a4',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 209.73,
+  currentPrice: 213.12,
   fairPriceRange: '$202 - $272',  // stockanalysis, Nov 23 2026; average $242.54
   shares0: 1951,  // outstanding Sep 30 2026 (release)
   rev25: 184650,  // FY2025; revGrowth[0] = FY26 (consensus $250.2B)
@@ -20,7 +20,7 @@ export const CVX = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 12.8,  // NORMALIZED: average of FY25 actual $7.29 and FY26E consensus $18.34 (range $16.40-20.78). FY26 is inflated by the 2026 oil and refining spike. FY27 consensus not found; forward P/E of 10.9 implies ~$18.5 NTM
-  rsRating: 88,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   nextEarningsOn: '2027-01-29',  // stockanalysis

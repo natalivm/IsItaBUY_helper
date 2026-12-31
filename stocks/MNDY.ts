@@ -5,10 +5,10 @@ export const MNDY = defineStock({
   name: 'monday.com',
   sector: 'Software · Work Management',
   themeColor: '#ff3d57',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.58,
+  currentPrice: 66.15,
   fairPriceRange: '$102.43 avg',  // 23 analysts, MarketBeat, Dec 14 2026
   analystConsensus: { rating: 'Hold', targetAvg: 102.43, numAnalysts: 23, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. Earlier: Buy, $87-165, median $105 (Oct 23)
   shares0: 43.75,  // diluted, Q3 2026, down from 53.3M a year earlier; basic 42.6M
@@ -21,8 +21,8 @@ export const MNDY = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.5,  // FY26E consensus, non-GAAP (Oct 23 2026). Nine months already $4.70, but Q3 net income exceeded op income, so the normalized figure is kept. FY+1 consensus: not found (paywalled)
-  rsRating: 56,  // estimated by rs_rating.py, 2026-12-24
-  rsTrend: 'falling',
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',  // AI ARR is only $36M, while AI tools threaten seat growth at small customers
 
   // Q3 2026 (reported Nov 9, 2026): revenue $377.5M (+19%), NRR 108%, non-GAAP EPS $2.14

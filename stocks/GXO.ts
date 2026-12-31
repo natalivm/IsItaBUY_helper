@@ -5,8 +5,8 @@ export const GXO = defineStock({
   name: 'GXO Logistics',
   sector: 'Contract Logistics · Supply Chain',
   themeColor: '#10b981',
-  currentPrice: 58.55,
-  updatedOn: '12/25',
+  currentPrice: 58.23,
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$72.57 avg',  // MarketBeat, Dec 19 2026
@@ -20,8 +20,8 @@ export const GXO = defineStock({
   costDebt: 0.055,
   modelType: 'EPS_PE',
   baseEps: 3.05,       // 2026E EPS = FY26 guide midpoint (narrowed at Q2 to $2.95-3.15, reaffirmed at Q3; consensus $3.02, FY27E $3.54 +17%).
-  rsRating: 94,  // estimated by rs_rating.py, 2026-12-24 (IBD 48 on 2026-10-11)
-  rsTrend: 'rising',
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29 (IBD 48 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 3, 2026; Investor Day Nov 16)
   // ─────────────────────────────────────────────────────────────────────────

@@ -5,10 +5,10 @@ export const GPI = defineStock({
   name: 'Group 1 Automotive, Inc.',
   sector: 'Car Dealerships',
   themeColor: '#475569',
-  updatedOn: '12/27',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 261.49,
+  currentPrice: 250.63,
   fairPriceRange: '$232 - $450',
   shares0: 11.95,
   rev25: 22570,
@@ -20,7 +20,7 @@ export const GPI = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 36.7,  // FY26 est.: nine-month adj. EPS $27.63 plus ~$9 for Q4. Consensus was $37.34 before the Q3 miss; FY27E $40.97 is also from before it
-  rsRating: 71,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 74,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Buy', targetLow: 232, targetMedian: 326.5, targetHigh: 450, numAnalysts: 12, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com

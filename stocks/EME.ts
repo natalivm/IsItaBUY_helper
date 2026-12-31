@@ -3,12 +3,12 @@ import { defineStock } from './defineStock';
 export const EME = defineStock({
   ticker: 'EME',
   name: 'EMCOR Group, Inc.',
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   sector: 'Facilities Services · Data Center Infrastructure',
   themeColor: '#22d3ee',
-  currentPrice: 690.09,
+  currentPrice: 684.75,
   fairPriceRange: '$690 - $1,200',  // stockanalysis.com analyst target range (Nov 17 2026)
   shares0: 44.11,
   rev25: 16990,             // FY2025A; revGrowth[0] = FY26 (guide $20.6-21.0B raised at Q3, +22%); pre-Q3 FY27E consensus $22.3B
@@ -20,7 +20,7 @@ export const EME = defineStock({
   costDebt: 0.052,
   baseEps: 35.00,           // FY26E non-GAAP EPS = guide midpoint $34.50-35.50 (raised at Q3 from $32.00-33.25); post-print consensus $34.94 (Nov 17). FY25A $25.87. FY27E $41.29 (Zacks, Dec 22; $36.75 before the raise)
   modelType: 'EPS_PE',
-  rsRating: 72,  // estimated by rs_rating.py, 2026-12-24 (IBD 88 on 2026-10-11)
+  rsRating: 70,  // estimated by rs_rating.py, 2026-12-29 (IBD 88 on 2026-10-11)
   rsTrend: 'rising',
   // ratingOverride 'HOLD' dropped per user 10/11/2026 — RS 88 rising met the upgrade trigger; the model's BUY (~9% base CAGR, quality-boosted) stands.
   aiImpact: 'TAILWIND',

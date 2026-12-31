@@ -5,10 +5,10 @@ export const AZTA = defineStock({
   name: 'Azenta',
   sector: 'Life Sciences · Sample Management & Genomics',
   themeColor: '#0284c7',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 50.76,
+  currentPrice: 49.85,
   fairPriceRange: '$48.60 avg',  // 5 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 48.6, numAnalysts: 5, asOf: 'Dec 18, 2026' },  // MarketBeat, 3 Buy / 2 Hold, after the latest report. Before it: $33-44, median $39.5
   shares0: 43.8,  // 43.81M (stockanalysis, Oct 2026); Q4 diluted average 43.5M
@@ -20,7 +20,7 @@ export const AZTA = defineStock({
   beta: 1.52,
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -5,10 +5,10 @@ export const FTAI = defineStock({
   name: 'FTAI Aviation Ltd.',
   sector: 'Aircraft Engines · Turbine Power',
   themeColor: '#0ea5e9',
-  updatedOn: '12/27',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 200.11,
+  currentPrice: 193.32,
   fairPriceRange: '$275 - $540',
   shares0: 102,
   rev25: 2510,
@@ -20,7 +20,7 @@ export const FTAI = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 13.5,  // FY27E consensus (Oct 19 2026). FY26E is $5.86; 2027 is when power units and the leasing partnership step up. 2027 EBITDA guidance was reaffirmed on Oct 29
-  rsRating: 81,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 275, targetMedian: 310, targetHigh: 540, numAnalysts: 11, asOf: 'Oct 19, 2026' },  // S&P Global consensus via stockanalysis.com

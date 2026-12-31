@@ -5,10 +5,10 @@ export const GD = defineStock({
   name: 'General Dynamics',
   sector: 'Aerospace & Defense',
   themeColor: '#1f4e8c',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 381.32,
+  currentPrice: 382.86,
   fairPriceRange: '$320 - $457',  // S&P Global via stockanalysis.com, average $415.24, page dated Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 320, targetMedian: 425, targetHigh: 457, numAnalysts: 25 },  // same source, Dec 2026
   shares0: 269.8,  // stockanalysis.com, Nov 2026
@@ -21,7 +21,7 @@ export const GD = defineStock({
   costDebt: 0.04,  // est.
   modelType: 'EPS_PE',
   baseEps: 17.38,  // FY26E consensus (Dec 2026); FY27E 18.98 (+9%)
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // IT services touch AI, not a visible driver
 

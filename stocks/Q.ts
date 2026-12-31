@@ -5,10 +5,10 @@ export const Q = defineStock({
   name: 'Qnity Electronics, Inc.',
   sector: 'Specialty Materials / Semiconductor & Electronics',
   themeColor: '#00857c',
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 107.67,   // 52wk range ~$70-$177; DuPont electronics spin-off, listed Nov 2025
+  currentPrice: 107.2,   // 52wk range ~$70-$177; DuPont electronics spin-off, listed Nov 2025
   fairPriceRange: '$164.78 avg',  // MarketBeat, Dec 9 2026
   shares0: 209,           // ~209.6M shares (1 Qnity per 2 DuPont); mkt cap ~$33B
   rev25: 4754,            // FY2025 revenue $4,754M (+9.7% YoY); FY26 guide $5.77-5.83B (+22% at midpoint)
@@ -20,8 +20,8 @@ export const Q = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.00,          // FY2026E adjusted EPS = guide midpoint $4.95-5.05 (raised at Q3 2026 from $4.40-4.60). Q3 adj EPS $1.46 (+55%), Q2 $1.19, Q1 $1.08. Prior: $4.50 (Q2 guide mid).
-  rsRating: 64,  // estimated by rs_rating.py, 2026-12-24 (IBD 56 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-29 (IBD 56 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   ratingOverride: 'BUY',  // Post-Q2 2026 the base case is ~13.2% CAGR — a hair over the 13% soft STRONG-BUY line (TAILWIND boost), so the model would flip BUY↔STRONG BUY on small price moves. BUY is the real read: valuation de-rated to ~28× FY26E on a big guide raise, but semi-materials are cyclical and RS has cooled (84→56).
 

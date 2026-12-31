@@ -5,10 +5,10 @@ export const LITE = defineStock({
   name: 'Lumentum',
   sector: 'Optical Components · AI Data Center',
   themeColor: '#7c3aed',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 632.33,
+  currentPrice: 620.41,
   fairPriceRange: '$638 - $1,400',  // stockanalysis.com, Dec 2026: median $1,066, 26 analysts
   shares0: 90.68,         // stockanalysis, Dec 2026 (+11% YoY); non-GAAP diluted count is 101.0M (Q1 FY27)
   rev25: 3010,            // FY2026 (ended Jun 27 2026); revGrowth[0] = FY2027
@@ -20,7 +20,7 @@ export const LITE = defineStock({
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net loss $6.58B against $874M of operating income)
   baseEps: 25.04,         // FY27E (Jun 2027) non-GAAP consensus, 22 analysts, range $21.20-27.08; FY26A $8.67
-  rsRating: 54,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 52,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // AI optics is what is more than doubling revenue
 

@@ -12,44 +12,24 @@ export interface ThemeSetup {
 
 export const THEME_SETUPS: ThemeSetup[] = [
   {
-    ticker: "SHOP",
-    pattern: "Ascending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-24",
-    price: 179.99,
-    priceDate: "2026-12-24",
-    target: 214.07,
-    score: 107.1,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 20 bars ago",
-      "Daily RSI 71 backs the upside",
-      "The stock's own trend is up",
-      "18.9% from here to the target",
-      "Only 12% of the move is spent"
-    ]
-  },
-  {
     ticker: "AVGO",
     pattern: "Descending Channel",
     timeframe: "weekly",
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-21",
-    price: 398.38,
-    priceDate: "2026-12-24",
+    price: 393.69,
+    priceDate: "2026-12-30",
     target: 509.63,
-    score: 103.6,
+    score: 104.4,
     auto: true,
     why: [
       "Break confirmed on the weekly chart",
-      "Turning up \u2014 pivot confirmed 11 bars ago",
-      "Daily RSI 66 backs the upside",
+      "Turning up \u2014 pivot confirmed 13 bars ago",
+      "Daily RSI 65 backs the upside",
       "The stock's own trend is up",
-      "27.9% from here to the target"
+      "29.4% from here to the target",
+      "Only 24% of the move is spent"
     ]
   },
   {
@@ -59,37 +39,18 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-14",
-    price: 736.89,
-    priceDate: "2026-12-24",
+    price: 705.19,
+    priceDate: "2026-12-30",
     target: 979.06,
-    score: 99.4,
+    score: 101.7,
     auto: true,
     why: [
       "Break confirmed on the weekly chart",
-      "Turning up \u2014 pivot confirmed 23 bars ago",
-      "Daily RSI 68 backs the upside",
+      "Turning up \u2014 pivot confirmed 25 bars ago",
+      "Daily RSI 63 backs the upside",
       "The stock's own trend is up",
-      "32.9% from here to the target"
-    ]
-  },
-  {
-    ticker: "SCGLY",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-24",
-    price: 15.18,
-    priceDate: "2026-12-24",
-    target: 18.4,
-    score: 97.8,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 6 bars ago",
-      "Daily RSI 60 backs the upside",
-      "21.2% from here to the target",
-      "Only 9% of the move is spent"
+      "38.8% from here to the target",
+      "Only 18% of the move is spent"
     ]
   },
   {
@@ -99,35 +60,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "retest",
     stageDate: "2026-12-24",
-    price: 1072.96,
-    priceDate: "2026-12-24",
+    price: 1064.84,
+    priceDate: "2026-12-30",
     target: 1176.94,
-    score: 91.2,
+    score: 92.8,
     auto: true,
     why: [
       "Break confirmed on the daily chart, price back at the boundary it broke",
-      "Turning up \u2014 pivot confirmed 8 bars ago",
-      "Daily RSI 64 backs the upside",
-      "9.7% from here to the target",
-      "Only 12% of the move is spent"
-    ]
-  },
-  {
-    ticker: "WULF",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-24",
-    price: 10.68,
-    priceDate: "2026-12-24",
-    target: 16.43,
-    score: 90.8,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "53.8% from here to the target",
+      "Turning up \u2014 pivot confirmed 10 bars ago",
+      "Daily RSI 63 backs the upside",
+      "10.5% from here to the target",
       "Only 5% of the move is spent"
     ]
   },
@@ -138,92 +80,35 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-23",
-    price: 82.41,
-    priceDate: "2026-12-24",
+    price: 81.31,
+    priceDate: "2026-12-30",
     target: 102.54,
-    score: 90.1,
+    score: 91.3,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 4 bars ago",
-      "24.4% from here to the target",
-      "Only 8% of the move is spent"
+      "Turning up \u2014 pivot confirmed 6 bars ago",
+      "26.1% from here to the target",
+      "Only 3% of the move is spent"
     ]
   },
   {
-    ticker: "DOCN",
+    ticker: "WULF",
     pattern: "Falling Wedge",
     timeframe: "daily",
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-18",
-    price: 82.82,
-    priceDate: "2026-12-24",
-    target: 126.74,
-    score: 89.3,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "53.0% from here to the target",
-      "Only 11% of the move is spent"
-    ]
-  },
-  {
-    ticker: "CRWD",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-24",
-    price: 259.64,
-    priceDate: "2026-12-24",
-    target: 304.14,
-    score: 89,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "17.1% from here to the target",
-      "Only 13% of the move is spent"
-    ]
-  },
-  {
-    ticker: "DDOG",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-21",
-    price: 196.83,
-    priceDate: "2026-12-24",
-    target: 237.84,
-    score: 87.3,
+    price: 9.79,
+    priceDate: "2026-12-30",
+    target: 17.71,
+    score: 88,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
       "Turning up \u2014 pivot confirmed 9 bars ago",
-      "20.8% from here to the target",
-      "Only 20% of the move is spent"
-    ]
-  },
-  {
-    ticker: "SNOW",
-    pattern: "Falling Wedge",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-18",
-    price: 298.45,
-    priceDate: "2026-12-24",
-    target: 365.37,
-    score: 87,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 9 bars ago",
-      "22.4% from here to the target",
-      "Only 21% of the move is spent"
+      "80.9% from here to the target",
+      "Only 0% of the move is spent"
     ]
   },
   {
@@ -233,93 +118,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-01",
-    price: 185.55,
-    priceDate: "2026-12-24",
+    price: 180.58,
+    priceDate: "2026-12-30",
     target: 312.42,
-    score: 86.6,
+    score: 87.5,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "68.4% from here to the target",
-      "Only 6% of the move is spent"
-    ]
-  },
-  {
-    ticker: "MHVIY",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-23",
-    price: 10.68,
-    priceDate: "2026-12-24",
-    target: 13.26,
-    score: 86.6,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Daily RSI 63 backs the upside",
-      "The stock's own trend is up",
-      "24.2% from here to the target",
-      "Only 14% of the move is spent"
-    ]
-  },
-  {
-    ticker: "AMZN",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-18",
-    price: 274.21,
-    priceDate: "2026-12-24",
-    target: 308.29,
-    score: 86.4,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 6 bars ago",
-      "Daily RSI 64 backs the upside",
-      "12.4% from here to the target"
-    ]
-  },
-  {
-    ticker: "HOOD",
-    pattern: "Falling Wedge",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-23",
-    price: 76.64,
-    priceDate: "2026-12-24",
-    target: 110.47,
-    score: 85.9,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 6 bars ago",
-      "44.1% from here to the target",
-      "Only 4% of the move is spent"
-    ]
-  },
-  {
-    ticker: "CRCL",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-24",
-    price: 47.91,
-    priceDate: "2026-12-24",
-    target: 68.48,
-    score: 85.3,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 23 bars ago",
-      "42.9% from here to the target",
-      "Only 7% of the move is spent"
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "73.0% from here to the target",
+      "Only 2% of the move is spent"
     ]
   },
   {
@@ -329,16 +137,113 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-11",
-    price: 261.49,
-    priceDate: "2026-12-24",
+    price: 250.63,
+    priceDate: "2026-12-30",
     target: 344.43,
-    score: 84.7,
+    score: 87.5,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 11 bars ago",
-      "31.7% from here to the target",
-      "Only 14% of the move is spent"
+      "Turning up \u2014 pivot confirmed 13 bars ago",
+      "37.4% from here to the target",
+      "Only 2% of the move is spent"
+    ]
+  },
+  {
+    ticker: "HOOD",
+    pattern: "Falling Wedge",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-23",
+    price: 70.28,
+    priceDate: "2026-12-30",
+    target: 110.47,
+    score: 87,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 8 bars ago",
+      "57.2% from here to the target",
+      "Only 0% of the move is spent"
+    ]
+  },
+  {
+    ticker: "MHVIY",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-23",
+    price: 10.81,
+    priceDate: "2026-12-30",
+    target: 13.26,
+    score: 85.5,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Daily RSI 63 backs the upside",
+      "The stock's own trend is up",
+      "22.7% from here to the target",
+      "Only 19% of the move is spent"
+    ]
+  },
+  {
+    ticker: "CRWD",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-24",
+    price: 272.1,
+    priceDate: "2026-12-30",
+    target: 304.14,
+    score: 85.1,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "Daily RSI 60 backs the upside",
+      "11.8% from here to the target"
+    ]
+  },
+  {
+    ticker: "PANW",
+    pattern: "Ascending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-29",
+    price: 522.92,
+    priceDate: "2026-12-30",
+    target: 639.39,
+    score: 84.8,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Daily RSI 73 backs the upside",
+      "The stock's own trend is up",
+      "22.3% from here to the target",
+      "Only 22% of the move is spent"
+    ]
+  },
+  {
+    ticker: "DOCN",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-01",
+    price: 79.5,
+    priceDate: "2026-12-30",
+    target: 106.2,
+    score: 84.3,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "33.6% from here to the target",
+      "Only 15% of the move is spent"
     ]
   },
   {
@@ -348,16 +253,35 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-08-31",
-    price: 79.84,
-    priceDate: "2026-12-24",
+    price: 78.48,
+    priceDate: "2026-12-30",
     target: 119.84,
     score: 84,
     auto: true,
     why: [
       "Break confirmed on the weekly chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "50.1% from here to the target",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "52.7% from here to the target",
       "Only 0% of the move is spent"
+    ]
+  },
+  {
+    ticker: "AMZN",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-18",
+    price: 271.84,
+    priceDate: "2026-12-30",
+    target: 308.29,
+    score: 83.5,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 8 bars ago",
+      "Daily RSI 64 backs the upside",
+      "13.4% from here to the target"
     ]
   },
   {
@@ -367,34 +291,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-17",
-    price: 15.97,
-    priceDate: "2026-12-24",
+    price: 15.15,
+    priceDate: "2026-12-30",
     target: 20.36,
-    score: 83.8,
+    score: 82.8,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "27.5% from here to the target"
-    ]
-  },
-  {
-    ticker: "PLNT",
-    pattern: "Descending Channel",
-    timeframe: "weekly",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-11-02",
-    price: 55.18,
-    priceDate: "2026-12-24",
-    target: 86.77,
-    score: 77.5,
-    auto: true,
-    why: [
-      "Break confirmed on the weekly chart",
-      "Turning up \u2014 pivot confirmed 4 bars ago",
-      "57.2% from here to the target",
-      "Only 6% of the move is spent"
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "34.4% from here to the target",
+      "Only 22% of the move is spent"
     ]
   },
   {
@@ -402,18 +308,93 @@ export const THEME_SETUPS: ThemeSetup[] = [
     pattern: "Descending Channel",
     timeframe: "daily",
     direction: "up",
-    stage: "confirmed",
+    stage: "retest",
     stageDate: "2026-12-24",
-    price: 209.3,
-    priceDate: "2026-12-24",
+    price: 201.79,
+    priceDate: "2026-12-30",
     target: 227.74,
-    score: 76.4,
+    score: 81,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart, price back at the boundary it broke",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "12.9% from here to the target",
+      "Only 0% of the move is spent"
+    ]
+  },
+  {
+    ticker: "SNOW",
+    pattern: "Falling Wedge",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-18",
+    price: 306.89,
+    priceDate: "2026-12-30",
+    target: 365.37,
+    score: 80.6,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "8.8% from here to the target",
-      "Only 19% of the move is spent"
+      "Turning up \u2014 pivot confirmed 11 bars ago",
+      "19.1% from here to the target"
+    ]
+  },
+  {
+    ticker: "HLT",
+    pattern: "Descending Channel",
+    timeframe: "weekly",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-10-26",
+    price: 357.42,
+    priceDate: "2026-12-30",
+    target: 467.19,
+    score: 80,
+    auto: true,
+    why: [
+      "Break confirmed on the weekly chart",
+      "Turning up \u2014 pivot confirmed 3 bars ago",
+      "30.7% from here to the target",
+      "Only 17% of the move is spent"
+    ]
+  },
+  {
+    ticker: "CRCL",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-24",
+    price: 43.38,
+    priceDate: "2026-12-30",
+    target: 68.48,
+    score: 77,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 25 bars ago",
+      "57.9% from here to the target",
+      "Only 0% of the move is spent"
+    ]
+  },
+  {
+    ticker: "DDOG",
+    pattern: "Falling Wedge",
+    timeframe: "daily",
+    direction: "up",
+    stage: "signal",
+    stageDate: "2026-12-30",
+    price: 202.44,
+    priceDate: "2026-12-30",
+    target: 323.59,
+    score: 76.7,
+    auto: true,
+    why: [
+      "Signal candle on the daily chart, waiting on the confirm",
+      "Turning up \u2014 pivot confirmed 11 bars ago",
+      "59.8% from here to the target",
+      "Only 1% of the move is spent"
     ]
   },
   {
@@ -423,36 +404,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-02",
-    price: 33.05,
-    priceDate: "2026-12-24",
+    price: 33.04,
+    priceDate: "2026-12-30",
     target: 39.2,
     score: 75,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Daily RSI 75 backs the upside",
+      "Daily RSI 73 backs the upside",
       "The stock's own trend is up",
       "18.6% from here to the target"
-    ]
-  },
-  {
-    ticker: "PANW",
-    pattern: "Ascending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "signal",
-    stageDate: "2026-12-21",
-    price: 500.95,
-    priceDate: "2026-12-24",
-    target: 639.39,
-    score: 73.3,
-    auto: true,
-    why: [
-      "Signal candle on the daily chart, waiting on the confirm",
-      "Daily RSI 72 backs the upside",
-      "The stock's own trend is up",
-      "27.6% from here to the target",
-      "Only 7% of the move is spent"
     ]
   },
   {
@@ -462,34 +423,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "signal",
     stageDate: "2026-12-14",
-    price: 58.9,
-    priceDate: "2026-12-24",
+    price: 53.35,
+    priceDate: "2026-12-30",
     target: 91.8,
     score: 73,
     auto: true,
     why: [
       "Signal candle on the weekly chart, waiting on the confirm",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "55.9% from here to the target",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "72.1% from here to the target",
       "Only 0% of the move is spent"
-    ]
-  },
-  {
-    ticker: "SEI",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-01",
-    price: 71.05,
-    priceDate: "2026-12-24",
-    target: 79.84,
-    score: 70.8,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "12.4% from here to the target"
     ]
   },
   {
@@ -499,55 +442,52 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "signal",
     stageDate: "2026-12-21",
-    price: 47.45,
-    priceDate: "2026-12-24",
+    price: 46.7,
+    priceDate: "2026-12-30",
     target: 62.95,
-    score: 70.2,
+    score: 71.2,
     auto: true,
     why: [
       "Signal candle on the weekly chart, waiting on the confirm",
-      "Turning up \u2014 pivot confirmed 7 bars ago",
-      "32.7% from here to the target",
-      "Only 8% of the move is spent"
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "34.8% from here to the target",
+      "Only 3% of the move is spent"
+    ]
+  },
+  {
+    ticker: "SEI",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-01",
+    price: 70.91,
+    priceDate: "2026-12-30",
+    target: 79.84,
+    score: 71,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "12.6% from here to the target"
     ]
   },
   {
     ticker: "BKR",
     pattern: "Descending Channel",
-    timeframe: "weekly",
-    direction: "up",
-    stage: "signal",
-    stageDate: "2026-12-21",
-    price: 48.82,
-    priceDate: "2026-12-24",
-    target: 73.76,
-    score: 69.5,
-    auto: true,
-    why: [
-      "Signal candle on the weekly chart, waiting on the confirm",
-      "Turning up \u2014 pivot confirmed 6 bars ago",
-      "51.1% from here to the target",
-      "Only 11% of the move is spent"
-    ]
-  },
-  {
-    ticker: "DIS",
-    pattern: "Descending Channel",
     timeframe: "daily",
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-24",
-    price: 136.27,
-    priceDate: "2026-12-24",
-    target: 192.4,
-    score: 68.8,
+    price: 48.58,
+    priceDate: "2026-12-30",
+    target: 55.88,
+    score: 70.9,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Daily RSI 70 backs the upside",
-      "The stock's own trend is up",
-      "41.2% from here to the target",
-      "Only 5% of the move is spent"
+      "15.0% from here to the target",
+      "Only 4% of the move is spent"
     ]
   },
   {
@@ -557,32 +497,90 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-21",
-    price: 284.41,
-    priceDate: "2026-12-24",
+    price: 275.7,
+    priceDate: "2026-12-30",
     target: 403.47,
-    score: 63.9,
+    score: 70.4,
     auto: true,
     why: [
       "Break confirmed on the weekly chart",
-      "41.9% from here to the target",
-      "Only 13% of the move is spent"
+      "46.3% from here to the target",
+      "Only 7% of the move is spent"
     ]
   },
   {
-    ticker: "CIFR",
+    ticker: "DIS",
     pattern: "Descending Channel",
     timeframe: "daily",
     direction: "up",
     stage: "confirmed",
-    stageDate: "2026-12-09",
-    price: 6.89,
-    priceDate: "2026-12-24",
-    target: 8.44,
-    score: 63.3,
+    stageDate: "2026-12-24",
+    price: 134.86,
+    priceDate: "2026-12-30",
+    target: 192.4,
+    score: 69.4,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "22.5% from here to the target",
+      "Daily RSI 67 backs the upside",
+      "The stock's own trend is up",
+      "42.7% from here to the target",
+      "Only 3% of the move is spent"
+    ]
+  },
+  {
+    ticker: "SCGLY",
+    pattern: "Falling Wedge",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-11-09",
+    price: 15.07,
+    priceDate: "2026-12-30",
+    target: 16.96,
+    score: 68.2,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Turning up \u2014 pivot confirmed 9 bars ago",
+      "12.5% from here to the target"
+    ]
+  },
+  {
+    ticker: "PLNT",
+    pattern: "Descending Channel",
+    timeframe: "weekly",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-11-02",
+    price: 54.83,
+    priceDate: "2026-12-30",
+    target: 86.77,
+    score: 62.8,
+    auto: true,
+    why: [
+      "Break confirmed on the weekly chart",
+      "58.3% from here to the target",
+      "Only 5% of the move is spent"
+    ]
+  },
+  {
+    ticker: "NOC",
+    pattern: "Descending Channel",
+    timeframe: "daily",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-02",
+    price: 587.76,
+    priceDate: "2026-12-30",
+    target: 750.17,
+    score: 61.3,
+    auto: true,
+    why: [
+      "Break confirmed on the daily chart",
+      "Daily RSI 61 backs the upside",
+      "The stock's own trend is up",
+      "27.6% from here to the target",
       "Only 20% of the move is spent"
     ]
   },
@@ -593,17 +591,17 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-02",
-    price: 112.65,
-    priceDate: "2026-12-24",
+    price: 112.76,
+    priceDate: "2026-12-30",
     target: 132.78,
-    score: 61.4,
+    score: 61.3,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
-      "Daily RSI 65 backs the upside",
+      "Daily RSI 64 backs the upside",
       "The stock's own trend is up",
-      "17.9% from here to the target",
-      "Only 19% of the move is spent"
+      "17.8% from here to the target",
+      "Only 20% of the move is spent"
     ]
   },
   {
@@ -613,36 +611,16 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-12-01",
-    price: 115.11,
-    priceDate: "2026-12-24",
+    price: 115.62,
+    priceDate: "2026-12-30",
     target: 133.84,
-    score: 60.3,
+    score: 59.8,
     auto: true,
     why: [
       "Break confirmed on the daily chart",
       "Daily RSI 65 backs the upside",
       "The stock's own trend is up",
-      "16.3% from here to the target",
-      "Only 24% of the move is spent"
-    ]
-  },
-  {
-    ticker: "CCL",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-18",
-    price: 30.51,
-    priceDate: "2026-12-24",
-    target: 41.26,
-    score: 58.7,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "The stock's own trend is up",
-      "35.2% from here to the target",
-      "Only 14% of the move is spent"
+      "15.8% from here to the target"
     ]
   },
   {
@@ -650,76 +628,77 @@ export const THEME_SETUPS: ThemeSetup[] = [
     pattern: "Descending Channel",
     timeframe: "daily",
     direction: "up",
-    stage: "confirmed",
+    stage: "retest",
     stageDate: "2026-12-24",
-    price: 211.38,
-    priceDate: "2026-12-24",
+    price: 209.3,
+    priceDate: "2026-12-30",
     target: 243.64,
-    score: 57.1,
+    score: 58.4,
     auto: true,
     why: [
-      "Break confirmed on the daily chart",
-      "Daily RSI 65 backs the upside",
-      "15.3% from here to the target",
-      "Only 12% of the move is spent"
-    ]
-  },
-  {
-    ticker: "FTAI",
-    pattern: "Descending Channel",
-    timeframe: "weekly",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-21",
-    price: 200.11,
-    priceDate: "2026-12-24",
-    target: 256.24,
-    score: 56.3,
-    auto: true,
-    why: [
-      "Break confirmed on the weekly chart",
-      "Daily RSI 62 backs the upside",
-      "28.0% from here to the target",
-      "Only 15% of the move is spent"
-    ]
-  },
-  {
-    ticker: "LYV",
-    pattern: "Descending Channel",
-    timeframe: "weekly",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-10-26",
-    price: 197.5,
-    priceDate: "2026-12-24",
-    target: 268.82,
-    score: 55.7,
-    auto: true,
-    why: [
-      "Break confirmed on the weekly chart",
-      "Daily RSI 67 backs the upside",
-      "The stock's own trend is up",
-      "36.1% from here to the target"
+      "Break confirmed on the daily chart, price back at the boundary it broke",
+      "Daily RSI 60 backs the upside",
+      "16.4% from here to the target",
+      "Only 7% of the move is spent"
     ]
   },
   {
     ticker: "TKO",
-    pattern: "Ascending Channel",
+    pattern: "Descending Channel",
+    timeframe: "weekly",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-12-21",
+    price: 224.36,
+    priceDate: "2026-12-30",
+    target: 250.58,
+    score: 55.2,
+    auto: true,
+    why: [
+      "Break confirmed on the weekly chart",
+      "Daily RSI 63 backs the upside",
+      "The stock's own trend is up",
+      "11.7% from here to the target"
+    ]
+  },
+  {
+    ticker: "GD",
+    pattern: "Descending Channel",
     timeframe: "weekly",
     direction: "up",
     stage: "signal",
     stageDate: "2026-12-21",
-    price: 227.05,
-    priceDate: "2026-12-24",
-    target: 280.24,
-    score: 54.5,
+    price: 382.86,
+    priceDate: "2026-12-30",
+    target: 449.85,
+    score: 54.1,
     auto: true,
     why: [
       "Signal candle on the weekly chart, waiting on the confirm",
-      "Daily RSI 70 backs the upside",
+      "Daily RSI 62 backs the upside",
       "The stock's own trend is up",
-      "23.4% from here to the target",
-      "Only 2% of the move is spent"
+      "17.5% from here to the target",
+      "Only 4% of the move is spent"
+    ]
+  },
+  {
+    ticker: "SHOP",
+    pattern: "Falling Wedge",
+    timeframe: "weekly",
+    direction: "up",
+    stage: "confirmed",
+    stageDate: "2026-10-05",
+    price: 176.06,
+    priceDate: "2026-12-30",
+    target: 190.81,
+    score: 54,
+    auto: true,
+    why: [
+      "Break confirmed on the weekly chart",
+      "Turning up \u2014 pivot confirmed 22 bars ago",
+      "Daily RSI 66 backs the upside",
+      "The stock's own trend is up",
+      "8.4% from here to the target"
     ]
   },
   {
@@ -729,8 +708,8 @@ export const THEME_SETUPS: ThemeSetup[] = [
     direction: "up",
     stage: "confirmed",
     stageDate: "2026-11-30",
-    price: 135.37,
-    priceDate: "2026-12-24",
+    price: 135.36,
+    priceDate: "2026-12-30",
     target: 183.17,
     score: 53.7,
     auto: true,
@@ -742,41 +721,22 @@ export const THEME_SETUPS: ThemeSetup[] = [
     ]
   },
   {
-    ticker: "NOC",
-    pattern: "Descending Channel",
-    timeframe: "daily",
-    direction: "up",
-    stage: "confirmed",
-    stageDate: "2026-12-02",
-    price: 582.24,
-    priceDate: "2026-12-24",
-    target: 750.17,
-    score: 52,
-    auto: true,
-    why: [
-      "Break confirmed on the daily chart",
-      "Daily RSI 61 backs the upside",
-      "28.8% from here to the target",
-      "Only 17% of the move is spent"
-    ]
-  },
-  {
-    ticker: "GD",
+    ticker: "LYV",
     pattern: "Descending Channel",
     timeframe: "weekly",
     direction: "up",
-    stage: "signal",
-    stageDate: "2026-12-21",
-    price: 381.32,
-    priceDate: "2026-12-24",
-    target: 449.85,
-    score: 44.7,
+    stage: "confirmed",
+    stageDate: "2026-10-26",
+    price: 193.19,
+    priceDate: "2026-12-30",
+    target: 268.82,
+    score: 48.8,
     auto: true,
     why: [
-      "Signal candle on the weekly chart, waiting on the confirm",
-      "Daily RSI 63 backs the upside",
-      "18.0% from here to the target",
-      "Only 1% of the move is spent"
+      "Break confirmed on the weekly chart",
+      "The stock's own trend is up",
+      "39.1% from here to the target",
+      "Only 22% of the move is spent"
     ]
   }
 ];

@@ -5,10 +5,10 @@ export const ALAB = defineStock({
   name: 'Astera Labs',
   sector: 'Semiconductors · AI Interconnect',
   themeColor: '#0ea5e9',
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-06',
-  currentPrice: 207.05,
+  currentPrice: 195.03,
   fairPriceRange: '$319.62 avg',  // 22 analysts, MarketBeat, Dec 24 2026
   shares0: 187,        // Q4 2026 guided diluted. TIKR Q3 actual: 184.08M weighted diluted against 174.13M basic — a 5.7% overhang, which is the SBC story below rather than a rounding difference.
   rev25: 852.5,        // FY2025 revenue $852.5M (was mis-set to $1,345M); FY26E consensus $1.91B (+124%), FY27E $2.97B
@@ -20,7 +20,7 @@ export const ALAB = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.32,       // FY2026E non-GAAP EPS: $0.56 + $0.80 + $1.32 ACTUAL + $1.64 guided. Unlike APP and AMD this one genuinely rises — Q3 came in at $1.32 against a $1.16-1.21 guide and Q4 is guided to $1.62-1.66, so the year lands 7.2% above the $4.03 consensus rather than on it. Prior: $4.03 (stockanalysis, Oct 9 2026; FY27E $6.39).
-  rsRating: 49,  // estimated by rs_rating.py, 2026-12-24 (IBD 47 on 2026-11-07)
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-29 (IBD 47 on 2026-11-07)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call

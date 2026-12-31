@@ -5,8 +5,8 @@ export const THM = defineStock({
   name: 'International Tower Hill Mines',
   sector: 'Gold Mining · Exploration & Development',
   themeColor: '#CA8A04',
-  updatedOn: '12/25',
-  currentPrice: 1.22,
+  updatedOn: '12/31',
+  currentPrice: 1.11,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$1 - $12',
@@ -19,7 +19,7 @@ export const THM = defineStock({
   beta: 0.71,
   costDebt: 0.05,
 
-  rsRating: 30,  // estimated by rs_rating.py, 2026-12-24 (IBD 44 on 2026-10-11)
+  rsRating: 29,  // estimated by rs_rating.py, 2026-12-29 (IBD 44 on 2026-10-11)
   rsTrend: 'flat',
   ratingOverride: 'HOLD',  // Added Oct 2026: pre-revenue, pre-feasibility explorer where the "DCF" is a gold-price option proxy — model STRONG BUY is not underwritable. Pinned HOLD like other pre-profit speculative names (ASTS, RKLB, ONDS).
   aiImpact: 'NEUTRAL',

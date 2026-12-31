@@ -5,7 +5,7 @@ export const CRWD = defineStock({
   name: 'CrowdStrike Holdings',
   sector: 'Cybersecurity / Endpoint Security',
   themeColor: '#e33535',
-  currentPrice: 259.64,   // post 4-for-1 split (Jul 2 2026)
+  currentPrice: 272.1,   // post 4-for-1 split (Jul 2 2026)
   fairPriceRange: '$245.76 avg',  // 52 analysts, MarketBeat, Dec 22 2026
   shares0: 1052,        // Q3 FY27 diluted 1,052M (split-adjusted). Excludes the ~1.135 new shares per ZS share the pending Zscaler deal would issue
   rev25: 4810,          // FY26A (Jan 2026); FY27E consensus $6.01B (+25%), FY28E $7.37B (+23%)
@@ -17,7 +17,7 @@ export const CRWD = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 1.28,       // FY27E (Jan 2027) non-GAAP EPS, split-adjusted = company guide $1.28 (Nov 23 2026; was $1.26 consensus in Oct). Prior $4.92 was PRE-split (≈ $1.23 post-split) and was never adjusted when the price bot moved to split prices — inflating the model ~4×.
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-24 (IBD 99 on 2026-10-10)
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29 (IBD 99 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 FY27 UPDATE (Nov 23, 2026) — AND A $43.9B DEAL TO BUY ZSCALER
@@ -61,7 +61,7 @@ export const CRWD = defineStock({
   // ─────────────────────────────────────────────────────────────────────────
 
 
-  updatedOn: '12/25',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
 

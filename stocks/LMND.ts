@@ -5,10 +5,10 @@ export const LMND = defineStock({
   name: 'Lemonade',
   sector: 'Financials · Digital Insurance',
   themeColor: '#ff0083',
-  updatedOn: '12/24',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 43.35,
+  currentPrice: 42.53,
   fairPriceRange: '$52.56 avg',  // stockanalysis.com, Dec 20 2026, 11 analysts; low, median and high not found
   shares0: 86,            // 77.9M outstanding (~$3.38B market cap) plus ~10% allowance for stock grants over five years
   rev25: 738,             // FY2025 $737.9M, derived from the quarterly table; revGrowth[0] = FY26 (guide $1,231-1,235M, +67%, inflated by ceding less premium to reinsurers)
@@ -19,7 +19,7 @@ export const LMND = defineStock({
   beta: 1.95,
   costDebt: 0.10,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 56,  // estimated by rs_rating.py, 2026-12-24
+  rsRating: 55,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 
