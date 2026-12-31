@@ -1,0 +1,347 @@
+//@version=6
+// ABCD Legs: W / M, or another leg. For 5m, 15m and 1h charts.
+//
+// One question, asked at each fib: did price turn there, or close through and keep going?
+//   A high → B low → C lower high, then price comes back down:
+//     it turns and closes above C                → W, the move down is over
+//     it closes below B                          → another leg down, target D (CD as long as AB)
+//     at D it closes below the next fib as well  → another leg down, on to the fib after that
+//   An A low → B high → C higher low is the mirror image: M, or another leg up.
+//
+// The fib math is Swing Levels' own: swings are turns of 3 ATR on closed regular-hours bars, and the ladder
+// puts A at 0, B at 1 and the extensions at 1.236 to 2. AB=CD lands on that ladder by itself: D is always
+// 2 minus how much of AB the bounce to C gave back, so C at 0.618 puts D at 1.382, 0.5 at 1.5, 0.382 at 1.618.
+// Everything is judged on closed candles and never repaints.
+indicator("ABCD Legs: W / M or another leg", "ABCD", overlay = true, max_lines_count = 50, max_labels_count = 200)
+
+// ───────────── Inputs ─────────────
+const string GRP_S = "Swings and fibs"
+const string GRP_D = "Display"
+swRev   = input.float(3.0, "Swing: a turn of at least × ATR", minval = 0.5, step = 0.5, group = GRP_S, tooltip = "Same as Swing Levels' recent swing. 2 finds about twice as many patterns, all smaller; 5 is its major swing.")
+cMin    = input.float(0.236, "C gives back this much of AB: from", minval = 0.1, maxval = 1, step = 0.01, group = GRP_S, inline = "c")
+cMax    = input.float(0.886, "to", minval = 0.1, maxval = 1, step = 0.01, group = GRP_S, inline = "c")
+rthOnly = input.bool(true, "With extended hours, read regular hours only", group = GRP_S, tooltip = "Pre- and post-market bars are skipped, so the pattern is the regular-hours chart's. Same as Swing Levels.")
+early   = input.bool(true, "Mark an early turn (W? / M?)", group = GRP_D, tooltip = "A closed candle turned at the fib, but price has not closed past C yet. Most of these do not become a W or M, so treat it as a heads-up.")
+past    = input.bool(true, "Keep past signals on the chart", group = GRP_D)
+tblPosS = input.string("Bottom right", "Table position", options = ["Top right", "Top center", "Top left", "Middle right", "Bottom right", "Bottom left", "Off"], group = GRP_D)
+tblSzS  = input.string("Normal", "Text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_D)
+upCol   = input.color(#26a69a, "Up", group = GRP_D, inline = "col")
+dnCol   = input.color(#ef5350, "Down", group = GRP_D, inline = "col")
+legCol  = input.color(#9598a1, "A-B-C-D", group = GRP_D, inline = "col")
+fibCol  = input.color(#ffb74d, "Fib in play", group = GRP_D, inline = "col")
+
+bool   tfOk   = timeframe.isminutes and (timeframe.multiplier == 5 or timeframe.multiplier == 15 or timeframe.multiplier == 60)
+string tfName = timeframe.isminutes and timeframe.multiplier == 60 ? "1h" : timeframe.period + "m"
+
+// ───────────── Swings: Swing Levels' fibZig, keeping A, B and C ─────────────
+// On a chart showing extended hours the ATR is counted on the regular session's bars alone.
+bool fibRth = rthOnly and syminfo.session == session.extended
+bool mktNow = session.ismarket
+bool barOn  = tfOk and (not fibRth or mktNow)
+var float rthA   = na
+var float rthSum = 0.0
+var int   rthN   = 0
+var float rthC1  = na
+if fibRth and mktNow
+    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))
+    rthN += 1
+    if rthN <= 14
+        rthSum += rtr
+        rthA := rthN == 14 ? rthSum / 14 : na
+    else
+        rthA := (rthA * 13 + rtr) / 14
+    rthC1 := close
+float atrAll = ta.atr(14)
+float unit   = fibRth ? rthA : atrAll
+
+// A high is a swing high once price has come down swRev ATR from it, a low a swing low once price has gone
+// that far up. Once confirmed a swing never moves.
+var int          zDir = 0
+var float        zExt = na
+var int          zT   = na
+var array<float> swP  = array.new<float>()
+var array<int>   swT  = array.new<int>()
+bool newSwing = false
+if barstate.isconfirmed and barOn and not na(unit)
+    float turn = swRev * unit
+    if zDir == 0
+        zDir := 1
+        zExt := high
+        zT   := time
+    else if zDir == 1 ? high > zExt : low < zExt
+        zExt := zDir == 1 ? high : low
+        zT   := time
+    else if (zDir == 1 ? zExt - low : high - zExt) >= turn
+        swP.push(zExt)
+        swT.push(zT)
+        if swP.size() > 3
+            swP.shift()
+            swT.shift()
+        zDir := -zDir
+        zExt := zDir == 1 ? high : low
+        zT   := time
+        newSwing := true
+
+// ───────────── The pattern ─────────────
+const int EV_NONE  = 0
+const int EV_EARLY = 1     // turned at the fib: W? or M?
+const int EV_LEG   = 2     // closed through: another leg
+const int EV_DONE  = 3     // closed past C: W or M
+const int EV_OVER  = 4     // closed past the last fib of the ladder
+
+// The fibs come in pairs: the one in play, where a turn is looked for, and the one that fails it.
+type Abcd
+    int          dir           // 1: A high, B low, so W or another leg down. -1: the mirror, M or another leg up
+    float        a
+    int          aT
+    float        b
+    int          bT
+    float        c
+    int          cT
+    array<float> play          // B, then D, then every second fib past it, as ladder ratios
+    array<float> fail          // the close through this one is another leg
+    int          k       = 0   // which pair price is at
+    bool         reached = false
+    bool         turned  = false
+    float        far           // the furthest price since C: the second low of a W, the second high of an M
+    int          farT
+    int          ev      = 0   // the last event
+    float        goal          // where a finished W or M points
+
+// the price of a ladder ratio: A at 0, B at 1
+method px(Abcd this, float r) =>
+    this.a - this.dir * r * math.abs(this.a - this.b)
+
+method inPlay(Abcd this) =>
+    this.px(this.play.get(this.k))
+
+method failAt(Abcd this) =>
+    this.px(this.fail.get(this.k))
+
+method hasNext(Abcd this) =>
+    this.k + 1 < this.play.size()
+
+var array<float> PAST_B = array.from(1.236, 1.382, 1.5, 1.618, 1.786, 2.0)
+makeAbcd(int dir, float a, int aT, float b, int bT, float c, int cT) =>
+    float back = math.abs(c - b) / math.abs(a - b)
+    float d    = 2 - back
+    array<float> play = array.from(1.0, d)
+    array<float> fail = array.from(1.0)
+    // the fibs beyond D, taken in turn as the fail line and the next one in play
+    bool asFail = true
+    for r in PAST_B
+        if r > d + 0.05
+            if asFail
+                fail.push(r)
+            else
+                play.push(r)
+            asFail := not asFail
+    // the last fib in play has nothing past it on the ladder, so it is its own fail line
+    if fail.size() < play.size()
+        fail.push(play.last())
+    Abcd.new(dir, a, aT, b, bT, c, cT, play, fail)
+
+// one closed candle; returns what happened on it
+method step(Abcd this, float near) =>
+    int   d   = this.dir
+    int   ev  = EV_NONE
+    float adv = d == 1 ? low : high
+    if na(this.far) or d * (adv - this.far) < 0
+        this.far  := adv
+        this.farT := time
+    if d * (close - this.c) > 0
+        this.goal := this.c + d * math.abs(this.c - this.far)
+        ev := EV_DONE
+    else
+        while this.k < this.play.size() and ev != EV_OVER and d * (close - this.failAt()) < 0
+            this.reached := false
+            this.turned  := false
+            if this.hasNext()
+                this.k := this.k + 1
+                ev := EV_LEG
+            else
+                ev := EV_OVER
+        if ev != EV_OVER
+            float lv = this.inPlay()
+            if d * (adv - lv) <= near
+                this.reached := true
+                // a candle that closed back on the right side of the fib, in the direction of the turn
+                if not this.turned and d * (close - lv) > 0 and d * (close - open) > 0
+                    this.turned := true
+                    ev := ev == EV_NONE ? EV_EARLY : ev
+    if ev != EV_NONE
+        this.ev := ev
+    ev
+
+var Abcd dnLeg = na     // A high: W or another leg down
+var Abcd upLeg = na     // A low: M or another leg up
+var Abcd shown = na     // the one that did something last
+int evDn = EV_NONE
+int evUp = EV_NONE
+if barstate.isconfirmed and barOn and not na(unit)
+    if newSwing and swP.size() == 3
+        float a = swP.get(0)
+        float b = swP.get(1)
+        float c = swP.get(2)
+        float back = math.abs(c - b) / math.abs(a - b)
+        if back >= cMin and back <= cMax
+            Abcd n = makeAbcd(a > b ? 1 : -1, a, swT.get(0), b, swT.get(1), c, swT.get(2))
+            // a new pattern replaces the older one of its own direction
+            if n.dir == 1
+                dnLeg := n
+            else
+                upLeg := n
+            shown := n
+    float near = 0.1 * unit
+    if not na(dnLeg)
+        evDn := dnLeg.step(near)
+        if evDn != EV_NONE
+            shown := dnLeg
+        if evDn >= EV_DONE
+            dnLeg := na
+    if not na(upLeg)
+        evUp := upLeg.step(near)
+        // the close over C that finishes a W is often also the next leg up: the W is the one shown
+        if evUp != EV_NONE and evDn != EV_DONE
+            shown := upLeg
+        if evUp >= EV_DONE
+            upLeg := na
+
+bool isW    = evDn == EV_DONE
+bool isM    = evUp == EV_DONE
+bool legDn  = evDn == EV_LEG
+bool legUp  = evUp == EV_LEG
+bool maybeW = early and evDn == EV_EARLY
+bool maybeM = early and evUp == EV_EARLY
+
+// ───────────── Signals on the chart: one per side per candle, the W or M first ─────────────
+price(float p) =>
+    str.tostring(p, format.mintick)
+
+plotSig(bool up, string txt, bool faint) =>
+    color c = up ? upCol : dnCol
+    label.new(bar_index, up ? low : high, txt, yloc = up ? yloc.belowbar : yloc.abovebar, style = up ? label.style_label_up : label.style_label_down, color = faint ? color(na) : c, textcolor = faint ? c : color.white, size = size.small)
+
+var array<label> sigs = array.new<label>()
+if isW or legUp or maybeW
+    label l = plotSig(true, isW ? "W" : legUp ? "LEG ↑" : "W?", not isW and not legUp)
+    sigs.push(l)
+if isM or legDn or maybeM
+    label l = plotSig(false, isM ? "M" : legDn ? "LEG ↓" : "M?", not isM and not legDn)
+    sigs.push(l)
+// past signals off: only the latest one stays
+if not past
+    while sigs.size() > 1
+        sigs.shift().delete()
+
+// ───────────── What to say about it ─────────────
+method what(Abcd this) =>
+    bool   dn  = this.dir == 1
+    string nm  = dn ? "W" : "M"
+    string leg = dn ? "Leg down" : "Leg up"
+    string lv  = (this.k == 0 ? "B " : this.k == 1 ? "D " : "") + price(this.inPlay())
+    switch
+        this.ev == EV_DONE => nm + ", target " + price(this.goal)
+        this.ev == EV_OVER => leg + " ran past every fib"
+        this.turned        => nm + "? turned at " + lv
+        this.reached       => "At " + lv + ": " + nm + " or leg"
+        this.k == 0        => "Waiting for B " + price(this.b)
+        => leg + ", target " + lv
+
+method ifTurn(Abcd this) =>
+    this.ev == EV_DONE ? "closed past C " + price(this.c) : this.ev == EV_OVER ? "—" : "close " + (this.dir == 1 ? "above " : "below ") + price(this.c)
+
+method ifLeg(Abcd this) =>
+    string side = this.dir == 1 ? "below " : "above "
+    this.ev >= EV_DONE ? "—" : "close " + side + price(this.failAt()) + (this.hasNext() ? " → " + price(this.px(this.play.get(this.k + 1))) : "")
+
+// ───────────── Alerts, on the close of the candle ─────────────
+alertcondition(isW, "W confirmed", "{{ticker}} {{interval}}: W, closed above C at {{close}}")
+alertcondition(isM, "M confirmed", "{{ticker}} {{interval}}: M, closed below C at {{close}}")
+alertcondition(legDn, "Another leg down", "{{ticker}} {{interval}}: another leg down, closed through the fib at {{close}}")
+alertcondition(legUp, "Another leg up", "{{ticker}} {{interval}}: another leg up, closed through the fib at {{close}}")
+alertcondition(maybeW or maybeM, "Early turn at a fib (W? / M?)", "{{ticker}} {{interval}}: turned at the fib, not confirmed yet, {{close}}")
+// "Any alert() function call" sends the same signals with their prices
+if isW or isM or legDn or legUp or maybeW or maybeM
+    alert(syminfo.ticker + " " + tfName + ": " + shown.what() + ". Close " + price(close), alert.freq_once_per_bar_close)
+
+// ───────────── The pattern on the chart, redrawn once per closed candle ─────────────
+var array<line>  lns = array.new<line>()
+var array<label> lbs = array.new<label>()
+int barMs = timeframe.in_seconds() * 1000
+
+drawLeg(int t1, float p1, int t2, float p2) =>
+    lns.push(line.new(t1, p1, t2, p2, xloc = xloc.bar_time, color = legCol, width = 2))
+
+mark(int t, float p, string txt, bool above) =>
+    lbs.push(label.new(t, p, txt, xloc = xloc.bar_time, style = above ? label.style_label_down : label.style_label_up, color = color(na), textcolor = legCol, size = size.normal))
+
+level(int t, float p, string txt, color col, string sty, int w) =>
+    lns.push(line.new(t, p, time + 3 * barMs, p, xloc = xloc.bar_time, color = col, style = sty, width = w))
+    lbs.push(label.new(bar_index + 3, p, txt + " " + price(p), style = label.style_label_left, color = color(na), textcolor = col, size = size.small))
+
+if barstate.islastconfirmedhistory or (barstate.isrealtime and barstate.isconfirmed)
+    while lns.size() > 0
+        lns.pop().delete()
+    while lbs.size() > 0
+        lbs.pop().delete()
+    if not na(shown)
+        Abcd   p    = shown
+        bool   dn   = p.dir == 1
+        color  turn = dn ? upCol : dnCol
+        color  cont = dn ? dnCol : upCol
+        string nm   = dn ? "W" : "M"
+        drawLeg(p.aT, p.a, p.bT, p.b)
+        drawLeg(p.bT, p.b, p.cT, p.c)
+        drawLeg(p.cT, p.c, p.farT, p.far)
+        mark(p.aT, p.a, "A", dn)
+        mark(p.bT, p.b, "B", not dn)
+        mark(p.cT, p.c, "C", dn)
+        if p.k > 1 or (p.k == 1 and p.reached)
+            mark(p.farT, p.far, "D", not dn)
+        if p.ev == EV_DONE
+            level(p.cT, p.c, "C", turn, line.style_solid, 1)
+            level(p.cT, p.goal, nm + " target", turn, line.style_dotted, 2)
+        else if p.ev != EV_OVER
+            level(p.cT, p.c, nm + (dn ? " above" : " below"), turn, line.style_solid, 1)
+            float r = p.play.get(p.k)
+            if p.k == 0
+                level(p.bT, p.b, "B, leg " + (dn ? "below" : "above"), cont, line.style_dotted, 2)
+            else
+                level(p.cT, p.inPlay(), (p.k == 1 ? "D " : "Fib ") + str.tostring(r, "#.###"), fibCol, line.style_dotted, 2)
+                if p.failAt() != p.inPlay()
+                    level(p.cT, p.failAt(), "Leg " + (dn ? "below" : "above"), cont, line.style_dotted, 2)
+            if p.hasNext()
+                level(p.cT, p.px(p.play.get(p.k + 1)), p.k == 0 ? "D" : "Next", cont, line.style_dotted, 1)
+
+// ───────────── Table ─────────────
+tblPos = switch tblPosS
+    "Top right"    => position.top_right
+    "Top center"   => position.top_center
+    "Top left"     => position.top_left
+    "Middle right" => position.middle_right
+    "Bottom left"  => position.bottom_left
+    => position.bottom_right
+tblSz = switch tblSzS
+    "Tiny"  => size.tiny
+    "Small" => size.small
+    "Large" => size.large
+    => size.normal
+var table tb = table.new(position.bottom_right, 2, 3, bgcolor = #0d0d12, border_color = #2a2a35, border_width = 1, frame_color = #2a2a35, frame_width = 1)
+
+row(int r, string nm, string txt, color col) =>
+    tb.cell(0, r, nm, text_color = #9e9e9e, text_halign = text.align_left, text_size = tblSz)
+    tb.cell(1, r, txt, text_color = col, text_halign = text.align_left, text_size = tblSz)
+
+if barstate.islast and tblPosS != "Off"
+    tb.set_position(tblPos)
+    if not tfOk
+        row(0, "ABCD", "Open a 5m, 15m or 1h chart", color.white)
+    else if na(shown)
+        row(0, "ABCD " + tfName, "No pattern yet", color.white)
+    else
+        bool dn = shown.dir == 1
+        color now = shown.ev == EV_DONE ? (dn ? upCol : dnCol) : shown.k > 0 and not shown.reached ? (dn ? dnCol : upCol) : fibCol
+        row(0, "ABCD " + tfName, shown.what(), now)
+        row(1, dn ? "W if" : "M if", shown.ifTurn(), color.white)
+        row(2, dn ? "Leg down if" : "Leg up if", shown.ifLeg(), color.white)
