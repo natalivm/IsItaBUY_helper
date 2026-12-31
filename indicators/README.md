@@ -9,7 +9,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `matrix_trend_btr.pine` | Matrix BTR / the "MATRIX BTM" dashboard, the cloud, the yellow MA and the BUY / SELL triangles |
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
-| `abcd_legs.pine` | ABCD: the A-B-C-D legs, the fib in play, W / M / LEG markers and a three-row table, on 5m, 15m and 1h charts |
+| `abcd_legs.pine` | ABCD: the A-B-C-D legs with W / M, their retests, the level that fails them and two paths ahead. 15m and 1h draw their own pattern, 5m follows the 15m and 1h |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
 | `rs_rating.pine` | RS: IBD-style strength against the rest of the market, 1 to 99 |
 
@@ -119,8 +119,24 @@ not been through the Pine compiler: paste it into the Pine Editor to check it.
 `abcd_legs.pine` is our own: AB=CD read as one question at each fib. Price turns there and closes past C, a W (or M);
 it closes through the next fib, another leg. The swings and the ladder are Swing Levels' `fibZig` math, copied, not
 shared, so a change there has to be carried over by hand. D needs no ratio of its own: it is 2 minus how much of AB the
-bounce to C gave back. Checked Dec 31 against a separate Python version of the rules, run outside TradingView: the same
-signal on every candle compared, over 1,900 of them. On 20 tickers (60 days of 5m and 15m, about three years of 1h),
-price that reached D became a W or M 13-17% of the time before closing through the next fib. Traded mechanically, the
-W, M and leg signals came out near zero before costs, and the early W? / M? marks lost at some of the fibs. It is a map,
-not an entry rule. It has not been through the Pine compiler from this repo: paste it into the Pine Editor to check it.
+bounce to C gave back.
+
+- **One pattern at a time.** A W or M stays in play until its target is reached or a candle closes back past C, the
+  neckline. Then it stays drawn and the next one counts.
+- **Retests.** The first candle that closes against the move gives the retest level: 0.382 to 0.618 of the last drop, or
+  the neckline once it is broken. A new low (a new high in a move up) means it held; a close past the start of the drop,
+  or back past a broken neckline, means it failed.
+- **Two paths ahead:** where the pattern goes if it holds, and the reversed one if it breaks. The levels come from the
+  rules, the timing is only drawn to fit.
+- **Each chart follows the slower one.** The 15m adds the retests of the 1h pattern. The 5m draws no pattern of its own:
+  it takes the retests of the 15m and 1h and the paths of the 15m (of the 1h while the 15m has none), always from the
+  last closed candle of that chart.
+
+Checked Dec 31 against a separate Python version of the rules, run outside TradingView, on six tickers: the same events
+on all 3,878 candles that had any on 15m and 1h, and the same slower-chart numbers on the 5m and 15m, leaving out two half
+days with gaps in the 1h data. On 20 tickers, 60% (1h) to 62% (15m) of the retests before a break made a new extreme
+before failing, where plain chance would give about 57-58%; at a broken neckline it was 45-46% against about 35%. The
+comparison leans a little toward "held", because a wick is enough for a new extreme while a fail needs a close. After a
+break the target came before a close back past the neckline 38% of the time on 15m and 29% on 1h. In the first version
+the W, M and leg signals, traded mechanically, came out near zero before costs. It is a map, not an entry rule. This
+version has not been through the Pine compiler: paste it into the Pine Editor to check it.
