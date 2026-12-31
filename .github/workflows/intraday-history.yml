@@ -1,0 +1,68 @@
+name: Pull Intraday History
+
+# Old 5-minute candles for testing the scalp rules. Started by hand: Actions > Pull Intraday
+# History > Run workflow. The candles stay in this repository's Actions cache and are never
+# committed or uploaded as an artifact, because the repository is public.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First day (YYYY-MM-DD)
+        default: '2021-01-01'
+      tickers:
+        description: Tickers, comma-separated (empty = the whole list)
+        default: ''
+  # "Run workflow" only shows up once this file is on main; until then a push to the script runs it.
+  push:
+    branches: ['claude/**']
+    paths:
+      - intraday_history.py
+      - .github/workflows/intraday-history.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intraday-history
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      START: ${{ inputs.start || '2021-01-01' }}
+      TICKERS: ${{ inputs.tickers }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore the candles pulled before
+        uses: actions/cache/restore@v4
+        with:
+          path: intraday
+          key: intraday-5m-${{ github.run_id }}
+          restore-keys: intraday-5m-
+
+      - name: Pull the history
+        id: pull
+        run: |
+          if [ -z "$ALPACA_KEY_ID" ] || [ -z "$ALPACA_SECRET_KEY" ]; then
+            echo "::warning::Add the secrets ALPACA_KEY_ID and ALPACA_SECRET_KEY, then run this again."
+            exit 0
+          fi
+          set -o pipefail
+          python3 intraday_history.py --start "$START" --tickers "$TICKERS" | tee report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "done=1" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the candles
+        if: steps.pull.outputs.done == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: intraday
+          key: intraday-5m-${{ github.run_id }}

@@ -32,3 +32,6 @@ __pycache__/
 
 # Generated at build time by the split-stored-setups plugin in vite.config.ts.
 public/setups/
+
+# 5-minute candles pulled by intraday_history.py: not ours to republish, and the repo is public
+/intraday/
