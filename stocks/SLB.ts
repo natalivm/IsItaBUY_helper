@@ -5,10 +5,10 @@ export const SLB = defineStock({
   name: 'SLB',
   sector: 'Oilfield Services & Equipment',
   themeColor: '#0014dc',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 47.66,
+  currentPrice: 47.07,
   fairPriceRange: '$44 - $71',  // stockanalysis, Dec 18 2026; average $61.76
   shares0: 1480,  // stockanalysis, Nov 2026
   rev25: 35710,  // FY2025; revGrowth[0] = FY26 (consensus $37.1B)
@@ -20,8 +20,8 @@ export const SLB = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.44,  // FY2026E adjusted EPS consensus (range $2.30-2.56), a down year from $2.93 in FY25, so not normalized further. FY27 consensus not found; forward P/E of 15.8 implies ~$2.89 NTM
-  rsRating: 75,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'flat',
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 44, targetMedian: 63, targetHigh: 71, numAnalysts: 30 },  // stockanalysis, Dec 18 2026
 

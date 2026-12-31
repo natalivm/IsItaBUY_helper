@@ -312,6 +312,18 @@
     "lastPrice": 3055.06
   },
   {
+    "ticker": "AZO",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-29",
+    "confirm": 2951.8,
+    "invalidation": 3060.8,
+    "target": 2333.34,
+    "lastPrice": 3050.76
+  },
+  {
     "ticker": "B",
     "pattern": "Falling Wedge",
     "timeframe": "daily",
@@ -1342,6 +1354,18 @@
     "invalidation": 51.38,
     "target": 41.23,
     "lastPrice": 51.93
+  },
+  {
+    "ticker": "P",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-29",
+    "confirm": 134.33,
+    "invalidation": 134.06,
+    "target": 153.29,
+    "lastPrice": 139.17
   },
   {
     "ticker": "PAAS",

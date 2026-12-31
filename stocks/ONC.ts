@@ -5,10 +5,10 @@ export const ONC = defineStock({
   name: 'BeOne Medicines',
   sector: 'Biotech · Oncology',
   themeColor: '#e31b23',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 452.14,
+  currentPrice: 455.67,
   fairPriceRange: '$461.99 avg',  // 15 analysts, MarketBeat, Dec 24 2026
   shares0: 121,  // ADS (1 ADS = 13 shares): 117.3M diluted in Q3, plus ~3% allowance for stock compensation
   rev25: 5340,  // FY2025A; revGrowth[0] = FY26 (guide $6.9-7.0B), [1] = FY27 (consensus $7.78B before the raise)
@@ -19,7 +19,7 @@ export const ONC = defineStock({
   beta: 0.8,  // published 0.63; 0.8 used so the discount rate is not flattered
   costDebt: 0.045,  // est.
   modelType: 'DCF_ADVANCED',  // FCF-generative; GAAP EPS is still scaling and distorted by tax items
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

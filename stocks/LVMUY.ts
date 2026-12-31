@@ -5,10 +5,10 @@ export const LVMUY = defineStock({
   name: 'LVMH (US ADR)',
   sector: 'Luxury Goods',
   themeColor: '#5b4636',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 78.84,
+  currentPrice: 77.99,
   fairPriceRange: '$93 - $132.2',
   shares0: 2480,
   rev25: 90500,
@@ -20,7 +20,7 @@ export const LVMUY = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 4.99,  // FY26E €22.27 (Oct 19 2026) ÷ 5 (five ADRs per share) at ~1.12 USD/EUR; FY27E is €24.14
-  rsRating: 54,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 53,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 93, targetMedian: 109.8, targetHigh: 132.2, numAnalysts: 27, asOf: 'Oct 19, 2026' },  // S&P Global consensus via stockanalysis.com

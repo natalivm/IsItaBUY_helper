@@ -5,11 +5,11 @@ export const NUE = defineStock({
   name: 'Nucor',
   sector: 'Steel',
   themeColor: '#00843d',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-27',  // Nucor release, Dec 17 2026
-  currentPrice: 283.85,
+  currentPrice: 278.15,
   fairPriceRange: '$293.86 avg',  // 16 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Buy', targetAvg: 293.86, numAnalysts: 16, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $226-310, median $290.50 (Oct)
   shares0: 224.5,  // est.: 226.7M Q3 diluted average less ~2.4M bought in Q4
@@ -22,8 +22,8 @@ export const NUE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 20.8,  // FY26E: nine months 14.06 plus the Q4 guide midpoint 6.75. FY25 was 7.71; FY27E 20.95 (Oct, before the guide)
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'rising',
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // data centers use steel, but tariffs and price drive results
 
   // Q3 2026 (reported Oct 26): sales $11.25B, EPS $5.80, net earnings $1.32B, EBITDA $2.28B.

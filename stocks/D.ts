@@ -5,10 +5,10 @@ export const D = defineStock({
   name: 'Dominion Energy',
   sector: 'Regulated Electric & Gas Utility',
   themeColor: '#0072ce',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.07,
+  currentPrice: 66.26,
   fairPriceRange: '$70.83 avg',  // 16 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Hold', targetAvg: 70.83, numAnalysts: 16, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 880,  // 879.6M outstanding (stockanalysis, Dec 2026)
@@ -21,7 +21,7 @@ export const D = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.6,  // FY2026E operating EPS: guide $3.45-3.69, company expects the top half. FY27 consensus not found; forward P/E of 17.4 implies ~$3.67 NTM
-  rsRating: 88,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // signed all-stock deal with NEE (0.8138 shares): price tracks the exchange ratio, spread ~2.6% on Dec 24

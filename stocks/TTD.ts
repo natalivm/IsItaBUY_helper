@@ -5,10 +5,10 @@ export const TTD = defineStock({
   name: 'The Trade Desk',
   sector: 'Advertising Technology',
   themeColor: '#0099fa',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 14.79,
+  currentPrice: 14.23,
   fairPriceRange: '$17.69 avg',  // 38 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Sell', targetAvg: 17.69, numAnalysts: 38, asOf: 'Dec 23, 2026' },  // MarketBeat, "Reduce": 4 Buy / 25 Hold / 9 Sell, after the latest report.
   shares0: 472.89,  // Dec 2026
@@ -21,7 +21,7 @@ export const TTD = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.19,  // non-GAAP EPS implied by a 13x forward P/E at $15.50 (stockanalysis, Dec 18), taken as next 12 months. FY26E/FY27E not fetched. TTM GAAP EPS is $0.69
-  rsRating: 73,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 71,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

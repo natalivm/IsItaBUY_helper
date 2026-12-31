@@ -5,10 +5,10 @@ export const APH = defineStock({
   name: 'Amphenol Corp',
   sector: 'Electronic Components · Interconnect',
   themeColor: '#38bdf8',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-08',
-  currentPrice: 78.38,
+  currentPrice: 77.75,
   fairPriceRange: '$85 - $116',  // stockanalysis.com analyst target range, Oct 8 2026
   // 2-FOR-1 SPLIT EFFECTIVE SEP 3 2026. This was 1278 — PRE-split — while currentPrice and baseEps
   // were both already post-split, so the file carried a market cap of half the real one ($95.3B
@@ -28,8 +28,8 @@ export const APH = defineStock({
                        // Was $2.68, the Oct 8 figure, which the Q3 beat has overtaken. Post-split basis
                        // throughout. TIKR's NTM P/E of 21.39x implies $3.49 for the next twelve months,
                        // which brackets FY27 and sits above the $3.33 FY27E this file carried.
-  rsRating: 81,  // estimated by rs_rating.py, 2026-12-28 (IBD 98 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-29 (IBD 98 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 29, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

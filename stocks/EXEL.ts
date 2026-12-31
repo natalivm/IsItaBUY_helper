@@ -5,10 +5,10 @@ export const EXEL = defineStock({
   name: 'Exelixis',
   sector: 'Biotech · Oncology',
   themeColor: '#00a19a',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 67.35,
+  currentPrice: 67.08,
   fairPriceRange: '$41 - $78',  // 17 analysts, avg $61.36 (stockanalysis, Nov 2026)
   shares0: 244,  // stockanalysis, Dec 2026
   rev25: 2320,  // FY2025A; revGrowth[0] = FY26 (guide $2.50-2.55B, consensus ~$2.56B)
@@ -20,7 +20,7 @@ export const EXEL = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.75,  // FY26E non-GAAP consensus (Nov 2026, range $3.49-3.94); FY27E $4.27 (+14%)
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

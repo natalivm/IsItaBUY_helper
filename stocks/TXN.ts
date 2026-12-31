@@ -5,10 +5,10 @@ export const TXN = defineStock({
   name: 'Texas Instruments',
   sector: 'Semiconductors · Analog & Embedded',
   themeColor: '#c8102e',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 292.01,
+  currentPrice: 287.08,
   fairPriceRange: '$342 avg, $385 high',  // 35 analysts, avg $341.55; Baird and Cantor at $385 (Dec 2026 coverage). Low not found.
   shares0: 911,           // ~910M shares on the Apr 15 2026 10-Q cover; buybacks were small this year ($636M TTM)
   rev25: 17680,           // FY2025 revenue ~$17.7B (Q3'25 $4.73B implied by Q3'26 +28%); revGrowth[0] = FY26 (~$22.3B: Q2 +23%, Q3 $6.06B, Q4 guide $5.8-6.3B)
@@ -20,7 +20,7 @@ export const TXN = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 9.06,          // FY2026E EPS, consensus ~$9.06 (Dec 2026); FY27E ~$11.60 (+28%, up from ~$10.10 ninety days earlier), high $13.50
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // data-center sales nearly doubled, but it is still a minority of an industrial/auto-driven book
 

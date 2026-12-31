@@ -5,10 +5,10 @@ export const AAPL = defineStock({
   name: 'Apple',
   sector: 'Consumer Electronics · Devices & Services',
   themeColor: '#a3aaae',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 343.4,
+  currentPrice: 339.98,
   fairPriceRange: '$250 - $425 ($350 avg)',  // stockanalysis.com, Dec 21 2026
   shares0: 14530,         // 14.53B (stockanalysis, Dec 24 2026)
   rev25: 478830,          // FY26A (Sep 26 2026) $478.83B; revGrowth[0] = FY27 (consensus $528.7B, +10%)
@@ -20,8 +20,8 @@ export const AAPL = defineStock({
   costDebt: 0.035,        // est.
   modelType: 'EPS_PE',
   baseEps: 9.41,          // FY27E GAAP consensus (range 8.16-10.06) vs FY26A $8.98 (+5%). FY28E is paywalled: not found
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'falling',
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // no AI revenue line in reported results; Siri AI is a cost so far
 
   // Q4 FY26 (reported Nov 2, 2026)

@@ -5,10 +5,10 @@ export const MOD = defineStock({
   name: 'Modexus Solutions, Inc.',
   sector: 'Industrials · Data Center Cooling & HVAC',
   themeColor: '#b91c1c',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 253.77,
+  currentPrice: 253.54,
   fairPriceRange: '$267.35 cash deal',  // Samsung Electronics agreement, announced Dec 8-9 2026; street avg $254.73, Hold, 9 analysts, Dec 13
   shares0: 53.2,  // stockanalysis.com, Dec 2026
   rev25: 2066,  // est. FY26 (ended Mar 2026) CONTINUING sales: FY27 guide $3.1-3.2B is +50-55%. Reported total was $3.18B with the unit since spun off
@@ -20,7 +20,7 @@ export const MOD = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.5,  // est. FY27 continuing: $485M EBITDA less ~$59M D&A, $28M interest, $100M tax. The $6.51 consensus (Oct) still included the spun unit; the Dec forward P/E implies ~$8.04 for the next 12 months
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // data center sales +95%, orders above $1B in the quarter
   ratingOverride: 'HOLD',  // signed $267.35 cash takeover by Samsung Electronics: the price tracks the deal, not the model

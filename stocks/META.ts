@@ -5,7 +5,7 @@ export const META = defineStock({
   name: 'Meta Platforms',
   sector: 'Social Media / Digital Advertising / AI',
   themeColor: '#1877F2',
-  currentPrice: 722.07,
+  currentPrice: 705.19,
   fairPriceRange: '$685 - $1,050',  // stockanalysis.com analyst target range (Dec 11 2026)
   shares0: 2556.24,     // TIKR, Nov 6 2026 ($610.15 x 2,556.24 gives the $1,559,691M cap)
   rev25: 256910,         // FY2026E consensus $256.9B (+28%, Dec 11 2026): Q1 $56.3B + Q2 $60.8B + Q3A $64.6B + Q4 guide $73-76B; FY27E $313.3B (+22%)
@@ -18,10 +18,10 @@ export const META = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 29.36,        // FY2026E EPS consensus (58 analysts, range $26.50-30.58, stockanalysis Dec 11 2026). FY27E $35.56 (+21%, was $33.83 in October). Absorbs Q3's $9.89B legal charge. Prior: $29.80 (Oct 23).
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-28 (IBD 81 on 2026-10-24)
-  rsTrend: 'rising',
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-29 (IBD 81 on 2026-10-24)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-08',
   nextEarningsOn: '2027-01-27',  // Yahoo, Dec 27 2026 (estimated)

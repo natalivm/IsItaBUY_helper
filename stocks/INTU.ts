@@ -5,7 +5,7 @@ export const INTU = defineStock({
   name: 'Intuit Inc.',
   sector: 'Software / SMB Finance & Tax',
   themeColor: '#0077c5',
-  currentPrice: 277.85,
+  currentPrice: 275.7,
   fairPriceRange: '$383.46 avg',  // 32 analysts, MarketBeat, Dec 24 2026
   shares0: 268,        // Q1 FY27 diluted 268M (281M a year earlier)
   rev25: 21400,        // FY26A (Jul 2026) $21.4B (+14%) — base year; revGrowth[0] = FY27 (guide cut Nov 2026 to $23.08-23.37B, +8-9%; still includes Mailchimp)
@@ -17,11 +17,11 @@ export const INTU = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 20.24,      // FY27E GAAP EPS = guide midpoint $20.12-20.36 (+22-24%; Aug 25 2026, REITERATED Nov 19 2026, excludes the Mailchimp sale). FY27 non-GAAP guide $22.88-23.12 now INCLUDES SBC (~$2.0B). FY26A GAAP $16.46. Prior $15.59 was the FY26 GAAP guide.
-  rsRating: 66,  // estimated by rs_rating.py, 2026-12-28 (IBD 58 on 2026-10-10)
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-29 (IBD 58 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'DISRUPTION_RISK',
   ratingOverride: 'BUY',  // Q4 FY26 review: at ~15× FY27 GAAP EPS guidance (+22-24%) the stock prices heavy AI disruption, RS has recovered (3→58, rising) and the bear case now models real disruption (1% EPS CAGR at 11×). The base case lands right at the 16% STRONG BUY line, so pin BUY — disruption risk to TurboTax argues against STRONG BUY.
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
 

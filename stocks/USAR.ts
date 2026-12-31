@@ -5,10 +5,10 @@ export const USAR = defineStock({
   name: 'USA Rare Earth',
   sector: 'Rare Earths & Magnets',
   themeColor: '#dc2626',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 7.24,
+  currentPrice: 6.63,
   fairPriceRange: '$32.29 avg',  // MarketBeat, Nov 29 2026
   analystConsensus: { rating: 'Buy', targetAvg: 32.29, asOf: 'Nov 29, 2026' },  // MarketBeat, after the latest report. Rating still Buy on Dec 19, but the average predates the December share sale. Before Q3: $21-45, median $34
   shares0: 495,  // 375.3M (stockanalysis, Dec 6 2026) + 55.4M sold Dec 14 + ~15% allowance (est.) for equity the Commerce deal requires
@@ -20,7 +20,7 @@ export const USAR = defineStock({
   beta: 2.99,
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 26,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 28,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

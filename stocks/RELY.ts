@@ -5,10 +5,10 @@ export const RELY = defineStock({
   name: 'Remitly',
   sector: 'Financials · Digital Remittances',
   themeColor: '#3b82f6',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 26.81,
+  currentPrice: 26.63,
   fairPriceRange: '$29.10 avg',  // 11 analysts, MarketBeat, Dec 10 2026
   shares0: 225,           // Q3 diluted, est. from ~$67.6M net income / $0.30; 211.7M basic in Oct 2026 (~$5.8B market cap)
   rev25: 1640,            // FY2025A; revGrowth[0] = FY26 (~$1.99B: consensus, and the sum of reported quarters plus the Q4 guide)
@@ -19,7 +19,7 @@ export const RELY = defineStock({
   beta: 1.1,              // published 0.39 would give a ~6% discount rate, too low for this risk; model default used instead
   costDebt: 0.06,         // est., not in use with no debt
   modelType: 'DCF_ADVANCED',
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

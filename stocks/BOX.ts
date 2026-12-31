@@ -5,10 +5,10 @@ export const BOX = defineStock({
   name: 'Box, Inc.',
   sector: 'Software · Content Management',
   themeColor: '#0061d5',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 45.63,
+  currentPrice: 46.54,
   fairPriceRange: '$53.14 avg',  // 8 analysts, MarketBeat, Dec 14 2026
   shares0: 137.2,         // stockanalysis (Nov 8 2026 copy); company guides ~146M diluted for Q4
   rev25: 1177,            // FY2026 (Jan 2026) $1.18B; revGrowth[0] = FY27 (guide ~$1.3B, +10%)
@@ -20,7 +20,7 @@ export const BOX = defineStock({
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',
   baseEps: 1.58,          // FY27 non-GAAP guide (Dec 1 2026). FY28 consensus $1.74 (Oct 2026, pre-report), +10%
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

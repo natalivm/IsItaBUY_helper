@@ -5,10 +5,10 @@ export const UFPT = defineStock({
   name: 'UFP Technologies',
   sector: 'Healthcare · Medical Device Contract Manufacturing',
   themeColor: '#0f766e',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 323.38,
+  currentPrice: 322.16,
   fairPriceRange: '$350 - $365',  // 4 analysts, avg/median $357.50 (stockanalysis, page stored Dec 19 2026)
   analystConsensus: { rating: 'Buy', targetLow: 350, targetMedian: 357.5, targetHigh: 365, numAnalysts: 4 },  // same source and date
   shares0: 7.75,  // stockanalysis; Q3 diluted average 7.81M
@@ -21,7 +21,7 @@ export const UFPT = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 10.8,  // FY2026E adjusted EPS consensus $10.80 (range 10.75-10.86); FY25A $9.76. FY27 consensus not found (paywalled)
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

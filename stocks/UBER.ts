@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const UBER = defineStock({
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'UBER',
   name: 'Uber Technologies',
   sector: 'Mobility & Delivery Platform',
   themeColor: '#22c55e',
-  currentPrice: 58.86,
+  currentPrice: 58.27,
   fairPriceRange: '$46 - $150',  // stockanalysis.com analyst target range (Dec 14 2026)
   shares0: 2040,           // 2.04B (stockanalysis, Oct 2026) — buybacks continue
   rev25: 52020,            // FY2025 actual $52.0B; revGrowth[0] = FY26 (consensus $57.8B, +11% — business-model changes cut ~8pts vs GB growth), FY27E $66.8B (+15%, Oct 2026)
@@ -18,7 +18,7 @@ export const UBER = defineStock({
   debt: 15700,             // Sep 30 2026 long-term debt (8-K; $10.5B at YE25)
   beta: 1.35,
   costDebt: 0.065,
-  rsRating: 62,  // estimated by rs_rating.py, 2026-12-28 (IBD 46 on 2026-10-11)
+  rsRating: 58,  // estimated by rs_rating.py, 2026-12-29 (IBD 46 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 4, 2026)

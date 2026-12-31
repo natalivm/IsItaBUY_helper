@@ -5,10 +5,10 @@ export const MHVIY = defineStock({
   name: 'Mitsubishi Heavy Industries (US ADR)',
   sector: 'Aerospace & Defense',
   themeColor: '#cc0000',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q2 FY26',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 10.97,
+  currentPrice: 10.81,
   fairPriceRange: '$9.5 - $20.3',
   shares0: 6720,
   rev25: 31500,
@@ -20,7 +20,7 @@ export const MHVIY = defineStock({
   costDebt: 0.02,
   modelType: 'EPS_PE',
   baseEps: 0.415,  // FY3/27 company forecast ¥130.91 (raised Nov 6 2026 from ¥113.09) ÷ 2 (two ADRs per share, worked out from prices) at ~¥157.7 per USD
-  rsRating: 62,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 9.5, targetMedian: 18.1, targetHigh: 20.3, numAnalysts: 16, asOf: 'Oct 2, 2026' },  // S&P Global consensus via stockanalysis.com

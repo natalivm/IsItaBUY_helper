@@ -5,10 +5,10 @@ export const VRT = defineStock({
   name: 'Vertiv Holdings Co',
   sector: 'Electrical Equipment / Data Center Power & Cooling',
   themeColor: '#0a9396',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 183.45,
+  currentPrice: 180.58,
   fairPriceRange: '$200 - $416',  // stockanalysis.com analyst target range, Dec 4 2026
   shares0: 393,           // Q2 2026 diluted shares 392.7M; mkt cap ~$95B
   rev25: 10230,           // FY2025 revenue $10,229.9M (+27.7% YoY); FY26 guide $14.45-14.85B (+43% incl. M&A, raised at Q3), FY26E consensus $14.72B; FY27E $18.27B is pre-Q3
@@ -20,8 +20,8 @@ export const VRT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 7.19,          // FY2026E adj EPS consensus, post-Q3 (31 analysts, range $7.13-7.32, stockanalysis Dec 4 2026); guide $7.10-7.20. GAAP EPS guide midpoint $6.29. Last FY27E consensus found is $9.18, from before Q3. Prior: $7.15 (guide midpoint). TTM GAAP EPS $3.98; adj excludes heavy intangible amortization. Analyst path: $6.49→$8.85→$11.29→$13.62→$17.25 (FY26-30, ~27% CAGR).
-  rsRating: 51,  // estimated by rs_rating.py, 2026-12-28 (IBD 71 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-29 (IBD 71 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 
   // Q3 2026 UPDATE (Oct 28, 2026)

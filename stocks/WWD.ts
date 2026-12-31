@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const WWD = defineStock({
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'WWD',
   name: 'Woodward, Inc.',
   sector: 'Aerospace & Defense',
   themeColor: '#3b82f6',
-  currentPrice: 369.35,
+  currentPrice: 366.77,
   fairPriceRange: '$380 – $487',  // stockanalysis.com analyst target range (Dec 4 2026)
   shares0: 59.05,       // 59.05M (stockanalysis, Oct 2026) — buybacks
   rev25: 4357,          // FY26A (Sep 2026) base year, was FY25 $3,570M; revGrowth[0] = FY27 (guide +6-10%; consensus $4.74B, +8.8%)
@@ -20,8 +20,8 @@ export const WWD = defineStock({
   costDebt: 0.052,
   modelType: 'EPS_PE',
   baseEps: 10.73,       // FY27E (Sep 2027) adj. EPS consensus, Dec 4 2026 (guide $10.20-10.70; FY26A $9.78). Rolled from FY26E $9.48 once FY26 was reported.
-  rsRating: 88,  // estimated by rs_rating.py, 2026-12-28 (IBD 67 on 2026-10-11)
-  rsTrend: 'rising',
+  rsRating: 86,  // estimated by rs_rating.py, 2026-12-29 (IBD 67 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Nov 18, 2026)
   // ─────────────────────────────────────────────────────────────────────────

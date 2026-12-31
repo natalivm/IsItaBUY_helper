@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const MLM = defineStock({
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   ticker: 'MLM',
   name: 'Martin Marietta Materials',
   sector: 'Building Materials · Aggregates & Heavy Construction Materials',
   themeColor: '#5b7f3b',
-  currentPrice: 566.05,
+  currentPrice: 558.27,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$623.60 avg',  // 21 analysts, MarketBeat, Dec 17 2026; the last full range was $496-800 on Oct 19, before Q3
@@ -22,7 +22,7 @@ export const MLM = defineStock({
   modelType: 'EPS_PE',
   baseEps: 15.27,              // FY26E adj. EPS consensus after the Q3 miss (MarketBeat, Dec 17 2026; was $16.96). 9M is $12.48, so it implies ~$2.79 for Q4 with a full quarter of LNA interest and shares — depressed by acquired-inventory step-up charges and energy costs; FY25A $18.77; FY27E $21.61 is from Oct, before the miss
 
-  rsRating: 86,  // estimated by rs_rating.py, 2026-12-28 (IBD 21 on 2026-10-11)
+  rsRating: 87,  // estimated by rs_rating.py, 2026-12-29 (IBD 21 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 4, 2026)

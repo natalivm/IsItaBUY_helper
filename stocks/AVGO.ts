@@ -5,10 +5,10 @@ export const AVGO = defineStock({
   name: 'Broadcom Inc.',
   sector: 'Semiconductors / Enterprise Software',
   themeColor: '#7c4dff',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 397.98,
+  currentPrice: 393.69,
   fairPriceRange: '$350 - $690',  // stockanalysis.com analyst target range, Dec 10 2026
   shares0: 4932,        // Q4 FY26 non-GAAP diluted
   rev25: 106531,       // FY26A (Nov 1 2026) — base year; revGrowth[0] = FY27 (consensus $179.2B, +68%)
@@ -18,7 +18,7 @@ export const AVGO = defineStock({
   debt: 57223,         // Nov 1 2026, all long-term
   beta: 0.80,
   costDebt: 0.035,
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-28 (IBD 86 on 2026-10-10)
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-29 (IBD 86 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Dec 9, 2026) — fiscal year complete

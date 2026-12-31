@@ -5,7 +5,7 @@ export const VST = defineStock({
   name: 'Vistra Corp',
   sector: 'Utilities / Power',
   themeColor: '#facc15',
-  currentPrice: 146.81,
+  currentPrice: 142.48,
   fairPriceRange: '$106 - $270',  // stockanalysis.com analyst target range (Dec 7 2026)
   shares0: 339,        // Nov 2 2026 (Q3 release)
   rev25: 17740,        // FY2025A (was 19,600); revGrowth[0] = FY26 (consensus $22.5B, +27% incl. Lotus plants), FY27E $24.1B (+7%)
@@ -17,10 +17,10 @@ export const VST = defineStock({
   costDebt: 0.056,
   modelType: 'EPS_PE',
   baseEps: 8.7,        // FY26E adj. EPS consensus (stockanalysis, Dec 7 2026; range $7.68-9.24). Was $8.78 pre-Q3; FY27E $10.42 is from Oct 7 (paywalled since). Prior $10.0 was above the FY26 consensus.
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-28 (IBD 77 on 2026-10-11)
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-29 (IBD 77 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   // Q3 2026 UPDATE (Nov 6, 2026)

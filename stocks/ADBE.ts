@@ -5,10 +5,10 @@ export const ADBE = defineStock({
   name: 'Adobe',
   sector: 'Software · Creative & Digital Experience',
   themeColor: '#fa0f00',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 205.01,
+  currentPrice: 201.79,
   fairPriceRange: '$237.96 avg',  // 34 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Hold', targetAvg: 237.96, numAnalysts: 34, asOf: 'Dec 16, 2026' },  // MarketBeat, 6 Buy / 22 Hold / 6 Sell, after the latest report.
   shares0: 380,  // Q1 FY27 guided diluted count; period-end count and market cap not verified
@@ -21,7 +21,7 @@ export const ADBE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 28.1,  // FY27 non-GAAP guide midpoint ($28.00-28.20) vs FY26A $24.52 (+15%). GAAP guide $21.25-21.45. FY28E not found
-  rsRating: 64,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',  // ARR growth guided to slow from 9.5% to ~3%
 

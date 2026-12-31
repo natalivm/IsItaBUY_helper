@@ -5,7 +5,7 @@ export const SHOP = defineStock({
   name: 'Shopify',
   sector: 'E-commerce Infrastructure / Payments',
   themeColor: '#95BF47',
-  currentPrice: 177.28,
+  currentPrice: 176.06,
   fairPriceRange: '$120 - $220',  // stockanalysis.com analyst target range, Nov 5 2026
   shares0: 1291,       // Q3 2026 diluted weighted average (was 1,307M)
   rev25: 11600,
@@ -17,10 +17,10 @@ export const SHOP = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 1.91,       // FY2026E non-GAAP EPS — stockanalysis.com consensus (Nov 5 2026, range $1.76-2.06; unchanged by the Q3 print). FY27E was $2.45 on Oct 8, not re-checked. Raised from $1.82 after Q2 2026 beat. Prior: ~$1.82 on 06/26 spot-check. Q1 2026 (qtr end Mar 31): rev $3.17B +34% YoY, adj EPS $0.36 (beat), GMV $101B +35%, FCF ~15% margin. Base CAGR (28%) + exit P/E (45) unchanged — already aligned with consensus.
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-28 (IBD 99 on 2026-10-10)
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-29 (IBD 99 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
 

@@ -5,10 +5,10 @@ export const TFC = defineStock({
   name: 'Truist Financial Corporation',
   sector: 'Regional Banking',
   themeColor: '#4c1d95',
-  updatedOn: '12/29',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 42.79,
+  currentPrice: 42.04,
   fairPriceRange: '$37 - $58',
   shares0: 1200,
   rev25: 20520,
@@ -20,7 +20,7 @@ export const TFC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.67,  // FY26E non-GAAP consensus (Dec 24 2026); FY27E $4.89
-  rsRating: 68,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 69,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetLow: 37, targetMedian: 53, targetHigh: 58, numAnalysts: 22, asOf: 'Dec 24, 2026' },  // S&P Global consensus via stockanalysis.com

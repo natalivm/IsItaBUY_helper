@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ROAD = defineStock({
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'ROAD',
   name: 'Construction Partners, Inc.',
   sector: 'Infrastructure Construction · Road & Highway',
   themeColor: '#f59e0b',
-  currentPrice: 72.33,
+  currentPrice: 70.7,
   fairPriceRange: '$80 - $120',  // stockanalysis.com, five analyst targets set after the Q4 miss (Nov 9-23 2026)
   shares0: 56.42,              // Q4 FY26 diluted
   rev25: 3674,                 // FY 09/2026 revenue $3,674M (rolled from FY25 $2,812M); revGrowth[0] = FY27 (guide $4.175-4.275B, +15%)
@@ -22,8 +22,8 @@ export const ROAD = defineStock({
   modelType: 'EPS_PE',
   baseEps: 3.19,               // FY27E (Sep 2027) adj. EPS = guided adj. net income midpoint $180.0M ($174.6-185.4M) / 56.42M diluted shares. FY26A was $2.75 ($154.5M / 56.25M) against the $3.10 this file used. Old FY27E consensus was $3.82.
 
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-28 (IBD 51 on 2026-10-11)
-  rsTrend: 'rising',
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-29 (IBD 51 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   // Q4 FY26 UPDATE (Nov 19, 2026)
   // ─────────────────────────────────────────────────────────────────────────

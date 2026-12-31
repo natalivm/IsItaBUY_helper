@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const SPGI = defineStock({
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   ticker: 'SPGI',
   name: 'S&P Global',
   sector: 'Financial Data',
   themeColor: '#c5a44e',
-  currentPrice: 471.05,
+  currentPrice: 469.74,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
   fairPriceRange: '$525.22 avg',  // 20 analysts, MarketBeat, Dec 3 2026
@@ -18,8 +18,8 @@ export const SPGI = defineStock({
   debt: 15750,
   beta: 0.9,
   costDebt: 0.05,
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-28 (IBD 80 on 2026-10-11)
-  rsTrend: 'flat',
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-29 (IBD 80 on 2026-10-11)
+  rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 28, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

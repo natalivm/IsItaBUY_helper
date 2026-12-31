@@ -5,10 +5,10 @@ export const CRWV = defineStock({
   name: 'CoreWeave',
   sector: 'AI Cloud Infrastructure',
   themeColor: '#2741e7',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 56.46,
+  currentPrice: 53.82,
   fairPriceRange: '$39 - $268, median $105',  // 44 analysts, stockanalysis.com, Dec 11 2026
   shares0: 600,  // 556.1M outstanding (Dec 2026) + ~8% est. for RSUs and future issuance
   rev25: 5130,  // FY2025A; revGrowth[0] = FY26, guide $13.0-13.3B
@@ -19,7 +19,7 @@ export const CRWV = defineStock({
   beta: 2.5,  // est.: above-market risk without the full crypto/IPO-era reading
   costDebt: 0.09,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 44,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 44,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // AI compute is the whole business
   analystConsensus: { rating: 'Buy', targetLow: 39, targetMedian: 105, targetHigh: 268, numAnalysts: 44 },  // stockanalysis.com, Dec 11 2026

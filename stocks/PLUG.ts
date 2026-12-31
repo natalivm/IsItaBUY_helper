@@ -5,10 +5,10 @@ export const PLUG = defineStock({
   name: 'Plug Power',
   sector: 'Clean Energy · Hydrogen & Fuel Cells',
   themeColor: '#38bdf8',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1.07,
+  currentPrice: 1.06,
   fairPriceRange: '$2.64 avg',  // 18 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Hold', targetAvg: 2.64, numAnalysts: 18, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 4 Buy / 11 Hold / 2 Sell, after the latest report. Before it: $0.75-7, median $4
   shares0: 1770,  // Q3 diluted average 1,537M (1,398M outstanding) + ~15% allowance (est.) for future share sales
@@ -20,7 +20,7 @@ export const PLUG = defineStock({
   beta: 2.18,
   costDebt: 0.09,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 32,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 31,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

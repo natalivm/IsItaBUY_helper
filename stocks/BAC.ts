@@ -5,10 +5,10 @@ export const BAC = defineStock({
   name: 'Bank of America Corporation',
   sector: 'Diversified Banking',
   themeColor: '#012169',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 47.19,
+  currentPrice: 46.7,
   fairPriceRange: '$56 - $71',
   shares0: 6900,
   rev25: 113100,
@@ -20,7 +20,7 @@ export const BAC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.51,  // FY26E consensus (Oct 19 2026, after Q3); FY27E $5.19
-  rsRating: 63,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 56, targetMedian: 62.5, targetHigh: 71, numAnalysts: 25, asOf: 'Oct 19, 2026' },  // S&P Global consensus via stockanalysis.com

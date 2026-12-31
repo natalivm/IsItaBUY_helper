@@ -5,10 +5,10 @@ export const WULF = defineStock({
   name: 'TeraWulf',
   sector: 'AI Data Centers · Bitcoin Mining',
   themeColor: '#3ba776',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 10.61,
+  currentPrice: 9.79,
   fairPriceRange: '$15 - $65, median $30',  // 25 analysts, stockanalysis.com, Nov 2026
   shares0: 574,  // Q3 diluted average; 501.4M outstanding. Includes warrants
   rev25: 168.46,  // FY2025A; revGrowth[0] = FY26
@@ -19,8 +19,8 @@ export const WULF = defineStock({
   beta: 2.5,  // est.; measured 4.28 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 43,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'rising',
+  rsRating: 43,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // HPC leasing was 83% of Q3 revenue
   analystConsensus: { rating: 'Strong Buy', targetLow: 15, targetMedian: 30, targetHigh: 65, numAnalysts: 25 },  // stockanalysis.com, Nov 2026
 

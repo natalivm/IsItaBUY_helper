@@ -5,10 +5,10 @@ export const VEEV = defineStock({
   name: 'Veeva Systems',
   sector: 'Software · Life Sciences Cloud',
   themeColor: '#f7981d',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 277.2,
+  currentPrice: 277.95,
   fairPriceRange: '$314.75 avg',  // 26 analysts, MarketBeat, Dec 7 2026
   analystConsensus: { rating: 'Buy', targetAvg: 314.75, numAnalysts: 26, asOf: 'Dec 7, 2026' },  // MarketBeat, 19 Buy / 6 Hold / 1 Sell, after the latest report. Before it: $180-360, median $300
   shares0: 167.7,  // diluted, Q3 FY27; basic 162.7M
@@ -21,7 +21,7 @@ export const VEEV = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 9.28,  // FY27 company guide, non-GAAP (FY26 $8.10). FY28E $10.25 (+11%) dates from Oct 19, before the Q3 report
-  rsRating: 94,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

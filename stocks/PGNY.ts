@@ -5,10 +5,10 @@ export const PGNY = defineStock({
   name: 'Progyny',
   sector: 'Healthcare Services · Fertility & Women\'s Health',
   themeColor: '#9333ea',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 38.57,
+  currentPrice: 38.6,
   fairPriceRange: '$30 - $40',  // 12 analysts, stockanalysis, Nov 7 2026 (after Q3)
   analystConsensus: { rating: 'Strong Buy', targetLow: 30, targetMedian: 35.5, targetHigh: 40, numAnalysts: 12 },  // stockanalysis.com, same date
   shares0: 74.7,  // outstanding, Q3 release; diluted ~81M
@@ -21,7 +21,7 @@ export const PGNY = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 2.11,  // FY26 adjusted EPS guide midpoint ($2.09-2.13); FY27E consensus $2.38 (+13%). GAAP guide is $1.30-1.35
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

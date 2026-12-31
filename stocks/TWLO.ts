@@ -5,10 +5,10 @@ export const TWLO = defineStock({
   name: 'Twilio',
   sector: 'Software · Communications Platform',
   themeColor: '#f22f46',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 175.47,
+  currentPrice: 177.04,
   fairPriceRange: '$165 - $325',
   analystConsensus: { rating: 'Buy', targetLow: 165, targetMedian: 270, targetHigh: 325, numAnalysts: 31 },  // stockanalysis.com / S&P Global, Nov 6 2026
   shares0: 161.7,  // diluted, Q3 2026; basic 154.4M
@@ -21,7 +21,7 @@ export const TWLO = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.17,  // FY26E consensus, non-GAAP, after the Q3 report (FY25 $4.89). FY+1 consensus: not found (paywalled)
-  rsRating: 56,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 55,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // voice AI demand is a talking point; no AI revenue figure in the release
 

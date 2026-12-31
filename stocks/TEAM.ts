@@ -5,10 +5,10 @@ export const TEAM = defineStock({
   name: 'Atlassian',
   sector: 'Software · Collaboration & DevOps',
   themeColor: '#2684ff',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 129.16,
+  currentPrice: 127.81,
   fairPriceRange: '$150 - $480',
   analystConsensus: { rating: 'Buy', targetLow: 150, targetMedian: 206.61, targetHigh: 480, numAnalysts: 34 },  // stockanalysis.com / S&P Global, Nov 19 2026
   shares0: 256.9,  // diluted, Q1 FY27; basic 252.1M
@@ -21,8 +21,8 @@ export const TEAM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.48,  // FY27E consensus, non-GAAP (Nov 19 2026), below FY26 $5.85. FY+1 consensus: not found (paywalled)
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'falling',
+  rsRating: 83,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // cloud is accelerating, but seat-based software is also exposed to AI agents
 
   // Q1 FY27 (reported Nov 5, 2026): revenue $1,772M (+24%), cloud $1,303M (+31%),

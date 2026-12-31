@@ -5,10 +5,10 @@ export const BWA = defineStock({
   name: 'BorgWarner Inc.',
   sector: 'Auto Parts · Turbine Generators',
   themeColor: '#1d4ed8',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 49.58,
+  currentPrice: 49.06,
   fairPriceRange: '$60 - $95',
   shares0: 200.8,
   rev25: 14320,
@@ -20,7 +20,7 @@ export const BWA = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.28,  // FY26 guide midpoint $5.20-5.35 (raised Oct 29 2026); FY27E consensus $5.90
-  rsRating: 60,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 60,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 60, targetMedian: 79, targetHigh: 95, numAnalysts: 15, asOf: 'Oct 30, 2026' },  // S&P Global consensus via stockanalysis.com

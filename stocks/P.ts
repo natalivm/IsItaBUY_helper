@@ -5,10 +5,10 @@ export const P = defineStock({
   name: 'Everpure (formerly Pure Storage)',
   sector: 'Data Storage · All-Flash & Data Management',
   themeColor: '#fe5000',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 135.64,
+  currentPrice: 139.17,
   fairPriceRange: '$89 - $215',  // analyst range; average ~$151, "Moderate Buy" (Dec 2026)
   analystConsensus: { rating: 'Buy', targetAvg: 148.4, asOf: 'Nov 26, 2026' },  // MarketBeat, after the latest report. Rating still Moderate Buy on Dec 21
   shares0: 351,           // Q3 FY27 diluted weighted-average 350.8M
@@ -21,8 +21,8 @@ export const P = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.70,          // FY2027E non-GAAP EPS — DERIVED, not a published consensus: op-income guide $1.08-1.09B × Q3's non-GAAP NI / op-income ratio (~0.87) ÷ 351M shares. Q3 actual $0.86. Replace with consensus when available.
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-28
-  rsTrend: 'rising',
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 
   // Q3 FY27 (reported Nov 18, 2026) — first data review

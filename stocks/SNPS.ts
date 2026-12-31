@@ -5,7 +5,7 @@ export const SNPS = defineStock({
   name: 'Synopsys',
   sector: 'EDA Software / Chip Design',
   themeColor: '#7b2cbf',
-  currentPrice: 419.66,
+  currentPrice: 411.41,
   fairPriceRange: '$475 - $700',  // stockanalysis.com analyst target range, Dec 14 2026
   shares0: 192,
   rev25: 9774,         // FY26A (Oct 2026), +39% incl. Ansys — base year; revGrowth[0] = FY27 (guide $11.1-11.2B, +14%). Prior base: FY25 $7,054M
@@ -17,11 +17,11 @@ export const SNPS = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 19.08,      // FY27E (Oct 2027) non-GAAP EPS = company guide midpoint ($19.04-19.12). Rolled from FY26E $15.07 now that FY26 is reported ($15.43 actual).
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-28 (IBD 96 on 2026-10-11)
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-29 (IBD 96 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // ratingOverride 'HOLD' removed 10/11/2026: it was conditional on weak RS; RS has turned (38 → 96), so the model's BUY (~10% base CAGR, quality-boosted) stands.
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
 

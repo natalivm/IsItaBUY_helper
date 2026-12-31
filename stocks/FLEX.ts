@@ -5,8 +5,8 @@ export const FLEX = defineStock({
   name: 'Flex Ltd.',
   sector: 'Electronics Manufacturing Services (EMS)',
   themeColor: '#0072CE',
-  currentPrice: 87.39,
-  updatedOn: '12/30',
+  currentPrice: 85.99,
+  updatedOn: '12/31',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$84 - $180',  // stockanalysis.com analyst target range (Nov 24 2026)
@@ -20,7 +20,7 @@ export const FLEX = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.00,       // FY27E (Mar 2027) adj. EPS = guide midpoint $4.84-5.16 (raised again at Q2 FY27; consensus $5.04, Nov 24 2026). Prior $4.58.
-  rsRating: 58,  // estimated by rs_rating.py, 2026-12-28 (IBD 88 on 2026-10-10)
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-29 (IBD 88 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q2 FY27 UPDATE (Oct 28, 2026)

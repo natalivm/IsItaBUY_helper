@@ -5,10 +5,10 @@ export const CRM = defineStock({
   name: 'Salesforce',
   sector: 'Enterprise Software · CRM',
   themeColor: '#00a1e0',
-  updatedOn: '12/30',
+  updatedOn: '12/31',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 156.29,
+  currentPrice: 152.95,
   fairPriceRange: '$250.43 avg',  // 46 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 250.43, numAnalysts: 46, asOf: 'Dec 21, 2026' },  // MarketBeat, 2 Strong Buy / 31 Buy / 11 Hold / 2 Sell, after the latest report.
   shares0: 796,  // Dec 2026, after the $25B accelerated buyback
@@ -21,7 +21,7 @@ export const CRM = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 13.9,  // est. FY27 non-GAAP EPS EX investment gains: guide $17.31-17.33 less ~$3.40 for $3.65B of nine-month gains, after tax. Next-12-month EPS implied by the 10.76x forward P/E ~$15.3; FY28E not found
-  rsRating: 51,  // estimated by rs_rating.py, 2026-12-28
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-29
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // Agentforce ARR not found in the release; AI is both a product and a threat
 
