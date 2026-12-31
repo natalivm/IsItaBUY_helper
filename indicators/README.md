@@ -128,9 +128,11 @@ bounce to C gave back.
   or back past a broken neckline, means it failed.
 - **Two paths ahead:** where the pattern goes if it holds, and the reversed one if it breaks. The levels come from the
   rules, the timing is only drawn to fit.
-- **Each chart follows the slower one.** The 15m adds the retests of the 1h pattern. The 5m draws no pattern of its own:
-  it takes the retests of the 15m and 1h and the paths of the 15m (of the 1h while the 15m has none), always from the
-  last closed candle of that chart.
+- **Each chart follows the slower one.** The 15m adds the target and retests of the 1h pattern. The 5m draws no pattern of
+  its own: it takes the targets and retests of the 15m and 1h and the paths of the 15m (of the 1h while the 15m has none),
+  always from the last closed candle of that chart.
+- **Text only to the right of the last candle,** in one column, spaced so no two overlap. The letters and W / M marks on the
+  candles, and the longer table, are settings that start off.
 
 Checked Dec 31 against a separate Python version of the rules, run outside TradingView, on six tickers: the same events
 on all 3,878 candles that had any on 15m and 1h, and the same slower-chart numbers on the 5m and 15m, leaving out two half
@@ -138,5 +140,6 @@ days with gaps in the 1h data. On 20 tickers, 60% (1h) to 62% (15m) of the retes
 before failing, where plain chance would give about 57-58%; at a broken neckline it was 45-46% against about 35%. The
 comparison leans a little toward "held", because a wick is enough for a new extreme while a fail needs a close. After a
 break the target came before a close back past the neckline 38% of the time on 15m and 29% on 1h. In the first version
-the W, M and leg signals, traded mechanically, came out near zero before costs. It is a map, not an entry rule. This
-version has not been through the Pine compiler: paste it into the Pine Editor to check it.
+the W, M and leg signals, traded mechanically, came out near zero before costs. It is a map, not an entry rule. The
+second version ran in TradingView; this third one, which changes only what is drawn, has not been through the Pine
+compiler yet: paste it into the Pine Editor to check it.
