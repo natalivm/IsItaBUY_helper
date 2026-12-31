@@ -123,6 +123,10 @@ bounce to C gave back.
 
 - **One pattern at a time.** A W or M stays in play until its target is reached or a candle closes back past C, the
   neckline. Then it stays drawn and the next one counts.
+- **A finished W or M still holds** until a candle closes back past its neckline. Until then the neckline stays on the
+  chart as a retest level, and on the faster charts too. The close that breaks it turns that W into an M (or the M into a
+  W) with the same neckline and a target as far past it as price had run the other way, unless another pattern is
+  already in play. An M that breaks a neckline of its own does not wait for the previous W to fail.
 - **Retests.** The first candle that closes against the move gives the retest level: 0.382 to 0.618 of the last drop, or
   the neckline once it is broken. A new low (a new high in a move up) means it held; a close past the start of the drop,
   or back past a broken neckline, means it failed.
@@ -133,13 +137,17 @@ bounce to C gave back.
   always from the last closed candle of that chart.
 - **Text only to the right of the last candle,** in one column, spaced so no two overlap. The letters and W / M marks on the
   candles, and the longer table, are settings that start off.
+- **Colors.** Green is the target and the way to it, up or down; red is every other level and the reversed path; the
+  patterns are gray.
 
 Checked Dec 31 against a separate Python version of the rules, run outside TradingView, on six tickers: the same events
-on all 3,878 candles that had any on 15m and 1h, and the same slower-chart numbers on the 5m and 15m, leaving out two half
-days with gaps in the 1h data. On 20 tickers, 60% (1h) to 62% (15m) of the retests before a break made a new extreme
-before failing, where plain chance would give about 57-58%; at a broken neckline it was 45-46% against about 35%. The
-comparison leans a little toward "held", because a wick is enough for a new extreme while a fail needs a close. After a
-break the target came before a close back past the neckline 38% of the time on 15m and 29% on 1h. In the first version
-the W, M and leg signals, traded mechanically, came out near zero before costs. It is a map, not an entry rule. The
-second version ran in TradingView; this third one, which changes only what is drawn, has not been through the Pine
-compiler yet: paste it into the Pine Editor to check it.
+on all 3,852 candles that had any on 15m and 1h, and the same slower-chart numbers on the 5m and 15m, leaving out two half
+days with gaps in the 1h data. On 20 tickers, 60% (1h) to 61% (15m) of the retests before a break made a new extreme
+before failing, where plain chance would give about 57-58%; at a broken neckline it was 51% on 1h and 47% on 15m, against
+about 41% and 35%. The comparison leans a little toward "held", because a wick is enough for a new extreme while a fail
+needs a close. After a break the target came before a close back past the neckline 36% of the time on 15m and 29% on 1h.
+For the patterns that a broken W or M turns into it was 25% on 1h (39 of 155) and 23% on 15m (15 of 65), against about
+13-15% by chance. A previous W or M that still holds did not make the next turn its way more likely to be confirmed: 29%
+on 1h, against 30% with no previous one. In the first version the W, M and leg signals, traded mechanically, came out
+near zero before costs. It is a map, not an entry rule. The third version ran in TradingView; this fourth one has not
+been through the Pine compiler yet: paste it into the Pine Editor to check it.
