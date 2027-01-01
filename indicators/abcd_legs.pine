@@ -58,6 +58,7 @@ tblSzS  = input.string("Small", "Table text size", options = ["Tiny", "Small", "
 tgtCol  = input.color(#26a69a, "Target", group = GRP_D, inline = "col")
 lvlCol  = input.color(#ef5350, "Other levels", group = GRP_D, inline = "col")
 legCol  = input.color(#b2b5be, "Pattern", group = GRP_D, inline = "col")
+topsOn  = input.bool(true, "Number the tops and bottoms 1 and 2", group = GRP_D, tooltip = "As in M & W Patterns: 1 and 2 on the bottoms of a W and the tops of an M. Faded while it is only what the pattern may turn into. Hover for the price.")
 
 bool   tfOk   = timeframe.isminutes and (timeframe.multiplier == 5 or timeframe.multiplier == 15 or timeframe.multiplier == 60)
 string tfName = timeframe.isminutes and timeframe.multiplier == 60 ? "1h" : timeframe.period + "m"
@@ -116,6 +117,15 @@ type Abcd
     bool         inRt    = false   // price has been in it
     float        said              // the last level announced
     bool         flip    = false   // came from a finished W (or M) whose neckline broke: that neckline is its C
+    float        f1                // its two tops (a W: bottoms) and the turn between them
+    int          f1T
+    float        fv
+    int          fvT
+    float        f2
+    int          f2T
+    array<float> swP               // the swings since the break
+    array<int>   swT
+    array<int>   swD               // 1 a high, -1 a low
 
 // what happened to a pattern on one candle
 type Event
@@ -208,7 +218,7 @@ makeAbcd(int dir, float a, int aT, float b, int bT, float c, int cT) =>
     // the last fib in play has nothing past it on the ladder, so it is its own fail line
     if fail.size() < play.size()
         fail.push(play.last())
-    Abcd.new(dir, a, aT, b, bT, c, cT, play, fail, array.new<float>(), array.new<int>(), array.new<int>())
+    Abcd.new(dir, a, aT, b, bT, c, cT, play, fail, array.new<float>(), array.new<int>(), array.new<int>(), swP = array.new<float>(), swT = array.new<int>(), swD = array.new<int>())
 
 // Follows the drops and bounces of the move. Written for a move down; mv turns it around.
 method retest(Abcd this, float un) =>
@@ -350,6 +360,58 @@ method holds(Abcd this) =>
         this.offT := time
     d * (close - this.c) >= 0
 
+// The two highest swing highs since a W broke out, in order of time, and the lowest low between them: tops 1 and 2 of the
+// M it may turn into. The highest price counts before it is a confirmed swing. The mirror for an M.
+method tops(Abcd this) =>
+    int   d  = this.dir
+    int   n  = this.swP.size()
+    float p1 = na
+    int   t1 = na
+    float p2 = na
+    int   t2 = na
+    for i = 0 to n
+        float p  = i < n ? this.swP.get(i) : this.ext
+        int   t  = i < n ? this.swT.get(i) : this.extT
+        bool  ok = i < n ? this.swD.get(i) == d : (na(t1) or t != t1) and (na(t2) or t != t2)
+        if ok
+            if na(p1)
+                p1 := p
+                t1 := t
+            else if na(p2)
+                p2 := p
+                t2 := t
+            else if d * p > math.min(d * p1, d * p2)
+                if d * p1 < d * p2
+                    p1 := p2
+                    t1 := t2
+                p2 := p
+                t2 := t
+    // the highest price can come before the last swing, on a candle that made a new low as well
+    if not na(p2) and t2 < t1
+        float p0 = p1
+        int   t0 = t1
+        p1 := p2
+        t1 := t2
+        p2 := p0
+        t2 := t0
+    float v  = na
+    int   vT = na
+    if n > 0 and not na(p2)
+        for i = 0 to n - 1
+            if this.swD.get(i) == -d and this.swT.get(i) >= t1 and this.swT.get(i) <= t2
+                if na(v) or d * (this.swP.get(i) - v) < 0
+                    v  := this.swP.get(i)
+                    vT := this.swT.get(i)
+    [p1, t1, v, vT, p2, t2]
+
+// a swing has been confirmed since the break
+method swung(Abcd this, int d, float p, int t) =>
+    if t >= this.brokeT
+        this.swP.push(p)
+        this.swT.push(t)
+        this.swD.push(d)
+    true
+
 // where the M points that a W turns into when its neckline breaks: as far below the neckline as price had been above it
 method flipGoal(Abcd this) =>
     this.c - this.dir * math.abs(this.ext - this.c)
@@ -368,6 +430,13 @@ method flipped(Abcd this) =>
     n.extT   := time
     n.ev     := EV_DONE
     n.follow(d, this.ext, this.off, this.offT)
+    [p1, t1, v, vT, p2, t2] = this.tops()
+    n.f1  := p1
+    n.f1T := t1
+    n.fv  := v
+    n.fvT := vT
+    n.f2  := p2
+    n.f2T := t2
     n
 
 // ───────────── Swings and patterns, on whatever timeframe this runs ─────────────
@@ -405,6 +474,10 @@ engine(bool closed, float un) =>
             zExt := zDir == 1 ? high : low
             zT   := time
             newSwing := true
+        if newSwing and not na(inUse)
+            inUse.swung(-zDir, swP.last(), swT.last())
+        if newSwing and not na(prev)
+            prev.swung(-zDir, swP.last(), swT.last())
         Abcd gone = na
         if not na(prev)
             if not prev.holds()
@@ -692,10 +765,17 @@ if evs.size() > 0
         if (e.ev == EV_HIT or e.ev == EV_FAIL) and keepN > 0
             color  c2 = color.new(legCol, e.ev == EV_HIT ? 35 : 65)
             string st = e.ev == EV_HIT ? line.style_solid : line.style_dotted
-            keepLine(p.aT, p.a, p.bT, p.b, c2, st)
-            keepLine(p.bT, p.b, p.flip ? p.farT : p.cT, p.flip ? p.far : p.c, c2, st)
-            keepLine(p.flip ? p.farT : p.cT, p.flip ? p.far : p.c, p.farT, p.far, c2, st)
-            line l4 = keepLine(p.farT, p.far, p.extT, p.ext, c2, st)
+            bool   two = p.flip and not na(p.f2)
+            float  k1  = two ? p.f1 : p.b
+            int    k1T = two ? p.f1T : p.bT
+            float  k2  = two ? p.f2 : p.far
+            int    k2T = two ? p.f2T : p.farT
+            float  kv  = two ? nz(p.fv, p.f1) : p.flip ? p.far : p.c
+            int    kvT = two ? (na(p.fv) ? p.f1T : p.fvT) : p.flip ? p.farT : p.cT
+            keepLine(p.aT, p.a, k1T, k1, c2, st)
+            keepLine(k1T, k1, kvT, kv, c2, st)
+            keepLine(kvT, kv, k2T, k2, c2, st)
+            line l4 = keepLine(k2T, k2, p.extT, p.ext, c2, st)
             tail    := e.ev == EV_HIT ? l4 : na
             tailDir := p.dir
             while old.size() > 4 * keepN
@@ -767,6 +847,17 @@ drawLeg(int t1, float p1, int t2, float p2, color col) =>
 mark(int t, float p, string txt, bool above) =>
     if onBars
         lbs.push(label.new(t, p, txt, xloc = xloc.bar_time, style = above ? label.style_label_down : label.style_label_up, color = color(na), textcolor = legCol, size = size.normal))
+
+// 1 or 2 at a top or bottom of a W (dir 1) or M (-1)
+tag(int t, float p, int n, int dir, bool real) =>
+    if topsOn and not na(p)
+        string tip = (n == 1 ? "First " : "Second ") + (dir == 1 ? "bottom " : "top ") + str.tostring(p, format.mintick) + (real ? "" : ", if this turns into " + (dir == 1 ? "a W" : "an M"))
+        lbs.push(label.new(t, p, str.tostring(n), xloc = xloc.bar_time, style = dir == 1 ? label.style_label_up : label.style_label_down, color = real ? legCol : color.new(legCol, 70), textcolor = real ? color.black : chart.fg_color, size = size.small, tooltip = tip))
+
+method tags(Abcd this, bool real) =>
+    tag(this.flip ? this.f1T : this.bT, this.flip ? this.f1 : this.b, 1, this.dir, real)
+    if this.flip or this.k > 0 or this.back or this.broken
+        tag(this.flip ? this.f2T : this.farT, this.flip ? this.f2 : this.far, 2, this.dir, real)
 
 rtName(int kind, float p) =>
     kind == RT_HELD ? "Retest " + price(p) : kind == RT_FAIL ? "Retest ✗" : ""
@@ -927,22 +1018,34 @@ if barstate.islastconfirmedhistory or (barstate.isrealtime and barstate.isconfir
         color  body = legCol
         string nm   = nameOf(p.dir)
         bool   low1 = p.mv == 1          // a move up: its retest is under price, its target over it
-        drawLeg(p.aT, p.a, p.bT, p.b, body)
+        // a W that became an M has its two tops, unless the drop from the highest one had already begun by the second
+        int   dropT = p.ptT.size() > 0 ? p.ptT.first() : p.impT
+        bool  two   = p.flip and not na(p.f2) and (na(dropT) or dropT > p.f2T)
+        drawLeg(p.aT, p.a, two ? p.f1T : p.bT, two ? p.f1 : p.b, body)
+        if two and na(p.fv)
+            drawLeg(p.f1T, p.f1, p.f2T, p.f2, body)
+        else if two
+            drawLeg(p.f1T, p.f1, p.fvT, p.fv, body)
+            drawLeg(p.fvT, p.fv, p.f2T, p.f2, body)
         if not p.flip
             drawLeg(p.bT, p.b, p.cT, p.c, body)
-            mark(p.aT, p.a, "A", dn)
-            mark(p.bT, p.b, "B", not dn)
-            mark(p.cT, p.c, "C", dn)
-            if p.k > 0 or p.back or p.broken
+            // the numbers of the M it may turn into can stand on the same two candles
+            if not (topsOn and breaksPrev(p, prev))
+                mark(p.aT, p.a, "A", dn)
+                mark(p.cT, p.c, "C", dn)
+            if not topsOn
+                mark(p.bT, p.b, "B", not dn)
+            if not topsOn and (p.k > 0 or p.back or p.broken)
                 mark(p.farT, p.far, "D", not dn)
+        p.tags(p.stage() > 1)
         // then each drop and its retest: from C while the leg is intact, from D once it has turned
         int   t1 = p.cT
         float p1 = p.c
         if p.mv == p.dir
             if not p.flip
                 drawLeg(p.cT, p.c, p.farT, p.far, body)
-            t1 := p.farT
-            p1 := p.far
+            t1 := two ? p.f2T : p.farT
+            p1 := two ? p.f2 : p.far
         if p.ptP.size() > 0
             for i = 0 to p.ptP.size() - 1
                 drawLeg(t1, p1, p.ptT.get(i), p.ptP.get(i), body)
@@ -987,9 +1090,15 @@ if barstate.islastconfirmedhistory or (barstate.isrealtime and barstate.isconfir
             if goal != lv
                 levelLine(p.cT, goal, (p.k == 0 ? "D " : "Next fib ") + price(goal), tgtCol, line.style_dotted, 1)
         bool flips = breaksPrev(p, prev)
+        if flips
+            [q1, u1, qv, uv, q2, u2] = prev.tops()
+            tag(u1, q1, 1, -prev.dir, false)
+            tag(u2, q2, 2, -prev.dir, false)
         paths(p.dir, p.mv, p.stage(), p.live ? near : p.broken ? p.c : na, p.inRt, p.c, goal, flips ? prev.c : p.altAt(), flips ? prev.flipGoal() : p.altGoal(), flips, "")
     if not na(prev)
         lastOne("Previous ", prev.dir, prev.c, prev.brokeT, true)
+        if keepN > 0
+            prev.tags(true)
     // from the slower charts: their targets and retests, and on the 5m the paths as well
     if follow5
         m15.draw("15m", path)

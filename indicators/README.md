@@ -135,8 +135,11 @@ bounce to C gave back.
 - **Each chart follows the slower one.** The 15m adds the target and retests of the 1h pattern. The 5m draws no pattern of
   its own: it takes the targets and retests of the 15m and 1h and the paths of the 15m (of the 1h while the 15m has none),
   always from the last closed candle of that chart.
-- **Text only to the right of the last candle,** in one column, spaced so no two overlap. The letters and W / M marks on the
-  candles, and the longer table, are settings that start off.
+- **Tops and bottoms 1 and 2,** numbered as in M & W Patterns, on 15m and 1h. Solid on the pattern in play and on the
+  previous one that still holds, faded on what it may turn into. The tops of an M that comes from a broken W are the two
+  highest swing highs since that W broke out.
+- **All other text is to the right of the last candle,** in one column, spaced so no two overlap. The letters and W / M
+  marks on the candles, and the longer table, are settings that start off.
 - **Colors.** Green is the target and the way to it, up or down; red is every other level and the reversed path; the
   patterns are gray.
 
@@ -149,5 +152,5 @@ needs a close. After a break the target came before a close back past the neckli
 For the patterns that a broken W or M turns into it was 25% on 1h (39 of 155) and 23% on 15m (15 of 65), against about
 13-15% by chance. A previous W or M that still holds did not make the next turn its way more likely to be confirmed: 29%
 on 1h, against 30% with no previous one. In the first version the W, M and leg signals, traded mechanically, came out
-near zero before costs. It is a map, not an entry rule. The third version ran in TradingView; this fourth one has not
-been through the Pine compiler yet: paste it into the Pine Editor to check it.
+near zero before costs. It is a map, not an entry rule. The third version ran in TradingView; the fourth and this fifth
+one have not been confirmed there yet: paste it into the Pine Editor to check it.
