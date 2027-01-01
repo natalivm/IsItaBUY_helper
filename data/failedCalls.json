@@ -672,6 +672,18 @@
     "lastPrice": 14.39
   },
   {
+    "ticker": "DUK",
+    "pattern": "Ascending Channel",
+    "timeframe": "monthly",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-01",
+    "confirm": 119.04,
+    "invalidation": 121.8,
+    "target": 101.99,
+    "lastPrice": 127.08
+  },
+  {
     "ticker": "DUOL",
     "pattern": "Ascending Channel",
     "timeframe": "weekly",
@@ -792,6 +804,18 @@
     "lastPrice": 22.04
   },
   {
+    "ticker": "FLYW",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-31",
+    "confirm": 24.04,
+    "invalidation": 21.79,
+    "target": 27.31,
+    "lastPrice": 21.79
+  },
+  {
     "ticker": "FN",
     "pattern": "Descending Channel",
     "timeframe": "weekly",
@@ -828,6 +852,18 @@
     "lastPrice": 372.59
   },
   {
+    "ticker": "GE",
+    "pattern": "Ascending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-30",
+    "confirm": 356.47,
+    "invalidation": 353.33,
+    "target": 407.86,
+    "lastPrice": 340.96
+  },
+  {
     "ticker": "GM",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -838,6 +874,18 @@
     "invalidation": 85.2,
     "target": 70.74,
     "lastPrice": 84.41
+  },
+  {
+    "ticker": "GPI",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-30",
+    "confirm": 261.49,
+    "invalidation": 209.95,
+    "target": 310.75,
+    "lastPrice": 250.64
   },
   {
     "ticker": "GXO",
@@ -1536,6 +1584,18 @@
     "lastPrice": 16.71
   },
   {
+    "ticker": "RPRX",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-24",
+    "confirm": 67.71,
+    "invalidation": 66.63,
+    "target": 77.39,
+    "lastPrice": 66.95
+  },
+  {
     "ticker": "SHOP",
     "pattern": "Ascending Channel",
     "timeframe": "daily",
@@ -1740,6 +1800,18 @@
     "lastPrice": 82.77
   },
   {
+    "ticker": "VCEL",
+    "pattern": "Ascending Channel",
+    "timeframe": "weekly",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-31",
+    "confirm": 61.84,
+    "invalidation": 61.75,
+    "target": 80.22,
+    "lastPrice": 62.05
+  },
+  {
     "ticker": "VRT",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -1776,6 +1848,18 @@
     "lastPrice": 148.9
   },
   {
+    "ticker": "WDAY",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "down",
+    "stage": "failed",
+    "stageDate": "2026-12-30",
+    "confirm": 165.22,
+    "invalidation": 168.23,
+    "target": 133.54,
+    "lastPrice": 167.44
+  },
+  {
     "ticker": "WIX",
     "pattern": "Descending Channel",
     "timeframe": "daily",
@@ -1798,6 +1882,18 @@
     "invalidation": 70.46,
     "target": 91.59,
     "lastPrice": 68.34
+  },
+  {
+    "ticker": "WULF",
+    "pattern": "Descending Channel",
+    "timeframe": "daily",
+    "direction": "up",
+    "stage": "failed",
+    "stageDate": "2026-12-30",
+    "confirm": 10.52,
+    "invalidation": 10.25,
+    "target": 16.43,
+    "lastPrice": 9.54
   },
   {
     "ticker": "WWD",

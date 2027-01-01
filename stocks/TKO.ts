@@ -5,10 +5,10 @@ export const TKO = defineStock({
   name: 'TKO Group Holdings, Inc.',
   sector: 'Sports & Entertainment',
   themeColor: '#b45309',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 224.36,
+  currentPrice: 220.12,
   fairPriceRange: '$185 - $250',
   shares0: 187,
   rev25: 4740,
@@ -19,7 +19,7 @@ export const TKO = defineStock({
   beta: 0.9,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 185, targetMedian: 230, targetHigh: 250, numAnalysts: 22, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com

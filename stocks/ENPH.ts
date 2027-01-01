@@ -5,10 +5,10 @@ export const ENPH = defineStock({
   name: 'Enphase Energy',
   sector: 'Solar · Microinverters & Batteries',
   themeColor: '#f37321',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 21.63,
+  currentPrice: 21.42,
   fairPriceRange: '$33.76 avg',  // 21 analysts, MarketBeat, Dec 20 2026; the $24-212 range of Oct predates the Q3 report
   analystConsensus: { rating: 'Hold', targetAvg: 33.76, numAnalysts: 21, asOf: 'Dec 20, 2026' },  // MarketBeat, after the latest report. Before it: $24-212, median $41.5
   shares0: 132.31,        // stockanalysis (Nov 21 2026)
@@ -21,7 +21,7 @@ export const ENPH = defineStock({
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
   baseEps: 1.5,           // est. FY26E: nine-month non-GAAP $1.33 + ~$0.17 at the Q4 guide midpoint. The $1.98 consensus (Oct 27) predates that guide, and MarketBeat's $0.34 (Dec 20) is not on this basis
-  rsRating: 39,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 38,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

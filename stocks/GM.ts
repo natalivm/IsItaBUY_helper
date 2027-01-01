@@ -5,10 +5,10 @@ export const GM = defineStock({
   name: 'General Motors',
   sector: 'Autos',
   themeColor: '#0170ce',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 90.63,
+  currentPrice: 90.31,
   fairPriceRange: '$101.44 avg',  // MarketBeat, Dec 2 2026; rating from its Nov 7 headline
   analystConsensus: { rating: 'Buy', targetAvg: 101.44, asOf: 'Dec 2, 2026' },  // MarketBeat, after the latest report. Earlier: $75-132, median $100 (Oct)
   shares0: 843.55,  // stockanalysis.com (Nov 29 2026); was 904M at the end of 2025
@@ -21,7 +21,7 @@ export const GM = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',  // GM Financial debt is operational, so a DCF would mislead
   baseEps: 13.36,  // FY26E consensus ($12.01-13.71), inside guidance of $12.75-13.75. FY27E $14.81 (+11%); FY25A $10.60
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

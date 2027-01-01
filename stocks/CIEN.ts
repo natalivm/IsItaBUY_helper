@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const CIEN = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   ticker: 'CIEN',
   name: 'Ciena Corporation',
   sector: 'Optical Networking / Telecom Infrastructure',
   themeColor: '#0ea5e9',
-  currentPrice: 261.11,
+  currentPrice: 254.4,
   fairPriceRange: '$423.37 avg',  // 21 analysts, MarketBeat, Dec 16 2026, after several cuts on the Q4 print; the $347-660 range of Nov 17 predates it
   shares0: 141,
   rev25: 6467,         // FY26A (Oct 2026) $6.47B (+36%) — base year rolled Dec 2026; revGrowth[0] = FY27 (guide $8.60B ±$0.2B, +33%)
@@ -18,7 +18,7 @@ export const CIEN = defineStock({
   debt: 3232,          // mostly $2.875B of converts issued in FY26 (8-K); the old 1400 / 100 pair predated them
   beta: 1.30,
   costDebt: 0.045,
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-29 (IBD 96 on 2026-10-11)
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-30 (IBD 96 on 2026-10-11)
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Dec 10, 2026)
   // ─────────────────────────────────────────────────────────────────────────

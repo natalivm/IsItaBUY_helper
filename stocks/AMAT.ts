@@ -5,10 +5,10 @@ export const AMAT = defineStock({
   name: 'Applied Materials, Inc.',
   sector: 'Semiconductor Equipment · Deposition & Etch',
   themeColor: '#1a5f7a',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-11-17',
-  currentPrice: 291.13,
+  currentPrice: 286.24,
   fairPriceRange: '$358 - $900',  // stockanalysis.com analyst target range (Nov 16 2026)
   shares0: 798,           // Q4 FY26 diluted 798M (FY26 799M)
   rev25: 28370,           // FY25 revenue $28.37B; FY26A (Oct) $34.45B (+21.4%), FY27E consensus $47.95B (+39%) (stockanalysis, Nov 16 2026)
@@ -20,7 +20,7 @@ export const AMAT = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 12.89,         // FY26 (Oct) ACTUAL non-GAAP EPS, reported Nov 12 2026 (GAAP $12.62). Base stays on FY26 — the model's 5y path starts from the year just closed; FY27E consensus $19.29 (+50%, stockanalysis Nov 16 2026). Q1 FY27 guide $4.35 ±0.20. Prior: $12.79 (FY26E consensus, Q3 FY26).
-  rsRating: 40,  // estimated by rs_rating.py, 2026-12-29 (IBD 89 on 2026-10-10)
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-30 (IBD 89 on 2026-10-10)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Nov 12, 2026) — fiscal year closed

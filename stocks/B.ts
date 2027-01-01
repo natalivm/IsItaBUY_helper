@@ -5,10 +5,10 @@ export const B = defineStock({
   name: 'Barrick Mining',
   sector: 'Gold & Copper Mining',
   themeColor: '#c9a227',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 34.52,
+  currentPrice: 34.88,
   fairPriceRange: '$52.88 avg',  // 15 analysts, MarketBeat, Dec 17 2026
   analystConsensus: { rating: 'Buy', targetAvg: 52.88, numAnalysts: 15, asOf: 'Dec 17, 2026' },  // MarketBeat, 1 Strong Buy / 9 Buy / 5 Hold, after the latest report. Before it: $29-63, median $52.5
   shares0: 1632,  // $56.96B market cap, stockanalysis.com, Nov 2026 (rounded there to 1.63B)
@@ -21,7 +21,7 @@ export const B = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.63,  // FY26E adjusted consensus (Oct 2026); FY27E 4.36 (+20%)
-  rsRating: 63,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 64,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // gold and copper
 

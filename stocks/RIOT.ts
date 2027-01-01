@@ -19,7 +19,7 @@ export const RIOT = defineStock({
   beta: 2.5,  // est.; measured 3.76 reflects bitcoin
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 71,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 73,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // a $38B lease book, but data centers were only $18M of $181M Q3 revenue
   analystConsensus: { rating: 'Buy', targetAvg: 29.9, targetLow: 18, targetHigh: 41, numAnalysts: 18, asOf: 'Dec 22, 2026' },  // MarketBeat, 1 Strong Buy / 16 Buy / 1 Hold; range $18-41, after the latest report. Before it: $22-42, median $30

@@ -5,10 +5,10 @@ export const QCOM = defineStock({
   name: 'Qualcomm',
   sector: 'Semiconductors · Mobile, Auto & IoT',
   themeColor: '#3253dc',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 160.38,
+  currentPrice: 158.28,
   fairPriceRange: '$196.39 avg',  // 33 analysts, MarketBeat, Dec 23 2026
   analystConsensus: { rating: 'Hold', targetAvg: 196.39, numAnalysts: 33, asOf: 'Dec 23, 2026' },  // MarketBeat, 2 Strong Buy / 11 Buy / 18 Hold / 2 Sell, after the latest report.
   shares0: 1070,  // 1.07B, Dec 2026
@@ -21,7 +21,7 @@ export const QCOM = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 9.62,  // non-GAAP EPS implied by a 17.55x forward P/E at $168.85 (stockanalysis, Dec 18), ~FY27. Compare FY26A $10.54 and a Q1 guide of $2.15-2.35. FY27E/FY28E consensus not fetched
-  rsRating: 74,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 74,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // data center is a $5B FY27 target, not yet a visible reported line
 

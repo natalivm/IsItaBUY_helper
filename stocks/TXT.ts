@@ -5,10 +5,10 @@ export const TXT = defineStock({
   name: 'Textron Inc.',
   sector: 'Aerospace & Defense',
   themeColor: '#0c4a6e',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 81.31,
+  currentPrice: 79.66,
   fairPriceRange: '$86 - $115',
   shares0: 169.4,
   rev25: 14800,
@@ -20,8 +20,8 @@ export const TXT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 6.6,  // FY26 guide midpoint $6.55-6.65 (raised Oct 29 2026); FY27E $7.22
-  rsRating: 79,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetLow: 86, targetMedian: 100, targetHigh: 115, numAnalysts: 16, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com
 

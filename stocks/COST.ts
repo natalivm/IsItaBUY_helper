@@ -5,10 +5,10 @@ export const COST = defineStock({
   name: 'Costco Wholesale',
   sector: 'Consumer Staples · Warehouse Clubs',
   themeColor: '#e31837',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 1053.83,
+  currentPrice: 1051.37,
   fairPriceRange: '$770 - $1,315',  // stockanalysis.com, page dated Dec 12 2026: median $1,133, average $1,109
   analystConsensus: { rating: 'Buy', targetLow: 770, targetMedian: 1133, targetHigh: 1315, numAnalysts: 41 },  // stockanalysis.com (Dec 12 2026)
   shares0: 443.8,         // outstanding Nov 22 2026 (release)
@@ -21,7 +21,7 @@ export const COST = defineStock({
   costDebt: 0.04,         // est., not fetched
   modelType: 'EPS_PE',    // FCF margin is structurally ~3%, so a DCF would mislead
   baseEps: 22.76,         // FY27E consensus (range $22.20-23.15, 33 analysts), +10% on FY26A $20.61. FY28E consensus not found (paywalled)
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

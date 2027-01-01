@@ -5,11 +5,11 @@ export const STRL = defineStock({
   name: 'Sterling Infrastructure, Inc.',
   sector: 'Infrastructure Services · E-Infrastructure & Transportation',
   themeColor: '#e67e22',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
   nextEarningsOn: '2027-02-24',  // Yahoo, Dec 27 2026 (estimated)
-  currentPrice: 285.62,
+  currentPrice: 282.54,
   fairPriceRange: '$565 - $834',  // post-Q3 analyst range, Nov 2 2026 (individual cuts since run to $500)
   shares0: 30.5,               // TIKR, Nov 6 2026 (market cap $7,711.65M at $252.82 reproduces to $7,711M)
   rev25: 2490,                 // FY2025 actual $2.49B; revGrowth[0] = FY26 (Q3 guide $4.63-4.73B, ~+88%), FY27E ~$5.6B
@@ -29,7 +29,7 @@ export const STRL = defineStock({
                                // arguing with. FY25A $10.88, so FY26 is +101%. FY27E $28.10 (9 analysts, $26.24-30.38),
                                // +29% on FY26. Prior $20.04 was the pre-Q3 consensus off the August guide.
 
-  rsRating: 34,  // estimated by rs_rating.py, 2026-12-29 (IBD 40 on 2026-11-07)
+  rsRating: 37,  // estimated by rs_rating.py, 2026-12-30 (IBD 40 on 2026-11-07)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',        // Data centers + semiconductor campuses drive E-Infrastructure; CEC adds turnkey electrical
   // Q2 2026 UPDATE (Aug 3, 2026) — first data review

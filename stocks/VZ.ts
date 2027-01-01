@@ -5,11 +5,11 @@ export const VZ = defineStock({
   name: 'Verizon Communications',
   sector: 'Telecom · Wireless & Broadband',
   themeColor: '#cd040b',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   nextEarningsOn: '2027-01-28',  // Yahoo, Dec 27 2026 (estimated)
-  currentPrice: 51.23,
+  currentPrice: 51.16,
   fairPriceRange: '$40 - $56',  // 24 analysts, stockanalysis.com, Dec 2026
   analystConsensus: { rating: 'Buy', targetLow: 40, targetMedian: 50, targetHigh: 56, numAnalysts: 24 },  // stockanalysis.com, Dec 2026
   shares0: 4140,  // stockanalysis.com, Dec 2026
@@ -22,7 +22,7 @@ export const VZ = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.05,  // FY2026 adjusted EPS guide $5.04-5.06. FY27 not found; the 9.6x forward P/E on Dec 18 implies ~$5.23 for the next 12 months, base year one $5.25
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no visible AI revenue
 

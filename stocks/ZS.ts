@@ -5,7 +5,7 @@ export const ZS = defineStock({
   name: 'Zscaler',
   sector: 'Cybersecurity / Zero Trust',
   themeColor: '#0067D9',
-  currentPrice: 304.39,
+  currentPrice: 301.12,
   fairPriceRange: '$246.08 avg',  // 43 analysts, MarketBeat, Dec 25 2026
   shares0: 170,        // Q1 FY27 non-GAAP diluted 169.7M
   rev25: 3352.5,       // FY26A (FYE Jul 31, 2026) — base year; revGrowth[0] = FY27
@@ -17,10 +17,10 @@ export const ZS = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 4.88,       // FY27E non-GAAP EPS = the Sep 3 2026 FY27 guide midpoint $4.86-$4.90. That guide was WITHDRAWN Nov 23 2026 on the CrowdStrike deal, so nothing current from the company stands behind it. FY26A $4.21. Prior: $4.40 forward (06/26 spot-check). Q3 FY26 (reported May 26): rev $850.5M +25% YoY, non-GAAP EPS $1.08, ARR $3.525B +25%.
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29 (IBD 97 on 2026-10-10)
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
 

@@ -5,10 +5,10 @@ export const PFE = defineStock({
   name: 'Pfizer',
   sector: 'Healthcare · Pharmaceuticals',
   themeColor: '#0093d0',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 26.55,
+  currentPrice: 26.41,
   fairPriceRange: '$30.32 avg',  // MarketBeat, Dec 4 2026
   shares0: 5700,          // 5.70B (stockanalysis, Dec 2026)
   rev25: 62580,           // FY2025A; revGrowth[0] = FY26 (consensus ~$62.2B)
@@ -20,7 +20,7 @@ export const PFE = defineStock({
   costDebt: 0.045,        // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net income $4.0B vs ~$17B adjusted); the Street values adjusted EPS
   baseEps: 2.96,          // FY2026E adjusted, consensus Oct 25 2026; guide $2.95-3.05 (reaffirmed Dec 15). FY27 guide $2.70-2.90, ours $2.90 then lower
-  rsRating: 77,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

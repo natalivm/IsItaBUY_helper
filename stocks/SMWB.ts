@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const SMWB = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'SMWB',
   name: 'Similarweb Ltd.',
   sector: 'Web Analytics',
   themeColor: '#3b82f6',
-  currentPrice: 8.64,
+  currentPrice: 8.38,
   fairPriceRange: '$10.00 avg',  // MarketBeat, Dec 5 2026
   shares0: 89.63,      // Sep 30 2026 shares outstanding (6-K)
   rev25: 282.6,        // FY2025A $282.6M (was 286.5); revGrowth[0] = FY26 (guide raised to $318-320M, +13%), FY27E $351M (+11%)
@@ -19,7 +19,7 @@ export const SMWB = defineStock({
   beta: 1.62,
   costDebt: 0.0,
   ratingOverride: 'HOLD',  // Set by hand, Dec 27 2026. The model reads BUY (~10% base CAGR) only on an estimated RS near 98; sub-$1B small-cap with structural AI-disruption risk to its core data asset.
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29 (IBD 86 on 2026-10-11)
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30 (IBD 86 on 2026-10-11)
   rsTrend: 'flat',
   // Q3 2026 UPDATE (Nov 17, 2026)
   // ─────────────────────────────────────────────────────────────────────────

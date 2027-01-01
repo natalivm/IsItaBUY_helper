@@ -5,10 +5,10 @@ export const LDNXF = defineStock({
   name: 'London Stock Exchange Group (US OTC)',
   sector: 'Exchanges · Financial Data',
   themeColor: '#001eff',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'H1 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 135.36,
+  currentPrice: 145.43,
   fairPriceRange: '$135 - $179',
   shares0: 510,
   rev25: 12150,
@@ -20,8 +20,8 @@ export const LDNXF = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 6.25,  // FY26E £4.81 (Oct 23 2026) at ~1.30 USD/GBP; the US line is the ordinary share; FY27E is £5.37
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Buy', targetLow: 135, targetMedian: 154, targetHigh: 179, numAnalysts: 16, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com
 

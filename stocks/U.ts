@@ -5,10 +5,10 @@ export const U = defineStock({
   name: 'Unity Software Inc.',
   sector: 'Software · Game Engine & Advertising',
   themeColor: '#4c5bd4',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 53.2,
+  currentPrice: 52.75,
   fairPriceRange: '$59.29 avg',  // 22 analysts, MarketBeat, Dec 16 2026
   analystConsensus: { rating: 'Buy', targetAvg: 59.29, numAnalysts: 22, asOf: 'Dec 16, 2026' },  // MarketBeat, 1 Strong Buy / 18 Buy / 3 Hold, after the latest report.
   shares0: 465,           // 443.8M outstanding Sep 30 2026 + ~5% allowance for SBC (est.); converts are counted in debt instead
@@ -20,7 +20,7 @@ export const U = defineStock({
   beta: 1.96,             // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.04,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // Vector is an AI ad model, but it is Unity's own product and not broad AI demand
 

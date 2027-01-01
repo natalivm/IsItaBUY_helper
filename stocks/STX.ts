@@ -5,7 +5,7 @@ export const STX = defineStock({
   name: 'Seagate Technology Holdings',
   sector: 'Data Storage / AI Infrastructure',
   themeColor: '#00a651',
-  currentPrice: 606.58,
+  currentPrice: 599.93,
   fairPriceRange: '$520 - $1,588',  // stockanalysis.com analyst target range, Dec 3 2026
   shares0: 232,        // Q1 FY27 diluted
   rev25: 12195,        // FY26A (FYE Jul 3 2026) $12.2B (+34%) — base year; revGrowth[0] = FY27 (consensus $20.29B)
@@ -15,11 +15,11 @@ export const STX = defineStock({
   debt: 2351,          // Q1 FY27 quarter-end; a further $750M was retired afterwards
   beta: 1.98,
   costDebt: 0.045,
-  rsRating: 62,  // estimated by rs_rating.py, 2026-12-29 (IBD 85 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 63,  // estimated by rs_rating.py, 2026-12-30 (IBD 85 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at Q4 FY26 review: after moving to the WDC-style EPS framework the model reads HOLD on its own.
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
 

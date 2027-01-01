@@ -5,10 +5,10 @@ export const NDAQ = defineStock({
   name: 'Nasdaq, Inc.',
   sector: 'Exchanges · Financial Technology',
   themeColor: '#0092bc',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 115.62,
+  currentPrice: 114.59,
   fairPriceRange: '$87 - $135',
   shares0: 555,
   rev25: 5250,
@@ -20,7 +20,7 @@ export const NDAQ = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.14,  // FY26E consensus (Nov 3 2026); FY27E $4.75
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 87, targetMedian: 119, targetHigh: 135, numAnalysts: 18, asOf: 'Nov 3, 2026' },  // S&P Global consensus via stockanalysis.com

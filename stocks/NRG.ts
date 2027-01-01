@@ -5,10 +5,10 @@ export const NRG = defineStock({
   name: 'NRG Energy',
   sector: 'Power Generation & Retail Electricity',
   themeColor: '#e4002b',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 106.74,
+  currentPrice: 104.87,
   fairPriceRange: '$154.35 avg',  // 17 analysts, stockanalysis.com, Dec 2026; low and high not found
   analystConsensus: { rating: 'Strong Buy', targetAvg: 154.35, numAnalysts: 17, asOf: 'Dec 2026' },  // same source, after the latest report
   shares0: 210,  // stockanalysis, Dec 2026
@@ -21,7 +21,7 @@ export const NRG = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.9,  // FY2026E adjusted EPS = guide midpoint ($7.90-9.90). 2027 guide midpoint $9.05 excludes the asset sale; forward P/E of 10.1 implies consensus ~$9.8 NTM
-  rsRating: 70,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 72,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

@@ -5,10 +5,10 @@ export const HUT = defineStock({
   name: 'Hut 8 Corp.',
   sector: 'AI Data Centers · Bitcoin Mining',
   themeColor: '#dc2626',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 53.35,
+  currentPrice: 51.89,
   fairPriceRange: '$90 - $275',
   shares0: 124,
   rev25: 235.12,
@@ -19,7 +19,7 @@ export const HUT = defineStock({
   beta: 2.5,
   costDebt: 0.07,
   modelType: 'DCF_ADVANCED',
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 90, targetMedian: 132, targetHigh: 275, numAnalysts: 23, asOf: 'Nov 7, 2026' },  // S&P Global consensus via stockanalysis.com

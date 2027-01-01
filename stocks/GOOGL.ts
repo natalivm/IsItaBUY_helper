@@ -5,10 +5,10 @@ export const GOOGL = defineStock({
   name: 'Alphabet',
   sector: 'Internet · Search, Cloud & AI',
   themeColor: '#4285f4',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 282.05,
+  currentPrice: 281.25,
   fairPriceRange: '$300 - $500 ($391 avg)',  // stockanalysis.com, Dec 16 2026
   shares0: 12290,  // 12.29B, Dec 2026
   rev25: 402840,  // FY2025A; revGrowth[0] = FY26 (consensus $499.6B, +24%)
@@ -20,8 +20,8 @@ export const GOOGL = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 10.9,  // est. FY26 CORE EPS: ~$163B operating income taxed at ~18%. Consensus $12.87 (11.26-19.35) mixes in equity gains. Next-12-month EPS implied by the 21x forward P/E ~$13.8, may also include gains
-  rsRating: 63,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // Cloud revenue +103% with a 36% operating margin
 
   // Q3 2026 (reported Oct 28, 2026), first data review

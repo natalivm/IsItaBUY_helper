@@ -5,10 +5,10 @@ export const MTSI = defineStock({
   name: 'MACOM Technology Solutions',
   sector: 'Semiconductors · RF, Optical & Analog',
   themeColor: '#1d4f91',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 229.15,
+  currentPrice: 226.23,
   fairPriceRange: '$313.08 avg',  // 13 analysts, MarketBeat, Dec 17 2026; Truist $310, Needham $300
   analystConsensus: { rating: 'Buy', targetAvg: 313.08, numAnalysts: 13, asOf: 'Dec 17, 2026' },  // MarketBeat, after the latest report.
   shares0: 78,            // FY26 diluted ~78M
@@ -21,7 +21,7 @@ export const MTSI = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 8.40,          // FY2027E adjusted EPS, consensus range $8.23-8.54 (Dec 2026). FY26 actual $5.60; Q1 FY27 guide $2.21-2.29.
-  rsRating: 60,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 62,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // data-center optical and high-speed analog for AI clusters is the fastest-growing segment
 

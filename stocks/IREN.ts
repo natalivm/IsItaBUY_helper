@@ -5,10 +5,10 @@ export const IREN = defineStock({
   name: 'IREN Limited',
   sector: 'AI Cloud · Bitcoin Mining',
   themeColor: '#7bd64a',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 13.04,
+  currentPrice: 12.63,
   fairPriceRange: '$62.25 avg',  // 16 analysts, MarketBeat, Dec 21 2026; over four times the price, so some targets likely predate the collapse
   analystConsensus: { rating: 'Buy', targetAvg: 62.25, numAnalysts: 16, asOf: 'Dec 21, 2026' },  // MarketBeat, after the latest report.
   shares0: 540,  // 424.4M outstanding (Dec 2026) + ~27% est. for converts and equity issuance (share sales raised $498M last quarter)
@@ -20,7 +20,7 @@ export const IREN = defineStock({
   beta: 2.5,  // est.; measured 4.42 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 19,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 19,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI Cloud was $200M of $228M Q1 revenue; RS < 30 switches the rating boost off anyway
 

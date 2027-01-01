@@ -5,10 +5,10 @@ export const APP = defineStock({
   name: 'AppLovin Corporation',
   sector: 'Ad-Tech / AI Monetization',
   themeColor: '#f97316',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-06',
-  currentPrice: 495.14,
+  currentPrice: 493.24,
   fairPriceRange: '$325 - $790',  // stockanalysis.com analyst target range, Oct 9 2026
   shares0: 333,         // Q3 2026: 331M outstanding at Sep 30 (4.1M repurchased in the quarter for $1.4B); ~333M diluted
   rev25: 8324,          // FY2026E: Q1 $1,840M + Q2 $1,924M + Q3 actual $2,180M + Q4 guide mid $2,380M. Three quarters are now actual. Implies FY25 $5.55B at the "more than 50%" full-year growth management guided.
@@ -20,7 +20,7 @@ export const APP = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 16.42,       // FY2026E EPS built from the Q3 call: net income of $1,241M + $1,267M + $1,440M actual + $1,568M guided on ~336M weighted diluted shares. Q1 is backed out of TIKR's LTM rather than estimated: LTM net income $5,013.25M less the reported Q2 and Q3 leaves Q4 2025 plus Q1 2026, and TIKR's LTM revenue of $7,608.89M less the three actual quarters fixes Q4 2025 at $1,665M. That correction is why this reads 16.42 and not the 16.36 first committed. It still does NOT rise on the beat — the Oct consensus already assumed a strong Q4. Prior: $16.67 (stockanalysis, Oct 9 2026).
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-29 (IBD 88 on 2026-11-07)
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30 (IBD 88 on 2026-11-07)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call

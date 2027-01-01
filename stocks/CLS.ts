@@ -5,10 +5,10 @@ export const CLS = defineStock({
   name: 'Celestica Inc.',
   sector: 'EMS',
   themeColor: '#f97316',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
-  currentPrice: 225.45,   // Oct 27 per user — the post-Q3 move. The 10/26 price run caught $246.65, which was the close BEFORE the amc print.
+  currentPrice: 224.5,   // Oct 27 per user — the post-Q3 move. The 10/26 price run caught $246.65, which was the close BEFORE the amc print.
   fairPriceRange: '$448.48 avg',  // 20 analysts, MarketBeat, Dec 22 2026
   shares0: 117.9,
   rev25: 12400,        // FY2025; FY26 guide RAISED to $21.0B at Q3 (from $20.5B); FY27 guided ~$40.0B (+90%)
@@ -25,7 +25,7 @@ export const CLS = defineStock({
                        // year one read $13.86 against that $21.50. The growth rate was cut in the
                        // same edit, which is the whole lesson of EME: a forward re-base with the
                        // rate left alone inflates the target by construction.
-  rsRating: 44,  // estimated by rs_rating.py, 2026-12-29 (IBD 95 on 2026-10-10)
+  rsRating: 44,  // estimated by rs_rating.py, 2026-12-30 (IBD 95 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 27, 2026) — first data review

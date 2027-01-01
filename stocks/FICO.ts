@@ -5,8 +5,8 @@ export const FICO = defineStock({
   name: 'Fair Isaac Corp',
   sector: 'Analytics',
   themeColor: '#2979ff',
-  currentPrice: 604.73,
-  updatedOn: '12/31',
+  currentPrice: 599.32,
+  updatedOn: '01/01',
   lastReportTag: 'Q4 FY26',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$908.46 avg',  // 14 analysts, MarketBeat, Dec 22 2026
@@ -18,7 +18,7 @@ export const FICO = defineStock({
   debt: 5259,          // Sep 30 2026: $337.5M current + $4,921.6M long-term — up from $3.64B, borrowed for $3.0B of FY26 buybacks
   beta: 1.24,
   costDebt: 0.055,
-  rsRating: 50,  // estimated by rs_rating.py, 2026-12-29 (IBD 40 on 2026-10-10)
+  rsRating: 49,  // estimated by rs_rating.py, 2026-12-30 (IBD 40 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

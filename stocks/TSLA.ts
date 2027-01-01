@@ -5,10 +5,10 @@ export const TSLA = defineStock({
   name: 'Tesla',
   sector: 'Electric Vehicles · Energy & Autonomy',
   themeColor: '#e31937',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 387.54,
+  currentPrice: 389.99,
   fairPriceRange: '$423.54 avg',  // 41 analysts, MarketBeat, Dec 14 2026
   analystConsensus: { rating: 'Hold', targetAvg: 423.54, numAnalysts: 41, asOf: 'Dec 14, 2026' },  // MarketBeat, after the latest report. 2 Strong Buy / 19 Buy / 17 Hold / 3 Sell
   shares0: 3950,  // 3.95B, Dec 2026
@@ -21,7 +21,7 @@ export const TSLA = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.13,  // forward EPS implied by a 185x forward P/E at $393.33 (stockanalysis, Dec 18), taken as next-12-month non-GAAP. FY26E/FY27E not fetched. TTM GAAP EPS is $0.91
-  rsRating: 83,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // autonomy is mostly a promise in reported results; revenue was flat
 

@@ -5,10 +5,10 @@ export const LYV = defineStock({
   name: 'Live Nation Entertainment, Inc.',
   sector: 'Concerts & Ticketing',
   themeColor: '#e30613',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 193.19,
+  currentPrice: 186.73,
   fairPriceRange: '$145 - $222',
   shares0: 233,
   rev25: 25200,
@@ -19,7 +19,7 @@ export const LYV = defineStock({
   beta: 1.17,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 92,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 145, targetMedian: 210, targetHigh: 222, numAnalysts: 25, asOf: 'Oct 20, 2026' },  // S&P Global consensus via stockanalysis.com

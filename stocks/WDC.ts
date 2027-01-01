@@ -5,11 +5,11 @@ export const WDC = defineStock({
   name: 'Western Digital Corporation',
   sector: 'Data Storage / HDD & AI Infrastructure',
   themeColor: '#0073cf',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-10-24',
   nextEarningsOn: '2027-01-28',  // Yahoo, Dec 27 2026 (estimated)
-  currentPrice: 352.82,   // 52wk ~$63-$800; ~-27% since late July ($545) and ~-50% off the high, despite a beat-and-raise
+  currentPrice: 346.05,   // 52wk ~$63-$800; ~-27% since late July ($545) and ~-50% off the high, despite a beat-and-raise
   fairPriceRange: '$625.43 avg',  // 25 analysts, MarketBeat, Dec 23 2026
   shares0: 388,           // ~388M diluted (Q4 FY26 / Q1 FY27 guide); HDD-only post-Sandisk spin; mkt cap ~$154B
   rev25: 12919,           // FY2026A (FYE Jul 3 2026) $12,919M (+36%) — base year; revGrowth[0] = FY27. FY27E consensus $19.22B (pre-Q1; Q1A $4.38B + Q2 guide ~$7.2B implies upside), FY28E $26.36B
@@ -21,7 +21,7 @@ export const WDC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 20.85,         // FY2027E non-GAAP EPS consensus post-Q1 (Investing.com, Oct 23 2026; +5.8% over 30d, +14.8% over 90d). LIKELY CONSERVATIVE: Q1A $4.64 + Q2 guide mid $5.80 = $10.44 in H1 alone, so $20.85 implies a FLAT H2 while revenue accelerates (+55% -> +66-72% y/y). Holding the Q2 run-rate through H2 gives ~$22. FY28E $32.05 (pre-Q1). MarketBeat shows $23.61 (Dec 23), basis not stated, so not adopted. Prior: $20.18 (pre-Q1 consensus).
-  rsRating: 64,  // estimated by rs_rating.py, 2026-12-29 (IBD 59 on 2026-10-24)
+  rsRating: 67,  // estimated by rs_rating.py, 2026-12-30 (IBD 59 on 2026-10-24)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // ratingOverride removed at Q4 FY26 review: model reads HOLD on its own (base ≈ spot under the mid-cycle ~11x framework, TAILWIND/RS boost), and the old rationale ("trades ABOVE the $554 analyst median") no longer holds — stock is now below the entire $420-1,050 Street range.

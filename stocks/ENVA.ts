@@ -5,10 +5,10 @@ export const ENVA = defineStock({
   name: 'Enova International',
   sector: 'FinTech / Lending',
   themeColor: '#3b82f6',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-25',
-  currentPrice: 168.45,
+  currentPrice: 167.91,
   fairPriceRange: '$239 avg',  // 6 analysts, MarketBeat, Dec 25 2026; the last full range was $215-285 on Oct 7, before Q3
   // Q3 2026 (reported Oct 22 2026, the session before a -6.6% day)
   // ─────────────────────────────────────────────────────────────────────────
@@ -43,7 +43,7 @@ export const ENVA = defineStock({
   costDebt: 0.082,      // Q1 2026 cost of funds 8.2% (down from 8.3% Q4 2025)
   modelType: 'EPS_PE',
   baseEps: 17.27,       // FY26E adj. EPS consensus (Oct 7 2026; range $16.99-17.47; FY27E $20.96 +21%). Q2 adj. EPS $4.31 (+33%). Prior $11.52 (stale FY25-era figure). EPS_PE because DCF is distorted by securitization funding debt.
-  rsRating: 79,  // estimated by rs_rating.py, 2026-12-29 (IBD 79 on 2026-10-11)
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-30 (IBD 79 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 23, 2026) — first data review

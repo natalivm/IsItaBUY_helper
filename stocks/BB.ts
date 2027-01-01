@@ -5,10 +5,10 @@ export const BB = defineStock({
   name: 'BlackBerry Limited',
   sector: 'Software · Embedded & Secure Communications',
   themeColor: '#5b6770',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 14.46,
+  currentPrice: 14.34,
   fairPriceRange: '$11.81 avg',  // 8 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Buy', targetAvg: 11.81, numAnalysts: 8, asOf: 'Dec 22, 2026' },  // MarketBeat, 4 Buy / 4 Hold, after the latest report. Before it: average $9.80
   shares0: 596.8,         // Q3 FY27 diluted average; 584.0M outstanding Nov 30 2026
@@ -21,7 +21,7 @@ export const BB = defineStock({
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
   baseEps: 0.255,         // FY27 adjusted basic EPS guide $0.25-0.26. FY28 consensus not found
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

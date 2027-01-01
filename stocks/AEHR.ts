@@ -5,10 +5,10 @@ export const AEHR = defineStock({
   name: 'Aehr Test Systems',
   sector: 'Semiconductor Equipment · Burn-in Test',
   themeColor: '#dc2626',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 45.57,
+  currentPrice: 44.49,
   fairPriceRange: '$118.75 avg',  // 6 analysts, MarketBeat, Dec 24 2026
   shares0: 33.5,  // Q1 FY27 diluted; 32.8M outstanding
   rev25: 50,  // FY2026 (May 2026); revGrowth[0] = FY2027 (now ends Jun 25 2027)
@@ -20,7 +20,7 @@ export const AEHR = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',  // guided to a 20%+ net margin this year
   baseEps: 0.9,  // est. FY27E: guidance floor of 20% non-GAAP net margin on $150M over 33.5M shares. Consensus $0.75 predates the raise; FY28E $1.38 likewise
-  rsRating: 44,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 43,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // orders come from AI processor and accelerator customers
 

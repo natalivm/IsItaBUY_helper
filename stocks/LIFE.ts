@@ -5,10 +5,10 @@ export const LIFE = defineStock({
   name: 'Ethos Technologies',
   sector: 'Financials · Life Insurance Platform',
   themeColor: '#0f9d76',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 45.57,
+  currentPrice: 45.31,
   fairPriceRange: '$46.43 avg',  // 7 analysts, MarketBeat, Dec 18 2026
   analystConsensus: { rating: 'Buy', targetAvg: 46.43, numAnalysts: 7, asOf: 'Dec 18, 2026' },  // MarketBeat, 6 Buy / 1 Hold. Before the latest report: average $37.50 in Oct
   shares0: 74.7,          // 69.2M Q3 diluted plus ~8% allowance for stock grants; 64.4M basic (~$3.0B market cap), all share classes
@@ -20,7 +20,7 @@ export const LIFE = defineStock({
   beta: 1.5,              // est.; none published, listed since early 2026
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

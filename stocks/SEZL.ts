@@ -5,10 +5,10 @@ export const SEZL = defineStock({
   name: 'Sezzle Inc.',
   sector: 'FinTech / Buy Now, Pay Later',
   themeColor: '#6d28d9',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 139.34,
+  currentPrice: 137.36,
   fairPriceRange: '$170 - $220',  // stockanalysis.com analyst target range (Dec 4 2026)
   shares0: 33.78,         // 33.783M outstanding at Sep 30 2026 (Q3 diluted weighted 34.75M) (float only 16.74M; insiders own ~51%)
   rev25: 450.28,          // FY2025 total revenue $450.28M (+66% YoY); 9M 2026 $451.7M
@@ -20,7 +20,7 @@ export const SEZL = defineStock({
   costDebt: 0.10,
   modelType: 'EPS_PE',
   baseEps: 5.48,        // FY2026E adjusted EPS = consensus $5.48 inside the $5.45-5.50 guide (raised at Q3 2026 from $5.25). Preliminary FY27 guide $7.20 (+31%). Adjusted ≈ GAAP here (Q3 GAAP $1.38 vs adj $1.37). Prior: $5.25. DCF distorted because the warehouse facility funds receivables, not corporate operations — lender => EPS_PE.
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-29 (IBD 94 on 2026-10-10)
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30 (IBD 94 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI assists underwriting, but BNPL is fundamentally a consumer-credit business, not an AI beneficiary
 

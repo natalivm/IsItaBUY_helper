@@ -5,10 +5,10 @@ export const HAS = defineStock({
   name: 'Hasbro, Inc.',
   sector: 'Consumer · Toys & Games',
   themeColor: '#0065a4',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 103.9,
+  currentPrice: 105.58,
   fairPriceRange: '$123.14 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   analystConsensus: { rating: 'Buy', targetAvg: 123.14, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, 12 Buy / 2 Hold, after the latest report. Before it: $100-137, median $120
   shares0: 139.86,  // stockanalysis.com, Dec 12 2026
@@ -21,7 +21,7 @@ export const HAS = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.7,  // FY2026E adjusted EPS consensus (Oct 2026). FY27 not found; the 17.55x forward P/E at ~$118.80 on Dec 11 implies ~$6.77 for the next 12 months. MarketBeat shows $7.19 for FY26 (Dec 22), basis not stated, so not adopted
-  rsRating: 94,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI demand in results
 

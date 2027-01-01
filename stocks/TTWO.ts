@@ -5,10 +5,10 @@ export const TTWO = defineStock({
   name: 'Take-Two Interactive',
   sector: 'Video Games',
   themeColor: '#1f6feb',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q2 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 205.78,
+  currentPrice: 204.85,
   fairPriceRange: '$170 - $350',  // stockanalysis.com (Nov 23 2026): median $290
   analystConsensus: { rating: 'Strong Buy', targetLow: 170, targetMedian: 290, targetHigh: 350, numAnalysts: 29 },  // stockanalysis.com (Nov 23 2026)
   shares0: 187.21,
@@ -21,8 +21,8 @@ export const TTWO = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',  // adjusted EPS shows earnings power that GAAP amortization hides
   baseEps: 7.65,  // FY27E adjusted consensus, a very wide $6.00-11.20; FY26A $4.10. FY28E ~$10.38 from a summary card, year not confirmed
-  rsRating: 78,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'flat',
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
   // Q2 FY27 (reported Nov 9, 2026): net bookings $1.60B (-18%), GAAP net loss

@@ -5,10 +5,10 @@ export const HESAF = defineStock({
   name: 'Hermès International (US OTC)',
   sector: 'Luxury Goods',
   themeColor: '#e35205',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 1230,
+  currentPrice: 1261,
   fairPriceRange: '$1308 - $2240',
   shares0: 104.7,
   rev25: 17920,
@@ -20,8 +20,8 @@ export const HESAF = defineStock({
   costDebt: 0.03,
   modelType: 'EPS_PE',
   baseEps: 49.4,  // FY26E €44.10 (Oct 15 2026) at ~1.12 USD/EUR; the US line is the ordinary share; FY27E is €48.66
-  rsRating: 50,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'flat',
+  rsRating: 51,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 1308, targetMedian: 1859, targetHigh: 2240, numAnalysts: 23, asOf: 'Oct 15, 2026' },  // S&P Global consensus via stockanalysis.com
 

@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const TER = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'TER',
   name: 'Teradyne, Inc.',
   sector: 'Semiconductor Equipment · Test & Automation',
   themeColor: '#f59e0b',
-  currentPrice: 217.18,
+  currentPrice: 215.25,
   fairPriceRange: '$240 - $550',  // stockanalysis.com analyst target range (Nov 24 2026)
   shares0: 157,
   rev25: 3190,         // FY2025; FY26E consensus $5.2B (+64%)
@@ -20,7 +20,7 @@ export const TER = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 9.44,       // FY26E non-GAAP EPS consensus (Nov 24 2026; range $9.40-9.55; was $9.09). Nine months actual $7.31 + Q4 guide midpoint $2.10 = $9.41.
-  rsRating: 38,  // estimated by rs_rating.py, 2026-12-29 (IBD 97 on 2026-10-11)
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-11)
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Oct 27, 2026; call Oct 28) — read off the earnings call
   // ─────────────────────────────────────────────────────────────────────────

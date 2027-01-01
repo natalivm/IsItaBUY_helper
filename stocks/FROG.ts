@@ -5,10 +5,10 @@ export const FROG = defineStock({
   name: 'JFrog Ltd.',
   sector: 'Software · DevOps & Security',
   themeColor: '#40be46',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 124.63,
+  currentPrice: 124.71,
   fairPriceRange: '$115.85 avg',  // 21 analysts, MarketBeat, Dec 9 2026
   analystConsensus: { rating: 'Buy', targetAvg: 115.85, numAnalysts: 21, asOf: 'Dec 9, 2026' },  // MarketBeat, 19 Buy / 2 Hold, after the latest report.
   shares0: 131,           // company guide for Q4 2026 diluted shares; 123.3M outstanding (Oct 2026)
@@ -20,7 +20,7 @@ export const FROG = defineStock({
   beta: 1.24,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

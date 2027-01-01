@@ -5,10 +5,10 @@ export const HUBS = defineStock({
   name: 'HubSpot, Inc.',
   sector: 'Marketing & CRM Software',
   themeColor: '#ff7a59',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 158.84,
+  currentPrice: 159.32,
   fairPriceRange: '$190 - $320',
   shares0: 49.5,
   rev25: 3130,
@@ -20,8 +20,8 @@ export const HUBS = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 13.6,  // FY26 guide $13.59-13.61 (Nov 4 2026); FY27E $16.85 predates the report
-  rsRating: 49,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'falling',
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Hold', targetLow: 190, targetMedian: 250, targetHigh: 320, numAnalysts: 35, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com
 

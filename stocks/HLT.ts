@@ -5,10 +5,10 @@ export const HLT = defineStock({
   name: 'Hilton Worldwide Holdings Inc.',
   sector: 'Hotels',
   themeColor: '#104c97',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 357.42,
+  currentPrice: 350.32,
   fairPriceRange: '$270 - $390',
   shares0: 221,
   rev25: 12040,
@@ -20,7 +20,7 @@ export const HLT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 9.1,  // FY26 guide midpoint $9.07-9.13 (Oct 27 2026); FY27E $10.42
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 270, targetMedian: 360, targetHigh: 390, numAnalysts: 29, asOf: 'Oct 22, 2026' },  // S&P Global consensus via stockanalysis.com

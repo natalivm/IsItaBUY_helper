@@ -5,10 +5,10 @@ export const BE = defineStock({
   name: 'Bloom Energy',
   sector: 'Clean Energy · Fuel Cells & On-Site Power',
   themeColor: '#22c55e',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 210.36,
+  currentPrice: 205.54,
   fairPriceRange: '$102 - $380',  // stockanalysis.com, 29 analysts, page updated Dec 3 2026
   analystConsensus: { rating: 'Buy', targetLow: 102, targetMedian: 290.5, targetHigh: 380, numAnalysts: 29 },  // stockanalysis.com (Dec 3 2026)
   shares0: 295.66,        // stockanalysis (Dec 21 2026), basic; Q3 diluted average was 324.3M
@@ -21,8 +21,8 @@ export const BE = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 3.27,          // FY26E adjusted EPS, 25 analysts, range $2.98-3.57 (FY25A $0.76)
-  rsRating: 72,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // the Q3 release names hyperscalers as early customers but gives no AI revenue figure; RS already gives the same boost
 
   // Q3 2026 (reported Oct 22, 2026): revenue $1,235.8M (+138%; product +179%),

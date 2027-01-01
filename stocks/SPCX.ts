@@ -5,10 +5,10 @@ export const SPCX = defineStock({
   name: 'SpaceX',
   sector: 'Space Launch, Starlink & AI Compute',
   themeColor: '#64748b',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 151,
+  currentPrice: 152.34,
   fairPriceRange: '$70 - $800',  // S&P Global via stockanalysis.com, average $255.19, page dated Dec 4 2026
   analystConsensus: { rating: 'Buy', targetLow: 70, targetMedian: 247.5, targetHigh: 800, numAnalysts: 41 },  // same source, Dec 4 2026
   shares0: 13940,  // 13.6B on Sep 30 2026 + 262M due to EchoStar + 73M assumed Cursor awards; other awards not found
@@ -20,7 +20,7 @@ export const SPCX = defineStock({
   beta: 1.6,  // est.; none published yet after the 2026 IPO
   costDebt: 0.055,  // est.
   modelType: 'DCF_ADVANCED',  // FY26E EPS of ~$0.30 is not representative and capex exceeds revenue
-  rsRating: 77,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI compute (SI segment) was $7.6B of $14.6B Q3 revenue
 

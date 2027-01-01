@@ -5,10 +5,10 @@ export const CEG = defineStock({
   name: 'Constellation Energy',
   sector: 'Power',
   themeColor: '#3b82f6',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-17',
-  currentPrice: 270.99,
+  currentPrice: 267.2,
   fairPriceRange: '$240 - $399',  // stockanalysis.com analyst target range, Nov 16 2026
   shares0: 354,        // Q3 2026 diluted weighted average (was 358; $3.0B repurchased in 9M 2026)
   rev25: 25200,        // FY2025; FY26E consensus $36.5B (+43% with Calpine), FY27E $36.85B (stockanalysis, Nov 16 2026)
@@ -20,7 +20,7 @@ export const CEG = defineStock({
   costDebt: 0.0525,
   modelType: 'EPS_PE',
   baseEps: 12.65,      // FY26E adjusted operating EPS = guide midpoint $12.50-12.80 (raised and narrowed at Q3 2026 from $11.50-12.50; consensus $12.51, FY27E $13.43). Q3 $5.06 (vs $3.04). Prior: $12.00.
-  rsRating: 82,  // estimated by rs_rating.py, 2026-12-29 (IBD 90 on 2026-10-10)
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-30 (IBD 90 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 9, 2026)

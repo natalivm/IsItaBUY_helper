@@ -5,10 +5,10 @@ export const OSW = defineStock({
   name: 'OneSpaWorld Holdings Limited',
   sector: 'Consumer · Cruise Ship Wellness',
   themeColor: '#0f766e',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 30,
+  currentPrice: 29.5,
   fairPriceRange: '$35.25 avg',  // 4 analysts, MarketBeat, Dec 8 2026
   analystConsensus: { rating: 'Buy', targetAvg: 35.25, numAnalysts: 4, asOf: 'Dec 8, 2026' },  // MarketBeat, 4 Buy, after the latest report. Before it: $29-36, median $30
   shares0: 101.0,  // est.: Q3 weighted basic 101.4M less late-quarter buybacks
@@ -21,7 +21,7 @@ export const OSW = defineStock({
   costDebt: 0.065,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.17,  // FY2026 adjusted: $1.14 consensus (Oct) plus ~3% est. for the raised EBITDA guide. FY27E $1.29 (Oct), base year one $1.29
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // spa operator
 

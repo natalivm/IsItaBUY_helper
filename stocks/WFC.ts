@@ -5,10 +5,10 @@ export const WFC = defineStock({
   name: 'Wells Fargo & Company',
   sector: 'Diversified Banking',
   themeColor: '#b91c1c',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 78.48,
+  currentPrice: 78.06,
   fairPriceRange: '$88 - $108',
   shares0: 3000,
   rev25: 83700,
@@ -20,7 +20,7 @@ export const WFC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 7.19,  // FY26E consensus (Oct 16 2026, after Q3); FY27E $8.01
-  rsRating: 77,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 88, targetMedian: 95, targetHigh: 108, numAnalysts: 27, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com

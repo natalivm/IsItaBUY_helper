@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const SPOT = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   ticker: 'SPOT',
   name: 'Spotify Technology S.A.',
   sector: 'Interactive Media / Audio',
   themeColor: '#C5A572',
-  currentPrice: 622.88,
+  currentPrice: 624.02,
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$629.23 avg',  // 33 analysts, MarketBeat, Dec 10 2026
@@ -18,7 +18,7 @@ export const SPOT = defineStock({
   debt: 524,           // €452M leases × ~1.16; exchangeable notes repaid Mar 2026, no borrowings
   beta: 1.35,
   costDebt: 0.042,
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-29 (IBD 94 on 2026-10-11)
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30 (IBD 94 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   // Q3 2026 UPDATE (Oct 22, 2026)

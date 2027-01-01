@@ -5,8 +5,8 @@ export const ETN = defineStock({
   name: 'Eaton Corporation plc',
   sector: 'Electrical Equipment / Electrification & Data Center Power',
   themeColor: '#0072ce',
-  currentPrice: 331.14,
-  updatedOn: '12/31',
+  currentPrice: 324.49,
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$463.91 avg',  // 22 analysts, MarketBeat, Dec 23 2026; the last full range was $333-534 in Oct, before Q3
@@ -18,7 +18,7 @@ export const ETN = defineStock({
   debt: 20106,         // Sep 30 2026 ($1,594M short-term + $710M current + $17,802M long-term); up sharply with the Boyd Thermal acquisition
   beta: 1.16,
   costDebt: 0.045,
-  rsRating: 58,  // estimated by rs_rating.py, 2026-12-29 (IBD 88 on 2026-10-11)
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-30 (IBD 88 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   ratingOverride: 'HOLD',  // Floors ETN at HOLD: base DCF reads below spot on a high-multiple electrical name, but OVERVALUED overstates a quality compounder. Matches the TAILWIND-boosted model today.

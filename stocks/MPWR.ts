@@ -5,10 +5,10 @@ export const MPWR = defineStock({
   name: 'Monolithic Power Systems',
   sector: 'Semiconductors · Power Management',
   themeColor: '#e2231a',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-21',
-  currentPrice: 1405.98,
+  currentPrice: 1383.47,
   fairPriceRange: '$1,500 - $2,163',  // 17 analysts, median ~$1,831, consensus Strong Buy (Dec 2026)
   shares0: 49.2,          // Q3 2026 diluted weighted-average
   rev25: 2790,            // FY2025A ~$2.79B (approximate); revGrowth[0] = FY26 (~+57%: Q3 $1.20B, Q4 guide $1.315-1.385B)
@@ -20,7 +20,7 @@ export const MPWR = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 29.12,         // FY2026E non-GAAP EPS consensus (Dec 2026). FY27E estimates range ~$31-46 (KeyCorp $34.92). Q3 actual $8.19.
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',   // power delivery for AI accelerators drives the enterprise-data segment
 

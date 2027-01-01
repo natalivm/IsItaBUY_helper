@@ -5,10 +5,10 @@ export const TENB = defineStock({
   name: 'Tenable',
   sector: 'Software · Exposure Management',
   themeColor: '#00a5b5',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 62.28,
+  currentPrice: 61.83,
   fairPriceRange: '$49.40 avg',  // 20 analysts, MarketBeat, Dec 21 2026
   analystConsensus: { rating: 'Buy', targetAvg: 49.4, numAnalysts: 20, asOf: 'Dec 21, 2026' },  // MarketBeat, 10 Buy / 10 Hold, after the latest report. Before it: $23-50, median $35.5
   shares0: 114,  // Q4 guide, diluted; basic 109.0M in Q3 after $454M of buybacks
@@ -21,7 +21,7 @@ export const TENB = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.18,  // FY26 guide midpoint, non-GAAP (FY25 $1.59; October consensus was $1.99). FY27E $2.20 dates from Oct 20, before the raise
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

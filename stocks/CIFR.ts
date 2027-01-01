@@ -5,10 +5,10 @@ export const CIFR = defineStock({
   name: 'Cipher Digital',
   sector: 'AI Data Centers · Bitcoin Mining',
   themeColor: '#f5a524',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 6.41,
+  currentPrice: 6.22,
   fairPriceRange: '$19.92 avg',  // 14 analysts, MarketBeat, Dec 22 2026
   shares0: 480,  // 456.4M (stockanalysis, Dec 2026) + ~5% est. dilution; the Q3 release shows 415M outstanding
   rev25: 223.94,  // FY2025A; revGrowth[0] = FY26
@@ -19,8 +19,8 @@ export const CIFR = defineStock({
   beta: 2.5,  // est.; measured 3.56 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 24,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 23,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // signed leases are AI-driven, but HPC rent was only $5.9M of Q3 revenue
   analystConsensus: { rating: 'Buy', targetAvg: 19.92, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $12-59, median $28 (Oct 22)
 

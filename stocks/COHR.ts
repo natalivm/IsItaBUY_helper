@@ -5,10 +5,10 @@ export const COHR = defineStock({
   name: 'Coherent',
   sector: 'Optical Components · AI Data Center',
   themeColor: '#0891b2',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 244.52,
+  currentPrice: 239.46,
   fairPriceRange: '$228 - $525',  // stockanalysis.com, Nov 17 2026: median $380, average $372
   shares0: 196.96,  // stockanalysis, Dec 6 2026 (+21% YoY); diluted 202M
   rev25: 7120,  // FY2026 (Jun 2026); revGrowth[0] = FY2027
@@ -20,8 +20,8 @@ export const COHR = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',  // FCF is negative because of the capacity build
   baseEps: 10.37,  // FY27E consensus (non-GAAP); FY28E $15.78 (+52%). Base path ~+45% in FY28, then a fade
-  rsRating: 65,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // Datacenter & Communications is 82% of revenue, +79% YoY
 
   // Q1 FY27 (reported Nov 4, 2026): revenue $2.37B (+50%; +56% pro forma).

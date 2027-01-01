@@ -5,11 +5,11 @@ export const PLTR = defineStock({
   name: 'Palantir Technologies',
   sector: 'AI / Data Analytics Software',
   themeColor: '#0ea5e9',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   nextEarningsOn: '2027-02-01',  // Yahoo, Dec 27 2026 (estimated)
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-11-07',
-  currentPrice: 212.92,
+  currentPrice: 210.54,
   fairPriceRange: '$216.00 avg',  // MarketBeat, Dec 25 2026
   shares0: 2409.5,     // Shares outstanding, TIKR Nov 6 2026 ($160.38 x 2,409.5 gives the $386,435M cap).
                        // Was 2300, which was simply stale -- NOT dilution. Diluted share count is FLAT:
@@ -27,7 +27,7 @@ export const PLTR = defineStock({
                        // the Q3 note below for the bridge. Was $1.62, the pre-print consensus, which is now
                        // falsified on the low side: it implies a Q4 of exactly $0.44, flat on Q3, against
                        // revenue guided +14.6% q/q. FY27E consensus ~$2.35 (+39% on this base).
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-29 (IBD 92 on 2026-11-07)
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30 (IBD 92 on 2026-11-07)
   rsTrend: 'rising',
   // ratingOverride removed at Q2 2026 review: after re-basing EPS ($1.62 FY26E) and CAGRs, the model reads HOLD on its own (~2% base CAGR at ~130× FY26E), and the old rationale (RS ~19 and falling) no longer holds.
   aiImpact: 'TAILWIND',

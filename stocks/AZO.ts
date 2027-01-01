@@ -5,10 +5,10 @@ export const AZO = defineStock({
   name: 'AutoZone',
   sector: 'Specialty Retail',
   themeColor: '#e74c3c',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 3050.76,
+  currentPrice: 3022.56,
   fairPriceRange: '$3,000 - $4,450',  // stockanalysis.com analyst target range, Nov 3 2026
   shares0: 16.4,       // Q1 FY27 diluted weighted average (15.93M outstanding at quarter end)
   rev25: 20340,        // FY26A (Aug 2026) $20.3B (+7.4%) — base year; revGrowth[0] = FY27 (consensus $21.84B, FY28E $23.40B)
@@ -20,8 +20,8 @@ export const AZO = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 170.13,     // FY27E (Aug 2027) EPS — stockanalysis consensus (Nov 3 2026, range $164.05-182.14; was $170.78 on Oct 9). Pre-dates the Dec 8 print; post-print Zacks $161.94, MarketBeat $167.66. FY28E was $192.37. FY26A $152.55 (Q4 $56.05, helped ~145bps of GM by tariff refunds + 105bps LIFO). Prior $144.9 was an FY26 estimate.
-  rsRating: 81,  // estimated by rs_rating.py, 2026-12-29 (IBD 44 on 2026-10-11)
-  rsTrend: 'falling',
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-30 (IBD 44 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   // Q1 FY27 UPDATE (Dec 8, 2026)
   // ─────────────────────────────────────────────────────────────────────────

@@ -1,12 +1,12 @@
 import { defineStock } from './defineStock';
 
 export const SMCI = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   ticker: 'SMCI',
   name: 'Super Micro Computer, Inc.',
   sector: 'AI Infrastructure / Servers',
   themeColor: '#eab308',
-  currentPrice: 26.07,
+  currentPrice: 25.65,
   lastReportTag: 'Q1 FY27',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$18 - $65',  // stockanalysis.com analyst target range (Dec 11 2026)
@@ -23,7 +23,7 @@ export const SMCI = defineStock({
   // decision tree's thin-FCF / working-capital rule applies — like CLS/FLEX.
   modelType: 'EPS_PE',
   baseEps: 6.52,       // FY27E (Jun 2027) non-GAAP EPS consensus (stockanalysis, Dec 11 2026; range $6.19-7.08; FY26A $3.63). Q1 actual $1.81, Q2 guide $1.66-1.90. Prior $4.34.
-  rsRating: 54,  // estimated by rs_rating.py, 2026-12-29 (IBD 97 on 2026-10-11)
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Nov 3, 2026)

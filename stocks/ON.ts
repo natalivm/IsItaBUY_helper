@@ -5,10 +5,10 @@ export const ON = defineStock({
   name: 'onsemi',
   sector: 'Semiconductors · Power & Sensing',
   themeColor: '#ea580c',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
-  currentPrice: 66.52,
+  currentPrice: 65.46,
   fairPriceRange: '$94.34 avg',  // 32 analysts, MarketBeat, Dec 3 2026
   shares0: 389.3,  // stockanalysis, Oct 27 2026; non-GAAP diluted ~392M
   rev25: 6000,  // FY2025; revGrowth[0] = FY2026
@@ -20,8 +20,8 @@ export const ON = defineStock({
   costDebt: 0.03,  // est.
   modelType: 'EPS_PE',  // cyclical recovery that the Street frames on EPS
   baseEps: 3.22,  // FY26E consensus, Oct 2026; FY27E $4.56 (+42%). Base path ~+38% in FY27, then a fade
-  rsRating: 72,  // estimated by rs_rating.py, 2026-12-29
-  rsTrend: 'rising',
+  rsRating: 69,  // estimated by rs_rating.py, 2026-12-30
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI data-center sales rose 175% YoY but are not sized; auto and industrial dominate
 
   // Q3 2026 (reported Nov 2, 2026): revenue $1.72B (+11%). PSG $890M (+21%),

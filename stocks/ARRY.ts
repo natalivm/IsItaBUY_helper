@@ -1,14 +1,14 @@
 import { defineStock } from './defineStock';
 
 export const ARRY = defineStock({
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   ticker: 'ARRY',
   name: 'Array Technologies',
   sector: 'Solar / Industrial Equipment',
   themeColor: '#f59e0b',
-  currentPrice: 3.93,
+  currentPrice: 3.76,
   fairPriceRange: '$7.95 avg',  // 20 analysts, MarketBeat, Nov 30 2026
   shares0: 155,        // Q3 2026 diluted 155.1M (adjusted EPS basis)
   rev25: 1280,         // FY2025; FY26 guide $1.34-1.40B (cut at Q3 from $1.4-1.5B); pre-Q3 FY27E consensus $1.62B
@@ -18,7 +18,7 @@ export const ARRY = defineStock({
   debt: 1172,          // Sep 30 2026: $662M debt + $510M Series A perpetual preferred (liquidation pref., senior to common — treated as debt; previously ignored)
   beta: 1.90,
   costDebt: 0.065,
-  rsRating: 52,  // estimated by rs_rating.py, 2026-12-29 (IBD 3 on 2026-10-10)
+  rsRating: 49,  // estimated by rs_rating.py, 2026-12-30 (IBD 3 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   ratingOverride: 'HOLD',  // Q2 2026: model screens STRONG BUY (~5× EPS, base DCF ~$16) but the bear case wipes out the common entirely once the $506M preferred + $658M debt are counted — a binary bet on solar policy (OBBBA credit changes) with a stockholders' deficit and RS 3. Speculative: HOLD until policy clarity or momentum returns.

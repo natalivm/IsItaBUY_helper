@@ -5,8 +5,8 @@ export const LMT = defineStock({
   name: 'Lockheed Martin Corp.',
   sector: 'Aerospace & Defense',
   themeColor: '#4b8ef5',
-  currentPrice: 634.31,
-  updatedOn: '12/31',
+  currentPrice: 628.87,
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-25',
   fairPriceRange: '$498 - $765',  // stockanalysis.com analyst target range (Dec 16 2026)
@@ -18,7 +18,7 @@ export const LMT = defineStock({
   debt: 20498,         // Sep 27 2026, all long-term
   beta: 0.52,
   costDebt: 0.045,
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-29 (IBD 51 on 2026-10-11)
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-30 (IBD 51 on 2026-10-11)
   rsTrend: 'flat',
   // ratingOverride removed Oct 2026: re-based to FY26E EPS the model itself reads HOLD (base CAGR ~6%), matching the narrative.
   aiImpact: 'NEUTRAL',

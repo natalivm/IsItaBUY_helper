@@ -5,10 +5,10 @@ export const GLW = defineStock({
   name: 'Corning Inc',
   sector: 'Optical Fiber · Specialty Glass',
   themeColor: '#005daa',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-10-27',
-  currentPrice: 104.44,
+  currentPrice: 102.44,
   fairPriceRange: '$172.18 avg',  // 18 analysts, MarketBeat, Dec 17 2026
   shares0: 875,        // Q2 2026 diluted shares
   rev25: 16410,        // FY2025 core sales $16.41B (GAAP $15.63B); Q3 2026 core sales $5.08B (+19%), Q4 guided $5.2-5.3B (+19%); FY27E $23.10B (+20%)
@@ -25,7 +25,7 @@ export const GLW = defineStock({
                        // consensus: H1 $1.48 + Q3 actual $0.91 + Q4 guide midpoint $0.98. The guide
                        // range puts FY26 at $3.35-3.39. Was $3.29 (stockanalysis consensus, Oct 9).
                        // FY25 core EPS $2.52; FY27E consensus $4.37.
-  rsRating: 43,  // estimated by rs_rating.py, 2026-12-29 (IBD 78 on 2026-10-12)
+  rsRating: 45,  // estimated by rs_rating.py, 2026-12-30 (IBD 78 on 2026-10-12)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 28, 2026) — initial coverage

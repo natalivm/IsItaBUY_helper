@@ -5,10 +5,10 @@ export const DOCN = defineStock({
   name: 'DigitalOcean Holdings, Inc.',
   sector: 'AI Cloud Infrastructure',
   themeColor: '#0069ff',
-  updatedOn: '12/31',
+  updatedOn: '01/01',
   lastReportTag: 'Q3 2026',
   dataReviewedOn: '2026-12-27',
-  currentPrice: 79.5,
+  currentPrice: 77.68,
   fairPriceRange: '$100 - $220',
   shares0: 118,
   rev25: 901,
@@ -20,7 +20,7 @@ export const DOCN = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 1.97,  // FY27E consensus (Nov 5 2026); FY26 guide is $1.60-1.62. FY27 is used because capacity costs arrive this year ahead of the revenue
-  rsRating: 46,  // estimated by rs_rating.py, 2026-12-29
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-30
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 100, targetMedian: 160, targetHigh: 220, numAnalysts: 17, asOf: 'Nov 5, 2026' },  // S&P Global consensus via stockanalysis.com
