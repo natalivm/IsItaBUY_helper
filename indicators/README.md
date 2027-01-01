@@ -9,6 +9,7 @@ read off a screenshot — nothing in this repo runs them yet.
 | `matrix_trend_btr.pine` | Matrix BTR / the "MATRIX BTM" dashboard, the cloud, the yellow MA and the BUY / SELL triangles |
 | `mean_reversion_zscore.pine` | MeanRev: z-score, half-life, variance ratio, Hurst, regime |
 | `a_plus_scalp_dashboard.pine` | A+ Dash: the five-row scalp dashboard, ORB 1 / 2 / 3 and ARB lines, previous-day and pre-market levels, the 200 EMA marker |
+| `abcd_legs.pine` | ABCD: the A-B-C-D legs with W / M, their retests, the level that fails them and two paths ahead. 15m and 1h draw their own pattern, 5m follows the 15m and 1h |
 | `prime_indicator_clone.pine` | Prime: BUY / SELL / EXIT markers, Entry / SL / TP1-3 levels, and the Mode / Market / trend-by-timeframe table |
 | `rs_rating.pine` | RS: IBD-style strength against the rest of the market, 1 to 99 |
 
@@ -114,3 +115,42 @@ its signals are not expected to land on the original's bars until they are tuned
 It follows TradingView's own guidance: signals, exits and alerts are decided on closed bars only, the 1H trend a
 signal leans on is the last closed 1H bar's, and the file is laid out in the style guide's order. This version has
 not been through the Pine compiler: paste it into the Pine Editor to check it.
+
+`abcd_legs.pine` is our own: AB=CD read as one question at each fib. Price turns there and closes past C, a W (or M);
+it closes through the next fib, another leg. The swings and the ladder are Swing Levels' `fibZig` math, copied, not
+shared, so a change there has to be carried over by hand. D needs no ratio of its own: it is 2 minus how much of AB the
+bounce to C gave back.
+
+- **One pattern at a time.** A W or M stays in play until its target is reached or a candle closes back past C, the
+  neckline. Then it stays drawn and the next one counts.
+- **A finished W or M still holds** until a candle closes back past its neckline. Until then the neckline stays on the
+  chart as a retest level, and on the faster charts too. The close that breaks it turns that W into an M (or the M into a
+  W) with the same neckline and a target as far past it as price had run the other way, unless another pattern is
+  already in play. An M that breaks a neckline of its own does not wait for the previous W to fail.
+- **Retests.** The first candle that closes against the move gives the retest level: 0.382 to 0.618 of the last drop, or
+  the neckline once it is broken. A new low (a new high in a move up) means it held; a close past the start of the drop,
+  or back past a broken neckline, means it failed.
+- **Two paths ahead:** where the pattern goes if it holds, and the reversed one if it breaks. The levels come from the
+  rules, the timing is only drawn to fit.
+- **Each chart follows the slower one.** The 15m adds the target and retests of the 1h pattern. The 5m draws no pattern of
+  its own: it takes the targets and retests of the 15m and 1h and the paths of the 15m (of the 1h while the 15m has none),
+  always from the last closed candle of that chart.
+- **Tops and bottoms 1 and 2,** numbered as in M & W Patterns, on 15m and 1h. Solid on the pattern in play and on the
+  previous one that still holds, faded on what it may turn into. The tops of an M that comes from a broken W are the two
+  highest swing highs since that W broke out.
+- **All other text is to the right of the last candle,** in one column, spaced so no two overlap. The letters and W / M
+  marks on the candles, and the longer table, are settings that start off.
+- **Colors.** Green is the target and the way to it, up or down; red is every other level and the reversed path; the
+  patterns are gray.
+
+Checked Dec 31 against a separate Python version of the rules, run outside TradingView, on six tickers: the same events
+on all 3,852 candles that had any on 15m and 1h, and the same slower-chart numbers on the 5m and 15m, leaving out two half
+days with gaps in the 1h data. On 20 tickers, 60% (1h) to 61% (15m) of the retests before a break made a new extreme
+before failing, where plain chance would give about 57-58%; at a broken neckline it was 51% on 1h and 47% on 15m, against
+about 41% and 35%. The comparison leans a little toward "held", because a wick is enough for a new extreme while a fail
+needs a close. After a break the target came before a close back past the neckline 36% of the time on 15m and 29% on 1h.
+For the patterns that a broken W or M turns into it was 25% on 1h (39 of 155) and 23% on 15m (15 of 65), against about
+13-15% by chance. A previous W or M that still holds did not make the next turn its way more likely to be confirmed: 29%
+on 1h, against 30% with no previous one. In the first version the W, M and leg signals, traded mechanically, came out
+near zero before costs. It is a map, not an entry rule. The third version ran in TradingView; the fourth and this fifth
+one have not been confirmed there yet: paste it into the Pine Editor to check it.

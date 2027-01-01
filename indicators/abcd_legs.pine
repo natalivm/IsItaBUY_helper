@@ -1,0 +1,1185 @@
+//@version=6
+// ABCD Legs: W / M, or another leg. For 5m, 15m and 1h charts.
+//
+// One question, asked at each fib: did price turn there, or close through and keep going?
+//   A high → B low → C lower high, then price comes back down:
+//     it turns and closes above C                → W, the move down is over
+//     it closes below B                          → another leg down, target D (CD as long as AB)
+//     at D it closes below the next fib as well  → another leg down, on to the fib after that
+//   An A low → B high → C higher low is the mirror image: M, or another leg up.
+//
+// One pattern at a time: a W or M stays in play until it is finished, and only then does the next one count.
+//   target   the height of the pattern, measured from C, the neckline
+//   fails    a candle closes back past the neckline. A wick through it does not count, nor does the candle's color
+//
+// Retests. In a move down every drop is followed by a bounce. The first green candle that closes gives the retest level,
+// 0.382 to 0.618 of that drop. Price going into it is the retest, and its top is marked. A new low means it held, and the
+// next drop is measured from that top. A close past the start of the drop means it failed. Moves up are the same upside down.
+//   while the leg from C is intact             → the bounces of that leg
+//   once it has closed back past B             → the W or M is forming, and the drops from its second top are followed
+//   once it has closed past C                  → the neckline itself is the retest level, unless price is far from it
+// Each chart continues the slower one. The 15m draws its own pattern and adds the retests and the target of the 1h pattern. The 5m draws no
+// pattern of its own: it takes the retests and targets of both, and the two paths of the 15m (of the 1h while the 15m has none). A retest that held stays
+// on the chart as long as its pattern is intact.
+//
+// Two paths ahead: where the pattern goes if it holds, and, fainter, the reversed one if it breaks here.
+//   a leg            holds: on to the next fib            breaks, a close past C: the W or M, to its target
+//   a W? or M?       holds: past C and to its target      breaks, a close past D: the leg goes on to its fib
+//   a W or M         holds: to its target                 breaks, a close back past C: back to D
+//
+// The fib math is Swing Levels' own: swings are turns of 3 ATR on closed regular-hours bars, and the ladder
+// puts A at 0, B at 1 and the extensions at 1.236 to 2. AB=CD lands on that ladder by itself: D is always
+// 2 minus how much of AB the bounce to C gave back, so C at 0.618 puts D at 1.382, 0.5 at 1.5, 0.382 at 1.618.
+// Everything is judged on closed candles. The paths show which level comes next, not when.
+// All text stands in one column to the right of the last candle, each in the color of its line: green for the target
+// and the way to it, up or down, red for every other level. The patterns themselves are gray.
+// A W or M that reached its target still counts until a candle closes back past its neckline. Until then its neckline
+// stays on the chart as a retest level, and the close that breaks it turns that W into an M (or the M into a W).
+indicator("ABCD Legs: W / M or another leg", "ABCD", overlay = true, max_lines_count = 200, max_labels_count = 300, max_boxes_count = 10)
+
+// ───────────── Inputs ─────────────
+const string GRP_S = "Swings and fibs"
+const string GRP_D = "Display"
+swRev   = input.float(3.0, "Swing: a turn of at least × ATR", minval = 0.5, step = 0.5, group = GRP_S, tooltip = "Same as Swing Levels' recent swing. 2 finds about twice as many patterns, all smaller; 5 is its major swing.")
+cMin    = input.float(0.236, "C gives back this much of AB: from", minval = 0.1, maxval = 1, step = 0.01, group = GRP_S, inline = "c")
+cMax    = input.float(0.886, "to", minval = 0.1, maxval = 1, step = 0.01, group = GRP_S, inline = "c")
+rthOnly = input.bool(true, "With extended hours, read regular hours only", group = GRP_S, tooltip = "Pre- and post-market bars are skipped, so the pattern is the regular-hours chart's. Same as Swing Levels.")
+htfShow = input.bool(true, "On 5m and 15m, show the 1h retests and target", group = GRP_D, tooltip = "From the last closed 1h candle. The 5m always shows those of the 15m, it has no pattern of its own.")
+onBars  = input.bool(false, "Also write on the candles", group = GRP_D, tooltip = "A B C D, W and M, W? and M?, ✓ and ✗, and each retest at its candle. Off: all text is to the right of the last candle.")
+early   = input.bool(true, "Early turns (W? / M?)", group = GRP_D, tooltip = "A closed candle turned at the fib, or the leg fell back past B, but price has not closed past C yet. Most of these do not become a W or M, so treat it as a heads-up.")
+rtShow  = input.bool(true, "Keep retests that held", group = GRP_D, tooltip = "A line from the top of each bounce that held, or from the bottom in a move up. The last three, as long as the pattern is intact.")
+path    = input.bool(true, "Show the path if the pattern holds", group = GRP_D, tooltip = "The levels come from the rules, the timing is only drawn to fit.")
+pathAlt = input.bool(true, "Show the reversed path if it breaks", group = GRP_D, tooltip = "What the same rules say comes next once the pattern has failed. It starts with the close that makes it fail.")
+keepN   = input.int(3, "Finished W and M to keep drawn", minval = 0, maxval = 20, group = GRP_D)
+past    = input.bool(true, "On the candles: keep past signals", group = GRP_D)
+tblPosS = input.string("Bottom right", "Table position", options = ["Top right", "Top center", "Top left", "Middle right", "Bottom right", "Bottom left", "Off"], group = GRP_D)
+tblFull = input.bool(false, "Table: list the levels too", group = GRP_D, tooltip = "Off: only what the pattern is doing now. The levels are written to the right of the chart.")
+tblSzS  = input.string("Small", "Table text size", options = ["Tiny", "Small", "Normal", "Large"], group = GRP_D)
+tgtCol  = input.color(#26a69a, "Target", group = GRP_D, inline = "col")
+lvlCol  = input.color(#ef5350, "Other levels", group = GRP_D, inline = "col")
+legCol  = input.color(#b2b5be, "Pattern", group = GRP_D, inline = "col")
+topsOn  = input.bool(true, "Number the tops and bottoms 1 and 2", group = GRP_D, tooltip = "As in M & W Patterns: 1 and 2 on the bottoms of a W and the tops of an M. Faded while it is only what the pattern may turn into. Hover for the price.")
+
+bool   tfOk   = timeframe.isminutes and (timeframe.multiplier == 5 or timeframe.multiplier == 15 or timeframe.multiplier == 60)
+string tfName = timeframe.isminutes and timeframe.multiplier == 60 ? "1h" : timeframe.period + "m"
+
+// ───────────── The pattern ─────────────
+const int EV_NONE  = 0
+const int EV_EARLY = 1     // turned at the fib, or the leg fell back past B: W? or M?
+const int EV_LEG   = 3     // closed through: another leg
+const int EV_DONE  = 4     // closed past C: W or M
+const int EV_OVER  = 5     // closed past the last fib of the ladder
+const int EV_HIT   = 7     // target reached
+const int EV_FAIL  = 8     // closed back past the neckline
+const int RT_NONE  = 0
+const int RT_LEVEL = 1     // the retest level is known
+const int RT_TOUCH = 2     // price is in it
+const int RT_FAIL  = 3     // closed past the start of the drop
+const int RT_HELD  = 4     // went on to a new low (W: a new high)
+const float RT_SIZE = 1.5  // the smallest drop that gets a retest level, × ATR
+const float RT_NEAR = 0.25 // how close to a broken neckline counts as a retest, × ATR. Same as M & W Patterns
+
+// The fibs come in pairs: the one in play, where a turn is looked for, and the one that fails it.
+type Abcd
+    int          dir               // 1: A high, B low, so W or another leg down. -1: the mirror, M or another leg up
+    float        a
+    int          aT
+    float        b
+    int          bT
+    float        c
+    int          cT
+    array<float> play              // B, then D, then every second fib past it, as ladder ratios
+    array<float> fail              // the close through this one is another leg
+    array<float> ptP               // finished retests, for the drawing: end of the drop, retest, end of the next one, ...
+    array<int>   ptT
+    array<int>   ptK               // how each retest ended: RT_HELD, RT_FAIL, or RT_NONE if it never got to its level
+    int          k       = 0       // which pair price is at
+    bool         reached = false
+    bool         turned  = false
+    bool         back    = false   // the leg closed back past B
+    bool         broken  = false   // closed past C: a W or M, in play
+    float        far               // the furthest price since C: the second low of a W, the second top of an M
+    int          farT
+    float        off               // the furthest away from it since then
+    int          offT
+    int          brokeT            // the candle that closed past C
+    int          ev      = 0       // the last event
+    float        goal              // where the W or M points
+    float        ext               // the furthest toward the target
+    int          extT
+    int          mv      = 0       // the way of the move whose retests are followed: 1 up, -1 down
+    float        from              // the drop being retested: where it started
+    float        imp               // and how far it went
+    int          impT
+    float        bnc               // the bounce since then
+    int          bncT
+    bool         live    = false   // a candle of the other color has closed: the retest level counts
+    bool         inRt    = false   // price has been in it
+    float        said              // the last level announced
+    bool         flip    = false   // came from a finished W (or M) whose neckline broke: that neckline is its C
+    float        f1                // its two tops (a W: bottoms) and the turn between them
+    int          f1T
+    float        fv
+    int          fvT
+    float        f2
+    int          f2T
+    array<float> swP               // the swings since the break
+    array<int>   swT
+    array<int>   swD               // 1 a high, -1 a low
+
+// what happened to a pattern on one candle
+type Event
+    Abcd p
+    int  ev = 0
+    int  rt = 0
+
+// the price of a ladder ratio: A at 0, B at 1
+method px(Abcd this, float r) =>
+    this.a - this.dir * r * math.abs(this.a - this.b)
+
+method inPlay(Abcd this) =>
+    this.px(this.play.get(this.k))
+
+method failAt(Abcd this) =>
+    this.px(this.fail.get(this.k))
+
+method hasNext(Abcd this) =>
+    this.k + 1 < this.play.size()
+
+// where the leg points: the fib in play, or the one after it once that has been reached
+method nextFib(Abcd this) =>
+    this.px(this.play.get(this.reached and this.hasNext() ? this.k + 1 : this.k))
+
+// where it goes if it fails, and the close that says so
+method altGoal(Abcd this) =>
+    this.broken ? this.far : this.back ? this.nextFib() : this.c + this.dir * math.abs(this.c - this.far)
+
+method altAt(Abcd this) =>
+    this.back and not this.broken ? this.far : this.c
+
+// target of the W or M: its height, from the neckline
+method target(Abcd this) =>
+    na(this.goal) ? this.c + this.dir * math.abs(this.c - this.far) : this.goal
+
+// the retest level, near edge and far edge: 0.382 and 0.618 of the drop, or the broken neckline if that is no further
+method level(Abcd this, float r) =>
+    float p    = this.imp + r * (this.from - this.imp)
+    float edge = this.imp + 0.618 * (this.from - this.imp)
+    this.broken and this.mv * (this.c - edge) >= 0 ? this.c : p
+
+// where in ptP the latest retest that held is, or the one before it (nth 1), and so on
+method heldAt(Abcd this, int nth) =>
+    int at   = na
+    int left = nth
+    if this.ptK.size() > 0
+        for i = this.ptK.size() - 1 to 0
+            if na(at) and this.ptK.get(i) == RT_HELD
+                if left == 0
+                    at := 2 * i + 1
+                left := left - 1
+    at
+
+method heldP(Abcd this, int nth) =>
+    int at = this.heldAt(nth)
+    na(at) ? na : this.ptP.get(at)
+
+method heldT(Abcd this, int nth) =>
+    int at = this.heldAt(nth)
+    na(at) ? na : this.ptT.get(at)
+
+// starts following another move: from its first price to the furthest one so far
+method follow(Abcd this, int mv, float p1, float p2, int t2) =>
+    this.mv   := mv
+    this.from := p1
+    this.imp  := p2
+    this.impT := t2
+    this.bnc  := na
+    this.live := false
+    this.inRt := false
+    this.ptP.clear()
+    this.ptT.clear()
+    this.ptK.clear()
+
+makeAbcd(int dir, float a, int aT, float b, int bT, float c, int cT) =>
+    float back = math.abs(c - b) / math.abs(a - b)
+    float d    = 2 - back
+    array<float> play = array.from(1.0, d)
+    array<float> fail = array.from(1.0)
+    // the fibs beyond D, taken in turn as the fail line and the next one in play
+    array<float> more = array.from(1.236, 1.382, 1.5, 1.618, 1.786, 2.0)
+    bool asFail = true
+    for r in more
+        if r > d + 0.05
+            if asFail
+                fail.push(r)
+            else
+                play.push(r)
+            asFail := not asFail
+    // the last fib in play has nothing past it on the ladder, so it is its own fail line
+    if fail.size() < play.size()
+        fail.push(play.last())
+    Abcd.new(dir, a, aT, b, bT, c, cT, play, fail, array.new<float>(), array.new<int>(), array.new<int>(), swP = array.new<float>(), swT = array.new<int>(), swD = array.new<int>())
+
+// Follows the drops and bounces of the move. Written for a move down; mv turns it around.
+method retest(Abcd this, float un) =>
+    int   m    = this.mv
+    int   rt   = RT_NONE
+    float back = m == 1 ? low : high
+    float on   = m == 1 ? high : low
+    if na(this.imp) or m * (on - this.imp) > 0
+        // a new low: a bounce that had reached its retest level has held, and the next drop starts from its top
+        if this.inRt
+            this.ptP.push(this.imp)
+            this.ptT.push(this.impT)
+            this.ptP.push(this.bnc)
+            this.ptT.push(this.bncT)
+            this.ptK.push(RT_HELD)
+            this.from := this.bnc
+            rt := RT_HELD
+        this.imp  := on
+        this.impT := time
+        this.live := false
+        this.inRt := false
+        this.bnc  := na
+    else if this.impT != time and (na(this.bnc) or m * (back - this.bnc) < 0)
+        this.bnc  := back
+        this.bncT := time
+    if m * (close - this.from) < 0
+        // closed past the start of the drop: that drop is over, the next one starts from the top of this bounce
+        rt := this.inRt ? RT_FAIL : RT_NONE
+        bool here = na(this.bnc) or m * (back - this.bnc) < 0
+        this.ptP.push(this.imp)
+        this.ptT.push(this.impT)
+        this.ptP.push(here ? back : this.bnc)
+        this.ptT.push(here ? time : this.bncT)
+        this.ptK.push(this.inRt ? RT_FAIL : RT_NONE)
+        this.from := here ? back : this.bnc
+        this.imp  := na
+        this.bnc  := na
+        this.live := false
+        this.inRt := false
+    else
+        if not this.live and m * (close - open) < 0 and m * (this.imp - this.from) >= RT_SIZE * un
+            this.live := true
+            float lv = this.level(0.382)
+            if na(this.said) or this.said != lv
+                this.said := lv
+                rt := RT_LEVEL
+        if this.live and not this.inRt and not na(this.bnc)
+            float near = this.level(0.382)
+            if m * (this.bnc - near) <= (this.broken and near == this.c ? RT_NEAR * un : 0)
+                this.inRt := true
+                rt := RT_TOUCH
+    rt
+
+// one closed candle before the break
+method step(Abcd this, float un) =>
+    int   d   = this.dir
+    int   ev  = EV_NONE
+    float adv = d == 1 ? low : high
+    float old = this.far
+    float agn = d == 1 ? high : low
+    if na(old) or d * (adv - old) < 0
+        this.far  := adv
+        this.farT := time
+        this.off  := na
+        if this.back
+            this.follow(d, adv, na, na)
+    else if na(this.off) or d * (agn - this.off) > 0
+        this.off  := agn
+        this.offT := time
+    if na(old)
+        this.follow(-d, this.c, adv, time)
+    if d * (close - this.c) > 0
+        this.goal   := this.target()
+        this.brokeT := time
+        this.broken := true
+        this.ext    := agn
+        this.extT   := time
+        if not this.back
+            this.follow(d, this.far, this.off, this.offT)
+        ev := EV_DONE
+    else
+        while this.k < this.play.size() and ev != EV_OVER and d * (close - this.failAt()) < 0
+            this.reached := false
+            this.turned  := false
+            if this.back
+                this.back := false
+                this.follow(-d, this.c, this.far, this.farT)
+            if this.hasNext()
+                this.k := this.k + 1
+                ev := EV_LEG
+            else
+                ev := EV_OVER
+        if ev != EV_OVER
+            // a leg that had fallen back past B closes past its furthest point: it goes on after all
+            if this.back and ev == EV_NONE and d * (close - old) < 0
+                this.turned := false
+                this.back   := false
+                this.follow(-d, this.c, this.far, this.farT)
+                ev := EV_LEG
+            float lv = this.inPlay()
+            if this.k > 0 and ev == EV_NONE and not this.back and d * (close - this.b) > 0
+                this.back := true
+                this.follow(d, this.far, this.off, this.offT)
+                if not this.turned
+                    this.turned := true
+                    ev := EV_EARLY
+            if d * (adv - lv) <= 0.1 * un
+                this.reached := true
+                if not this.turned and d * (close - lv) > 0
+                    this.turned := true
+                    ev := ev == EV_NONE ? EV_EARLY : ev
+    if ev != EV_NONE
+        this.ev := ev
+    ev
+
+// one closed candle of a W or M in play: has it failed, or reached its target?
+method track(Abcd this) =>
+    int   d   = this.dir
+    float fwd = d == 1 ? high : low
+    if d * (fwd - this.ext) > 0
+        this.ext  := fwd
+        this.extT := time
+    int ev = d * (close - this.c) < 0 ? EV_FAIL : d * (fwd - this.goal) >= 0 ? EV_HIT : EV_NONE
+    if ev != EV_NONE
+        this.ev := ev
+    ev
+
+// One closed candle of a W or M that has reached its target. It is over once one closes back past the neckline.
+method holds(Abcd this) =>
+    int   d    = this.dir
+    float fwd  = d == 1 ? high : low
+    float back = d == 1 ? low : high
+    if d * (fwd - this.ext) > 0
+        this.ext  := fwd
+        this.extT := time
+        this.off  := na
+    else if na(this.off) or d * (back - this.off) < 0
+        this.off  := back
+        this.offT := time
+    d * (close - this.c) >= 0
+
+// The two highest swing highs since a W broke out, in order of time, and the lowest low between them: tops 1 and 2 of the
+// M it may turn into. The highest price counts before it is a confirmed swing. The mirror for an M.
+method tops(Abcd this) =>
+    int   d  = this.dir
+    int   n  = this.swP.size()
+    float p1 = na
+    int   t1 = na
+    float p2 = na
+    int   t2 = na
+    for i = 0 to n
+        float p  = i < n ? this.swP.get(i) : this.ext
+        int   t  = i < n ? this.swT.get(i) : this.extT
+        bool  ok = i < n ? this.swD.get(i) == d : (na(t1) or t != t1) and (na(t2) or t != t2)
+        if ok
+            if na(p1)
+                p1 := p
+                t1 := t
+            else if na(p2)
+                p2 := p
+                t2 := t
+            else if d * p > math.min(d * p1, d * p2)
+                if d * p1 < d * p2
+                    p1 := p2
+                    t1 := t2
+                p2 := p
+                t2 := t
+    // the highest price can come before the last swing, on a candle that made a new low as well
+    if not na(p2) and t2 < t1
+        float p0 = p1
+        int   t0 = t1
+        p1 := p2
+        t1 := t2
+        p2 := p0
+        t2 := t0
+    float v  = na
+    int   vT = na
+    if n > 0 and not na(p2)
+        for i = 0 to n - 1
+            if this.swD.get(i) == -d and this.swT.get(i) >= t1 and this.swT.get(i) <= t2
+                if na(v) or d * (this.swP.get(i) - v) < 0
+                    v  := this.swP.get(i)
+                    vT := this.swT.get(i)
+    [p1, t1, v, vT, p2, t2]
+
+// a swing has been confirmed since the break
+method swung(Abcd this, int d, float p, int t) =>
+    if t >= this.brokeT
+        this.swP.push(p)
+        this.swT.push(t)
+        this.swD.push(d)
+    true
+
+// where the M points that a W turns into when its neckline breaks: as far below the neckline as price had been above it
+method flipGoal(Abcd this) =>
+    this.c - this.dir * math.abs(this.ext - this.c)
+
+// a W whose neckline breaks becomes an M: same neckline, from the highest price since the W broke out. The mirror for an M
+method flipped(Abcd this) =>
+    int  d = -this.dir
+    Abcd n = makeAbcd(d, this.far, this.farT, this.ext, this.extT, this.c, this.brokeT)
+    n.flip   := true
+    n.far    := this.ext
+    n.farT   := this.extT
+    n.goal   := this.flipGoal()
+    n.broken := true
+    n.brokeT := time
+    n.ext    := d == 1 ? high : low
+    n.extT   := time
+    n.ev     := EV_DONE
+    n.follow(d, this.ext, this.off, this.offT)
+    [p1, t1, v, vT, p2, t2] = this.tops()
+    n.f1  := p1
+    n.f1T := t1
+    n.fv  := v
+    n.fvT := vT
+    n.f2  := p2
+    n.f2T := t2
+    n
+
+// ───────────── Swings and patterns, on whatever timeframe this runs ─────────────
+// Swings are Swing Levels' fibZig: a high is a swing high once price has come down swRev ATR from it, a low a swing low
+// once price has gone that far up. Once confirmed a swing never moves. The last three are A, B and C.
+engine(bool closed, float un) =>
+    var int          zDir  = 0
+    var float        zExt  = na
+    var int          zT    = na
+    var array<float> swP   = array.new<float>()
+    var array<int>   swT   = array.new<int>()
+    var Abcd         dnLeg = na     // A high: W or another leg down
+    var Abcd         upLeg = na     // A low: M or another leg up
+    var Abcd         inUse = na     // the W or M in play
+    var Abcd         shown = na     // the one to show
+    var Abcd         prev  = na     // the last one that reached its target, until price closes back past its neckline
+    array<Event> evs = array.new<Event>()
+    bool newSwing = false
+    if closed and not na(un)
+        float turn = swRev * un
+        if zDir == 0
+            zDir := 1
+            zExt := high
+            zT   := time
+        else if zDir == 1 ? high > zExt : low < zExt
+            zExt := zDir == 1 ? high : low
+            zT   := time
+        else if (zDir == 1 ? zExt - low : high - zExt) >= turn
+            swP.push(zExt)
+            swT.push(zT)
+            if swP.size() > 3
+                swP.shift()
+                swT.shift()
+            zDir := -zDir
+            zExt := zDir == 1 ? high : low
+            zT   := time
+            newSwing := true
+        if newSwing and not na(inUse)
+            inUse.swung(-zDir, swP.last(), swT.last())
+        if newSwing and not na(prev)
+            prev.swung(-zDir, swP.last(), swT.last())
+        Abcd gone = na
+        if not na(prev)
+            if not prev.holds()
+                gone := prev
+                prev := na
+        // first the one in play
+        if not na(inUse)
+            int rt = inUse.retest(un)
+            int ev = inUse.track()
+            if ev != EV_NONE or rt != RT_NONE
+                evs.push(Event.new(inUse, ev, rt))
+            if ev == EV_HIT
+                prev     := inUse
+                prev.off := na
+            if ev != EV_NONE
+                inUse := na
+        if newSwing and swP.size() == 3
+            float a = swP.get(0)
+            float b = swP.get(1)
+            float c = swP.get(2)
+            float back = math.abs(c - b) / math.abs(a - b)
+            if back >= cMin and back <= cMax
+                Abcd n = makeAbcd(a > b ? 1 : -1, a, swT.get(0), b, swT.get(1), c, swT.get(2))
+                // a new pattern replaces the older one of its own direction
+                if n.dir == 1
+                    dnLeg := n
+                else
+                    upLeg := n
+                if na(inUse)
+                    shown := n
+        // then the ones that may become the next. They are followed while another is in play, but stay quiet
+        Abcd broke   = na
+        int  brokeRt = RT_NONE
+        for i = 0 to 1
+            Abcd p = i == 0 ? dnLeg : upLeg
+            if not na(p)
+                int ev = p.step(un)
+                int rt = ev == EV_OVER or (p.mv == p.dir and p.farT == time) ? RT_NONE : p.retest(un)
+                if ev == EV_DONE
+                    if na(inUse) and na(broke)
+                        broke   := p
+                        brokeRt := rt
+                else if na(inUse) and (ev != EV_NONE or rt != RT_NONE)
+                    evs.push(Event.new(p, ev, rt))
+                    shown := p
+                if ev == EV_DONE or ev == EV_OVER
+                    if i == 0
+                        dnLeg := na
+                    else
+                        upLeg := na
+        // the neckline of the previous W broke: that makes it an M, unless there is another pattern in play already
+        if not na(gone) and na(inUse) and na(broke)
+            broke   := gone.flipped()
+            brokeRt := broke.retest(un)
+        if not na(broke)
+            evs.push(Event.new(broke, EV_DONE, brokeRt))
+            inUse := broke
+            shown := broke
+            // a gap can go all the way to the target on the same candle
+            if broke.dir * (broke.ext - broke.goal) >= 0
+                broke.ev := EV_HIT
+                evs.push(Event.new(broke, EV_HIT, RT_NONE))
+                prev     := broke
+                prev.off := na
+                inUse := na
+    [evs, shown, prev, zDir, zExt, zT, newSwing]
+
+// On a chart showing extended hours the ATR is counted on the regular session's bars alone.
+bool fibRth = rthOnly and syminfo.session == session.extended
+bool mktNow = session.ismarket
+bool barOn  = tfOk and (not fibRth or mktNow)
+var float rthA   = na
+var float rthSum = 0.0
+var int   rthN   = 0
+var float rthC1  = na
+if fibRth and mktNow
+    float rtr = na(rthC1) ? high - low : math.max(high - low, math.abs(high - rthC1), math.abs(low - rthC1))
+    rthN += 1
+    if rthN <= 14
+        rthSum += rtr
+        rthA := rthN == 14 ? rthSum / 14 : na
+    else
+        rthA := (rthA * 13 + rtr) / 14
+    rthC1 := close
+float atrAll = ta.atr(14)
+float unit   = fibRth ? rthA : atrAll
+
+// the 5m follows the 15m and has no pattern of its own
+int  tfSec   = timeframe.in_seconds()
+bool follow5 = tfOk and tfSec < 900
+[evs, shown, prev, zDir, zExt, zT, newSwing] = engine(barstate.isconfirmed and barOn and not follow5, unit)
+
+// A turn (W?) above the neckline of a W that still holds: if the leg going on would break that neckline too, the M is what
+// comes next when it fails, not just another leg.
+breaksPrev(Abcd s, Abcd pr) =>
+    not na(pr) and s.back and not s.broken and s.dir == pr.dir and s.dir * (s.altGoal() - pr.c) < 0
+
+// ───────────── The slower charts: the 1h pattern on 5m and 15m, the 15m pattern on 5m ─────────────
+type View
+    int   dir   = 0
+    int   stage = 0        // 0 nothing, 1 the leg from C, 2 closed back past B: W? or M?, 3 broken
+    bool  live  = false    // a candle of the other color has closed: a retest may come
+    bool  inRt  = false
+    float near
+    float edge
+    float wrong
+    int   since
+    float bnc              // the top of the retest going on now
+    int   bncT
+    float neck
+    float goal
+    float altAt
+    float altGoal
+    float h0               // the last three retests that held
+    int   t0
+    float h1
+    int   t1
+    float h2
+    int   t2
+    int   pDir  = 0        // the last pattern that reached its target and has not failed since: its neckline
+    float pNeck
+    int   pT
+    int   mv    = 0
+
+// Plain numbers only: what the pattern says after each candle. Regular hours, so it is that chart's own pattern.
+slowView() =>
+    [e, s, pr, z1, z2, z3, z4] = engine(true, ta.atr(14))
+    bool  on    = not na(s) and (s.ev < EV_OVER)
+    int   dir   = on ? s.dir : 0
+    int   stage = not on ? 0 : s.broken ? 3 : s.back ? 2 : 1
+    bool  set   = on and s.live
+    bool  inRt  = on and s.inRt
+    float near  = set ? s.level(0.382) : stage == 3 ? s.c : na
+    float edge  = set ? s.level(0.618) : stage == 3 ? s.c : na
+    float wrong = stage == 3 ? s.c : set ? s.from : na
+    int   since = set ? s.impT : stage == 3 ? s.extT : na
+    float bnc   = inRt ? s.bnc : na
+    int   bncT  = inRt ? s.bncT : na
+    float neck  = on ? s.c : na
+    float goal  = not on ? na : stage == 1 ? s.nextFib() : s.target()
+    bool  flips = on and breaksPrev(s, pr)
+    float altAt = flips ? pr.c : on ? s.altAt() : na
+    float altTo = flips ? pr.flipGoal() : on ? s.altGoal() : na
+    float h0    = on ? s.heldP(0) : na
+    int   t0    = on ? s.heldT(0) : na
+    float h1    = on ? s.heldP(1) : na
+    int   t1    = on ? s.heldT(1) : na
+    float h2    = on ? s.heldP(2) : na
+    int   t2    = on ? s.heldT(2) : na
+    int   pDir  = na(pr) ? 0 : pr.dir
+    float pNeck = na(pr) ? na : pr.c
+    int   pT    = na(pr) ? na : pr.brokeT
+    [dir, stage, set, inRt, near, edge, wrong, since, bnc, bncT, neck, goal, altAt, altTo, h0, t0, h1, t1, h2, t2, pDir, pNeck, pT]
+slowPair() =>
+    [a1, a2, a3, a4, a5, a6, a7, a8, a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4, c5] = slowView()
+    int ended = time_close + 0
+    [a1, a2, a3, a4, a5, a6, a7, a8, a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4, c5, a1[1], a2[1], a3[1], a4[1], a5[1], a6[1], a7[1], a8[1], a9[1], b1[1], b2[1], b3[1], b4[1], b5[1], b6[1], b7[1], b8[1], b9[1], c1[1], c2[1], c3[1], c4[1], c5[1], ended]
+
+string regId = ticker.modify(syminfo.tickerid, session.regular)
+[n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n20, n21, n22, n23, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23, h1End] = request.security(regId, tfSec < 3600 ? "60" : timeframe.period, slowPair())
+[p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22, q23, m15End] = request.security(regId, tfSec < 900 ? "15" : timeframe.period, slowPair())
+// a slower candle that is still open does not count: until it closes, the one before it does
+bool h1Fin  = h1End <= time or (h1End <= time_close and barstate.isconfirmed)
+bool m15Fin = m15End <= time or (m15End <= time_close and barstate.isconfirmed)
+bool h1On   = htfShow and tfOk and tfSec < 3600
+View h1  = h1Fin ? View.new(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n20, n21, n22, n23) : View.new(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23)
+View m15 = m15Fin ? View.new(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23) : View.new(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22, q23)
+h1.mv  := h1.stage == 1 ? -h1.dir : h1.dir
+m15.mv := m15.stage == 1 ? -m15.dir : m15.dir
+
+// 1 the slower chart has flipped and a retest may come, 2 price is in it, 3 it held and price is back on track
+news(bool on, bool live, float near, bool inRt, float held, int heldT) =>
+    bool flip = live and not inRt and (not live[1] or near != near[1])
+    bool into = inRt and not inRt[1]
+    bool back = not na(held) and not na(heldT) and (na(heldT[1]) or heldT != heldT[1]) and inRt[1]
+    not on or not barstate.isconfirmed ? 0 : back ? 3 : into ? 2 : flip ? 1 : 0
+int h1News  = news(h1On, h1.live, h1.near, h1.inRt, h1.h0, h1.t0)
+int m15News = news(follow5, m15.live, m15.near, m15.inRt, m15.h0, m15.t0)
+
+// ───────────── What to say about it ─────────────
+price(float p) =>
+    str.tostring(p, format.mintick)
+
+span(float a, float b) =>
+    price(a) == price(b) ? price(a) : price(math.min(a, b)) + " – " + price(math.max(a, b))
+
+nameOf(int dir) =>
+    dir == 1 ? "W" : "M"
+
+// the move whose retest it is
+moveOf(int dir, int stage) =>
+    stage == 3 ? nameOf(dir) : stage == 2 ? nameOf(dir) + "?" : dir == 1 ? "leg down" : "leg up"
+
+method stage(Abcd this) =>
+    this.broken ? 3 : this.back ? 2 : 1
+
+// the side a move up (1) or down (-1) goes wrong on
+under(int dir) =>
+    dir == 1 ? "below " : "above "
+
+over(int dir) =>
+    dir == 1 ? "above " : "below "
+
+// the close that ends the retest: past the start of the drop, or back past a broken neckline
+method wrongAt(Abcd this) =>
+    this.broken ? this.c : this.from
+
+method what(Abcd this) =>
+    string nm  = nameOf(this.dir)
+    string leg = this.dir == 1 ? "Leg down" : "Leg up"
+    string lv  = (this.k == 0 ? "B " : this.k == 1 ? "D " : "") + price(this.inPlay())
+    switch
+        this.ev == EV_HIT  => nm + " done, target " + price(this.goal) + " reached"
+        this.ev == EV_FAIL => nm + " failed, closed back " + under(this.dir) + price(this.c)
+        this.ev == EV_OVER => leg + " ran past every fib"
+        this.inRt          => moveOf(this.dir, this.stage()) + ", retest " + price(this.bnc) + " holding"
+        this.broken        => nm + ", waiting for the retest"
+        this.back          => nm + "? leg closed back " + over(this.dir) + "B " + price(this.b)
+        this.turned        => nm + "? turned at " + lv
+        this.reached       => "At " + lv + ": " + nm + " or leg"
+        this.k == 0        => "Waiting for B " + price(this.b)
+        => leg + ", target " + lv
+
+method retestTxt(Abcd this) =>
+    this.live ? span(this.level(0.382), this.level(0.618)) : this.broken ? price(this.c) : "after a " + (this.mv == 1 ? "red" : "green") + " candle"
+
+method legTxt(Abcd this) =>
+    this.back ? "close " + under(this.dir) + price(this.far) + " → " + price(this.inPlay()) : "close " + under(this.dir) + price(this.failAt()) + (this.hasNext() ? " → " + price(this.px(this.play.get(this.k + 1))) : "")
+
+// ───────────── Signals ─────────────
+bool isW = false
+bool isM = false
+bool legDn = false
+bool legUp = false
+bool maybe = false
+bool rtSet = false
+bool rtIn = false
+bool isHit = false
+bool isFail = false
+string belowTxt = ""
+string aboveTxt = ""
+string say = ""
+bool belowBig = false
+bool aboveBig = false
+var array<label> sigs = array.new<label>()
+var line  tail = na          // the last line of a finished pattern, while price still runs its way
+var int   tailDir = 0
+var array<line> old = array.new<line>()
+
+keepLine(int t1, float p1, int t2, float p2, color col, string sty) =>
+    line l = line.new(t1, p1, t2, p2, xloc = xloc.bar_time, color = col, style = sty, width = 3)
+    old.push(l)
+    l
+
+if evs.size() > 0
+    for e in evs
+        Abcd   p  = e.p
+        bool   dn = p.dir == 1
+        string nm = nameOf(p.dir)
+        color  cl = dn ? tgtCol : lvlCol
+        // W goes under the candle, M over it
+        string t = e.ev == EV_DONE ? nm : e.ev == EV_EARLY and early ? nm + "?" : e.ev == EV_FAIL ? nm + " ✗" : ""
+        if t != ""
+            bool big = e.ev == EV_DONE
+            if e.ev == EV_FAIL ? not dn : dn
+                belowTxt := belowTxt == "" ? t : e.ev == EV_DONE ? belowTxt + "\n" + t : big == belowBig or big ? belowTxt + "\n" + t : belowTxt
+                belowBig := belowBig or big
+            else
+                aboveTxt := aboveTxt == "" ? t : e.ev == EV_DONE ? aboveTxt + "\n" + t : big == aboveBig or big ? aboveTxt + "\n" + t : aboveTxt
+                aboveBig := aboveBig or big
+        isW    := isW or (e.ev == EV_DONE and dn)
+        isM    := isM or (e.ev == EV_DONE and not dn)
+        legDn  := legDn or (e.ev == EV_LEG and dn)
+        legUp  := legUp or (e.ev == EV_LEG and not dn)
+        maybe  := maybe or (early and e.ev == EV_EARLY)
+        isHit  := isHit or e.ev == EV_HIT
+        isFail := isFail or e.ev == EV_FAIL
+        rtSet  := rtSet or e.rt == RT_LEVEL
+        rtIn   := rtIn or e.rt == RT_TOUCH
+        string rtSay = e.rt == RT_LEVEL ? moveOf(p.dir, p.stage()) + " retest level " + p.retestTxt() + ", fails on a close " + under(p.mv) + price(p.wrongAt()) : ""
+        string evSay = e.ev != EV_NONE or e.rt == RT_TOUCH ? p.what() + (e.ev == EV_DONE ? ", target " + price(p.goal) : "") : ""
+        if evSay != "" or rtSay != ""
+            say := say + (say == "" ? "" : ". ") + evSay + (evSay != "" and rtSay != "" ? ". " : "") + rtSay
+        // a finished W or M stays on the chart
+        if (e.ev == EV_HIT or e.ev == EV_FAIL) and keepN > 0
+            color  c2 = color.new(legCol, e.ev == EV_HIT ? 35 : 65)
+            string st = e.ev == EV_HIT ? line.style_solid : line.style_dotted
+            bool   two = p.flip and not na(p.f2)
+            float  k1  = two ? p.f1 : p.b
+            int    k1T = two ? p.f1T : p.bT
+            float  k2  = two ? p.f2 : p.far
+            int    k2T = two ? p.f2T : p.farT
+            float  kv  = two ? nz(p.fv, p.f1) : p.flip ? p.far : p.c
+            int    kvT = two ? (na(p.fv) ? p.f1T : p.fvT) : p.flip ? p.farT : p.cT
+            keepLine(p.aT, p.a, k1T, k1, c2, st)
+            keepLine(k1T, k1, kvT, kv, c2, st)
+            keepLine(kvT, kv, k2T, k2, c2, st)
+            line l4 = keepLine(k2T, k2, p.extT, p.ext, c2, st)
+            tail    := e.ev == EV_HIT ? l4 : na
+            tailDir := p.dir
+            while old.size() > 4 * keepN
+                old.shift().delete()
+        if e.ev == EV_HIT and onBars
+            label hit = label.new(bar_index, p.goal, nm + " ✓ " + price(p.goal), yloc = dn ? yloc.abovebar : yloc.belowbar, style = dn ? label.style_label_down : label.style_label_up, color = color(na), textcolor = cl, size = size.small)
+            sigs.push(hit)
+
+plotSig(bool up, string txt, bool big) =>
+    color c = up ? tgtCol : lvlCol
+    label.new(bar_index, up ? low : high, txt, yloc = up ? yloc.belowbar : yloc.abovebar, style = up ? label.style_label_up : label.style_label_down, color = big ? c : color(na), textcolor = big ? color.white : c, size = size.small)
+if onBars and belowTxt != ""
+    label l = plotSig(true, belowTxt, belowBig)
+    sigs.push(l)
+if onBars and aboveTxt != ""
+    label l = plotSig(false, aboveTxt, aboveBig)
+    sigs.push(l)
+// past signals off: only the latest one stays
+if not past
+    while sigs.size() > 1
+        sigs.shift().delete()
+
+if barstate.isconfirmed and barOn
+    // the last line of a finished pattern goes on to the end of that swing
+    if not na(tail)
+        if zDir == tailDir
+            if tailDir * (zExt - tail.get_y2()) > 0
+                tail.set_xy2(zT, zExt)
+        else if newSwing
+            tail := na
+
+// ───────────── Alerts, on the close of the candle ─────────────
+alertcondition(isW, "W confirmed", "{{ticker}} {{interval}}: W, closed above C at {{close}}")
+alertcondition(isM, "M confirmed", "{{ticker}} {{interval}}: M, closed below C at {{close}}")
+alertcondition(legDn, "Another leg down", "{{ticker}} {{interval}}: another leg down, closed through the fib at {{close}}")
+alertcondition(legUp, "Another leg up", "{{ticker}} {{interval}}: another leg up, closed through the fib at {{close}}")
+alertcondition(maybe, "Early turn at a fib (W? / M?)", "{{ticker}} {{interval}}: turned at the fib, not confirmed yet, {{close}}")
+alertcondition(rtSet, "Retest level set", "{{ticker}} {{interval}}: new retest level, close {{close}}")
+alertcondition(rtIn, "Price is in the retest level", "{{ticker}} {{interval}}: retest, close {{close}}")
+alertcondition(h1News == 1 or m15News == 1, "Slower chart flipped: a retest may come", "{{ticker}} {{interval}}: the slower chart flipped, a retest may come, close {{close}}")
+alertcondition(h1News == 2 or m15News == 2, "Slower chart: price is in the retest", "{{ticker}} {{interval}}: price is in the slower chart's retest, close {{close}}")
+alertcondition(h1News == 3 or m15News == 3, "Slower chart: the retest held", "{{ticker}} {{interval}}: the slower chart's retest held, back on track, close {{close}}")
+alertcondition(isHit, "Target reached", "{{ticker}} {{interval}}: W or M target reached, close {{close}}")
+alertcondition(isFail, "W or M failed", "{{ticker}} {{interval}}: closed back past the neckline at {{close}}")
+// "Any alert() function call" sends the same signals with their prices
+if say != ""
+    alert(syminfo.ticker + " " + tfName + ": " + say + ". Close " + price(close), alert.freq_once_per_bar_close)
+method tell(View this, string tf, int kind) =>
+    string nm = syminfo.ticker + " " + tf + ", " + moveOf(this.dir, this.stage) + ": "
+    string aim = ", target " + price(this.goal)
+    string no = ". Fails on a " + tf + " close " + under(this.mv) + price(this.wrong)
+    if kind == 1
+        alert(nm + "flipped, a retest may come at " + span(this.near, this.edge) + no, alert.freq_once_per_bar_close)
+    if kind == 2
+        alert(nm + "price is in the retest " + span(this.near, this.edge) + ", so far " + price(this.bnc) + no, alert.freq_once_per_bar_close)
+    if kind == 3
+        alert(nm + "retest " + price(this.h0) + " held, back on track" + aim, alert.freq_once_per_bar_close)
+h1.tell("1h", h1News)
+m15.tell("15m", m15News)
+
+// ───────────── The pattern on the chart, redrawn once per closed candle ─────────────
+var array<line>  lns = array.new<line>()
+var array<label> lbs = array.new<label>()
+var array<box>   bxs = array.new<box>()
+
+drawLeg(int t1, float p1, int t2, float p2, color col) =>
+    lns.push(line.new(t1, p1, t2, p2, xloc = xloc.bar_time, color = col, width = 3))
+
+mark(int t, float p, string txt, bool above) =>
+    if onBars
+        lbs.push(label.new(t, p, txt, xloc = xloc.bar_time, style = above ? label.style_label_down : label.style_label_up, color = color(na), textcolor = legCol, size = size.normal))
+
+// 1 or 2 at a top or bottom of a W (dir 1) or M (-1)
+tag(int t, float p, int n, int dir, bool real) =>
+    if topsOn and not na(p)
+        string tip = (n == 1 ? "First " : "Second ") + (dir == 1 ? "bottom " : "top ") + str.tostring(p, format.mintick) + (real ? "" : ", if this turns into " + (dir == 1 ? "a W" : "an M"))
+        lbs.push(label.new(t, p, str.tostring(n), xloc = xloc.bar_time, style = dir == 1 ? label.style_label_up : label.style_label_down, color = real ? legCol : color.new(legCol, 70), textcolor = real ? color.black : chart.fg_color, size = size.small, tooltip = tip))
+
+method tags(Abcd this, bool real) =>
+    tag(this.flip ? this.f1T : this.bT, this.flip ? this.f1 : this.b, 1, this.dir, real)
+    if this.flip or this.k > 0 or this.back or this.broken
+        tag(this.flip ? this.f2T : this.farT, this.flip ? this.f2 : this.far, 2, this.dir, real)
+
+rtName(int kind, float p) =>
+    kind == RT_HELD ? "Retest " + price(p) : kind == RT_FAIL ? "Retest ✗" : ""
+
+rtMark(int t, float p, string txt, string sty) =>
+    if onBars and txt != ""
+        lbs.push(label.new(t, p, txt, xloc = xloc.bar_time, style = sty, color = color(na), textcolor = lvlCol, size = size.small))
+
+// the texts, placed all at once when the drawing is done
+type Txt
+    float  y
+    string s
+    color  c
+var array<Txt> txs = array.new<Txt>()
+note(float y, string txt, color col) =>
+    txs.push(Txt.new(y, txt, col))
+
+// Writes them in one column past the lines and arrows. Texts closer together than a line of text are moved apart, and the
+// lowest (or highest) keep clear of the table in that corner.
+float hiN = ta.highest(high, 200)
+float loN = ta.lowest(low, 200)
+writeAll() =>
+    int n = txs.size()
+    if n > 0
+        array<float> ys = array.new<float>()
+        for t in txs
+            ys.push(t.y)
+        float hi  = math.max(ys.max(), nz(hiN, high))
+        float lo  = math.min(ys.min(), nz(loN, low))
+        float gap = 0.05 * (hi - lo)
+        float bot = tblPosS == "Bottom right" ? lo + 1.5 * gap : lo
+        float top = tblPosS == "Top right" ? hi - 1.5 * gap : hi
+        array<int> ord = ys.sort_indices()
+        array<float> at = array.new<float>()
+        for k in ord
+            at.push(ys.get(k))
+        for turn = 1 to 60
+            at.set(0, math.max(at.get(0), bot))
+            at.set(n - 1, math.min(at.get(n - 1), top))
+            if n > 1
+                for i = 1 to n - 1
+                    float miss = gap - (at.get(i) - at.get(i - 1))
+                    if miss > 0
+                        at.set(i, at.get(i) + miss / 2)
+                        at.set(i - 1, at.get(i - 1) - miss / 2)
+        for i = 0 to n - 1
+            Txt t = txs.get(ord.get(i))
+            lbs.push(label.new(bar_index + 15, at.get(i), t.s, style = label.style_label_left, color = color(na), textcolor = t.c, size = size.small, textalign = text.align_left))
+        txs.clear()
+
+// a level from the candle it comes from to a few candles ahead
+levelLine(int t, float p, string txt, color col, string sty, int w) =>
+    lns.push(line.new(t, p, time, p, xloc = xloc.bar_time, color = col, style = sty, width = w))
+    lns.push(line.new(bar_index, p, bar_index + 14, p, color = col, style = sty, width = w))
+    if txt != ""
+        note(p, txt, col)
+
+zoneBox(int t, float p1, float p2, color col) =>
+    bxs.push(box.new(t, math.max(p1, p2), time, math.min(p1, p2), xloc = xloc.bar_time, border_color = color(na), bgcolor = color.new(col, 75)))
+    bxs.push(box.new(bar_index, math.max(p1, p2), bar_index + 14, math.min(p1, p2), border_color = color(na), bgcolor = color.new(col, 75)))
+
+ahead(int x1, float p1, int x2, float p2, color col, bool last) =>
+    lns.push(line.new(bar_index + x1, p1, bar_index + x2, p2, color = col, style = last ? line.style_arrow_right : line.style_dashed, width = 2))
+
+// a slower chart's target can be far off this chart: it is drawn no further away than the height of the last 200 candles,
+// and then its text ends in an arrow
+inView(float start, float p) =>
+    float most = nz(hiN - loN, 1e10)
+    math.abs(p - start) > most ? start + math.sign(p - start) * most : p
+
+further(float p, float drawn) =>
+    p > drawn ? " ↑" : p < drawn ? " ↓" : ""
+
+// how far the retest going on now has come
+topTxt(int mv, float p) =>
+    (mv == 1 ? ", low " : ", top ") + price(p)
+
+// the two paths ahead. Holds: to the retest if it is still to come, through the neckline, to the target.
+// Breaks: through the close that breaks the pattern, back to that level, and on. A tf names the chart they come from.
+paths(int dir, int mv, int stage, float lv, bool inRt, float neck, float goal, float at, float alt, bool flips, string tf) =>
+    float goalY  = tf == "" ? goal : inView(close, goal)
+    float altY   = tf == "" ? alt : inView(at, alt)
+    if path
+        color pc = color.new(tgtCol, 15)
+        int   x  = 0
+        float y  = close
+        if not inRt and not na(lv) and mv * (close - lv) > 0
+            ahead(0, y, 4, lv, pc, false)
+            x := 4
+            y := lv
+        if stage == 2
+            ahead(x, y, x + 4, neck, pc, false)
+            x := x + 4
+            y := neck
+        ahead(x, y, 14, goalY, pc, true)
+    if pathAlt
+        color ac  = color.new(lvlCol, 45)
+        float top = at + 0.3 * (altY - at)
+        ahead(0, close, 5, top, ac, false)
+        ahead(5, top, 8, at, ac, false)
+        ahead(8, at, 14, altY, ac, true)
+        string nx = flips ? nameOf(-dir) + " to " : stage == 3 ? "back to " : stage == 2 ? (dir == 1 ? "leg down to " : "leg up to ") : nameOf(dir) + " to "
+        note(altY, (tf == "" ? "Close " : tf + " close ") + under(mv) + price(at) + " → " + nx + price(alt) + further(alt, altY), color.new(lvlCol, 15))
+
+// the last W or M that reached its target: its neckline is a retest level until a candle closes back past it
+lastOne(string who, int dir, float p, int t, bool far) =>
+    if not na(p)
+        string txt = who + nameOf(dir) + " retest " + price(p)
+        if inView(close, p) == p
+            levelLine(t, p, txt + ", fails " + under(dir), lvlCol, line.style_solid, 2)
+        else if far
+            // out of view: only the text
+            note(p > close ? nz(hiN, high) : nz(loN, low), txt + (p > close ? " ↑" : " ↓") + ", fails " + under(dir), lvlCol)
+
+method toFlip(View this) =>
+    this.stage == 2 and this.pDir == this.dir and this.altAt == this.pNeck
+
+// a slower chart's target and retests
+method draw(View this, string tf, bool arrow) =>
+    if this.stage > 0
+        float  y = inView(close, this.goal)
+        string t = tf + " " + moveOf(this.dir, this.stage) + (this.stage == 1 ? " to " : " target ") + price(this.goal) + further(this.goal, y)
+        if y == this.goal
+            lns.push(line.new(bar_index, y, bar_index + 14, y, color = tgtCol, style = line.style_dotted, width = 2))
+        // out of view, and no path arrow leads there: the text goes to that edge of the candles
+        if y != this.goal and not arrow
+            y := this.goal > close ? nz(hiN, high) : nz(loN, low)
+        note(y, t, tgtCol)
+    if this.stage > 0 and rtShow
+        // the retests that held stay
+        for i = 0 to 2
+            float hp = i == 0 ? this.h0 : i == 1 ? this.h1 : this.h2
+            int   ht = i == 0 ? this.t0 : i == 1 ? this.t1 : this.t2
+            if not na(hp) and (na(this.wrong) or hp != this.wrong)
+                levelLine(ht, hp, tf + " retest " + price(hp) + " held", color.new(lvlCol, 35), line.style_solid, 1)
+    if not na(this.near)
+        string nm  = moveOf(this.dir, this.stage)
+        string rt  = tf + (this.inRt ? " retest " : " potential retest ") + span(this.near, this.edge)
+        string top = this.inRt ? topTxt(this.mv, this.bnc) : ""
+        if this.near == this.wrong
+            levelLine(this.since, this.near, rt + top + ", " + nm + " fails " + under(this.mv), lvlCol, line.style_solid, 2)
+        else
+            zoneBox(this.since, this.near, this.edge, lvlCol)
+            levelLine(this.since, this.edge, rt + top, lvlCol, line.style_solid, 1)
+            levelLine(this.since, this.wrong, tf + " " + nm + " fails " + under(this.mv) + price(this.wrong), lvlCol, line.style_solid, 2)
+    lastOne(tf + " previous ", this.pDir, this.pNeck, this.pT, tf == "1h")
+
+if barstate.islastconfirmedhistory or (barstate.isrealtime and barstate.isconfirmed)
+    while lns.size() > 0
+        lns.pop().delete()
+    while lbs.size() > 0
+        lbs.pop().delete()
+    while bxs.size() > 0
+        bxs.pop().delete()
+    if not na(shown) and shown.ev < EV_OVER
+        Abcd   p    = shown
+        bool   dn   = p.dir == 1
+        color  body = legCol
+        string nm   = nameOf(p.dir)
+        bool   low1 = p.mv == 1          // a move up: its retest is under price, its target over it
+        // a W that became an M has its two tops, unless the drop from the highest one had already begun by the second
+        int   dropT = p.ptT.size() > 0 ? p.ptT.first() : p.impT
+        bool  two   = p.flip and not na(p.f2) and (na(dropT) or dropT > p.f2T)
+        drawLeg(p.aT, p.a, two ? p.f1T : p.bT, two ? p.f1 : p.b, body)
+        if two and na(p.fv)
+            drawLeg(p.f1T, p.f1, p.f2T, p.f2, body)
+        else if two
+            drawLeg(p.f1T, p.f1, p.fvT, p.fv, body)
+            drawLeg(p.fvT, p.fv, p.f2T, p.f2, body)
+        if not p.flip
+            drawLeg(p.bT, p.b, p.cT, p.c, body)
+            // the numbers of the M it may turn into can stand on the same two candles
+            if not (topsOn and breaksPrev(p, prev))
+                mark(p.aT, p.a, "A", dn)
+                mark(p.cT, p.c, "C", dn)
+            if not topsOn
+                mark(p.bT, p.b, "B", not dn)
+            if not topsOn and (p.k > 0 or p.back or p.broken)
+                mark(p.farT, p.far, "D", not dn)
+        p.tags(p.stage() > 1)
+        // then each drop and its retest: from C while the leg is intact, from D once it has turned
+        int   t1 = p.cT
+        float p1 = p.c
+        if p.mv == p.dir
+            if not p.flip
+                drawLeg(p.cT, p.c, p.farT, p.far, body)
+            t1 := two ? p.f2T : p.farT
+            p1 := two ? p.f2 : p.far
+        if p.ptP.size() > 0
+            for i = 0 to p.ptP.size() - 1
+                drawLeg(t1, p1, p.ptT.get(i), p.ptP.get(i), body)
+                if i % 2 == 1
+                    rtMark(p.ptT.get(i), p.ptP.get(i), rtName(p.ptK.get(int((i - 1) / 2)), p.ptP.get(i)), low1 ? label.style_label_up : label.style_label_down)
+                t1 := p.ptT.get(i)
+                p1 := p.ptP.get(i)
+        if not na(p.imp)
+            drawLeg(t1, p1, p.impT, p.imp, body)
+            if p.inRt
+                drawLeg(p.impT, p.imp, p.bncT, p.bnc, body)
+                rtMark(p.bncT, p.bnc, "Retest " + price(p.bnc), low1 ? label.style_label_upper_right : label.style_label_lower_right)
+        float near = p.live ? p.level(0.382) : na
+        float edge = p.live ? p.level(0.618) : na
+        float goal = p.mv == p.dir ? p.target() : p.nextFib()
+        string top = p.inRt ? topTxt(p.mv, p.bnc) : ""
+        // the retest level and the close that ends it
+        if p.live and near != edge
+            zoneBox(p.impT, near, edge, lvlCol)
+            levelLine(p.impT, edge, (p.inRt ? "Retest " : "Potential retest ") + p.retestTxt() + top, lvlCol, line.style_dotted, 1)
+        if p.broken
+            bool atC = near == p.c or not p.live
+            levelLine(p.cT, p.c, (atC ? (p.inRt ? "Retest " : "Potential retest ") + price(p.c) + top + ", " + nm + " fails " + under(p.dir) : nm + " fails " + under(p.dir) + price(p.c)), lvlCol, line.style_solid, 1)
+        else if p.live and p.from != p.c
+            levelLine(p.impT, p.from, "Retest fails " + under(p.mv) + price(p.from), lvlCol, line.style_dotted, 1)
+        // the retests that held
+        if rtShow
+            for i = 0 to 2
+                float hp = p.heldP(i)
+                if not na(hp) and (p.broken or not p.live or hp != p.from)
+                    levelLine(p.heldT(i), hp, "Retest " + price(hp) + " held", color.new(lvlCol, 35), line.style_solid, 1)
+        // the neckline, on the way to the target once the leg has turned, and the target
+        if not p.broken
+            levelLine(p.cT, p.c, nm + " " + over(p.dir) + price(p.c), p.back ? tgtCol : lvlCol, line.style_solid, 1)
+        if p.mv == p.dir
+            levelLine(p.cT, goal, nm + " target " + price(goal), tgtCol, line.style_dotted, 2)
+        else
+            // the fib in play, and the close that makes it another leg
+            float lv = p.inPlay()
+            string leg = (p.k == 0 ? "leg " : "next leg ") + over(-p.dir) + (p.failAt() == lv ? "it" : price(p.failAt()))
+            levelLine(p.k == 0 ? p.bT : p.cT, lv, (p.k == 0 ? "B " : p.k == 1 ? "D " : "Fib " + str.tostring(p.play.get(p.k), "#.###") + ", ") + price(lv) + ", " + leg, tgtCol, line.style_dotted, 2)
+            if goal != lv
+                levelLine(p.cT, goal, (p.k == 0 ? "D " : "Next fib ") + price(goal), tgtCol, line.style_dotted, 1)
+        bool flips = breaksPrev(p, prev)
+        if flips
+            [q1, u1, qv, uv, q2, u2] = prev.tops()
+            tag(u1, q1, 1, -prev.dir, false)
+            tag(u2, q2, 2, -prev.dir, false)
+        paths(p.dir, p.mv, p.stage(), p.live ? near : p.broken ? p.c : na, p.inRt, p.c, goal, flips ? prev.c : p.altAt(), flips ? prev.flipGoal() : p.altGoal(), flips, "")
+    if not na(prev)
+        lastOne("Previous ", prev.dir, prev.c, prev.brokeT, true)
+        if keepN > 0
+            prev.tags(true)
+    // from the slower charts: their targets and retests, and on the 5m the paths as well
+    if follow5
+        m15.draw("15m", path)
+        // the paths come from the 15m, or from the 1h while the 15m has no pattern
+        if m15.stage > 0
+            paths(m15.dir, m15.mv, m15.stage, m15.near, m15.inRt, m15.neck, m15.goal, m15.altAt, m15.altGoal, m15.toFlip(), "15m")
+        else if h1On and h1.stage > 0
+            paths(h1.dir, h1.mv, h1.stage, h1.near, h1.inRt, h1.neck, h1.goal, h1.altAt, h1.altGoal, h1.toFlip(), "1h")
+    if h1On
+        h1.draw("1h", path and follow5 and m15.stage == 0)
+    writeAll()
+
+// ───────────── Table ─────────────
+tblPos = switch tblPosS
+    "Top right"    => position.top_right
+    "Top center"   => position.top_center
+    "Top left"     => position.top_left
+    "Middle right" => position.middle_right
+    "Bottom left"  => position.bottom_left
+    => position.bottom_right
+tblSz = switch tblSzS
+    "Tiny"  => size.tiny
+    "Small" => size.small
+    "Large" => size.large
+    => size.normal
+// no box: the chart's own background, just enough to keep lines from running through the text
+var table tb = table.new(position.bottom_right, 2, 7, bgcolor = color.new(chart.bg_color, 15))
+
+row(int r, string nm, string txt) =>
+    tb.cell(0, r, nm, text_color = #9e9e9e, text_halign = text.align_left, text_size = tblSz)
+    tb.cell(1, r, txt, text_color = chart.fg_color, text_halign = text.align_left, text_size = tblSz)
+
+method toRow(View this, int r, string tf) =>
+    string lv = na(this.near) ? "retest after a " + (this.mv == 1 ? "red" : "green") + " candle" : this.near == this.wrong ? "fails " + under(this.mv) + price(this.wrong) : (this.inRt ? "in retest " : "potential retest ") + span(this.near, this.edge)
+    row(r, tf, this.stage == 0 ? "no pattern yet" : moveOf(this.dir, this.stage) + " to " + price(this.goal) + ", " + lv)
+
+// the short version: what it is doing, without the levels
+method now(View this) =>
+    this.stage == 0 ? "no pattern yet" : moveOf(this.dir, this.stage) + (this.inRt ? ", in the retest" : this.live or this.stage == 3 ? ", a retest may come" : "")
+
+if barstate.islast and tblPosS != "Off"
+    tb.set_position(tblPos)
+    tb.clear(0, 0, 1, 6)
+    int n = 1
+    if not tfOk
+        row(0, "ABCD", "Open a 5m, 15m or 1h chart")
+    else if follow5 and not tblFull
+        row(0, "15m", m15.now())
+    else if follow5
+        row(0, "5m", htfShow ? "follows the 15m and 1h" : "follows the 15m")
+    else if na(shown)
+        row(0, tfName, "No pattern yet")
+    else
+        bool   dn   = shown.dir == 1
+        string nm   = nameOf(shown.dir)
+        row(0, tfName, shown.what())
+        if not tblFull
+            n := 1
+        else if shown.ev >= EV_OVER
+            row(1, "Next", "looking for a new pattern")
+            n := 2
+        else
+            row(1, "Retest", shown.retestTxt())
+            if shown.broken
+                row(2, "Target", price(shown.goal))
+                row(3, nm + " fails if", "close " + under(shown.dir) + price(shown.c))
+                n := 4
+            else
+                row(2, nm + " if", "close " + over(shown.dir) + price(shown.c) + (shown.back ? " → " + price(shown.target()) : ""))
+                row(3, dn ? "Leg down if" : "Leg up if", shown.legTxt())
+                n := 4
+                if shown.live and shown.from != shown.c
+                    row(4, "Retest fails if", "close " + under(shown.mv) + price(shown.from))
+                    n := 5
+    if follow5 and tblFull
+        m15.toRow(n, "15m")
+        n := n + 1
+        if not na(m15.wrong) and m15.near != m15.wrong
+            row(n, "15m fails if", "15m close " + under(m15.mv) + price(m15.wrong))
+            n := n + 1
+    if h1On and tblFull
+        h1.toRow(n, "1h")
+    else if h1On
+        row(n, "1h", h1.now())
