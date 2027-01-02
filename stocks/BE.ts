@@ -21,8 +21,8 @@ export const BE = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 3.27,          // FY26E adjusted EPS, 25 analysts, range $2.98-3.57 (FY25A $0.76)
-  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',    // the Q3 release names hyperscalers as early customers but gives no AI revenue figure; RS already gives the same boost
 
   // Q3 2026 (reported Oct 22, 2026): revenue $1,235.8M (+138%; product +179%),

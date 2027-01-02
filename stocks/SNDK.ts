@@ -14,7 +14,7 @@ export const SNDK = defineStock({
   debt: 0,            // no borrowings on the Oct 2 2026 balance sheet
   beta: 1.9,
   costDebt: 0.05,
-  rsRating: 35,  // estimated by rs_rating.py, 2026-12-30 (IBD 85 on 2026-10-11)
+  rsRating: 34,  // estimated by rs_rating.py, 2026-12-31 (IBD 85 on 2026-10-11)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   updatedOn: '01/01',

@@ -49,9 +49,9 @@ export interface WeeklyFeature {
 }
 
 export const WEEKLY_FEATURE: WeeklyFeature = {
-  weekOf: "2026-12-28",
-  weekEnd: "2027-01-01",
-  generatedOn: "2026-12-25",
+  weekOf: "2027-01-04",
+  weekEnd: "2027-01-08",
+  generatedOn: "2027-01-01",
   hot: [
     {
       ticker: "TSLA",
@@ -61,15 +61,34 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-12-04",
-      price: 393.52,
-      priceDate: "2026-12-24",
+      price: 389.99,
+      priceDate: "2026-12-31",
       target: 520.83,
-      invalidation: 382.99,
-      rsi: 55.2,
-      score: 87.3,
+      invalidation: 376.17,
+      rsi: 53.7,
+      score: 88,
       why: [
-        "Turning up \u2014 pivot confirmed 9 bars ago",
-        "32.4% from here to the target"
+        "Turning up \u2014 pivot confirmed 13 bars ago",
+        "33.5% from here to the target"
+      ]
+    },
+    {
+      ticker: "SLB",
+      name: "SLB Limited",
+      pattern: "Falling Wedge",
+      timeframe: "daily",
+      direction: "up",
+      stage: "confirmed",
+      stageDate: "2026-10-20",
+      price: 46.65,
+      priceDate: "2026-12-31",
+      target: 59.09,
+      invalidation: 39.89,
+      rsi: 49,
+      score: 84,
+      why: [
+        "Turning up \u2014 pivot confirmed 10 bars ago",
+        "26.7% from here to the target"
       ]
     },
     {
@@ -80,72 +99,52 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "up",
       stage: "confirmed",
       stageDate: "2026-11-30",
-      price: 138.6,
-      priceDate: "2026-12-24",
+      price: 134.24,
+      priceDate: "2026-12-31",
       target: 169.99,
-      invalidation: 96.04,
-      rsi: 46,
-      score: 84.2,
+      invalidation: 88.32,
+      rsi: 42.9,
+      score: 83,
       why: [
-        "Turning up \u2014 pivot confirmed 7 bars ago",
-        "22.6% from here to the target"
+        "Turning up \u2014 pivot confirmed 11 bars ago",
+        "26.6% from here to the target"
       ]
     },
     {
-      ticker: "D",
-      name: "Dominion Energy, Inc.",
-      pattern: "Falling Wedge",
-      timeframe: "weekly",
-      direction: "up",
-      stage: "confirmed",
-      stageDate: "2026-10-30",
-      price: 66.98,
-      priceDate: "2026-12-24",
-      target: 75.49,
-      invalidation: 59.21,
-      rsi: 54.7,
-      score: 81.7,
-      why: [
-        "Turning up \u2014 pivot confirmed 6 bars ago",
-        "The stock's own trend is up"
-      ]
-    },
-    {
-      ticker: "APH",
-      name: "Amphenol Corp",
+      ticker: "META",
+      name: "Meta Platforms, Inc.",
       pattern: "Rising Wedge",
-      timeframe: "weekly",
+      timeframe: "daily",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-10-19",
-      price: 78.47,
-      priceDate: "2026-12-24",
-      target: 50.95,
-      invalidation: 90.03,
-      rsi: 52.6,
-      score: 42,
+      stageDate: "2026-10-08",
+      price: 703.13,
+      priceDate: "2026-12-31",
+      target: 519.93,
+      invalidation: 1122.14,
+      rsi: 56.1,
+      score: 75.9,
       why: [
-        "35.1% from here to the target",
-        "Only 8% of the move is spent"
+        "Turning down \u2014 pivot confirmed 3 bars ago",
+        "26.1% from here to the target"
       ]
     },
     {
-      ticker: "NOW",
-      name: "ServiceNow, Inc.",
+      ticker: "LMND",
+      name: "Lemonade, Inc.",
       pattern: "Ascending Channel",
       timeframe: "weekly",
       direction: "down",
       stage: "confirmed",
-      stageDate: "2026-11-06",
-      price: 80.26,
-      priceDate: "2026-12-24",
-      target: 55.16,
-      invalidation: 127.03,
-      rsi: 37.3,
-      score: 35,
+      stageDate: "2026-09-21",
+      price: 41.93,
+      priceDate: "2026-12-31",
+      target: 2.15,
+      invalidation: 72.61,
+      rsi: 52.4,
+      score: 56.5,
       why: [
-        "Daily RSI 37 backs the downside",
-        "The stock's own trend is down"
+        "94.9% from here to the target"
       ]
     },
     {
@@ -156,14 +155,14 @@ export const WEEKLY_FEATURE: WeeklyFeature = {
       direction: "down",
       stage: "confirmed",
       stageDate: "2026-10-19",
-      price: 813.74,
-      priceDate: "2026-12-24",
+      price: 796.68,
+      priceDate: "2026-12-31",
       target: 568.09,
-      invalidation: 1215.02,
-      rsi: 55.1,
-      score: 34.8,
+      invalidation: 1227.73,
+      rsi: 51.3,
+      score: 53.8,
       why: [
-        "30.2% from here to the target"
+        "28.7% from here to the target"
       ]
     }
   ],

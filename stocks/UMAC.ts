@@ -20,7 +20,7 @@ export const UMAC = defineStock({
   beta: 2.0,  // est.; the published 14.74 reflects a short, erratic history
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // loss-making and early
-  rsRating: 37,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // drone parts
 

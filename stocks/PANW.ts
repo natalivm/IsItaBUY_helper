@@ -18,7 +18,7 @@ export const PANW = defineStock({
   debt: 1930,          // Oct 31 2026: convertible notes (incl. those assumed from CyberArk)
   beta: 1.20,
   costDebt: 0.05,
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30 (IBD 99 on 2026-10-10)
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31 (IBD 99 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q1 FY27 UPDATE (Nov 18, 2026)

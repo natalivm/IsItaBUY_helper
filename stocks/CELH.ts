@@ -21,7 +21,7 @@ export const CELH = defineStock({
   costDebt: 0.07,  // est. from $34.7M of nine-month interest
   modelType: 'EPS_PE',  // P/E is how the Street frames it
   baseEps: 1.45,  // FY26E adjusted consensus ($1.37-1.56); FY27E $1.67 (+15%); FY25A $1.34
-  rsRating: 86,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 85,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

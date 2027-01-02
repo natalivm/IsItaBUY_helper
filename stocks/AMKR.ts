@@ -20,7 +20,7 @@ export const AMKR = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',  // 2026 capex of ~$2.5B depresses FCF
   baseEps: 2.5,  // FY26E consensus; FY27E $2.78 (+11%, base path the same)
-  rsRating: 35,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 35,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // Computing is 26% of sales, but total revenue was flat YoY in Q3
 

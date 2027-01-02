@@ -17,8 +17,8 @@ export const SNPS = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 19.08,      // FY27E (Oct 2027) non-GAAP EPS = company guide midpoint ($19.04-19.12). Rolled from FY26E $15.07 now that FY26 is reported ($15.43 actual).
-  rsRating: 75,  // estimated by rs_rating.py, 2026-12-30 (IBD 96 on 2026-10-11)
-  rsTrend: 'flat',
+  rsRating: 67,  // estimated by rs_rating.py, 2026-12-31 (IBD 96 on 2026-10-11)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // ratingOverride 'HOLD' removed 10/11/2026: it was conditional on weak RS; RS has turned (38 → 96), so the model's BUY (~10% base CAGR, quality-boosted) stands.
   updatedOn: '01/01',

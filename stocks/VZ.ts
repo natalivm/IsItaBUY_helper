@@ -22,7 +22,7 @@ export const VZ = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.05,  // FY2026 adjusted EPS guide $5.04-5.06. FY27 not found; the 9.6x forward P/E on Dec 18 implies ~$5.23 for the next 12 months, base year one $5.25
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 91,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no visible AI revenue
 

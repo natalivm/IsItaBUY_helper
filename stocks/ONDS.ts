@@ -18,7 +18,7 @@ export const ONDS = defineStock({
   debt: 6,             // Sep 30 2026: notes payable $1.1M + convertible notes $5.0M (was 41)
   beta: 2.56,
   costDebt: 0.065,
-  rsRating: 40,  // estimated by rs_rating.py, 2026-12-30 (IBD 8 on 2026-10-10)
+  rsRating: 41,  // estimated by rs_rating.py, 2026-12-31 (IBD 8 on 2026-10-10)
   rsTrend: 'rising',
   ratingOverride: 'HOLD',  // Pins HOLD: speculative, pre-profit roll-up (adj. EBITDA loss still widening in Q3 2026) where the DCF is highly sensitive to margin assumptions — HOLD avoids both extremes.
   aiImpact: 'TAILWIND',

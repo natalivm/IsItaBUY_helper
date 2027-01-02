@@ -22,8 +22,8 @@ export const GE = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 8.14,  // FY26E adjusted consensus; guide raised to 8.00-8.10 on Oct 20. FY27E 9.30 (+14%)
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // growth comes from engine services, not AI
 
   // Q3 2026 (reported Oct 20): orders $19.0B (+49%), adjusted revenue $13.3B (+18%), operating

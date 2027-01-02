@@ -21,7 +21,7 @@ export const VEEV = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 9.28,  // FY27 company guide, non-GAAP (FY26 $8.10). FY28E $10.25 (+11%) dates from Oct 19, before the Q3 report
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI revenue figure in the release
 

@@ -20,7 +20,7 @@ export const APP = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 16.42,       // FY2026E EPS built from the Q3 call: net income of $1,241M + $1,267M + $1,440M actual + $1,568M guided on ~336M weighted diluted shares. Q1 is backed out of TIKR's LTM rather than estimated: LTM net income $5,013.25M less the reported Q2 and Q3 leaves Q4 2025 plus Q1 2026, and TIKR's LTM revenue of $7,608.89M less the three actual quarters fixes Q4 2025 at $1,665M. That correction is why this reads 16.42 and not the 16.36 first committed. It still does NOT rise on the beat — the Oct consensus already assumed a strong Q4. Prior: $16.67 (stockanalysis, Oct 9 2026).
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30 (IBD 88 on 2026-11-07)
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-31 (IBD 88 on 2026-11-07)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call

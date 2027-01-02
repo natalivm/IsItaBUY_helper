@@ -21,7 +21,7 @@ export const UFPT = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 10.8,  // FY2026E adjusted EPS consensus $10.80 (range 10.75-10.86); FY25A $9.76. FY27 consensus not found (paywalled)
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

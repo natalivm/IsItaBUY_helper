@@ -17,8 +17,8 @@ export const DDOG = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 2.74,       // 2026E EPS = FY26 non-GAAP EPS guide midpoint $2.73-$2.75 (raised at Q3 2026 from $2.50-$2.54; FY25 basis $2.10). FY26 revenue guide $4.515-4.525B (~32%). Still non-GAAP — GAAP EPS far lower (SBC); P/E haircut applies (see burry).
-  rsRating: 72,  // estimated by rs_rating.py, 2026-12-30 (IBD 99 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 72,  // estimated by rs_rating.py, 2026-12-31 (IBD 99 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   updatedOn: '01/01',
   lastReportTag: 'Q3 2026',

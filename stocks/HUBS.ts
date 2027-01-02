@@ -20,8 +20,8 @@ export const HUBS = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 13.6,  // FY26 guide $13.59-13.61 (Nov 4 2026); FY27E $16.85 predates the report
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Hold', targetLow: 190, targetMedian: 250, targetHigh: 320, numAnalysts: 35, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com
 

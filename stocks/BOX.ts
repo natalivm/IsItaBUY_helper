@@ -20,7 +20,7 @@ export const BOX = defineStock({
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',
   baseEps: 1.58,          // FY27 non-GAAP guide (Dec 1 2026). FY28 consensus $1.74 (Oct 2026, pre-report), +10%
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

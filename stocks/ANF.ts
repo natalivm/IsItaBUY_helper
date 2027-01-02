@@ -21,7 +21,7 @@ export const ANF = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',
   baseEps: 11.7,  // FY2026 guide midpoint $13.80 LESS $2.10 of one-time tariff refunds booked YTD. Consensus after Q3 is $13.92 (MarketBeat, Dec 24), also including refunds; the October forward P/E implied ~$12.56 for the next 12 months
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // apparel retailer
 

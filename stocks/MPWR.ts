@@ -20,8 +20,8 @@ export const MPWR = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 29.12,         // FY2026E non-GAAP EPS consensus (Dec 2026). FY27E estimates range ~$31-46 (KeyCorp $34.92). Q3 actual $8.19.
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // power delivery for AI accelerators drives the enterprise-data segment
 
   // Q3 2026 (reported Oct 2026) — first data review

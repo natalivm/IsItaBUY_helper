@@ -20,7 +20,7 @@ export const TE = defineStock({
   beta: 2.36,
   costDebt: 0.075,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 7,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 7,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

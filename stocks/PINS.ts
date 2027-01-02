@@ -17,8 +17,8 @@ export const PINS = defineStock({
   cash: 1470,          // Sep 30 2026: $654M cash + $816M marketable securities (Q3 release)
   debt: 1196,          // Sep 30 2026: $982M convertible notes (net, issued in 2026) + $214M operating leases
   beta: 1.58,
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-30 (IBD 78 on 2026-10-11)
-  rsTrend: 'rising',
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-31 (IBD 78 on 2026-10-11)
+  rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   // Q3 2026 UPDATE (Oct 29, 2026)
   // ─────────────────────────────────────────────────────────────────────────

@@ -23,8 +23,8 @@ export const AMZN = defineStock({
   baseEps: 7.83,         // FY2026E adjusted EPS, rebuilt from reported quarters — see the Q3 note for the bridge.
                          // Was $8.31, the Oct 7 consensus. Still EXCLUDES the Anthropic mark-ups (Q1 $16.8B,
                          // Q2 $53.4B pre-tax); FY27E ~$10.47 (+34% on this base).
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30 (IBD 98 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-31 (IBD 98 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   updatedOn: '01/01',
   lastReportTag: 'Q3 2026',

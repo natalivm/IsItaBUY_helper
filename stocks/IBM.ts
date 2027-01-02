@@ -21,7 +21,7 @@ export const IBM = defineStock({
   costDebt: 0.04,  // est.
   modelType: 'EPS_PE',
   baseEps: 13.08,  // operating (non-GAAP) EPS implied by a 21.05x forward P/E at $275.30 (stockanalysis, Dec 11), taken as next 12 months. FY26E is $12.42 (MarketBeat, Dec 24); FY27E not fetched. TTM GAAP EPS $11.72
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 92,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // no separate AI revenue in the figures reviewed
 

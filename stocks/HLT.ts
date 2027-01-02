@@ -20,7 +20,7 @@ export const HLT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 9.1,  // FY26 guide midpoint $9.07-9.13 (Oct 27 2026); FY27E $10.42
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 270, targetMedian: 360, targetHigh: 390, numAnalysts: 29, asOf: 'Oct 22, 2026' },  // S&P Global consensus via stockanalysis.com

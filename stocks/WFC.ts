@@ -20,7 +20,7 @@ export const WFC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 7.19,  // FY26E consensus (Oct 16 2026, after Q3); FY27E $8.01
-  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 76,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 88, targetMedian: 95, targetHigh: 108, numAnalysts: 27, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com

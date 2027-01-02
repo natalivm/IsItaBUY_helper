@@ -21,7 +21,7 @@ export const V = defineStock({
   costDebt: 0.035,        // est.
   modelType: 'EPS_PE',
   baseEps: 15.03,         // FY27E (Sep 2027) non-GAAP consensus, 36 analysts; FY26A $13.27. FY28 consensus not found (paywalled)
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

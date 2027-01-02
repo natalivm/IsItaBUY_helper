@@ -20,7 +20,7 @@ export const BAC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.51,  // FY26E consensus (Oct 19 2026, after Q3); FY27E $5.19
-  rsRating: 64,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 56, targetMedian: 62.5, targetHigh: 71, numAnalysts: 25, asOf: 'Oct 19, 2026' },  // S&P Global consensus via stockanalysis.com

@@ -21,7 +21,7 @@ export const P = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 2.70,          // FY2027E non-GAAP EPS — DERIVED, not a published consensus: op-income guide $1.08-1.09B × Q3's non-GAAP NI / op-income ratio (~0.87) ÷ 351M shares. Q3 actual $0.86. Replace with consensus when available.
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 

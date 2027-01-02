@@ -19,7 +19,7 @@ export const RGTI = defineStock({
   beta: 2.23,
   costDebt: 0.08,  // est., no debt
   modelType: 'DCF_ADVANCED',
-  rsRating: 42,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // quantum research, not AI demand
 

@@ -20,7 +20,7 @@ export const LIFE = defineStock({
   beta: 1.5,              // est.; none published, listed since early 2026
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -20,8 +20,8 @@ export const COHR = defineStock({
   costDebt: 0.06,  // est.
   modelType: 'EPS_PE',  // FCF is negative because of the capacity build
   baseEps: 10.37,  // FY27E consensus (non-GAAP); FY28E $15.78 (+52%). Base path ~+45% in FY28, then a fade
-  rsRating: 66,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',  // Datacenter & Communications is 82% of revenue, +79% YoY
 
   // Q1 FY27 (reported Nov 4, 2026): revenue $2.37B (+50%; +56% pro forma).

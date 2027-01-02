@@ -20,7 +20,7 @@ export const RDWR = defineStock({
   beta: 0.87,
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

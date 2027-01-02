@@ -20,7 +20,7 @@ export const OKLO = defineStock({
   beta: 1.36,
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 26,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 26,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // data-center power is the pitch, but none of it is in reported results
 

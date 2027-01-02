@@ -154,6 +154,11 @@
     "estimated": true,
     "time": "bmo"
   },
+  "BAC": {
+    "date": "2027-01-15",
+    "estimated": false,
+    "time": "bmo"
+  },
   "BB": {
     "date": "2027-04-08",
     "estimated": false,
@@ -169,15 +174,30 @@
     "estimated": true,
     "time": "amc"
   },
+  "BKR": {
+    "date": "2027-01-27",
+    "estimated": false,
+    "time": "amc"
+  },
   "BOX": {
     "date": "2027-03-02",
     "estimated": true,
     "time": "amc"
   },
+  "BWA": {
+    "date": "2027-02-10",
+    "estimated": true,
+    "time": "bmo"
+  },
   "CACI": {
     "date": "2027-01-20",
     "estimated": true,
     "time": "amc"
+  },
+  "CAIXY": {
+    "date": "2025-07-30",
+    "estimated": false,
+    "time": "bmo"
   },
   "CAKE": {
     "date": "2027-02-17",
@@ -214,8 +234,18 @@
     "estimated": false,
     "time": "bmo"
   },
+  "CCL": {
+    "date": "2027-03-29",
+    "estimated": true,
+    "time": "bmo"
+  },
   "CDNA": {
     "date": "2027-02-24",
+    "estimated": true,
+    "time": "amc"
+  },
+  "CDNS": {
+    "date": "2027-02-18",
     "estimated": true,
     "time": "amc"
   },
@@ -344,10 +374,20 @@
     "estimated": true,
     "time": "amc"
   },
+  "DIS": {
+    "date": "2027-02-01",
+    "estimated": true,
+    "time": "bmo"
+  },
   "DLO": {
     "date": "2027-03-17",
     "estimated": true,
     "time": "amc"
+  },
+  "DOCN": {
+    "date": "2027-02-23",
+    "estimated": true,
+    "time": "bmo"
   },
   "DUK": {
     "date": "2027-02-09",
@@ -378,6 +418,11 @@
     "date": "2027-02-25",
     "estimated": true,
     "time": "bmo"
+  },
+  "EQIX": {
+    "date": "2027-02-10",
+    "estimated": true,
+    "time": "amc"
   },
   "ETN": {
     "date": "2027-02-02",
@@ -419,6 +464,11 @@
     "estimated": true,
     "time": "amc"
   },
+  "FINMY": {
+    "date": "2025-07-30",
+    "estimated": false,
+    "time": "bmo"
+  },
   "FISV": {
     "date": "2027-02-10",
     "estimated": true,
@@ -449,10 +499,20 @@
     "estimated": true,
     "time": "amc"
   },
+  "FTAI": {
+    "date": "2027-02-24",
+    "estimated": true,
+    "time": "bmo"
+  },
   "FTNT": {
     "date": "2027-02-04",
     "estimated": true,
     "time": "amc"
+  },
+  "FWONK": {
+    "date": "2027-02-25",
+    "estimated": true,
+    "time": "bmo"
   },
   "GCT": {
     "date": "2027-02-25",
@@ -499,10 +559,20 @@
     "estimated": true,
     "time": "amc"
   },
+  "GPI": {
+    "date": "2027-01-28",
+    "estimated": true,
+    "time": "bmo"
+  },
   "GXO": {
     "date": "2027-02-09",
     "estimated": true,
     "time": "amc"
+  },
+  "H": {
+    "date": "2027-02-11",
+    "estimated": true,
+    "time": "bmo"
   },
   "HAE": {
     "date": "2027-02-04",
@@ -514,10 +584,20 @@
     "estimated": true,
     "time": "bmo"
   },
+  "HESAF": {
+    "date": "2027-02-12",
+    "estimated": false,
+    "time": "bmo"
+  },
   "HIMS": {
     "date": "2027-03-01",
     "estimated": true,
     "time": "amc"
+  },
+  "HLT": {
+    "date": "2027-02-10",
+    "estimated": true,
+    "time": "bmo"
   },
   "HOOD": {
     "date": "2027-02-10",
@@ -534,6 +614,16 @@
     "estimated": true,
     "time": "amc"
   },
+  "HUBS": {
+    "date": "2027-02-10",
+    "estimated": true,
+    "time": "amc"
+  },
+  "HUT": {
+    "date": "2027-02-25",
+    "estimated": true,
+    "time": "bmo"
+  },
   "IBM": {
     "date": "2027-01-27",
     "estimated": true,
@@ -541,6 +631,11 @@
   },
   "INCY": {
     "date": "2027-02-09",
+    "estimated": true,
+    "time": "bmo"
+  },
+  "INIO": {
+    "date": "2027-01-26",
     "estimated": true,
     "time": "bmo"
   },
@@ -609,6 +704,11 @@
     "estimated": true,
     "time": "amc"
   },
+  "LDNXF": {
+    "date": "2027-02-25",
+    "estimated": false,
+    "time": "bmo"
+  },
   "LHX": {
     "date": "2027-01-28",
     "estimated": true,
@@ -654,6 +754,16 @@
     "estimated": true,
     "time": "amc"
   },
+  "LVMUY": {
+    "date": "2027-01-26",
+    "estimated": true,
+    "time": "tbd"
+  },
+  "LYV": {
+    "date": "2027-02-18",
+    "estimated": true,
+    "time": "amc"
+  },
   "MARA": {
     "date": "2027-02-25",
     "estimated": true,
@@ -673,6 +783,11 @@
     "date": "2027-02-24",
     "estimated": true,
     "time": "amc"
+  },
+  "MHVIY": {
+    "date": "2025-08-04",
+    "estimated": true,
+    "time": "tbd"
   },
   "MLM": {
     "date": "2027-02-10",
@@ -739,6 +854,11 @@
     "estimated": true,
     "time": "bmo"
   },
+  "NDAQ": {
+    "date": "2027-01-28",
+    "estimated": true,
+    "time": "bmo"
+  },
   "NET": {
     "date": "2027-02-09",
     "estimated": true,
@@ -748,6 +868,11 @@
     "date": "2027-01-21",
     "estimated": false,
     "time": "amc"
+  },
+  "NOC": {
+    "date": "2027-01-26",
+    "estimated": false,
+    "time": "bmo"
   },
   "NOW": {
     "date": "2027-01-27",
@@ -806,6 +931,11 @@
   },
   "ONDS": {
     "date": "2027-03-22",
+    "estimated": true,
+    "time": "bmo"
+  },
+  "ONON": {
+    "date": "2027-03-02",
     "estimated": true,
     "time": "bmo"
   },
@@ -868,6 +998,11 @@
     "date": "2027-02-11",
     "estimated": true,
     "time": "amc"
+  },
+  "PLNT": {
+    "date": "2027-02-23",
+    "estimated": true,
+    "time": "bmo"
   },
   "PLTR": {
     "date": "2027-02-01",
@@ -964,10 +1099,20 @@
     "estimated": true,
     "time": "amc"
   },
+  "SCGLY": {
+    "date": "2025-07-31",
+    "estimated": false,
+    "time": "bmo"
+  },
   "SE": {
     "date": "2027-03-02",
     "estimated": true,
     "time": "bmo"
+  },
+  "SEI": {
+    "date": "2027-02-23",
+    "estimated": true,
+    "time": "amc"
   },
   "SEZL": {
     "date": "2027-02-24",
@@ -1005,8 +1150,8 @@
     "time": "bmo"
   },
   "SNDK": {
-    "date": "2027-02-10",
-    "estimated": true,
+    "date": "2027-01-28",
+    "estimated": false,
     "time": "amc"
   },
   "SNOW": {
@@ -1074,8 +1219,18 @@
     "estimated": true,
     "time": "amc"
   },
+  "TFC": {
+    "date": "2027-01-20",
+    "estimated": false,
+    "time": "bmo"
+  },
   "THM": {
     "date": "2027-03-10",
+    "estimated": true,
+    "time": "amc"
+  },
+  "TKO": {
+    "date": "2027-02-24",
     "estimated": true,
     "time": "amc"
   },
@@ -1108,6 +1263,11 @@
     "date": "2027-01-26",
     "estimated": true,
     "time": "amc"
+  },
+  "TXT": {
+    "date": "2027-01-27",
+    "estimated": true,
+    "time": "bmo"
   },
   "U": {
     "date": "2027-02-10",
@@ -1169,10 +1329,25 @@
     "estimated": true,
     "time": "bmo"
   },
+  "W": {
+    "date": "2027-02-18",
+    "estimated": true,
+    "time": "bmo"
+  },
+  "WDAY": {
+    "date": "2027-02-23",
+    "estimated": true,
+    "time": "amc"
+  },
   "WDC": {
     "date": "2027-01-28",
     "estimated": true,
     "time": "amc"
+  },
+  "WFC": {
+    "date": "2027-01-14",
+    "estimated": false,
+    "time": "bmo"
   },
   "WIX": {
     "date": "2027-03-03",

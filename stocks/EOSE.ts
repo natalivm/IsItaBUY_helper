@@ -20,8 +20,8 @@ export const EOSE = defineStock({
   beta: 2.88,
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 23,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 22,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 5, 2026): revenue $82.7M (+171%), gross margin -53%,

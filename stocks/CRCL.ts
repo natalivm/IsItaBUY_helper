@@ -20,7 +20,7 @@ export const CRCL = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 1.15,  // FY2026E non-GAAP consensus, Oct 2026 (range $0.94-1.92). FY27 not found; Nov forward P/E of 44.9 implies ~$1.10
-  rsRating: 34,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 34,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // no AI-driven revenue in results
   analystConsensus: { rating: 'Hold', targetAvg: 81.05, targetLow: 34, targetHigh: 140, numAnalysts: 25, asOf: 'Dec 21, 2026' },  // MarketBeat, 2 Strong Buy / 10 Buy / 11 Hold / 2 Sell, after the latest report (KBW cut to $50 on Dec 23 is not in it). Before it: $37-243, median $100.91

@@ -21,7 +21,7 @@ export const ALRM = defineStock({
   costDebt: 0.0225,
   modelType: 'EPS_PE',
   baseEps: 3.03,          // FY26 adjusted diluted EPS guide $3.02-3.04. FY27 consensus not found
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

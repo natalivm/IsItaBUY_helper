@@ -20,7 +20,7 @@ export const NFLX = defineStock({
   beta: 1.10,
   costDebt: 0.052,
   modelType: 'EPS_PE',
-  rsRating: 57,  // estimated by rs_rating.py, 2026-12-30 (IBD 52 on 2026-10-10)
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-31 (IBD 52 on 2026-10-10)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Oct 20, 2026)

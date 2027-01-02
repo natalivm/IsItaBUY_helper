@@ -20,7 +20,7 @@ export const FN = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',  // contract manufacturer: thin FCF margin during expansion
   baseEps: 18.23,  // FY27E consensus from Oct 2026; Q1 ($4.34) plus the Q2 guide ($4.85) already run above it. FY28E $21.94 (+20%)
-  rsRating: 48,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // optical demand is strong, but the release does not split out AI
 

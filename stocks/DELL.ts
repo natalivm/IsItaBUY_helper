@@ -17,8 +17,8 @@ export const DELL = defineStock({
   beta: 1.35,
   costDebt: 0.045,
 
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-31 (IBD 97 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   updatedOn: '01/01',
   lastReportTag: 'Q3 FY27',

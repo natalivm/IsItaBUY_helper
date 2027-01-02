@@ -20,8 +20,8 @@ export const ONON = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 1.75,  // FY26E consensus CHF 1.43 (Nov 5 2026) at my ~1.22 USD/CHF estimate; FY27E is CHF 1.70. FY26 includes US tariff refunds, so I start from FY26. Beta set below the measured 2.1
-  rsRating: 65,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 20.09, targetMedian: 43.24, targetHigh: 73.07, numAnalysts: 31, asOf: 'Nov 5, 2026' },  // S&P Global consensus via stockanalysis.com
 

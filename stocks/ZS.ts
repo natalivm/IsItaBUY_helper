@@ -17,7 +17,7 @@ export const ZS = defineStock({
   costDebt: 0.045,
   modelType: 'EPS_PE',
   baseEps: 4.88,       // FY27E non-GAAP EPS = the Sep 3 2026 FY27 guide midpoint $4.86-$4.90. That guide was WITHDRAWN Nov 23 2026 on the CrowdStrike deal, so nothing current from the company stands behind it. FY26A $4.21. Prior: $4.40 forward (06/26 spot-check). Q3 FY26 (reported May 26): rev $850.5M +25% YoY, non-GAAP EPS $1.08, ARR $3.525B +25%.
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-10)
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31 (IBD 97 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   updatedOn: '01/01',

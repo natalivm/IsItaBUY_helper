@@ -21,7 +21,7 @@ export const KNSA = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 1.33,  // FY26E consensus (Oct 19 2026); 9M diluted GAAP $1.14, and guided Q4 spending implies a weak quarter
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

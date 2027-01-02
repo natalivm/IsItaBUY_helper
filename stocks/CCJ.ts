@@ -23,7 +23,7 @@ export const CCJ = defineStock({
   costDebt: 0.05,         // est.
   modelType: 'EPS_PE',
   baseEps: 0.76,          // FY26E adjusted EPS C$1.08 (range 0.90-1.51) x 0.704; FY25A was C$1.44, so this is a soft year
-  rsRating: 47,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

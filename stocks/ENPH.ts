@@ -21,7 +21,7 @@ export const ENPH = defineStock({
   costDebt: 0.03,         // est.
   modelType: 'EPS_PE',
   baseEps: 1.5,           // est. FY26E: nine-month non-GAAP $1.33 + ~$0.17 at the Q4 guide midpoint. The $1.98 consensus (Oct 27) predates that guide, and MarketBeat's $0.34 (Dec 20) is not on this basis
-  rsRating: 38,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

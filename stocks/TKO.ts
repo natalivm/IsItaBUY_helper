@@ -19,7 +19,7 @@ export const TKO = defineStock({
   beta: 0.9,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 185, targetMedian: 230, targetHigh: 250, numAnalysts: 22, asOf: 'Oct 23, 2026' },  // S&P Global consensus via stockanalysis.com

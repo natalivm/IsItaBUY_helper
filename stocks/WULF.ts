@@ -19,7 +19,7 @@ export const WULF = defineStock({
   beta: 2.5,  // est.; measured 4.28 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 40,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 40,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',  // HPC leasing was 83% of Q3 revenue
   analystConsensus: { rating: 'Strong Buy', targetLow: 15, targetMedian: 30, targetHigh: 65, numAnalysts: 25 },  // stockanalysis.com, Nov 2026

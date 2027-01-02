@@ -20,7 +20,7 @@ export const DLO = defineStock({
   costDebt: 0.07,         // est.
   modelType: 'EPS_PE',    // revenue is reported gross of pass-through costs, so margins on it say little
   baseEps: 0.85,          // FY26E consensus (range $0.80-0.91); nine months GAAP $0.56. FY27E $1.13 (+33%)
-  rsRating: 70,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 71,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

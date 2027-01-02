@@ -18,7 +18,7 @@ export const DASH = defineStock({
   debt: 2730,          // Sep 30 2026 convertible notes (8-K). Before any Instacart financing
   beta: 1.60,
   costDebt: 0.048,
-  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30 (IBD 52 on 2026-10-10)
+  rsRating: 77,  // estimated by rs_rating.py, 2026-12-31 (IBD 52 on 2026-10-10)
   rsTrend: 'rising',
   ratingOverride: 'BUY',  // Caps at BUY (kept at Q2 2026): the model reads BUY (~11% base CAGR) without it, but a price dip would push it over the soft STRONG BUY line. SBC (~$1.2B) still exceeds the FY25 GAAP NI in the Burry block. The other original reason (Q2 GAAP profit -30% y/y) lapsed with Q3's +91%.
   aiImpact: 'TAILWIND',

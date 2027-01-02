@@ -19,7 +19,7 @@ export const CIFR = defineStock({
   beta: 2.5,  // est.; measured 3.56 reflects the bitcoin-miner years
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 23,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 23,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // signed leases are AI-driven, but HPC rent was only $5.9M of Q3 revenue
   analystConsensus: { rating: 'Buy', targetAvg: 19.92, numAnalysts: 14, asOf: 'Dec 22, 2026' },  // MarketBeat, after the latest report. Earlier: $12-59, median $28 (Oct 22)

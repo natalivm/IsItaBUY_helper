@@ -20,7 +20,7 @@ export const ALAB = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.32,       // FY2026E non-GAAP EPS: $0.56 + $0.80 + $1.32 ACTUAL + $1.64 guided. Unlike APP and AMD this one genuinely rises — Q3 came in at $1.32 against a $1.16-1.21 guide and Q4 is guided to $1.62-1.66, so the year lands 7.2% above the $4.03 consensus rather than on it. Prior: $4.03 (stockanalysis, Oct 9 2026; FY27E $6.39).
-  rsRating: 47,  // estimated by rs_rating.py, 2026-12-30 (IBD 47 on 2026-11-07)
+  rsRating: 47,  // estimated by rs_rating.py, 2026-12-31 (IBD 47 on 2026-11-07)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q3 2026 UPDATE (Nov 6 2026) — read off the earnings call

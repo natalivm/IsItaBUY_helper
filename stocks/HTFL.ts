@@ -20,8 +20,8 @@ export const HTFL = defineStock({
   beta: 1.3,              // est. - too short a trading history for a published 5-year beta
   costDebt: 0.07,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'falling',
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // the product is AI image analysis; Plaque Analysis adoption is visible in reported growth
 
   // Q3 2026 (reported Nov 12, 2026)

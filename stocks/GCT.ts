@@ -20,7 +20,7 @@ export const GCT = defineStock({
   costDebt: 0.07,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.4,  // est. FY26 adjusted. Consensus was $4.92 (Oct) before a Q3 of $1.73 adjusted; the 12.07x forward P/E on Dec 11 implies ~$5.90 for the next 12 months. FY27 consensus not found
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // furniture logistics
 

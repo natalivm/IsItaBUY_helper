@@ -20,7 +20,7 @@ export const SLB = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.44,  // FY2026E adjusted EPS consensus (range $2.30-2.56), a down year from $2.93 in FY25, so not normalized further. FY27 consensus not found; forward P/E of 15.8 implies ~$2.89 NTM
-  rsRating: 81,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 81,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 44, targetMedian: 63, targetHigh: 71, numAnalysts: 30 },  // stockanalysis, Dec 18 2026

@@ -20,7 +20,7 @@ export const U = defineStock({
   beta: 1.96,             // est.: published beta not found; 5-year weekly beta vs SPY from our candles, shrunk toward 1
   costDebt: 0.04,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // Vector is an AI ad model, but it is Unity's own product and not broad AI demand
 

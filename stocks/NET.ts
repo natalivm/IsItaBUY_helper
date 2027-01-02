@@ -21,7 +21,7 @@ export const NET = defineStock({
   beta: 1.29,  // 5Y, stockanalysis
   costDebt: 0.05,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI-driven traffic is part of the story; no AI revenue figure in the release
 

@@ -21,7 +21,7 @@ export const TTD = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 1.19,  // non-GAAP EPS implied by a 13x forward P/E at $15.50 (stockanalysis, Dec 18), taken as next 12 months. FY26E/FY27E not fetched. TTM GAAP EPS is $0.69
-  rsRating: 65,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 69,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

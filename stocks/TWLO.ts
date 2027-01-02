@@ -21,7 +21,7 @@ export const TWLO = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.17,  // FY26E consensus, non-GAAP, after the Q3 report (FY25 $4.89). FY+1 consensus: not found (paywalled)
-  rsRating: 57,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // voice AI demand is a talking point; no AI revenue figure in the release
 

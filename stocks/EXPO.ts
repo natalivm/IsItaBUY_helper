@@ -21,7 +21,7 @@ export const EXPO = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.41,  // FY2026E consensus $2.41 (range 2.30-2.71, Oct 17 2026, pre-Q3); nine months $1.83 plus the Q4 margin guide implies about $2.36. FY25A $2.07; FY27 not found
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

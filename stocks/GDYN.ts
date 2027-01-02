@@ -21,7 +21,7 @@ export const GDYN = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 0.54,          // est. FY26 non-GAAP: 9M actual $0.37 + ~$0.17 for Q4 (EBITDA guide just below Q3). Consensus not found
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // AI is 31% of reported revenue and grew over 45% for three straight quarters
 

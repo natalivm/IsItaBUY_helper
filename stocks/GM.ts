@@ -21,7 +21,7 @@ export const GM = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',  // GM Financial debt is operational, so a DCF would mislead
   baseEps: 13.36,  // FY26E consensus ($12.01-13.71), inside guidance of $12.75-13.75. FY27E $14.81 (+11%); FY25A $10.60
-  rsRating: 93,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 93,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

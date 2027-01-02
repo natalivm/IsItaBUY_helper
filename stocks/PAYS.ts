@@ -20,7 +20,7 @@ export const PAYS = defineStock({
   costDebt: 0.07,         // est., not in use with no debt
   modelType: 'EPS_PE',
   baseEps: 0.49,          // FY26E non-GAAP consensus (Oct; range $0.43-0.55). GAAP guide is only $0.37-0.38. FY27 consensus not found
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

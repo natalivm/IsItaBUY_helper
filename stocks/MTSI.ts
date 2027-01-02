@@ -21,8 +21,8 @@ export const MTSI = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 8.40,          // FY2027E adjusted EPS, consensus range $8.23-8.54 (Dec 2026). FY26 actual $5.60; Q1 FY27 guide $2.21-2.29.
-  rsRating: 62,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 59,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',   // data-center optical and high-speed analog for AI clusters is the fastest-growing segment
 
   // Q4 FY26 (reported Nov 2026) — first data review

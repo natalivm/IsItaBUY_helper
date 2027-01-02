@@ -20,7 +20,7 @@ export const SEZL = defineStock({
   costDebt: 0.10,
   modelType: 'EPS_PE',
   baseEps: 5.48,        // FY2026E adjusted EPS = consensus $5.48 inside the $5.45-5.50 guide (raised at Q3 2026 from $5.25). Preliminary FY27 guide $7.20 (+31%). Adjusted ≈ GAAP here (Q3 GAAP $1.38 vs adj $1.37). Prior: $5.25. DCF distorted because the warehouse facility funds receivables, not corporate operations — lender => EPS_PE.
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30 (IBD 94 on 2026-10-10)
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-31 (IBD 94 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // AI assists underwriting, but BNPL is fundamentally a consumer-credit business, not an AI beneficiary
 

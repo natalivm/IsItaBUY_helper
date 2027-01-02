@@ -19,7 +19,7 @@ export const RELY = defineStock({
   beta: 1.1,              // published 0.39 would give a ~6% discount rate, too low for this risk; model default used instead
   costDebt: 0.06,         // est., not in use with no debt
   modelType: 'DCF_ADVANCED',
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

@@ -20,7 +20,7 @@ export const ARGX = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 28.8,  // FY26E USD consensus (Dec 14 2026, range $27.71-30.56); FY27E $38.65 (+34%)
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

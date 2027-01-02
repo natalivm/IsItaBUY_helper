@@ -20,7 +20,7 @@ export const CDNS = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 8.4,  // FY26 guide midpoint $8.37-8.43 (raised Oct 26 2026); FY27E consensus $9.73
-  rsRating: 60,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 56,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   analystConsensus: { rating: 'Buy', targetLow: 300, targetMedian: 420, targetHigh: 470, numAnalysts: 25, asOf: 'Oct 27, 2026' },  // S&P Global consensus via stockanalysis.com

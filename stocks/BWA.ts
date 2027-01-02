@@ -20,7 +20,7 @@ export const BWA = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.28,  // FY26 guide midpoint $5.20-5.35 (raised Oct 29 2026); FY27E consensus $5.90
-  rsRating: 61,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 61,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 60, targetMedian: 79, targetHigh: 95, numAnalysts: 15, asOf: 'Oct 30, 2026' },  // S&P Global consensus via stockanalysis.com

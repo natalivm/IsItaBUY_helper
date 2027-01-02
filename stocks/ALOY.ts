@@ -20,7 +20,7 @@ export const ALOY = defineStock({
   beta: 1.38,
   costDebt: 0.08,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 34,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 37,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
 

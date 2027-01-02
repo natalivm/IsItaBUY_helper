@@ -21,8 +21,8 @@ export const TSLA = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 2.13,  // forward EPS implied by a 185x forward P/E at $393.33 (stockanalysis, Dec 18), taken as next-12-month non-GAAP. FY26E/FY27E not fetched. TTM GAAP EPS is $0.91
-  rsRating: 84,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 86,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // autonomy is mostly a promise in reported results; revenue was flat
 
   // Q3 2026 (reported Oct 21, 2026), first data review

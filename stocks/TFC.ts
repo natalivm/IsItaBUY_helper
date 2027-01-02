@@ -20,7 +20,7 @@ export const TFC = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.67,  // FY26E non-GAAP consensus (Dec 24 2026); FY27E $4.89
-  rsRating: 68,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 67,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetLow: 37, targetMedian: 53, targetHigh: 58, numAnalysts: 22, asOf: 'Dec 24, 2026' },  // S&P Global consensus via stockanalysis.com

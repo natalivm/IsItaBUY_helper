@@ -20,7 +20,7 @@ export const VCEL = defineStock({
   beta: 1.06,
   costDebt: 0.06,
   modelType: 'DCF_ADVANCED',
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

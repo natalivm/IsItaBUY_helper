@@ -22,7 +22,7 @@ export const PAAS = defineStock({
   modelType: 'EPS_PE',
   baseEps: 3.13,      // FY26E EPS consensus after Q3 (MarketBeat, Dec 23 2026), the low end of the Oct range ($3.13-3.55, average $3.35); FY25A ~$2.54
 
-  rsRating: 44,  // estimated by rs_rating.py, 2026-12-30 (IBD 78 on 2026-10-11)
+  rsRating: 46,  // estimated by rs_rating.py, 2026-12-31 (IBD 78 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Nov 4, 2026; call Nov 5)

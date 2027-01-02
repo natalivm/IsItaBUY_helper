@@ -19,7 +19,7 @@ export const LMND = defineStock({
   beta: 1.95,
   costDebt: 0.10,         // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 55,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 52,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

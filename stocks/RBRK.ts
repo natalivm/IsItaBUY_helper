@@ -17,7 +17,7 @@ export const RBRK = defineStock({
   cash: 1776,          // Oct 31 2026: cash + ST investments
   debt: 1134,          // Oct 31 2026: convertible notes, net
   beta: 1.25,
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30 (IBD 97 on 2026-10-11)
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31 (IBD 97 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q3 FY27 UPDATE (Nov 30, 2026)

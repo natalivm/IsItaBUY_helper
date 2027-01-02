@@ -20,8 +20,8 @@ export const RDDT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 5.45,          // FY2026E GAAP EPS — $1.01 (Q1) + $1.25 (Q2) + $1.40 (Q3) reported, + ~$1.79 (Q4 est. from the $480-510M adj. EBITDA guide). GAAP basis kept deliberately: Street consensus $7.74 is non-GAAP (adds back SBC). Prior: $5.30 (Q4 est. was ~$1.65).
-  rsRating: 46,  // estimated by rs_rating.py, 2026-12-30 (IBD 72 on 2026-10-10)
-  rsTrend: 'rising',
+  rsRating: 43,  // estimated by rs_rating.py, 2026-12-31 (IBD 72 on 2026-10-10)
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',    // Two-sided: data-licensing + "most-cited AI source" + human-perspective demand are tailwinds, while AI answer-engines threaten referral traffic
 
   // Q3 2026 UPDATE (Oct 29, 2026)

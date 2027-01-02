@@ -19,8 +19,8 @@ export const CRWV = defineStock({
   beta: 2.5,  // est.: above-market risk without the full crypto/IPO-era reading
   costDebt: 0.09,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 42,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 39,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI compute is the whole business
   analystConsensus: { rating: 'Buy', targetLow: 39, targetMedian: 105, targetHigh: 268, numAnalysts: 44 },  // stockanalysis.com, Dec 11 2026
 

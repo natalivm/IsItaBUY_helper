@@ -21,8 +21,8 @@ export const CAR = defineStock({
   costDebt: 0.072,  // $108M a quarter of interest on $6.0B
   modelType: 'EPS_PE',  // heavy debt on a tiny share count and thin FCF
   baseEps: 5.33,  // FY27E adjusted consensus, used as the base because FY26E ($3.08, range $1.83-4.70) is depressed. FY25A $3.84
-  rsRating: 92,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 88,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 
   // Q3 2026 (reported Nov 3, 2026): revenue $3.44B (-2%), adjusted EBITDA $513M

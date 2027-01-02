@@ -20,7 +20,7 @@ export const HIMS = defineStock({
   beta: 2.64,
   costDebt: 0.05,  // est.; the convertibles pay little cash interest
   modelType: 'DCF_ADVANCED',  // GAAP losses; FY26E adjusted EPS is about zero
-  rsRating: 25,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 24,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 

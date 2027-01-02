@@ -18,7 +18,7 @@ export const MRVL = defineStock({
   debt: 4960,             // Q3 FY27
   beta: 2.29,
   costDebt: 0.055,
-  rsRating: 55,  // estimated by rs_rating.py, 2026-12-30 (IBD 93 on 2026-10-10)
+  rsRating: 54,  // estimated by rs_rating.py, 2026-12-31 (IBD 93 on 2026-10-10)
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',
 

@@ -37,7 +37,7 @@ export const MSFT = defineStock({
                          // and NTM reaches a quarter further into FY28, so the two bracket this.
                          // Set at 20.40 between them. REPLACE with a published FY27 consensus.
 
-  rsRating: 83,  // estimated by rs_rating.py, 2026-12-30 (IBD 83 on 2026-11-06)
+  rsRating: 82,  // estimated by rs_rating.py, 2026-12-31 (IBD 83 on 2026-11-06)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
 

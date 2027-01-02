@@ -20,8 +20,8 @@ export const TEM = defineStock({
   beta: 1.6,  // est.: published 3.61 is inflated by a short, volatile history
   costDebt: 0.06,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 80,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',  // data licensing and AI applications +33%, bookings above $550M year to date
 
   // Q3 2026 (reported Nov 2, 2026)

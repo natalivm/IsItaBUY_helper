@@ -19,7 +19,7 @@ export const NU = defineStock({
   debt: 3200,
   beta: 1.55,
   costDebt: 0.07,      // EM premium
-  rsRating: 76,  // estimated by rs_rating.py, 2026-12-30 (IBD 74 on 2026-10-27)
+  rsRating: 73,  // estimated by rs_rating.py, 2026-12-31 (IBD 74 on 2026-10-27)
   rsTrend: 'rising',
   aiImpact: 'TAILWIND',  // nuFormer: in production for credit decisioning Brazil; expanding to lending + Mexico credit cards 2026
   modelType: 'EPS_PE',

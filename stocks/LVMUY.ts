@@ -20,7 +20,7 @@ export const LVMUY = defineStock({
   costDebt: 0.035,
   modelType: 'EPS_PE',
   baseEps: 4.99,  // FY26E €22.27 (Oct 19 2026) ÷ 5 (five ADRs per share) at ~1.12 USD/EUR; FY27E is €24.14
-  rsRating: 54,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 55,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 93, targetMedian: 109.8, targetHigh: 132.2, numAnalysts: 27, asOf: 'Oct 19, 2026' },  // S&P Global consensus via stockanalysis.com

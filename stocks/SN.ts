@@ -21,7 +21,7 @@ export const SN = defineStock({
   costDebt: 0.055,  // est.
   modelType: 'EPS_PE',
   baseEps: 6.7,  // FY2026 adjusted EPS guide $6.65-6.75. FY27 consensus $7.68 (Oct, pre-raise), base year one $7.57
-  rsRating: 98,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 98,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // appliances
 

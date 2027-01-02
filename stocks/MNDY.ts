@@ -21,7 +21,7 @@ export const MNDY = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 5.5,  // FY26E consensus, non-GAAP (Oct 23 2026). Nine months already $4.70, but Q3 net income exceeded op income, so the normalized figure is kept. FY+1 consensus: not found (paywalled)
-  rsRating: 58,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 60,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',  // AI ARR is only $36M, while AI tools threaten seat growth at small customers
 

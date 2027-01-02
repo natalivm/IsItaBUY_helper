@@ -20,7 +20,7 @@ export const TXT = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 6.6,  // FY26 guide midpoint $6.55-6.65 (raised Oct 29 2026); FY27E $7.22
-  rsRating: 80,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 78,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Hold', targetLow: 86, targetMedian: 100, targetHigh: 115, numAnalysts: 16, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com

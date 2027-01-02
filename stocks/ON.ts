@@ -20,8 +20,8 @@ export const ON = defineStock({
   costDebt: 0.03,  // est.
   modelType: 'EPS_PE',  // cyclical recovery that the Street frames on EPS
   baseEps: 3.22,  // FY26E consensus, Oct 2026; FY27E $4.56 (+42%). Base path ~+38% in FY27, then a fade
-  rsRating: 69,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'falling',
   aiImpact: 'NEUTRAL',  // AI data-center sales rose 175% YoY but are not sized; auto and industrial dominate
 
   // Q3 2026 (reported Nov 2, 2026): revenue $1.72B (+11%). PSG $890M (+21%),

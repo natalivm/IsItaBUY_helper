@@ -20,7 +20,7 @@ export const GPI = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 36.7,  // FY26 est.: nine-month adj. EPS $27.63 plus ~$9 for Q4. Consensus was $37.34 before the Q3 miss; FY27E $40.97 is also from before it
-  rsRating: 71,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 67,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'DISRUPTION_RISK',
   analystConsensus: { rating: 'Buy', targetLow: 232, targetMedian: 326.5, targetHigh: 450, numAnalysts: 12, asOf: 'Oct 16, 2026' },  // S&P Global consensus via stockanalysis.com

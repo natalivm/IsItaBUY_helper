@@ -19,7 +19,7 @@ export const FLYW = defineStock({
   beta: 1.35,
   costDebt: 0.06,         // est., not in use with no debt
   modelType: 'DCF_ADVANCED',
-  rsRating: 97,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 97,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
 

@@ -21,7 +21,7 @@ export const BKNG = defineStock({
                        // the buyback pace is running ahead of free cash flow.
   beta: 1.15,
   costDebt: 0.04,
-  rsRating: 63,  // estimated by rs_rating.py, 2026-12-30 (IBD 55 on 2026-10-11)
+  rsRating: 63,  // estimated by rs_rating.py, 2026-12-31 (IBD 55 on 2026-10-11)
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',
   // Q2 2026 UPDATE (Aug 4, 2026) — first data review

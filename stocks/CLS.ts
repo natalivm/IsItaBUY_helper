@@ -25,8 +25,8 @@ export const CLS = defineStock({
                        // year one read $13.86 against that $21.50. The growth rate was cut in the
                        // same edit, which is the whole lesson of EME: a forward re-base with the
                        // rate left alone inflates the target by construction.
-  rsRating: 44,  // estimated by rs_rating.py, 2026-12-30 (IBD 95 on 2026-10-10)
-  rsTrend: 'flat',
+  rsRating: 43,  // estimated by rs_rating.py, 2026-12-31 (IBD 95 on 2026-10-10)
+  rsTrend: 'falling',
   aiImpact: 'TAILWIND',
   // Q2 2026 UPDATE (Jul 27, 2026) — first data review
   // ─────────────────────────────────────────────────────────────────────────

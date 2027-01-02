@@ -20,7 +20,7 @@ export const W = defineStock({
   costDebt: 0.06,
   modelType: 'EPS_PE',
   baseEps: 3.07,  // FY26E non-GAAP consensus (Dec 2 2026); FY27E $4.14. GAAP is still a loss. Beta set below the measured 3.0
-  rsRating: 79,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 79,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 83, targetMedian: 140, targetHigh: 165, numAnalysts: 34, asOf: 'Dec 2, 2026' },  // S&P Global consensus via stockanalysis.com

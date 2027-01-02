@@ -22,8 +22,8 @@ export const FCX = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.14,  // FY26E adjusted consensus (Nov 2026); FY27E 4.22 (+34%)
-  rsRating: 54,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'flat',
+  rsRating: 66,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // data centers help copper demand, no reported split
 
   // Q3 2026 (reported Oct 27): revenue $7.55B (+8%), adj. EPS $0.88, copper sold 749M lb at $6.54/lb

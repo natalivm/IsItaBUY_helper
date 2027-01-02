@@ -20,7 +20,7 @@ export const GOOGL = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 10.9,  // est. FY26 CORE EPS: ~$163B operating income taxed at ~18%. Consensus $12.87 (11.26-19.35) mixes in equity gains. Next-12-month EPS implied by the 21x forward P/E ~$13.8, may also include gains
-  rsRating: 62,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 63,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // Cloud revenue +103% with a 36% operating margin
 

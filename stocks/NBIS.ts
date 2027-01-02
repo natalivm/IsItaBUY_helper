@@ -19,7 +19,7 @@ export const NBIS = defineStock({
   beta: 2.5,  // est.; measured 5Y 1.66 spans the pre-relisting business
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',
-  rsRating: 29,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 29,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'TAILWIND',  // AI cloud is ~99% of revenue
   analystConsensus: { rating: 'Buy', targetLow: 84, targetMedian: 234, targetHigh: 380, numAnalysts: 22 },  // stockanalysis.com, Nov 2026

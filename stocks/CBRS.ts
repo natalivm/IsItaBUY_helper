@@ -19,8 +19,8 @@ export const CBRS = defineStock({
   beta: 2.0,  // est.: too little trading history
   costDebt: 0.07,  // est.
   modelType: 'DCF_ADVANCED',  // GAAP loss-making; FY26E EPS of $0.28 is not representative
-  rsRating: 37,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 38,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',  // AI compute is the whole business; RS below 30 disables the boost
 
   // Q3 2026 (reported Nov 12, 2026): GAAP revenue $210.8M (+55%), core $230.9M

@@ -22,7 +22,7 @@ export const CAT = defineStock({
   costDebt: 0.045,  // est.
   modelType: 'EPS_PE',
   baseEps: 27.03,  // FY26E adjusted consensus (Nov 2026); FY27E 32.18 (+19%)
-  rsRating: 49,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 48,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // power generation demand is strong, but the release fetched does not size the AI share
 

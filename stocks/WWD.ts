@@ -20,7 +20,7 @@ export const WWD = defineStock({
   costDebt: 0.052,
   modelType: 'EPS_PE',
   baseEps: 10.73,       // FY27E (Sep 2027) adj. EPS consensus, Dec 4 2026 (guide $10.20-10.70; FY26A $9.78). Rolled from FY26E $9.48 once FY26 was reported.
-  rsRating: 86,  // estimated by rs_rating.py, 2026-12-30 (IBD 67 on 2026-10-11)
+  rsRating: 84,  // estimated by rs_rating.py, 2026-12-31 (IBD 67 on 2026-10-11)
   rsTrend: 'flat',
   aiImpact: 'TAILWIND',
   // Q4 FY26 UPDATE (Nov 18, 2026)

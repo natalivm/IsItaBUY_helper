@@ -19,7 +19,7 @@ export const FWONK = defineStock({
   beta: 0.85,
   costDebt: 0.05,
   modelType: 'DCF_ADVANCED',
-  rsRating: 95,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 95,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 113, targetMedian: 125, targetHigh: 140, numAnalysts: 17, asOf: 'Dec 11, 2026' },  // S&P Global consensus via stockanalysis.com

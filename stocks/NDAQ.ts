@@ -20,7 +20,7 @@ export const NDAQ = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 4.14,  // FY26E consensus (Nov 3 2026); FY27E $4.75
-  rsRating: 96,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 96,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 87, targetMedian: 119, targetHigh: 135, numAnalysts: 18, asOf: 'Nov 3, 2026' },  // S&P Global consensus via stockanalysis.com

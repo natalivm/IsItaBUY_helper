@@ -20,7 +20,7 @@ export const ACHR = defineStock({
   beta: 2.5,  // est.; the published figure is 3.27
   costDebt: 0.08,  // est.
   modelType: 'DCF_ADVANCED',  // pre-commercial and burning cash
-  rsRating: 33,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 33,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // aircraft developer
 

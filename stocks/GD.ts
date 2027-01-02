@@ -21,7 +21,7 @@ export const GD = defineStock({
   costDebt: 0.04,  // est.
   modelType: 'EPS_PE',
   baseEps: 17.38,  // FY26E consensus (Dec 2026); FY27E 18.98 (+9%)
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // IT services touch AI, not a visible driver
 

@@ -20,8 +20,8 @@ export const LITE = defineStock({
   costDebt: 0.04,         // est.
   modelType: 'EPS_PE',    // GAAP is distorted (TTM net loss $6.58B against $874M of operating income)
   baseEps: 25.04,         // FY27E (Jun 2027) non-GAAP consensus, 22 analysts, range $21.20-27.08; FY26A $8.67
-  rsRating: 53,  // estimated by rs_rating.py, 2026-12-30
-  rsTrend: 'rising',
+  rsRating: 49,  // estimated by rs_rating.py, 2026-12-31
+  rsTrend: 'flat',
   aiImpact: 'TAILWIND',   // AI optics is what is more than doubling revenue
 
   // PENDING TAKEOVER: Marvell agreed on Nov 2 2026 to buy Lumentum in an all-stock

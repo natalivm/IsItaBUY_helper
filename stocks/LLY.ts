@@ -21,7 +21,7 @@ export const LLY = defineStock({
   costDebt: 0.04,
   modelType: 'EPS_PE',
   baseEps: 35.50,        // FY2026E non-GAAP EPS = guide midpoint $35.00-36.00 (Q3 2026: +$4.07 underlying raise, less a $4.57 acquired-IPR&D charge). Consensus $35.68. Q2+Q3 IPR&D total $7.60/sh, so the base is depressed. FY27E was $47.64 before the print (Oct 2026); no newer figure found. Prior: $36.00.
-  rsRating: 94,  // estimated by rs_rating.py, 2026-12-30 (IBD 95 on 2026-10-10)
+  rsRating: 94,  // estimated by rs_rating.py, 2026-12-31 (IBD 95 on 2026-10-10)
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   // Q3 2026 UPDATE (Oct 29, 2026)

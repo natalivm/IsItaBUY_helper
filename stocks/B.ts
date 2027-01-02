@@ -21,7 +21,7 @@ export const B = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.63,  // FY26E adjusted consensus (Oct 2026); FY27E 4.36 (+20%)
-  rsRating: 64,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 65,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'rising',
   aiImpact: 'NEUTRAL',  // gold and copper
 

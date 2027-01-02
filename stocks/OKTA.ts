@@ -21,7 +21,7 @@ export const OKTA = defineStock({
   costDebt: 0.05,  // est.
   modelType: 'EPS_PE',
   baseEps: 3.99,  // FY27 guide midpoint, non-GAAP (FY26 $3.50). FY+1 consensus: not found (paywalled)
-  rsRating: 99,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 99,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',  // securing AI agents is the thesis, but revenue growth is still ~12%
 

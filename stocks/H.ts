@@ -20,7 +20,7 @@ export const H = defineStock({
   costDebt: 0.05,
   modelType: 'EPS_PE',
   baseEps: 3.98,  // FY26E consensus (Dec 17 2026); FY27E $4.98
-  rsRating: 90,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 89,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'flat',
   aiImpact: 'NEUTRAL',
   analystConsensus: { rating: 'Buy', targetLow: 168, targetMedian: 208, targetHigh: 231, numAnalysts: 25, asOf: 'Dec 17, 2026' },  // S&P Global consensus via stockanalysis.com

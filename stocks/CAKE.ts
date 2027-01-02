@@ -21,7 +21,7 @@ export const CAKE = defineStock({
   costDebt: 0.02,
   modelType: 'EPS_PE',  // FCF margin is around 5%
   baseEps: 4.69,  // FY26E adjusted consensus ($4.05-5.12), set before the Q3 report; nine months were $3.50. FY25A $3.77. FY27E $5.20 (+11%), also from before the report
-  rsRating: 91,  // estimated by rs_rating.py, 2026-12-30
+  rsRating: 90,  // estimated by rs_rating.py, 2026-12-31
   rsTrend: 'falling',
   aiImpact: 'NEUTRAL',
 
